@@ -1,0 +1,44 @@
+{
+  "video_path": "F:/huecuatui/episodes/bonus_dau_thau_eiffel/out/bonus_final_candidate.mp4",
+  "video_mtime": 1797598165.157264,
+  "profile": "long_vertical",
+  "format": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": 220.544,
+    "size_mb": 295.81,
+    "overall_bitrate_kbps": 11251.2
+  },
+  "video_stream": {
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_fps": 30.0,
+    "avg_fps": 30.0,
+    "is_vfr": false,
+    "bitrate_kbps": 11054.0
+  },
+  "audio_stream": {
+    "codec": "aac",
+    "channels": 2,
+    "sample_rate_hz": 48000,
+    "bitrate_kbps": 189.4,
+    "integrated_lufs": -16.2,
+    "lra_lu": 2.0,
+    "true_peak_dbtp": -1.7
+  },
+  "detectors": {
+    "decode_errors": [],
+    "black_segments": [],
+    "freeze_segments": [],
+    "silence_segments": [],
+    "uniform_blank_frames": []
+  },
+  "sources_audio_records": 50,
+  "extracted_frames_count": 48,
+  "artifacts": {
+    "contact_sheet": "F:/huecuatui/audit/video_qa/bonus_final_candidate/contact_sheet_frames.png",
+    "safe_zone_overlay": "F:/huecuatui/audit/video_qa/bonus_final_candidate/safe_zone_overlay.png",
+    "frames_dir": "F:/huecuatui/audit/video_qa/bonus_final_candidate/frames"
+  },
+  "technical_defects": []
+}

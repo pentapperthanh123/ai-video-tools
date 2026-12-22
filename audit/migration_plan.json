@@ -1,0 +1,163 @@
+{
+ "generated": "2026-12-18",
+ "archive": "_archive_before_micro_refactor/20261218-101035/",
+ "mode": "micro-episode 45–65 s (bonus 55–65 s), 4–6 cảnh, 140–200 tiếng VO, intro 1,5 s + outro 3,0 s (video/src/shared/series.json)",
+ "old_episodes": {
+  "tap_1": {
+   "title": "Có chắc cầu Trường Tiền do hãng Eiffel xây từ đầu?",
+   "script": "k_ch_b_n_t_p_1_c_u_tr_ng_ti_n_v_h_ng_eiffel.md",
+   "duration_s": 186.6,
+   "code_before": "video/src/episodes/ep01",
+   "code_after": "video/src/episodes/bonus",
+   "data_after": "episodes/bonus_dau_thau_eiffel"
+  },
+  "tap_2": {
+   "title": "Cầu Trường Tiền: 3 lần gãy sập & biển tên Tràng Tiền",
+   "script": "k_ch_b_n_t_p_2_c_u_tr_ng_ti_n_3_l_n_g_y_s_p_v_v_bi_n_t_n_tr_ng_ti_n.md",
+   "duration_s": 205,
+   "code_before": "video/src/episodes/ep02",
+   "code_after": "video/src/legacy/tap2 (thư viện hình, không đăng ký)",
+   "data_after": "episodes/_legacy_long/tap_2"
+  },
+  "tap_3": {
+   "title": "Cầu Mới Phú Xuân & bản đồ 8 cây cầu sông Hương",
+   "script": "k_ch_b_n_t_p_3_c_u_m_i_ph_xu_n_v_b_n_8_c_y_c_u_s_ng_h_ng.md",
+   "duration_s": 248,
+   "code_before": "video/src/episodes/ep03",
+   "code_after": "video/src/legacy/tap3",
+   "data_after": "episodes/_legacy_long/tap_3"
+  },
+  "tap_4": {
+   "title": "Chùa Thiên Mụ: 4 lớp chuyện thật và lời nguyền chia tay",
+   "script": "k_ch_b_n_t_p_4_ch_a_thi_n_m_4_l_p_chuy_n_th_t_v_l_i_n_chia_tay.md",
+   "duration_s": 252,
+   "code_before": "video/src/episodes/ep04",
+   "code_after": "video/src/legacy/tap4",
+   "data_after": "episodes/_legacy_long/tap_4"
+  }
+ },
+ "mapping": [
+  {
+   "new": "ep01",
+   "title": "6 vài 12 nhịp — đếm đâu ra?",
+   "from": [
+    "t_ng_h_p_series_ng_n_45_60s_ch_t_t_p_1_m_i.md §2 (kịch bản đã chốt)",
+    "tap_1 ghi chú TS. Trần Đức Anh Sơn",
+    "tap_2 câu ca dao xi-mon/xi-moong"
+   ]
+  },
+  {
+   "new": "ep02",
+   "title": "Trường Tiền hay Tràng Tiền — sao vẫn treo cả 2 tên?",
+   "from": [
+    "tap_2 hồi 3–5 (biển tên 1995, sơn 2026)",
+    "tap_1 hồi mở (xưởng đúc tiền)"
+   ]
+  },
+  {
+   "new": "ep03",
+   "title": "Vì sao 2 lối đi bộ treo ngoài vòm thép?",
+   "from": [
+    "tap_1 mặt cắt 1900/1939",
+    "tap_2 bao lơn 1995/2017"
+   ]
+  },
+  {
+   "new": "ep04",
+   "title": "Vì sao 3 lần sập đều rơi vào nửa bờ bắc?",
+   "from": [
+    "tap_2 hồi 1–2 (1904, 1946, 1968)"
+   ]
+  },
+  {
+   "new": "ep05",
+   "title": "Vì sao “Cầu Mới” hơn 50 tuổi vẫn gọi là Mới?",
+   "from": [
+    "tap_3 hồi 1 + bảng cầu ⑤"
+   ]
+  },
+  {
+   "new": "ep06",
+   "title": "Cú tráo tên Bạch Hổ – Dã Viên (và cầu Kim Long)",
+   "from": [
+    "tap_3 hồi 3 + bảng cầu ③④"
+   ]
+  },
+  {
+   "new": "ep07",
+   "title": "Cây cầu “kiêm nghề” chặn nước mặn",
+   "from": [
+    "tap_3 hồi 4 + bảng cầu ⑧"
+   ]
+  },
+  {
+   "new": "ep08",
+   "title": "Cầu Nguyễn Hoàng 2025 & cầu vượt cửa biển Thuận An 2026",
+   "from": [
+    "tap_3 hồi 5 + bảng mở rộng"
+   ]
+  },
+  {
+   "new": "ep09",
+   "title": "Chùa Thiên Mụ có trước 1601 — sao lại gọi Linh Mụ?",
+   "from": [
+    "tap_4 hồi 1"
+   ]
+  },
+  {
+   "new": "ep10",
+   "title": "Tháp Phước Duyên 7 tầng & ngôi đình biến mất năm 1904",
+   "from": [
+    "tap_4 hồi 2"
+   ]
+  },
+  {
+   "new": "ep11",
+   "title": "Hai Bảo vật Quốc gia & chiếc xe xanh DBA 599",
+   "from": [
+    "tap_4 hồi 3–4"
+   ]
+  },
+  {
+   "new": "ep12",
+   "title": "“Lời nguyền chia tay” chùa Thiên Mụ có thật không?",
+   "from": [
+    "tap_4 hồi 5 + chốt 108 tiếng chuông"
+   ]
+  },
+  {
+   "new": "bonus_dau_thau_eiffel",
+   "title": "Có chắc cầu Trường Tiền do hãng Eiffel xây từ đầu?",
+   "from": [
+    "tap_1 toàn bộ (bản dài giữ nguyên, cắt micro 55–65 s)"
+   ]
+  }
+ ],
+ "kept_in_place": [
+  "k_ch_b_n_t_p_1..4_*.md (kịch bản gốc)",
+  "t_ng_h_p_*.md",
+  "video/public/assets/** + sources.json (ảnh tư liệu hợp lệ)",
+  "shared/audio/** (thư viện SFX/BGM)",
+  "shared/mascot/*.png (6 tư thế)",
+  "episodes/bonus_dau_thau_eiffel/* (dữ liệu tap_1)"
+ ],
+ "archived": [
+  "renders/ep01..04 + renders/shared (PNG cũ)",
+  "audio/tap-1-master.mp3",
+  "episodes/tap_1/out + stems",
+  "out/ (preview cũ)",
+  "audit/* trước micro (audit_prev/)"
+ ],
+ "per_episode_folder": [
+  "script.md",
+  "pinned_comment.md",
+  "vo.json",
+  "beats_spec.json",
+  "beats.json",
+  "beat_sheet.md",
+  "asset_plan.json",
+  "audio_cue_sheet.json",
+  "scenes/cover.png + scene_NN.png",
+  "out/<ep>_vo.wav, <ep>.srt, vo_timing.json, <ep>_master.wav, audio_qa_report.json, regen_state.json, <ep>_preview.mp4"
+ ]
+}

@@ -1,0 +1,515 @@
+{
+ "episode": "tap_1",
+ "title": "Có chắc cầu Trường Tiền do hãng Eiffel xây từ đầu?",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "total_duration_s": 186.6,
+ "total_frames": 5598,
+ "events": [
+  {
+   "id": "ep1_open_amb_start",
+   "scene": "hook",
+   "time_s": 0.0,
+   "frame": 0,
+   "x": 540,
+   "type": "ambience_start",
+   "note": "Khởi tạo không khí sông Hương + phòng lưu trữ"
+  },
+  {
+   "id": "ep1_tick_1896",
+   "scene": "hook",
+   "time_s": 0.1,
+   "frame": 3,
+   "x": 150,
+   "type": "timeline_tick",
+   "note": "Mốc timeline 1896"
+  },
+  {
+   "id": "ep1_tick_1897",
+   "scene": "hook",
+   "time_s": 0.25,
+   "frame": 8,
+   "x": 305,
+   "type": "timeline_tick",
+   "note": "Mốc timeline 1897"
+  },
+  {
+   "id": "ep1_tick_1900",
+   "scene": "hook",
+   "time_s": 0.4,
+   "frame": 12,
+   "x": 460,
+   "type": "timeline_tick",
+   "note": "Mốc timeline 1900"
+  },
+  {
+   "id": "ep1_tick_1937",
+   "scene": "hook",
+   "time_s": 0.55,
+   "frame": 16,
+   "x": 615,
+   "type": "timeline_tick",
+   "note": "Mốc timeline 1937"
+  },
+  {
+   "id": "ep1_tick_1953",
+   "scene": "hook",
+   "time_s": 0.7,
+   "frame": 21,
+   "x": 770,
+   "type": "timeline_tick",
+   "note": "Mốc timeline 1953"
+  },
+  {
+   "id": "ep1_chime_2026",
+   "scene": "hook",
+   "time_s": 0.85,
+   "frame": 26,
+   "x": 925,
+   "type": "timeline_active",
+   "note": "Ô vàng active 2026 bật sáng"
+  },
+  {
+   "id": "ep1_wiki_card_slide",
+   "scene": "hook",
+   "time_s": 0.93,
+   "frame": 28,
+   "x": 540,
+   "type": "card_slide",
+   "note": "Thẻ BÀI VIẾT PHỔ THÔNG / WIKI trượt vào"
+  },
+  {
+   "id": "ep1_highlight_eiffel",
+   "scene": "hook",
+   "time_s": 4.47,
+   "frame": 134,
+   "x": 380,
+   "type": "highlighter_swipe",
+   "note": "Vệt bút vàng quét chữ 'hãng Eiffel thi công'"
+  },
+  {
+   "id": "ep1_mascot_pop",
+   "scene": "hook",
+   "time_s": 6.91,
+   "frame": 207,
+   "x": 860,
+   "type": "mascot_pop",
+   "note": "Linh vật Huế xuất hiện bên phải thẻ"
+  },
+  {
+   "id": "ep1_glass_glint",
+   "scene": "hook",
+   "time_s": 7.46,
+   "frame": 224,
+   "x": 860,
+   "type": "glass_glint",
+   "note": "Ánh kính lúp lóe sáng"
+  },
+  {
+   "id": "ep1_trat_lat_slam",
+   "scene": "hook",
+   "time_s": 9.13,
+   "frame": 274,
+   "x": 540,
+   "type": "hero_stamp_slam",
+   "note": "Dấu mộc đỏ TRẬT LẤT! đập xuống cầu 3D (0.74 * 9.90s)"
+  },
+  {
+   "id": "ep1_hook_to_act1_flip",
+   "scene": "hook",
+   "time_s": 9.65,
+   "frame": 290,
+   "x": 540,
+   "type": "folder_flip",
+   "note": "Lật hồ sơ sang Hồi 1"
+  },
+  {
+   "id": "ep1_act1_scroll_open",
+   "scene": "act1",
+   "time_s": 10.75,
+   "frame": 322,
+   "x": 540,
+   "type": "scroll_open",
+   "note": "Cuộn chỉ dụ 9/1896 vua Thành Thái mở ngang"
+  },
+  {
+   "id": "ep1_act1_river_widen",
+   "scene": "act1",
+   "time_s": 13.62,
+   "frame": 409,
+   "x": 540,
+   "type": "soft_riser",
+   "note": "Thanh sông Hương kéo giãn rộng"
+  },
+  {
+   "id": "ep1_act1_doumer_card",
+   "scene": "act1",
+   "time_s": 23.27,
+   "frame": 698,
+   "x": 540,
+   "type": "card_slide",
+   "note": "Thẻ Paul Doumer 03/1897 mở rộng bản thiết kế"
+  },
+  {
+   "id": "ep1_act1_bid_1",
+   "scene": "act1",
+   "time_s": 29.99,
+   "frame": 900,
+   "x": 540,
+   "type": "dossier_tap",
+   "note": "Hồ sơ 01 sáng lên"
+  },
+  {
+   "id": "ep1_act1_bid_2",
+   "scene": "act1",
+   "time_s": 30.31,
+   "frame": 909,
+   "x": 540,
+   "type": "dossier_tap",
+   "note": "Hồ sơ 02 sáng lên"
+  },
+  {
+   "id": "ep1_act1_bid_3",
+   "scene": "act1",
+   "time_s": 30.63,
+   "frame": 919,
+   "x": 540,
+   "type": "dossier_tap",
+   "note": "Hồ sơ 03 sáng lên"
+  },
+  {
+   "id": "ep1_act1_bid_4",
+   "scene": "act1",
+   "time_s": 30.95,
+   "frame": 928,
+   "x": 540,
+   "type": "dossier_tap",
+   "note": "Hồ sơ 04 sáng lên"
+  },
+  {
+   "id": "ep1_act1_mascot_point",
+   "scene": "act1",
+   "time_s": 31.15,
+   "frame": 934,
+   "x": 850,
+   "type": "mascot_pop",
+   "note": "Linh vật chỉ sang bản vẽ mở rộng"
+  },
+  {
+   "id": "ep1_act1_bid_5",
+   "scene": "act1",
+   "time_s": 31.27,
+   "frame": 938,
+   "x": 540,
+   "type": "dossier_tap",
+   "note": "Hồ sơ 05 sáng lên"
+  },
+  {
+   "id": "ep1_act1_to_act2_flip",
+   "scene": "act1",
+   "time_s": 32.85,
+   "frame": 986,
+   "x": 540,
+   "type": "folder_flip",
+   "note": "Chuyển cảnh sang Hồi 2"
+  },
+  {
+   "id": "ep1_act2_winner_stamp",
+   "scene": "act2",
+   "time_s": 37.21,
+   "frame": 1116,
+   "x": 820,
+   "type": "winner_stamp",
+   "note": "Mộc xanh TRÚNG THẦU & chuông báo (0.08 * 31.27s)"
+  },
+  {
+   "id": "ep1_act2_schneider_card",
+   "scene": "act2",
+   "time_s": 41.45,
+   "frame": 1244,
+   "x": 290,
+   "type": "card_slide",
+   "note": "Thẻ Schneider & Cie bên trái"
+  },
+  {
+   "id": "ep1_act2_letellier_card",
+   "scene": "act2",
+   "time_s": 49.66,
+   "frame": 1490,
+   "x": 790,
+   "type": "card_slide",
+   "note": "Thẻ Letellier bên phải"
+  },
+  {
+   "id": "ep1_act2_ruler_6m",
+   "scene": "act2",
+   "time_s": 61.68,
+   "frame": 1850,
+   "x": 540,
+   "type": "ruler_zip",
+   "note": "Đo kích thước cầu Thành Thái rộng 6 m"
+  },
+  {
+   "id": "ep1_act2_to_act3_flip",
+   "scene": "act2",
+   "time_s": 64.1,
+   "frame": 1923,
+   "x": 540,
+   "type": "folder_flip",
+   "note": "Chuyển cảnh sang Hồi 3"
+  },
+  {
+   "id": "ep1_act3_resign_door",
+   "scene": "act3",
+   "time_s": 67.64,
+   "frame": 2029,
+   "x": 540,
+   "type": "door_clack",
+   "note": "1893 Gustave Eiffel từ chức khỏi hội đồng"
+  },
+  {
+   "id": "ep1_act3_loai_stamp",
+   "scene": "act3",
+   "time_s": 77.97,
+   "frame": 2339,
+   "x": 300,
+   "type": "hero_reject_slam",
+   "note": "Mộc đỏ LOẠI đóng lên hồ sơ SCLP (0.42 * 29.13s)"
+  },
+  {
+   "id": "ep1_act3_cau_mong_chinh_chu",
+   "scene": "act3",
+   "time_s": 84.95,
+   "frame": 2548,
+   "x": 780,
+   "type": "timeline_active",
+   "note": "Mộc xanh CHÍNH CHỦ cho Cầu Mống 1882"
+  },
+  {
+   "id": "ep1_act3_viral_trap_flip",
+   "scene": "act3",
+   "time_s": 88.63,
+   "frame": 2659,
+   "x": 540,
+   "type": "phone_flip_pop",
+   "note": "Lật bẫy bản vẽ trên mạng là bản rớt thầu SCLP"
+  },
+  {
+   "id": "ep1_act3_mascot_surprised",
+   "scene": "act3",
+   "time_s": 91.25,
+   "frame": 2738,
+   "x": 860,
+   "type": "mascot_pop",
+   "note": "Linh vật ngạc nhiên bên phải"
+  },
+  {
+   "id": "ep1_act3_to_act4_flip",
+   "scene": "act3",
+   "time_s": 93.2,
+   "frame": 2796,
+   "x": 540,
+   "type": "folder_flip",
+   "note": "Chuyển cảnh sang Hồi 4"
+  },
+  {
+   "id": "ep1_act4_storm_1904",
+   "scene": "act4",
+   "time_s": 95.4,
+   "frame": 2862,
+   "x": 220,
+   "type": "storm_rumble",
+   "note": "Bão năm Thìn 1904 đánh trôi 4 vày"
+  },
+  {
+   "id": "ep1_act4_1923_tick",
+   "scene": "act4",
+   "time_s": 101.27,
+   "frame": 3038,
+   "type": "timeline_tick",
+   "note": "Mốc 1923 Gustave Eiffel mất"
+  },
+  {
+   "id": "ep1_act4_1937_saee",
+   "scene": "act4",
+   "time_s": 103.93,
+   "frame": 3118,
+   "x": 860,
+   "type": "timeline_active",
+   "note": "Mốc 1937 SCLP lấy lại tên SAEE"
+  },
+  {
+   "id": "ep1_act4_rivet_1",
+   "scene": "act4",
+   "time_s": 119.68,
+   "frame": 3590,
+   "x": 420,
+   "type": "rivet_hammer",
+   "note": "Thợ rèn Hiền Lương & Trường Bá công thi công"
+  },
+  {
+   "id": "ep1_act4_rivet_2",
+   "scene": "act4",
+   "time_s": 120.33,
+   "frame": 3610,
+   "x": 560,
+   "type": "rivet_hammer",
+   "note": "Nhịp búa đinh tán 2"
+  },
+  {
+   "id": "ep1_act4_rivet_3",
+   "scene": "act4",
+   "time_s": 120.98,
+   "frame": 3629,
+   "x": 680,
+   "type": "rivet_hammer",
+   "note": "Nhịp búa đinh tán 3"
+  },
+  {
+   "id": "ep1_act4_cross_riser",
+   "scene": "act4",
+   "time_s": 125.24,
+   "frame": 3757,
+   "x": 540,
+   "type": "soft_riser",
+   "note": "Bắt đầu biến hình mặt cắt ngang 1900 → 1939"
+  },
+  {
+   "id": "ep1_act4_cross_whoosh",
+   "scene": "act4",
+   "time_s": 132.27,
+   "frame": 3968,
+   "x": 540,
+   "type": "cross_section_whoosh",
+   "note": "Bung hai hành lang đi bộ 1,95 m ra ngoài vòm"
+  },
+  {
+   "id": "ep1_act4_cross_chime",
+   "scene": "act4",
+   "time_s": 137.93,
+   "frame": 4138,
+   "x": 540,
+   "type": "timeline_active",
+   "note": "Chốt 10 bao lơn tại 5 trụ cầu"
+  },
+  {
+   "id": "ep1_act4_paint_silver_1",
+   "scene": "act4",
+   "time_s": 140.73,
+   "frame": 4222,
+   "x": 420,
+   "type": "paintbrush_swish",
+   "note": "Quét lớp sơn nhũ bạc 1939 lên cầu 3D"
+  },
+  {
+   "id": "ep1_act4_paint_silver_2",
+   "scene": "act4",
+   "time_s": 141.88,
+   "frame": 4256,
+   "x": 660,
+   "type": "paintbrush_swish",
+   "note": "Quét lớp sơn nhũ bạc lượt 2"
+  },
+  {
+   "id": "ep1_act4_to_act5_flip",
+   "scene": "act4",
+   "time_s": 144.8,
+   "frame": 4344,
+   "x": 540,
+   "type": "folder_flip",
+   "note": "Chuyển cảnh sang Hồi 5"
+  },
+  {
+   "id": "ep1_act5_1946_boom",
+   "scene": "act5",
+   "time_s": 147.96,
+   "frame": 4439,
+   "x": 300,
+   "type": "distant_boom",
+   "note": "Đêm tháng 12/1946 đánh sập bờ bắc"
+  },
+  {
+   "id": "ep1_act5_1953_restore",
+   "scene": "act5",
+   "time_s": 149.88,
+   "frame": 4496,
+   "x": 540,
+   "type": "timeline_active",
+   "note": "1953–1954 SAEE tái thiết nhịp bờ bắc"
+  },
+  {
+   "id": "ep1_act5_2023_unroll",
+   "scene": "act5",
+   "time_s": 162.48,
+   "frame": 4874,
+   "x": 540,
+   "type": "blueprint_unroll",
+   "note": "Cuộn bản vẽ 10 m hồi hương tặng Huế (12/2023)"
+  },
+  {
+   "id": "ep1_act5_2026_paint",
+   "scene": "act5",
+   "time_s": 169.13,
+   "frame": 5074,
+   "x": 540,
+   "type": "paintbrush_swish",
+   "note": "Sơn trả màu nhũ bạc năm 2026"
+  },
+  {
+   "id": "ep1_act5_2026_glint",
+   "scene": "act5",
+   "time_s": 170.53,
+   "frame": 5116,
+   "x": 540,
+   "type": "glass_glint",
+   "note": "Ánh nhũ bạc hoàn thiện dưới nắng sông Hương"
+  },
+  {
+   "id": "ep1_act5_to_outro_flip",
+   "scene": "act5",
+   "time_s": 171.35,
+   "frame": 5140,
+   "x": 540,
+   "type": "folder_flip",
+   "note": "Chuyển sang đoạn Chốt"
+  },
+  {
+   "id": "ep1_outro_cards",
+   "scene": "outro",
+   "time_s": 172.18,
+   "frame": 5165,
+   "x": 540,
+   "type": "card_slide",
+   "note": "2 thẻ tổng kết Khai sinh vs Nâng cấp"
+  },
+  {
+   "id": "ep1_outro_mascot_shrug",
+   "scene": "outro",
+   "time_s": 176.62,
+   "frame": 5299,
+   "x": 240,
+   "type": "mascot_pop",
+   "note": "Linh vật nhún vai hỏi khán giả"
+  },
+  {
+   "id": "ep1_outro_ep2_pop",
+   "scene": "outro",
+   "time_s": 180.72,
+   "frame": 5422,
+   "x": 680,
+   "type": "outro_pop",
+   "note": "Hiện thẻ mồi Tập 2: Trường Tiền hay Tràng Tiền"
+  },
+  {
+   "id": "ep1_outro_tail",
+   "scene": "outro",
+   "time_s": 185.6,
+   "frame": 5568,
+   "x": 540,
+   "type": "pause_drop_tail",
+   "note": "Hạ màn kết ấm"
+  }
+ ],
+ "_timing_source": "SFX times follow the VO beat sheet (beats.json + sfx_beat_map.json, scripts/retime_cues_from_beats.py)"
+}

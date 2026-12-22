@@ -1,0 +1,27 @@
+# Kịch bản đọc Voiceover cho Viet-TTS — Tập 1: Cầu Trường Tiền & Hãng Eiffel
+# Hướng dẫn:
+# - Đã phiên âm tên tiếng Pháp và tách dấu thập phân ("phẩy") để viet-tts đọc tự nhiên, không bị vấp.
+# - Bạn có thể sinh 1 file dài (`video/public/audio/tap-1-voiceover.mp3`) hoặc tách từng hồi.
+# - Khi có file audio, cập nhật prop `voiceoverSrc: "audio/tap-1-voiceover.mp3"` trong Remotion Studio.
+
+[00:00–00:13] MỞ ĐẦU (HOOK)
+Ngay cả trong năm 2026, nhiều bài báo lớn, sách từ điển lẫn Uy-ki-pê-đi-a vẫn ghi: cầu Trường Tiền do hãng Ép-phen xây dựng. Thật sự, có phải vậy không? Mở hồ sơ lưu trữ Pháp ra thì câu trả lời là: trật lất!
+
+[00:13–00:40] HỒI 1: CUỘC ĐẤU THẦU 1897
+Câu chuyện bắt đầu từ tháng 9 âm lịch năm 1896, khi vua Thành Thái ban chỉ dụ xây cầu sắt thay bến đò Trường Tiền, với lời mở đầu rằng: Chính trị nhân đức không gì quan trọng bằng gia ơn cho dân. Ban đầu triều đình tính làm cầu hẹp, tốn chừng 190 nghìn đồng. Nhưng tháng 3 năm 1897, Toàn quyền Pháp Pôn Đu-me tới Huế, bàn lại hướng làm cầu rộng hơn, rồi mở đấu thầu giữa các hãng Pháp. Tháng 10 năm đó, một ủy ban có cả đại thần Nguyễn Thân ngồi ghế phó chủ tịch họp xét năm hồ sơ, và đây là cú lật đầu tiên.
+
+[00:40–01:12] HỒI 2: CHA ĐẺ THẬT SỰ LÀ AI?
+Công báo Đông Dương ghi rõ: ngày 5 tháng 11 năm 1897, dự án trúng thầu là liên danh Sơ-nê-đe và Lơ-tê-li-ê, kinh phí duyệt hơn 723 nghìn phờ-răng. Nghe tên lạ chứ thực ra toàn ông lớn: Sơ-nê-đe chính là hãng làm cầu A-lếch-xăng đệ tam ở Pa-ri, xây 28 cây cầu ở Việt Nam cuối thế kỷ 19, và chính là tiền thân của tập đoàn Sơ-nê-đe Ê-lếch-trích ngày nay! Còn Lơ-tê-li-ê từng làm kênh đào Pa-na-ma và hệ thống nước Yên Phụ ở Hà Nội. Cầu khởi công theo hồ sơ Pôn Đu-me từ tháng 5 năm 1899, khánh thành cuối năm 1900, tên gốc là cầu Thành Thái. Lúc mới đẻ ra, nó khá hẹp: 6 nhịp thép, mỗi nhịp dài hơn 66 mét, nhưng lòng xe với hai lề cộng lại chỉ đúng 6 mét.
+
+[01:12–01:43] HỒI 3: VÌ SAO ÉP-PHEN RỚT THẦU & CÚ LỪA TRÊN MẠNG
+Vậy còn hãng Ép-phen ở đâu lúc đó? Sau bê bối tài chính vụ kênh đào Pa-na-ma, năm 1893 ông Guy-xtav Ép-phen phải từ chức khỏi hội đồng quản trị, rút về làm khoa học trên tháp Ép-phen. Công ty cũ đổi tên thành Lơ-va-loa Pe-rê, viết tắt là ét-xê-lơ-pê. Họ có nộp bài dự thầu cầu Trường Tiền, nhưng rớt đài, chỉ nhận 2 nghìn phờ-răng tiền thưởng an ủi để giữ bản vẽ! Ở Việt Nam, cây cầu hiếm hoi thực sự cùng cha với tháp Ép-phen là cầu Mống ở Sài Gòn năm 1882. Oái oăm ở chỗ: theo Tiến sĩ Trần Đình Hằng, nhiều bản vẽ cổ hay lan truyền trên mạng khiến ai cũng tưởng là bản gốc 1897, thực ra lại chính là bản trượt thầu của ét-xê-lơ-pê!
+
+[01:43–02:26] HỒI 4: CÚ LỘI NGƯỢC DÒNG 1937–1939
+Đợi suốt gần 40 năm, bước ngoặt mới tới. Năm 1904 bão năm Thìn đánh trôi 4 vày cầu, hãng Đê-đê ê Pi-lê, cũng từng trượt thầu năm 1897, nhảy vào vá lại. Năm 1923, Guy-xtav Ép-phen qua đời. Hơn 13 năm sau, tới năm 1937, công ty ét-xê-lơ-pê lấy lại tên cũ: Ăng-xiêng Ê-ta-blít-sơ-măng Ép-phen, gọi tắt là ét-a-ơ-ơ. Lúc này cầu cũ, vốn đã đổi tên thành cầu Clê-măng-xô, bị đắp thêm hai lớp xi măng cốt sắt nên nặng nề, gỉ sét. Chính quyền mời ét-a-ơ-ơ mở văn phòng ngay đường Ngô Quyền ngày nay, giao kỹ sư Mác-tanh Ăng-đờ-rê cùng lính thợ, thợ cơ khí Trường Bá công Huế và thợ rèn làng Hiền Lương đại trùng tu suốt 29 tháng, từ 1937 đến 1939. Nhìn mặt cắt là thấy ngay công lao của họ: đặt cầu tạm cho dân đi, dọn sạch lòng giữa 5 phẩy 6 mét cho xe, đúc gờ chắn 0 phẩy 3 mét mỗi bên, rồi bung hẳn hai hành lang đi bộ rộng 1 phẩy 95 mét ra ngoài vòm thép. Ở 5 trụ cầu họ nới rộng thêm 0 phẩy 6 mét mỗi bên làm 10 bao lơn ngắm cảnh, nắn đều độ cong cả 6 nhịp, rồi phủ hai lớp sơn nhũ bạc lên phía trên, tốn hơn sáu phần mười tiền xây cầu mới!
+
+[02:26–02:48] HỒI 5: TÁI THIẾT 1953, HỒ SƠ HỒI HƯƠNG & 2026
+Chưa hết đâu! Đêm tháng 12 năm 1946, cầu bị đặt mìn đánh sập phía bờ bắc; đến giai đoạn 1953 đến 1954, hậu duệ hãng Ép-phen lại quay về Huế tái thiết lần hai cùng nhiều thợ Việt Nam. Tháng 12 năm 2023, bà Trương Thị Thanh Hương, người gốc làng rèn Hiền Lương, đã đấu giá mua trọn bộ hồ sơ của cả hai lần đại tu đó, có những bản vẽ dài tận 10 mét, đưa về tặng Huế. Còn ngoài đời ngay năm 2026 này, sau hơn 30 năm khoác màu ghi xám, cầu Trường Tiền vừa được sơn trả lại đúng màu nhũ bạc năm 1939!
+
+[02:48–03:00] CHỐT & MỒI TẬP 2
+Vậy là gọn ghẽ: Sơ-nê-đe và Lơ-tê-li-ê khai sinh; hậu duệ Ép-phen thay áo nên dáng; còn thợ Huế đổ mồ hôi dựng lại. Trước giờ bạn thuộc phe tưởng Ép-phen xây từ đầu, hay đã biết tên Sơ-nê-đe? Tập sau mình kể tiếp 3 lần gãy sập, và tấm biển gắn nhầm tên Tràng Tiền năm 1995 tới tận năm 2026 vẫn chưa gỡ!
+

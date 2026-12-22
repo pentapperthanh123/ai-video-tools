@@ -1,0 +1,53 @@
+{
+  "updated_at": "2026-12-18T06:01:16.605Z",
+  "scenes": {
+    "ep01-cover": {
+      "ep": "ep01",
+      "scene": "cover",
+      "file": "episodes/ep01/scenes/cover.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:01:05.985Z"
+    },
+    "ep01-s01-hook": {
+      "ep": "ep01",
+      "scene": "s01-hook",
+      "file": "episodes/ep01/scenes/scene_01.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:01:08.290Z"
+    },
+    "ep01-s02-dem-nhip": {
+      "ep": "ep01",
+      "scene": "s02-dem-nhip",
+      "file": "episodes/ep01/scenes/scene_02.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:01:10.532Z"
+    },
+    "ep01-s03-12-vay": {
+      "ep": "ep01",
+      "scene": "s03-12-vay",
+      "file": "episodes/ep01/scenes/scene_03.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:01:12.454Z"
+    },
+    "ep01-s04-dao-chu": {
+      "ep": "ep01",
+      "scene": "s04-dao-chu",
+      "file": "episodes/ep01/scenes/scene_04.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:01:14.588Z"
+    },
+    "ep01-s05-xi-moong": {
+      "ep": "ep01",
+      "scene": "s05-xi-moong",
+      "file": "episodes/ep01/scenes/scene_05.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:01:16.605Z"
+    }
+  }
+}

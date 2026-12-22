@@ -1,0 +1,44 @@
+{
+  "video_path": "F:/huecuatui/projects/_smoke_test/episodes/smoke01/out/smoke01_final_candidate_square_1x1.mp4",
+  "video_mtime": 1797610087.6978304,
+  "profile": "square_1x1",
+  "format": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": 5.013,
+    "size_mb": 1.81,
+    "overall_bitrate_kbps": 3020.5
+  },
+  "video_stream": {
+    "codec": "h264",
+    "width": 1080,
+    "height": 1080,
+    "r_fps": 30.0,
+    "avg_fps": 30.0,
+    "is_vfr": false,
+    "bitrate_kbps": 2825.9
+  },
+  "audio_stream": {
+    "codec": "aac",
+    "channels": 2,
+    "sample_rate_hz": 48000,
+    "bitrate_kbps": 189.4,
+    "integrated_lufs": -14.2,
+    "lra_lu": 0.4,
+    "true_peak_dbtp": -5.3
+  },
+  "detectors": {
+    "decode_errors": [],
+    "black_segments": [],
+    "freeze_segments": [],
+    "silence_segments": [],
+    "uniform_blank_frames": []
+  },
+  "sources_audio_records": 4,
+  "extracted_frames_count": 8,
+  "artifacts": {
+    "contact_sheet": "F:/huecuatui/projects/_smoke_test/audit/video_qa/smoke01_final_candidate_square_1x1/contact_sheet_frames.png",
+    "safe_zone_overlay": "F:/huecuatui/projects/_smoke_test/audit/video_qa/smoke01_final_candidate_square_1x1/safe_zone_overlay.png",
+    "frames_dir": "F:/huecuatui/projects/_smoke_test/audit/video_qa/smoke01_final_candidate_square_1x1/frames"
+  },
+  "technical_defects": []
+}

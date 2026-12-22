@@ -1,0 +1,252 @@
+[
+ {
+  "key": "s1_walk",
+  "scene": "ep03-s01-hook",
+  "phrase": "Đi bộ qua cầu",
+  "what": "Mặt đứng cầu + tag LỐI ĐI BỘ",
+  "t": 0.28,
+  "frame": 8,
+  "cue": "Đi bộ qua cầu Trường Tiền là đang",
+  "t_rel": 0.28
+ },
+ {
+  "key": "s1_out",
+  "scene": "ep03-s01-hook",
+  "phrase": "ngoài vòm thép",
+  "what": "Phóng to hành lang treo ngoài vòm thép + mũi tên",
+  "t": 1.96,
+  "frame": 59,
+  "cue": "là đang đi ngoài vòm thép đấy nhé. Vì sao",
+  "t_rel": 1.96
+ },
+ {
+  "key": "s1_q",
+  "scene": "ep03-s01-hook",
+  "phrase": "Vì sao lối đi bộ",
+  "what": "Linh vật nhún vai + bong bóng thoại",
+  "t": 3.61,
+  "frame": 108,
+  "cue": "thép đấy nhé. Vì sao lối đi bộ không nằm trong lòng",
+  "t_rel": 3.61
+ },
+ {
+  "key": "s1_inside",
+  "scene": "ep03-s01-hook",
+  "phrase": "trong lòng cầu",
+  "what": "Mộc NGOÀI VÒM? đập xuống",
+  "t": 4.91,
+  "frame": 147,
+  "cue": "bộ không nằm trong lòng cầu?",
+  "t_rel": 4.91
+ },
+ {
+  "key": "s2_year",
+  "scene": "ep03-s02-thiet-ke-1900",
+  "phrase": "năm 1900",
+  "what": "Thẻ THIẾT KẾ 1900",
+  "t": 6.98,
+  "frame": 209,
+  "cue": "Thiết kế năm 1900, mặt cầu chỉ rộng",
+  "t_rel": 0.69
+ },
+ {
+  "key": "s2_6m",
+  "scene": "ep03-s02-thiet-ke-1900",
+  "phrase": "rộng sáu mét",
+  "what": "Mặt cắt 1900 + thước 6 m (trong vòm)",
+  "t": 8.42,
+  "frame": 253,
+  "cue": "mặt cầu chỉ rộng sáu mét. Lòng xe bốn phẩy",
+  "t_rel": 2.13
+ },
+ {
+  "key": "s2_45",
+  "scene": "ep03-s02-thiet-ke-1900",
+  "phrase": "bốn phẩy năm mét",
+  "what": "Thẻ LÒNG XE 4,5 m",
+  "t": 9.86,
+  "frame": 296,
+  "cue": "mét. Lòng xe bốn phẩy năm mét, hai lề đi bộ",
+  "t_rel": 3.57
+ },
+ {
+  "key": "s2_075",
+  "scene": "ep03-s02-thiet-ke-1900",
+  "phrase": "hai lề đi bộ",
+  "what": "2 lề 0,75 m tô sáng + linh vật kính lúp",
+  "t": 11.06,
+  "frame": 332,
+  "cue": "phẩy năm mét, hai lề đi bộ nhỏ xíu chen hai",
+  "t_rel": 4.77
+ },
+ {
+  "key": "s2_in",
+  "scene": "ep03-s02-thiet-ke-1900",
+  "phrase": "nằm gọn trong vòm",
+  "what": "Tag CHEN TRONG VÒM",
+  "t": 13.22,
+  "frame": 397,
+  "cue": "chen hai bên, nằm gọn trong vòm.",
+  "t_rel": 6.93
+ },
+ {
+  "key": "s3_3739",
+  "scene": "ep03-s03-dua-ra-ngoai",
+  "phrase": "1937 đến 1939",
+  "what": "Thẻ ĐẠI TU 1937–1939",
+  "t": 15.37,
+  "frame": 461,
+  "cue": "Đợt làm lại 1937 đến 1939, kéo dài hai mươi",
+  "t_rel": 0.76
+ },
+ {
+  "key": "s3_29m",
+  "scene": "ep03-s03-dua-ra-ngoai",
+  "phrase": "hai mươi chín tháng",
+  "what": "Dòng 29 tháng",
+  "t": 18.41,
+  "frame": 552,
+  "cue": "1939, kéo dài hai mươi chín tháng, hai lối đi bộ",
+  "t_rel": 3.8
+ },
+ {
+  "key": "s3_out",
+  "scene": "ep03-s03-dua-ra-ngoai",
+  "phrase": "dời hẳn ra ngoài",
+  "what": "Mặt cắt 1939 + mũi tên dời 2 hành lang ra ngoài",
+  "t": 20.03,
+  "frame": 601,
+  "cue": "đi bộ được dời hẳn ra ngoài vòm, mỗi lối rộng",
+  "t_rel": 5.42
+ },
+ {
+  "key": "s3_195",
+  "scene": "ep03-s03-dua-ra-ngoai",
+  "phrase": "một phẩy chín lăm mét",
+  "what": "Thẻ BUNG NGOÀI VÒM · 1,95 m × 2 + linh vật chỉ tay",
+  "t": 21.65,
+  "frame": 650,
+  "cue": "mỗi lối rộng một phẩy chín lăm mét.",
+  "t_rel": 7.04
+ },
+ {
+  "key": "s4_mid",
+  "scene": "ep03-s04-long-xe",
+  "phrase": "trong vòm thành",
+  "what": "Tô sáng phần giữa trong vòm trên mặt cắt 1939",
+  "t": 23.95,
+  "frame": 718,
+  "cue": "Phần giữa trong vòm thành lòng xe, rộng ra",
+  "t_rel": 0.65
+ },
+ {
+  "key": "s4_56",
+  "scene": "ep03-s04-long-xe",
+  "phrase": "năm phẩy sáu mét",
+  "what": "HERO: mộc LÒNG XE 5,6 m! đập xuống",
+  "t": 25.52,
+  "frame": 766,
+  "cue": "xe, rộng ra năm phẩy sáu mét. Thế là người đi",
+  "t_rel": 2.22
+ },
+ {
+  "key": "s4_people",
+  "scene": "ep03-s04-long-xe",
+  "phrase": "người đi ngoài",
+  "what": "Tag NGƯỜI ĐI NGOÀI (1,95 m)",
+  "t": 27.28,
+  "frame": 818,
+  "cue": "mét. Thế là người đi ngoài, xe chạy trong.",
+  "t_rel": 3.98
+ },
+ {
+  "key": "s4_car",
+  "scene": "ep03-s04-long-xe",
+  "phrase": "xe chạy trong",
+  "what": "Tag XE CHẠY TRONG (5,6 m)",
+  "t": 28.08,
+  "frame": 842,
+  "cue": "người đi ngoài, xe chạy trong.",
+  "t_rel": 4.78
+ },
+ {
+  "key": "s5_10",
+  "scene": "ep03-s05-bao-lon",
+  "phrase": "mười bao lơn",
+  "what": "Sơ đồ bao lơn nửa lục giác + nhãn 10 BAO LƠN",
+  "t": 30.84,
+  "frame": 925,
+  "cue": "còn gắn thêm mười bao lơn. Năm 1995, bao lơn",
+  "t_rel": 1.23
+ },
+ {
+  "key": "s5_cut",
+  "scene": "ep03-s05-bao-lon",
+  "phrase": "Năm 1995",
+  "what": "Thẻ 1995: CẮT BỎ + mặt cắt 1995",
+  "t": 32.18,
+  "frame": 965,
+  "cue": "mười bao lơn. Năm 1995, bao lơn bị cắt",
+  "t_rel": 2.57
+ },
+ {
+  "key": "s5_2017",
+  "scene": "ep03-s05-bao-lon",
+  "phrase": "tháng tám năm 2017",
+  "what": "Thẻ 8/2017: PHỤC HỒI",
+  "t": 35.92,
+  "frame": 1078,
+  "cue": "cắt bỏ. Từ tháng tám năm 2017 mới bắt đầu làm",
+  "t_rel": 6.31
+ },
+ {
+  "key": "s5_hex",
+  "scene": "ep03-s05-bao-lon",
+  "phrase": "nửa lục giác",
+  "what": "Tô sáng mặt bằng nửa lục giác + 1,25 m",
+  "t": 38.54,
+  "frame": 1156,
+  "cue": "làm lại, hình nửa lục giác, rộng một phẩy hai",
+  "t_rel": 8.93
+ },
+ {
+  "key": "s5_baodai",
+  "scene": "ep03-s05-bao-lon",
+  "phrase": "thời Bảo Đại",
+  "what": "Tag HOA VĂN THỜI BẢO ĐẠI + linh vật kính lúp",
+  "t": 40.97,
+  "frame": 1229,
+  "cue": "theo hoa văn thời Bảo Đại.",
+  "t_rel": 11.36
+ },
+ {
+  "key": "s6_next",
+  "scene": "ep03-s06-tap-sau",
+  "phrase": "Tập sau",
+  "what": "Thẻ mồi TẬP 04 + linh vật chỉ tay",
+  "t": 42.55,
+  "frame": 1276,
+  "cue": "Tập sau: vì sao ba lần",
+  "t_rel": 0.21
+ },
+ {
+  "key": "s6_north",
+  "scene": "ep03-s06-tap-sau",
+  "phrase": "nửa bờ bắc",
+  "what": "Cầu Trường Tiền đánh dấu 4 nhịp bờ bắc + tag 3 LẦN SẬP",
+  "t": 44.6,
+  "frame": 1338,
+  "cue": "đều rơi vào nửa bờ bắc? Nhớ đón xem nhé!",
+  "t_rel": 2.26
+ },
+ {
+  "key": "s6_watch",
+  "scene": "ep03-s06-tap-sau",
+  "phrase": "Nhớ đón xem",
+  "what": "Bong bóng Hẹn tập sau!",
+  "t": 45.83,
+  "frame": 1375,
+  "cue": "nửa bờ bắc? Nhớ đón xem nhé!",
+  "t_rel": 3.49
+ }
+]

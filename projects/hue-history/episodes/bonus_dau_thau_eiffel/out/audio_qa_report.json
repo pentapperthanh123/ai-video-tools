@@ -1,0 +1,38 @@
+{
+  "episode": "bonus_dau_thau_eiffel",
+  "platform": null,
+  "project": "hue-history",
+  "profile": "long_vertical",
+  "master_file": "episodes\\bonus_dau_thau_eiffel\\out\\bonus_dau_thau_eiffel_master.wav",
+  "measurements": {
+    "integrated_lufs": -16.0,
+    "lra_lu": 2.0,
+    "true_peak_dbtp": -1.5,
+    "dead_air_spans": [],
+    "loud_sfx_collisions": [],
+    "vo_to_bgm_ratio": {
+      "active_vo_windows": 1737,
+      "avg_vo_rms_dbfs": -23.04,
+      "avg_ducked_bed_rms_dbfs": -46.5,
+      "avg_vo_to_bed_db": 23.46,
+      "min_vo_to_bed_db": 3.38
+    },
+    "clipped_samples": 0,
+    "loud_sfx_stacks_over_2": [],
+    "duration_s": 220.53,
+    "expected_duration_s": 220.53,
+    "sfx_cue_count": 73
+  },
+  "checks": {
+    "lufs_in_target_range": true,
+    "true_peak_safe": true,
+    "no_unintended_dead_air": true,
+    "no_loud_sfx_collisions": true,
+    "vo_to_bgm_ducking_ok": true,
+    "no_clipping": true,
+    "max_2_loud_sfx_stacked": true,
+    "duration_matches_video": true,
+    "micro_length_ok": true
+  },
+  "passed": true
+}

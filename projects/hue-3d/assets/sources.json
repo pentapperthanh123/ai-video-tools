@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "_doc": "Asset provenance for hue-3d. All 3D geometry and textures are procedural (code in src/three). No third-party models, no reference frames from the cartoon-3d-short skill.",
+  "assets": [
+    {
+      "id": "mascot_neutral",
+      "path": "assets/public/mascot/neutral.png",
+      "kind": "mascot",
+      "license": "series original",
+      "source": "projects/hue-history/assets/mascot (Mèo Mệ, locked design)"
+    },
+    {
+      "id": "mascot_surprised",
+      "path": "assets/public/mascot/surprised.png",
+      "kind": "mascot",
+      "license": "series original",
+      "source": "projects/hue-history/assets/mascot (Mèo Mệ, locked design)"
+    },
+    {
+      "id": "mascot_magnifying_glass",
+      "path": "assets/public/mascot/magnifying_glass.png",
+      "kind": "mascot",
+      "license": "series original",
+      "source": "projects/hue-history/assets/mascot (Mèo Mệ, locked design)"
+    },
+    {
+      "id": "mascot_pointing",
+      "path": "assets/public/mascot/pointing.png",
+      "kind": "mascot",
+      "license": "series original",
+      "source": "projects/hue-history/assets/mascot (Mèo Mệ, locked design)"
+    },
+    {
+      "id": "mascot_reading_archive",
+      "path": "assets/public/mascot/reading_archive.png",
+      "kind": "mascot",
+      "license": "series original",
+      "source": "projects/hue-history/assets/mascot (Mèo Mệ, locked design)"
+    },
+    {
+      "id": "mascot_shrug_question",
+      "path": "assets/public/mascot/shrug_question.png",
+      "kind": "mascot",
+      "license": "series original",
+      "source": "projects/hue-history/assets/mascot (Mèo Mệ, locked design)"
+    }
+  ]
+}

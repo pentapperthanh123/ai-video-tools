@@ -1,0 +1,397 @@
+[
+  {
+    "id": "ep01-cover",
+    "vo_window": "thumbnail",
+    "recipe": "cover_split_myth",
+    "elements": [
+      {
+        "name": "Tháp Eiffel (vùng sepia Paris 1889)",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared/heritage/EiffelTower",
+        "vo_terms_covered": [
+          "Eiffel",
+          "Paris 1889"
+        ]
+      },
+      {
+        "name": "Cầu Trường Tiền 6 nhịp – 12 vài, nhũ bạc, bao lơn + hành lang ngoài vòm",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared/heritage/TruongTienBridge",
+        "vo_terms_covered": [
+          "Trường Tiền",
+          "6 nhịp",
+          "12 vài"
+        ]
+      },
+      {
+        "name": "Dấu ≠ + mộc KHÔNG PHẢI GỐC!",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared/InfoProps NotEqual, Stamp",
+        "vo_terms_covered": [
+          "≠"
+        ]
+      },
+      {
+        "name": "Thẻ hồ sơ 1897 Schneider & Letellier / 1937 SAEE + mũi tên",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared/InfoProps DossierCard, DashedArrow",
+        "vo_terms_covered": [
+          "Schneider & Letellier",
+          "SAEE",
+          "1897",
+          "1937"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep01-s00-hook",
+    "vo_window": "00:00–00:13",
+    "recipe": "archive_collage",
+    "elements": [
+      {
+        "name": "3 mẩu báo/wiki/từ điển tô vàng “hãng Eiffel thi công”",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared/Icons NewsClipping, BrowserCard, OpenBook",
+        "vo_terms_covered": [
+          "2026",
+          "báo lớn",
+          "Wikipedia",
+          "từ điển"
+        ]
+      },
+      {
+        "name": "Dấu = Eiffel–cầu bị gạt + mộc TRẬT LẤT!",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "ep01/art SwipedEquals, shared Stamp",
+        "vo_terms_covered": [
+          "trật lất"
+        ]
+      },
+      {
+        "name": "Hồ sơ Pháp lưu trữ 1897 + linh vật pointing",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared DossierCard, Mascot",
+        "vo_terms_covered": [
+          "hồ sơ lưu trữ Pháp"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep01-s01-dau-thau-1897",
+    "vo_window": "00:13–00:40",
+    "recipe": "map_zoom_hue + archive_collage",
+    "elements": [
+      {
+        "name": "Bản đồ sông Hương zoom bến đò Trường Tiền",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared/heritage/HuongRiverMap",
+        "vo_terms_covered": [
+          "bến đò Trường Tiền"
+        ]
+      },
+      {
+        "name": "Cuộn chỉ dụ 9/1896 + trích dẫn + Tag 190.000đ",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared/Icons Scroll, Tag",
+        "vo_terms_covered": [
+          "9/1896",
+          "Thành Thái",
+          "190.000đ",
+          "5 thước 2 tấc"
+        ]
+      },
+      {
+        "name": "Bản thiết kế 3/1897 kéo giãn + thẻ Paul Doumer",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared/Icons Blueprint",
+        "vo_terms_covered": [
+          "3/1897",
+          "Paul Doumer",
+          "đấu thầu"
+        ]
+      },
+      {
+        "name": "Bàn gỗ 5 bìa hồ sơ + Tag 15/10/1897 + Nguyễn Thân",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared/Icons ArchiveFolder",
+        "vo_terms_covered": [
+          "15/10/1897",
+          "5 hồ sơ",
+          "Nguyễn Thân"
+        ],
+        "notes": "Hồ sơ 05: tên hãng [CẦN XÁC MINH]"
+      }
+    ]
+  },
+  {
+    "id": "ep01-s02-schneider-letellier",
+    "vo_window": "00:40–01:12",
+    "recipe": "archive_collage",
+    "elements": [
+      {
+        "name": "Trang Bulletin officiel 11/1897 (trang minh họa dựng lại) + mộc TRÚNG THẦU",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "ep01/scenes/S02 (HTML)",
+        "vo_terms_covered": [
+          "5/11/1897",
+          "NĐ 1204",
+          "723.826,50 fr",
+          "Schneider & Letellier"
+        ]
+      },
+      {
+        "name": "Cầu Alexandre III, Paris (1900)",
+        "source": "B_archival",
+        "confidence": "archival_photo",
+        "file_or_component": "assets/archive/pont_alexandre_iii_1900.jpg",
+        "vo_terms_covered": [
+          "Alexandre III"
+        ]
+      },
+      {
+        "name": "Phích cắm → Schneider Electric; tháp nước Yên Phụ + kênh Panama",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "ep01/art PlugIcon, WaterTower, CanalSketch",
+        "vo_terms_covered": [
+          "Schneider Electric",
+          "28 cây cầu",
+          "Panama",
+          "Yên Phụ"
+        ]
+      },
+      {
+        "name": "Cầu Thành Thái 1900 (ghi, không bao lơn/hành lang ngoài) + thước 66,66 m + thanh rộng 6 m",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared/heritage/TruongTienBridge",
+        "vo_terms_covered": [
+          "5/1899",
+          "cuối 1900",
+          "cầu Thành Thái",
+          "6 nhịp",
+          "66,66 m",
+          "6 m"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep01-s03-eiffel-rot-thau",
+    "vo_window": "01:12–01:43",
+    "recipe": "archive_collage",
+    "elements": [
+      {
+        "name": "Mặt tiền công ty: biển Établissements Eiffel gạch → SCLP, bóng người mũ cao bước ra",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "ep01/art EiffelOfficeFacade",
+        "vo_terms_covered": [
+          "1893",
+          "Gustave Eiffel từ chức",
+          "SCLP",
+          "Levallois-Perret"
+        ]
+      },
+      {
+        "name": "Tháp Eiffel đang xây 1888 (Durandelle)",
+        "source": "B_archival",
+        "confidence": "archival_photo",
+        "file_or_component": "assets/archive/eiffel_tower_1888_construction.jpg",
+        "vo_terms_covered": [
+          "tháp Eiffel",
+          "Panama"
+        ]
+      },
+      {
+        "name": "Bản vẽ SCLP + mộc LOẠI + túi 2.000 fr",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared Blueprint, Stamp, CoinBag",
+        "vo_terms_covered": [
+          "rớt đài",
+          "2.000 francs"
+        ]
+      },
+      {
+        "name": "Cầu Mống Sài Gòn (ảnh hiện đại) + mộc EIFFEL THẬT",
+        "source": "B_archival",
+        "confidence": "archival_photo",
+        "file_or_component": "assets/archive/cau_mong_saigon.jpg",
+        "vo_terms_covered": [
+          "cầu Mống",
+          "1882"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep01-s04-loi-nguoc-dong",
+    "vo_window": "01:43–02:26",
+    "recipe": "timeline_strip + cross_section_slider",
+    "elements": [
+      {
+        "name": "Timeline 1904 → 1919 → 1923 → 1937",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared TimelineStrip",
+        "vo_terms_covered": [
+          "1904",
+          "Daydé et Pillé",
+          "Clémenceau",
+          "1923",
+          "SAEE"
+        ]
+      },
+      {
+        "name": "Mặt cắt 1900 vs 1939 + DimChip",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared/heritage/BridgeSection",
+        "vo_terms_covered": [
+          "5,6 m",
+          "0,3 m",
+          "1,95 m",
+          "0,6 m",
+          "10 bao lơn"
+        ]
+      },
+      {
+        "name": "Mặt đứng cầu với giàn giáo, thợ, cọ nhũ bạc, cầu tạm",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared TruongTienBridge scaffold, Craftsman, PaintBrush",
+        "vo_terms_covered": [
+          "Trường Bá công",
+          "Hiền Lương",
+          "cầu tạm",
+          "nhũ bạc"
+        ]
+      },
+      {
+        "name": "Thẻ thi công 20/6/1937–29/11/1939 · 29 tháng · 14 Rheinart · Martin André",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared DossierCard",
+        "vo_terms_covered": [
+          "29 tháng",
+          "Ngô Quyền",
+          "Martin André",
+          "6/10 tiền xây cầu mới"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep01-s05-tai-thiet-2026",
+    "vo_window": "02:26–02:48",
+    "recipe": "archive_collage (3 strips)",
+    "elements": [
+      {
+        "name": "Dải 1: nổ 1946 nửa bờ Bắc → bản vẽ tái thiết 1953–1954",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared TruongTienBridge highlightSpans, ExplosionIcon, Blueprint",
+        "vo_terms_covered": [
+          "12/1946",
+          "bờ bắc",
+          "1953–1954"
+        ],
+        "notes": "Số nhịp sập 1946 ghi 2–3 theo nguồn; để Tập 2 kể"
+      },
+      {
+        "name": "Dải 2: cuộn bản vẽ dài 10 m + Bà Trương Thị Thanh Hương + VICAS Huế",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared Scroll, Tag",
+        "vo_terms_covered": [
+          "12/2023",
+          "10 mét",
+          "Trương Thị Thanh Hương",
+          "Hiền Lương"
+        ]
+      },
+      {
+        "name": "Ảnh cầu màu ghi xám 2024 (trước khi sơn lại)",
+        "source": "B_archival",
+        "confidence": "archival_photo",
+        "file_or_component": "assets/archive/truong_tien_2024_grey.jpg",
+        "vo_terms_covered": [
+          "hơn 30 năm màu ghi xám"
+        ]
+      },
+      {
+        "name": "Cầu nửa lam xám / nửa nhũ bạc + cọ sơn",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared TruongTienBridge (clip), PaintBrush",
+        "vo_terms_covered": [
+          "2026",
+          "nhũ bạc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep01-s06-chot",
+    "vo_window": "02:48–03:00",
+    "recipe": "vs_comparison_card",
+    "elements": [
+      {
+        "name": "2 thẻ KHAI SINH (Schneider & Letellier 1897–1900) / NÂNG CẤP (SAEE 1937–1939, 1953–1954) + thợ Huế nối giữa",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared DossierCard, Craftsman, DashedArrow",
+        "vo_terms_covered": [
+          "khai sinh",
+          "thay áo",
+          "thợ Huế"
+        ]
+      },
+      {
+        "name": "Cầu nhũ bạc hôm nay (đèn, bao lơn)",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared TruongTienBridge",
+        "vo_terms_covered": [
+          "Trường Tiền"
+        ]
+      },
+      {
+        "name": "Thẻ mồi Tập 2: biển TRƯỜNG TIỀN vs TRÀNG TIỀN",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "ep01/art NamePlate",
+        "vo_terms_covered": [
+          "3 lần gãy sập",
+          "Tràng Tiền",
+          "1995",
+          "2026"
+        ]
+      },
+      {
+        "name": "Linh vật shrug + câu hỏi bình luận",
+        "source": "A_vector",
+        "confidence": "illustrated_reconstruction",
+        "file_or_component": "shared Mascot",
+        "vo_terms_covered": [
+          "phe Eiffel hay Schneider"
+        ]
+      }
+    ]
+  }
+]

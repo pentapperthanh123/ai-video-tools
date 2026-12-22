@@ -1,0 +1,114 @@
+{
+  "ep": "ep02",
+  "summary": {
+    "total_scenes": 6,
+    "passed": 6,
+    "failed": 0,
+    "critical_violations": 0,
+    "overall_verdict": "PASS"
+  },
+  "scenes": [
+    {
+      "id": "ep02-cover",
+      "label": "Ảnh bìa",
+      "verdict": "PASS",
+      "bridge_width_ratio": 1.0,
+      "bridge_height_px": 383,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 7.32,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep02/scenes/cover.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep02-s01-hook",
+      "label": "S1 · Một cầu 2 tên",
+      "verdict": "PASS",
+      "bridge_width_ratio": 1.0,
+      "bridge_height_px": 383,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 7.79,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep02/scenes/scene_01.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep02-s02-xuong-duc-tien",
+      "label": "S2 · Trường đúc tiền 1775–1776",
+      "verdict": "PASS",
+      "bridge_width_ratio": 1.0,
+      "bridge_height_px": 383,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 14.63,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep02/scenes/scene_02.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep02-s03-bien-1995",
+      "label": "S3 · Biển Tràng Tiền 1995",
+      "verdict": "PASS",
+      "bridge_width_ratio": 1.0,
+      "bridge_height_px": 383,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 5.19,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep02/scenes/scene_03.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep02-s04-son-2026",
+      "label": "S4 · Sơn nhũ bạc 2026",
+      "verdict": "PASS",
+      "bridge_width_ratio": 1.0,
+      "bridge_height_px": 383,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 0.0,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep02/scenes/scene_04.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep02-s05-danh-muc",
+      "label": "S5 · Ngoài danh mục",
+      "verdict": "PASS",
+      "bridge_width_ratio": 1.0,
+      "bridge_height_px": 383,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 14.79,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep02/scenes/scene_05.png",
+      "critical_count": 0,
+      "violations": []
+    }
+  ]
+}

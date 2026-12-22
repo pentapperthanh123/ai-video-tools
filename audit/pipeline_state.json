@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-18T14:20:00+07:00",
+  "target_episodes": [
+    "ep01",
+    "ep02",
+    "ep03",
+    "ep04"
+  ],
+  "episodes": {
+    "ep01": {
+      "status": "done",
+      "steps": {
+        "script": "done",
+        "vo_align": "done",
+        "visual_assets": "done",
+        "scene_render": "done",
+        "audio_mix": "done",
+        "mp4_encode": "done",
+        "video_qa": "done",
+        "packaged": "done"
+      }
+    },
+    "ep02": {
+      "status": "done",
+      "steps": {
+        "script": "done",
+        "vo_align": "done",
+        "visual_assets": "done",
+        "scene_render": "done",
+        "audio_mix": "done",
+        "mp4_encode": "done",
+        "video_qa": "done",
+        "packaged": "done"
+      }
+    },
+    "ep03": {
+      "status": "done",
+      "steps": {
+        "script": "done",
+        "vo_align": "done",
+        "visual_assets": "done",
+        "scene_render": "done",
+        "audio_mix": "done",
+        "mp4_encode": "done",
+        "video_qa": "done",
+        "packaged": "done"
+      }
+    },
+    "ep04": {
+      "status": "done",
+      "steps": {
+        "script": "done",
+        "vo_align": "done",
+        "visual_assets": "done",
+        "scene_render": "done",
+        "audio_mix": "done",
+        "mp4_encode": "done",
+        "video_qa": "done",
+        "packaged": "done"
+      }
+    }
+  }
+}

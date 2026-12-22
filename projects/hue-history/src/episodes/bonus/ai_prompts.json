@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ep01-cover",
+    "purpose": "Nền chia chéo: Paris 1889 sepia (trên-trái) và sông Hương hoàng hôn (dưới-phải); chủ thể và chữ do SVG vẽ đè",
+    "prompt": "Diagonal split background: upper-left a sepia 1889 Paris skyline with a lattice iron tower under construction, lower-right a calm wide river in Hue at golden hour with green banks, flame trees and distant blue hills, empty space in the middle for overlays, 2D flat editorial comic illustration, clean bold dark ink outlines (#1E1E1E), warm cream paper texture (#F5EFE6), Hue Vietnam heritage palette (indigo navy #2B2D42, terracotta red #9E3323, muted gold #C89B3C, river teal #4D7C8A, metallic silver #AEB6BF), subtle halftone shading, crisp neo-brutalist comic layering, rich architectural details, no random gibberish text, no watermark, vertical composition.",
+    "negative": "text, letters, numbers, logo, watermark, photorealistic, 3d render, recognizable faces, bridge drawn with five spans"
+  },
+  {
+    "id": "ep01-s04-loi-nguoc-dong",
+    "purpose": "Cảnh thợ rèn Hiền Lương và thợ cơ khí đang tán đinh trên giàn giáo cầu thép năm 1937–1939 (lớp 2–3)",
+    "prompt": "Vietnamese blacksmiths and mechanics in 1930s work clothes and conical hats riveting a six-span steel arch truss bridge with bamboo scaffolding over a wide calm river, sparks from hammers, one worker painting a truss bright metallic silver, temporary wooden walkway beside the bridge, 2D flat editorial comic illustration, clean bold dark ink outlines (#1E1E1E), warm cream paper texture (#F5EFE6), Hue Vietnam heritage palette (indigo navy #2B2D42, terracotta red #9E3323, muted gold #C89B3C, river teal #4D7C8A, metallic silver #AEB6BF), subtle halftone shading, crisp neo-brutalist comic layering, rich architectural details, no random gibberish text, no watermark, vertical composition.",
+    "negative": "text, letters, numbers, logo, watermark, photorealistic, modern machinery, recognizable faces, five spans, gore"
+  },
+  {
+    "id": "ep01-s05-tai-thiet-2026",
+    "purpose": "Nền đêm thi công sơn lại cầu dưới tán phượng bờ Nam (2026)",
+    "prompt": "Night scene on the south bank of a wide river in Hue, flame tree branches with red blossoms in the foreground, workers on a lift repainting a six-span steel arch truss bridge from dull grey to gleaming metallic silver, soft work lights reflecting on the water, 2D flat editorial comic illustration, clean bold dark ink outlines (#1E1E1E), warm cream paper texture (#F5EFE6), Hue Vietnam heritage palette (indigo navy #2B2D42, terracotta red #9E3323, muted gold #C89B3C, river teal #4D7C8A, metallic silver #AEB6BF), subtle halftone shading, crisp neo-brutalist comic layering, rich architectural details, no random gibberish text, no watermark, vertical composition.",
+    "negative": "text, letters, numbers, logo, watermark, photorealistic, recognizable faces, five spans, blue paint"
+  }
+]

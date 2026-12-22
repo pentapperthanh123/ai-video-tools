@@ -1,0 +1,36 @@
+{
+  "source": "projects/hue-history/assets/public",
+  "files": {
+    "episodes/ep01/beats.json": "7788b1976599efe1486f28e904bf7f671fe04ce42e9edcbf6e5d6a7712e61835",
+    "episodes/ep01/out/vo_timing.json": "b78ecfe727e060f11b7ca4aa17d63ceecc8d5679b450077f12b762588a950bc0",
+    "subtitles/ep01.srt": "3e96b2cd28c2e15de9c10e4f5ea406a4d98b0ba21b365f744005e8825f67ccdc",
+    "audio/ep02-master.mp3": "dfcd59367841b6d0b66a51bc840a0ee93feda3fae6fa6552f13057e5b69b7c3e",
+    "subtitles/ep02.srt": "89481a6fc27d8cfd50650257850dc0752714bcecf3c6f5f1b98ae4f4d01318aa",
+    "audio/ep03-master.mp3": "c80b19dd6ab752c2861a3396781411b5a3766eefeb5ba3b4b0c8686e2ef239ed",
+    "subtitles/ep03.srt": "c5fe04b4f0101c142550f9065807d240283dd6e56cc73b6b0b19e799ef94e44e",
+    "audio/ep04-master.mp3": "e6d11d9ae8e22bf429119514aaefbc274e4ddb5fee81f008485a5ebefa7983aa",
+    "subtitles/ep04.srt": "cb17dffe29a6b1b927c379543568b433162827d0025b45b899e87e839043385d",
+    "audio/ep05-master.mp3": "e4c0eaeb1e36e90eb1356db06a36d6df62b245cb970ad115ab25e3614f47248c",
+    "subtitles/ep05.srt": "c9af600140398e8865cd2dd1a518ed9d0a6b5f11871eadf3edaf851a67be40fc",
+    "audio/ep06-master.mp3": "e31fcb5b3974aa2353d9422e7a3cbe10c2b7d75d65b67d47b4927f743d960e4a",
+    "subtitles/ep06.srt": "d8dd227b6e2f80621cf4c720d86c53afe1d6c16189a1dd81a4eb0c11ac8e4271",
+    "audio/ep07-master.mp3": "14177c87d3e5e25d32c382087b584c4085a28ebc3afab75175cd8e3c603895ae",
+    "subtitles/ep07.srt": "8284398609d18fe46db4c3bc1a2c0c91c4165c451603e6d0054ce5584373a3ae",
+    "audio/ep08-master.mp3": "03b5aad1f21a00557473b7c8fd7654705f81e314651290724f0729338417dc3d",
+    "subtitles/ep08.srt": "d789770d1112f966c726bdd8f40387fbe2cd50516fefa6d26d8589a39df9f071",
+    "audio/ep09-master.mp3": "12d1c6bf3f776aff6f43dcc852795bb9424f99e8fd796458631f695b45e285f4",
+    "subtitles/ep09.srt": "ddbcd5adbcfadd73546b93a63f9ce91ae2e22927b75905c3e6f422d87bebf10a",
+    "audio/ep10-master.mp3": "9d2d869acb9c66eb6922630ace617927282190e44513848c576ac1f4144883c5",
+    "subtitles/ep10.srt": "dd3f5bea892e8c119b6bb60b00200d12d5fb682c8d870673b73ce95ab8d3b948",
+    "audio/ep11-master.mp3": "f3442fb238d9284d70e6e99ee68f8a350b34abebdad5b4b40a97ef03d0c565eb",
+    "subtitles/ep11.srt": "c3ec14c2a651e760d18d7d3c40a42cc58f83f878aacf304b197274226b8d7381",
+    "audio/ep12-master.mp3": "0eac47be0c9a667a69559d325653b38ea0868e68b3aebef9aac8068b95651c30",
+    "subtitles/ep12.srt": "fdc2fcafe5cca54766fcfcb7c7fafa3a3cfa6594753f42ac7c83a25023a75378",
+    "audio/bonus-master.mp3": "587ed9d79f1a92e3956599a9ce2bfaf75dd58987d4a4104b932200472a186cf6",
+    "subtitles/bonus.srt": "daf69344a11ed32c8ebecb4871115c6f0e2d4c8deaff1902440404955031ed15",
+    "subtitles/tap-1-cau-truong-tien.srt": "d1ca90e01b33bfe0b1f124b3bd296fc34fae1a987694f3f77615fe35875f2691"
+  },
+  "own_3d_mix": [
+    "ep01"
+  ]
+}

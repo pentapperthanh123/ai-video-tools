@@ -1,0 +1,152 @@
+{
+ "episode": "ep05",
+ "title": "Vì sao “Cầu Mới” hơn 50 tuổi vẫn gọi là Mới?",
+ "derived_from_code": true,
+ "source_policy": "Sinh tự động từ code (derive_asset_plan.py): liệt kê đúng thành phần hình mà scene render; không thêm mô tả lớp hay dữ kiện ngoài code. Ảnh tư liệu (archival_photo) phải có trong assets/sources.json.",
+ "scenes": [
+  {
+   "id": "ep05-cover",
+   "file": "scenes/cover.png",
+   "code": "src/episodes/ep05/Cover.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap3/art.tsx#MoiSticker"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap3/art.tsx#PhuXuanBridge"
+    },
+    {
+     "kind": "mascot",
+     "pose": "shrug_question"
+    }
+   ]
+  },
+  {
+   "id": "ep05-s01-hook",
+   "file": "scenes/scene_01.png",
+   "code": "src/episodes/ep05/scenes/S01Hook.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap3/art.tsx#MoiSticker"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap3/art.tsx#PhuXuanBridge"
+    },
+    {
+     "kind": "mascot",
+     "pose": "shrug_question"
+    }
+   ]
+  },
+  {
+   "id": "ep05-s02-ho-so",
+   "file": "scenes/scene_02.png",
+   "code": "src/episodes/ep05/scenes/S02HoSo.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap3/art.tsx#DimH"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap3/art.tsx#MoiSticker"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap3/art.tsx#PhuXuanBridge"
+    },
+    {
+     "kind": "mascot",
+     "pose": "magnifying_glass"
+    },
+    {
+     "kind": "stamp",
+     "text": "RÕ RÀNG"
+    }
+   ]
+  },
+  {
+   "id": "ep05-s03-cau-phao",
+   "file": "scenes/scene_03.png",
+   "code": "src/episodes/ep05/scenes/S03CauPhao.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap3/art.tsx#PhuXuanBridge"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap3/art.tsx#PontoonBridge"
+    },
+    {
+     "kind": "mascot",
+     "pose": "pointing"
+    }
+   ]
+  },
+  {
+   "id": "ep05-s04-moi-so-voi-ai",
+   "file": "scenes/scene_04.png",
+   "code": "src/episodes/ep05/scenes/S04MoiSoVoiAi.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/shared/heritage/TruongTienBridge.tsx#TruongTienBridge"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap3/art.tsx#MoiSticker"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap3/art.tsx#PhuXuanBridge"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap3/art.tsx#PontoonBridge"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "Polaroid",
+     "caption": "1. Cầu phao tạm (sau 1968)"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "Polaroid",
+     "caption": "2. Ông anh Trường Tiền (1900)"
+    },
+    {
+     "kind": "mascot",
+     "pose": "pointing"
+    }
+   ]
+  },
+  {
+   "id": "ep05-s05-ten-quen-mieng",
+   "file": "scenes/scene_05.png",
+   "code": "src/episodes/ep05/scenes/S05TenQuenMieng.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap3/art.tsx#MoiSticker"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap3/art.tsx#PhuXuanBridge"
+    },
+    {
+     "kind": "mascot",
+     "pose": "pointing"
+    },
+    {
+     "kind": "stamp",
+     "text": "CẦN XÁC MINH"
+    }
+   ]
+  }
+ ]
+}

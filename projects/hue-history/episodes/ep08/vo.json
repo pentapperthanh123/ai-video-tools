@@ -1,0 +1,35 @@
+{
+  "ep": "ep08",
+  "voice": "vi-VN-NamMinhNeural",
+  "tempo": 1.22,
+  "gap_sec": 0.25,
+  "lead_in_sec": 0.2,
+  "tail_sec": 0.5,
+  "scenes": [
+    {
+      "id": "ep08-s01-hook",
+      "text": "Hai năm liền, Huế có thêm hai cây cầu mới tinh: một cây có cả hàng lọng vàng trên sông Hương, một cây vắt ngang cửa biển. Bạn biết tên hai cây cầu này chưa?"
+    },
+    {
+      "id": "ep08-s02-nguyen-hoang",
+      "text": "Cây thứ nhất là cầu Nguyễn Hoàng, thông xe ngày hai mươi sáu tháng ba năm 2025. Cầu dài khoảng ba trăm tám mươi mét."
+    },
+    {
+      "id": "ep08-s03-mat-cau",
+      "text": "Mặt cầu rộng tới bốn mươi ba mét, đủ chỗ cho sáu làn xe chạy song song."
+    },
+    {
+      "id": "ep08-s04-64-long",
+      "text": "Nhìn dọc thân cầu sẽ thấy hàng lọng vàng, tổng cộng sáu mươi tư cây. Lần sau đi qua, bạn thử đếm lại xem có đủ không nhé!"
+    },
+    {
+      "id": "ep08-s05-thuan-an",
+      "text": "Cây thứ hai là cầu vượt cửa biển Thuận An, thông xe kỹ thuật ngày ba mươi tháng tư năm 2026. Cầu dài khoảng hai phẩy ba sáu cây số."
+    },
+    {
+      "id": "ep08-s06-tap-sau",
+      "text": "Cầu có bốn làn xe, nối hai bờ cửa biển. Tập sau, mình về chùa Thiên Mụ: chùa có trước năm 1601, thế sao lại gọi là Linh Mụ?"
+    }
+  ],
+  "engine": "edge-tts"
+}

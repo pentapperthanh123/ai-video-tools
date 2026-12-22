@@ -1,0 +1,131 @@
+{
+  "ep": "ep07",
+  "summary": {
+    "total_scenes": 7,
+    "passed": 7,
+    "failed": 0,
+    "critical_violations": 0,
+    "overall_verdict": "PASS"
+  },
+  "scenes": [
+    {
+      "id": "ep07-cover",
+      "label": "Ảnh bìa",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 3.46,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep07/scenes/cover.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep07-s01-hook",
+      "label": "S1 · 1 cầu 2 nghề",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 7.16,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep07/scenes/scene_01.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep07-s02-cau-dap",
+      "label": "S2 · Cầu – đập Thảo Long 571 m",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 6.53,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep07/scenes/scene_02.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep07-s03-15-khoang",
+      "label": "S3 · 15 khoang cống × 31,5 m",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 6.53,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep07/scenes/scene_03.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep07-s04-chan-man",
+      "label": "S4 · Chặn mặn giữ ngọt",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 12.35,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep07/scenes/scene_04.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep07-s05-dai-tu",
+      "label": "S5 · Đại tu ~349 tỷ đồng",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 7.16,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep07/scenes/scene_05.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep07-s06-chot",
+      "label": "S6 · Mốc 2027 & mồi Tập 08",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 12.43,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep07/scenes/scene_06.png",
+      "critical_count": 0,
+      "violations": []
+    }
+  ]
+}

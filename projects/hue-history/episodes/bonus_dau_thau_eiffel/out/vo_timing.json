@@ -1,0 +1,1247 @@
+{
+ "ep": "bonus_dau_thau_eiffel",
+ "engine": "edge-tts",
+ "voice": "vi-VN-NamMinhNeural",
+ "tempo": 1.12,
+ "fps": 30,
+ "durationSec": 62.522,
+ "syllables": 199,
+ "scenes": [
+  {
+   "id": "bonus-s01-trat-lat",
+   "audio_start": 0.3,
+   "audio_end": 12.283,
+   "speech_end": 11.539,
+   "start": 0.0,
+   "end": 12.507
+  },
+  {
+   "id": "bonus-s02-dau-thau-1897",
+   "audio_start": 12.732,
+   "audio_end": 24.158,
+   "speech_end": 23.424,
+   "start": 12.507,
+   "end": 24.383
+  },
+  {
+   "id": "bonus-s03-eiffel-rot-thau",
+   "audio_start": 24.608,
+   "audio_end": 39.482,
+   "speech_end": 38.737,
+   "start": 24.383,
+   "end": 39.707
+  },
+  {
+   "id": "bonus-s04-saee-1937",
+   "audio_start": 39.932,
+   "audio_end": 50.971,
+   "speech_end": 50.222,
+   "start": 39.707,
+   "end": 51.196
+  },
+  {
+   "id": "bonus-s05-chot",
+   "audio_start": 51.421,
+   "audio_end": 62.353,
+   "speech_end": 61.622,
+   "start": 51.196,
+   "end": 62.522
+  }
+ ],
+ "words": [
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "Tới",
+   "s": 0.389,
+   "e": 0.635
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "năm",
+   "s": 0.635,
+   "e": 2.097
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "2026,",
+   "s": 2.175,
+   "e": 2.175
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "nhiều",
+   "s": 2.253,
+   "e": 2.465
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "báo,",
+   "s": 2.465,
+   "e": 2.8
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "từ",
+   "s": 2.945,
+   "e": 3.09
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "điển",
+   "s": 3.09,
+   "e": 3.291
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "lẫn",
+   "s": 3.291,
+   "e": 3.503
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "Wikipedia",
+   "s": 3.503,
+   "e": 4.351
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "vẫn",
+   "s": 4.351,
+   "e": 4.563
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "ghi",
+   "s": 4.563,
+   "e": 4.697
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "cầu",
+   "s": 4.697,
+   "e": 4.887
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "Trường",
+   "s": 4.887,
+   "e": 5.11
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "Tiền",
+   "s": 5.11,
+   "e": 5.333
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "do",
+   "s": 5.333,
+   "e": 5.479
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "hãng",
+   "s": 5.479,
+   "e": 5.713
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "Eiffel",
+   "s": 5.713,
+   "e": 6.025
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "xây.",
+   "s": 6.025,
+   "e": 6.304
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "Có",
+   "s": 7.052,
+   "e": 7.264
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "chắc",
+   "s": 7.264,
+   "e": 7.499
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "Eiffel",
+   "s": 7.499,
+   "e": 7.9
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "xây",
+   "s": 7.9,
+   "e": 8.112
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "từ",
+   "s": 8.112,
+   "e": 8.28
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "đầu",
+   "s": 8.28,
+   "e": 8.447
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "không?",
+   "s": 8.447,
+   "e": 8.726
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "Mở",
+   "s": 9.474,
+   "e": 9.842
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "hồ",
+   "s": 9.842,
+   "e": 10.054
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "sơ",
+   "s": 10.054,
+   "e": 10.267
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "Pháp",
+   "s": 10.267,
+   "e": 10.501
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "ra",
+   "s": 10.501,
+   "e": 10.635
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "coi:",
+   "s": 10.635,
+   "e": 10.981
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "trật",
+   "s": 11.126,
+   "e": 11.316
+  },
+  {
+   "scene": "bonus-s01-trat-lat",
+   "w": "lất!",
+   "s": 11.316,
+   "e": 11.539
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "Tháng",
+   "s": 12.822,
+   "e": 13.179
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "10",
+   "s": 13.179,
+   "e": 13.179
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "năm",
+   "s": 13.179,
+   "e": 13.346
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "1897,",
+   "s": 13.346,
+   "e": 14.708
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "một",
+   "s": 14.887,
+   "e": 15.076
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "ủy",
+   "s": 15.076,
+   "e": 15.232
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "ban",
+   "s": 15.232,
+   "e": 15.422
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "họp",
+   "s": 15.422,
+   "e": 15.578
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "xét",
+   "s": 15.578,
+   "e": 15.857
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "năm",
+   "s": 15.857,
+   "e": 16.047
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "hồ",
+   "s": 16.047,
+   "e": 16.215
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "sơ",
+   "s": 16.215,
+   "e": 16.427
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "dự",
+   "s": 16.427,
+   "e": 16.616
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "thầu",
+   "s": 16.616,
+   "e": 16.795
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "cầu",
+   "s": 16.795,
+   "e": 16.985
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "sắt",
+   "s": 16.985,
+   "e": 17.23
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "ở",
+   "s": 17.23,
+   "e": 17.364
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "Huế.",
+   "s": 17.364,
+   "e": 17.688
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "Công",
+   "s": 18.436,
+   "e": 18.648
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "báo",
+   "s": 18.648,
+   "e": 18.837
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "Đông",
+   "s": 18.837,
+   "e": 19.016
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "Dương",
+   "s": 19.016,
+   "e": 19.217
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "ghi",
+   "s": 19.217,
+   "e": 19.351
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "rõ:",
+   "s": 19.351,
+   "e": 19.73
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "ngày",
+   "s": 19.898,
+   "e": 20.835
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "5",
+   "s": 20.835,
+   "e": 20.835
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "tháng",
+   "s": 20.835,
+   "e": 20.835
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "11",
+   "s": 20.835,
+   "e": 20.835
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "năm",
+   "s": 20.835,
+   "e": 21.003
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "đó,",
+   "s": 21.003,
+   "e": 21.293
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "trúng",
+   "s": 21.449,
+   "e": 21.65
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "thầu",
+   "s": 21.65,
+   "e": 21.851
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "là",
+   "s": 21.851,
+   "e": 21.951
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "liên",
+   "s": 21.951,
+   "e": 22.174
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "danh",
+   "s": 22.174,
+   "e": 22.353
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "Schneider",
+   "s": 22.353,
+   "e": 22.799
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "và",
+   "s": 22.799,
+   "e": 22.989
+  },
+  {
+   "scene": "bonus-s02-dau-thau-1897",
+   "w": "Letellier.",
+   "s": 22.989,
+   "e": 23.424
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "Còn",
+   "s": 24.697,
+   "e": 25.021
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "hãng",
+   "s": 25.021,
+   "e": 25.288
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "Eiffel?",
+   "s": 25.288,
+   "e": 25.735
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "Lúc",
+   "s": 26.483,
+   "e": 26.717
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "này",
+   "s": 26.717,
+   "e": 26.907
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "công",
+   "s": 26.907,
+   "e": 27.085
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "ty",
+   "s": 27.085,
+   "e": 27.264
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "đã",
+   "s": 27.264,
+   "e": 27.364
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "đổi",
+   "s": 27.364,
+   "e": 27.565
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "tên",
+   "s": 27.565,
+   "e": 27.811
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "thành",
+   "s": 27.811,
+   "e": 28.056
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "Levallois-Perret.",
+   "s": 28.056,
+   "e": 28.837
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "Họ",
+   "s": 29.585,
+   "e": 29.831
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "có",
+   "s": 29.831,
+   "e": 29.942
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "nộp",
+   "s": 29.942,
+   "e": 30.11
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "hồ",
+   "s": 30.11,
+   "e": 30.266
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "sơ,",
+   "s": 30.266,
+   "e": 30.612
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "nhưng",
+   "s": 30.779,
+   "e": 31.047
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "rớt",
+   "s": 31.047,
+   "e": 31.204
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "thầu,",
+   "s": 31.204,
+   "e": 31.483
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "chỉ",
+   "s": 31.628,
+   "e": 31.773
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "nhận",
+   "s": 31.773,
+   "e": 32.041
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "hai",
+   "s": 32.041,
+   "e": 32.186
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "nghìn",
+   "s": 32.186,
+   "e": 32.398
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "francs",
+   "s": 32.398,
+   "e": 32.621
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "tiền",
+   "s": 32.621,
+   "e": 32.811
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "thưởng",
+   "s": 32.811,
+   "e": 33.056
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "để",
+   "s": 33.056,
+   "e": 33.179
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "giữ",
+   "s": 33.179,
+   "e": 33.358
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "bản",
+   "s": 33.358,
+   "e": 33.57
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "vẽ.",
+   "s": 33.57,
+   "e": 33.927
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "Theo",
+   "s": 34.675,
+   "e": 34.864
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "tiến",
+   "s": 34.864,
+   "e": 35.054
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "sĩ",
+   "s": 35.054,
+   "e": 35.266
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "Trần",
+   "s": 35.266,
+   "e": 35.456
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "Đình",
+   "s": 35.456,
+   "e": 35.601
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "Hằng,",
+   "s": 35.601,
+   "e": 35.846
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "nhiều",
+   "s": 36.003,
+   "e": 36.215
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "bản",
+   "s": 36.215,
+   "e": 36.427
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "vẽ",
+   "s": 36.427,
+   "e": 36.527
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "cổ",
+   "s": 36.527,
+   "e": 36.728
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "hay",
+   "s": 36.728,
+   "e": 36.862
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "lan",
+   "s": 36.862,
+   "e": 37.063
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "trên",
+   "s": 37.063,
+   "e": 37.23
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "mạng",
+   "s": 37.23,
+   "e": 37.454
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "lại",
+   "s": 37.454,
+   "e": 37.576
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "chính",
+   "s": 37.576,
+   "e": 37.811
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "là",
+   "s": 37.811,
+   "e": 37.9
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "bản",
+   "s": 37.9,
+   "e": 38.112
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "trượt",
+   "s": 38.112,
+   "e": 38.291
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "thầu",
+   "s": 38.291,
+   "e": 38.436
+  },
+  {
+   "scene": "bonus-s03-eiffel-rot-thau",
+   "w": "đó!",
+   "s": 38.436,
+   "e": 38.737
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "Phải",
+   "s": 40.021,
+   "e": 40.244
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "tới",
+   "s": 40.244,
+   "e": 40.39
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "năm",
+   "s": 40.39,
+   "e": 41.896
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "1937,",
+   "s": 41.974,
+   "e": 41.974
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "công",
+   "s": 42.052,
+   "e": 42.253
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "ty",
+   "s": 42.253,
+   "e": 42.398
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "này",
+   "s": 42.398,
+   "e": 42.588
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "mới",
+   "s": 42.588,
+   "e": 42.756
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "lấy",
+   "s": 42.756,
+   "e": 42.912
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "lại",
+   "s": 42.912,
+   "e": 43.09
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "tên",
+   "s": 43.09,
+   "e": 43.392
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "Eiffel.",
+   "s": 43.392,
+   "e": 43.827
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "Họ",
+   "s": 44.575,
+   "e": 44.776
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "cùng",
+   "s": 44.776,
+   "e": 44.977
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "thợ",
+   "s": 44.977,
+   "e": 45.133
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "Huế",
+   "s": 45.133,
+   "e": 45.356
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "đại",
+   "s": 45.356,
+   "e": 45.501
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "trùng",
+   "s": 45.501,
+   "e": 45.724
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "tu",
+   "s": 45.724,
+   "e": 45.903
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "cầu",
+   "s": 45.903,
+   "e": 46.115
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "suốt",
+   "s": 46.115,
+   "e": 46.305
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "hai",
+   "s": 46.305,
+   "e": 46.45
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "mươi",
+   "s": 46.45,
+   "e": 46.561
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "chín",
+   "s": 46.561,
+   "e": 46.773
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "tháng,",
+   "s": 46.773,
+   "e": 47.086
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "bung",
+   "s": 47.242,
+   "e": 47.465
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "hai",
+   "s": 47.465,
+   "e": 47.622
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "lối",
+   "s": 47.622,
+   "e": 47.834
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "đi",
+   "s": 47.834,
+   "e": 47.934
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "bộ",
+   "s": 47.934,
+   "e": 48.135
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "ra",
+   "s": 48.135,
+   "e": 48.269
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "ngoài",
+   "s": 48.269,
+   "e": 48.481
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "vòm",
+   "s": 48.481,
+   "e": 48.682
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "thép,",
+   "s": 48.682,
+   "e": 48.939
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "rồi",
+   "s": 49.128,
+   "e": 49.385
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "phủ",
+   "s": 49.385,
+   "e": 49.608
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "sơn",
+   "s": 49.608,
+   "e": 49.798
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "nhũ",
+   "s": 49.798,
+   "e": 49.988
+  },
+  {
+   "scene": "bonus-s04-saee-1937",
+   "w": "bạc.",
+   "s": 49.988,
+   "e": 50.222
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "Vậy",
+   "s": 51.51,
+   "e": 51.789
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "là",
+   "s": 51.789,
+   "e": 51.901
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "gọn",
+   "s": 51.901,
+   "e": 52.113
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "ghẽ:",
+   "s": 52.113,
+   "e": 52.481
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "Schneider",
+   "s": 52.615,
+   "e": 53.095
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "và",
+   "s": 53.095,
+   "e": 53.263
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "Letellier",
+   "s": 53.263,
+   "e": 53.631
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "khai",
+   "s": 53.631,
+   "e": 53.832
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "sinh,",
+   "s": 53.832,
+   "e": 54.178
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "hậu",
+   "s": 54.334,
+   "e": 54.535
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "duệ",
+   "s": 54.535,
+   "e": 54.792
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "Eiffel",
+   "s": 54.792,
+   "e": 55.193
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "thay",
+   "s": 55.193,
+   "e": 55.361
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "áo,",
+   "s": 55.361,
+   "e": 55.662
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "còn",
+   "s": 55.807,
+   "e": 56.03
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "thợ",
+   "s": 56.03,
+   "e": 56.176
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "Huế",
+   "s": 56.176,
+   "e": 56.376
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "đổ",
+   "s": 56.376,
+   "e": 56.544
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "mồ",
+   "s": 56.544,
+   "e": 56.756
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "hôi",
+   "s": 56.756,
+   "e": 56.923
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "dựng",
+   "s": 56.923,
+   "e": 57.124
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "lại.",
+   "s": 57.124,
+   "e": 57.426
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "Chưa",
+   "s": 58.173,
+   "e": 58.419
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "xem",
+   "s": 58.419,
+   "e": 58.653
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "tập",
+   "s": 58.653,
+   "e": 58.832
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "1,",
+   "s": 58.832,
+   "e": 59.055
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "vụ",
+   "s": 59.211,
+   "e": 59.401
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "sáu",
+   "s": 59.401,
+   "e": 59.658
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "vài",
+   "s": 59.658,
+   "e": 59.78
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "mười",
+   "s": 59.78,
+   "e": 59.959
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "hai",
+   "s": 59.959,
+   "e": 60.126
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "nhịp,",
+   "s": 60.126,
+   "e": 60.394
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "thì",
+   "s": 60.595,
+   "e": 60.774
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "quay",
+   "s": 60.774,
+   "e": 60.986
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "lại",
+   "s": 60.986,
+   "e": 61.142
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "coi",
+   "s": 61.142,
+   "e": 61.332
+  },
+  {
+   "scene": "bonus-s05-chot",
+   "w": "nha!",
+   "s": 61.332,
+   "e": 61.622
+  }
+ ]
+}

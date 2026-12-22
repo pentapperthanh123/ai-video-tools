@@ -1,0 +1,44 @@
+{
+  "video_path": "F:/huecuatui/projects/hue-history/episodes/ep04/out/ep04_final_candidate.mp4",
+  "video_mtime": 1797868213.9937778,
+  "profile": "tiktok_9x16",
+  "format": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": 55.979,
+    "size_mb": 135.52,
+    "overall_bitrate_kbps": 20308.3
+  },
+  "video_stream": {
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_fps": 30.0,
+    "avg_fps": 30.0,
+    "is_vfr": false,
+    "bitrate_kbps": 20115.0
+  },
+  "audio_stream": {
+    "codec": "aac",
+    "channels": 2,
+    "sample_rate_hz": 48000,
+    "bitrate_kbps": 189.4,
+    "integrated_lufs": -16.2,
+    "lra_lu": 2.1,
+    "true_peak_dbtp": -1.6
+  },
+  "detectors": {
+    "decode_errors": [],
+    "black_segments": [],
+    "freeze_segments": [],
+    "silence_segments": [],
+    "uniform_blank_frames": []
+  },
+  "sources_audio_records": 52,
+  "extracted_frames_count": 42,
+  "artifacts": {
+    "contact_sheet": "F:/huecuatui/projects/hue-history/audit/video_qa/ep04_final_candidate/contact_sheet_frames.png",
+    "safe_zone_overlay": "F:/huecuatui/projects/hue-history/audit/video_qa/ep04_final_candidate/safe_zone_overlay.png",
+    "frames_dir": "F:/huecuatui/projects/hue-history/audit/video_qa/ep04_final_candidate/frames"
+  },
+  "technical_defects": []
+}

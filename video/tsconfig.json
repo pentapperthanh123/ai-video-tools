@@ -1,0 +1,89 @@
+{
+  "compilerOptions": {
+    "target": "ES2018",
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "lib": [
+      "ES2022"
+    ],
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noUnusedLocals": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@core/*": [
+        "../core/*"
+      ],
+      "@themes/*": [
+        "../themes/*"
+      ],
+      "@packs/*": [
+        "../packs/*"
+      ],
+      "@projects/*": [
+        "../projects/*"
+      ],
+      "react": [
+        "./node_modules/@types/react/index.d.ts"
+      ],
+      "react/jsx-runtime": [
+        "./node_modules/@types/react/jsx-runtime.d.ts"
+      ],
+      "react/jsx-dev-runtime": [
+        "./node_modules/@types/react/jsx-dev-runtime.d.ts"
+      ],
+      "remotion": [
+        "./node_modules/remotion"
+      ],
+      "@remotion/google-fonts/*": [
+        "./node_modules/@remotion/google-fonts/dist/cjs/*.d.ts"
+      ],
+      "@remotion/*": [
+        "./node_modules/@remotion/*"
+      ],
+      "roughjs": [
+        "./node_modules/roughjs/bin/rough.d.ts"
+      ],
+      "perfect-freehand": [
+        "./node_modules/perfect-freehand"
+      ],
+      "zod": [
+        "./node_modules/zod"
+      ],
+      "three": [
+        "./node_modules/@types/three"
+      ],
+      "three/*": [
+        "./node_modules/@types/three/*"
+      ],
+      "postprocessing": [
+        "./node_modules/postprocessing"
+      ],
+      "@react-three/*": [
+        "./node_modules/@react-three/*"
+      ]
+    },
+    "typeRoots": [
+      "./node_modules/@types"
+    ]
+  },
+  "exclude": [
+    "remotion.config.ts",
+    "../projects/*/src/_replaced_by_core/**"
+  ],
+  "include": [
+    "src",
+    "../core/**/*.ts",
+    "../core/**/*.tsx",
+    "../themes/**/*.ts",
+    "../packs/**/*.ts",
+    "../packs/**/*.tsx",
+    "../projects/*/src/**/*.ts",
+    "../projects/*/src/**/*.tsx"
+  ]
+}

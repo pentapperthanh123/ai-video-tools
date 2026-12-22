@@ -1,0 +1,66 @@
+{
+  "engine": "edge-tts",
+  "voice": "vi-VN-NamMinhNeural",
+  "speed": 1.22,
+  "fps": 30,
+  "totalDurationMs": 216025,
+  "totalFrames": 6481,
+  "scenes": [
+    {
+      "id": "hook",
+      "label": "Mở đầu (Hook)",
+      "fromFrame": 0,
+      "durationInFrames": 370,
+      "startMs": 0,
+      "durationMs": 12334
+    },
+    {
+      "id": "act1",
+      "label": "Hồi 1: Đấu thầu 1897",
+      "fromFrame": 370,
+      "durationInFrames": 787,
+      "startMs": 12334,
+      "durationMs": 26230
+    },
+    {
+      "id": "act2",
+      "label": "Hồi 2: Schneider & Letellier",
+      "fromFrame": 1157,
+      "durationInFrames": 1100,
+      "startMs": 38564,
+      "durationMs": 36661
+    },
+    {
+      "id": "act3",
+      "label": "Hồi 3: Eiffel rớt thầu",
+      "fromFrame": 2257,
+      "durationInFrames": 1041,
+      "startMs": 75225,
+      "durationMs": 34713
+    },
+    {
+      "id": "act4",
+      "label": "Hồi 4: Đại trùng tu 1937-1939",
+      "fromFrame": 3298,
+      "durationInFrames": 1769,
+      "startMs": 109938,
+      "durationMs": 58970
+    },
+    {
+      "id": "act5",
+      "label": "Hồi 5: Tái thiết 1953 & 2026",
+      "fromFrame": 5067,
+      "durationInFrames": 887,
+      "startMs": 168908,
+      "durationMs": 29552
+    },
+    {
+      "id": "outro",
+      "label": "Chốt & mồi Tập 2",
+      "fromFrame": 5954,
+      "durationInFrames": 527,
+      "startMs": 198460,
+      "durationMs": 17565
+    }
+  ]
+}

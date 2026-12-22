@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "episode": "ep01",
+  "title": "6 vài 12 nhịp — đếm đâu ra?",
+  "scenes": [
+    {
+      "id": "ep01-cover",
+      "purpose": "Thumbnail móc thắc mắc ca dao 6 vài 12 nhịp vs 6 nhịp nhìn thấy",
+      "space_type": "river_bridge_elevation",
+      "view_direction": "nhìn từ bờ nam sang bờ bắc (nhịp 1..6 từ trái qua phải)",
+      "era_mode": "modern_2026",
+      "time_of_day": "day",
+      "props": {
+        "foreground": ["mascot_bottom_bust", "speech_bubble"],
+        "midground": ["truong_tien_6_spans_silver", "span_badges_1_to_6", "equation_card_6x2_12"],
+        "background": ["ngu_binh_hills", "ky_dai_far_left", "pho_hue_treeline", "clouds"]
+      },
+      "excluded_landmarks": ["thien_mu"],
+      "mascot_anchor": { "mode": "bottom_bust", "pose": "shrug_question" },
+      "locked_numbers_and_terms": ["6", "2", "12", "6 vài", "12 nhịp", "Cầu Trường Tiền"]
+    },
+    {
+      "id": "ep01-s01-hook",
+      "purpose": "Đặt nghịch lý ca dao 6 vài 12 nhịp nhưng đếm trên cầu chỉ thấy 6",
+      "space_type": "river_bridge_elevation",
+      "view_direction": "mặt đứng sông Hương nhìn qua bờ bắc",
+      "era_mode": "modern_2026",
+      "time_of_day": "day",
+      "props": {
+        "foreground": ["mascot_bottom_bust", "sampan_boat"],
+        "midground": ["truong_tien_6_spans_silver", "ca_dao_card", "stamp_chi_thay_6", "num_badges_1_to_6"],
+        "background": ["ngu_binh_hills", "ky_dai_far_left", "pho_hue_treeline", "clouds"]
+      },
+      "excluded_landmarks": ["thien_mu"],
+      "mascot_anchor": { "mode": "bottom_bust", "pose": "shrug_question" },
+      "locked_numbers_and_terms": ["6", "12", "sáu vài", "mười hai nhịp", "CHỈ THẤY 6?"]
+    },
+    {
+      "id": "ep01-s02-dem-nhip",
+      "purpose": "Định nghĩa 1 nhịp là khoảng giữa 2 trụ và đếm 1→6 từ bờ nam qua bờ bắc",
+      "space_type": "river_bridge_elevation_zoom",
+      "view_direction": "mặt đứng 6 nhịp từ bờ nam (trái) sang bờ bắc (phải)",
+      "era_mode": "modern_2026",
+      "time_of_day": "day",
+      "props": {
+        "foreground": ["mascot_bottom_bust"],
+        "midground": ["truong_tien_highlighted_spans", "definition_card_1_nhip", "pier_arrows", "bank_labels"],
+        "background": ["ngu_binh_hills", "ky_dai_far_left", "pho_hue_treeline", "clouds"]
+      },
+      "excluded_landmarks": ["thien_mu"],
+      "mascot_anchor": { "mode": "bottom_bust", "pose": "pointing" },
+      "locked_numbers_and_terms": ["1 NHỊP", "2 TRỤ", "6 NHỊP", "BỜ NAM", "BỜ BẮC"]
+    },
+    {
+      "id": "ep01-s03-12-vay",
+      "purpose": "Xoay góc 3/4 tách 2 hàng vày (trước 1–6 đỏ gạch, sau 7–12 tím than) thành 6 × 2 = 12",
+      "space_type": "bridge_oblique_3_4",
+      "view_direction": "góc 3/4 nhìn chéo qua hai dàn thép hông cầu",
+      "era_mode": "modern_2026",
+      "time_of_day": "day",
+      "props": {
+        "foreground": ["mascot_bottom_bust", "equation_6x2_12"],
+        "midground": ["oblique_bridge_12_vay", "glossary_card_vay_vi", "sampan_boat"],
+        "background": ["ngu_binh_hills", "pho_hue_treeline", "clouds"]
+      },
+      "excluded_landmarks": ["thien_mu"],
+      "mascot_anchor": { "mode": "bottom_bust", "pose": "magnifying_glass" },
+      "locked_numbers_and_terms": ["VÀY", "vì", "1–12", "6 × 2 = 12 VÀY"]
+    },
+    {
+      "id": "ep01-s04-dao-chu",
+      "purpose": "Giải thích theo TS. Trần Đức Anh Sơn dân gian đảo chữ cho thuận tai, dễ bắt vần",
+      "space_type": "editorial_comparison_over_bridge",
+      "view_direction": "toàn cảnh cầu Trường Tiền tông sepia kết hợp thẻ đối chiếu",
+      "era_mode": "timeless_archive",
+      "time_of_day": "sepia",
+      "props": {
+        "foreground": ["mascot_bottom_bust"],
+        "midground": ["truong_tien_6_spans_silver", "swap_cards_6_12", "citation_tran_duc_anh_son", "variant_card"],
+        "background": ["sepia_sky", "ngu_binh_hills", "pho_hue_treeline", "clouds"]
+      },
+      "excluded_landmarks": ["thien_mu"],
+      "mascot_anchor": { "mode": "bottom_bust", "pose": "reading_archive" },
+      "locked_numbers_and_terms": ["TS. Trần Đức Anh Sơn", "6 VÀI · 12 NHỊP", "12 VÀY · 6 NHỊP", "Cầu Trường Tiền sáu nhịp"]
+    },
+    {
+      "id": "ep01-s05-xi-moong",
+      "purpose": "Liên hệ cách đọc trại xi-măng → xi-moong ăn vần con/tròn và mồi Tập 02",
+      "space_type": "river_bridge_dusk_teaser",
+      "view_direction": "cầu Trường Tiền lúc hoàng hôn cùng cặp biển tên",
+      "era_mode": "modern_2026",
+      "time_of_day": "dusk",
+      "props": {
+        "foreground": ["mascot_bottom_bust", "signboard_concrete_truong_tien", "signboard_steel_trang_tien"],
+        "midground": ["truong_tien_dusk_lights", "ca_dao_xi_moong_card", "rhyme_chips", "cement_overlay_diagram"],
+        "background": ["dusk_sky", "ngu_binh_hills", "pho_hue_treeline", "clouds"]
+      },
+      "excluded_landmarks": ["thien_mu"],
+      "mascot_anchor": { "mode": "bottom_bust", "pose": "pointing" },
+      "locked_numbers_and_terms": ["xi-măng", "xi-moong", "con", "tròn", "TRƯỜNG TIỀN", "TRÀNG TIỀN"]
+    }
+  ]
+}
+

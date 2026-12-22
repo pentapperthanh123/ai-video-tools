@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ep05-s03-cau-phao",
+    "frame": 0,
+    "ep": "ep05",
+    "scene": "s03-cau-phao",
+    "out": "f:\\huecuatui\\episodes\\ep05\\scenes\\scene_03.png"
+  },
+  {
+    "id": "ep09-cover",
+    "frame": 0,
+    "ep": "ep09",
+    "scene": "cover",
+    "out": "f:\\huecuatui\\episodes\\ep09\\scenes\\cover.png"
+  },
+  {
+    "id": "ep09-s01-hook",
+    "frame": 0,
+    "ep": "ep09",
+    "scene": "s01-hook",
+    "out": "f:\\huecuatui\\episodes\\ep09\\scenes\\scene_01.png"
+  },
+  {
+    "id": "ep09-s03-dung-lai-1601",
+    "frame": 0,
+    "ep": "ep09",
+    "scene": "s03-dung-lai-1601",
+    "out": "f:\\huecuatui\\episodes\\ep09\\scenes\\scene_03.png"
+  },
+  {
+    "id": "ep11-cover",
+    "frame": 0,
+    "ep": "ep11",
+    "scene": "cover",
+    "out": "f:\\huecuatui\\episodes\\ep11\\scenes\\cover.png"
+  },
+  {
+    "id": "ep12-s02-tin-don",
+    "frame": 0,
+    "ep": "ep12",
+    "scene": "s02-tin-don",
+    "out": "f:\\huecuatui\\episodes\\ep12\\scenes\\scene_02.png"
+  }
+]

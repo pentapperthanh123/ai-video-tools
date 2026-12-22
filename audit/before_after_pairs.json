@@ -1,0 +1,27 @@
+[
+ {
+  "label": "ep01 · ep01-cover → cover",
+  "before": "_archive_before_micro_refactor/20261218-101035/renders/ep01/ep01-cover.png",
+  "after": "episodes/ep01/scenes/cover.png"
+ },
+ {
+  "label": "ep02 · ep02-s05-hoi-sinh-2026 → cover",
+  "before": "_archive_before_micro_refactor/20261218-101035/renders/ep02/ep02-s05-hoi-sinh-2026.png",
+  "after": "episodes/ep02/scenes/cover.png"
+ },
+ {
+  "label": "ep03 · ep02-s03-dai-tu-1995 → cover",
+  "before": "_archive_before_micro_refactor/20261218-101035/renders/ep02/ep02-s03-dai-tu-1995.png",
+  "after": "episodes/ep03/scenes/cover.png"
+ },
+ {
+  "label": "ep04 · ep02-s02-no-sap-1946-1968 → cover",
+  "before": "_archive_before_micro_refactor/20261218-101035/renders/ep02/ep02-s02-no-sap-1946-1968.png",
+  "after": "episodes/ep04/scenes/cover.png"
+ },
+ {
+  "label": "bonus_dau_thau_eiffel · ep01-s01-dau-thau-1897 → cover",
+  "before": "_archive_before_micro_refactor/20261218-101035/renders/ep01/ep01-s01-dau-thau-1897.png",
+  "after": "episodes/bonus_dau_thau_eiffel/scenes/cover.png"
+ }
+]

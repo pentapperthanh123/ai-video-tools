@@ -1,0 +1,328 @@
+{
+  "golden": {
+    "path": "_archive_before_core_refactor/20261218-213000/golden/ep01/ep01_final_candidate.mp4",
+    "duration_s": 55.211,
+    "frames": 1656,
+    "size": "1080x1920",
+    "fps": "30/1"
+  },
+  "after": {
+    "path": "audit/refactor_golden_after/video/ep01_final_candidate.mp4",
+    "duration_s": 55.211,
+    "frames": 1656,
+    "size": "1080x1920",
+    "fps": "30/1"
+  },
+  "frames_compared": 55,
+  "psnr_min_db": 37.82,
+  "psnr_mean_db": 42.72,
+  "px_diff_gt16_max_pct": 0.3173,
+  "worst_frames": [
+    {
+      "t_s": 14.0,
+      "psnr_db": 37.82,
+      "px_diff_gt16_pct": 0.3173
+    },
+    {
+      "t_s": 18.0,
+      "psnr_db": 38.67,
+      "px_diff_gt16_pct": 0.3076
+    },
+    {
+      "t_s": 37.0,
+      "psnr_db": 38.92,
+      "px_diff_gt16_pct": 0.0595
+    }
+  ],
+  "audio": {
+    "samples_golden": 5300224,
+    "samples_after": 5300224,
+    "identical_pcm": true,
+    "max_abs_sample_diff": 0,
+    "golden": {
+      "lufs": -16.2,
+      "true_peak": -1.8
+    },
+    "after": {
+      "lufs": -16.2,
+      "true_peak": -1.8
+    }
+  },
+  "per_frame": [
+    {
+      "t_s": 0.0,
+      "psnr_db": 46.13,
+      "px_diff_gt16_pct": 0.094
+    },
+    {
+      "t_s": 1.0,
+      "psnr_db": 69.45,
+      "px_diff_gt16_pct": 0.0011
+    },
+    {
+      "t_s": 2.0,
+      "psnr_db": 40.58,
+      "px_diff_gt16_pct": 0.0136
+    },
+    {
+      "t_s": 3.0,
+      "psnr_db": 39.39,
+      "px_diff_gt16_pct": 0.0473
+    },
+    {
+      "t_s": 4.0,
+      "psnr_db": 40.25,
+      "px_diff_gt16_pct": 0.0447
+    },
+    {
+      "t_s": 5.0,
+      "psnr_db": 40.16,
+      "px_diff_gt16_pct": 0.0676
+    },
+    {
+      "t_s": 6.0,
+      "psnr_db": 39.43,
+      "px_diff_gt16_pct": 0.0534
+    },
+    {
+      "t_s": 7.0,
+      "psnr_db": 40.05,
+      "px_diff_gt16_pct": 0.0569
+    },
+    {
+      "t_s": 8.0,
+      "psnr_db": 39.5,
+      "px_diff_gt16_pct": 0.0894
+    },
+    {
+      "t_s": 9.0,
+      "psnr_db": 41.4,
+      "px_diff_gt16_pct": 0.0585
+    },
+    {
+      "t_s": 10.0,
+      "psnr_db": 43.86,
+      "px_diff_gt16_pct": 0.0053
+    },
+    {
+      "t_s": 11.0,
+      "psnr_db": 40.33,
+      "px_diff_gt16_pct": 0.0242
+    },
+    {
+      "t_s": 12.0,
+      "psnr_db": 39.5,
+      "px_diff_gt16_pct": 0.0337
+    },
+    {
+      "t_s": 13.0,
+      "psnr_db": 39.21,
+      "px_diff_gt16_pct": 0.0476
+    },
+    {
+      "t_s": 14.0,
+      "psnr_db": 37.82,
+      "px_diff_gt16_pct": 0.3173
+    },
+    {
+      "t_s": 15.0,
+      "psnr_db": 39.94,
+      "px_diff_gt16_pct": 0.0448
+    },
+    {
+      "t_s": 16.0,
+      "psnr_db": 39.65,
+      "px_diff_gt16_pct": 0.0421
+    },
+    {
+      "t_s": 17.0,
+      "psnr_db": 39.57,
+      "px_diff_gt16_pct": 0.0313
+    },
+    {
+      "t_s": 18.0,
+      "psnr_db": 38.67,
+      "px_diff_gt16_pct": 0.3076
+    },
+    {
+      "t_s": 19.0,
+      "psnr_db": 42.1,
+      "px_diff_gt16_pct": 0.007
+    },
+    {
+      "t_s": 20.0,
+      "psnr_db": 43.75,
+      "px_diff_gt16_pct": 0.0093
+    },
+    {
+      "t_s": 21.0,
+      "psnr_db": 40.9,
+      "px_diff_gt16_pct": 0.0089
+    },
+    {
+      "t_s": 22.0,
+      "psnr_db": 39.8,
+      "px_diff_gt16_pct": 0.0254
+    },
+    {
+      "t_s": 23.0,
+      "psnr_db": 39.33,
+      "px_diff_gt16_pct": 0.0321
+    },
+    {
+      "t_s": 24.0,
+      "psnr_db": 39.1,
+      "px_diff_gt16_pct": 0.0539
+    },
+    {
+      "t_s": 25.0,
+      "psnr_db": 38.99,
+      "px_diff_gt16_pct": 0.0534
+    },
+    {
+      "t_s": 26.0,
+      "psnr_db": 39.0,
+      "px_diff_gt16_pct": 0.0539
+    },
+    {
+      "t_s": 27.0,
+      "psnr_db": 39.07,
+      "px_diff_gt16_pct": 0.0456
+    },
+    {
+      "t_s": 28.0,
+      "psnr_db": 55.92,
+      "px_diff_gt16_pct": 0.0003
+    },
+    {
+      "t_s": 29.0,
+      "psnr_db": 49.47,
+      "px_diff_gt16_pct": 0.0021
+    },
+    {
+      "t_s": 30.0,
+      "psnr_db": 48.52,
+      "px_diff_gt16_pct": 0.0027
+    },
+    {
+      "t_s": 31.0,
+      "psnr_db": 42.77,
+      "px_diff_gt16_pct": 0.0167
+    },
+    {
+      "t_s": 32.0,
+      "psnr_db": 41.4,
+      "px_diff_gt16_pct": 0.0054
+    },
+    {
+      "t_s": 33.0,
+      "psnr_db": 40.24,
+      "px_diff_gt16_pct": 0.0142
+    },
+    {
+      "t_s": 34.0,
+      "psnr_db": 39.79,
+      "px_diff_gt16_pct": 0.0208
+    },
+    {
+      "t_s": 35.0,
+      "psnr_db": 39.26,
+      "px_diff_gt16_pct": 0.037
+    },
+    {
+      "t_s": 36.0,
+      "psnr_db": 38.94,
+      "px_diff_gt16_pct": 0.0517
+    },
+    {
+      "t_s": 37.0,
+      "psnr_db": 38.92,
+      "px_diff_gt16_pct": 0.0595
+    },
+    {
+      "t_s": 38.0,
+      "psnr_db": 38.94,
+      "px_diff_gt16_pct": 0.0569
+    },
+    {
+      "t_s": 39.0,
+      "psnr_db": 59.09,
+      "px_diff_gt16_pct": 0.0007
+    },
+    {
+      "t_s": 40.0,
+      "psnr_db": 47.69,
+      "px_diff_gt16_pct": 0.0012
+    },
+    {
+      "t_s": 41.0,
+      "psnr_db": 42.24,
+      "px_diff_gt16_pct": 0.005
+    },
+    {
+      "t_s": 42.0,
+      "psnr_db": 41.81,
+      "px_diff_gt16_pct": 0.0064
+    },
+    {
+      "t_s": 43.0,
+      "psnr_db": 41.54,
+      "px_diff_gt16_pct": 0.0089
+    },
+    {
+      "t_s": 44.0,
+      "psnr_db": 50.04,
+      "px_diff_gt16_pct": 0.0017
+    },
+    {
+      "t_s": 45.0,
+      "psnr_db": 40.89,
+      "px_diff_gt16_pct": 0.0153
+    },
+    {
+      "t_s": 46.0,
+      "psnr_db": 39.77,
+      "px_diff_gt16_pct": 0.04
+    },
+    {
+      "t_s": 47.0,
+      "psnr_db": 40.05,
+      "px_diff_gt16_pct": 0.0362
+    },
+    {
+      "t_s": 48.0,
+      "psnr_db": 40.61,
+      "px_diff_gt16_pct": 0.0442
+    },
+    {
+      "t_s": 49.0,
+      "psnr_db": 39.51,
+      "px_diff_gt16_pct": 0.037
+    },
+    {
+      "t_s": 50.0,
+      "psnr_db": 39.63,
+      "px_diff_gt16_pct": 0.0288
+    },
+    {
+      "t_s": 51.0,
+      "psnr_db": 40.09,
+      "px_diff_gt16_pct": 0.015
+    },
+    {
+      "t_s": 52.0,
+      "psnr_db": 56.02,
+      "px_diff_gt16_pct": 0.0002
+    },
+    {
+      "t_s": 53.0,
+      "psnr_db": 49.42,
+      "px_diff_gt16_pct": 0.0079
+    },
+    {
+      "t_s": 54.0,
+      "psnr_db": 50.19,
+      "px_diff_gt16_pct": 0.0004
+    }
+  ]
+}

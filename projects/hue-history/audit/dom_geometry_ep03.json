@@ -1,0 +1,1206 @@
+{
+  "project": "hue-history",
+  "ep": "ep03",
+  "canvas_size": {
+    "w": 1080,
+    "h": 1920
+  },
+  "scenes": [
+    {
+      "id": "ep03-cover",
+      "label": "Ảnh bìa",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 914
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 816,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 914,
+            "w": 1140,
+            "h": 366
+          },
+          "river_y": 914
+        },
+        {
+          "layer_type": "span_connector",
+          "id": "e03c-bridge-system",
+          "bridge_type": "truong_tien",
+          "perspective": "side",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 914,
+          "bbox": {
+            "x": 0,
+            "y": 749,
+            "w": 984,
+            "h": 383
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03c-sec",
+          "parent_id": null,
+          "text_excerpt": "MẶT CẮT NGANG · TỪ ĐỢT 1937–1939LỐI ĐI 1,95 m NGOÀI VÒMXE 5,6 m1,951,956,2 m GIỮA 2 VÒM0,30,3+0,6+0,6Sơ đồ minh họa · không đúng tỷ lệ tuyệt đối",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 29,
+            "y": 20,
+            "w": 926,
+            "h": 574
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e03c-tag",
+          "parent_id": null,
+          "text_excerpt": "LỐI ĐI 1,95 m NGOÀI VÒM",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 549,
+            "y": 35,
+            "w": 374,
+            "h": 58
+          }
+        },
+        {
+          "layer_type": "actor",
+          "id": "e03c-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 688,
+            "y": 1065,
+            "w": 236,
+            "h": 215
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03c-bub",
+          "parent_id": null,
+          "text_excerpt": "Người ngoài, xe trong!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 320,
+            "y": 1026,
+            "w": 348,
+            "h": 108
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e03c-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "ep03-s01-hook",
+      "label": "S1 · Lối đi bộ ngoài vòm",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 914
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 816,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 914,
+            "w": 1140,
+            "h": 366
+          },
+          "river_y": 914
+        },
+        {
+          "layer_type": "span_connector",
+          "id": "e03s1-bridge-system",
+          "bridge_type": "truong_tien",
+          "perspective": "side",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 914,
+          "bbox": {
+            "x": 0,
+            "y": 749,
+            "w": 984,
+            "h": 383
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03s1-card",
+          "parent_id": null,
+          "text_excerpt": "QUAN SÁT THỰC TẾNgười đi bộ qua cầu→ Treo ngoài hai giàn vòm thép",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 32,
+            "y": 20,
+            "w": 493,
+            "h": 199
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": "e03s1-card",
+          "text_excerpt": "QUAN SÁT THỰC TẾ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 54,
+            "y": 25,
+            "w": 298,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03s1-sec",
+          "parent_id": null,
+          "text_excerpt": "MẶT CẮT · HÀNH LANG NGOÀINGOÀI VÒMXE 5,6 m1,951,956,2 m GIỮA 2 VÒM0,30,3+0,6+0,6Sơ đồ minh họa · không đúng tỷ lệ tuyệt đối",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 34,
+            "y": 224,
+            "w": 916,
+            "h": 460
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e03s1-st",
+          "parent_id": null,
+          "text_excerpt": "NGOÀI VÒM?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 537,
+            "y": 35,
+            "w": 380,
+            "h": 120
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e03s1-q",
+          "parent_id": null,
+          "text_excerpt": "VÌ SAO KHÔNG NẰM TRONG LÒNG?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 718,
+            "w": 569,
+            "h": 57
+          }
+        },
+        {
+          "layer_type": "actor",
+          "id": "e03s1-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 694,
+            "y": 1072,
+            "w": 229,
+            "h": 208
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e03s1-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "ep03-s02-thiet-ke-1900",
+      "label": "S2 · Thiết kế 1900 (6 m)",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 944
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 846,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 944,
+            "w": 1140,
+            "h": 336
+          },
+          "river_y": 944
+        },
+        {
+          "layer_type": "span_connector",
+          "id": "e03s2-bridge-system",
+          "bridge_type": "truong_tien",
+          "perspective": "side",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 944,
+          "bbox": {
+            "x": 0,
+            "y": 779,
+            "w": 984,
+            "h": 383
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03s2-card",
+          "parent_id": null,
+          "text_excerpt": "THIẾT KẾ NĂM 1900Mặt cầu tổng: 6 mLòng xe 4,5 m + 2 lề 0,75 m",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 32,
+            "y": 20,
+            "w": 473,
+            "h": 194
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": "e03s2-card",
+          "text_excerpt": "THIẾT KẾ NĂM 1900",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 54,
+            "y": 24,
+            "w": 301,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03s2-sec",
+          "parent_id": null,
+          "text_excerpt": "MẶT CẮT NGANG · 1900GỌN TRONG VÒM6 m (TRONG VÒM)4,5 m0,750,75Sơ đồ minh họa · không đúng tỷ lệ tuyệt đối",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 34,
+            "y": 226,
+            "w": 916,
+            "h": 460
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e03s2-in",
+          "parent_id": null,
+          "text_excerpt": "CHEN GỌN TRONG VÒM",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 548,
+            "y": 64,
+            "w": 428,
+            "h": 60
+          }
+        },
+        {
+          "layer_type": "actor",
+          "id": "e03s2-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 696,
+            "y": 1072,
+            "w": 229,
+            "h": 208
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e03s2-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "ep03-s03-dua-ra-ngoai",
+      "label": "S3 · Dời ra ngoài (1,95 m)",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 944
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 846,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 944,
+            "w": 1140,
+            "h": 336
+          },
+          "river_y": 944
+        },
+        {
+          "layer_type": "span_connector",
+          "id": "e03s3-bridge-system",
+          "bridge_type": "truong_tien",
+          "perspective": "side",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 944,
+          "bbox": {
+            "x": 0,
+            "y": 779,
+            "w": 984,
+            "h": 383
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03s3-card",
+          "parent_id": null,
+          "text_excerpt": "ĐẠI TRÙNG TU1937 → 1939Kéo dài 29 tháng",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 33,
+            "y": 20,
+            "w": 473,
+            "h": 163
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": "e03s3-card",
+          "text_excerpt": "ĐẠI TRÙNG TU",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 55,
+            "y": 26,
+            "w": 231,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03s3-sec",
+          "parent_id": null,
+          "text_excerpt": "MẶT CẮT NGANG · 1939BUNG 2 HÀNH LANGXE 5,6 m1,951,956,2 m GIỮA 2 VÒM0,30,3+0,6+0,6Sơ đồ minh họa · không đúng tỷ lệ tuyệt đối",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 34,
+            "y": 224,
+            "w": 916,
+            "h": 460
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e03s3-195",
+          "parent_id": null,
+          "text_excerpt": "1,95 m × 2 NGOÀI VÒM",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 538,
+            "y": 62,
+            "w": 411,
+            "h": 60
+          }
+        },
+        {
+          "layer_type": "actor",
+          "id": "e03s3-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 696,
+            "y": 1072,
+            "w": 229,
+            "h": 208
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e03s3-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "ep03-s04-long-xe",
+      "label": "S4 · Lòng xe 5,6 m",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 944
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 846,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 944,
+            "w": 1140,
+            "h": 336
+          },
+          "river_y": 944
+        },
+        {
+          "layer_type": "span_connector",
+          "id": "e03s4-bridge-system",
+          "bridge_type": "truong_tien",
+          "perspective": "side",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 944,
+          "bbox": {
+            "x": 0,
+            "y": 779,
+            "w": 984,
+            "h": 383
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03s4-card",
+          "parent_id": null,
+          "text_excerpt": "PHẦN GIỮA TRONG VÒMGiải phóng hoàn toàn cho xeLòng xe 4,5 m → 5,6 m",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 32,
+            "y": 20,
+            "w": 473,
+            "h": 199
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": "e03s4-card",
+          "text_excerpt": "PHẦN GIỮA TRONG VÒM",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 54,
+            "y": 24,
+            "w": 355,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03s4-sec",
+          "parent_id": null,
+          "text_excerpt": "TÁCH LUỒNG GIAO THÔNGXE 5,6 mXE 5,6 m1,951,956,2 m GIỮA 2 VÒM0,30,3+0,6+0,6Sơ đồ minh họa · không đúng tỷ lệ tuyệt đối",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 34,
+            "y": 226,
+            "w": 916,
+            "h": 460
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e03s4-st",
+          "parent_id": null,
+          "text_excerpt": "LÒNG XE 5,6 m!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 522,
+            "y": 27,
+            "w": 443,
+            "h": 112
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e03s4-ppl",
+          "parent_id": null,
+          "text_excerpt": "NGƯỜI ĐI NGOÀI (1,95 m)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 34,
+            "y": 692,
+            "w": 394,
+            "h": 53
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e03s4-car",
+          "parent_id": null,
+          "text_excerpt": "XE CHẠY TRONG (5,6 m)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 462,
+            "y": 692,
+            "w": 381,
+            "h": 53
+          }
+        },
+        {
+          "layer_type": "actor",
+          "id": "e03s4-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 696,
+            "y": 1072,
+            "w": 229,
+            "h": 208
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e03s4-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "ep03-s05-bao-lon",
+      "label": "S5 · 10 bao lơn nửa lục giác",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 944
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 846,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 944,
+            "w": 1140,
+            "h": 336
+          },
+          "river_y": 944
+        },
+        {
+          "layer_type": "span_connector",
+          "id": "e03s5-bridge-system",
+          "bridge_type": "truong_tien",
+          "perspective": "side",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 944,
+          "bbox": {
+            "x": 0,
+            "y": 779,
+            "w": 984,
+            "h": 383
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03s5-cut",
+          "parent_id": null,
+          "text_excerpt": "NĂM 1995Cắt bỏ cả 10 bao lơn",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 33,
+            "y": 20,
+            "w": 442,
+            "h": 121
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": "e03s5-cut",
+          "text_excerpt": "NĂM 1995",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 55,
+            "y": 26,
+            "w": 171,
+            "h": 44
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03s5-2017",
+          "parent_id": null,
+          "text_excerpt": "TỪ THÁNG 8/2017Phục hồi: rộng 1,25 m",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 501,
+            "y": 20,
+            "w": 451,
+            "h": 162
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": "e03s5-2017",
+          "text_excerpt": "TỪ THÁNG 8/2017",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 525,
+            "y": 22,
+            "w": 271,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03s5-sec",
+          "parent_id": null,
+          "text_excerpt": "MẶT CẮT NGANG · 201710 BAO LƠNXE 5,4 m1,951,956,2 m GIỮA 2 VÒM0,30,3+0,6+0,6Sơ đồ minh họa · không đúng tỷ lệ tuyệt đối",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 34,
+            "y": 208,
+            "w": 916,
+            "h": 447
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03s5-hex",
+          "parent_id": null,
+          "text_excerpt": "MẶT BẰNG NỬA LỤC GIÁC7 m1,25 m",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 34,
+            "y": 664,
+            "w": 360,
+            "h": 211
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e03s5-bd",
+          "parent_id": null,
+          "text_excerpt": "HOA VĂN THỜI BẢO ĐẠI",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 414,
+            "y": 718,
+            "w": 400,
+            "h": 57
+          }
+        },
+        {
+          "layer_type": "actor",
+          "id": "e03s5-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 706,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e03s5-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "ep03-s06-tap-sau",
+      "label": "S6 · Mồi Tập 04",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 684
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e03s6-cloud-0",
+          "bbox": {
+            "x": 640,
+            "y": 244,
+            "w": 156,
+            "h": 61
+          }
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e03s6-cloud-1",
+          "bbox": {
+            "x": 160,
+            "y": 388,
+            "w": 148,
+            "h": 58
+          }
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 586,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 684,
+            "w": 1140,
+            "h": 596
+          },
+          "river_y": 684
+        },
+        {
+          "layer_type": "span_connector",
+          "id": "e03s6-bridge-system",
+          "bridge_type": "truong_tien",
+          "perspective": "side",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 684,
+          "bbox": {
+            "x": 0,
+            "y": 519,
+            "w": 984,
+            "h": 383
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03s6-card",
+          "parent_id": null,
+          "text_excerpt": "HỒ SƠ TẬP 043 lần cầu Trường Tiền sập→ Đều rơi vào nửa bờ bắc!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 32,
+            "y": 31,
+            "w": 544,
+            "h": 263
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": "e03s6-card",
+          "text_excerpt": "HỒ SƠ TẬP 04",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 54,
+            "y": 39,
+            "w": 220,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e03s6-st",
+          "parent_id": null,
+          "text_excerpt": "3 LẦN SẬP!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 585,
+            "y": 55,
+            "w": 380,
+            "h": 120
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e03s6-yrs",
+          "parent_id": null,
+          "text_excerpt": "1904 · 1946 · 1968",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 302,
+            "w": 320,
+            "h": 57
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e03s6-nb",
+          "parent_id": null,
+          "text_excerpt": "NỬA BỜ BẮC (TẢ NGẠN)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 534,
+            "y": 376,
+            "w": 425,
+            "h": 60
+          }
+        },
+        {
+          "layer_type": "actor",
+          "id": "e03s6-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 706,
+            "y": 1069,
+            "w": 233,
+            "h": 211
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e03s6-bub",
+          "parent_id": null,
+          "text_excerpt": "Nhớ ghé coi nha!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 346,
+            "y": 1024,
+            "w": 322,
+            "h": 112
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e03s6-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    }
+  ]
+}

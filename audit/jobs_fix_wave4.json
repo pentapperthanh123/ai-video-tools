@@ -1,0 +1,100 @@
+[
+  {
+    "id": "ep05-s03-cau-phao",
+    "frame": 0,
+    "ep": "ep05",
+    "scene": "s03-cau-phao",
+    "out": "f:\\huecuatui\\episodes\\ep05\\scenes\\scene_03.png"
+  },
+  {
+    "id": "ep05-s05-ten-quen-mieng",
+    "frame": 0,
+    "ep": "ep05",
+    "scene": "s05-ten-quen-mieng",
+    "out": "f:\\huecuatui\\episodes\\ep05\\scenes\\scene_05.png"
+  },
+  {
+    "id": "ep06-s03-ke-van",
+    "frame": 0,
+    "ep": "ep06",
+    "scene": "s03-ke-van",
+    "out": "f:\\huecuatui\\episodes\\ep06\\scenes\\scene_03.png"
+  },
+  {
+    "id": "ep08-s06-tap-sau",
+    "frame": 0,
+    "ep": "ep08",
+    "scene": "s06-tap-sau",
+    "out": "f:\\huecuatui\\episodes\\ep08\\scenes\\scene_06.png"
+  },
+  {
+    "id": "ep09-cover",
+    "frame": 0,
+    "ep": "ep09",
+    "scene": "cover",
+    "out": "f:\\huecuatui\\episodes\\ep09\\scenes\\cover.png"
+  },
+  {
+    "id": "ep09-s01-hook",
+    "frame": 0,
+    "ep": "ep09",
+    "scene": "s01-hook",
+    "out": "f:\\huecuatui\\episodes\\ep09\\scenes\\scene_01.png"
+  },
+  {
+    "id": "ep09-s03-dung-lai-1601",
+    "frame": 0,
+    "ep": "ep09",
+    "scene": "s03-dung-lai-1601",
+    "out": "f:\\huecuatui\\episodes\\ep09\\scenes\\scene_03.png"
+  },
+  {
+    "id": "ep09-s04-linh-mu-1862",
+    "frame": 0,
+    "ep": "ep09",
+    "scene": "s04-linh-mu-1862",
+    "out": "f:\\huecuatui\\episodes\\ep09\\scenes\\scene_04.png"
+  },
+  {
+    "id": "ep09-s05-tap-sau",
+    "frame": 0,
+    "ep": "ep09",
+    "scene": "s05-tap-sau",
+    "out": "f:\\huecuatui\\episodes\\ep09\\scenes\\scene_05.png"
+  },
+  {
+    "id": "ep10-s05-tap-sau",
+    "frame": 0,
+    "ep": "ep10",
+    "scene": "s05-tap-sau",
+    "out": "f:\\huecuatui\\episodes\\ep10\\scenes\\scene_05.png"
+  },
+  {
+    "id": "ep11-cover",
+    "frame": 0,
+    "ep": "ep11",
+    "scene": "cover",
+    "out": "f:\\huecuatui\\episodes\\ep11\\scenes\\cover.png"
+  },
+  {
+    "id": "ep11-s04-bia-1715",
+    "frame": 0,
+    "ep": "ep11",
+    "scene": "s04-bia-1715",
+    "out": "f:\\huecuatui\\episodes\\ep11\\scenes\\scene_04.png"
+  },
+  {
+    "id": "ep11-s05-an-chin-chu",
+    "frame": 0,
+    "ep": "ep11",
+    "scene": "s05-an-chin-chu",
+    "out": "f:\\huecuatui\\episodes\\ep11\\scenes\\scene_05.png"
+  },
+  {
+    "id": "ep12-s02-tin-don",
+    "frame": 0,
+    "ep": "ep12",
+    "scene": "s02-tin-don",
+    "out": "f:\\huecuatui\\episodes\\ep12\\scenes\\scene_02.png"
+  }
+]

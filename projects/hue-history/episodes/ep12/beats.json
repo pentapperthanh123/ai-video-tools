@@ -1,0 +1,332 @@
+[
+ {
+  "key": "s1_love",
+  "scene": "ep12-s01-hook",
+  "phrase": "đang yêu",
+  "what": "Tim đỏ bật trên đầu cặp đôi",
+  "t": 0.84,
+  "frame": 25,
+  "cue": "Đi Huế mà đang yêu, chắc bạn từng bị",
+  "t_rel": 0.84
+ },
+ {
+  "key": "s1_warn",
+  "scene": "ep12-s01-hook",
+  "phrase": "bị dọa",
+  "what": "Bong bóng lời dọa: Lên Thiên Mụ là chia tay đó!",
+  "t": 1.89,
+  "frame": 57,
+  "cue": "chắc bạn từng bị dọa: dắt nhau lên chùa",
+  "t_rel": 1.89
+ },
+ {
+  "key": "s1_temple",
+  "scene": "ep12-s01-hook",
+  "phrase": "chùa Thiên Mụ",
+  "what": "Nhãn CHÙA THIÊN MỤ chỉ vào tháp trên đồi",
+  "t": 3.11,
+  "frame": 93,
+  "cue": "dắt nhau lên chùa Thiên Mụ là về chia tay.",
+  "t_rel": 3.11
+ },
+ {
+  "key": "s1_split",
+  "scene": "ep12-s01-hook",
+  "phrase": "chia tay",
+  "what": "Tim nứt đôi (CrackedHeart) thay tim đỏ",
+  "t": 3.95,
+  "frame": 118,
+  "cue": "Mụ là về chia tay. Vậy lời nguyền đó",
+  "t_rel": 3.95
+ },
+ {
+  "key": "s1_curse",
+  "scene": "ep12-s01-hook",
+  "phrase": "lời nguyền",
+  "what": "Ruy-băng đỏ LỜI NGUYỀN? quấn ngang cặp đôi",
+  "t": 5.3,
+  "frame": 159,
+  "cue": "chia tay. Vậy lời nguyền đó có thật không?",
+  "t_rel": 5.3
+ },
+ {
+  "key": "s1_q",
+  "scene": "ep12-s01-hook",
+  "phrase": "có thật không",
+  "what": "Linh vật nhún vai + dấu hỏi",
+  "t": 5.89,
+  "frame": 177,
+  "cue": "lời nguyền đó có thật không?",
+  "t_rel": 5.89
+ },
+ {
+  "key": "s2_nnc",
+  "scene": "ep12-s02-tin-don",
+  "phrase": "nhà nghiên cứu Hồ Vĩnh",
+  "what": "Hồ sơ THEO NNC. HỒ VĨNH + linh vật đọc hồ sơ",
+  "t": 7.6,
+  "frame": 228,
+  "cue": "Theo nhà nghiên cứu Hồ Vĩnh, lời nguyền chia tay",
+  "t_rel": 0.39
+ },
+ {
+  "key": "s2_curse",
+  "scene": "ep12-s02-tin-don",
+  "phrase": "lời nguyền chia tay",
+  "what": "Thẻ LỜI NGUYỀN CHIA TAY trong hồ sơ",
+  "t": 8.69,
+  "frame": 261,
+  "cue": "cứu Hồ Vĩnh, lời nguyền chia tay chỉ là một tin",
+  "t_rel": 1.48
+ },
+ {
+  "key": "s2_rumor",
+  "scene": "ep12-s02-tin-don",
+  "phrase": "tin đồn",
+  "what": "HERO: mộc đỏ TIN ĐỒN! đập xuống ruy-băng",
+  "t": 9.83,
+  "frame": 295,
+  "cue": "chỉ là một tin đồn dân gian. Người này",
+  "t_rel": 2.62
+ },
+ {
+  "key": "s2_folk",
+  "scene": "ep12-s02-tin-don",
+  "phrase": "dân gian",
+  "what": "Tag DÂN GIAN · TRUYỀN MIỆNG",
+  "t": 10.21,
+  "frame": 306,
+  "cue": "một tin đồn dân gian. Người này kể người",
+  "t_rel": 3.0
+ },
+ {
+  "key": "s2_p1",
+  "scene": "ep12-s02-tin-don",
+  "phrase": "Người này",
+  "what": "Người 1 thì thầm: Nghe nói…",
+  "t": 11.32,
+  "frame": 340,
+  "cue": "đồn dân gian. Người này kể người kia, nghe",
+  "t_rel": 4.11
+ },
+ {
+  "key": "s2_p2",
+  "scene": "ep12-s02-tin-don",
+  "phrase": "người kia",
+  "what": "Người 2 kể tiếp: …chia tay đó!",
+  "t": 11.87,
+  "frame": 356,
+  "cue": "Người này kể người kia, nghe mãi rồi tưởng",
+  "t_rel": 4.66
+ },
+ {
+  "key": "s2_believe",
+  "scene": "ep12-s02-tin-don",
+  "phrase": "tưởng thật",
+  "what": "Người 3: Thiệt hả?! + mũi tên chuỗi truyền miệng",
+  "t": 13.14,
+  "frame": 394,
+  "cue": "nghe mãi rồi tưởng thật.",
+  "t_rel": 5.93
+ },
+ {
+  "key": "s3_twist",
+  "scene": "ep12-s03-hang-thuan",
+  "phrase": "Ngược đời",
+  "what": "Linh vật ngạc nhiên + tag NGƯỢC ĐỜI",
+  "t": 14.55,
+  "frame": 436,
+  "cue": "Ngược đời hơn nữa: chính chùa",
+  "t_rel": 0.2
+ },
+ {
+  "key": "s3_temple",
+  "scene": "ep12-s03-hang-thuan",
+  "phrase": "chính chùa Thiên Mụ",
+  "what": "Nhãn CHÍNH CHÙA chỉ vào sân chùa",
+  "t": 15.62,
+  "frame": 469,
+  "cue": "đời hơn nữa: chính chùa Thiên Mụ từng tổ chức lễ",
+  "t_rel": 1.27
+ },
+ {
+  "key": "s3_ht",
+  "scene": "ep12-s03-hang-thuan",
+  "phrase": "lễ hằng thuận",
+  "what": "Thẻ LỄ HẰNG THUẬN",
+  "t": 16.85,
+  "frame": 506,
+  "cue": "từng tổ chức lễ hằng thuận, tức là lễ cưới",
+  "t_rel": 2.5
+ },
+ {
+  "key": "s3_wed",
+  "scene": "ep12-s03-hang-thuan",
+  "phrase": "lễ cưới",
+  "what": "Dòng = lễ cưới theo nghi thức nhà Phật",
+  "t": 17.93,
+  "frame": 538,
+  "cue": "thuận, tức là lễ cưới theo nghi thức nhà",
+  "t_rel": 3.58
+ },
+ {
+  "key": "s3_buddha",
+  "scene": "ep12-s03-hang-thuan",
+  "phrase": "nhà Phật",
+  "what": "Bánh xe Pháp luân bật sau cặp đôi",
+  "t": 18.73,
+  "frame": 562,
+  "cue": "theo nghi thức nhà Phật, chúc phúc cho đôi",
+  "t_rel": 4.38
+ },
+ {
+  "key": "s3_bless",
+  "scene": "ep12-s03-hang-thuan",
+  "phrase": "chúc phúc cho đôi lứa",
+  "what": "Thiệp chúc phúc (2 nhẫn + sen) + tim trên cặp đôi",
+  "t": 19.25,
+  "frame": 578,
+  "cue": "thức nhà Phật, chúc phúc cho đôi lứa. Chùa mà nguyền chia",
+  "t_rel": 4.9
+ },
+ {
+  "key": "s3_vs",
+  "scene": "ep12-s03-hang-thuan",
+  "phrase": "nguyền chia tay",
+  "what": "Ruy-băng NGUYỀN CHIA TAY nhỏ bên trái",
+  "t": 21.2,
+  "frame": 636,
+  "cue": "lứa. Chùa mà nguyền chia tay, sao lại đi chúc",
+  "t_rel": 6.85
+ },
+ {
+  "key": "s3_why",
+  "scene": "ep12-s03-hang-thuan",
+  "phrase": "sao lại",
+  "what": "Dấu ≠ giữa ruy-băng và CHÚC PHÚC + bong bóng",
+  "t": 21.97,
+  "frame": 659,
+  "cue": "nguyền chia tay, sao lại đi chúc phúc cho",
+  "t_rel": 7.62
+ },
+ {
+  "key": "s4_q",
+  "scene": "ep12-s04-chuong-1815",
+  "phrase": "nhớ gì",
+  "what": "Linh vật chỉ tay + bong bóng Nhớ chi?",
+  "t": 24.64,
+  "frame": 739,
+  "cue": "Vậy nhớ gì ở Thiên Mụ? Không",
+  "t_rel": 0.48
+ },
+ {
+  "key": "s4_notcurse",
+  "scene": "ep12-s04-chuong-1815",
+  "phrase": "Không phải lời nguyền",
+  "what": "Ruy-băng LỜI NGUYỀN bị gạch chéo, bay đi",
+  "t": 26.27,
+  "frame": 788,
+  "cue": "ở Thiên Mụ? Không phải lời nguyền, mà là tiếng chuông.",
+  "t_rel": 2.11
+ },
+ {
+  "key": "s4_bell",
+  "scene": "ep12-s04-chuong-1815",
+  "phrase": "tiếng chuông",
+  "what": "Sóng âm vàng tỏa ra từ lầu chuông (chuông 1815 ngân)",
+  "t": 27.65,
+  "frame": 830,
+  "cue": "nguyền, mà là tiếng chuông. Ở chùa có một",
+  "t_rel": 3.49
+ },
+ {
+  "key": "s4_tower",
+  "scene": "ep12-s04-chuong-1815",
+  "phrase": "quả chuông",
+  "what": "Nhãn QUẢ CHUÔNG chỉ vào chuông trong lầu",
+  "t": 29.52,
+  "frame": 886,
+  "cue": "chùa có một quả chuông đúc năm 1815.",
+  "t_rel": 5.36
+ },
+ {
+  "key": "s4_1815",
+  "scene": "ep12-s04-chuong-1815",
+  "phrase": "năm 1815",
+  "what": "Thẻ ĐÚC NĂM 1815 (số lớn)",
+  "t": 30.1,
+  "frame": 903,
+  "cue": "quả chuông đúc năm 1815.",
+  "t_rel": 5.94
+ },
+ {
+  "key": "s5_108",
+  "scene": "ep12-s05-108-tieng",
+  "phrase": "một trăm lẻ tám tiếng",
+  "what": "Bộ đếm 0 → 108 + dải sóng âm 108 vạch quét",
+  "t": 33.0,
+  "frame": 990,
+  "cue": "Chuông thỉnh đủ một trăm lẻ tám tiếng, từng tiếng một. Lần",
+  "t_rel": 0.81
+ },
+ {
+  "key": "s5_each",
+  "scene": "ep12-s05-108-tieng",
+  "phrase": "từng tiếng một",
+  "what": "Nhãn 1 VẠCH = 1 TIẾNG CHUÔNG",
+  "t": 34.23,
+  "frame": 1027,
+  "cue": "lẻ tám tiếng, từng tiếng một. Lần sau lên Thiên",
+  "t_rel": 2.04
+ },
+ {
+  "key": "s5_couple",
+  "scene": "ep12-s05-108-tieng",
+  "phrase": "nắm tay nhau",
+  "what": "Cặp đôi nắm tay + tim bên bờ sông",
+  "t": 36.83,
+  "frame": 1105,
+  "cue": "Thiên Mụ, cứ nắm tay nhau mà nghe chuông nhé!",
+  "t_rel": 4.64
+ },
+ {
+  "key": "s5_listen",
+  "scene": "ep12-s05-108-tieng",
+  "phrase": "nghe chuông",
+  "what": "Bong bóng Nghe chuông nghen!",
+  "t": 37.54,
+  "frame": 1126,
+  "cue": "tay nhau mà nghe chuông nhé! Tập phụ, mình",
+  "t_rel": 5.35
+ },
+ {
+  "key": "s5_next",
+  "scene": "ep12-s05-108-tieng",
+  "phrase": "Tập phụ",
+  "what": "Thẻ mồi TẬP PHỤ + linh vật chỉ tay",
+  "t": 38.82,
+  "frame": 1165,
+  "cue": "nghe chuông nhé! Tập phụ, mình mở hồ sơ",
+  "t_rel": 6.63
+ },
+ {
+  "key": "s5_bridge",
+  "scene": "ep12-s05-108-tieng",
+  "phrase": "cầu Trường Tiền",
+  "what": "Cầu Trường Tiền mini trong thẻ",
+  "t": 40.06,
+  "frame": 1202,
+  "cue": "mở hồ sơ cầu Trường Tiền: có chắc hãng Eiffel",
+  "t_rel": 7.87
+ },
+ {
+  "key": "s5_eiffel",
+  "scene": "ep12-s05-108-tieng",
+  "phrase": "hãng Eiffel",
+  "what": "Tháp Eiffel mini + dấu ?",
+  "t": 41.16,
+  "frame": 1235,
+  "cue": "Tiền: có chắc hãng Eiffel xây từ đầu?",
+  "t_rel": 8.97
+ }
+]

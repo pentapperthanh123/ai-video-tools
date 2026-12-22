@@ -1,0 +1,10 @@
+  synth ep07-s05-dai-tu (31 tiếng)
+  synth ep07-s06-chot (27 tiếng)
+ep07: 161 tiếng · 54.62 s · 6 cảnh · 23 câu phụ đề -> episodes\ep07\out\ep07_vo.wav
+   ep07-s01-hook                        0.00 →  12.01  (12.01 s)
+   ep07-s02-cau-dap                    12.01 →  19.43  (7.43 s)
+   ep07-s03-15-khoang                  19.43 →  25.71  (6.27 s)
+   ep07-s04-chan-man                   25.71 →  34.06  (8.36 s)
+   ep07-s05-dai-tu                     34.06 →  42.82  (8.76 s)
+   ep07-s06-chot                       42.82 →  54.62  (11.80 s)
+exit 0

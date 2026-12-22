@@ -1,0 +1,148 @@
+{
+  "ep": "bonus",
+  "summary": {
+    "total_scenes": 8,
+    "passed": 8,
+    "failed": 0,
+    "critical_violations": 0,
+    "overall_verdict": "PASS"
+  },
+  "scenes": [
+    {
+      "id": "bonus-cover",
+      "label": "Ảnh bìa",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 13.69,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/bonus_dau_thau_eiffel/scenes/cover.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "bonus-s00-hook",
+      "label": "Mở đầu (Hook)",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 0.79,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/bonus_dau_thau_eiffel/scenes/scene_00.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "bonus-s01-dau-thau-1897",
+      "label": "Hồi 1: Đấu thầu 1897",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 1,
+      "overlap_count": 0,
+      "dead_space_pct": 8.58,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/bonus_dau_thau_eiffel/scenes/scene_01.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "bonus-s02-schneider-letellier",
+      "label": "Hồi 2: Schneider & Letellier",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 3.93,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/bonus_dau_thau_eiffel/scenes/scene_02.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "bonus-s03-eiffel-rot-thau",
+      "label": "Hồi 3: Eiffel rớt thầu",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 2,
+      "overlap_count": 0,
+      "dead_space_pct": 1.42,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/bonus_dau_thau_eiffel/scenes/scene_03.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "bonus-s04-loi-nguoc-dong",
+      "label": "Hồi 4: Đại tu 1937–1939",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 1,
+      "overlap_count": 0,
+      "dead_space_pct": 1.34,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/bonus_dau_thau_eiffel/scenes/scene_04.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "bonus-s05-tai-thiet-2026",
+      "label": "Hồi 5: 1946 → 2026",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 1,
+      "overlap_count": 0,
+      "dead_space_pct": 2.68,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/bonus_dau_thau_eiffel/scenes/scene_05.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "bonus-s06-chot",
+      "label": "Chốt & mồi Tập 2",
+      "verdict": "PASS",
+      "bridge_width_ratio": 1.0,
+      "bridge_height_px": 383,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 12.98,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/bonus_dau_thau_eiffel/scenes/scene_06.png",
+      "critical_count": 0,
+      "violations": []
+    }
+  ]
+}

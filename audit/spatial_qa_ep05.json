@@ -1,0 +1,114 @@
+{
+  "ep": "ep05",
+  "summary": {
+    "total_scenes": 6,
+    "passed": 6,
+    "failed": 0,
+    "critical_violations": 0,
+    "overall_verdict": "PASS"
+  },
+  "scenes": [
+    {
+      "id": "ep05-cover",
+      "label": "Ảnh bìa",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 10.54,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep05/scenes/cover.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep05-s01-hook",
+      "label": "S1 · Cầu Mới hơn 50 tuổi",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 12.98,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep05/scenes/scene_01.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep05-s02-ho-so",
+      "label": "S2 · Hồ sơ 374,65 m × 17 m",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 7.24,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep05/scenes/scene_02.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep05-s03-cau-phao",
+      "label": "S3 · Cầu phao tạm 1968",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 14.4,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep05/scenes/scene_03.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep05-s04-moi-so-voi-ai",
+      "label": "S4 · Mới so với ai?",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 7.63,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep05/scenes/scene_04.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep05-s05-ten-quen-mieng",
+      "label": "S5 · Quen miệng & mồi Tập 06",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 12.67,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep05/scenes/scene_05.png",
+      "critical_count": 0,
+      "violations": []
+    }
+  ]
+}

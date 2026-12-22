@@ -1,0 +1,53 @@
+{
+  "project": "_smoke_test",
+  "profile": "youtube_16x9",
+  "rules_file": "data/qa_rules.json",
+  "engine": "core/qa/layout_logic_qa.py (Chromium DOM bbox via Remotion openBrowser + Shapely STRtree)",
+  "ep": "smoke01",
+  "summary": {
+    "total_scenes": 2,
+    "passed": 2,
+    "failed": 0,
+    "critical_violations": 0,
+    "warnings": 0,
+    "overall_verdict": "PASS"
+  },
+  "scenes": [
+    {
+      "id": "smoke01-s01-layout",
+      "label": "Cảnh 1: layout + pack",
+      "verdict": "PASS",
+      "bridge_width_ratio": 1.0,
+      "bridge_height_px": 188,
+      "mascot_anchor": [
+        "ground"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 47.54,
+      "dead_gap_pct": 7.04,
+      "png": "F:/huecuatui/projects/_smoke_test/episodes/smoke01/scenes/scene_01.png",
+      "critical_count": 0,
+      "warning_count": 0,
+      "violations": [],
+      "warnings": []
+    },
+    {
+      "id": "smoke01-s02-citation",
+      "label": "Cảnh 2: citation + timeline",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [],
+      "citation_count": 1,
+      "overlap_count": 0,
+      "dead_space_pct": 35.65,
+      "dead_gap_pct": 6.39,
+      "png": "F:/huecuatui/projects/_smoke_test/episodes/smoke01/scenes/scene_02.png",
+      "critical_count": 0,
+      "warning_count": 0,
+      "violations": [],
+      "warnings": []
+    }
+  ]
+}

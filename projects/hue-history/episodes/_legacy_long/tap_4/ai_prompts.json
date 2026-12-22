@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ep04-s01-lop-ten-goi",
+    "purpose": "Lớp nền minh họa truyền thuyết (gắn nhãn TRUYỀN THUYẾT bằng SVG): bà lão áo đỏ quần xanh trên gò đồi Hà Khê bên sông Hương, tan thành mây. Chữ/năm do SVG vẽ.",
+    "prompt": "A faceless elderly Vietnamese woman in a red long tunic and blue trousers sitting on a grassy mound atop a gentle riverside hill, her figure dissolving into soft swirling clouds and mist, wide calm river curving below, distant blue mountain ridge, early morning light, legend atmosphere, generous empty sky in the upper fifth and calm plain areas on the right and bottom edges for overlays, 2D flat editorial comic illustration, clean bold dark ink outlines (#1E1E1E), warm cream paper texture (#F5EFE6), Hue Vietnam heritage palette (indigo navy #2B2D42, terracotta red #9E3323, muted gold #C89B3C, river teal #4D7C8A, metallic silver #AEB6BF), subtle halftone shading, crisp neo-brutalist comic layering, rich architectural details, no random gibberish text, no watermark, vertical composition.",
+    "negative": "text, letters, numbers, captions, signage text, logo, watermark, signature, photorealistic, 3d render, low-poly, blurry, recognizable real faces, gore, fire on people, modern buildings, pagoda tower, square tower, crowds"
+  },
+  {
+    "id": "ep04-s02-thap-phuoc-duyen",
+    "purpose": "Lớp nền bão Giáp Thìn 1904 quét qua sân chùa trên đồi Hà Khê (đình Hương Nguyện bị gió lốc cuốn); tháp vẫn đứng. Năm 1904 và nhãn do SVG vẽ.",
+    "prompt": "A violent typhoon sweeping across a hilltop pagoda courtyard beside a wide river, an octagonal seven-tier brick pagoda tower standing firm in the background, in the foreground a small open wooden pavilion with a dharma wheel ornament on its roof being torn apart by swirling black wind, flying roof tiles and leaves, dark storm clouds with gold lightning, rain streaks, dramatic but non-violent, no people, empty upper fifth for a title and calm right and bottom margins, 2D flat editorial comic illustration, clean bold dark ink outlines (#1E1E1E), warm cream paper texture (#F5EFE6), Hue Vietnam heritage palette (indigo navy #2B2D42, terracotta red #9E3323, muted gold #C89B3C, river teal #4D7C8A, metallic silver #AEB6BF), subtle halftone shading, crisp neo-brutalist comic layering, rich architectural details, no random gibberish text, no watermark, vertical composition.",
+    "negative": "text, letters, numbers, captions, signage text, logo, watermark, signature, photorealistic, 3d render, low-poly, blurry, recognizable real faces, gore, fire on people, square pagoda, five tiers, six tiers, eight tiers, nine tiers, people injured, fire"
+  },
+  {
+    "id": "ep04-s03-bao-vat",
+    "purpose": "Minh họa (không chữ) lầu chuông cổng chùa với quả chuông đồng 1815 lắc nhẹ, vòng sóng âm vàng; tách biệt với Đại Hồng Chung 1710 (vẽ SVG). Nhãn năm do SVG.",
+    "prompt": "A small two-tier roofed bell pavilion beside a temple gate, a bronze temple bell hanging inside with a horizontal wooden log striker swung back on ropes, concentric golden sound wave rings radiating outward, terracotta pillars, indigo tiled roof with upturned eaves, pine trees, soft late afternoon light, no people, empty upper fifth and calm right and bottom margins, 2D flat editorial comic illustration, clean bold dark ink outlines (#1E1E1E), warm cream paper texture (#F5EFE6), Hue Vietnam heritage palette (indigo navy #2B2D42, terracotta red #9E3323, muted gold #C89B3C, river teal #4D7C8A, metallic silver #AEB6BF), subtle halftone shading, crisp neo-brutalist comic layering, rich architectural details, no random gibberish text, no watermark, vertical composition.",
+    "negative": "text, letters, numbers, captions, signage text, logo, watermark, signature, photorealistic, 3d render, low-poly, blurry, recognizable real faces, gore, fire on people, inscriptions on the bell, two bells, modern speakers"
+  },
+  {
+    "id": "ep04-s05-loi-nguyen-108",
+    "purpose": "Lớp nền chuông 108 tiếng lúc hoàng hôn → rạng sáng: sóng âm đồng từ lầu chuông lan khắp mặt sông Hương; bộ đếm 01→108 và giờ 19:30/03:30 do SVG vẽ.",
+    "prompt": "Twilight over a wide calm river in central Vietnam, a hilltop pagoda with an octagonal seven-tier brick tower silhouetted against a violet and amber dusk sky, golden concentric sound rings spreading from a small bell pavilion across the water surface, a lone wooden sampan with a bamboo canopy, eight small grey clouds drifting away and dissolving, serene contemplative mood, gentle reflections, empty upper fifth and calm right and bottom margins, 2D flat editorial comic illustration, clean bold dark ink outlines (#1E1E1E), warm cream paper texture (#F5EFE6), Hue Vietnam heritage palette (indigo navy #2B2D42, terracotta red #9E3323, muted gold #C89B3C, river teal #4D7C8A, metallic silver #AEB6BF), subtle halftone shading, crisp neo-brutalist comic layering, rich architectural details, no random gibberish text, no watermark, vertical composition.",
+    "negative": "text, letters, numbers, captions, signage text, logo, watermark, signature, photorealistic, 3d render, low-poly, blurry, recognizable real faces, gore, fire on people, square pagoda, wrong number of tiers, fireworks, city skyscrapers"
+  },
+  {
+    "id": "ep04-s05-loi-nguyen-108-legend",
+    "purpose": "Khung truyện tranh màu trầm kể tích đôi trai gái bên sông Hương (sẽ đóng mộc TRUYỀN MIỆNG bằng SVG). Nhân vật không mặt, không chữ.",
+    "prompt": "Muted desaturated comic panel, a faceless young couple in traditional Vietnamese clothing holding hands on a reedy riverbank at night under a full moon, a distant hill with a tiny seven-tier tower silhouette, quiet melancholic folk-tale mood, grey-blue tones with soft halftone, no tragedy depicted, 2D flat editorial comic illustration, clean bold dark ink outlines (#1E1E1E), warm cream paper texture (#F5EFE6), Hue Vietnam heritage palette (indigo navy #2B2D42, terracotta red #9E3323, muted gold #C89B3C, river teal #4D7C8A, metallic silver #AEB6BF), subtle halftone shading, crisp neo-brutalist comic layering, rich architectural details, no random gibberish text, no watermark, vertical composition.",
+    "negative": "text, letters, numbers, captions, signage text, logo, watermark, signature, photorealistic, 3d render, low-poly, blurry, recognizable real faces, gore, fire on people, drowning, death, blood, bright saturated colors"
+  },
+  {
+    "id": "ep04-s04-the-ky-xx",
+    "purpose": "Minh họa (không chữ, không biển số) vườn thông yên tĩnh sau chùa với mộ tháp — lớp nền cuối Hồi 4. Không vẽ xe, không người, không lửa.",
+    "prompt": "A quiet pine grove behind a Vietnamese Buddhist pagoda, tall pine trees with layered needle canopies, a small stone memorial stupa with tiered roofs in a clearing, mossy stone path, soft filtered morning light, solemn and respectful atmosphere, no people, empty upper fifth and calm right and bottom margins, 2D flat editorial comic illustration, clean bold dark ink outlines (#1E1E1E), warm cream paper texture (#F5EFE6), Hue Vietnam heritage palette (indigo navy #2B2D42, terracotta red #9E3323, muted gold #C89B3C, river teal #4D7C8A, metallic silver #AEB6BF), subtle halftone shading, crisp neo-brutalist comic layering, rich architectural details, no random gibberish text, no watermark, vertical composition.",
+    "negative": "text, letters, numbers, captions, signage text, logo, watermark, signature, photorealistic, 3d render, low-poly, blurry, recognizable real faces, gore, fire on people, cars, fire, flames, smoke, crowds, graves with names"
+  }
+]

@@ -1,0 +1,25 @@
+  @remotion/captions               spec=4.0.550    installed=4.0.550    OK
+  @remotion/cli                    spec=4.0.550    installed=4.0.550    OK
+  @remotion/eslint-config-flat     spec=4.0.550    installed=4.0.550    OK
+  @remotion/google-fonts           spec=4.0.550    installed=4.0.550    OK
+  @remotion/media                  spec=4.0.550    installed=4.0.550    OK
+  @remotion/three                  spec=4.0.550    installed=4.0.550    OK
+  @remotion/transitions            spec=4.0.550    installed=4.0.550    OK
+  remotion                         spec=4.0.550    installed=4.0.550    OK
+VERSION CHECK PASSED: 8 packages, all exactly 4.0.550
+EXIT 0
+TSC EXIT 0
+OK   neo-brutalist-paper  BeVietnamPro   w=500,600,700,800,900 subsets=vietnamese,latin,latin-ext 
+OK   neo-brutalist-paper  Baloo2         w=600,700,800 subsets=vietnamese,latin 
+OK   neo-brutalist-paper  JetBrainsMono  w=400,700 subsets=vietnamese,latin,latin-ext 
+OK   editorial-light      Inter          w=400,500,600,700 subsets=vietnamese,latin,latin-ext 
+OK   editorial-light      Lora           w=500,600,700 subsets=vietnamese,latin,latin-ext 
+OK   editorial-light      JetBrainsMono  w=400,700 subsets=vietnamese,latin,latin-ext 
+FONTS EXIT 0
+  OK   config/studio.config.json
+  OK   config/qa_profiles.json
+  OK   projects/_smoke_test/project.config.json
+  OK   projects/hue-history/project.config.json
+  OK   projects/_smoke_test/data/qa_rules.json
+  OK   projects/hue-history/data/qa_rules.json
+SCHEMA EXIT 0

@@ -1,0 +1,156 @@
+{
+  "audit_version": "1.0",
+  "scope": "video/src/shared/, video/src/episodes/{ep01,ep04,bonus}, video/src/shared/IntroOutro.tsx",
+  "stage_spec": {
+    "canvas_w": 1080,
+    "canvas_h": 1920,
+    "panel_w": 984,
+    "panel_h": 1280,
+    "panel_origin": [48, 600]
+  },
+  "laws_checked": [
+    "L1_bridge_full_width_100pct",
+    "L2_mascot_gravity_anchor",
+    "L3_zero_illegal_bbox_overlap",
+    "L4_dead_space_and_balance",
+    "L5_geography_and_architecture",
+    "L6_spelling_and_highlight_alignment",
+    "L7_root_shared_components"
+  ],
+  "shared_root_defects": [
+    {
+      "file": "video/src/shared/Backdrop.tsx",
+      "defects": ["wrong_landmark", "orphan_embankment", "oversized_lamp", "cloud_ui_collision"],
+      "notes": "HueSkyline unconditionally renders 7-tier Thien Mu tower behind Cau Truong Tien; Backdrop draws detached bottom corner Embankment wedges at y=1110 unconnected to bridge abutments and oversized StreetLamp (s=0.8, 156px tall)."
+    },
+    {
+      "file": "video/src/shared/heritage/TruongTienBridge.tsx",
+      "defects": ["bridge_floating_end"],
+      "notes": "Spans run from X0=60 to X0+6*180=1140 in viewBox 0..1200 without approach road decks or abutment banks extending past x<=0 and x>=1200; default rendered height (258px at w=940) is below 0.28*stage_height (358.4px)."
+    },
+    {
+      "file": "video/src/shared/Mascot.tsx",
+      "defects": ["no_anchor_validation"],
+      "notes": "Mascot renders full legs/shoes even when placed mid-sky or on water, with no anchorMode constraint."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep01-cover",
+      "file": "video/src/episodes/ep01/Cover.tsx",
+      "still": "episodes/ep01/scenes/cover.png",
+      "status": "FAIL",
+      "violations": [
+        { "law": "L1", "code": "bridge_floating_end", "detail": "SIDE={x:22, y:540, w:940} leaves water gaps outside both abutments; bridge height ~258px (< 358px)." },
+        { "law": "L1", "code": "orphan_embankment", "detail": "Detached stone embankments at y=1110 with oversized lamps (156px) not aligned with bridge abutments." },
+        { "law": "L2", "code": "mascot_ungrounded", "detail": "Mascot at (640,232,h=300) hovers with feet at y=532 in open sky above horizon y=745." },
+        { "law": "L3", "code": "cloud_ui_collision", "detail": "Cloud (40,70,s=1.1) peeks behind top edge of '6 x 2 = 12' card." },
+        { "law": "L5", "code": "wrong_landmark", "detail": "Thien Mu tower rendered directly behind span 2-3 of Cau Truong Tien." }
+      ]
+    },
+    {
+      "id": "ep01-s01-hook",
+      "file": "video/src/episodes/ep01/scenes/S01Hook.tsx",
+      "still": "episodes/ep01/scenes/scene_01.png",
+      "status": "FAIL",
+      "violations": [
+        { "law": "L1", "code": "bridge_floating_end", "detail": "SIDE={x:22, y:540, w:940} leaves open water at both bridge ends; bridge height ~258px." },
+        { "law": "L1", "code": "orphan_embankment", "detail": "Foreground split embankments at y=1110 with oversized lamps and tree canopy colliding bottom edge." },
+        { "law": "L2", "code": "mascot_ungrounded", "detail": "Mascot (shrug_question) at (664,250,h=290) hovers mid-sky at feet y=540." },
+        { "law": "L3", "code": "cloud_ui_collision", "detail": "Cloud at (40,70) overlaps behind CA DAO card; right cloud floats near mascot." },
+        { "law": "L5", "code": "wrong_landmark", "detail": "Thien Mu tower behind span 2-3." }
+      ]
+    },
+    {
+      "id": "ep01-s02-dem-nhip",
+      "file": "video/src/episodes/ep01/scenes/S02DemNhip.tsx",
+      "still": "episodes/ep01/scenes/scene_02.png",
+      "status": "FAIL",
+      "violations": [
+        { "law": "L1", "code": "bridge_floating_end", "detail": "SIDE={x:22, y:540, w:940} bridge does not touch x=0..984." },
+        { "law": "L1", "code": "orphan_embankment", "detail": "Split foreground embankments at y=1110; BO NAM/BO BAC tags sit over trees instead of bridge abutments." },
+        { "law": "L2", "code": "mascot_ungrounded", "detail": "Mascot (pointing) at (692,262,h=250) hovers mid-sky at feet y=512." },
+        { "law": "L3", "code": "cloud_ui_collision", "detail": "Clouds collide behind DINH NGHIA card and DEM DUNG stamp." },
+        { "law": "L5", "code": "wrong_landmark", "detail": "Thien Mu tower behind Truong Tien." }
+      ]
+    },
+    {
+      "id": "ep01-s03-12-vay",
+      "file": "video/src/episodes/ep01/scenes/S03MuoiHaiVay.tsx",
+      "still": "episodes/ep01/scenes/scene_03.png",
+      "status": "FAIL",
+      "violations": [
+        { "law": "L1", "code": "bridge_floating_end", "detail": "ObliqueBridge starts at x=50 and ends at x=894 with no approach roads/abutments reaching x<=0 and x>=984." },
+        { "law": "L2", "code": "mascot_ungrounded", "detail": "Mascot (magnifying_glass) at (704,168,h=230) hovers mid-sky at feet y=398." },
+        { "law": "L3", "code": "cloud_ui_collision", "detail": "Cloud at (560,360) sits behind gold dashed arrow and between NumBadge 10 and 11." },
+        { "law": "L4", "code": "dead_space_gt_15pct", "detail": "Lower river area y=800..1280 has large empty water expanse (~30% stage)." },
+        { "law": "L5", "code": "wrong_landmark", "detail": "Thien Mu tower visible behind back-row span 2." }
+      ]
+    },
+    {
+      "id": "ep01-s04-dao-chu",
+      "file": "video/src/episodes/ep01/scenes/S04DaoChu.tsx",
+      "still": "episodes/ep01/scenes/scene_04.png",
+      "status": "FAIL",
+      "violations": [
+        { "law": "L1", "code": "bridge_floating_end", "detail": "Bridge at (82,800,w=820) floats inside river margins; height ~225px (< 0.28*stage_h=358px)." },
+        { "law": "L1", "code": "orphan_embankment", "detail": "Foreground embankments at y=1110 clip across lower bridge pier view and caption safe zone." },
+        { "law": "L2", "code": "mascot_ungrounded", "detail": "Mascot (reading_archive) at (652,292,h=270) hovers on blank sky." },
+        { "law": "L3", "code": "cloud_ui_collision", "detail": "Cloud at (420,520) peeks behind THUAN TAI pill; THUC TE tag overlaps top edge separately instead of unified card badge; bridge & river enter bottom caption zone y>1000." },
+        { "law": "L4", "code": "dead_space_gt_15pct", "detail": "Over 35% blank beige sky in center/right; bridge pushed into bottom 15%." },
+        { "law": "L5", "code": "wrong_landmark", "detail": "Thien Mu tower behind bridge." },
+        { "law": "L6", "code": "spelling_term_unnoted", "detail": "Uses 6 VAI on card 1 and 12 VAY on card 2 without explicit (vai / vay) bridge note." }
+      ]
+    },
+    {
+      "id": "ep01-s05-xi-moong",
+      "file": "video/src/episodes/ep01/scenes/S05XiMoong.tsx",
+      "still": "episodes/ep01/scenes/scene_05.png",
+      "status": "FAIL",
+      "violations": [
+        { "law": "L1", "code": "bridge_floating_end", "detail": "Bridge at (20,680,w=660) floats with 300px open water gap on right; height ~181px (< 0.28*stage_h=358px)." },
+        { "law": "L1", "code": "orphan_embankment", "detail": "Right corner stone wedge at y=1110 + oversized lamp under caption zone." },
+        { "law": "L2", "code": "mascot_ungrounded", "detail": "Mascot (pointing) at (664,560,h=300) has feet y=860 standing directly on water surface below horizon y=824." },
+        { "law": "L3", "code": "ui_mascot_overlap", "detail": "Non la brim intersects bottom-right edge of TRANG TIEN SignBoard." },
+        { "law": "L3", "code": "cloud_ui_collision", "detail": "Cloud at (520,440) sits in mid-layout next to TAP SAU pill." },
+        { "law": "L4", "code": "dead_space_gt_15pct", "detail": "Excessive empty sky/water (~35-45%), small bridge, pills instead of concrete vs steel-frame signboards, missing cement/concrete deck visual." },
+        { "law": "L5", "code": "wrong_landmark", "detail": "Thien Mu tower behind bridge." },
+        { "law": "L6", "code": "marker_highlight_misaligned", "detail": "Marker background gradient inside Chip offsets/clips -oong, -on, -on highlights cleanly." }
+      ]
+    },
+    {
+      "id": "shared-outro",
+      "file": "video/src/shared/IntroOutro.tsx",
+      "still": "outro (video)",
+      "status": "FAIL",
+      "violations": [
+        { "law": "L1", "code": "bridge_floating_end", "detail": "Bridge at (22,448,w=940) does not span 0..984." },
+        { "law": "L2", "code": "mascot_ungrounded", "detail": "Mascot at (724,800,h=250) stands on water (y_foot=1050 below horizon y=700)." },
+        { "law": "L5", "code": "wrong_landmark", "detail": "Thien Mu tower drawn behind bridge." }
+      ]
+    },
+    {
+      "id": "ep04-all",
+      "file": "video/src/episodes/ep04/scenes/S01..S06",
+      "still": "ep04 (code, stills stubbed)",
+      "status": "FAIL",
+      "violations": [
+        { "law": "L1", "code": "bridge_floating_end", "detail": "MAIN = geo(22,600,940) leaves floating bridge ends." },
+        { "law": "L2", "code": "mascot_ungrounded", "detail": "Mascot placed mid-sky at y=120..330 without anchorMode." },
+        { "law": "L5", "code": "wrong_landmark", "detail": "Uses default Backdrop with Thien Mu behind Truong Tien." }
+      ]
+    },
+    {
+      "id": "bonus-all",
+      "file": "video/src/episodes/bonus/Cover.tsx & S00..S06",
+      "still": "bonus (video)",
+      "status": "FAIL",
+      "violations": [
+        { "law": "L1", "code": "bridge_floating_end", "detail": "TruongTienBridge placed at w=810..940 inside margin without full-width abutments/banks." },
+        { "law": "L2", "code": "mascot_ungrounded", "detail": "Several scenes place Mascot in open sky or standing directly on water below horizon." },
+        { "law": "L5", "code": "wrong_landmark", "detail": "Thien Mu tower visible behind Truong Tien." }
+      ]
+    }
+  ]
+}
+

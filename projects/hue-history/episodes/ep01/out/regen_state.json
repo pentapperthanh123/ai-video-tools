@@ -1,0 +1,49 @@
+{
+ "episode": "ep01",
+ "status": "done",
+ "rounds": 2,
+ "duration_s": 61.16,
+ "body_vo_s": 56.66,
+ "syllables": 177,
+ "scenes": {
+  "ep01-cover": {
+   "status": "done",
+   "issues": []
+  },
+  "ep01-s01-hook": {
+   "status": "done",
+   "issues": []
+  },
+  "ep01-s02-dem-nhip": {
+   "status": "done",
+   "issues": []
+  },
+  "ep01-s03-12-vay": {
+   "status": "done",
+   "issues": []
+  },
+  "ep01-s04-dao-chu": {
+   "status": "done",
+   "issues": []
+  },
+  "ep01-s05-xi-moong": {
+   "status": "done",
+   "issues": []
+  }
+ },
+ "fixed_in_round_2": [
+  "S1: mộc CHỈ THẤY 6? dời lên khoảng trời trống",
+  "S4: mũi tên đổi chỗ đè nhãn THỰC TẾ → nhãn tách thành Tag",
+  "S4: thẻ dị bản bị xuống dòng → nới 620 px",
+  "S5: chữ xi-moong gãy dòng → non-breaking hyphen; nâng cầu lấp khoảng trống",
+  "Cover: bong bóng thoại chỉ sai hướng",
+  "Intro: mộc TẬP 01 đè tựa đề → tách lên trên thẻ"
+ ],
+ "audio_qa": {
+  "lufs": -16.0,
+  "tp": -1.0,
+  "pass": true,
+  "sfx_cues": 61
+ },
+ "mp4": "episodes/ep01/out/ep01_preview.mp4"
+}

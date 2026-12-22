@@ -1,0 +1,106 @@
+// One episode body (or a cover still) as ONE ThreeCanvas: the Huế world posed per frame from the shot list, the
+// cartoon-3d-short post chain (InkPass → lens blur pre + main → bloom (emissive only) → NEUTRAL tone map → grade,
+// MSAA 4), and the HTML text layer on top. Body time t = frame / fps + tOffset (or the fixed `stillAt`).
+// Rules: <ThreeCanvas> (never R3F <Canvas>), every motion from useCurrentFrame(), no useFrame().
+import React, { useEffect, useMemo, useState } from "react";
+import * as THREE from "three";
+import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, useVideoConfig, cancelRender } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import { EffectComposer } from "@react-three/postprocessing";
+import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
+import { InkPass, noInkFallback } from "./engine/ink";
+import { LensBlur } from "./engine/lensblur";
+import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./engine/grade";
+import { HueWorld } from "./world";
+import { loadMascots } from "./cast";
+import { focusAt, MascotPose, shotAt, ShotSpec } from "./spec";
+import type { SetDef } from "./sets/types";
+import { OverlayLayer, OverlaySpec } from "../overlay/Overlays";
+
+export type Episode3D = {
+  readonly shots: readonly ShotSpec[];
+  readonly overlays: readonly OverlaySpec[];
+  readonly sets: Readonly<Record<string, SetDef>>;
+  /** chip text per shot id (falls back to `chip`) */
+  readonly chips?: Readonly<Record<string, string>>;
+  readonly chip?: string;
+};
+
+const REF_H = 1920; // bloom MIP chain reference height (template convention)
+const makeBloom = () => {
+  const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
+  const mip = b.mipmapBlurPass;
+  const setSize = mip.setSize.bind(mip);
+  mip.setSize = (w: number, h: number) => setSize(Math.round((REF_H * w) / Math.max(h, 1)), REF_H);
+  return b;
+};
+
+const useMascots = () => {
+  const [tex, setTex] = useState<Record<MascotPose, THREE.Texture> | null>(null);
+  const [handle] = useState(() => delayRender("hue-3d mascot textures"));
+  useEffect(() => { loadMascots().then((m) => { setTex(m); continueRender(handle); }, (err) => cancelRender(err)); }, [handle]);
+  return tex;
+};
+
+const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
+
+const Inner: React.FC<{ ep: Episode3D; t: number; tex: Record<MascotPose, THREE.Texture>; aspect: number }> = ({ ep, t, tex, aspect }) => {
+  const { camera, scene } = useThree();
+  const world = useMemo(() => new HueWorld(ep.sets, tex), [ep.sets, tex]);
+  const fx = useMemo(() => ({
+    ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
+    lens: new LensBlur({ maxCoC: 18, nearScale: 0.35 }),
+    bloom: makeBloom(),
+    tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
+    grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
+  }), [camera, scene]);
+  useEffect(() => () => fx.ink.dispose(), [fx]);
+  const post = useMemo(() => (
+    <EffectComposer multisampling={4}>
+      <primitive object={fx.ink} dispose={null} />
+      <primitive object={fx.lens.pre} dispose={null} />
+      <primitive object={fx.lens.main} dispose={null} />
+      <primitive object={fx.bloom} dispose={null} />
+      <primitive object={fx.tone} dispose={null} />
+      <primitive object={fx.grade} dispose={null} />
+    </EffectComposer>
+  ), [fx]);
+  const shot = shotAt(ep.shots, t);
+  const cam = camera as THREE.PerspectiveCamera;
+  world.update(shot, t, cam, scene, aspect);
+  noInkFallback(world.root);
+  cam.getWorldDirection(fwd);
+  const fp = focusAt(shot, t);
+  fpt.set(fp[0], fp[1], fp[2]);
+  fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
+  fx.lens.cInf = shot.blur ?? 6;
+  gradeFor(fx.grade, shot.light);
+  return (
+    <>
+      <primitive object={world.root} dispose={null} />
+      {post}
+    </>
+  );
+};
+
+/** the episode body: t follows the Sequence frame; `stillAt` freezes it (covers) */
+export const Stage3D: React.FC<{ readonly ep: Episode3D; readonly tOffset?: number; readonly stillAt?: number; readonly showChip?: boolean }> = ({ ep, tOffset = 0, stillAt, showChip = true }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const tex = useMascots();
+  const t = stillAt ?? frame / fps + tOffset;
+  const shot = shotAt(ep.shots, t);
+  const chip = showChip ? (ep.chips?.[shot.id] ?? ep.chip) : undefined;
+  return (
+    <AbsoluteFill style={{ background: "#9fc3e8" }}>
+      {tex ? (
+        <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
+          camera={{ fov: 40, near: 0.2, far: 2400 }}>
+          <Inner ep={ep} t={t} tex={tex} aspect={width / height} />
+        </ThreeCanvas>
+      ) : null}
+      <OverlayLayer overlays={ep.overlays} shots={ep.shots} t={t} chip={chip} />
+    </AbsoluteFill>
+  );
+};

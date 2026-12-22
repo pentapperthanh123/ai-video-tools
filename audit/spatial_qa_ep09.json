@@ -1,0 +1,114 @@
+{
+  "ep": "ep09",
+  "summary": {
+    "total_scenes": 6,
+    "passed": 6,
+    "failed": 0,
+    "critical_violations": 0,
+    "overall_verdict": "PASS"
+  },
+  "scenes": [
+    {
+      "id": "ep09-cover",
+      "label": "Ảnh bìa",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 14.56,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep09/scenes/cover.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep09-s01-hook",
+      "label": "S1 · Có trước 1601 & tên Linh Mụ",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 13.93,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep09/scenes/scene_01.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep09-s02-o-chau-can-luc",
+      "label": "S2 · Ô châu cận lục 1555",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 14.63,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep09/scenes/scene_02.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep09-s03-dung-lai-1601",
+      "label": "S3 · Dựng lại 1601",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 11.49,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep09/scenes/scene_03.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep09-s04-linh-mu-1862",
+      "label": "S4 · Đổi tên Linh Mụ 1862",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 11.25,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep09/scenes/scene_04.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep09-s05-tap-sau",
+      "label": "S5 · Tóm tắt & mồi Tập 10",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 12.98,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep09/scenes/scene_05.png",
+      "critical_count": 0,
+      "violations": []
+    }
+  ]
+}

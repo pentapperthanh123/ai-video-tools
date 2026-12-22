@@ -1,0 +1,28 @@
+$ D:\ProgramFiles\node.EXE scripts/render-videos.mjs --project hue-3d --ep ep01 --profile tiktok_9x16  (cwd=video)
+Bundling video compositions...
+Rendering 1 video(s)...
+[40m Tab 1, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.[39m
+[40m Tab 3, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.[39m
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.[39m
+[40m Tab 2, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.[39m
+[40m Tab 2, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+[40m Tab 3, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+[40m Tab 1, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+[40m Tab 1, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.[39m
+[40m Tab 3, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.[39m
+[40m Tab 2, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.[39m
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.[39m
+[40m Tab 1, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+[40m Tab 3, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+[40m Tab 2, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+  ep01 (H3D-EP01-6-Vai-12-Nhip): 15%  ep01 (H3D-EP01-6-Vai-12-Nhip): 40%  ep01 (H3D-EP01-6-Vai-12-Nhip): 65%[40m Tab 1, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.[39m
+[40m Tab 2, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.[39m
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.[39m
+[40m Tab 3, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.[39m
+[40m Tab 1, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+[40m Tab 2, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+[40m Tab 3, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+  ep01 (H3D-EP01-6-Vai-12-Nhip): 90%OK  ep01 (H3D-EP01-6-Vai-12-Nhip, 1656f) -> F:\huecuatui\projects\hue-3d\episodes\ep01\out\ep01_final_candidate.mp4 [66.90 MB, 237.8s]

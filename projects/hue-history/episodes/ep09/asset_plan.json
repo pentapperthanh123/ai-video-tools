@@ -1,0 +1,179 @@
+{
+ "episode": "ep09",
+ "title": "Chùa Thiên Mụ có trước năm 1601 — sao lại gọi là Linh Mụ?",
+ "derived_from_code": true,
+ "source_policy": "Sinh tự động từ code (derive_asset_plan.py): liệt kê đúng thành phần hình mà scene render; không thêm mô tả lớp hay dữ kiện ngoài code. Ảnh tư liệu (archival_photo) phải có trong assets/sources.json.",
+ "scenes": [
+  {
+   "id": "ep09-cover",
+   "file": "scenes/cover.png",
+   "code": "src/episodes/ep09/Cover.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#HaKheHill"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#PhuocDuyenTower"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#PineTree"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#Plaque"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#TempleYard"
+    },
+    {
+     "kind": "mascot",
+     "pose": "shrug_question"
+    },
+    {
+     "kind": "stamp",
+     "text": "CÓ TRƯỚC 1601!"
+    }
+   ]
+  },
+  {
+   "id": "ep09-s01-hook",
+   "file": "scenes/scene_01.png",
+   "code": "src/episodes/ep09/scenes/S01Hook.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#HaKheHill"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#PhuocDuyenTower"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#PineTree"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#Plaque"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#TempleYard"
+    },
+    {
+     "kind": "mascot",
+     "pose": "shrug_question"
+    },
+    {
+     "kind": "stamp",
+     "text": "CÓ TRƯỚC 1601?"
+    }
+   ]
+  },
+  {
+   "id": "ep09-s02-o-chau-can-luc",
+   "file": "scenes/scene_02.png",
+   "code": "src/episodes/ep09/scenes/S02OChauCanLuc.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#HaKheHill"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#PineTree"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#TempleYard"
+    },
+    {
+     "kind": "mascot",
+     "pose": "magnifying_glass"
+    },
+    {
+     "kind": "stamp",
+     "text": "ĐÃ CÓ CHÙA!"
+    }
+   ]
+  },
+  {
+   "id": "ep09-s03-dung-lai-1601",
+   "file": "scenes/scene_03.png",
+   "code": "src/episodes/ep09/scenes/S03DungLai1601.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#HaKheHill"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#LegendOldLady"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#LordFigure"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#PineTree"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#TempleYard"
+    },
+    {
+     "kind": "mascot",
+     "pose": "pointing"
+    },
+    {
+     "kind": "stamp",
+     "text": "DỰNG LẠI 1601"
+    }
+   ]
+  },
+  {
+   "id": "ep09-s04-linh-mu-1862",
+   "file": "scenes/scene_04.png",
+   "code": "src/episodes/ep09/scenes/S04LinhMu1862.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#Plaque"
+    },
+    {
+     "kind": "mascot",
+     "pose": "pointing"
+    }
+   ]
+  },
+  {
+   "id": "ep09-s05-tap-sau",
+   "file": "scenes/scene_05.png",
+   "code": "src/episodes/ep09/scenes/S05TapSau.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#HuongNguyenGhost"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#PhuocDuyenTower"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "Polaroid",
+     "caption": "Tháp 7 tầng & Đình 1904"
+    },
+    {
+     "kind": "mascot",
+     "pose": "pointing"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+$ D:\ProgramFiles\node.EXE scripts/render-videos.mjs --project hue-history --ep ep01 --profile tiktok_9x16 --out-root F:\huecuatui\audit\refactor_golden_after\video  (cwd=video)
+Bundling video compositions...
+Rendering 1 video(s)...
+  ep01 (EP01-6-Vai-12-Nhip): 15%  ep01 (EP01-6-Vai-12-Nhip): 40%  ep01 (EP01-6-Vai-12-Nhip): 65%  ep01 (EP01-6-Vai-12-Nhip): 90%OK  ep01 (EP01-6-Vai-12-Nhip, 1656f) -> F:\huecuatui\audit\refactor_golden_after\video\ep01_final_candidate.mp4 [135.51 MB, 521.1s]

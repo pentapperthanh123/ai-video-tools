@@ -1,0 +1,220 @@
+{
+ "generated_at": "2026-12-18T07:18:09+00:00",
+ "target": {
+  "lufs": [
+   -17,
+   -15
+  ],
+  "true_peak_max_dbtp": -1.0,
+  "dead_air_max_s": 1.2,
+  "max_loud_stack": 2,
+  "vo_to_bed_min_db": 12
+ },
+ "before": {
+  "tap_1": {
+   "duration_s": 186.6,
+   "lufs": -16.0,
+   "true_peak_dbtp": -1.0,
+   "sfx_cues": 65,
+   "intro_outro": false
+  },
+  "tap_2": {
+   "duration_s": 205,
+   "lufs": null,
+   "true_peak_dbtp": null,
+   "sfx_cues": 0,
+   "intro_outro": false
+  },
+  "tap_3": {
+   "duration_s": 248,
+   "lufs": null,
+   "true_peak_dbtp": null,
+   "sfx_cues": 0,
+   "intro_outro": false
+  },
+  "tap_4": {
+   "duration_s": 252,
+   "lufs": null,
+   "true_peak_dbtp": null,
+   "sfx_cues": 0,
+   "intro_outro": false
+  }
+ },
+ "after": [
+  {
+   "episode": "ep01",
+   "lufs": -16.0,
+   "true_peak_dbtp": -1.5,
+   "duration_s": 61.16,
+   "sfx_cues": 61,
+   "vo_to_bed_db": 24.82,
+   "checks": {
+    "lufs_in_target_range": true,
+    "true_peak_safe": true,
+    "no_unintended_dead_air": true,
+    "no_loud_sfx_collisions": true,
+    "vo_to_bgm_ducking_ok": true,
+    "no_clipping": true,
+    "max_2_loud_sfx_stacked": true,
+    "duration_matches_video": true,
+    "micro_length_ok": true
+   },
+   "pass": true
+  },
+  {
+   "episode": "ep02",
+   "lufs": -15.9,
+   "true_peak_dbtp": -1.6,
+   "duration_s": 60.37,
+   "sfx_cues": 45,
+   "vo_to_bed_db": 24.74,
+   "checks": {
+    "lufs_in_target_range": true,
+    "true_peak_safe": true,
+    "no_unintended_dead_air": true,
+    "no_loud_sfx_collisions": true,
+    "vo_to_bgm_ducking_ok": true,
+    "no_clipping": true,
+    "max_2_loud_sfx_stacked": true,
+    "duration_matches_video": true,
+    "micro_length_ok": true
+   },
+   "pass": true
+  },
+  {
+   "episode": "ep03",
+   "lufs": -16.0,
+   "true_peak_dbtp": -1.5,
+   "duration_s": 57.01,
+   "sfx_cues": 38,
+   "vo_to_bed_db": 24.58,
+   "checks": {
+    "lufs_in_target_range": true,
+    "true_peak_safe": true,
+    "no_unintended_dead_air": true,
+    "no_loud_sfx_collisions": true,
+    "vo_to_bgm_ducking_ok": true,
+    "no_clipping": true,
+    "max_2_loud_sfx_stacked": true,
+    "duration_matches_video": true,
+    "micro_length_ok": true
+   },
+   "pass": true
+  },
+  {
+   "episode": "ep04",
+   "lufs": -16.0,
+   "true_peak_dbtp": -1.5,
+   "duration_s": 63.11,
+   "sfx_cues": 46,
+   "vo_to_bed_db": 25.88,
+   "checks": {
+    "lufs_in_target_range": true,
+    "true_peak_safe": true,
+    "no_unintended_dead_air": true,
+    "no_loud_sfx_collisions": true,
+    "vo_to_bgm_ducking_ok": true,
+    "no_clipping": true,
+    "max_2_loud_sfx_stacked": true,
+    "duration_matches_video": true,
+    "micro_length_ok": true
+   },
+   "pass": true
+  },
+  {
+   "episode": "ep05",
+   "lufs": null,
+   "true_peak_dbtp": null,
+   "duration_s": null,
+   "sfx_cues": null,
+   "vo_to_bed_db": null,
+   "checks": {},
+   "pass": null
+  },
+  {
+   "episode": "ep06",
+   "lufs": null,
+   "true_peak_dbtp": null,
+   "duration_s": null,
+   "sfx_cues": null,
+   "vo_to_bed_db": null,
+   "checks": {},
+   "pass": null
+  },
+  {
+   "episode": "ep07",
+   "lufs": null,
+   "true_peak_dbtp": null,
+   "duration_s": null,
+   "sfx_cues": null,
+   "vo_to_bed_db": null,
+   "checks": {},
+   "pass": null
+  },
+  {
+   "episode": "ep08",
+   "lufs": null,
+   "true_peak_dbtp": null,
+   "duration_s": null,
+   "sfx_cues": null,
+   "vo_to_bed_db": null,
+   "checks": {},
+   "pass": null
+  },
+  {
+   "episode": "ep09",
+   "lufs": null,
+   "true_peak_dbtp": null,
+   "duration_s": null,
+   "sfx_cues": null,
+   "vo_to_bed_db": null,
+   "checks": {},
+   "pass": null
+  },
+  {
+   "episode": "ep10",
+   "lufs": null,
+   "true_peak_dbtp": null,
+   "duration_s": null,
+   "sfx_cues": null,
+   "vo_to_bed_db": null,
+   "checks": {},
+   "pass": null
+  },
+  {
+   "episode": "ep11",
+   "lufs": null,
+   "true_peak_dbtp": null,
+   "duration_s": null,
+   "sfx_cues": null,
+   "vo_to_bed_db": null,
+   "checks": {},
+   "pass": null
+  },
+  {
+   "episode": "ep12",
+   "lufs": null,
+   "true_peak_dbtp": null,
+   "duration_s": null,
+   "sfx_cues": null,
+   "vo_to_bed_db": null,
+   "checks": {},
+   "pass": null
+  },
+  {
+   "episode": "bonus_dau_thau_eiffel",
+   "lufs": null,
+   "true_peak_dbtp": null,
+   "duration_s": null,
+   "sfx_cues": null,
+   "vo_to_bed_db": null,
+   "checks": {},
+   "pass": null
+  }
+ ],
+ "summary": {
+  "episodes_mixed": 4,
+  "episodes_pass": 4,
+  "total_sfx_cues": 190
+ }
+}

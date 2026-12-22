@@ -1,0 +1,266 @@
+{
+  "$defs": {
+    "AudioProfileSpec": {
+      "properties": {
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "codec": {
+          "default": "aac",
+          "title": "Codec",
+          "type": "string"
+        },
+        "channels": {
+          "default": 2,
+          "title": "Channels",
+          "type": "integer"
+        },
+        "sample_rate_hz": {
+          "default": 48000,
+          "title": "Sample Rate Hz",
+          "type": "integer"
+        },
+        "min_bitrate_kbps": {
+          "default": 128,
+          "title": "Min Bitrate Kbps",
+          "type": "integer"
+        },
+        "integrated_lufs_target": {
+          "default": -16.0,
+          "title": "Integrated Lufs Target",
+          "type": "number"
+        },
+        "lufs_tolerance": {
+          "default": 1.0,
+          "title": "Lufs Tolerance",
+          "type": "number"
+        },
+        "max_true_peak_dbtp": {
+          "default": -1.5,
+          "title": "Max True Peak Dbtp",
+          "type": "number"
+        }
+      },
+      "title": "AudioProfileSpec",
+      "type": "object"
+    },
+    "PlatformProfileSpec": {
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "container": {
+          "default": "mp4",
+          "title": "Container",
+          "type": "string"
+        },
+        "aspect_ratio": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Aspect Ratio",
+          "type": "array"
+        },
+        "aspect_tolerance": {
+          "default": 0.015,
+          "title": "Aspect Tolerance",
+          "type": "number"
+        },
+        "min_resolution": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Min Resolution",
+          "type": "array"
+        },
+        "video_codec": {
+          "default": "h264",
+          "title": "Video Codec",
+          "type": "string"
+        },
+        "target_fps": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Target Fps",
+          "type": "array"
+        },
+        "allow_vfr": {
+          "default": false,
+          "title": "Allow Vfr",
+          "type": "boolean"
+        },
+        "duration_sec": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Duration Sec",
+          "type": "object"
+        },
+        "max_file_size_mb": {
+          "default": 500.0,
+          "title": "Max File Size Mb",
+          "type": "number"
+        },
+        "audio": {
+          "$ref": "#/$defs/AudioProfileSpec"
+        },
+        "safe_zones_ratio": {
+          "$ref": "#/$defs/SafeZonesRatio"
+        }
+      },
+      "required": [
+        "label",
+        "aspect_ratio",
+        "min_resolution",
+        "target_fps",
+        "duration_sec",
+        "audio",
+        "safe_zones_ratio"
+      ],
+      "title": "PlatformProfileSpec",
+      "type": "object"
+    },
+    "SafeZonesRatio": {
+      "properties": {
+        "top_chrome": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Top Chrome",
+          "type": "array"
+        },
+        "right_action_rail": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Right Action Rail",
+          "type": "array"
+        },
+        "bottom_caption_bar": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Bottom Caption Bar",
+          "type": "array"
+        },
+        "left_edge_guard": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Left Edge Guard",
+          "type": "array"
+        }
+      },
+      "required": [
+        "top_chrome",
+        "right_action_rail",
+        "bottom_caption_bar",
+        "left_edge_guard"
+      ],
+      "title": "SafeZonesRatio",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "default_profile": {
+      "title": "Default Profile",
+      "type": "string"
+    },
+    "aliases": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "object"
+    },
+    "profiles": {
+      "additionalProperties": {
+        "$ref": "#/$defs/PlatformProfileSpec"
+      },
+      "title": "Profiles",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "default_profile",
+    "aliases",
+    "profiles"
+  ],
+  "title": "QaProfilesFile",
+  "type": "object"
+}

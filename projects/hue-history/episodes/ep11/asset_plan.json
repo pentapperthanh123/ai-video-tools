@@ -1,0 +1,193 @@
+{
+ "episode": "ep11",
+ "title": "Chuông 3.285 cân (≠ kg), bia đá 1715 & chiếc xe xanh DBA 599",
+ "derived_from_code": true,
+ "source_policy": "Sinh tự động từ code (derive_asset_plan.py): liệt kê đúng thành phần hình mà scene render; không thêm mô tả lớp hay dữ kiện ngoài code. Ảnh tư liệu (archival_photo) phải có trong assets/sources.json.",
+ "scenes": [
+  {
+   "id": "ep11-cover",
+   "file": "scenes/cover.png",
+   "code": "src/episodes/ep11/Cover.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#AustinA95"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#DaiHongChung"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#PineTree"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#SteleTurtle"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#TempleYard"
+    },
+    {
+     "kind": "mascot",
+     "pose": "magnifying_glass"
+    },
+    {
+     "kind": "stamp",
+     "text": "BẢO VẬT QUỐC GIA"
+    }
+   ]
+  },
+  {
+   "id": "ep11-s01-hook",
+   "file": "scenes/scene_01.png",
+   "code": "src/episodes/ep11/scenes/S01Hook.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#DaiHongChung"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#PineTree"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#TempleYard"
+    },
+    {
+     "kind": "mascot",
+     "pose": "shrug_question"
+    }
+   ]
+  },
+  {
+   "id": "ep11-s02-can-xua",
+   "file": "scenes/scene_02.png",
+   "code": "src/episodes/ep11/scenes/S02CanXua.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#DaiHongChung"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#PineTree"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#TempleYard"
+    },
+    {
+     "kind": "mascot",
+     "pose": "pointing"
+    },
+    {
+     "kind": "stamp",
+     "text": "TRẬT LẤT!"
+    }
+   ]
+  },
+  {
+   "id": "ep11-s03-chuong-1710",
+   "file": "scenes/scene_03.png",
+   "code": "src/episodes/ep11/scenes/S03Chuong1710.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#DaiHongChung"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#TempleYard"
+    },
+    {
+     "kind": "mascot",
+     "pose": "pointing"
+    },
+    {
+     "kind": "stamp",
+     "text": "BẢO VẬT QUỐC GIA · 2013"
+    }
+   ]
+  },
+  {
+   "id": "ep11-s04-bia-1715",
+   "file": "scenes/scene_04.png",
+   "code": "src/episodes/ep11/scenes/S04Bia1715.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#PineTree"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#SteleTurtle"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#TempleYard"
+    },
+    {
+     "kind": "mascot",
+     "pose": "pointing"
+    },
+    {
+     "kind": "stamp",
+     "text": "BẢO VẬT QUỐC GIA · 2020"
+    }
+   ]
+  },
+  {
+   "id": "ep11-s05-an-9-chu",
+   "file": "scenes/scene_05.png",
+   "code": "src/episodes/ep11/scenes/S05AnChinChu.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#NineCharSeal"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#PineTree"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#SteleTurtle"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#TempleYard"
+    },
+    {
+     "kind": "mascot",
+     "pose": "magnifying_glass"
+    }
+   ]
+  },
+  {
+   "id": "ep11-s06-xe-xanh",
+   "file": "scenes/scene_06.png",
+   "code": "src/episodes/ep11/scenes/S06AustinDBA599.tsx",
+   "assets": [
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#AustinA95"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#CurseRibbon"
+    },
+    {
+     "kind": "illustrated_reconstruction",
+     "src": "src/legacy/tap4/art.tsx#DisplayRoom"
+    },
+    {
+     "kind": "mascot",
+     "pose": "shrug_question"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1244 @@
+{
+  "ep": "ep11",
+  "scenes": [
+    {
+      "id": "ep11-cover",
+      "label": "Ảnh bìa",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "ĐẠI HỒNG CHUNG (1710)3.285 CÂN ≈ 1.985,8 KGKhông phải 3.285 kg · Bảo vật Quốc gia (2013)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 21,
+            "y": 18,
+            "w": 445,
+            "h": 224
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "ĐẠI HỒNG CHUNG (1710)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 43,
+            "y": 22,
+            "w": 364,
+            "h": 50
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "BIA 1715 & DI VẬTBia rùa (2020) · Xe Austin A95",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 509,
+            "y": 19,
+            "w": 376,
+            "h": 107
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "BIA 1715 & DI VẬT",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 532,
+            "y": 22,
+            "w": 283,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e11c-bv",
+          "parent_id": null,
+          "text_excerpt": "BẢO VẬT QUỐC GIA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 244,
+            "w": 333,
+            "h": 95
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-5",
+          "parent_id": null,
+          "text_excerpt": "CHÚ Ý ĐƠN VỊ ĐO CỔ1 cân ta xưa ≈ 0,6045 kg — khác hẳn 3.285 kg nếu hiểu nhầm!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 509,
+            "y": 286,
+            "w": 442,
+            "h": 124
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "CHÚ Ý ĐƠN VỊ ĐO CỔ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 532,
+            "y": 289,
+            "w": 314,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": null,
+          "text_excerpt": "3.285 cân ≈ 1.985,8 kg",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 373,
+            "w": 307,
+            "h": 53
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-8",
+          "parent_id": null,
+          "text_excerpt": "Đúc năm 1710 · Bảo vật 2013",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 441,
+            "w": 373,
+            "h": 54
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-9",
+          "parent_id": null,
+          "text_excerpt": "Xe xanh Austin DBA 599",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 520,
+            "y": 433,
+            "w": 326,
+            "h": 54
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-10",
+          "parent_id": null,
+          "text_excerpt": "Di vật năm 1963 đưa về Huế 1964",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 520,
+            "y": 502,
+            "w": 412,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-11",
+          "parent_id": null,
+          "text_excerpt": "CHÚ Ý ĐƠN VỊ CÂN TA1 cân ta ≈ 0,6045 kg · không phải 3,2 tấn!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 23,
+            "y": 867,
+            "w": 376,
+            "h": 126
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-12",
+          "parent_id": null,
+          "text_excerpt": "CHÚ Ý ĐƠN VỊ CÂN TA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 45,
+            "y": 869,
+            "w": 330,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-13",
+          "parent_id": null,
+          "text_excerpt": "Hai bảo vật 1710 & 1715",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 991,
+            "w": 323,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e11c-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1069,
+            "w": 233,
+            "h": 211
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e11c-bub",
+          "parent_id": null,
+          "text_excerpt": "Cân xưa ≠ ký ngày nay!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 426,
+            "y": 1026,
+            "w": 284,
+            "h": 92
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep11-s01-hook",
+      "label": "S1 · Chuông nặng 3.285 kg?",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "ĐẠI HỒNG CHUNGNhiều nơi hay truyền tai:NẶNG 3.285 KG?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 21,
+            "y": 18,
+            "w": 435,
+            "h": 220
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "ĐẠI HỒNG CHUNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 43,
+            "y": 24,
+            "w": 274,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "SOI LẠI CHO CHUẨNNghe quen tai nhưng sai đúng 1 chữ: KG!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 490,
+            "y": 19,
+            "w": 395,
+            "h": 139
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "SOI LẠI CHO CHUẨN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 515,
+            "y": 21,
+            "w": 304,
+            "h": 49
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Cao 2,40 m · Đường kính miệng 1,40 m",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 40,
+            "y": 316,
+            "w": 512,
+            "h": 60
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "Đúc năm 1710 thời chúa Nguyễn Phúc Chu",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 885,
+            "w": 563,
+            "h": 61
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "Treo tĩnh tại lầu chuông chùa Thiên Mụ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 964,
+            "w": 500,
+            "h": 54
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e11s1-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e11s1-bub",
+          "parent_id": null,
+          "text_excerpt": "Sai đúng 1 chữ ở chỗ mô?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 460,
+            "y": 1026,
+            "w": 256,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep11-s02-can-xua",
+      "label": "S2 · Cân xưa ≈ 1.985,8 kg",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "ĐƠN VỊ ĐO XƯA3.285 KG3.285 CÂN!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 23,
+            "y": 20,
+            "w": 413,
+            "h": 181
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "ĐƠN VỊ ĐO XƯA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 45,
+            "y": 25,
+            "w": 241,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "QUY ĐỔI SANG KG NAY3.285 cân cổ quy ra hiện đại:≈ 1.985,8 KG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 475,
+            "y": 20,
+            "w": 409,
+            "h": 163
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "QUY ĐỔI SANG KG NAY",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 499,
+            "y": 23,
+            "w": 342,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e11s2-tl",
+          "parent_id": null,
+          "text_excerpt": "TRẬT LẤT!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 40,
+            "y": 238,
+            "w": 294,
+            "h": 117
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-5",
+          "parent_id": null,
+          "text_excerpt": "QUY ĐỔI ĐƠN VỊ CÂN TA XƯA1 CÂN TA ≈ 0,6045 KGKhác hẳn 3,2 tấn nếu hiểu nhầm là kg!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 518,
+            "y": 386,
+            "w": 439,
+            "h": 210
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "QUY ĐỔI ĐƠN VỊ CÂN TA XƯA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 543,
+            "y": 389,
+            "w": 415,
+            "h": 79
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": null,
+          "text_excerpt": "3.285 cân × 0,6045 ≈ 1.985,8 kg (gần 2 tấn)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 885,
+            "w": 572,
+            "h": 61
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-8",
+          "parent_id": null,
+          "text_excerpt": "Chú ý chữ “CÂN” cổ ≠ kilôgam hiện đại!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 964,
+            "w": 476,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e11s2-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e11s2-bub",
+          "parent_id": null,
+          "text_excerpt": "Gần 2 tấn, khoảng 1.985,8 kg!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 450,
+            "y": 1026,
+            "w": 266,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep11-s03-chuong-1710",
+      "label": "S3 · Đại Hồng Chung 1710",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "ĐẠI HỒNG CHUNGĐÚC NĂM 1710Thời chúa Nguyễn Phúc Chu (hơn 300 tuổi)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 18,
+            "w": 435,
+            "h": 196
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "ĐẠI HỒNG CHUNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 24,
+            "w": 274,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "CÔNG NHẬNNĂM 2013Bảo vật Quốc gia đợt đầu tiên ở chùa Thiên Mụ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 488,
+            "y": 19,
+            "w": 399,
+            "h": 195
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "CÔNG NHẬN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 513,
+            "y": 21,
+            "w": 200,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e11s3-bv",
+          "parent_id": null,
+          "text_excerpt": "BẢO VẬT QUỐC GIA · 2013",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 224,
+            "w": 494,
+            "h": 110
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "Hiện vẫn treo tĩnh tại lầu chuông chùa Thiên Mụ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 950,
+            "w": 619,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e11s3-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e11s3-bub",
+          "parent_id": null,
+          "text_excerpt": "Bảo vật đầu tiên công nhận 2013!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 450,
+            "y": 1026,
+            "w": 266,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep11-s04-bia-1715",
+      "label": "S4 · Bia rùa đá 1715",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "BẢO VẬT THỨ 2BIA NGỰ KIẾN THIÊN MỤ TỰDỰNG NĂM 1715 (trên lưng rùa đá)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 20,
+            "w": 454,
+            "h": 223
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "BẢO VẬT THỨ 2",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 25,
+            "w": 242,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "CÔNG NHẬN 2020NĂM 20202013 → 2020: sau chuông 7 năm!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 499,
+            "y": 21,
+            "w": 387,
+            "h": 154
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "CÔNG NHẬN 2020",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 523,
+            "y": 23,
+            "w": 271,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-4",
+          "parent_id": null,
+          "text_excerpt": "ĐẶC ĐIỂM BIA RÙA 1715Bia đá nguyên khối dựng trên lưng rùa đá lớn bên trái đình chùa Thiên Mụ.",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 483,
+            "y": 463,
+            "w": 403,
+            "h": 157
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "ĐẶC ĐIỂM BIA RÙA 1715",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 505,
+            "y": 465,
+            "w": 356,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "Bia đặt vững trên lưng rùa đá",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 510,
+            "y": 686,
+            "w": 403,
+            "h": 58
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": null,
+          "text_excerpt": "Văn bia chúa Nguyễn Phúc Chu khắc năm 1715",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 42,
+            "y": 896,
+            "w": 566,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-8",
+          "parent_id": null,
+          "text_excerpt": "Công nhận Bảo vật Quốc gia năm 2020",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 42,
+            "y": 962,
+            "w": 469,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e11s4-bv",
+          "parent_id": null,
+          "text_excerpt": "BẢO VẬT QUỐC GIA · 2020",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 488,
+            "y": 296,
+            "w": 462,
+            "h": 103
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e11s4-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e11s4-bub",
+          "parent_id": null,
+          "text_excerpt": "Sau Đại Hồng Chung đúng 7 năm!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 450,
+            "y": 1026,
+            "w": 266,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep11-s05-an-9-chu",
+      "label": "S5 · 1.250 chữ Hán & ấn 9 chữ",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "NỘI DUNG MẶT BIA1.250 CHỮ HÁNChạm khắc sắc nét kể lịch sử dựng chùa",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 20,
+            "w": 434,
+            "h": 254
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "NỘI DUNG MẶT BIA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 24,
+            "w": 290,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "ĐỈNH BIAẤN 9 CHỮ (3×3)Đè lên chữ 天姥 (Thiên Mụ)!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 488,
+            "y": 21,
+            "w": 398,
+            "h": 226
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "ĐỈNH BIA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 513,
+            "y": 23,
+            "w": 161,
+            "h": 44
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Ấn đóng đè chữ 天姥 = THIÊN MỤ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 460,
+            "y": 302,
+            "w": 410,
+            "h": 55
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-5",
+          "parent_id": null,
+          "text_excerpt": "BÍ MẬT CHỮ 天姥 (THIÊN MỤ)1.250 chữ Hán khắc rõ nét, dấu ấn vuông 9 chữ đóng ngay phần đầu bia đá 1715.",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 519,
+            "y": 406,
+            "w": 438,
+            "h": 155
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "BÍ MẬT CHỮ 天姥 (THIÊN MỤ)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 541,
+            "y": 408,
+            "w": 407,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": null,
+          "text_excerpt": "Chứng tích chữ Thiên Mụ vẫn hiện rõ trên đầu bia cổ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 884,
+            "w": 666,
+            "h": 63
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-8",
+          "parent_id": null,
+          "text_excerpt": "Khắc năm 1715 · 1.250 chữ Hán sắc nét",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 964,
+            "w": 508,
+            "h": 54
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e11s5-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e11s5-bub",
+          "parent_id": null,
+          "text_excerpt": "Dấu ấn 9 chữ đóng ngay đỉnh bia!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 450,
+            "y": 1026,
+            "w": 266,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep11-s06-xe-xanh",
+      "label": "S6 · Xe xanh DBA 599 & mồi Tập 12",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "DI VẬT LỊCH SỬAUSTIN A95 WESTMINSTERSự kiện 19631964 · đưa về Huế",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 20,
+            "w": 485,
+            "h": 279
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "DI VẬT LỊCH SỬ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 26,
+            "w": 243,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-2",
+          "parent_id": null,
+          "text_excerpt": "Sự kiện 1963",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 175,
+            "w": 196,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "1964 · đưa về Huế",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 45,
+            "y": 233,
+            "w": 246,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-4",
+          "parent_id": null,
+          "text_excerpt": "BIỂN SỐ GỐCDBA 599",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 534,
+            "y": 18,
+            "w": 353,
+            "h": 161
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "BIỂN SỐ GỐC",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 559,
+            "y": 21,
+            "w": 211,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "Màu sơn xanh dương nhạt tại nhà trưng bày",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 58,
+            "y": 346,
+            "w": 518,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-7",
+          "parent_id": null,
+          "text_excerpt": "TẬP 12 · SẮP RAThực hư câu chuyện truyền miệng:LỜI NGUYỀN CHIA TAY?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 705,
+            "w": 533,
+            "h": 193
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-8",
+          "parent_id": null,
+          "text_excerpt": "TẬP 12 · SẮP RA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 712,
+            "w": 251,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e11s6-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e11s6-bub",
+          "parent_id": null,
+          "text_excerpt": "Tập 12: thiệt hay lời đồn?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 460,
+            "y": 1026,
+            "w": 256,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "ep": "ep11",
+  "voice": "vi-VN-NamMinhNeural",
+  "tempo": 1.22,
+  "gap_sec": 0.25,
+  "lead_in_sec": 0.2,
+  "tail_sec": 0.5,
+  "scenes": [
+    {
+      "id": "ep11-s01-hook",
+      "text": "Đại Hồng Chung chùa Thiên Mụ nặng ba nghìn hai trăm tám mươi lăm ký? Nghe quen tai nhỉ, nhưng sai một chữ đấy nhé!"
+    },
+    {
+      "id": "ep11-s02-can-xua",
+      "text": "Trật lất! Không phải ký, mà là cân, đơn vị đo xưa. Ba nghìn hai trăm tám mươi lăm cân, quy ra chừng một nghìn chín trăm tám mươi lăm phẩy tám ký."
+    },
+    {
+      "id": "ep11-s03-chuong-1710",
+      "text": "Chuông đúc năm 1710, là Bảo vật Quốc gia từ năm 2013."
+    },
+    {
+      "id": "ep11-s04-bia-1715",
+      "text": "Bảo vật thứ hai là bia Ngự kiến Thiên Mụ tự, dựng năm 1715 trên lưng một con rùa. Bia thành Bảo vật Quốc gia năm 2020, sau quả chuông bảy năm."
+    },
+    {
+      "id": "ep11-s05-an-9-chu",
+      "text": "Bia khắc một nghìn hai trăm năm mươi chữ Hán. Nhìn kỹ nhé, có một con ấn chín chữ đóng đè lên hai chữ Thiên Mụ."
+    },
+    {
+      "id": "ep11-s06-xe-xanh",
+      "text": "Còn chiếc xe xanh là một chiếc Austin A95, biển số DBA 599. Xe gắn với sự kiện năm 1963, và được đưa về Huế năm 1964. Tập sau: lời nguyền chia tay chùa Thiên Mụ, thật hay đồn?"
+    }
+  ],
+  "engine": "edge-tts"
+}

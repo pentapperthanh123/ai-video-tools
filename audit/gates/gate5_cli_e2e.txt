@@ -1,0 +1,112 @@
+===== $ python scripts/studio.py audit --project _smoke_test
+project _smoke_test: theme=editorial-light packs=['comic-explainer'] default_profile=youtube_16x9
+episode | short | data_dir | src_dir | scenes_png | cue_sheet | master_mp3 | srt | final_mp4
+smoke01 | smoke01 | True | False | 2 | True | True | True | True
+problems: 0
+-> audit/studio_audit.json
+===== EXIT 0
+===== $ python scripts/studio.py audit --project hue-history
+project hue-history: theme=neo-brutalist-paper packs=['comic-explainer'] default_profile=tiktok_9x16
+episode | short | data_dir | src_dir | scenes_png | cue_sheet | master_mp3 | srt | final_mp4
+ep01 | ep01 | True | True | 6 | True | True | True | True
+ep02 | ep02 | True | True | 6 | True | True | True | True
+ep03 | ep03 | True | True | 7 | True | True | True | True
+ep04 | ep04 | True | True | 7 | True | True | True | True
+ep05 | ep05 | True | True | 6 | True | True | True | True
+ep06 | ep06 | True | True | 6 | True | True | True | True
+ep07 | ep07 | True | True | 7 | True | True | True | True
+ep08 | ep08 | True | True | 7 | True | True | True | True
+ep09 | ep09 | True | True | 6 | True | True | True | True
+ep10 | ep10 | True | True | 6 | True | True | True | True
+ep11 | ep11 | True | True | 7 | True | True | True | True
+ep12 | ep12 | True | True | 6 | True | True | True | True
+bonus_dau_thau_eiffel | bonus | True | True | 8 | False | True | True | True
+problems: 0
+-> audit/studio_audit.json
+===== EXIT 0
+===== $ python scripts/studio.py build-pack-list
+projects (2): _smoke_test, hue-history
+  pack code-walkthrough   stub
+  pack comic-explainer    active
+  pack data-charts        stub
+  pack map-story          stub
+  pack three-showcase     stub
+-> video/src/projects.generated.ts, video/src/packs.generated.ts, audit/pack_list.json
+===== EXIT 0
+===== $ python scripts/studio.py check-boundaries
+$ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe F:\huecuatui\scripts\check_boundaries.py  (cwd=.)
+BOUNDARY CHECK PASSED: core/, themes/, packs/ have 0 reverse imports, 0 domain hardcodes, 0 drive paths, 0 canvas-pixel literals.
+===== EXIT 0
+===== $ python scripts/studio.py mix --project _smoke_test --ep smoke01
+$ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe F:\huecuatui\core\audio\build_audio_mix.py --project _smoke_test --episode smoke01  (cwd=.)
+Da mix xong smoke01 (profile youtube_16x9): LUFS=-13.88, TP=-4.82 dBTP -> episodes\smoke01\out\smoke01_master.wav
+===== EXIT 0
+===== $ python scripts/studio.py qa-audio --project _smoke_test --ep smoke01
+$ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe F:\huecuatui\core\audio\audio_qa_check.py --project _smoke_test --episode smoke01  (cwd=.)
+{
+  "episode": "smoke01",
+  "platform": null,
+  "project": "_smoke_test",
+  "profile": "youtube_16x9",
+  "master_file": "episodes\\smoke01\\out\\smoke01_master.wav",
+  "measurements": {
+    "integrated_lufs": -13.9,
+    "lra_lu": 0.4,
+    "true_peak_dbtp": -4.8,
+    "dead_air_spans": [],
+    "loud_sfx_collisions": [],
+    "vo_to_bgm_ratio": {
+      "active_vo_windows": 46,
+      "avg_vo_rms_dbfs": -12.28,
+      "avg_ducked_bed_rms_dbfs": -51.37,
+      "avg_vo_to_bed_db": 39.09,
+      "min_vo_to_bed_db": 30.52
+    },
+    "clipped_samples": 0,
+    "loud_sfx_stacks_over_2": [],
+    "duration_s": 5.0,
+    "expected_duration_s": 5.0,
+    "sfx_cue_count": 4
+  },
+  "checks": {
+    "lufs_in_target_range": true,
+    "true_peak_safe": true,
+    "no_unintended_dead_air": true,
+    "no_loud_sfx_collisions": true,
+    "vo_to_bgm_ducking_ok": true,
+    "no_clipping": true,
+    "max_2_loud_sfx_stacked": true,
+    "duration_matches_video": true,
+    "micro_length_ok": true
+  },
+  "passed": true
+}
+===== EXIT 0
+===== $ python scripts/studio.py render-stills --project _smoke_test
+$ D:\ProgramFiles\node.EXE scripts/render-stills.mjs --project _smoke_test  (cwd=video)
+Bundling...
+Rendering 2 still(s)...
+OK  smoke01-s01-layout -> F:\huecuatui\projects\_smoke_test\episodes\smoke01\scenes\scene_01.png (2.2s)
+OK  smoke01-s02-citation -> F:\huecuatui\projects\_smoke_test\episodes\smoke01\scenes\scene_02.png (2.4s)
+===== EXIT 0
+===== $ python scripts/studio.py qa-layout --project _smoke_test --ep smoke01
+$ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe F:\huecuatui\core\qa\layout_logic_qa.py --project _smoke_test --ep smoke01 --run-dom  (cwd=.)
+Inspected 2 scenes -> F:\huecuatui\projects\_smoke_test\audit\dom_geometry_smoke01.json
+PASS  smoke01-s01-layout      span_w=1.0  span_h=188px  anchor=['ground']  cites=0  overlaps=0  dead=47.54%
+PASS  smoke01-s02-citation    span_w=None  span_h=Nonepx  anchor=[]  cites=1  overlaps=0  dead=35.65%
+
+ALL PASS (2/2 scenes, 0 critical violations).
+===== EXIT 0
+===== $ python scripts/studio.py render --project _smoke_test --ep smoke01
+$ D:\ProgramFiles\node.EXE scripts/render-videos.mjs --project _smoke_test --ep smoke01 --profile youtube_16x9  (cwd=video)
+Bundling video compositions...
+Rendering 1 video(s)...
+  smoke01 (SMOKE-Demo): 15%  smoke01 (SMOKE-Demo): 40%  smoke01 (SMOKE-Demo): 65%  smoke01 (SMOKE-Demo): 91%OK  smoke01 (SMOKE-Demo, 150f) -> F:\huecuatui\projects\_smoke_test\episodes\smoke01\out\smoke01_final_candidate.mp4 [1.99 MB, 13.6s]
+===== EXIT 0
+===== $ python scripts/studio.py qa-video --project _smoke_test --ep smoke01
+$ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe F:\huecuatui\core\qa\video_qa_probe.py F:\huecuatui\projects\_smoke_test\episodes\smoke01\out\smoke01_final_candidate.mp4 --project _smoke_test --profile youtube_16x9 --beats F:\huecuatui\projects\_smoke_test\episodes\smoke01\beats.json --cues F:\huecuatui\projects\_smoke_test\episodes\smoke01\out\smoke01_cues_resolved.json  (cwd=.)
+Probed smoke01_final_candidate.mp4: 1920x1080 h264 30.0fps (avg 30.0) 5.01s 1.99MB
+Audio: aac 2ch 48000Hz 189.4kbps LUFS=-14.2 TP=-5.3 dBTP
+Black=0 Freeze=0 Silence=0 Extracted=8 frames
+Metrics -> F:\huecuatui\projects\_smoke_test\audit\video_qa\smoke01_final_candidate\qa_metrics.json
+===== EXIT 0

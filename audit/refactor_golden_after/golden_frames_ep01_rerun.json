@@ -1,0 +1,36 @@
+{
+  "before": "audit\\refactor_golden_after\\frames\\before_rerun",
+  "after": "audit\\refactor_golden_after\\frames\\after_rerun",
+  "frames_compared": 4,
+  "missing_in_after": [],
+  "missing_in_before": [],
+  "identical_frames": 4,
+  "verdict": "PASS",
+  "differing": [],
+  "per_frame": [
+    {
+      "frame": "f00150.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00960.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01140.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01320.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "ep": "ep03",
+  "voice": "vi-VN-NamMinhNeural",
+  "tempo": 1.22,
+  "gap_sec": 0.25,
+  "lead_in_sec": 0.2,
+  "tail_sec": 0.5,
+  "scenes": [
+    {
+      "id": "ep03-s01-hook",
+      "text": "Đi bộ qua cầu Trường Tiền là đang đi ngoài vòm thép đấy nhé. Vì sao lối đi bộ không nằm trong lòng cầu?"
+    },
+    {
+      "id": "ep03-s02-thiet-ke-1900",
+      "text": "Thiết kế năm 1900, mặt cầu chỉ rộng sáu mét. Lòng xe bốn phẩy năm mét, hai lề đi bộ nhỏ xíu chen hai bên, nằm gọn trong vòm."
+    },
+    {
+      "id": "ep03-s03-dua-ra-ngoai",
+      "text": "Đợt làm lại 1937 đến 1939, kéo dài hai mươi chín tháng, hai lối đi bộ được dời hẳn ra ngoài vòm, mỗi lối rộng một phẩy chín lăm mét."
+    },
+    {
+      "id": "ep03-s04-long-xe",
+      "text": "Phần giữa trong vòm thành lòng xe, rộng ra năm phẩy sáu mét. Thế là người đi ngoài, xe chạy trong."
+    },
+    {
+      "id": "ep03-s05-bao-lon",
+      "text": "Đợt đó còn gắn thêm mười bao lơn. Năm 1995, bao lơn bị cắt bỏ. Từ tháng tám năm 2017 mới bắt đầu làm lại, hình nửa lục giác, rộng một phẩy hai lăm mét, theo hoa văn thời Bảo Đại."
+    },
+    {
+      "id": "ep03-s06-tap-sau",
+      "text": "Tập sau: vì sao ba lần sập đều rơi vào nửa bờ bắc? Nhớ đón xem nhé!"
+    }
+  ],
+  "engine": "edge-tts"
+}

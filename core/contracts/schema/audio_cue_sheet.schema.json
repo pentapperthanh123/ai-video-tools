@@ -1,0 +1,207 @@
+{
+  "$defs": {
+    "AudioCueModel": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "asset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset"
+        },
+        "assets": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assets"
+        },
+        "beat": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Beat"
+        },
+        "offset_s": {
+          "default": 0.0,
+          "title": "Offset S",
+          "type": "number"
+        },
+        "time_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time S"
+        },
+        "anchor": {
+          "default": "vo",
+          "enum": [
+            "intro",
+            "vo",
+            "outro"
+          ],
+          "title": "Anchor",
+          "type": "string"
+        },
+        "x": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "X"
+        },
+        "gain_db": {
+          "default": 0.0,
+          "title": "Gain Db",
+          "type": "number"
+        },
+        "bgm_drop_before_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bgm Drop Before Ms"
+        },
+        "bgm_drop_db": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bgm Drop Db"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "AudioCueModel",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "episode": {
+      "title": "Episode",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "total_duration_s": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "const": "auto",
+          "type": "string"
+        }
+      ],
+      "title": "Total Duration S"
+    },
+    "intro_outro": {
+      "default": "series",
+      "enum": [
+        "series",
+        "none"
+      ],
+      "title": "Intro Outro",
+      "type": "string"
+    },
+    "bus1_vo": {
+      "title": "Bus1 Vo",
+      "type": "object"
+    },
+    "bus2_hero_sfx": {
+      "items": {
+        "$ref": "#/$defs/AudioCueModel"
+      },
+      "title": "Bus2 Hero Sfx",
+      "type": "array"
+    },
+    "bus3_ui_sfx": {
+      "items": {
+        "$ref": "#/$defs/AudioCueModel"
+      },
+      "title": "Bus3 Ui Sfx",
+      "type": "array"
+    },
+    "bus4_ambience": {
+      "items": {
+        "type": "object"
+      },
+      "title": "Bus4 Ambience",
+      "type": "array"
+    },
+    "bus5_bgm": {
+      "items": {
+        "type": "object"
+      },
+      "title": "Bus5 Bgm",
+      "type": "array"
+    }
+  },
+  "required": [
+    "episode",
+    "title",
+    "total_duration_s",
+    "bus1_vo"
+  ],
+  "title": "AudioCueSheetModel",
+  "type": "object"
+}

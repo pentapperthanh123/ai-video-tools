@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ep09-s01-hook",
+    "frame": 0,
+    "ep": "ep09",
+    "scene": "s01-hook",
+    "out": "f:\\huecuatui\\episodes\\ep09\\scenes\\scene_01.png"
+  },
+  {
+    "id": "ep09-s03-dung-lai-1601",
+    "frame": 0,
+    "ep": "ep09",
+    "scene": "s03-dung-lai-1601",
+    "out": "f:\\huecuatui\\episodes\\ep09\\scenes\\scene_03.png"
+  }
+]

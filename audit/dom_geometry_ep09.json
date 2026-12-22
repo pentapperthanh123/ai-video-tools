@@ -1,0 +1,1125 @@
+{
+  "ep": "ep09",
+  "scenes": [
+    {
+      "id": "ep09-cover",
+      "label": "Ảnh bìa",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "SỬ LIỆU 1555 vs 16011555 ĐÃ CÓ CHÙA!1601 dựng lại · 1862 đổi tên Linh Mụ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 18,
+            "w": 434,
+            "h": 179
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "SỬ LIỆU 1555 vs 1601",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 23,
+            "w": 324,
+            "h": 49
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "2 CÂU HỎI LỚN1601 CÓ ĐẦU TIÊN?Và vì răng chùa còn mang tên “Linh Mụ”?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 490,
+            "y": 19,
+            "w": 396,
+            "h": 175
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "2 CÂU HỎI LỚN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 515,
+            "y": 21,
+            "w": 237,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "1555: Ô châu cận lục đã ghi tên chùa",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 490,
+            "y": 246,
+            "w": 460,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "1862: Vua Tự Đức đổi thành Linh Mụ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 490,
+            "y": 314,
+            "w": 445,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e09c-st",
+          "parent_id": null,
+          "text_excerpt": "CÓ TRƯỚC 1601!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 55,
+            "y": 376,
+            "w": 361,
+            "h": 115
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": null,
+          "text_excerpt": "1601: Chúa Nguyễn Hoàng dựng lại",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 48,
+            "y": 496,
+            "w": 432,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-8",
+          "parent_id": null,
+          "text_excerpt": "Hai tên Thiên Mụ & Linh Mụ song hành",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 48,
+            "y": 564,
+            "w": 478,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-9",
+          "parent_id": null,
+          "text_excerpt": "Chùa cổ bên đồi Hà Khê · Sông Hương",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 42,
+            "y": 960,
+            "w": 463,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-10",
+          "parent_id": null,
+          "text_excerpt": "3 mốc: 1555 → 1601 → 1862",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 580,
+            "y": 906,
+            "w": 349,
+            "h": 50
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e09c-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1069,
+            "w": 233,
+            "h": 211
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e09c-bub",
+          "parent_id": null,
+          "text_excerpt": "Thiên Mụ hay Linh Mụ nè?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 410,
+            "y": 1026,
+            "w": 300,
+            "h": 94
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep09-s01-hook",
+      "label": "S1 · Có trước 1601 & tên Linh Mụ",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "CHÙA THIÊN MỤNhiều người nhớ ngay mốc:NĂM 1601?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 18,
+            "w": 434,
+            "h": 167
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "CHÙA THIÊN MỤ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 24,
+            "w": 253,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "HAI CÂU HỎI LỚN1601 CÓ PHẢI ĐẦU TIÊN?Và vì răng chùa còn mang tên “Linh Mụ”?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 492,
+            "y": 18,
+            "w": 464,
+            "h": 177
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "HAI CÂU HỎI LỚN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 517,
+            "y": 21,
+            "w": 269,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Răng chùa còn tên “Linh Mụ”?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 48,
+            "y": 342,
+            "w": 420,
+            "h": 58
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e09s1-q",
+          "parent_id": null,
+          "text_excerpt": "CÓ TRƯỚC 1601?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 45,
+            "y": 456,
+            "w": 361,
+            "h": 115
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "Nhiều mốc sử cần đối chiếu",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 593,
+            "w": 357,
+            "h": 56
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": null,
+          "text_excerpt": "Đồi Hà Khê · Sông Hương",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 659,
+            "w": 327,
+            "h": 54
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-8",
+          "parent_id": null,
+          "text_excerpt": "Chùa cổ danh tiếng xứ Huế",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 490,
+            "y": 323,
+            "w": 342,
+            "h": 54
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-9",
+          "parent_id": null,
+          "text_excerpt": "Hai tên Thiên Mụ & Linh Mụ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 426,
+            "y": 418,
+            "w": 359,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-10",
+          "parent_id": null,
+          "text_excerpt": "Truyền miệng mốc 1601",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 580,
+            "y": 829,
+            "w": 311,
+            "h": 53
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-11",
+          "parent_id": null,
+          "text_excerpt": "Soi sử liệu trước mốc 1601!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 883,
+            "w": 360,
+            "h": 56
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-12",
+          "parent_id": null,
+          "text_excerpt": "Chứng tích Ô châu cận lục 1555",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 952,
+            "w": 401,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e09s1-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e09s1-bub",
+          "parent_id": null,
+          "text_excerpt": "Thiệt là 1601 mới có?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 450,
+            "y": 1026,
+            "w": 266,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep09-s02-o-chau-can-luc",
+      "label": "S2 · Ô châu cận lục 1555",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "THƯ TỊCH CỔ XÁC NHẬNÔ CHÂU CẬN LỤC (Dương Văn An)Đã ghi chép về ngôi chùa trên đồi Hà Khê!NĂM 1555",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 24,
+            "w": 866,
+            "h": 217
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "THƯ TỊCH CỔ XÁC NHẬN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 26,
+            "w": 357,
+            "h": 41
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e09s2-ok",
+          "parent_id": null,
+          "text_excerpt": "ĐÃ CÓ CHÙA!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 43,
+            "y": 261,
+            "w": 328,
+            "h": 113
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "Dương Văn An hoàn thành Ô châu cận lục năm 1555",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 874,
+            "w": 673,
+            "h": 63
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Ghi rõ ngôi chùa trên đồi Hà Khê từ thế kỷ XVI",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 952,
+            "w": 554,
+            "h": 53
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "1555 ← 1601: có trước mấy chục năm!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 432,
+            "y": 306,
+            "w": 509,
+            "h": 60
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e09s2-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e09s2-bub",
+          "parent_id": null,
+          "text_excerpt": "Trước năm 1601 cả mấy chục năm!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 442,
+            "y": 1026,
+            "w": 274,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep09-s03-dung-lai-1601",
+      "label": "S3 · Dựng lại 1601",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "NĂM 1601 (TÂN SỬU)LẦN DỰNG LẠI CHÙAKhông phải năm khai sinh",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 21,
+            "y": 18,
+            "w": 435,
+            "h": 214
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "NĂM 1601 (TÂN SỬU)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 43,
+            "y": 23,
+            "w": 316,
+            "h": 49
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "GẮN VỚI CHÚA TIÊNNGUYỄN HOÀNGCùng truyền thuyết bà lão áo đỏ quần xanh trên đồi Hà Khê",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 490,
+            "y": 19,
+            "w": 396,
+            "h": 172
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "GẮN VỚI CHÚA TIÊN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 515,
+            "y": 21,
+            "w": 305,
+            "h": 49
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Đồi Hà Khê · Bờ bắc sông Hương",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 42,
+            "y": 390,
+            "w": 401,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "Truyền thuyết bà lão áo đỏ quần xanh",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 479,
+            "y": 370,
+            "w": 478,
+            "h": 62
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "Đợt trùng tu quy mô lớn năm 1601",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 440,
+            "y": 246,
+            "w": 426,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e09s3-dl",
+          "parent_id": null,
+          "text_excerpt": "DỰNG LẠI 1601",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 43,
+            "y": 253,
+            "w": 338,
+            "h": 100
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-8",
+          "parent_id": null,
+          "text_excerpt": "Tương truyền bà lão áo đỏ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 580,
+            "y": 829,
+            "w": 335,
+            "h": 54
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-9",
+          "parent_id": null,
+          "text_excerpt": "Không phải năm khai sinh",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 580,
+            "y": 901,
+            "w": 339,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-10",
+          "parent_id": null,
+          "text_excerpt": "Nguyễn Hoàng mở rộng quy mô chùa!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 882,
+            "w": 477,
+            "h": 58
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-11",
+          "parent_id": null,
+          "text_excerpt": "Tên Thiên Mụ gắn với truyền thuyết từ 1601",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 952,
+            "w": 519,
+            "h": 53
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e09s3-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e09s3-bub",
+          "parent_id": null,
+          "text_excerpt": "1601 là đợt dựng lại quy mô lớn!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 450,
+            "y": 1026,
+            "w": 266,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep09-s04-linh-mu-1862",
+      "label": "S4 · Đổi tên Linh Mụ 1862",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "1555Ô châu cận lục ghi sẵn chùa1601Chúa Nguyễn Hoàng dựng lại1862Vua Tự Đức đổi tên Linh Mụ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 18,
+            "w": 866,
+            "h": 134
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-1",
+          "parent_id": null,
+          "text_excerpt": "TRIỀU TỰ ĐỨC · 1862VUA TỰ ĐỨC ĐỔI TÊN → CHÙA LINH MỤĐến nay cả hai tên Thiên Mụ & Linh Mụ vẫn gọi song song",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 190,
+            "w": 866,
+            "h": 149
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-2",
+          "parent_id": null,
+          "text_excerpt": "TRIỀU TỰ ĐỨC · 1862",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 192,
+            "w": 314,
+            "h": 41
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "Đổi chữ “Thiên” sang chữ “Linh” (1862)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 48,
+            "y": 384,
+            "w": 500,
+            "h": 59
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Hai tên vẫn dùng song song",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 560,
+            "y": 385,
+            "w": 375,
+            "h": 57
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "GỌI SONG SONG: THIÊN MỤ ⇄ LINH MỤ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 200,
+            "y": 720,
+            "w": 620,
+            "h": 57
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "Tên “Linh Mụ” xuất hiện từ năm 1862 dưới triều Tự Đức",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 864,
+            "w": 695,
+            "h": 63
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": null,
+          "text_excerpt": "Nay vẫn song hành cả hai cách gọi quen thuộc",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 944,
+            "w": 556,
+            "h": 53
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e09s4-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e09s4-bub",
+          "parent_id": null,
+          "text_excerpt": "Gọi cả hai tên tới tận ngày nay!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 442,
+            "y": 1026,
+            "w": 274,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep09-s05-tap-sau",
+      "label": "S5 · Tóm tắt & mồi Tập 10",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "CHỐT 3 MỐC LỚN1555Ô châu cận lục ghi đã có chùa1601Chúa Nguyễn Hoàng dựng lại1862Vua Tự Đức đổi tên Linh Mụ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 24,
+            "w": 866,
+            "h": 192
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "CHỐT 3 MỐC LỚN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 26,
+            "w": 264,
+            "h": 41
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "TẬP 10 · SẮP RADỰNG LẠITháp 7 tầng & Đình 1904THÁP PHƯỚC DUYÊN 7 TẦNGVà ngôi đình Hương Nguyện “biến mất” năm 1904!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 21,
+            "y": 415,
+            "w": 566,
+            "h": 332
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "TẬP 10 · SẮP RA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 43,
+            "y": 422,
+            "w": 251,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-4",
+          "parent_id": null,
+          "text_excerpt": "BÍ ẨN ĐÓN XEMBÊN TRONG THÁPCầu thang xoắn ốc 7 tầng & bánh xe Pháp luân trên mái đình!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 605,
+            "y": 415,
+            "w": 357,
+            "h": 210
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "BÍ ẨN ĐÓN XEM",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 632,
+            "y": 418,
+            "w": 243,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "Đón xem Tập 10: Bão 1904 & Pháp luân trên mái đình!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 767,
+            "w": 704,
+            "h": 57
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": null,
+          "text_excerpt": "Hẹn Tập 10: Giải mã cầu thang xoắn tháp Phước Duyên!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 874,
+            "w": 706,
+            "h": 63
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-8",
+          "parent_id": null,
+          "text_excerpt": "Kiến trúc 7 tầng · 21 m & bí ẩn đình Hương Nguyện",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 951,
+            "w": 595,
+            "h": 53
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e09s5-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e09s5-bub",
+          "parent_id": null,
+          "text_excerpt": "Tập 10 soi tháp 7 tầng!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 460,
+            "y": 1026,
+            "w": 256,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    }
+  ]
+}

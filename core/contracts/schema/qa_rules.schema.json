@@ -1,0 +1,102 @@
+{
+  "description": "projects/<slug>/data/qa_rules.json — domain rules as DATA (core QA stays generic).",
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "span_min_height_ratio": {
+      "default": 0.28,
+      "exclusiveMinimum": 0.0,
+      "maximum": 1.0,
+      "title": "Span Min Height Ratio",
+      "type": "number"
+    },
+    "max_empty_ratio": {
+      "default": 0.15,
+      "exclusiveMinimum": 0.0,
+      "maximum": 1.0,
+      "title": "Max Empty Ratio",
+      "type": "number"
+    },
+    "caption_safe_zone_ratio": {
+      "default": 0.1,
+      "maximum": 0.5,
+      "minimum": 0.0,
+      "title": "Caption Safe Zone Ratio",
+      "type": "number"
+    },
+    "card_peek_tuck_ratio": {
+      "default": 0.025,
+      "maximum": 0.2,
+      "minimum": 0.0,
+      "title": "Card Peek Tuck Ratio",
+      "type": "number"
+    },
+    "boundary_tol_ratio": {
+      "default": 0.012,
+      "maximum": 0.1,
+      "minimum": 0.0,
+      "title": "Boundary Tol Ratio",
+      "type": "number"
+    },
+    "allowed_license_regex": {
+      "default": "(public domain|pd|cc0|cc[- ]by|series original)",
+      "title": "Allowed License Regex",
+      "type": "string"
+    },
+    "plain_citation_hint_regex": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Plain Citation Hint Regex"
+    },
+    "excluded_landmark_rules": {
+      "items": {
+        "type": "object"
+      },
+      "title": "Excluded Landmark Rules",
+      "type": "array"
+    },
+    "era_rules_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Era Rules Path"
+    },
+    "background_rgb": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Background Rgb",
+      "type": "array"
+    },
+    "layer_aliases": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Layer Aliases",
+      "type": "object"
+    },
+    "water_fallback_to_horizon": {
+      "default": false,
+      "title": "Water Fallback To Horizon",
+      "type": "boolean"
+    }
+  },
+  "title": "QaRuleSet",
+  "type": "object"
+}

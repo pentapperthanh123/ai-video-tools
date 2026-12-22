@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "_doc": "QA rules for hue-3d (3D toon remake of hue-history). Same domain rules; era rules shared with hue-history.",
+  "span_min_height_ratio": 0.28,
+  "max_empty_ratio": 0.15,
+  "caption_safe_zone_ratio": 0.1,
+  "caption_box_ratio": [
+    0.059,
+    0.895,
+    0.663,
+    0.96
+  ],
+  "card_peek_tuck_ratio": 0.025,
+  "boundary_tol_ratio": 0.012,
+  "allowed_license_regex": "(public domain|pd|cc0|cc[- ]by|series original)",
+  "plain_citation_hint_regex": "\\b(TS\\.|NNC\\.?|GS\\.)\\s+[A-ZÀ-Ỹ]",
+  "background_rgb": [
+    159,
+    195,
+    232
+  ],
+  "layer_aliases": {
+    "bridge_system": "span_connector",
+    "mascot": "actor"
+  },
+  "excluded_landmark_rules": [
+    {
+      "when_span_type": "truong_tien",
+      "exclude": [
+        "thien_mu"
+      ],
+      "reason": "Tháp Phước Duyên (chùa Thiên Mụ) nằm thượng nguồn ~5 km — không xuất hiện trong khung nhìn thẳng cầu Trường Tiền."
+    }
+  ],
+  "era_rules_path": "../hue-history/data/era_rules.json",
+  "water_fallback_to_horizon": true
+}

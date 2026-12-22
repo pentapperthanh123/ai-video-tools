@@ -1,0 +1,194 @@
+[
+  {
+    "key": "s1_chua",
+    "scene": "ep10-s01-hook",
+    "phrase": "chùa Thiên Mụ",
+    "what": "Tag CHÙA THIÊN MỤ chỉ vào tháp"
+  },
+  {
+    "key": "s1_look",
+    "scene": "ep10-s01-hook",
+    "phrase": "ngước nhìn",
+    "what": "Linh vật nhún vai ngước nhìn tháp"
+  },
+  {
+    "key": "s1_tiers",
+    "scene": "ep10-s01-hook",
+    "phrase": "bảy tầng",
+    "what": "Số 1→7 bật lần lượt bên 7 tầng tháp"
+  },
+  {
+    "key": "s1_dinh",
+    "scene": "ep10-s01-hook",
+    "phrase": "ngôi đình",
+    "what": "Bóng mờ (nét đứt) ngôi đình hiện bên phải"
+  },
+  {
+    "key": "s1_wheel",
+    "scene": "ep10-s01-hook",
+    "phrase": "bánh xe",
+    "what": "Vầng sáng quanh bánh xe trên nóc + tag BÁNH XE?"
+  },
+  {
+    "key": "s1_where",
+    "scene": "ep10-s01-hook",
+    "phrase": "đi đâu mất rồi",
+    "what": "Mộc ĐI MÔ RỒI? đập xuống"
+  },
+  {
+    "key": "s2_photo",
+    "scene": "ep10-s02-tu-nhan",
+    "phrase": "Ngọn tháp",
+    "what": "Polaroid ảnh tư liệu tháp (CC BY 2.0)"
+  },
+  {
+    "key": "s2_name",
+    "scene": "ep10-s02-tu-nhan",
+    "phrase": "Phước Duyên",
+    "what": "Thẻ TÊN NAY: THÁP PHƯỚC DUYÊN + mũi tên vào tháp"
+  },
+  {
+    "key": "s2_year",
+    "scene": "ep10-s02-tu-nhan",
+    "phrase": "xây năm",
+    "what": "Chip XÂY NĂM 1844"
+  },
+  {
+    "key": "s2_first",
+    "scene": "ep10-s02-tu-nhan",
+    "phrase": "thuở đầu",
+    "what": "Mũi tên đứt từ thẻ tên xuống ô THUỞ ĐẦU"
+  },
+  {
+    "key": "s2_not",
+    "scene": "ep10-s02-tu-nhan",
+    "phrase": "không mang tên này",
+    "what": "Ô dấu hỏi: TÊN KHÁC?"
+  },
+  {
+    "key": "s2_read",
+    "scene": "ep10-s02-tu-nhan",
+    "phrase": "Tên đầu tiên",
+    "what": "Linh vật đọc hồ sơ"
+  },
+  {
+    "key": "s2_tunhan",
+    "scene": "ep10-s02-tu-nhan",
+    "phrase": "Từ Nhân",
+    "what": "Biển TỪ NHÂN (tên đầu tiên) đập xuống"
+  },
+  {
+    "key": "s3_tiers",
+    "scene": "ep10-s03-bat-giac",
+    "phrase": "bảy tầng",
+    "what": "Số 1→7 bật bên trái 7 tầng"
+  },
+  {
+    "key": "s3_oct",
+    "scene": "ep10-s03-bat-giac",
+    "phrase": "bát giác",
+    "what": "Thẻ mặt bằng BÁT GIÁC"
+  },
+  {
+    "key": "s3_8",
+    "scene": "ep10-s03-bat-giac",
+    "phrase": "tám cạnh",
+    "what": "Số 1→8 bật quanh 8 cạnh + = 8 CẠNH"
+  },
+  {
+    "key": "s3_h",
+    "scene": "ep10-s03-bat-giac",
+    "phrase": "hai mươi mốt mét",
+    "what": "Thước đo chiều cao + nhãn 21 m"
+  },
+  {
+    "key": "s3_inside",
+    "scene": "ep10-s03-bat-giac",
+    "phrase": "ruột tháp",
+    "what": "Mặt cắt dọc tháp hiện ra (camera đẩy vào)"
+  },
+  {
+    "key": "s3_stair",
+    "scene": "ep10-s03-bat-giac",
+    "phrase": "xoắn ốc",
+    "what": "Tag CẦU THANG XOẮN ỐC + mũi tên + linh vật kính lúp"
+  },
+  {
+    "key": "s4_name",
+    "scene": "ep10-s04-huong-nguyen",
+    "phrase": "đình Hương Nguyện",
+    "what": "Thẻ ĐÌNH HƯƠNG NGUYỆN (minh họa dựng lại)"
+  },
+  {
+    "key": "s4_roof",
+    "scene": "ep10-s04-huong-nguyen",
+    "phrase": "Trên nóc",
+    "what": "Mũi tên chỉ nóc đình"
+  },
+  {
+    "key": "s4_wheel",
+    "scene": "ep10-s04-huong-nguyen",
+    "phrase": "Pháp luân",
+    "what": "Thẻ PHÁP LUÂN + bánh xe 8 nan"
+  },
+  {
+    "key": "s4_dharma",
+    "scene": "ep10-s04-huong-nguyen",
+    "phrase": "bánh xe pháp",
+    "what": "Dòng = bánh xe pháp của nhà Phật"
+  },
+  {
+    "key": "s4_storm",
+    "scene": "ep10-s04-huong-nguyen",
+    "phrase": "trận bão",
+    "what": "Trời tối + mưa gió + mây giông 1904"
+  },
+  {
+    "key": "s4_collapse",
+    "scene": "ep10-s04-huong-nguyen",
+    "phrase": "sập",
+    "what": "Đình mờ dần thành nét đứt + mộc SẬP! BÃO 1904 (hero)"
+  },
+  {
+    "key": "s5_tower",
+    "scene": "ep10-s05-chot",
+    "phrase": "tháp vẫn đứng đó",
+    "what": "Tag THÁP VẪN ĐỨNG ĐÓ"
+  },
+  {
+    "key": "s5_name",
+    "scene": "ep10-s05-chot",
+    "phrase": "một cái tên",
+    "what": "Nhãn nét đứt ĐÌNH HƯƠNG NGUYỆN (chỉ còn cái tên)"
+  },
+  {
+    "key": "s5_here",
+    "scene": "ep10-s05-chot",
+    "phrase": "nơi đây",
+    "what": "Vầng sáng + mũi tên vào chỗ ngôi đình"
+  },
+  {
+    "key": "s5_next",
+    "scene": "ep10-s05-chot",
+    "phrase": "Tập sau",
+    "what": "Thẻ mồi TẬP 11 + linh vật chỉ tay"
+  },
+  {
+    "key": "s5_bvqg",
+    "scene": "ep10-s05-chot",
+    "phrase": "Bảo vật Quốc gia",
+    "what": "Mini chuông + bia rùa"
+  },
+  {
+    "key": "s5_car",
+    "scene": "ep10-s05-chot",
+    "phrase": "xe xanh",
+    "what": "Mini xe Austin xanh"
+  },
+  {
+    "key": "s5_plate",
+    "scene": "ep10-s05-chot",
+    "phrase": "DBA",
+    "what": "Tô sáng biển DBA 599"
+  }
+]

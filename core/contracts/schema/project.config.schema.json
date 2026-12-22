@@ -1,0 +1,249 @@
+{
+  "$defs": {
+    "EpisodeOverride": {
+      "description": "Per-episode exception, e.g. a long cut living inside a micro series.",
+      "properties": {
+        "cue_sheet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "cue sheet filename in the episode folder",
+          "title": "Cue Sheet"
+        },
+        "qa_profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "QA profile id/alias used for audio/video QA",
+          "title": "Qa Profile"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "EpisodeOverride",
+      "type": "object"
+    },
+    "ProjectPathsSpec": {
+      "properties": {
+        "src": {
+          "default": "src",
+          "title": "Src",
+          "type": "string"
+        },
+        "episodes": {
+          "default": "episodes",
+          "title": "Episodes",
+          "type": "string"
+        },
+        "dist": {
+          "default": "dist_final",
+          "title": "Dist",
+          "type": "string"
+        },
+        "public": {
+          "default": "assets/public",
+          "title": "Public",
+          "type": "string"
+        },
+        "audio_library": {
+          "default": "assets/audio/library",
+          "title": "Audio Library",
+          "type": "string"
+        },
+        "audio_meta": {
+          "default": "assets/audio",
+          "title": "Audio Meta",
+          "type": "string"
+        },
+        "sources_images": {
+          "default": "assets/sources.json",
+          "title": "Sources Images",
+          "type": "string"
+        },
+        "sources_audio": {
+          "default": "assets/audio/sources_audio.json",
+          "title": "Sources Audio",
+          "type": "string"
+        },
+        "entities": {
+          "default": "data/entities.json",
+          "title": "Entities",
+          "type": "string"
+        },
+        "facts_lock": {
+          "default": "data/facts_lock.json",
+          "title": "Facts Lock",
+          "type": "string"
+        },
+        "qa_rules": {
+          "default": "data/qa_rules.json",
+          "title": "Qa Rules",
+          "type": "string"
+        },
+        "audit": {
+          "default": "audit",
+          "title": "Audit",
+          "type": "string"
+        }
+      },
+      "title": "ProjectPathsSpec",
+      "type": "object"
+    }
+  },
+  "description": "projects/<slug>/project.config.json",
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[a-z0-9_-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "series_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Series Title"
+    },
+    "channel_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Channel Title"
+    },
+    "language": {
+      "default": "vi",
+      "title": "Language",
+      "type": "string"
+    },
+    "theme": {
+      "title": "Theme",
+      "type": "string"
+    },
+    "packs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Packs",
+      "type": "array"
+    },
+    "default_profile": {
+      "title": "Default Profile",
+      "type": "string"
+    },
+    "profiles": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "font_subsets": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Font Subsets",
+      "type": "array"
+    },
+    "intro_sec": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Intro Sec",
+      "type": "number"
+    },
+    "outro_sec": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Outro Sec",
+      "type": "number"
+    },
+    "episode_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Episode Ids",
+      "type": "array"
+    },
+    "episode_aliases": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Episode Aliases",
+      "type": "object"
+    },
+    "tts_voice": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tts Voice"
+    },
+    "episode_overrides": {
+      "additionalProperties": {
+        "$ref": "#/$defs/EpisodeOverride"
+      },
+      "title": "Episode Overrides",
+      "type": "object"
+    },
+    "paths": {
+      "$ref": "#/$defs/ProjectPathsSpec"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "theme",
+    "packs",
+    "default_profile",
+    "profiles",
+    "episode_ids"
+  ],
+  "title": "ProjectConfig",
+  "type": "object"
+}

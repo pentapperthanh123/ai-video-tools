@@ -1,0 +1,242 @@
+[
+  {
+    "key": "s1_rail",
+    "scene": "ep06-s01-hook",
+    "phrase": "Cầu đường sắt",
+    "what": "Cầu đường sắt sáng vàng trên bản đồ + tag CẦU ĐƯỜNG SẮT"
+  },
+  {
+    "key": "s1_1908",
+    "scene": "ep06-s01-hook",
+    "phrase": "xây năm",
+    "what": "Chip 1908 cạnh cầu đường sắt"
+  },
+  {
+    "key": "s1_bh",
+    "scene": "ep06-s01-hook",
+    "phrase": "Bạch Hổ",
+    "what": "Biển BẠCH HỔ cắm trên cầu đường sắt"
+  },
+  {
+    "key": "s1_goc",
+    "scene": "ep06-s01-hook",
+    "phrase": "tên gốc",
+    "what": "Biển sepia TÊN GỐC dưới chân cầu"
+  },
+  {
+    "key": "s1_dv",
+    "scene": "ep06-s01-hook",
+    "phrase": "Dã Viên",
+    "what": "Chữ DÃ VIÊN hiện trên biển tên gốc"
+  },
+  {
+    "key": "s1_q",
+    "scene": "ep06-s01-hook",
+    "phrase": "tráo nhau",
+    "what": "Biển ? trên cầu đường bộ + cầu sông Kẻ Vạn, linh vật nhún vai"
+  },
+  {
+    "key": "s1_stamp",
+    "scene": "ep06-s01-hook",
+    "phrase": "ra sao",
+    "what": "Mộc TRÁO TÊN? đập xuống"
+  },
+  {
+    "key": "s2_two",
+    "scene": "ep06-s02-cau-duong-sat",
+    "phrase": "hai đoạn",
+    "what": "Ngoặc 2 ĐOẠN trên 2 phần cầu + linh vật kính lúp"
+  },
+  {
+    "key": "s2_north",
+    "scene": "ep06-s02-cau-duong-sat",
+    "phrase": "đoạn bờ bắc",
+    "what": "Đoạn bờ bắc tô sáng + tag ĐOẠN BỜ BẮC"
+  },
+  {
+    "key": "s2_302",
+    "scene": "ep06-s02-cau-duong-sat",
+    "phrase": "ba trăm lẻ hai",
+    "what": "Thước đo 302,1 m (xoẹt)"
+  },
+  {
+    "key": "s2_south",
+    "scene": "ep06-s02-cau-duong-sat",
+    "phrase": "đoạn bờ nam",
+    "what": "Đoạn bờ nam tô sáng + tag ĐOẠN BỜ NAM"
+  },
+  {
+    "key": "s2_102",
+    "scene": "ep06-s02-cau-duong-sat",
+    "phrase": "một trăm lẻ hai",
+    "what": "Thước đo 102,7 m (xoẹt)"
+  },
+  {
+    "key": "s2_dau",
+    "scene": "ep06-s02-cau-duong-sat",
+    "phrase": "Ban đầu",
+    "what": "Thẻ HỒI ĐẦU"
+  },
+  {
+    "key": "s2_dv",
+    "scene": "ep06-s02-cau-duong-sat",
+    "phrase": "Dã Viên",
+    "what": "Biển DÃ VIÊN (sepia) trên thẻ HỒI ĐẦU"
+  },
+  {
+    "key": "s2_sau",
+    "scene": "ep06-s02-cau-duong-sat",
+    "phrase": "Về sau",
+    "what": "Mũi tên sang thẻ VỀ SAU, DÂN QUEN GỌI"
+  },
+  {
+    "key": "s2_bh",
+    "scene": "ep06-s02-cau-duong-sat",
+    "phrase": "Bạch Hổ",
+    "what": "Biển BẠCH HỔ trên thẻ VỀ SAU"
+  },
+  {
+    "key": "s3_bh",
+    "scene": "ep06-s03-ke-van",
+    "phrase": "Bạch Hổ",
+    "what": "Biển BẠCH HỔ cắm trên cầu gỗ"
+  },
+  {
+    "key": "s3_go",
+    "scene": "ep06-s03-ke-van",
+    "phrase": "cầu gỗ nhỏ",
+    "what": "Tag CẦU GỖ NHỎ chỉ vào cầu"
+  },
+  {
+    "key": "s3_kv",
+    "scene": "ep06-s03-ke-van",
+    "phrase": "sông Kẻ Vạn",
+    "what": "Thẻ SÔNG KẺ VẠN"
+  },
+  {
+    "key": "s3_lt",
+    "scene": "ep06-s03-ke-van",
+    "phrase": "Lợi Tế",
+    "what": "Dòng còn gọi: LỢI TẾ"
+  },
+  {
+    "key": "s3_1990",
+    "scene": "ep06-s03-ke-van",
+    "phrase": "Năm 1990",
+    "what": "Chip 1990 + mũi tên trước → sau"
+  },
+  {
+    "key": "s3_sap",
+    "scene": "ep06-s03-ke-van",
+    "phrase": "sập",
+    "what": "Cầu gỗ gãy + mộc SẬP! + linh vật hốt hoảng"
+  },
+  {
+    "key": "s3_xay",
+    "scene": "ep06-s03-ke-van",
+    "phrase": "xây lại",
+    "what": "Cầu mới mọc lên bên phải + tag XÂY LẠI"
+  },
+  {
+    "key": "s3_kl",
+    "scene": "ep06-s03-ke-van",
+    "phrase": "Kim Long",
+    "what": "Biển KIM LONG trên cầu mới"
+  },
+  {
+    "key": "s4_dv",
+    "scene": "ep06-s04-da-vien",
+    "phrase": "Dã Viên",
+    "what": "Biển có cánh DÃ VIÊN bay vào từ phải"
+  },
+  {
+    "key": "s4_bo",
+    "scene": "ep06-s04-da-vien",
+    "phrase": "cầu đường bộ mới",
+    "what": "Biển đáp xuống cầu đường bộ + tag VỌNG LÂU"
+  },
+  {
+    "key": "s4_kt",
+    "scene": "ep06-s04-da-vien",
+    "phrase": "khánh thành",
+    "what": "Thẻ KHÁNH THÀNH"
+  },
+  {
+    "key": "s4_date",
+    "scene": "ep06-s04-da-vien",
+    "phrase": "ngày",
+    "what": "Ngày 31/8/2012 trên thẻ"
+  },
+  {
+    "key": "s4_t12",
+    "scene": "ep06-s04-da-vien",
+    "phrase": "Tháng 12",
+    "what": "Thẻ CHỌN TÊN · THÁNG 12/2012"
+  },
+  {
+    "key": "s4_chon",
+    "scene": "ep06-s04-da-vien",
+    "phrase": "được chọn",
+    "what": "Hòm phiếu + phiếu DÃ VIÊN"
+  },
+  {
+    "key": "s4_77",
+    "scene": "ep06-s04-da-vien",
+    "phrase": "bảy mươi bảy",
+    "what": "Thanh phiếu đầy tới 77% + số >77%"
+  },
+  {
+    "key": "s4_phieu",
+    "scene": "ep06-s04-da-vien",
+    "phrase": "phiếu",
+    "what": "Linh vật chỉ tay vào thanh phiếu"
+  },
+  {
+    "key": "s5_chot",
+    "scene": "ep06-s05-chot",
+    "phrase": "Chốt lại",
+    "what": "Bản đồ chốt + linh vật chỉ tay"
+  },
+  {
+    "key": "s5_bh",
+    "scene": "ep06-s05-chot",
+    "phrase": "Bạch Hổ",
+    "what": "Biển BẠCH HỔ cất cánh từ cầu sông Kẻ Vạn"
+  },
+  {
+    "key": "s5_land",
+    "scene": "ep06-s05-chot",
+    "phrase": "cầu đường sắt",
+    "what": "Biển BẠCH HỔ đáp xuống cầu đường sắt (HERO)"
+  },
+  {
+    "key": "s5_dv",
+    "scene": "ep06-s05-chot",
+    "phrase": "Dã Viên",
+    "what": "Biển DÃ VIÊN bay từ cầu đường sắt sang cầu đường bộ"
+  },
+  {
+    "key": "s5_go",
+    "scene": "ep06-s05-chot",
+    "phrase": "cầu gỗ năm xưa",
+    "what": "Biển cũ trên cầu sông Kẻ Vạn mờ đi, gạch chéo"
+  },
+  {
+    "key": "s5_kl",
+    "scene": "ep06-s05-chot",
+    "phrase": "Kim Long",
+    "what": "Biển KIM LONG bật lên ở sông Kẻ Vạn"
+  },
+  {
+    "key": "s5_next",
+    "scene": "ep06-s05-chot",
+    "phrase": "Tập sau",
+    "what": "Tag TẬP SAU"
+  },
+  {
+    "key": "s5_man",
+    "scene": "ep06-s05-chot",
+    "phrase": "chặn nước mặn",
+    "what": "Thẻ mồi: CÂY CẦU “KIÊM NGHỀ” CHẶN NƯỚC MẶN"
+  }
+]

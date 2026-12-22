@@ -1,0 +1,53 @@
+{
+  "updated_at": "2026-12-18T06:42:29.175Z",
+  "scenes": {
+    "ep02-cover": {
+      "ep": "ep02",
+      "scene": "cover",
+      "file": "episodes/ep02/scenes/cover.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:38:17.672Z"
+    },
+    "ep02-s01-hook": {
+      "ep": "ep02",
+      "scene": "s01-hook",
+      "file": "episodes/ep02/scenes/scene_01.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:38:19.726Z"
+    },
+    "ep02-s02-xuong-duc-tien": {
+      "ep": "ep02",
+      "scene": "s02-xuong-duc-tien",
+      "file": "episodes/ep02/scenes/scene_02.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:42:29.175Z"
+    },
+    "ep02-s03-bien-1995": {
+      "ep": "ep02",
+      "scene": "s03-bien-1995",
+      "file": "episodes/ep02/scenes/scene_03.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:38:23.661Z"
+    },
+    "ep02-s04-son-2026": {
+      "ep": "ep02",
+      "scene": "s04-son-2026",
+      "file": "episodes/ep02/scenes/scene_04.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:38:25.730Z"
+    },
+    "ep02-s05-danh-muc": {
+      "ep": "ep02",
+      "scene": "s05-danh-muc",
+      "file": "episodes/ep02/scenes/scene_05.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:38:27.788Z"
+    }
+  }
+}

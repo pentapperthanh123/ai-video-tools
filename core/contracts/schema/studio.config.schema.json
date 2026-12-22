@@ -1,0 +1,60 @@
+{
+  "properties": {
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "studio_name": {
+      "title": "Studio Name",
+      "type": "string"
+    },
+    "render_engine": {
+      "const": "remotion",
+      "title": "Render Engine",
+      "type": "string"
+    },
+    "engine_root": {
+      "title": "Engine Root",
+      "type": "string"
+    },
+    "default_project": {
+      "title": "Default Project",
+      "type": "string"
+    },
+    "default_fps": {
+      "title": "Default Fps",
+      "type": "integer"
+    },
+    "default_concurrency": {
+      "title": "Default Concurrency",
+      "type": "integer"
+    },
+    "font_fallbacks": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Font Fallbacks",
+      "type": "object"
+    },
+    "paths": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Paths",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "studio_name",
+    "render_engine",
+    "engine_root",
+    "default_project",
+    "default_fps",
+    "default_concurrency",
+    "font_fallbacks",
+    "paths"
+  ],
+  "title": "StudioConfig",
+  "type": "object"
+}

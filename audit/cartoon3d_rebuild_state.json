@@ -1,0 +1,28 @@
+{
+  "task": "Dựng lại toàn bộ tập Huế (ep01–ep12 + tập phụ) theo phong cách cartoon-3d-short, project riêng projects/hue-3d (bản 2D hue-history giữ nguyên)",
+  "updated": "2026-12-21",
+  "phases": {
+    "P0_setup": {
+      "status": "done",
+      "notes": "postprocessing 6.39.6 + @react-three/postprocessing 3.2.2 pin cứng trong video/package.json; tsconfig paths cho three/postprocessing/@react-three; backup ở _archive_before_core_refactor/20261218-213000/post_refactor_backups/cartoon3d_p0/"
+    },
+    "P1_engine": {
+      "status": "done",
+      "notes": "projects/hue-3d/src/three: engine port (ink, lensblur, grade, shade, cardshade, paint, lights (+storm/night), toon (+nón lá, hueFolk)), spec.ts, kit.ts, world.ts, cast.ts, Stage3D.tsx; overlay/Overlays.tsx; core: defaultProps.project + lọc project trong render-videos/render-stills (backup cartoon3d_p1_project_scope/)"
+    },
+    "P2_sets": {
+      "status": "in_progress",
+      "done": ["truongTien"],
+      "stubs": ["phuXuan", "bachHo", "thaoLong", "nguyenHoang", "thuanAn", "thienMu", "eiffel"]
+    },
+    "P3_pilot_ep01": {
+      "status": "in_progress",
+      "notes": "Phản hồi người dùng 21/12: nhân vật bị mờ + chuyển động chưa mượt → sửa: DOF lấy nét vào nhân vật (focusAt), nearScale 0.35, khung bóng đổ cố định theo shot, camera ease sin, bước đi 40 tư thế/chu kỳ. Thêm scripts/motion_qa.py (FREEZE = không đạt). Vòng 2 (21/12): mở đầu đêm (cầu đổi màu, 6 nhịp sáng lần lượt khi đếm), góc Kỳ Đài + Phu Văn Lâu bờ bắc (s4b, hueLandmarks.ts), s3b khung lại + nhãn vày tím, outro đêm; phụ đề cắt lại ep01.3d.srt (30 cue, đúng nguyên văn VO); mix 3D riêng (cue sheet + thư viện synth_3d_sfx.py, intro_outro_cues.json riêng). Vòng 3 (22/12): sửa vị trí Kỳ Đài/Phu Văn Lâu (thượng nguồn, -z), bỏ nhãn tên; phụ đề căn giữa; linh vật nói và cử động (puppet.ts) ở s1a, s2a mới, s4a, s5b; âm thanh chọn lại theo từng loại hình ảnh; render cuối đạt QA (video, âm thanh, chuyển động)."
+    },
+    "P4_rest": {
+      "status": "pending",
+      "episodes": ["ep02", "ep03", "ep04", "ep05", "ep06", "ep07", "ep08", "ep09", "ep10", "ep11", "ep12", "bonus"],
+      "notes": "Stub đã nối registry. bonus = bản dài phát hành (6481 khung, bonus-master.mp3, tap-1-cau-truong-tien.srt)."
+    }
+  }
+}

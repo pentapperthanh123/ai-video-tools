@@ -1,0 +1,131 @@
+{
+  "project": "hue-history",
+  "profile": "tiktok_9x16",
+  "rules_file": "data/qa_rules.json",
+  "engine": "core/qa/layout_logic_qa.py (Chromium DOM bbox via Remotion openBrowser + Shapely STRtree)",
+  "ep": "ep01",
+  "summary": {
+    "total_scenes": 6,
+    "passed": 6,
+    "failed": 0,
+    "critical_violations": 0,
+    "warnings": 0,
+    "overall_verdict": "PASS"
+  },
+  "scenes": [
+    {
+      "id": "ep01-cover",
+      "label": "Ảnh bìa",
+      "verdict": "PASS",
+      "bridge_width_ratio": 1.0,
+      "bridge_height_px": 383,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 5.11,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/projects/hue-history/episodes/ep01/scenes/cover.png",
+      "critical_count": 0,
+      "warning_count": 0,
+      "violations": [],
+      "warnings": []
+    },
+    {
+      "id": "ep01-s01-hook",
+      "label": "S1 · Câu ca dao",
+      "verdict": "PASS",
+      "bridge_width_ratio": 1.0,
+      "bridge_height_px": 383,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 9.21,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/projects/hue-history/episodes/ep01/scenes/scene_01.png",
+      "critical_count": 0,
+      "warning_count": 0,
+      "violations": [],
+      "warnings": []
+    },
+    {
+      "id": "ep01-s02-dem-nhip",
+      "label": "S2 · Đếm 6 nhịp",
+      "verdict": "PASS",
+      "bridge_width_ratio": 1.0,
+      "bridge_height_px": 383,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 9.21,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/projects/hue-history/episodes/ep01/scenes/scene_02.png",
+      "critical_count": 0,
+      "warning_count": 0,
+      "violations": [],
+      "warnings": []
+    },
+    {
+      "id": "ep01-s03-12-vay",
+      "label": "S3 · 12 vày",
+      "verdict": "PASS",
+      "bridge_width_ratio": 1.0,
+      "bridge_height_px": 386,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 5.27,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/projects/hue-history/episodes/ep01/scenes/scene_03.png",
+      "critical_count": 0,
+      "warning_count": 0,
+      "violations": [],
+      "warnings": []
+    },
+    {
+      "id": "ep01-s04-dao-chu",
+      "label": "S4 · Đảo chữ cho thuận vần",
+      "verdict": "PASS",
+      "bridge_width_ratio": 1.0,
+      "bridge_height_px": 383,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 1,
+      "overlap_count": 0,
+      "dead_space_pct": 12.27,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/projects/hue-history/episodes/ep01/scenes/scene_04.png",
+      "critical_count": 0,
+      "warning_count": 0,
+      "violations": [],
+      "warnings": []
+    },
+    {
+      "id": "ep01-s05-xi-moong",
+      "label": "S5 · Xi-moong & mồi Tập 2",
+      "verdict": "PASS",
+      "bridge_width_ratio": 1.0,
+      "bridge_height_px": 383,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 8.97,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/projects/hue-history/episodes/ep01/scenes/scene_05.png",
+      "critical_count": 0,
+      "warning_count": 0,
+      "violations": [],
+      "warnings": []
+    }
+  ]
+}

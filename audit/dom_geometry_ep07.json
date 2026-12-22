@@ -1,0 +1,838 @@
+{
+  "ep": "ep07",
+  "scenes": [
+    {
+      "id": "ep07-cover",
+      "label": "Ảnh bìa",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "TẦNG TRÊN · GIAO THÔNGDÀI 571 m · XE CHẠY",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 18,
+            "w": 434,
+            "h": 170
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "TẦNG TRÊN · GIAO THÔNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 21,
+            "w": 386,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "TẦNG DƯỚI · THỦY LỢI15 KHOANG CỐNG CHẶN MẶN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 490,
+            "y": 19,
+            "w": 394,
+            "h": 169
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "TẦNG DƯỚI · THỦY LỢI",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 515,
+            "y": 21,
+            "w": 334,
+            "h": 50
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Ngọt giữ phía sông · Mặn chặn phía biển!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 905,
+            "w": 574,
+            "h": 63
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e07c-st",
+          "parent_id": null,
+          "text_excerpt": "1 CẦU · 2 NGHỀ!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 55,
+            "y": 184,
+            "w": 383,
+            "h": 118
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e07c-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1069,
+            "w": 233,
+            "h": 211
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e07c-bub",
+          "parent_id": null,
+          "text_excerpt": "Cầu chi giữ ngọt chặn mặn?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 410,
+            "y": 1026,
+            "w": 300,
+            "h": 94
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep07-s01-hook",
+      "label": "S1 · 1 cầu 2 nghề",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "1 CẦU · 2 NGHỀTầng trên: mặt đường xe chạyTầng dưới: dãy 15 cửa cống khổng lồ!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 21,
+            "y": 19,
+            "w": 425,
+            "h": 208
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "1 CẦU · 2 NGHỀ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 25,
+            "w": 242,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-2",
+          "parent_id": null,
+          "text_excerpt": "Tầng trên: XE CHẠY",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 519,
+            "y": 34,
+            "w": 319,
+            "h": 64
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "Tầng dưới: HÀNG CỬA LỚN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 500,
+            "y": 126,
+            "w": 404,
+            "h": 60
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e07s1-st",
+          "parent_id": null,
+          "text_excerpt": "NGHỀ THỨ 2?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 42,
+            "y": 858,
+            "w": 328,
+            "h": 118
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e07s1-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e07s1-bub",
+          "parent_id": null,
+          "text_excerpt": "Nghề thứ hai làm chi?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 466,
+            "y": 1026,
+            "w": 250,
+            "h": 94
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep07-s02-cau-dap",
+      "label": "S2 · Cầu – đập Thảo Long 571 m",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "ĐỊNH DANH CÔNG TRÌNHCẦU – ĐẬP THẢO LONGKép đôi: trên lưng là CẦU · bên dưới là ĐẬP CỐNGDÀI 571 m",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 24,
+            "w": 866,
+            "h": 205
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "ĐỊNH DANH CÔNG TRÌNH",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 26,
+            "w": 365,
+            "h": 41
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-2",
+          "parent_id": null,
+          "text_excerpt": "Tầng trên: MẶT CẦU",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 357,
+            "w": 321,
+            "h": 59
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "Tầng dưới: ĐẬP CỐNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 580,
+            "y": 357,
+            "w": 337,
+            "h": 59
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e07s2-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e07s2-bub",
+          "parent_id": null,
+          "text_excerpt": "Dài 571 m ngay hạ lưu sông Hương!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 442,
+            "y": 1026,
+            "w": 274,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep07-s03-15-khoang",
+      "label": "S3 · 15 khoang cống × 31,5 m",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "THÂN ĐẬPChia đều thành:= 15 KHOANG CỐNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 21,
+            "y": 19,
+            "w": 425,
+            "h": 220
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "THÂN ĐẬP",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 43,
+            "y": 26,
+            "w": 175,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "CỠ MỖI CỬA CỐNGKhẩu độ từng khoang:31,5 m / CỬA!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 488,
+            "y": 19,
+            "w": 398,
+            "h": 167
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "CỠ MỖI CỬA CỐNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 513,
+            "y": 21,
+            "w": 281,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "1 · 2 · 3 · … · 15 khoang cống + âu thuyền bên phải",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 26,
+            "y": 420,
+            "w": 650,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "Mỗi cửa rộng bằng cả ngôi nhà lớn: 31,5 m!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 875,
+            "w": 602,
+            "h": 63
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e07s3-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e07s3-bub",
+          "parent_id": null,
+          "text_excerpt": "31,5 m mỗi cửa lận!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 472,
+            "y": 1026,
+            "w": 244,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep07-s04-chan-man",
+      "label": "S4 · Chặn mặn giữ ngọt",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "CƠ CHẾ ĐÓNG – MỞ CỬA CỐNGCHẶN MẶN · GIỮ NGỌTBiển dâng mặn → sập 15 cửa cống chặn lại",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 24,
+            "w": 866,
+            "h": 195
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "CƠ CHẾ ĐÓNG – MỞ CỬA CỐNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 26,
+            "w": 437,
+            "h": 41
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-2",
+          "parent_id": null,
+          "text_excerpt": "TRÁI: NƯỚC NGỌT (thượng nguồn)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 48,
+            "y": 266,
+            "w": 462,
+            "h": 59
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "PHẢI: NƯỚC MẶN (phía biển)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 560,
+            "y": 267,
+            "w": 396,
+            "h": 58
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e07s4-chan",
+          "parent_id": null,
+          "text_excerpt": "ĐÓNG CỬA · CHẶN!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 327,
+            "y": 737,
+            "w": 452,
+            "h": 120
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e07s4-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e07s4-bub",
+          "parent_id": null,
+          "text_excerpt": "Giữ nước ngọt cho cả vùng Huế!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 436,
+            "y": 1026,
+            "w": 280,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep07-s05-dai-tu",
+      "label": "S5 · Đại tu ~349 tỷ đồng",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "DỰ ÁN ĐẠI TUTổng kinh phí phê duyệt:~349 TỶ ĐỒNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 23,
+            "y": 20,
+            "w": 453,
+            "h": 171
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "DỰ ÁN ĐẠI TU",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 45,
+            "y": 26,
+            "w": 221,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "PHÂN CHIA 15 CỬA• 6 CỬA: THAY MỚI• 9 CỬA: ĐẠI TU",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 515,
+            "y": 21,
+            "w": 371,
+            "h": 167
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "PHÂN CHIA 15 CỬA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 539,
+            "y": 23,
+            "w": 291,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "6 cửa thay mới + 9 cửa bảo dưỡng lớn",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 32,
+            "y": 876,
+            "w": 494,
+            "h": 60
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e07s5-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e07s5-bub",
+          "parent_id": null,
+          "text_excerpt": "Nâng cấp lớn cho 15 cửa cống!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 448,
+            "y": 1026,
+            "w": 268,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep07-s06-chot",
+      "label": "S6 · Mốc 2027 & mồi Tập 08",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "TIẾN ĐỘ DỰ KIẾNHoàn thành toàn bộ 15 khoang & âu thuyền Thảo Long:31 / 12 / 2027",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 24,
+            "w": 866,
+            "h": 181
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "TIẾN ĐỘ DỰ KIẾN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 26,
+            "w": 263,
+            "h": 41
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "TẬP 08 · SẮP RADỰNG LẠICầu Nguyễn Hoàng (2025)DỰNG LẠIVượt biển Thuận An (2026)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 712,
+            "w": 484,
+            "h": 251
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "TẬP 08 · SẮP RA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 717,
+            "w": 251,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e07s6-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e07s6-bub",
+          "parent_id": null,
+          "text_excerpt": "Tập 08 gặp 2 cầu mới!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 516,
+            "y": 1028,
+            "w": 204,
+            "h": 85
+          }
+        }
+      ],
+      "raw_bridges": []
+    }
+  ]
+}

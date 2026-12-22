@@ -1,0 +1,200 @@
+[
+  {
+    "key": "s1_love",
+    "scene": "ep12-s01-hook",
+    "phrase": "đang yêu",
+    "what": "Tim đỏ bật trên đầu cặp đôi"
+  },
+  {
+    "key": "s1_warn",
+    "scene": "ep12-s01-hook",
+    "phrase": "bị dọa",
+    "what": "Bong bóng lời dọa: Lên Thiên Mụ là chia tay đó!"
+  },
+  {
+    "key": "s1_temple",
+    "scene": "ep12-s01-hook",
+    "phrase": "chùa Thiên Mụ",
+    "what": "Nhãn CHÙA THIÊN MỤ chỉ vào tháp trên đồi"
+  },
+  {
+    "key": "s1_split",
+    "scene": "ep12-s01-hook",
+    "phrase": "chia tay",
+    "what": "Tim nứt đôi (CrackedHeart) thay tim đỏ"
+  },
+  {
+    "key": "s1_curse",
+    "scene": "ep12-s01-hook",
+    "phrase": "lời nguyền",
+    "what": "Ruy-băng đỏ LỜI NGUYỀN? quấn ngang cặp đôi"
+  },
+  {
+    "key": "s1_q",
+    "scene": "ep12-s01-hook",
+    "phrase": "có thật không",
+    "what": "Linh vật nhún vai + dấu hỏi"
+  },
+  {
+    "key": "s2_nnc",
+    "scene": "ep12-s02-tin-don",
+    "phrase": "nhà nghiên cứu Hồ Vĩnh",
+    "what": "Hồ sơ THEO NNC. HỒ VĨNH + linh vật đọc hồ sơ"
+  },
+  {
+    "key": "s2_curse",
+    "scene": "ep12-s02-tin-don",
+    "phrase": "lời nguyền chia tay",
+    "what": "Thẻ LỜI NGUYỀN CHIA TAY trong hồ sơ"
+  },
+  {
+    "key": "s2_rumor",
+    "scene": "ep12-s02-tin-don",
+    "phrase": "tin đồn",
+    "what": "HERO: mộc đỏ TIN ĐỒN! đập xuống ruy-băng"
+  },
+  {
+    "key": "s2_folk",
+    "scene": "ep12-s02-tin-don",
+    "phrase": "dân gian",
+    "what": "Tag DÂN GIAN · TRUYỀN MIỆNG"
+  },
+  {
+    "key": "s2_p1",
+    "scene": "ep12-s02-tin-don",
+    "phrase": "Người này",
+    "what": "Người 1 thì thầm: Nghe nói…"
+  },
+  {
+    "key": "s2_p2",
+    "scene": "ep12-s02-tin-don",
+    "phrase": "người kia",
+    "what": "Người 2 kể tiếp: …chia tay đó!"
+  },
+  {
+    "key": "s2_believe",
+    "scene": "ep12-s02-tin-don",
+    "phrase": "tưởng thật",
+    "what": "Người 3: Thiệt hả?! + mũi tên chuỗi truyền miệng"
+  },
+  {
+    "key": "s3_twist",
+    "scene": "ep12-s03-hang-thuan",
+    "phrase": "Ngược đời",
+    "what": "Linh vật ngạc nhiên + tag NGƯỢC ĐỜI"
+  },
+  {
+    "key": "s3_temple",
+    "scene": "ep12-s03-hang-thuan",
+    "phrase": "chính chùa Thiên Mụ",
+    "what": "Nhãn CHÍNH CHÙA chỉ vào sân chùa"
+  },
+  {
+    "key": "s3_ht",
+    "scene": "ep12-s03-hang-thuan",
+    "phrase": "lễ hằng thuận",
+    "what": "Thẻ LỄ HẰNG THUẬN"
+  },
+  {
+    "key": "s3_wed",
+    "scene": "ep12-s03-hang-thuan",
+    "phrase": "lễ cưới",
+    "what": "Dòng = lễ cưới theo nghi thức nhà Phật"
+  },
+  {
+    "key": "s3_buddha",
+    "scene": "ep12-s03-hang-thuan",
+    "phrase": "nhà Phật",
+    "what": "Bánh xe Pháp luân bật sau cặp đôi"
+  },
+  {
+    "key": "s3_bless",
+    "scene": "ep12-s03-hang-thuan",
+    "phrase": "chúc phúc cho đôi lứa",
+    "what": "Thiệp chúc phúc (2 nhẫn + sen) + tim trên cặp đôi"
+  },
+  {
+    "key": "s3_vs",
+    "scene": "ep12-s03-hang-thuan",
+    "phrase": "nguyền chia tay",
+    "what": "Ruy-băng NGUYỀN CHIA TAY nhỏ bên trái"
+  },
+  {
+    "key": "s3_why",
+    "scene": "ep12-s03-hang-thuan",
+    "phrase": "sao lại",
+    "what": "Dấu ≠ giữa ruy-băng và CHÚC PHÚC + bong bóng"
+  },
+  {
+    "key": "s4_q",
+    "scene": "ep12-s04-chuong-1815",
+    "phrase": "nhớ gì",
+    "what": "Linh vật chỉ tay + bong bóng Nhớ chi?"
+  },
+  {
+    "key": "s4_notcurse",
+    "scene": "ep12-s04-chuong-1815",
+    "phrase": "Không phải lời nguyền",
+    "what": "Ruy-băng LỜI NGUYỀN bị gạch chéo, bay đi"
+  },
+  {
+    "key": "s4_bell",
+    "scene": "ep12-s04-chuong-1815",
+    "phrase": "tiếng chuông",
+    "what": "Sóng âm vàng tỏa ra từ lầu chuông (chuông 1815 ngân)"
+  },
+  {
+    "key": "s4_tower",
+    "scene": "ep12-s04-chuong-1815",
+    "phrase": "quả chuông",
+    "what": "Nhãn QUẢ CHUÔNG chỉ vào chuông trong lầu"
+  },
+  {
+    "key": "s4_1815",
+    "scene": "ep12-s04-chuong-1815",
+    "phrase": "năm 1815",
+    "what": "Thẻ ĐÚC NĂM 1815 (số lớn)"
+  },
+  {
+    "key": "s5_108",
+    "scene": "ep12-s05-108-tieng",
+    "phrase": "một trăm lẻ tám tiếng",
+    "what": "Bộ đếm 0 → 108 + dải sóng âm 108 vạch quét"
+  },
+  {
+    "key": "s5_each",
+    "scene": "ep12-s05-108-tieng",
+    "phrase": "từng tiếng một",
+    "what": "Nhãn 1 VẠCH = 1 TIẾNG CHUÔNG"
+  },
+  {
+    "key": "s5_couple",
+    "scene": "ep12-s05-108-tieng",
+    "phrase": "nắm tay nhau",
+    "what": "Cặp đôi nắm tay + tim bên bờ sông"
+  },
+  {
+    "key": "s5_listen",
+    "scene": "ep12-s05-108-tieng",
+    "phrase": "nghe chuông",
+    "what": "Bong bóng Nghe chuông nghen!"
+  },
+  {
+    "key": "s5_next",
+    "scene": "ep12-s05-108-tieng",
+    "phrase": "Tập phụ",
+    "what": "Thẻ mồi TẬP PHỤ + linh vật chỉ tay"
+  },
+  {
+    "key": "s5_bridge",
+    "scene": "ep12-s05-108-tieng",
+    "phrase": "cầu Trường Tiền",
+    "what": "Cầu Trường Tiền mini trong thẻ"
+  },
+  {
+    "key": "s5_eiffel",
+    "scene": "ep12-s05-108-tieng",
+    "phrase": "hãng Eiffel",
+    "what": "Tháp Eiffel mini + dấu ?"
+  }
+]

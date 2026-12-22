@@ -1,0 +1,1199 @@
+{
+  "ep": "ep01",
+  "scenes": [
+    {
+      "id": "ep01-cover",
+      "label": "Ảnh bìa",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 684
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e01c-cloud-0",
+          "bbox": {
+            "x": 696,
+            "y": 48,
+            "w": 163,
+            "h": 64
+          }
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e01c-cloud-1",
+          "bbox": {
+            "x": 748,
+            "y": 204,
+            "w": 148,
+            "h": 58
+          }
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 586,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 684,
+            "w": 1140,
+            "h": 596
+          },
+          "river_y": 684
+        },
+        {
+          "layer_type": "bridge_system",
+          "id": "e01c-bridge-system",
+          "bridge_type": "truong_tien",
+          "perspective": "side",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 684,
+          "bbox": {
+            "x": 0,
+            "y": 519,
+            "w": 984,
+            "h": 383
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01c-eq",
+          "parent_id": null,
+          "text_excerpt": "6 × 2 = 12",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 40,
+            "y": 46,
+            "w": 595,
+            "h": 161
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e01c-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 690,
+            "y": 1048,
+            "w": 255,
+            "h": 232
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01c-bub",
+          "parent_id": null,
+          "text_excerpt": "Nhịp hay vày nè?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 312,
+            "y": 1020,
+            "w": 356,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e01c-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "ep01-s01-hook",
+      "label": "S1 · Câu ca dao",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 684
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e01s1-cloud-0",
+          "bbox": {
+            "x": 648,
+            "y": 44,
+            "w": 171,
+            "h": 67
+          }
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e01s1-cloud-1",
+          "bbox": {
+            "x": 740,
+            "y": 196,
+            "w": 152,
+            "h": 59
+          }
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 586,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 684,
+            "w": 1140,
+            "h": 596
+          },
+          "river_y": 684
+        },
+        {
+          "layer_type": "bridge_system",
+          "id": "e01s1-bridge-system",
+          "bridge_type": "truong_tien",
+          "perspective": "side",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 684,
+          "bbox": {
+            "x": 0,
+            "y": 519,
+            "w": 984,
+            "h": 383
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01s1-cadao",
+          "parent_id": null,
+          "text_excerpt": "CA DAO“Cầu Trường Tiền sáu vài,mười hai nhịp”",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 32,
+            "y": 21,
+            "w": 564,
+            "h": 238
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": "e01s1-cadao",
+          "text_excerpt": "CA DAO",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 54,
+            "y": 30,
+            "w": 139,
+            "h": 43
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e01s1-st",
+          "parent_id": null,
+          "text_excerpt": "CHỈ THẤY 6?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 42,
+            "y": 262,
+            "w": 583,
+            "h": 173
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e01s1-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 688,
+            "y": 1069,
+            "w": 233,
+            "h": 211
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e01s1-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "ep01-s02-dem-nhip",
+      "label": "S2 · Đếm 6 nhịp",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 694
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e01s2-cloud-0",
+          "bbox": {
+            "x": 684,
+            "y": 204,
+            "w": 162,
+            "h": 63
+          }
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 596,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 694,
+            "w": 1140,
+            "h": 586
+          },
+          "river_y": 694
+        },
+        {
+          "layer_type": "bridge_system",
+          "id": "e01s2-bridge-system",
+          "bridge_type": "truong_tien",
+          "perspective": "side",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 694,
+          "bbox": {
+            "x": 0,
+            "y": 529,
+            "w": 984,
+            "h": 383
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e01s2-ok",
+          "parent_id": null,
+          "text_excerpt": "ĐẾM ĐÚNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 563,
+            "y": 21,
+            "w": 372,
+            "h": 146
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01s2-def",
+          "parent_id": null,
+          "text_excerpt": "ĐỊNH NGHĨA1 NHỊP= khoảng cầu giữa 2 trụ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 32,
+            "y": 27,
+            "w": 505,
+            "h": 198
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": "e01s2-def",
+          "text_excerpt": "ĐỊNH NGHĨA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 54,
+            "y": 37,
+            "w": 201,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e01s2-2tru",
+          "parent_id": null,
+          "text_excerpt": "2 TRỤ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 58,
+            "y": 316,
+            "w": 150,
+            "h": 60
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e01s2-nam",
+          "parent_id": null,
+          "text_excerpt": "BỜ NAM",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 854,
+            "w": 184,
+            "h": 60
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e01s2-bac",
+          "parent_id": null,
+          "text_excerpt": "BỜ BẮC",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 696,
+            "y": 854,
+            "w": 177,
+            "h": 60
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01s2-total",
+          "parent_id": null,
+          "text_excerpt": "= 6 NHỊP",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 272,
+            "y": 259,
+            "w": 402,
+            "h": 136
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e01s2-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 704,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e01s2-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "ep01-s03-12-vay",
+      "label": "S3 · 12 vày",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 584
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e01s3-cloud-0",
+          "bbox": {
+            "x": 754,
+            "y": 192,
+            "w": 156,
+            "h": 61
+          }
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 486,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 584,
+            "w": 1140,
+            "h": 696
+          },
+          "river_y": 584
+        },
+        {
+          "layer_type": "bridge_system",
+          "id": "e01s3-bridge-system",
+          "bridge_type": "truong_tien_oblique",
+          "perspective": "oblique",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 584,
+          "bbox": {
+            "x": 0,
+            "y": 464,
+            "w": 984,
+            "h": 386
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01s3-term",
+          "parent_id": null,
+          "text_excerpt": "THUẬT NGỮVÀY← biến âm của chữ “vì”",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 32,
+            "y": 26,
+            "w": 475,
+            "h": 202
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": "e01s3-term",
+          "text_excerpt": "THUẬT NGỮ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 54,
+            "y": 35,
+            "w": 196,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e01s3-comb",
+          "parent_id": null,
+          "text_excerpt": "VÒNG THÉP VÀNH LƯỢC",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 534,
+            "y": 50,
+            "w": 411,
+            "h": 57
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e01s3-two",
+          "parent_id": null,
+          "text_excerpt": "1 NHỊP = 2 VÀY",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 34,
+            "y": 256,
+            "w": 296,
+            "h": 60
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01s3-mult",
+          "parent_id": null,
+          "text_excerpt": "6 × 2",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 42,
+            "y": 876,
+            "w": 243,
+            "h": 124
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01s3-12",
+          "parent_id": null,
+          "text_excerpt": "= 12 VÀY",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 310,
+            "y": 865,
+            "w": 401,
+            "h": 130
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e01s3-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 696,
+            "y": 1072,
+            "w": 229,
+            "h": 208
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep01-s04-dao-chu",
+      "label": "S4 · Đảo chữ cho thuận vần",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 802
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e01s4-cloud-0",
+          "bbox": {
+            "x": 648,
+            "y": 376,
+            "w": 162,
+            "h": 63
+          }
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e01s4-cloud-1",
+          "bbox": {
+            "x": 760,
+            "y": 468,
+            "w": 137,
+            "h": 53
+          }
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 704,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 802,
+            "w": 1140,
+            "h": 478
+          },
+          "river_y": 802
+        },
+        {
+          "layer_type": "bridge_system",
+          "id": "e01s4-bridge-system",
+          "bridge_type": "truong_tien",
+          "perspective": "side",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 802,
+          "bbox": {
+            "x": 0,
+            "y": 637,
+            "w": 984,
+            "h": 383
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01s4-c1",
+          "parent_id": null,
+          "text_excerpt": "CÂU HÁT6 VÀI · 12 NHỊP(“vài” là biến âm của “vày”)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 27,
+            "y": 20,
+            "w": 443,
+            "h": 162
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": "e01s4-c1",
+          "text_excerpt": "CÂU HÁT",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 49,
+            "y": 27,
+            "w": 159,
+            "h": 44
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01s4-ts",
+          "parent_id": null,
+          "text_excerpt": "THEO NGHIÊN CỨUĐương đạiTS. Trần Đức Anh SơnNhà nghiên cứu văn hóa, lịch sử HuếĐảo chữ cho thuận vần (vài / vày)",
+          "text_overflow": false,
+          "citation": {
+            "entity_id": "tran_duc_anh_son",
+            "full_name": "TS. Trần Đức Anh Sơn",
+            "role_subtitle": "Nhà nghiên cứu văn hóa, lịch sử Huế",
+            "avatar_type": "role_icon",
+            "avatar_license": "Series Original 2D Role Icon",
+            "avatar_source": "",
+            "has_avatar": true
+          },
+          "bbox": {
+            "x": 532,
+            "y": 18,
+            "w": 408,
+            "h": 242
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-9",
+          "parent_id": "e01s4-ts",
+          "text_excerpt": "THEO NGHIÊN CỨU",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 553,
+            "y": 21,
+            "w": 261,
+            "h": 43
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01s4-c2",
+          "parent_id": null,
+          "text_excerpt": "THỰC TẾ12 VÀY · 6 NHỊP",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 26,
+            "y": 234,
+            "w": 443,
+            "h": 190
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-11",
+          "parent_id": "e01s4-c2",
+          "text_excerpt": "THỰC TẾ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 51,
+            "y": 237,
+            "w": 154,
+            "h": 44
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e01s4-rhyme",
+          "parent_id": null,
+          "text_excerpt": "THUẬN TAI · DỄ BẮT VẦN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 538,
+            "y": 269,
+            "w": 377,
+            "h": 59
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01s4-var",
+          "parent_id": null,
+          "text_excerpt": "DỊ BẢN“Cầu Trường Tiền sáu nhịp…”",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 28,
+            "y": 439,
+            "w": 611,
+            "h": 120
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-14",
+          "parent_id": "e01s4-var",
+          "text_excerpt": "DỊ BẢN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 50,
+            "y": 445,
+            "w": 131,
+            "h": 42
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e01s4-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 696,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e01s4-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "ep01-s05-xi-moong",
+      "label": "S5 · Xi-moong & mồi Tập 2",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 638
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e01s5-cloud-0",
+          "bbox": {
+            "x": 668,
+            "y": 36,
+            "w": 167,
+            "h": 65
+          }
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e01s5-cloud-1",
+          "bbox": {
+            "x": 734,
+            "y": 156,
+            "w": 141,
+            "h": 55
+          }
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 540,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 638,
+            "w": 1140,
+            "h": 642
+          },
+          "river_y": 638
+        },
+        {
+          "layer_type": "bridge_system",
+          "id": "e01s5-bridge-system",
+          "bridge_type": "truong_tien",
+          "perspective": "side",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 638,
+          "bbox": {
+            "x": 0,
+            "y": 473,
+            "w": 984,
+            "h": 383
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01s5-cement",
+          "parent_id": null,
+          "text_excerpt": "MẶT CẦU BÊ TÔNGXI-MĂNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 648,
+            "y": 244,
+            "w": 260,
+            "h": 118
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01s5-cadao",
+          "parent_id": null,
+          "text_excerpt": "CA DAO“Cầu Trường Tiền đúc lại xi‑moong…”đọc trại: xi-măng → xi-moong",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 31,
+            "y": 18,
+            "w": 605,
+            "h": 219
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-8",
+          "parent_id": "e01s5-cadao",
+          "text_excerpt": "CA DAO",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 53,
+            "y": 32,
+            "w": 140,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e01s5-c1",
+          "parent_id": null,
+          "text_excerpt": "xi-moong",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 27,
+            "y": 248,
+            "w": 292,
+            "h": 96
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e01s5-c2",
+          "parent_id": null,
+          "text_excerpt": "con",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 315,
+            "y": 251,
+            "w": 148,
+            "h": 91
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e01s5-c3",
+          "parent_id": null,
+          "text_excerpt": "tròn",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 463,
+            "y": 251,
+            "w": 158,
+            "h": 91
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e01s5-next",
+          "parent_id": null,
+          "text_excerpt": "TẬP SAU: 2 TẤM BIỂN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 34,
+            "y": 819,
+            "w": 393,
+            "h": 67
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e01s5-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1079,
+            "w": 221,
+            "h": 201
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01s5-sign1",
+          "parent_id": null,
+          "text_excerpt": "TRƯỜNG TIỀNBê tông (tên gốc)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 28,
+            "y": 919,
+            "w": 295,
+            "h": 181
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e01s5-sign2",
+          "parent_id": null,
+          "text_excerpt": "TRÀNG TIỀNKhung sắt (1995)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 412,
+            "y": 905,
+            "w": 312,
+            "h": 211
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e01s5-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    }
+  ]
+}

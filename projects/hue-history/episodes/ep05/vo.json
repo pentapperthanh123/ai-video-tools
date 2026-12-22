@@ -1,0 +1,31 @@
+{
+  "ep": "ep05",
+  "voice": "vi-VN-NamMinhNeural",
+  "tempo": 1.22,
+  "gap_sec": 0.25,
+  "lead_in_sec": 0.2,
+  "tail_sec": 0.5,
+  "scenes": [
+    {
+      "id": "ep05-s01-hook",
+      "text": "Cầu Phú Xuân xây năm 1970, tới nay đã hơn năm mươi tuổi. Thế mà dân gian vẫn gọi là Cầu Mới. Mới ở chỗ nào?"
+    },
+    {
+      "id": "ep05-s02-ho-so",
+      "text": "Mở hồ sơ ra xem này. Cầu dài ba trăm bảy mươi tư phẩy sáu lăm mét, rộng mười bảy mét. Số đo thì rõ ràng, chỉ có cái tên là trẻ mãi."
+    },
+    {
+      "id": "ep05-s03-cau-phao",
+      "text": "Còn trước năm 1970 thì sao? Sau năm 1968, trước khi có cầu này, từng có một cây cầu phao tạm."
+    },
+    {
+      "id": "ep05-s04-moi-so-voi-ai",
+      "text": "Nên chữ Mới, dễ hiểu nhất, là mới so với cây cầu phao tạm đó, và so với ông anh Trường Tiền lớn tuổi hơn nhiều."
+    },
+    {
+      "id": "ep05-s05-ten-quen-mieng",
+      "text": "Tên đã quen miệng, cầu thêm tuổi mấy cũng vẫn là Cầu Mới. Còn ai đặt tên, đặt từ năm nào, thì mình chưa có tài liệu chắc chắn. Tập sau, mình soi cú tráo tên Bạch Hổ với Dã Viên, và cả cầu Kim Long nhé!"
+    }
+  ],
+  "engine": "edge-tts"
+}

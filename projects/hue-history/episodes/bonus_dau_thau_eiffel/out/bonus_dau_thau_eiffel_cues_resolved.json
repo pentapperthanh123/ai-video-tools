@@ -1,0 +1,687 @@
+{
+ "episode": "tap_1",
+ "title": "Có chắc cầu Trường Tiền do hãng Eiffel xây từ đầu?",
+ "total_duration_s": 220.53,
+ "bus1_vo": {
+  "asset": "assets/public/audio/tap-1-voiceover.mp3",
+  "start_s": 1.5,
+  "gain_db": 0.0
+ },
+ "bus2_hero_sfx": [
+  {
+   "id": "intro_whoosh",
+   "anchor": "intro",
+   "time_s": 0.02,
+   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "x": 540,
+   "gain_db": -9.0,
+   "group": "intro_stamp"
+  },
+  {
+   "id": "intro_stamp",
+   "anchor": "intro",
+   "time_s": 0.6,
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "x": 540,
+   "gain_db": -7.0,
+   "group": "intro_stamp"
+  },
+  {
+   "id": "intro_stamp_sub",
+   "anchor": "intro",
+   "time_s": 0.6,
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "x": 540,
+   "gain_db": -9.0,
+   "group": "intro_stamp"
+  },
+  {
+   "id": "hook_whoosh",
+   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "time_s": 12.76,
+   "x": 540,
+   "gain_db": -6.0,
+   "group": "hook_trat_lat"
+  },
+  {
+   "id": "hook_stamp_slam",
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "time_s": 12.96,
+   "x": 540,
+   "gain_db": -3.5,
+   "bgm_drop_before_ms": 200,
+   "bgm_drop_db": -22.0,
+   "group": "hook_trat_lat"
+  },
+  {
+   "id": "hook_stamp_sub",
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "time_s": 12.96,
+   "x": 540,
+   "gain_db": -5.0,
+   "group": "hook_trat_lat"
+  },
+  {
+   "id": "hook_stamp_paper",
+   "asset": "assets/audio/library/impact_sfx/paper_rattle_short.wav",
+   "time_s": 12.99,
+   "x": 540,
+   "gain_db": -8.0,
+   "group": "hook_trat_lat"
+  },
+  {
+   "id": "act2_winner_chime",
+   "asset": "assets/audio/library/impact_sfx/ding_winner_chime.wav",
+   "time_s": 44.86,
+   "x": 820,
+   "gain_db": -7.5,
+   "group": "act2_winner"
+  },
+  {
+   "id": "act2_winner_stamp",
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "time_s": 44.86,
+   "x": 820,
+   "gain_db": -5.5,
+   "group": "act2_winner"
+  },
+  {
+   "id": "act3_loai_whoosh",
+   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "time_s": 92.72,
+   "x": 300,
+   "gain_db": -6.5,
+   "group": "act3_loai"
+  },
+  {
+   "id": "act3_loai_stamp",
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "time_s": 92.92,
+   "x": 300,
+   "gain_db": -4.0,
+   "bgm_drop_before_ms": 200,
+   "bgm_drop_db": -22.0,
+   "group": "act3_loai"
+  },
+  {
+   "id": "act3_loai_sub",
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "time_s": 92.92,
+   "x": 300,
+   "gain_db": -5.5,
+   "group": "act3_loai"
+  },
+  {
+   "id": "act4_storm_1904",
+   "asset": "assets/audio/library/impact_sfx/storm_1904_rumble.wav",
+   "time_s": 113.63,
+   "x": 220,
+   "gain_db": -6.5,
+   "group": "act4_storm"
+  },
+  {
+   "id": "act4_rivet_1",
+   "asset": "assets/audio/library/impact_sfx/rivet_hammer_hit_01.wav",
+   "time_s": 141.38,
+   "x": 420,
+   "gain_db": -8.5,
+   "group": "act4_rivet_1"
+  },
+  {
+   "id": "act4_rivet_2",
+   "asset": "assets/audio/library/impact_sfx/rivet_hammer_hit_02.wav",
+   "time_s": 142.03,
+   "x": 560,
+   "gain_db": -8.5,
+   "group": "act4_rivet_2"
+  },
+  {
+   "id": "act4_rivet_3",
+   "asset": "assets/audio/library/impact_sfx/rivet_hammer_hit_03.wav",
+   "time_s": 142.68,
+   "x": 680,
+   "gain_db": -8.5,
+   "group": "act4_rivet_3"
+  },
+  {
+   "id": "act5_1946_boom",
+   "asset": "assets/audio/library/impact_sfx/distant_boom_1946.wav",
+   "time_s": 173.49,
+   "x": 300,
+   "gain_db": -4.5,
+   "bgm_drop_before_ms": 200,
+   "bgm_drop_db": -24.0,
+   "group": "act5_boom"
+  },
+  {
+   "id": "act5_1946_sub",
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "time_s": 173.49,
+   "x": 300,
+   "gain_db": -6.0,
+   "group": "act5_boom"
+  }
+ ],
+ "bus3_ui_sfx": [
+  {
+   "id": "intro_logo_pop",
+   "anchor": "intro",
+   "time_s": 0.05,
+   "asset": "assets/audio/library/ui_sfx/mascot_pop.wav",
+   "x": 540,
+   "gain_db": -12.0
+  },
+  {
+   "id": "intro_card_slide",
+   "anchor": "intro",
+   "time_s": 0.3,
+   "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav",
+   "x": 540,
+   "gain_db": -12.0
+  },
+  {
+   "id": "intro_chime",
+   "anchor": "intro",
+   "time_s": 0.9,
+   "asset": "assets/audio/library/ui_sfx/timeline_active_chime.wav",
+   "x": 540,
+   "gain_db": -11.0
+  },
+  {
+   "id": "tick_1896",
+   "asset": "assets/audio/library/ui_sfx/timeline_tick_01.wav",
+   "time_s": 1.6,
+   "x": 150,
+   "gain_db": -12.0,
+   "pitch_jitter": 0.35,
+   "gain_jitter_db": 0.4
+  },
+  {
+   "id": "tick_1897",
+   "asset": "assets/audio/library/ui_sfx/timeline_tick_02.wav",
+   "time_s": 1.75,
+   "x": 305,
+   "gain_db": -12.0,
+   "pitch_jitter": 0.35,
+   "gain_jitter_db": 0.4
+  },
+  {
+   "id": "tick_1900",
+   "asset": "assets/audio/library/ui_sfx/timeline_tick_03.wav",
+   "time_s": 1.9,
+   "x": 460,
+   "gain_db": -12.0,
+   "pitch_jitter": 0.35,
+   "gain_jitter_db": 0.4
+  },
+  {
+   "id": "tick_1937",
+   "asset": "assets/audio/library/ui_sfx/timeline_tick_04.wav",
+   "time_s": 2.05,
+   "x": 615,
+   "gain_db": -12.0,
+   "pitch_jitter": 0.35,
+   "gain_jitter_db": 0.4
+  },
+  {
+   "id": "tick_1953",
+   "asset": "assets/audio/library/ui_sfx/timeline_tick_05.wav",
+   "time_s": 2.2,
+   "x": 770,
+   "gain_db": -12.0,
+   "pitch_jitter": 0.35,
+   "gain_jitter_db": 0.4
+  },
+  {
+   "id": "chime_2026",
+   "asset": "assets/audio/library/ui_sfx/timeline_active_chime.wav",
+   "time_s": 2.35,
+   "x": 925,
+   "gain_db": -11.0
+  },
+  {
+   "id": "hook_card_slide",
+   "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav",
+   "time_s": 2.72,
+   "x": 540,
+   "gain_db": -11.0
+  },
+  {
+   "id": "hook_highlighter",
+   "asset": "assets/audio/library/ui_sfx/highlighter_marker_swipe.wav",
+   "time_s": 7.14,
+   "x": 380,
+   "gain_db": -10.5
+  },
+  {
+   "id": "hook_mascot_pop",
+   "asset": "assets/audio/library/ui_sfx/mascot_pop.wav",
+   "time_s": 10.21,
+   "x": 860,
+   "gain_db": -11.5
+  },
+  {
+   "id": "hook_glass_glint",
+   "asset": "assets/audio/library/ui_sfx/glass_glint.wav",
+   "time_s": 10.76,
+   "x": 860,
+   "gain_db": -12.0
+  },
+  {
+   "id": "hook_to_act1_flip",
+   "asset": "assets/audio/library/ui_sfx/archival_folder_flip.wav",
+   "time_s": 13.71,
+   "x": 540,
+   "gain_db": -10.5
+  },
+  {
+   "id": "act1_scroll_open",
+   "asset": "assets/audio/library/ui_sfx/quill_scroll_open.wav",
+   "time_s": 14.81,
+   "x": 540,
+   "gain_db": -11.0
+  },
+  {
+   "id": "act1_river_riser",
+   "asset": "assets/audio/library/ui_sfx/soft_riser.wav",
+   "time_s": 18.07,
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "act1_mascot_point",
+   "asset": "assets/audio/library/ui_sfx/mascot_pop.wav",
+   "time_s": 28.26,
+   "x": 850,
+   "gain_db": -12.0
+  },
+  {
+   "id": "act1_doumer_card",
+   "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav",
+   "time_s": 28.99,
+   "x": 540,
+   "gain_db": -11.5
+  },
+  {
+   "id": "act1_bid_1",
+   "asset": "assets/audio/library/ui_sfx/dossier_tap_01.wav",
+   "time_s": 36.72,
+   "x": 540,
+   "gain_db": -12.0,
+   "pitch_jitter": 0.4,
+   "gain_jitter_db": 0.5
+  },
+  {
+   "id": "act1_bid_2",
+   "asset": "assets/audio/library/ui_sfx/dossier_tap_02.wav",
+   "time_s": 37.04,
+   "x": 540,
+   "gain_db": -12.0,
+   "pitch_jitter": 0.4,
+   "gain_jitter_db": 0.5
+  },
+  {
+   "id": "act1_bid_3",
+   "asset": "assets/audio/library/ui_sfx/dossier_tap_03.wav",
+   "time_s": 37.36,
+   "x": 540,
+   "gain_db": -12.0,
+   "pitch_jitter": 0.4,
+   "gain_jitter_db": 0.5
+  },
+  {
+   "id": "act1_bid_4",
+   "asset": "assets/audio/library/ui_sfx/dossier_tap_01.wav",
+   "time_s": 37.68,
+   "x": 540,
+   "gain_db": -12.0,
+   "pitch_jitter": 0.4,
+   "gain_jitter_db": 0.5
+  },
+  {
+   "id": "act1_bid_5",
+   "asset": "assets/audio/library/ui_sfx/dossier_tap_02.wav",
+   "time_s": 38.0,
+   "x": 540,
+   "gain_db": -12.0,
+   "pitch_jitter": 0.4,
+   "gain_jitter_db": 0.5
+  },
+  {
+   "id": "act1_to_act2_flip",
+   "asset": "assets/audio/library/ui_sfx/archival_folder_flip.wav",
+   "time_s": 39.94,
+   "x": 540,
+   "gain_db": -10.5
+  },
+  {
+   "id": "act2_schneider_slide",
+   "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav",
+   "time_s": 49.88,
+   "x": 290,
+   "gain_db": -11.0
+  },
+  {
+   "id": "act2_letellier_slide",
+   "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav",
+   "time_s": 59.52,
+   "x": 790,
+   "gain_db": -11.0
+  },
+  {
+   "id": "act2_ruler_zip",
+   "asset": "assets/audio/library/ui_sfx/ruler_zip.wav",
+   "time_s": 73.88,
+   "x": 540,
+   "gain_db": -11.5
+  },
+  {
+   "id": "act2_to_act3_flip",
+   "asset": "assets/audio/library/ui_sfx/archival_folder_flip.wav",
+   "time_s": 76.6,
+   "x": 540,
+   "gain_db": -10.5
+  },
+  {
+   "id": "act3_door_clack",
+   "asset": "assets/audio/library/ui_sfx/door_close_clack.wav",
+   "time_s": 80.64,
+   "x": 540,
+   "gain_db": -11.0
+  },
+  {
+   "id": "act3_whistle_drop",
+   "asset": "assets/audio/library/ui_sfx/slide_whistle_drop.wav",
+   "time_s": 93.22,
+   "x": 300,
+   "gain_db": -13.5
+  },
+  {
+   "id": "act3_cau_mong_chime",
+   "asset": "assets/audio/library/ui_sfx/timeline_active_chime.wav",
+   "time_s": 101.27,
+   "x": 780,
+   "gain_db": -11.0
+  },
+  {
+   "id": "act3_phone_flip",
+   "asset": "assets/audio/library/ui_sfx/phone_flip_pop.wav",
+   "time_s": 105.6,
+   "x": 540,
+   "gain_db": -11.0
+  },
+  {
+   "id": "act3_mascot_pop",
+   "asset": "assets/audio/library/ui_sfx/mascot_pop.wav",
+   "time_s": 108.95,
+   "x": 860,
+   "gain_db": -11.5
+  },
+  {
+   "id": "act3_to_act4_flip",
+   "asset": "assets/audio/library/ui_sfx/archival_folder_flip.wav",
+   "time_s": 111.32,
+   "x": 540,
+   "gain_db": -10.5
+  },
+  {
+   "id": "act4_1923_tick",
+   "asset": "assets/audio/library/ui_sfx/timeline_tick_04.wav",
+   "time_s": 120.34,
+   "x": 540,
+   "gain_db": -12.0
+  },
+  {
+   "id": "act4_1937_chime",
+   "asset": "assets/audio/library/ui_sfx/timeline_active_chime.wav",
+   "time_s": 123.39,
+   "x": 860,
+   "gain_db": -11.0
+  },
+  {
+   "id": "act4_cross_riser",
+   "asset": "assets/audio/library/ui_sfx/soft_riser.wav",
+   "time_s": 147.79,
+   "x": 540,
+   "gain_db": -13.5
+  },
+  {
+   "id": "act4_cross_whoosh",
+   "asset": "assets/audio/library/ui_sfx/cross_section_whoosh.wav",
+   "time_s": 155.8,
+   "x": 540,
+   "gain_db": -10.0
+  },
+  {
+   "id": "act4_cross_chime",
+   "asset": "assets/audio/library/ui_sfx/timeline_active_chime.wav",
+   "time_s": 162.28,
+   "x": 540,
+   "gain_db": -11.0
+  },
+  {
+   "id": "act4_paint_1",
+   "asset": "assets/audio/library/ui_sfx/paintbrush_silver_swish_01.wav",
+   "time_s": 165.49,
+   "x": 420,
+   "gain_db": -11.5
+  },
+  {
+   "id": "act4_paint_2",
+   "asset": "assets/audio/library/ui_sfx/paintbrush_silver_swish_02.wav",
+   "time_s": 166.64,
+   "x": 660,
+   "gain_db": -11.5
+  },
+  {
+   "id": "act4_to_act5_flip",
+   "asset": "assets/audio/library/ui_sfx/archival_folder_flip.wav",
+   "time_s": 170.29,
+   "x": 540,
+   "gain_db": -10.5
+  },
+  {
+   "id": "act5_1953_chime",
+   "asset": "assets/audio/library/ui_sfx/timeline_active_chime.wav",
+   "time_s": 175.39,
+   "x": 540,
+   "gain_db": -11.5
+  },
+  {
+   "id": "act5_blueprint_unroll",
+   "asset": "assets/audio/library/ui_sfx/blueprint_unroll.wav",
+   "time_s": 189.81,
+   "x": 540,
+   "gain_db": -10.5
+  },
+  {
+   "id": "act5_2026_paint",
+   "asset": "assets/audio/library/ui_sfx/paintbrush_silver_swish_01.wav",
+   "time_s": 197.23,
+   "x": 540,
+   "gain_db": -11.0
+  },
+  {
+   "id": "act5_2026_glint",
+   "asset": "assets/audio/library/ui_sfx/glass_glint.wav",
+   "time_s": 198.63,
+   "x": 540,
+   "gain_db": -11.5
+  },
+  {
+   "id": "act5_to_outro_flip",
+   "asset": "assets/audio/library/ui_sfx/archival_folder_flip.wav",
+   "time_s": 199.84,
+   "x": 540,
+   "gain_db": -10.5
+  },
+  {
+   "id": "outro_cards_slide",
+   "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav",
+   "time_s": 200.67,
+   "x": 540,
+   "gain_db": -11.5
+  },
+  {
+   "id": "outro_mascot_shrug",
+   "asset": "assets/audio/library/ui_sfx/mascot_pop.wav",
+   "time_s": 205.95,
+   "x": 240,
+   "gain_db": -11.5
+  },
+  {
+   "id": "outro_ep2_pop",
+   "asset": "assets/audio/library/ui_sfx/outro_pop.wav",
+   "time_s": 210.71,
+   "x": 680,
+   "gain_db": -11.0
+  },
+  {
+   "id": "outro_tail",
+   "asset": "assets/audio/library/ui_sfx/pause_drop_tail.wav",
+   "time_s": 216.63,
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "outro_card_slide",
+   "anchor": "outro",
+   "time_s": 217.63,
+   "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav",
+   "x": 300,
+   "gain_db": -11.0
+  },
+  {
+   "id": "outro_mascot_pop",
+   "anchor": "outro",
+   "time_s": 217.78,
+   "asset": "assets/audio/library/ui_sfx/mascot_pop.wav",
+   "x": 820,
+   "gain_db": -12.0
+  },
+  {
+   "id": "outro_follow_pop",
+   "anchor": "outro",
+   "time_s": 218.18,
+   "asset": "assets/audio/library/ui_sfx/outro_pop.wav",
+   "x": 300,
+   "gain_db": -9.0
+  },
+  {
+   "id": "outro_glint",
+   "anchor": "outro",
+   "time_s": 218.68,
+   "asset": "assets/audio/library/ui_sfx/glass_glint.wav",
+   "x": 600,
+   "gain_db": -13.0
+  }
+ ],
+ "bus4_ambience": [
+  {
+   "id": "amb_song_huong_open",
+   "asset": "assets/audio/library/ambience/song_huong_soft_loop.wav",
+   "start_s": 0.0,
+   "end_s": 38.78,
+   "gain_db": -16.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 1.2
+  },
+  {
+   "id": "amb_archive_open",
+   "asset": "assets/audio/library/ambience/archive_room_air.wav",
+   "start_s": 0.0,
+   "end_s": 108.83,
+   "gain_db": -18.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 1.2
+  },
+  {
+   "id": "amb_song_huong_mid",
+   "asset": "assets/audio/library/ambience/song_huong_soft_loop.wav",
+   "start_s": 38.2,
+   "end_s": 75.25,
+   "gain_db": -17.0,
+   "fade_in_s": 1.0,
+   "fade_out_s": 1.0
+  },
+  {
+   "id": "amb_song_huong_end",
+   "asset": "assets/audio/library/ambience/song_huong_soft_loop.wav",
+   "start_s": 80.58,
+   "end_s": 220.53,
+   "gain_db": -16.0,
+   "fade_in_s": 1.2,
+   "fade_out_s": 1.2
+  }
+ ],
+ "bus5_bgm": [
+  {
+   "id": "bgm_open_investigative",
+   "asset": "assets/audio/library/bgm/bgm_investigative_hue.wav",
+   "start_s": 0.0,
+   "end_s": 28.87,
+   "gain_db": -10.5,
+   "fade_in_s": 0.35,
+   "fade_out_s": 1.2
+  },
+  {
+   "id": "bgm_act2_heritage",
+   "asset": "assets/audio/library/bgm/bgm_warm_heritage.wav",
+   "start_s": 38.11,
+   "end_s": 75.21,
+   "gain_db": -10.5,
+   "fade_in_s": 1.0,
+   "fade_out_s": 1.0
+  },
+  {
+   "id": "bgm_act3_investigative",
+   "asset": "assets/audio/library/bgm/bgm_investigative_hue.wav",
+   "start_s": 74.78,
+   "end_s": 109.93,
+   "gain_db": -10.5,
+   "fade_in_s": 1.0,
+   "fade_out_s": 1.0
+  },
+  {
+   "id": "bgm_act4_storm_to_warm",
+   "asset": "assets/audio/library/bgm/bgm_tension_storm.wav",
+   "start_s": 109.59,
+   "end_s": 163.87,
+   "gain_db": -11.5,
+   "fade_in_s": 0.8,
+   "fade_out_s": 1.2
+  },
+  {
+   "id": "bgm_act4_silver_bloom",
+   "asset": "assets/audio/library/bgm/bgm_warm_heritage.wav",
+   "start_s": 163.44,
+   "end_s": 168.94,
+   "gain_db": -10.0,
+   "fade_in_s": 1.0,
+   "fade_out_s": 0.8
+  },
+  {
+   "id": "bgm_act5_boom_tension",
+   "asset": "assets/audio/library/bgm/bgm_tension_storm.wav",
+   "start_s": 168.6,
+   "end_s": 173.84,
+   "gain_db": -12.0,
+   "fade_in_s": 0.5,
+   "fade_out_s": 1.2
+  },
+  {
+   "id": "bgm_final_warm_hue",
+   "asset": "assets/audio/library/bgm/bgm_warm_heritage.wav",
+   "start_s": 173.4,
+   "end_s": 220.53,
+   "gain_db": -10.0,
+   "fade_in_s": 1.2,
+   "fade_out_s": 1.5
+  }
+ ],
+ "vo_duration_s": 216.03,
+ "layout": {
+  "intro_sec": 1.5,
+  "outro_sec": 3.0
+ }
+}

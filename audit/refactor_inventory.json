@@ -1,0 +1,186 @@
+{
+  "timestamp": "20261218-213000",
+  "snapshot_dir": "_archive_before_core_refactor/20261218-213000",
+  "classifications": [
+    {
+      "path": "config/qa_profiles.json",
+      "action": "move_to_core",
+      "target": "config/qa_profiles.json",
+      "note": "Extend with tiktok_9x16, reels_9x16, youtube_16x9"
+    },
+    {
+      "path": "video/src/shared/tokens.ts",
+      "action": "move_to_theme",
+      "target": "themes/neo-brutalist-paper.ts",
+      "note": "Separate colors/borders/shadows/fonts from layout pixel constants"
+    },
+    {
+      "path": "video/src/shared/SceneLayout.tsx",
+      "action": "move_to_core",
+      "target": "core/layout/SceneLayoutShell.tsx",
+      "note": "Drive geometry from PlatformProfile + ThemeTokens"
+    },
+    {
+      "path": "video/src/shared/Reveal.tsx",
+      "action": "move_to_core",
+      "target": "core/layout/Reveal.tsx",
+      "note": "Generic frame-driven Beat/RevealProvider"
+    },
+    {
+      "path": "video/src/shared/SrtSubtitleOverlay.tsx",
+      "action": "move_to_core",
+      "target": "core/captions/CaptionTrack.tsx",
+      "note": "Profile & theme aware @remotion/captions overlay"
+    },
+    {
+      "path": "video/src/compositions/EpisodeVideo.tsx",
+      "action": "move_to_core",
+      "target": "core/engine/StudioComposition.tsx",
+      "note": "Generic shot player with optional transitions & camera"
+    },
+    {
+      "path": "video/src/Root.tsx",
+      "action": "move_to_core",
+      "target": "core/engine/StudioRoot.tsx",
+      "note": "Registry-driven Root receiving projects/themes/packs"
+    },
+    {
+      "path": "video/src/shared/components/RiverBridgeScene.tsx",
+      "action": "move_to_pack_comic",
+      "target": "packs/comic-explainer/SpanConnector.tsx",
+      "note": "Extract generic full-width SpanConnector primitive; keep Hue wrapper in project"
+    },
+    {
+      "path": "video/src/shared/components/MascotAnchor.tsx",
+      "action": "move_to_pack_comic",
+      "target": "packs/comic-explainer/GroundedActor.tsx",
+      "note": "Generalized AnchorMode actor wrapper"
+    },
+    {
+      "path": "video/src/shared/components/CitationBadge.tsx",
+      "action": "move_to_pack_comic",
+      "target": "packs/comic-explainer/CitationBadge.tsx",
+      "note": "Data-driven EntityRecord badge"
+    },
+    {
+      "path": "video/src/shared/components/SkyLayer.tsx",
+      "action": "move_to_pack_comic",
+      "target": "packs/comic-explainer/SkyBand.tsx",
+      "note": "Generic cloud & horizon landmark slots"
+    },
+    {
+      "path": "video/src/shared/InfoProps.tsx",
+      "action": "move_to_pack_comic",
+      "target": "packs/comic-explainer/ComicProps.tsx",
+      "note": "DossierCard, Stamp, SpeechBubble, Tag, TimelineStrip"
+    },
+    {
+      "path": "video/src/shared/Paper.tsx",
+      "action": "move_to_pack_comic",
+      "target": "packs/comic-explainer/PaperTexture.tsx",
+      "note": "Grain/halftone/hatch & deterministic rough paths"
+    },
+    {
+      "path": "video/src/shared/avatars/*",
+      "action": "move_to_pack_comic",
+      "target": "packs/comic-explainer/RoleAvatar.tsx",
+      "note": "Neutral 2D role avatar SVGs"
+    },
+    {
+      "path": "video/src/shared/heritage/*",
+      "action": "move_to_project_hue",
+      "target": "projects/hue-history/src/heritage/*",
+      "note": "Hue bridges, HuongRiverMap, EiffelTower"
+    },
+    {
+      "path": "video/src/shared/components/BridgeSignboard.tsx",
+      "action": "move_to_project_hue",
+      "target": "projects/hue-history/src/components/BridgeSignboard.tsx",
+      "note": "Truong Tien vs Trang Tien concrete/steel signboards"
+    },
+    {
+      "path": "video/src/shared/IntroOutro.tsx",
+      "action": "move_to_project_hue",
+      "target": "projects/hue-history/src/components/HueIntroOutro.tsx",
+      "note": "Hue series intro/outro using core layout + comic pack"
+    },
+    {
+      "path": "video/src/shared/Mascot.tsx",
+      "action": "move_to_project_hue",
+      "target": "projects/hue-history/src/components/HueMascot.tsx",
+      "note": "Hue Meo Me mascot"
+    },
+    {
+      "path": "video/src/episodes/*",
+      "action": "move_to_project_hue",
+      "target": "projects/hue-history/src/episodes/*",
+      "note": "Hue ep01..ep12 + bonus compositions"
+    },
+    {
+      "path": "video/src/legacy/*",
+      "action": "move_to_project_hue",
+      "target": "projects/hue-history/src/legacy/*",
+      "note": "Hue legacy tap2..4 shared SVG scenes"
+    },
+    {
+      "path": "shared/data/entities.json",
+      "action": "remove_duplicate",
+      "target": "projects/hue-history/data/entities.json",
+      "note": "Deduplicate shared/data and video/src/shared/data into project"
+    },
+    {
+      "path": "video/src/shared/data/entities.json",
+      "action": "remove_duplicate",
+      "target": "projects/hue-history/data/entities.json",
+      "note": "Single source of truth in project data"
+    },
+    {
+      "path": "shared/mascot/*",
+      "action": "move_to_project_hue",
+      "target": "projects/hue-history/assets/mascot/*",
+      "note": "Project-owned character images"
+    },
+    {
+      "path": "shared/audio/*",
+      "action": "move_to_core",
+      "target": "core/audio/library/*",
+      "note": "Keep reusable DSP library accessible to core/audio & projects"
+    },
+    {
+      "path": "episodes/*, dist_final/*, assets/*, video/public/*",
+      "action": "move_to_project_hue",
+      "target": "projects/hue-history/*",
+      "note": "Migrate Hue episodes, sources, media, dist_final"
+    },
+    {
+      "path": "scripts/{build_audio_mix,synth_ui_sfx,fetch_cc_sfx,generate_ai_sfx,make_episode_vo,_tts_common,retime_cues_from_beats}.py",
+      "action": "move_to_core",
+      "target": "core/audio/*",
+      "note": "Project-parameterized audio pipeline"
+    },
+    {
+      "path": "scripts/{layout_logic_qa,video_qa_probe,audio_qa_check}.py",
+      "action": "move_to_core",
+      "target": "core/qa/*",
+      "note": "Unified ratio + Shapely STRtree QA engine"
+    },
+    {
+      "path": "video/scripts/{inspect-geometry,render-stills,render-videos}.mjs",
+      "action": "move_to_core",
+      "target": "core/engine/*",
+      "note": "CLI adapters accepting --project --ep --profile"
+    },
+    {
+      "path": ".agents/skills/hue-story-illustrator & hue-story-audio-designer",
+      "action": "split_skill",
+      "target": ".agents/skills/{video-core-qa,video-audio-5layer,genre-comic-hue}",
+      "note": "Split generic QA/audio skills from Hue genre rules + keep redirects"
+    },
+    {
+      "path": "_archive_before_micro_refactor, _archive_old_renders, out, renders",
+      "action": "archive_legacy",
+      "target": "_archive_before_micro_refactor, _archive_old_renders",
+      "note": "Preserve intact outside active runtime"
+    }
+  ]
+}

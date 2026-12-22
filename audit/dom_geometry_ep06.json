@@ -1,0 +1,845 @@
+{
+  "ep": "ep06",
+  "scenes": [
+    {
+      "id": "ep06-cover",
+      "label": "Ảnh bìa",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "HỒI ĐẦU (1908)Cầu đường sắt từng tên “DÃ VIÊN”",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 18,
+            "w": 443,
+            "h": 142
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "HỒI ĐẦU (1908)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 25,
+            "w": 241,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "VỀ SAULại đổi sang “BẠCH HỔ” & “KIM LONG”!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 524,
+            "y": 19,
+            "w": 363,
+            "h": 140
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "VỀ SAU",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 549,
+            "y": 22,
+            "w": 137,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e06c-st",
+          "parent_id": null,
+          "text_excerpt": "TRÁO TÊN!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 126,
+            "y": 773,
+            "w": 323,
+            "h": 129
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e06c-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1069,
+            "w": 233,
+            "h": 211
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e06c-bub",
+          "parent_id": null,
+          "text_excerpt": "Cầu mô tên chi hè?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 410,
+            "y": 1026,
+            "w": 300,
+            "h": 99
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep06-s01-hook",
+      "label": "S1 · Cú tráo tên Bạch Hổ – Dã Viên",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "CẦU ĐƯỜNG SẮTBắc qua sông Hương & Cồn Dã ViênXÂY NĂM 1908",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 18,
+            "w": 435,
+            "h": 191
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "CẦU ĐƯỜNG SẮT",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 24,
+            "w": 256,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "TÊN GỐC LỊCH SỬTên ban đầu từng gọi:CẦU DÃ VIÊN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 496,
+            "y": 19,
+            "w": 384,
+            "h": 157
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "TÊN GỐC LỊCH SỬ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 521,
+            "y": 22,
+            "w": 273,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Đường bộ · đường sắt · sông Kẻ Vạn đổi tên nhau!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 791,
+            "w": 624,
+            "h": 62
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e06s1-st",
+          "parent_id": null,
+          "text_excerpt": "TRÁO TÊN?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 60,
+            "y": 859,
+            "w": 323,
+            "h": 129
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e06s1-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e06s1-bub",
+          "parent_id": null,
+          "text_excerpt": "Răng lại tráo nhau?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 476,
+            "y": 1028,
+            "w": 240,
+            "h": 94
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep06-s02-cau-duong-sat",
+      "label": "S2 · Cầu sắt 2 đoạn 1908",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "HỒI ĐẦU (XƯA)Tên gốc ban đầu:CẦU DÃ VIÊN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 19,
+            "w": 414,
+            "h": 156
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "HỒI ĐẦU (XƯA)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 25,
+            "w": 233,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "VỀ SAU (DÂN QUEN GỌI)Tên quen miệng trên đường sắt:CẦU BẠCH HỔ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 474,
+            "y": 19,
+            "w": 410,
+            "h": 156
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "VỀ SAU (DÂN QUEN GỌI)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 499,
+            "y": 21,
+            "w": 358,
+            "h": 50
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Gồm 2 ĐOẠN qua Cồn Dã Viên",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 330,
+            "y": 204,
+            "w": 413,
+            "h": 58
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "Đoạn bờ bắc: 302,1 m",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 520,
+            "y": 513,
+            "w": 299,
+            "h": 55
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "Đoạn bờ nam: 102,7 m",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 28,
+            "y": 513,
+            "w": 309,
+            "h": 55
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e06s2-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e06s2-bub",
+          "parent_id": null,
+          "text_excerpt": "Tên hồi đầu khác tên về sau!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 436,
+            "y": 1026,
+            "w": 280,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep06-s03-ke-van",
+      "label": "S3 · Sông Kẻ Vạn & Kim Long",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "SÔNG KẺ VẠN (XƯA)BẠCH HỔLỢITẾKIỀUCầu gỗ nhỏ BẠCH HỔ · còn gọi: Lợi Tế",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 21,
+            "y": 18,
+            "w": 437,
+            "h": 284
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "SÔNG KẺ VẠN (XƯA)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 43,
+            "y": 23,
+            "w": 304,
+            "h": 49
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "BIẾN CỐ 1990 → NAY1990: SẬP CẦU GỖ!KIM LONGXây lại thành cầu mới:CẦU KIM LONG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 485,
+            "y": 23,
+            "w": 404,
+            "h": 409
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "BIẾN CỐ 1990 → NAY",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 516,
+            "y": 25,
+            "w": 312,
+            "h": 49
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Biển gốc: BẠCH HỔ · LỢI TẾ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 27,
+            "y": 369,
+            "w": 384,
+            "h": 64
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e06s3-sap",
+          "parent_id": null,
+          "text_excerpt": "1990 · SẬP!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 42,
+            "y": 457,
+            "w": 346,
+            "h": 124
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-6",
+          "parent_id": null,
+          "text_excerpt": "CHUYỂN ĐỔI TÊN CẦUCầu gỗ Bạch Hổ (sông Kẻ Vạn) sập 1990 → xây lại thành Cầu Kim Long ngày nay.",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 23,
+            "y": 882,
+            "w": 442,
+            "h": 149
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": null,
+          "text_excerpt": "CHUYỂN ĐỔI TÊN CẦU",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 45,
+            "y": 886,
+            "w": 329,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-8",
+          "parent_id": null,
+          "text_excerpt": "Gốc ở sông Kẻ Vạn (cầu Lợi Tế)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 1036,
+            "w": 414,
+            "h": 55
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e06s3-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e06s3-bub",
+          "parent_id": null,
+          "text_excerpt": "Tên Bạch Hổ gốc ở Kẻ Vạn!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 442,
+            "y": 1026,
+            "w": 274,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep06-s04-da-vien",
+      "label": "S4 · >77% phiếu chọn Dã Viên",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "KHÁNH THÀNHCầu đường bộ qua Cồn Dã Viên31 / 08 / 2012Kiến trúc 6 vọng lâu đặc trưng",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 21,
+            "y": 19,
+            "w": 410,
+            "h": 229
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "KHÁNH THÀNH",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 43,
+            "y": 25,
+            "w": 238,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "CHỌN TÊN · 12/2012Phiếu bầu chốt tên chính thức: DÃ VIÊNHƠN 77% PHIẾU!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 465,
+            "y": 19,
+            "w": 420,
+            "h": 234
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "CHỌN TÊN · 12/2012",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 492,
+            "y": 21,
+            "w": 303,
+            "h": 49
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e06s4-ok",
+          "parent_id": null,
+          "text_excerpt": "CHỐT TÊN DÃ VIÊN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 54,
+            "y": 771,
+            "w": 380,
+            "h": 101
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "6 vọng lâu trên cầu đường bộ mới",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 956,
+            "w": 443,
+            "h": 59
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e06s4-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e06s4-bub",
+          "parent_id": null,
+          "text_excerpt": "Hơn 77% phiếu chọn Dã Viên!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 442,
+            "y": 1026,
+            "w": 274,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep06-s05-chot",
+      "label": "S5 · Chốt 3 tên & mồi Tập 07",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "BẢN ĐỒ ĐỊNH DANH 3 CÂY CẦUCầu đường sắt (1908)BẠCH HỔCầu đường bộ (2012)DÃ VIÊNSông Kẻ Vạn (sau 1990)KIM LONG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 18,
+            "w": 866,
+            "h": 154
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "BẢN ĐỒ ĐỊNH DANH 3 CÂY CẦU",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 20,
+            "w": 445,
+            "h": 41
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "TẬP 07 · SẮP RACây cầu “KIÊM NGHỀ” chặn nước mặn ở Huế!Cầu – Đập Thảo Long · 15 khoang cống",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 713,
+            "w": 533,
+            "h": 210
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "TẬP 07 · SẮP RA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 720,
+            "w": 251,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Cầu – Đập Thảo Long · 15 khoang cống",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 45,
+            "y": 851,
+            "w": 470,
+            "h": 56
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "Hẹn Tập 07: Đập ngăn mặn 571 m hạ lưu sông Hương!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 28,
+            "y": 969,
+            "w": 648,
+            "h": 56
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e06s5-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e06s5-bub",
+          "parent_id": null,
+          "text_excerpt": "Tập 07 coi cầu chặn mặn!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 472,
+            "y": 1028,
+            "w": 246,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    }
+  ]
+}

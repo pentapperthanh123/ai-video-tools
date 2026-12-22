@@ -1,0 +1,114 @@
+{
+  "ep": "ep06",
+  "summary": {
+    "total_scenes": 6,
+    "passed": 6,
+    "failed": 0,
+    "critical_violations": 0,
+    "overall_verdict": "PASS"
+  },
+  "scenes": [
+    {
+      "id": "ep06-cover",
+      "label": "Ảnh bìa",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 9.44,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep06/scenes/cover.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep06-s01-hook",
+      "label": "S1 · Cú tráo tên Bạch Hổ – Dã Viên",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 7.47,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep06/scenes/scene_01.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep06-s02-cau-duong-sat",
+      "label": "S2 · Cầu sắt 2 đoạn 1908",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 7.47,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep06/scenes/scene_02.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep06-s03-ke-van",
+      "label": "S3 · Sông Kẻ Vạn & Kim Long",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 13.06,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep06/scenes/scene_03.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep06-s04-da-vien",
+      "label": "S4 · >77% phiếu chọn Dã Viên",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 6.22,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep06/scenes/scene_04.png",
+      "critical_count": 0,
+      "violations": []
+    },
+    {
+      "id": "ep06-s05-chot",
+      "label": "S5 · Chốt 3 tên & mồi Tập 07",
+      "verdict": "PASS",
+      "bridge_width_ratio": null,
+      "bridge_height_px": null,
+      "mascot_anchor": [
+        "bottom_bust"
+      ],
+      "citation_count": 0,
+      "overlap_count": 0,
+      "dead_space_pct": 13.3,
+      "dead_gap_pct": 0.0,
+      "png": "F:/huecuatui/episodes/ep06/scenes/scene_05.png",
+      "critical_count": 0,
+      "violations": []
+    }
+  ]
+}

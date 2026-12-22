@@ -1,0 +1,307 @@
+// Cầu Trường Tiền over the Hương, toon-scaled (span 40 m instead of ~67 m; proportions kept readable).
+// LOCKED FACTS (facts_lock ep01, same as the 2D TruongTienBridge.tsx): 6 spans (nhịp) between 5 river piers + 2
+// abutments; each span has 2 comb-shaped ("vành lược") arch trusses = 12 vày, drawn with verticals AND diagonals.
+// Span numbering 1..6 runs from the SOUTH bank (x < 0, screen-left when the camera looks along -z) to the NORTH bank.
+// Era switches come from the shot params: paint (silver 2026 / lamxam 1995 / grey), walkways outside (after the
+// 1937–1939 overhaul) or inside (1900 design), 10 half-hexagon balconies, collapse of chosen spans, night lamps.
+import * as THREE from "three";
+import { grassHD, stoneHD, cobbleHD, roofHD, facadeHD, ctex } from "../engine/paint";
+import { NOINK } from "../engine/ink";
+import { buildNorthBank, NB_ANCHOR } from "./hueLandmarks";
+import { Batch, at, beam, box, boxC, flat, glow, lam, metal, metalOwn, quadUp, rng, rod } from "../kit";
+import { ramp, SetParams, V3 } from "../spec";
+import type { SetCtx, SetDef, SetInstance } from "./types";
+
+export const TT = {
+  SPAN: 40,
+  N: 6,
+  X0: -120,
+  DECK: 8,
+  RISE: 9,
+  TZ: 3.4, // truss planes at z = ±TZ
+  WALK0: 3.8, // outside walkways from |z| 3.8 to 5.8
+  WALK1: 5.8,
+  BANK: 5, // bank ground height
+  BANK_X: 128, // river edges at x = ±BANK_X
+} as const;
+
+export const ttX = (i: number) => TT.X0 + i * TT.SPAN; // pier / abutment i = 0..6
+export const ttMid = (i: number) => TT.X0 + (i - 0.5) * TT.SPAN; // span i = 1..6
+export const archY = (u: number) => TT.DECK + 0.4 + TT.RISE * Math.pow(Math.max(0, Math.sin(Math.PI * u)), 0.72);
+/** anchors for overlay marks */
+export const TT_ANCHOR = {
+  spanTop: (i: number): V3 => [ttMid(i), archY(0.5) + 2.2, 0],
+  archTop: (i: number, side: 1 | -1): V3 => [ttMid(i), archY(0.5), side * TT.TZ],
+  pier: (i: number): V3 => [ttX(i), TT.DECK - 1, 0],
+  pierTop: (i: number): V3 => [ttX(i), TT.DECK + 0.4, TT.TZ + 0.6],
+  deck: (x: number): V3 => [x, TT.DECK + 0.5, 0],
+  south: [-TT.BANK_X - 30, TT.BANK + 4, 20] as V3,
+  ...NB_ANCHOR,
+  north: [TT.BANK_X + 30, TT.BANK + 4, 20] as V3,
+};
+
+// Night "đổi đèn": every span glows in its own colour and the colours drift slowly (palette taken from night photos
+// of the bridge: red, pink, violet, blue, green, cyan, warm yellow).
+const RAINBOW = ["#ff2a3d", "#ff3fd0", "#9a4dff", "#3a7bff", "#20d67a", "#21e0e6", "#ffd23a"].map((c) => new THREE.Color(c));
+export const spanColour = (span: number, t: number, out = new THREE.Color()) => {
+  const ph = (((span - 1) * 1.37 + t / 2.2) % RAINBOW.length + RAINBOW.length) % RAINBOW.length, i = Math.floor(ph), k = ph - i;
+  const e = k * k * (3 - 2 * k);
+  return out.copy(RAINBOW[i]).lerp(RAINBOW[(i + 1) % RAINBOW.length], e);
+};
+const reflTex = () => ctex("bridgeRefl", 64, 256, (g) => {
+  const gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, "rgba(255,255,255,0.95)"); gr.addColorStop(0.35, "rgba(255,255,255,0.45)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
+  for (let y = 0; y < 256; y += 9) { g.clearRect(0, y, 64, 2 + (y % 4)); } // broken ripple lines
+});
+
+export const PAINT: Record<string, string> = { silver: "#c7cfd6", lamxam: "#6f8194", grey: "#8d9196", rust: "#8e5b3e" };
+const PANELS = 10;
+
+type TrussPart = { group: THREE.Group; mat: THREE.MeshPhongMaterial; span: number; side: 1 | -1 };
+
+const buildTruss = (span: number, side: 1 | -1, inside: boolean): TrussPart => {
+  const g = new THREE.Group(), mat = metalOwn(PAINT.silver), b = new Batch();
+  const x0 = ttX(span - 1) + 0.9, x1 = ttX(span) - 0.9, z = side * (inside ? TT.TZ + 0.9 : TT.TZ), L = x1 - x0;
+  const P = (u: number, top: boolean): V3 => [x0 + u * L, top ? archY(u) : TT.DECK + 0.4, z];
+  // top chord (arched, heavier) and bottom chord
+  const NS = 24;
+  for (let k = 0; k < NS; k++) b.add(beam(P(k / NS, true), P((k + 1) / NS, true), 0.62, 0.5), mat);
+  b.add(beam(P(0, false), P(1, false), 0.5, 0.45), mat);
+  // end posts + comb verticals + diagonals (the "vành lược" look)
+  for (let k = 1; k < PANELS; k++) {
+    const u = k / PANELS;
+    b.add(beam(P(u, false), P(u, true), 0.26, 0.26), mat);
+  }
+  for (let k = 0; k < PANELS; k++) {
+    const u0 = k / PANELS, u1 = (k + 1) / PANELS;
+    if (k < PANELS / 2) b.add(beam(P(u0, true), P(u1, false), 0.2, 0.2), mat);
+    else b.add(beam(P(u0, false), P(u1, true), 0.2, 0.2), mat);
+  }
+  b.build(g);
+  return { group: g, mat, span, side };
+};
+
+const tree = (b: Batch, x: number, y: number, z: number, s: number, r: () => number, flower = false) => {
+  const trunk = flat("#6b4a35"), leaf = flat(r() < 0.5 ? "#5f8a4a" : "#6f9a52"), red = flat("#d2492e");
+  b.add(rod([x, y, z], [x, y + 2.6 * s, z], 0.22 * s, 6), trunk);
+  const n = 3;
+  for (let k = 0; k < n; k++) {
+    const g = new THREE.IcosahedronGeometry((1.6 + r() * 0.6) * s, 0);
+    g.translate(x + (r() - 0.5) * 1.6 * s, y + (3.2 + r() * 1.2) * s, z + (r() - 0.5) * 1.6 * s);
+    b.add(g, leaf);
+    if (flower) { // phượng blossoms: small red clusters on the crown, not a red ball
+      const f = new THREE.IcosahedronGeometry(0.75 * s, 0);
+      f.translate(x + (r() - 0.5) * 2.2 * s, y + (4.2 + r() * 1.2) * s, z + (r() - 0.5) * 2.2 * s);
+      b.add(f, red);
+    }
+  }
+};
+
+const house = (b: Batch, x: number, y: number, z: number, w: number, d: number, h: number, yaw: number, r: () => number) => {
+  const walls = ["#e7c46a", "#efd9a6", "#e9b86a", "#f1e6cf", "#d9b38a"];
+  const wall = lam(`hwall${Math.floor(r() * 5)}`, () => ({ map: facadeHD(`hf${Math.floor(r() * 3)}`, 8, 4, { wall: walls[Math.floor(r() * 5)], shutter: "#5a7a6a" }) }));
+  const roof = lam("roofTile", () => ({ map: roofHD("#b5553a") }));
+  const m = at(x, y, z, yaw);
+  b.add(box(-w / 2, 0, -d / 2, w / 2, h, d / 2, 4), wall, m);
+  const rg = new THREE.CylinderGeometry(0.01, d * 0.62, w + 0.8, 4, 1);
+  rg.rotateZ(Math.PI / 2); rg.rotateX(Math.PI / 4); rg.scale(1, 0.55, 1); rg.translate(0, h + d * 0.22, 0);
+  b.add(rg, roof, m);
+};
+
+const sampan = (b: Batch, x: number, z: number, yaw: number) => {
+  const hull = flat("#5a3b2a"), canopy = flat("#8a6a45"), m = at(x, 0.15, z, yaw);
+  b.add(boxC(0, 0.3, 0, 1.8, 0.6, 7), hull, m);
+  for (const s of [-1, 1]) { const tip = new THREE.ConeGeometry(0.9, 2.2, 4); tip.rotateX(s * Math.PI / 2); tip.scale(1, 1, 0.35); tip.translate(0, 0.35, s * 4.4); b.add(tip, hull, m); }
+  const c = new THREE.CylinderGeometry(1.0, 1.0, 3.4, 10, 1, true, 0, Math.PI); c.rotateX(Math.PI / 2); c.rotateZ(Math.PI / 2); c.translate(0, 0.6, -0.3);
+  b.add(c, canopy, m);
+};
+
+export const TRUONG_TIEN: SetDef = {
+  id: "truongTien",
+  build: (ctx: SetCtx): SetInstance => {
+    const G = new THREE.Group(), r = rng(11);
+    const stone = lam("pierStone", () => ({ map: stoneHD("pierHD", ["#cfc6b4", "#c4baa6", "#d8cfbd", "#bdb29d"], "#9c9282") }));
+    const deckM = flat("#5b5d63"), walkM = flat("#a99f8f"), railM = metal("#d9dee3", "rail");
+    const grass = lam("grassHD", () => ({ map: grassHD() })), road = lam("cobble", () => ({ map: cobbleHD() })), wall = lam("embank", () => ({ map: stoneHD("embHD") }));
+    // ---- river + banks ----
+    G.add(ctx.water(quadUp(-TT.BANK_X - 1, TT.BANK_X + 1, -1600, 1600, 0)));
+    const sb = new Batch();
+    for (const s of [-1, 1]) {
+      const xa = s * TT.BANK_X, xb = s * 1800;
+      sb.add(quadUp(Math.min(xa, xb), Math.max(xa, xb), -1600, 1600, TT.BANK, 6), grass);
+      sb.add(box(Math.min(xa, xa + s * 0.8) , -3, -1600, Math.max(xa, xa + s * 0.8), TT.BANK, 1600, 4), wall);
+      // riverside road along the bank + approach ramp up to the deck
+      sb.add(quadUp(Math.min(s * (TT.BANK_X + 2), s * (TT.BANK_X + 12)), Math.max(s * (TT.BANK_X + 2), s * (TT.BANK_X + 12)), -1600, 1600, TT.BANK + 0.03, 3), road);
+      sb.add(box(Math.min(s * 120, s * (TT.BANK_X + 1)), -3, -6.5, Math.max(s * 120, s * (TT.BANK_X + 1)), TT.DECK, 6.5, 4), stone);
+      const ramp0 = new THREE.BoxGeometry(34, 0.6, 7.6);
+      ramp0.rotateZ(-s * Math.atan2(TT.DECK - TT.BANK, 34)); ramp0.translate(s * (TT.BANK_X + 17), (TT.DECK + TT.BANK) / 2, 0);
+      sb.add(ramp0, deckM);
+    }
+    // piers (5 in the river) with pointed cutwaters
+    for (let i = 1; i < TT.N; i++) {
+      const x = ttX(i);
+      sb.add(boxC(x, (TT.DECK - 0.5 - 3) / 2, 0, 3.2, TT.DECK - 0.5 + 3, 12, 3), stone);
+      for (const s of [-1, 1]) {
+        const nose = new THREE.CylinderGeometry(1.6, 1.6, TT.DECK + 2.5, 3);
+        nose.rotateY(s > 0 ? Math.PI / 2 : -Math.PI / 2); nose.translate(x, (TT.DECK - 0.5 - 3) / 2, s * 6.6);
+        sb.add(nose, stone);
+      }
+      sb.add(boxC(x, TT.DECK - 0.35, 0, 3.8, 0.5, 13.2, 3), stone);
+    }
+    // deck: roadway (lòng xe) between the trusses, walkways outside, railings
+    sb.add(box(TT.X0, TT.DECK - 0.2, -TT.TZ + 0.3, -TT.X0, TT.DECK + 0.25, TT.TZ - 0.3), deckM);
+    sb.add(box(TT.X0, TT.DECK - 0.9, -TT.TZ - 0.2, -TT.X0, TT.DECK - 0.2, TT.TZ + 0.2), metal("#8b939b", "girder"));
+    sb.build(G);
+    // outside walkways + balconies (own group: hidden for the 1900 layout)
+    const walkG = new THREE.Group(), wb = new Batch();
+    for (const s of [-1, 1]) {
+      wb.add(box(TT.X0, TT.DECK + 0.05, s > 0 ? TT.WALK0 : -TT.WALK1, -TT.X0, TT.DECK + 0.3, s > 0 ? TT.WALK1 : -TT.WALK0), walkM);
+      wb.add(box(TT.X0, TT.DECK + 1.15, s * TT.WALK1 - 0.06, -TT.X0, TT.DECK + 1.28, s * TT.WALK1 + 0.06), railM);
+      for (let x = TT.X0; x <= -TT.X0; x += 2.5) wb.add(rod([x, TT.DECK + 0.3, s * TT.WALK1], [x, TT.DECK + 1.2, s * TT.WALK1], 0.05, 5), railM);
+      // brackets under the walkway
+      for (let x = TT.X0 + 2; x < -TT.X0; x += 5) wb.add(beam([x, TT.DECK - 0.6, s * TT.TZ], [x, TT.DECK + 0.05, s * (TT.WALK1 - 0.2)], 0.18), metal("#8b939b", "girder"));
+    }
+    wb.build(walkG);
+    G.add(walkG);
+    const balG = new THREE.Group(), bb = new Batch();
+    for (let i = 1; i < TT.N; i++) for (const s of [-1, 1]) {
+      // half-hexagon balcony bulging out over each pier (5 piers x 2 sides = 10)
+      const hex = new THREE.CylinderGeometry(2.0, 2.0, 0.3, 6, 1, false, 0, Math.PI);
+      hex.rotateY(s > 0 ? 0 : Math.PI); hex.translate(ttX(i), TT.DECK + 0.15, s * TT.WALK1);
+      bb.add(hex, walkM);
+      const rail = new THREE.CylinderGeometry(2.0, 2.0, 0.12, 6, 1, true, 0, Math.PI);
+      rail.rotateY(s > 0 ? 0 : Math.PI); rail.translate(ttX(i), TT.DECK + 1.2, s * TT.WALK1);
+      bb.add(rail, railM);
+    }
+    bb.build(balG);
+    G.add(balG);
+    // ---- trusses: 6 spans x 2 sides, separate meshes so each vày can be tinted / dropped ----
+    const parts: TrussPart[] = [], inner: TrussPart[] = [];
+    const spanG: THREE.Group[] = [];
+    for (let i = 1; i <= TT.N; i++) {
+      const sg = new THREE.Group();
+      for (const side of [1, -1] as const) {
+        const p = buildTruss(i, side, false); parts.push(p); sg.add(p.group);
+        const q = buildTruss(i, side, true); q.group.visible = false; inner.push(q); sg.add(q.group);
+      }
+      // overhead lateral struts near the crown
+      const ob = new Batch();
+      for (const u of [0.35, 0.5, 0.65]) { const x = ttX(i - 1) + 0.9 + u * (TT.SPAN - 1.8), y = archY(u) - 0.2; ob.add(beam([x, y, -TT.TZ], [x, y, TT.TZ], 0.22), metal("#aeb6bf", "brace")); }
+      ob.build(sg);
+      // the deck slab of this span moves with it when it collapses
+      const db = new Batch();
+      db.add(box(ttX(i - 1) + 0.2, TT.DECK - 0.15, -TT.TZ + 0.3, ttX(i) - 0.2, TT.DECK + 0.3, TT.TZ - 0.3), flat("#55575d"));
+      db.build(sg);
+      spanG.push(sg); G.add(sg);
+    }
+    // night lamps along the top chords (Trường Tiền is lit at night)
+    const lampG = new THREE.Group(), lb = new Batch();
+    for (let i = 1; i <= TT.N; i++) for (const side of [1, -1]) for (let k = 1; k < 24; k++) {
+      const u = k / 24, x = ttX(i - 1) + 0.9 + u * (TT.SPAN - 1.8);
+      lb.add(new THREE.SphereGeometry(0.22, 6, 4).translate(x, archY(u) + 0.35, side * TT.TZ), glow("#ffd27a", 3));
+    }
+    lb.build(lampG, { cast: false, receive: false });
+    lampG.visible = false; G.add(lampG);
+    // ---- town: trees, houses, lamps, boats ----
+    const tb = new Batch(), lampNightB = new Batch();
+    // keep the north-bank landmark plaza (Phu Văn Lâu, Kỳ Đài) free of trees and houses
+    const plaza = (x: number, z: number) => x > TT.BANK_X + 8 && x < 260 && z > -150 && z < -70;
+    for (const s of [-1, 1]) {
+      for (let z = -420; z <= 420; z += 14 + r() * 6) {
+        const x = s * (TT.BANK_X + 15 + r() * 3), sc = 1.4 + r() * 0.4, fl = r() < 0.18;
+        if (Math.abs(z) > 10 && !plaza(x, z)) tree(tb, x, TT.BANK, z, sc, r, fl);
+      }
+      for (let k = 0; k < 70; k++) {
+        const x = s * (TT.BANK_X + 30 + r() * 420), z = (r() - 0.5) * 900;
+        if ((Math.abs(z) < 14 && Math.abs(x) < TT.BANK_X + 60) || plaza(x, z) || (x > 200 && x < 230 && z > -430 && z < 40)) continue;
+        if (r() < 0.55) tree(tb, x, TT.BANK, z, 1.5 + r() * 0.8, r, r() < 0.12);
+        else house(tb, x, TT.BANK, z, 8 + r() * 6, 7 + r() * 4, 4 + r() * 4, Math.round(r() * 3) * (Math.PI / 2), r);
+      }
+      for (let z = -300; z <= 300; z += 24) {
+        if (Math.abs(z) < 10) continue;
+        const x = s * (TT.BANK_X + 2.5);
+        tb.add(rod([x, TT.BANK, z], [x, TT.BANK + 4.2, z], 0.08, 6), metal("#3d414c", "lamppost"));
+        tb.add(boxC(x, TT.BANK + 4.3, z, 0.45, 0.35, 0.45), flat("#f3e6c0"));
+        lampNightB.add(boxC(x, TT.BANK + 4.3, z, 0.5, 0.4, 0.5), glow("#ffd890", 3.2));
+      }
+    }
+    sampan(tb, -60, 60, 0.2); sampan(tb, 35, -90, -0.4); sampan(tb, 85, 140, 0.1);
+    tb.build(G);
+    const lampNightG = new THREE.Group();
+    lampNightB.build(lampNightG, { cast: false, receive: false });
+    lampNightG.visible = false; G.add(lampNightG);
+    const north = buildNorthBank(G);
+    // ---- night colour show: LED strip on both deck edges + coloured reflections on the river under each span ----
+    const ledG = new THREE.Group(), lgb = new Batch();
+    for (const s of [-1, 1]) lgb.add(box(TT.X0, TT.DECK - 0.05, s * TT.WALK1 - 0.12, -TT.X0, TT.DECK + 0.12, s * TT.WALK1 + 0.12), glow("#8fd0ff", 2.6));
+    lgb.build(ledG, { cast: false, receive: false });
+    ledG.visible = false; G.add(ledG);
+    const refl: THREE.MeshBasicMaterial[] = [];
+    const reflG = new THREE.Group();
+    for (let i = 1; i <= TT.N; i++) for (const s of [-1, 1]) {
+      const m = new THREE.MeshBasicMaterial({ map: reflTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: "#000000", fog: false });
+      const g = new THREE.PlaneGeometry(TT.SPAN - 16, 56); g.rotateX(-Math.PI / 2);
+      if (s < 0) g.rotateY(Math.PI);
+      g.translate(ttMid(i), 0.06, s * (TT.WALK1 + 28));
+      const mesh = new THREE.Mesh(g, m); mesh.layers.set(NOINK); mesh.renderOrder = 2;
+      reflG.add(mesh); refl.push(m);
+    }
+    reflG.visible = false; G.add(reflG);
+    const tmpC = new THREE.Color();
+    ctx.hills(G, { r: 950, color: "#6e9a78", seed: 5 });
+
+    return {
+      group: G,
+      fogScale: 3.2,
+      update: (t: number, p: SetParams, _cam: THREE.Camera, light: string) => {
+        const paint = PAINT[(p.paint as string) ?? "silver"] ?? PAINT.silver;
+        const hl = (p.hl as Record<number, string> | undefined) ?? {};
+        const rows = (p.rows as { front?: string; back?: string } | undefined) ?? {};
+        const insideWalk = p.walk === "inside";
+        walkG.visible = !insideWalk && p.walk !== "none";
+        balG.visible = !insideWalk && p.balconies !== false && p.walk !== "none";
+        const rainbow = p.lights === "rainbow";
+        const lit = typeof p.litSpans === "number" ? (p.litSpans as number) : TT.N; // spans 1..lit glow (counting)
+        lampG.visible = p.lights === true;
+        ledG.visible = rainbow;
+        reflG.visible = rainbow;
+        lampNightG.visible = light === "night";
+        north.update(t, p.flag !== "none", light === "night");
+        for (const list of [parts, inner]) for (const part of list) {
+          const c = hl[part.span] ?? (part.side > 0 ? rows.front : rows.back) ?? paint;
+          part.mat.color.set(c);
+          part.mat.emissive.set(hl[part.span] || (part.side > 0 ? rows.front : rows.back) ? c : "#000000");
+          part.mat.emissiveIntensity = 0.18;
+        }
+        if (rainbow) {
+          for (const list of [parts, inner]) for (const part of list) {
+            const on = part.span <= lit;
+            spanColour(part.span, t, tmpC);
+            part.mat.color.copy(on ? tmpC : new THREE.Color("#30344a"));
+            part.mat.emissive.copy(on ? tmpC : new THREE.Color("#000000"));
+            part.mat.emissiveIntensity = on ? 1.35 : 0;
+          }
+          refl.forEach((m, k) => { const span = Math.floor(k / 2) + 1; m.color.copy(span <= lit ? spanColour(span, t, tmpC).multiplyScalar(0.36) : new THREE.Color("#000000")); });
+        }
+        for (const part of parts) part.group.visible = !insideWalk;
+        for (const part of inner) part.group.visible = insideWalk;
+        // collapse: listed spans tip off the pier on their south end and drop into the river
+        const col = p.collapse as { spans: number[]; k: number } | undefined;
+        spanG.forEach((sg, idx) => {
+          const span = idx + 1, k = col && col.spans.includes(span) ? col.k : 0;
+          const pivotX = ttX(span - 1);
+          sg.position.set(0, 0, 0); sg.rotation.set(0, 0, 0);
+          if (k > 0) {
+            const drop = -k * (TT.DECK + 4.5), tilt = -k * 0.32;
+            const m = new THREE.Matrix4().makeTranslation(pivotX, TT.DECK, 0)
+              .multiply(new THREE.Matrix4().makeRotationZ(tilt))
+              .multiply(new THREE.Matrix4().makeTranslation(-pivotX, -TT.DECK + drop, 0));
+            m.decompose(sg.position, sg.quaternion, sg.scale);
+          }
+        });
+        void ramp;
+      },
+    };
+  },
+};

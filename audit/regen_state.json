@@ -1,0 +1,363 @@
+{
+ "updated_at": "2026-12-18T07:18:09+00:00",
+ "episodes": {
+  "ep01": {
+   "status": "done",
+   "rounds": 2,
+   "duration_s": 61.16,
+   "body_vo_s": 56.66,
+   "syllables": 177,
+   "stills": [
+    "episodes/ep01/scenes/cover.png",
+    "episodes/ep01/scenes/scene_01.png",
+    "episodes/ep01/scenes/scene_02.png",
+    "episodes/ep01/scenes/scene_03.png",
+    "episodes/ep01/scenes/scene_04.png",
+    "episodes/ep01/scenes/scene_05.png"
+   ],
+   "mp4": null,
+   "audio_pass": true
+  },
+  "ep02": {
+   "status": "unknown",
+   "rounds": null,
+   "duration_s": 60.37,
+   "body_vo_s": 55.874,
+   "syllables": 165,
+   "stills": [
+    "episodes/ep02/scenes/cover.png",
+    "episodes/ep02/scenes/scene_01.png",
+    "episodes/ep02/scenes/scene_02.png",
+    "episodes/ep02/scenes/scene_03.png",
+    "episodes/ep02/scenes/scene_04.png",
+    "episodes/ep02/scenes/scene_05.png"
+   ],
+   "mp4": null,
+   "audio_pass": true
+  },
+  "ep03": {
+   "status": "unknown",
+   "rounds": null,
+   "duration_s": 57.01,
+   "body_vo_s": 52.51,
+   "syllables": 161,
+   "stills": [
+    "episodes/ep03/scenes/cover.png",
+    "episodes/ep03/scenes/scene_01.png",
+    "episodes/ep03/scenes/scene_02.png",
+    "episodes/ep03/scenes/scene_03.png",
+    "episodes/ep03/scenes/scene_04.png",
+    "episodes/ep03/scenes/scene_05.png",
+    "episodes/ep03/scenes/scene_06.png"
+   ],
+   "mp4": null,
+   "audio_pass": true
+  },
+  "ep04": {
+   "status": "unknown",
+   "rounds": null,
+   "duration_s": 63.11,
+   "body_vo_s": 58.607,
+   "syllables": 168,
+   "stills": [
+    "episodes/ep04/scenes/cover.png",
+    "episodes/ep04/scenes/scene_01.png",
+    "episodes/ep04/scenes/scene_02.png",
+    "episodes/ep04/scenes/scene_03.png",
+    "episodes/ep04/scenes/scene_04.png",
+    "episodes/ep04/scenes/scene_05.png",
+    "episodes/ep04/scenes/scene_06.png"
+   ],
+   "mp4": null,
+   "audio_pass": true
+  },
+  "ep05": {
+   "status": "pending",
+   "rounds": null,
+   "duration_s": 56.64,
+   "body_vo_s": 52.136,
+   "syllables": 151,
+   "stills": [],
+   "mp4": null,
+   "audio_pass": null
+  },
+  "ep06": {
+   "status": "pending",
+   "rounds": null,
+   "duration_s": 59.73,
+   "body_vo_s": 55.228,
+   "syllables": 182,
+   "stills": [],
+   "mp4": null,
+   "audio_pass": null
+  },
+  "ep07": {
+   "status": "pending",
+   "rounds": null,
+   "duration_s": 59.12,
+   "body_vo_s": 54.621,
+   "syllables": 161,
+   "stills": [],
+   "mp4": null,
+   "audio_pass": null
+  },
+  "ep08": {
+   "status": "pending",
+   "rounds": null,
+   "duration_s": 57.8,
+   "body_vo_s": 53.298,
+   "syllables": 164,
+   "stills": [],
+   "mp4": null,
+   "audio_pass": null
+  },
+  "ep09": {
+   "status": "pending",
+   "rounds": null,
+   "duration_s": 56.83,
+   "body_vo_s": 52.326,
+   "syllables": 135,
+   "stills": [],
+   "mp4": null,
+   "audio_pass": null
+  },
+  "ep10": {
+   "status": "pending",
+   "rounds": null,
+   "duration_s": 59.49,
+   "body_vo_s": 54.99,
+   "syllables": 162,
+   "stills": [],
+   "mp4": null,
+   "audio_pass": null
+  },
+  "ep11": {
+   "status": "pending",
+   "rounds": null,
+   "duration_s": 60.8,
+   "body_vo_s": 56.296,
+   "syllables": 167,
+   "stills": [],
+   "mp4": null,
+   "audio_pass": null
+  },
+  "ep12": {
+   "status": "pending",
+   "rounds": null,
+   "duration_s": 54.96,
+   "body_vo_s": 50.457,
+   "syllables": 158,
+   "stills": [],
+   "mp4": null,
+   "audio_pass": null
+  },
+  "bonus_dau_thau_eiffel": {
+   "status": "unknown",
+   "rounds": null,
+   "duration_s": 67.89,
+   "body_vo_s": 63.391,
+   "syllables": 199,
+   "stills": [
+    "episodes/bonus_dau_thau_eiffel/scenes/cover.png",
+    "episodes/bonus_dau_thau_eiffel/scenes/scene_01.png",
+    "episodes/bonus_dau_thau_eiffel/scenes/scene_03.png",
+    "episodes/bonus_dau_thau_eiffel/scenes/scene_04.png",
+    "episodes/bonus_dau_thau_eiffel/scenes/scene_05.png"
+   ],
+   "mp4": null,
+   "audio_pass": null
+  }
+ },
+ "scenes": {
+  "ep01-cover": {
+   "ep": "ep01",
+   "status": "done",
+   "issues": []
+  },
+  "ep01-s01-hook": {
+   "ep": "ep01",
+   "status": "done",
+   "issues": []
+  },
+  "ep01-s02-dem-nhip": {
+   "ep": "ep01",
+   "status": "done",
+   "issues": []
+  },
+  "ep01-s03-12-vay": {
+   "ep": "ep01",
+   "status": "done",
+   "issues": []
+  },
+  "ep01-s04-dao-chu": {
+   "ep": "ep01",
+   "status": "done",
+   "issues": []
+  },
+  "ep01-s05-xi-moong": {
+   "ep": "ep01",
+   "status": "done",
+   "issues": []
+  },
+  "ep02-cover": {
+   "ep": "ep02",
+   "scene": "cover",
+   "file": "episodes/ep02/scenes/cover.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:38:17.672Z"
+  },
+  "ep02-s01-hook": {
+   "ep": "ep02",
+   "scene": "s01-hook",
+   "file": "episodes/ep02/scenes/scene_01.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:38:19.726Z"
+  },
+  "ep02-s02-xuong-duc-tien": {
+   "ep": "ep02",
+   "scene": "s02-xuong-duc-tien",
+   "file": "episodes/ep02/scenes/scene_02.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:42:29.175Z"
+  },
+  "ep02-s03-bien-1995": {
+   "ep": "ep02",
+   "scene": "s03-bien-1995",
+   "file": "episodes/ep02/scenes/scene_03.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:38:23.661Z"
+  },
+  "ep02-s04-son-2026": {
+   "ep": "ep02",
+   "scene": "s04-son-2026",
+   "file": "episodes/ep02/scenes/scene_04.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:38:25.730Z"
+  },
+  "ep02-s05-danh-muc": {
+   "ep": "ep02",
+   "scene": "s05-danh-muc",
+   "file": "episodes/ep02/scenes/scene_05.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:38:27.788Z"
+  },
+  "ep03-cover": {
+   "ep": "ep03",
+   "scene": "cover",
+   "file": "episodes/ep03/scenes/cover.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:38:35.583Z"
+  },
+  "ep03-s01-hook": {
+   "ep": "ep03",
+   "scene": "s01-hook",
+   "file": "episodes/ep03/scenes/scene_01.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:38:37.726Z"
+  },
+  "ep03-s02-thiet-ke-1900": {
+   "ep": "ep03",
+   "scene": "s02-thiet-ke-1900",
+   "file": "episodes/ep03/scenes/scene_02.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:38:39.619Z"
+  },
+  "ep03-s03-dua-ra-ngoai": {
+   "ep": "ep03",
+   "scene": "s03-dua-ra-ngoai",
+   "file": "episodes/ep03/scenes/scene_03.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:38:41.642Z"
+  },
+  "ep03-s04-long-xe": {
+   "ep": "ep03",
+   "scene": "s04-long-xe",
+   "file": "episodes/ep03/scenes/scene_04.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:38:43.646Z"
+  },
+  "ep03-s05-bao-lon": {
+   "ep": "ep03",
+   "scene": "s05-bao-lon",
+   "file": "episodes/ep03/scenes/scene_05.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:38:45.543Z"
+  },
+  "ep03-s06-tap-sau": {
+   "ep": "ep03",
+   "scene": "s06-tap-sau",
+   "file": "episodes/ep03/scenes/scene_06.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:41:28.395Z"
+  },
+  "ep04-cover": {
+   "ep": "ep04",
+   "scene": "cover",
+   "file": "episodes/ep04/scenes/cover.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:45:19.992Z"
+  },
+  "ep04-s01-hook": {
+   "ep": "ep04",
+   "scene": "s01-hook",
+   "file": "episodes/ep04/scenes/scene_01.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:38:56.826Z"
+  },
+  "ep04-s02-vung-bo-bac": {
+   "ep": "ep04",
+   "scene": "s02-vung-bo-bac",
+   "file": "episodes/ep04/scenes/scene_02.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:38:58.879Z"
+  },
+  "ep04-s03-bao-1904": {
+   "ep": "ep04",
+   "scene": "s03-bao-1904",
+   "file": "episodes/ep04/scenes/scene_03.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:39:00.773Z"
+  },
+  "ep04-s04-bom-1946": {
+   "ep": "ep04",
+   "scene": "s04-bom-1946",
+   "file": "episodes/ep04/scenes/scene_04.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:43:33.183Z"
+  },
+  "ep04-s05-mau-than-1968": {
+   "ep": "ep04",
+   "scene": "s05-mau-than-1968",
+   "file": "episodes/ep04/scenes/scene_05.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:39:05.959Z"
+  },
+  "ep04-s06-dau-hoi": {
+   "ep": "ep04",
+   "scene": "s06-dau-hoi",
+   "file": "episodes/ep04/scenes/scene_06.png",
+   "status": "done",
+   "error": null,
+   "rendered_at": "2026-12-18T06:41:50.864Z"
+  }
+ }
+}

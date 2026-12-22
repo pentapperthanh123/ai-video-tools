@@ -1,0 +1,35 @@
+{
+  "ep": "ep04",
+  "voice": "vi-VN-NamMinhNeural",
+  "tempo": 1.22,
+  "gap_sec": 0.25,
+  "lead_in_sec": 0.2,
+  "tail_sec": 0.5,
+  "scenes": [
+    {
+      "id": "ep04-s01-hook",
+      "text": "Cầu Trường Tiền từng sập ba lần. Lạ ở chỗ, lần nào cũng rơi vào cùng một nửa cầu: phía bờ bắc. Trùng hợp, hay có gì đặc biệt?"
+    },
+    {
+      "id": "ep04-s02-vung-bo-bac",
+      "text": "Theo cách vẽ của mình, bờ nam nằm bên trái, bờ bắc bên phải. Bốn nhịp phía bờ bắc, tức tả ngạn, chính là vùng cả ba lần đều trúng."
+    },
+    {
+      "id": "ep04-s03-bao-1904",
+      "text": "Lần thứ nhất: bão Giáp Thìn, ngày 11 tháng 9 năm 1904. Bão cuốn trôi bốn vài cầu, ngay phía bờ bắc."
+    },
+    {
+      "id": "ep04-s04-bom-1946",
+      "text": "Lần thứ hai, năm 1946: bom mìn nổ, cầu sập, lại đúng nửa này."
+    },
+    {
+      "id": "ep04-s05-mau-than-1968",
+      "text": "Lần thứ ba, Tết Mậu Thân 1968. Lúc hai mươi ba giờ, trụ số ba bị phá, nhịp số bốn sập theo."
+    },
+    {
+      "id": "ep04-s06-dau-hoi",
+      "text": "Ba lần, ba hoàn cảnh khác nhau, mà cùng trúng một nửa cầu. Còn vì sao? Tài liệu mình có chưa trả lời chắc được, nên tạm để một dấu hỏi lớn ở đây. Tập sau, mình soi vì sao Cầu Mới hơn năm mươi tuổi vẫn gọi là Mới nhé!"
+    }
+  ],
+  "engine": "edge-tts"
+}

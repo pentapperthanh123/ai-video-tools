@@ -1,0 +1,852 @@
+{
+  "ep": "ep08",
+  "scenes": [
+    {
+      "id": "ep08-cover",
+      "label": "Ảnh bìa",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "26/3/2025 · SÔNG HƯƠNGCẦU NGUYỄN HOÀNG64 lọng vàng · rộng 43 m (6 làn)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 19,
+            "w": 425,
+            "h": 191
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "26/3/2025 · SÔNG HƯƠNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 21,
+            "w": 368,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "30/4/2026 · CỬA BIỂNCẦU THUẬN ANDài ~2,36 km · 2 tháp chữ A",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 478,
+            "y": 19,
+            "w": 407,
+            "h": 149
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "30/4/2026 · CỬA BIỂN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 503,
+            "y": 21,
+            "w": 316,
+            "h": 49
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e08c-st",
+          "parent_id": null,
+          "text_excerpt": "2 CÂY CẦU MỚI!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 243,
+            "w": 318,
+            "h": 97
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e08c-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1069,
+            "w": 233,
+            "h": 211
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e08c-bub",
+          "parent_id": null,
+          "text_excerpt": "2025 & 2026 Huế có 2 cầu mới!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 410,
+            "y": 1026,
+            "w": 300,
+            "h": 94
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep08-s01-hook",
+      "label": "S1 · 2 cây cầu mới 2025–2026",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "2025 · SÔNG HƯƠNGCẦU ???Vòm vàng & hàng lọng vàng rực rỡ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 23,
+            "y": 20,
+            "w": 423,
+            "h": 180
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "2025 · SÔNG HƯƠNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 45,
+            "y": 24,
+            "w": 306,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "2026 · CỬA BIỂNCẦU ???Dây văng vắt ngang cửa biển!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 479,
+            "y": 20,
+            "w": 406,
+            "h": 152
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "2026 · CỬA BIỂN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 503,
+            "y": 23,
+            "w": 254,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "SÔNG HƯƠNG · LỌNG VÀNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 367,
+            "w": 397,
+            "h": 58
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "VƯỢT CỬA BIỂN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 580,
+            "y": 648,
+            "w": 254,
+            "h": 55
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e08s1-st",
+          "parent_id": null,
+          "text_excerpt": "TÊN CHI?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 47,
+            "y": 861,
+            "w": 294,
+            "h": 125
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e08s1-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e08s1-bub",
+          "parent_id": null,
+          "text_excerpt": "Bạn biết tên 2 cầu chưa?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 460,
+            "y": 1026,
+            "w": 256,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep08-s02-nguyen-hoang",
+      "label": "S2 · Cầu Nguyễn Hoàng (~380 m)",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "CÂY THỨ NHẤT · SÔNG HƯƠNGCẦU NGUYỄN HOÀNGTrụ chữ V tạo hình “Hạc chầu Thiên Mụ”THÔNG XE: 26/3/2025",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 24,
+            "w": 866,
+            "h": 157
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "CÂY THỨ NHẤT · SÔNG HƯƠNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 26,
+            "w": 441,
+            "h": 41
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-2",
+          "parent_id": null,
+          "text_excerpt": "Nhịp chính vòm thép vàng · dài ~380 m",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 865,
+            "w": 567,
+            "h": 63
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e08s2-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e08s2-bub",
+          "parent_id": null,
+          "text_excerpt": "Thông xe đúng dịp 26/3/2025!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 442,
+            "y": 1026,
+            "w": 274,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep08-s03-mat-cau",
+      "label": "S3 · Mặt cầu rộng 43 m (6 làn)",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "MẶT CẮT NGANG CẦU NGUYỄN HOÀNGBỀ RỘNG: 43 m= 6 LÀN XE SONG SONG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 24,
+            "w": 866,
+            "h": 135
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "MẶT CẮT NGANG CẦU NGUYỄN HOÀNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 26,
+            "w": 545,
+            "h": 41
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-2",
+          "parent_id": null,
+          "text_excerpt": "Đi bộ · môtô · 3 làn ôtô | 3 làn ôtô · môtô · đi bộ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 40,
+            "y": 790,
+            "w": 614,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e08s3-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e08s3-bub",
+          "parent_id": null,
+          "text_excerpt": "Rộng gấp 7 lần Cầu Trường Tiền 1900!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 450,
+            "y": 1026,
+            "w": 266,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep08-s04-64-long",
+      "label": "S4 · 64 cây lọng vàng",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "CẬN CẢNH LỌNG VÀNGĐèn chiếu sáng cách điệu hình lọng vàng cung đình Huế",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 18,
+            "w": 434,
+            "h": 186
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "CẬN CẢNH LỌNG VÀNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 22,
+            "w": 341,
+            "h": 50
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e08s4-64",
+          "parent_id": null,
+          "text_excerpt": "64 LỌNG!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 522,
+            "y": 23,
+            "w": 332,
+            "h": 131
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "Hàng lọng vàng chạy dọc hai bên thành cầu",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 351,
+            "w": 570,
+            "h": 61
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-4",
+          "parent_id": null,
+          "text_excerpt": "ĐẾM THỬ NHA!Đi ngang qua cầu nhớ đếm đủ 64 cây!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 47,
+            "y": 837,
+            "w": 372,
+            "h": 123
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e08s4-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e08s4-bub",
+          "parent_id": null,
+          "text_excerpt": "Chẵn 64 cây lọng vàng nghen!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 450,
+            "y": 1026,
+            "w": 266,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep08-s05-thuan-an",
+      "label": "S5 · Cầu vượt biển Thuận An (~2,36 km)",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "CÂY THỨ HAI · CỬA BIỂN THUẬN ANCẦU VƯỢT CỬA BIỂN THUẬN AN2 tháp chữ A vươn cao qua cửa biển · khai thác toàn tuyến 2026",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 24,
+            "w": 866,
+            "h": 157
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "CÂY THỨ HAI · CỬA BIỂN THUẬN AN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 26,
+            "w": 509,
+            "h": 41
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e08s5-ok",
+          "parent_id": null,
+          "text_excerpt": "THÔNG XE KỸ THUẬT · 30/4/2026",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 45,
+            "y": 177,
+            "w": 531,
+            "h": 97
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "Nhịp dây văng dài ~2,36 km nối hai bờ cửa biển",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 864,
+            "w": 663,
+            "h": 65
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e08s5-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e08s5-bub",
+          "parent_id": null,
+          "text_excerpt": "Vượt thẳng qua cửa biển Thuận An!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 450,
+            "y": 1026,
+            "w": 266,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep08-s06-tap-sau",
+      "label": "S6 · Nối 2 bờ & mồi Tập 09",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "CẦU VƯỢT CỬA BIỂN THUẬN AN4 LÀN XE CHẠY THẲNGNối liền 2 bờ cát Hải Dương ⇄ Thuận An",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 24,
+            "w": 866,
+            "h": 181
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "CẦU VƯỢT CỬA BIỂN THUẬN AN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 46,
+            "y": 26,
+            "w": 454,
+            "h": 41
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-2",
+          "parent_id": null,
+          "text_excerpt": "Khép lại hành trình các cây cầu sông Hương & cửa biển!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 28,
+            "y": 208,
+            "w": 718,
+            "h": 64
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-3",
+          "parent_id": null,
+          "text_excerpt": "TẬP 09 · CHUỖI CHÙA THIÊN MỤDỰNG LẠIĐồi Hà KhêCÓ TRƯỚC 1601?Và vì răng lại có tên “LINH MỤ”?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 655,
+            "w": 529,
+            "h": 282
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "TẬP 09 · CHUỖI CHÙA THIÊN MỤ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 658,
+            "w": 461,
+            "h": 49
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "Hẹn Tập 09: Giải mã Thiên Mụ!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 990,
+            "w": 382,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-6",
+          "parent_id": null,
+          "text_excerpt": "MỞ CHUỖI DI SẢN MỚIĐồi Hà Khê · Ô châu cận lục 1555 · Mốc 1601 & 1862!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 575,
+            "y": 697,
+            "w": 376,
+            "h": 127
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": null,
+          "text_excerpt": "MỞ CHUỖI DI SẢN MỚI",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 598,
+            "y": 699,
+            "w": 329,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-8",
+          "parent_id": null,
+          "text_excerpt": "Bí ẩn ngôi chùa bên sông Hương",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 576,
+            "y": 876,
+            "w": 405,
+            "h": 55
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e08s6-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e08s6-bub",
+          "parent_id": null,
+          "text_excerpt": "Tập 09 lên chùa Thiên Mụ!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 460,
+            "y": 1026,
+            "w": 256,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    }
+  ]
+}

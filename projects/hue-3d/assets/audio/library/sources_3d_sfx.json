@@ -1,0 +1,118 @@
+{
+  "assets": [
+    {
+      "path": "assets/audio/library/ambience/night_river_insects_loop.wav",
+      "duration_s": 24.0,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ambience/day_river_birds_loop.wav",
+      "duration_s": 24.0,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ambience/wind_golden_loop.wav",
+      "duration_s": 20.0,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/label_pop_soft.wav",
+      "duration_s": 0.16,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/label_pop_soft_02.wav",
+      "duration_s": 0.16,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/label_pop_soft_03.wav",
+      "duration_s": 0.16,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/card_in.wav",
+      "duration_s": 0.34,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/cloth_swish_01.wav",
+      "duration_s": 0.2,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/cloth_swish_02.wav",
+      "duration_s": 0.26,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/flag_flutter.wav",
+      "duration_s": 1.2,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/span_light_01.wav",
+      "duration_s": 1.1,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/span_light_02.wav",
+      "duration_s": 1.1,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/span_light_03.wav",
+      "duration_s": 1.1,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/span_light_04.wav",
+      "duration_s": 1.1,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/span_light_05.wav",
+      "duration_s": 1.1,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/span_light_06.wav",
+      "duration_s": 1.1,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/cam_glide_01.wav",
+      "duration_s": 0.9,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/cam_glide_02.wav",
+      "duration_s": 1.2,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/cam_glide_03.wav",
+      "duration_s": 0.75,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "before": "audit\\refactor_golden_after\\frames\\before",
+  "after": "audit\\refactor_golden_after\\frames\\after",
+  "frames_compared": 56,
+  "missing_in_after": [],
+  "missing_in_before": [],
+  "identical_frames": 52,
+  "verdict": "FAIL",
+  "differing": [
+    {
+      "frame": "f00150.png",
+      "identical": false,
+      "max_abs_diff": 2,
+      "px_diff_pct": 0.0393
+    },
+    {
+      "frame": "f00960.png",
+      "identical": false,
+      "max_abs_diff": 1,
+      "px_diff_pct": 0.0574
+    },
+    {
+      "frame": "f01140.png",
+      "identical": false,
+      "max_abs_diff": 1,
+      "px_diff_pct": 0.0282
+    },
+    {
+      "frame": "f01320.png",
+      "identical": false,
+      "max_abs_diff": 1,
+      "px_diff_pct": 0.0062
+    }
+  ],
+  "per_frame": [
+    {
+      "frame": "f00000.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00030.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00060.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00090.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00120.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00150.png",
+      "identical": false,
+      "max_abs_diff": 2,
+      "px_diff_pct": 0.0393
+    },
+    {
+      "frame": "f00180.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00210.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00240.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00270.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00300.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00330.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00360.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00390.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00420.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00450.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00480.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00510.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00540.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00570.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00600.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00630.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00660.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00690.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00720.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00750.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00780.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00810.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00840.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00870.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00900.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00930.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f00960.png",
+      "identical": false,
+      "max_abs_diff": 1,
+      "px_diff_pct": 0.0574
+    },
+    {
+      "frame": "f00990.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01020.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01050.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01080.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01110.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01140.png",
+      "identical": false,
+      "max_abs_diff": 1,
+      "px_diff_pct": 0.0282
+    },
+    {
+      "frame": "f01170.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01200.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01230.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01260.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01290.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01320.png",
+      "identical": false,
+      "max_abs_diff": 1,
+      "px_diff_pct": 0.0062
+    },
+    {
+      "frame": "f01350.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01380.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01410.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01440.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01470.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01500.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01530.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01560.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01590.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01620.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    },
+    {
+      "frame": "f01650.png",
+      "identical": true,
+      "max_abs_diff": 0,
+      "px_diff_pct": 0.0
+    }
+  ],
+  "determinism_followup": {
+    "frames": [
+      "f00150.png",
+      "f00960.png",
+      "f01140.png",
+      "f01320.png"
+    ],
+    "before_rerun_vs_after_rerun": "bit-identical (4/4)",
+    "same_code_run_to_run": "after vs after_rerun differs (max 1) on f00960/f01140/f01320; before vs before_rerun differs (max 2) on f00150",
+    "conclusion": "The 4 diffs are Chrome run-to-run nondeterminism (also seen within the same code), not a code change. Old and new code render identical frames: 52/56 identical in run 1, remaining 4/4 identical in rerun."
+  },
+  "verdict_overall": "PASS"
+}

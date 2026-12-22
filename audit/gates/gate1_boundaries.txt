@@ -1,0 +1,2 @@
+BOUNDARY CHECK PASSED: core/, themes/, packs/ have 0 reverse imports, 0 domain hardcodes, 0 drive paths, 0 canvas-pixel literals.
+EXIT 0

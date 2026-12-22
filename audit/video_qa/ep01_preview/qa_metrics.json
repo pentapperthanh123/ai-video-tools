@@ -1,0 +1,43 @@
+{
+  "video_path": "F:/huecuatui/episodes/ep01/out/ep01_preview.mp4",
+  "video_mtime": 1797566394.5685904,
+  "profile": "tiktok_micro",
+  "format": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": 61.184,
+    "size_mb": 101.04,
+    "overall_bitrate_kbps": 13853.7
+  },
+  "video_stream": {
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_fps": 30.0,
+    "avg_fps": 30.0,
+    "is_vfr": false,
+    "bitrate_kbps": 13532.2
+  },
+  "audio_stream": {
+    "codec": "aac",
+    "channels": 2,
+    "sample_rate_hz": 48000,
+    "bitrate_kbps": 317.4,
+    "integrated_lufs": -16.3,
+    "lra_lu": 2.7,
+    "true_peak_dbtp": -1.3
+  },
+  "detectors": {
+    "decode_errors": [],
+    "black_segments": [],
+    "freeze_segments": [],
+    "silence_segments": []
+  },
+  "sources_audio_records": 50,
+  "extracted_frames_count": 41,
+  "artifacts": {
+    "contact_sheet": "F:/huecuatui/audit/video_qa/ep01_preview/contact_sheet_frames.png",
+    "safe_zone_overlay": "F:/huecuatui/audit/video_qa/ep01_preview/safe_zone_overlay.png",
+    "frames_dir": "F:/huecuatui/audit/video_qa/ep01_preview/frames"
+  },
+  "technical_defects": []
+}

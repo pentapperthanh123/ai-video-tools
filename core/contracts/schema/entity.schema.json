@@ -1,0 +1,67 @@
+{
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "full_name": {
+      "title": "Full Name",
+      "type": "string"
+    },
+    "role_subtitle": {
+      "title": "Role Subtitle",
+      "type": "string"
+    },
+    "is_living": {
+      "title": "Is Living",
+      "type": "boolean"
+    },
+    "era": {
+      "title": "Era",
+      "type": "string"
+    },
+    "role_group": {
+      "title": "Role Group",
+      "type": "string"
+    },
+    "avatar_type": {
+      "enum": [
+        "archival_portrait",
+        "role_icon"
+      ],
+      "title": "Avatar Type",
+      "type": "string"
+    },
+    "avatar_path": {
+      "title": "Avatar Path",
+      "type": "string"
+    },
+    "source_url": {
+      "default": "",
+      "title": "Source Url",
+      "type": "string"
+    },
+    "license": {
+      "title": "License",
+      "type": "string"
+    },
+    "attribution": {
+      "title": "Attribution",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "full_name",
+    "role_subtitle",
+    "is_living",
+    "era",
+    "role_group",
+    "avatar_type",
+    "avatar_path",
+    "license",
+    "attribution"
+  ],
+  "title": "EntityRecord",
+  "type": "object"
+}

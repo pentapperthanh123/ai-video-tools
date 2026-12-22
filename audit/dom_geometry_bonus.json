@@ -1,0 +1,1405 @@
+{
+  "ep": "bonus",
+  "scenes": [
+    {
+      "id": "bonus-cover",
+      "label": "Ảnh bìa",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-0",
+          "parent_id": null,
+          "text_excerpt": "PARIS · 1889",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 51,
+            "y": 632,
+            "w": 216,
+            "h": 62
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "6 NHỊP · 12 VÀI",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 663,
+            "y": 588,
+            "w": 229,
+            "h": 56
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "HỒ SƠ 1897Trúng thầuSchneider& Letellier",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 538,
+            "y": 129,
+            "w": 385,
+            "h": 158
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "HỒ SƠ 1897",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 563,
+            "y": 132,
+            "w": 193,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-4",
+          "parent_id": null,
+          "text_excerpt": "HỒ SƠ 1937Trùng tuSAEE(hậu duệ hãng Eiffel)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 633,
+            "y": 372,
+            "w": 255,
+            "h": 163
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "HỒ SƠ 1937",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 655,
+            "y": 375,
+            "w": 193,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e1c-st",
+          "parent_id": null,
+          "text_excerpt": "KHÔNG PHẢI GỐC!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 181,
+            "y": 850,
+            "w": 675,
+            "h": 197
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "bonus-c-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 686,
+            "y": 1069,
+            "w": 233,
+            "h": 211
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-8",
+          "parent_id": null,
+          "text_excerpt": "Eiffel xây thiệt hông?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 196,
+            "y": 34,
+            "w": 300,
+            "h": 112
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e1c-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "bonus-s00-hook",
+      "label": "Mở đầu (Hook)",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "HỒ SƠ PHÁPLưu trữ 1897",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 633,
+            "y": 497,
+            "w": 256,
+            "h": 115
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "HỒ SƠ PHÁP",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 659,
+            "y": 501,
+            "w": 203,
+            "h": 55
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "b-s00-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1089,
+            "w": 210,
+            "h": 191
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-3",
+          "parent_id": null,
+          "text_excerpt": "Mở hồ sơ Pháp ra coi nè!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 498,
+            "y": 1028,
+            "w": 228,
+            "h": 117
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e1s0-st",
+          "parent_id": null,
+          "text_excerpt": "TRẬT LẤT!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 52,
+            "y": 635,
+            "w": 617,
+            "h": 246
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e1s0-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        },
+        {
+          "id": "e1s0-mini",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "bonus-s01-dau-thau-1897",
+      "label": "Hồi 1: Đấu thầu 1897",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "BẢN ĐỒ SÔNG HƯƠNGBBến đò Trường Tiền",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 23,
+            "w": 411,
+            "h": 339
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "BẢN ĐỒ SÔNG HƯƠNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 45,
+            "y": 27,
+            "w": 326,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-2",
+          "parent_id": null,
+          "text_excerpt": "Dự tính đầu: 5 thước 2 tấc · 190.000đ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 466,
+            "y": 346,
+            "w": 491,
+            "h": 60
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "b-s01-doumer",
+          "parent_id": null,
+          "text_excerpt": "3/1897 · MỞ RỘNG CẦUTƯ LIỆU · 1857–1932Paul DoumerToàn quyền Đông Dương giai đoạn 1897–1902Mở đấu thầu quốc tế giữa các hãng Pháp",
+          "text_overflow": false,
+          "citation": {
+            "entity_id": "paul_doumer",
+            "full_name": "Paul Doumer",
+            "role_subtitle": "Toàn quyền Đông Dương giai đoạn 1897–1902",
+            "avatar_type": "archival_portrait",
+            "avatar_license": "Public domain",
+            "avatar_source": "https://commons.wikimedia.org/wiki/File:Paul_Doumer_portrait.jpg",
+            "has_avatar": true
+          },
+          "bbox": {
+            "x": 444,
+            "y": 402,
+            "w": 434,
+            "h": 237
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": "b-s01-doumer",
+          "text_excerpt": "3/1897 · MỞ RỘNG CẦU",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 465,
+            "y": 405,
+            "w": 304,
+            "h": 43
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "15/10/1897 · HỌP XÉT 5 HỒ SƠ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 20,
+            "y": 640,
+            "w": 457,
+            "h": 53
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "Phó chủ tịch: Nguyễn Thân",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 892,
+            "w": 374,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "b-s01-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 724,
+            "y": 1089,
+            "w": 210,
+            "h": 191
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-8",
+          "parent_id": null,
+          "text_excerpt": "Cú lật đầu tiên nè!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 440,
+            "y": 1020,
+            "w": 260,
+            "h": 99
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "bonus-s02-schneider-letellier",
+      "label": "Hồi 2: Schneider & Letellier",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "HÃNG SCHNEIDERTƯ LIỆUAlexandre IIIKhuyết danh · PDHãng làm cầu Alexandre III ở Paris28 cây cầu ở Việt Nam cuối TK XIX→ tiền thân Schneider Electric",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 472,
+            "y": 13,
+            "w": 412,
+            "h": 337
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "HÃNG SCHNEIDER",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 501,
+            "y": 15,
+            "w": 279,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "HÃNG LETELLIERHệ thống nước Yên Phụ (Hà Nội)Kênh đào Panama",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 475,
+            "y": 396,
+            "w": 407,
+            "h": 180
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "HÃNG LETELLIER",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 497,
+            "y": 401,
+            "w": 267,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-4",
+          "parent_id": null,
+          "text_excerpt": "5/1899khởi công (theo hồ sơ Paul Doumer)cuối 1900khánh thànhTên gốc: CẦU THÀNH THÁI",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 26,
+            "y": 368,
+            "w": 407,
+            "h": 206
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-5",
+          "parent_id": null,
+          "text_excerpt": "CẦU THÀNH THÁI · 19006 nhịp thép × 66,66 m0,754,5 m lòng xe0,75TỔNG 6 m",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 827,
+            "w": 543,
+            "h": 203
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "CẦU THÀNH THÁI · 1900",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 832,
+            "w": 356,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "b-s02-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 752,
+            "y": 1089,
+            "w": 210,
+            "h": 191
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-8",
+          "parent_id": null,
+          "text_excerpt": "Chật dữ hè, có 6 mét!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 570,
+            "y": 1036,
+            "w": 172,
+            "h": 110
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e1s2-st",
+          "parent_id": null,
+          "text_excerpt": "TRÚNG THẦU",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 104,
+            "y": 234,
+            "w": 303,
+            "h": 114
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e1s2-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "bonus-s03-eiffel-rot-thau",
+      "label": "Hồi 3: Eiffel rớt thầu",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-0",
+          "parent_id": null,
+          "text_excerpt": "1893: Gustave Eiffel từ chức",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 29,
+            "y": 363,
+            "w": 397,
+            "h": 65
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "b-s03-eiffel",
+          "parent_id": null,
+          "text_excerpt": "SAU VỤ PANAMA · 1893TƯ LIỆU · 1832–1923Gustave EiffelKỹ sư Pháp, tác giả tháp Eiffel & cầu MốngRời hội đồng, rút về nghiên cứu trên tháp Eiffel",
+          "text_overflow": false,
+          "citation": {
+            "entity_id": "gustave_eiffel",
+            "full_name": "Gustave Eiffel",
+            "role_subtitle": "Kỹ sư Pháp, tác giả tháp Eiffel & cầu Mống",
+            "avatar_type": "archival_portrait",
+            "avatar_license": "Public domain",
+            "avatar_source": "https://commons.wikimedia.org/wiki/File:Gustave_Eiffel_1888_Nadar2.jpg",
+            "has_avatar": true
+          },
+          "bbox": {
+            "x": 474,
+            "y": 16,
+            "w": 417,
+            "h": 289
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-2",
+          "parent_id": "b-s03-eiffel",
+          "text_excerpt": "SAU VỤ PANAMA · 1893",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 496,
+            "y": 19,
+            "w": 310,
+            "h": 43
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-3",
+          "parent_id": null,
+          "text_excerpt": "Établissements Eiffel→ SCLP (Levallois-Perret)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 475,
+            "y": 326,
+            "w": 405,
+            "h": 95
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "TRƯỢT THẦU · thưởng 2.000 fr để giữ bản vẽ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 28,
+            "y": 701,
+            "w": 573,
+            "h": 61
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e1s3-loai",
+          "parent_id": null,
+          "text_excerpt": "LOẠI",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 49,
+            "y": 484,
+            "w": 292,
+            "h": 190
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-6",
+          "parent_id": null,
+          "text_excerpt": "CẦU MỐNG · SÀI GÒNTƯ LIỆUCầu Mốngdunhonvn · CC BY-SA 2.01882“cùng cha” với tháp EiffelEIFFEL THẬT",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 474,
+            "y": 436,
+            "w": 408,
+            "h": 237
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": null,
+          "text_excerpt": "CẦU MỐNG · SÀI GÒN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 499,
+            "y": 439,
+            "w": 318,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e1s3-that",
+          "parent_id": null,
+          "text_excerpt": "EIFFEL THẬT",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 670,
+            "y": 590,
+            "w": 154,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "b-s03-hang",
+          "parent_id": null,
+          "text_excerpt": "LẬT MẶT SAUĐương đạiTS. Trần Đình HằngNhà nghiên cứu văn hóa, lịch sử HuếBản vẽ trên mạng = HỒ SƠ RỚT THẦU",
+          "text_overflow": false,
+          "citation": {
+            "entity_id": "tran_dinh_hang",
+            "full_name": "TS. Trần Đình Hằng",
+            "role_subtitle": "Nhà nghiên cứu văn hóa, lịch sử Huế",
+            "avatar_type": "role_icon",
+            "avatar_license": "Series Original 2D Role Icon",
+            "avatar_source": "",
+            "has_avatar": true
+          },
+          "bbox": {
+            "x": 208,
+            "y": 770,
+            "w": 424,
+            "h": 214
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-10",
+          "parent_id": "b-s03-hang",
+          "text_excerpt": "LẬT MẶT SAU",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 229,
+            "y": 773,
+            "w": 195,
+            "h": 41
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "b-s03-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 738,
+            "y": 1082,
+            "w": 218,
+            "h": 198
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-12",
+          "parent_id": null,
+          "text_excerpt": "Share nhầm bản rớt rồi nghen!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 498,
+            "y": 1026,
+            "w": 224,
+            "h": 113
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "bonus-s04-loi-nguoc-dong",
+      "label": "Hồi 4: Đại tu 1937–1939",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "1904Bão Giáp Thìn · Daydé et Pillé vá1919đổi tên cầu Clémenceau1923Gustave Eiffel mất1937SCLP → SAEE",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 16,
+            "y": 8,
+            "w": 866,
+            "h": 130
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-1",
+          "parent_id": null,
+          "text_excerpt": "MẶT CẮT NGANG · KÉO 1900 → 19396 m (TRONG VÒM)4,5 m0,750,75Sơ đồ minh họa · không đúng tỷ lệ tuyệt đối1900Rộng6 m TRONG vòmđi bộ chen trong vòm · về sau đắp thêm 2 lớp xi măng cốt sắt → nặng, gỉXE 5,6",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 16,
+            "y": 148,
+            "w": 866,
+            "h": 503
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-2",
+          "parent_id": null,
+          "text_excerpt": "MẶT CẮT NGANG · KÉO 1900 → 1939",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 38,
+            "y": 150,
+            "w": 513,
+            "h": 41
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "cầu tạm cho dân đi · nắn đều 6 nhịp",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 30,
+            "y": 854,
+            "w": 415,
+            "h": 54
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-4",
+          "parent_id": null,
+          "text_excerpt": "THI CÔNG20/6/1937 – 29/11/193929 THÁNGVP: 14 Rheinart (nay Ngô Quyền)1937–1939Kỹ sư Martin AndréKỹ sư trưởng đại trùng tu 1937–1939 (SAEE)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 609,
+            "y": 664,
+            "w": 278,
+            "h": 377
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "THI CÔNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 637,
+            "y": 666,
+            "w": 171,
+            "h": 44
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "b-s04-andre",
+          "parent_id": null,
+          "text_excerpt": "1937–1939Kỹ sư Martin AndréKỹ sư trưởng đại trùng tu 1937–1939 (SAEE)",
+          "text_overflow": false,
+          "citation": {
+            "entity_id": "martin_andre",
+            "full_name": "Kỹ sư Martin André",
+            "role_subtitle": "Kỹ sư trưởng đại trùng tu 1937–1939 (SAEE)",
+            "avatar_type": "role_icon",
+            "avatar_license": "Series Original 2D Role Icon",
+            "avatar_source": "",
+            "has_avatar": true
+          },
+          "bbox": {
+            "x": 625,
+            "y": 813,
+            "w": 230,
+            "h": 217
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-7",
+          "parent_id": null,
+          "text_excerpt": "Thợ cơ khí Trường Bá công Huế + thợ rèn làng Hiền Lương2 lớp lót đỏ + 2 lớp nhũ bạc ·tốn hơn 6/10 tiền xây cầu mới",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 21,
+            "y": 916,
+            "w": 525,
+            "h": 122
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "b-s04-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 748,
+            "y": 1089,
+            "w": 210,
+            "h": 191
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-9",
+          "parent_id": null,
+          "text_excerpt": "Bung cánh rồi nè!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 556,
+            "y": 1044,
+            "w": 174,
+            "h": 107
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e1s4-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "bonus-s05-tai-thiet-2026",
+      "label": "Hồi 5: 1946 → 2026",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "112/1946: ĐÁNH SẬP PHÍA BỜ BẮC → 1953–1954: TÁI THIẾTBỜ NAMBỜ BẮCTÁI THIẾT 1953–1954hậu duệ hãng Eiffel quay lại, cùng nhiều thợ Việt NamSố nhịp sập năm 1946: các nguồn ghi 2 hoặc 3 nhịp, đều ở nửa bờ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 16,
+            "y": 14,
+            "w": 866,
+            "h": 249
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-1",
+          "parent_id": null,
+          "text_excerpt": "212/2023: HỒ SƠ 2 LẦN ĐẠI TU HỒI HƯƠNGdài 10 m2023Bà Trương Thị Thanh HươngNgười đấu giá hồi hương hồ sơ 10 m về HuếĐấu giá mua trọn hồ sơ 2 lần đại tu tặng VICAS HuếVICAS Huế",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 16,
+            "y": 318,
+            "w": 866,
+            "h": 312
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "b-s05-huong",
+          "parent_id": null,
+          "text_excerpt": "2023Bà Trương Thị Thanh HươngNgười đấu giá hồi hương hồ sơ 10 m về HuếĐấu giá mua trọn hồ sơ 2 lần đại tu tặng VICAS Huế",
+          "text_overflow": false,
+          "citation": {
+            "entity_id": "truong_thi_thanh_huong",
+            "full_name": "Bà Trương Thị Thanh Hương",
+            "role_subtitle": "Người đấu giá hồi hương hồ sơ 10 m về Huế",
+            "avatar_type": "role_icon",
+            "avatar_license": "Series Original 2D Role Icon",
+            "avatar_source": "",
+            "has_avatar": true
+          },
+          "bbox": {
+            "x": 32,
+            "y": 479,
+            "w": 650,
+            "h": 139
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "VICAS Huế",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 694,
+            "y": 525,
+            "w": 174,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "36–9/2026: trở về NHŨ BẠC",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 258,
+            "y": 630,
+            "w": 403,
+            "h": 54
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "GHI XÁM",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 299,
+            "y": 808,
+            "w": 150,
+            "h": 54
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "NHŨ BẠC",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 699,
+            "y": 809,
+            "w": 154,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "b-s05-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 752,
+            "y": 1089,
+            "w": 210,
+            "h": 191
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-8",
+          "parent_id": null,
+          "text_excerpt": "Sáng rỡ lại rồi nghen!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 548,
+            "y": 1030,
+            "w": 188,
+            "h": 85
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e1s5-46",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        },
+        {
+          "id": "e1s5-grey",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        },
+        {
+          "id": "e1s5-silver",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    },
+    {
+      "id": "bonus-s06-chot",
+      "label": "Chốt & mồi Tập 2",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 604
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e1s6-cloud-0",
+          "bbox": {
+            "x": 18,
+            "y": 215,
+            "w": 162,
+            "h": 63
+          }
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e1s6-cloud-1",
+          "bbox": {
+            "x": 740,
+            "y": 220,
+            "w": 167,
+            "h": 65
+          }
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 506,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 604,
+            "w": 1140,
+            "h": 676
+          },
+          "river_y": 604
+        },
+        {
+          "layer_type": "bridge_system",
+          "id": "e1s6-bridge-system",
+          "bridge_type": "truong_tien",
+          "perspective": "side",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 604,
+          "bbox": {
+            "x": 0,
+            "y": 439,
+            "w": 984,
+            "h": 383
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-6",
+          "parent_id": null,
+          "text_excerpt": "KHAI SINHSchneider & Letellier1897–1900",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 14,
+            "y": 20,
+            "w": 336,
+            "h": 170
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": null,
+          "text_excerpt": "KHAI SINH",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 25,
+            "w": 181,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-8",
+          "parent_id": null,
+          "text_excerpt": "NÂNG CẤPSAEE (hậu duệ Eiffel)1937–1939 · 1953–1954",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 546,
+            "y": 20,
+            "w": 338,
+            "h": 159
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-9",
+          "parent_id": null,
+          "text_excerpt": "NÂNG CẤP",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 571,
+            "y": 22,
+            "w": 177,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-10",
+          "parent_id": null,
+          "text_excerpt": "",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 386,
+            "y": 28,
+            "w": 122,
+            "h": 134
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-11",
+          "parent_id": null,
+          "text_excerpt": "THỢ HUẾ đổ mồ hôi dựng lại",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 286,
+            "y": 224,
+            "w": 415,
+            "h": 60
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-12",
+          "parent_id": null,
+          "text_excerpt": "TẬP 2 · SẮP RA3 lần gãy sập & vụ biển “TRÀNG TIỀN”TRƯỜNG TIỀNhayTRÀNG TIỀNbiển gắn từ 1995, tới 2026 vẫn chưa gỡ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 739,
+            "w": 547,
+            "h": 206
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-13",
+          "parent_id": null,
+          "text_excerpt": "TẬP 2 · SẮP RA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 746,
+            "w": 236,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-14",
+          "parent_id": null,
+          "text_excerpt": "Hẹn Tập 02 · Biển “Tràng Tiền”",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 992,
+            "w": 381,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "b-s06-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-16",
+          "parent_id": null,
+          "text_excerpt": "Bạn phe mô: Eiffel hay Schneider?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 492,
+            "y": 1020,
+            "w": 236,
+            "h": 113
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e1s6-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    }
+  ]
+}

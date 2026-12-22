@@ -1,0 +1,56 @@
+===== $ python scripts/studio.py render-stills --project _smoke_test
+$ D:\ProgramFiles\node.EXE scripts/render-stills.mjs --project _smoke_test  (cwd=video)
+Bundling...
+Rendering 2 still(s)...
+OK  smoke01-s01-layout -> F:\huecuatui\projects\_smoke_test\episodes\smoke01\scenes\scene_01.png (2.2s)
+OK  smoke01-s02-citation -> F:\huecuatui\projects\_smoke_test\episodes\smoke01\scenes\scene_02.png (2.6s)
+===== EXIT 0
+===== $ python scripts/studio.py qa-layout --project _smoke_test --ep smoke01
+$ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe F:\huecuatui\core\qa\layout_logic_qa.py --project _smoke_test --ep smoke01 --run-dom  (cwd=.)
+Inspected 2 scenes -> F:\huecuatui\projects\_smoke_test\audit\dom_geometry_smoke01.json
+PASS  smoke01-s01-layout      span_w=1.0  span_h=188px  anchor=['ground']  cites=0  overlaps=0  dead=47.54%
+PASS  smoke01-s02-citation    span_w=None  span_h=Nonepx  anchor=[]  cites=1  overlaps=0  dead=35.65%
+
+ALL PASS (2/2 scenes, 0 critical violations).
+===== EXIT 0
+===== $ python scripts/studio.py render --project _smoke_test --ep smoke01
+$ D:\ProgramFiles\node.EXE scripts/render-videos.mjs --project _smoke_test --ep smoke01 --profile youtube_16x9  (cwd=video)
+Bundling video compositions...
+Rendering 1 video(s)...
+  smoke01 (SMOKE-Demo): 15%  smoke01 (SMOKE-Demo): 40%  smoke01 (SMOKE-Demo): 65%  smoke01 (SMOKE-Demo): 90%OK  smoke01 (SMOKE-Demo, 150f) -> F:\huecuatui\projects\_smoke_test\episodes\smoke01\out\smoke01_final_candidate.mp4 [2.09 MB, 11.0s]
+===== EXIT 0
+===== $ python scripts/studio.py qa-video --project _smoke_test --ep smoke01
+$ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe F:\huecuatui\core\qa\video_qa_probe.py F:\huecuatui\projects\_smoke_test\episodes\smoke01\out\smoke01_final_candidate.mp4 --project _smoke_test --profile youtube_16x9 --beats F:\huecuatui\projects\_smoke_test\episodes\smoke01\beats.json --cues F:\huecuatui\projects\_smoke_test\episodes\smoke01\out\smoke01_cues_resolved.json  (cwd=.)
+Probed smoke01_final_candidate.mp4: 1920x1080 h264 30.0fps (avg 30.0) 5.01s 2.09MB
+Audio: aac 2ch 48000Hz 189.4kbps LUFS=-14.2 TP=-5.3 dBTP
+Black=0 Freeze=0 Silence=0 Extracted=8 frames
+Metrics -> F:\huecuatui\projects\_smoke_test\audit\video_qa\smoke01_final_candidate\qa_metrics.json
+===== EXIT 0
+===== $ python scripts/studio.py render --project _smoke_test --ep smoke01 --profile square_1x1
+$ D:\ProgramFiles\node.EXE scripts/render-videos.mjs --project _smoke_test --ep smoke01 --profile square_1x1  (cwd=video)
+Bundling video compositions...
+Rendering 1 video(s)...
+  smoke01 (SMOKE-Demo-square-1x1): 15%  smoke01 (SMOKE-Demo-square-1x1): 40%  smoke01 (SMOKE-Demo-square-1x1): 65%  smoke01 (SMOKE-Demo-square-1x1): 90%OK  smoke01 (SMOKE-Demo-square-1x1, 150f) -> F:\huecuatui\projects\_smoke_test\episodes\smoke01\out\smoke01_final_candidate_square_1x1.mp4 [1.81 MB, 9.3s]
+===== EXIT 0
+===== $ python scripts/studio.py qa-video --project _smoke_test --ep smoke01 --profile square_1x1
+$ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe F:\huecuatui\core\qa\video_qa_probe.py F:\huecuatui\projects\_smoke_test\episodes\smoke01\out\smoke01_final_candidate_square_1x1.mp4 --project _smoke_test --profile square_1x1 --beats F:\huecuatui\projects\_smoke_test\episodes\smoke01\beats.json --cues F:\huecuatui\projects\_smoke_test\episodes\smoke01\out\smoke01_cues_resolved.json  (cwd=.)
+Probed smoke01_final_candidate_square_1x1.mp4: 1080x1080 h264 30.0fps (avg 30.0) 5.01s 1.81MB
+Audio: aac 2ch 48000Hz 189.4kbps LUFS=-14.2 TP=-5.3 dBTP
+Black=0 Freeze=0 Silence=0 Extracted=8 frames
+Metrics -> F:\huecuatui\projects\_smoke_test\audit\video_qa\smoke01_final_candidate_square_1x1\qa_metrics.json
+===== EXIT 0
+===== $ python scripts/studio.py render --project _smoke_test --ep smoke01 --profile tiktok_9x16
+$ D:\ProgramFiles\node.EXE scripts/render-videos.mjs --project _smoke_test --ep smoke01 --profile tiktok_9x16  (cwd=video)
+Bundling video compositions...
+Rendering 1 video(s)...
+  smoke01 (SMOKE-Demo-tiktok-9x16): 15%  smoke01 (SMOKE-Demo-tiktok-9x16): 40%  smoke01 (SMOKE-Demo-tiktok-9x16): 66%  smoke01 (SMOKE-Demo-tiktok-9x16): 94%OK  smoke01 (SMOKE-Demo-tiktok-9x16, 150f) -> F:\huecuatui\projects\_smoke_test\episodes\smoke01\out\smoke01_final_candidate_tiktok_9x16.mp4 [2.12 MB, 9.5s]
+===== EXIT 0
+===== $ python scripts/studio.py qa-video --project _smoke_test --ep smoke01 --profile tiktok_9x16
+$ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe F:\huecuatui\core\qa\video_qa_probe.py F:\huecuatui\projects\_smoke_test\episodes\smoke01\out\smoke01_final_candidate_tiktok_9x16.mp4 --project _smoke_test --profile tiktok_9x16 --beats F:\huecuatui\projects\_smoke_test\episodes\smoke01\beats.json --cues F:\huecuatui\projects\_smoke_test\episodes\smoke01\out\smoke01_cues_resolved.json  (cwd=.)
+Probed smoke01_final_candidate_tiktok_9x16.mp4: 1080x1920 h264 30.0fps (avg 30.0) 5.01s 2.12MB
+Audio: aac 2ch 48000Hz 189.4kbps LUFS=-14.2 TP=-5.3 dBTP
+Black=0 Freeze=0 Silence=0 Extracted=8 frames
+  [CRITICAL] duration_out_of_range: Duration 5.01s outside [40.0, 70.0]s
+  [CRITICAL] loudness_out_of_target: LUFS -14.20 outside -16.0±1.0
+Metrics -> F:\huecuatui\projects\_smoke_test\audit\video_qa\smoke01_final_candidate_tiktok_9x16\qa_metrics.json
+===== EXIT 0

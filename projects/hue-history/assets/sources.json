@@ -1,0 +1,186 @@
+{
+  "assets": [
+    {
+      "id": "cau_mong_saigon",
+      "kind": "archival_photo",
+      "source": "wikimedia_commons",
+      "file_title": "File:Cầu Mống, Sài Gòn.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_M%E1%BB%91ng,_S%C3%A0i_G%C3%B2n.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/C%E1%BA%A7u_M%E1%BB%91ng%2C_S%C3%A0i_G%C3%B2n.jpg/1920px-C%E1%BA%A7u_M%E1%BB%91ng%2C_S%C3%A0i_G%C3%B2n.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "local_path": "assets/public/assets/archive/cau_mong_saigon.jpg",
+      "author": "dunhonvn",
+      "year": "2012",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "attribution_text": "dunhonvn · CC BY-SA 2.0 · Wikimedia Commons",
+      "description": "Cầu Mống bắc qua kênh Bến Nghé, TP. HCM",
+      "width": 4974,
+      "height": 1115,
+      "used_in_scene": [
+        "bonus-s03-eiffel-rot-thau"
+      ]
+    },
+    {
+      "id": "eiffel_tower_1888_construction",
+      "kind": "archival_photo",
+      "source": "wikimedia_commons",
+      "file_title": "File:Louis-Emile Durandelle, The Eiffel Tower - State of the Construction, 1888.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Louis-Emile_Durandelle,_The_Eiffel_Tower_-_State_of_the_Construction,_1888.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Louis-Emile_Durandelle%2C_The_Eiffel_Tower_-_State_of_the_Construction%2C_1888.jpg/1920px-Louis-Emile_Durandelle%2C_The_Eiffel_Tower_-_State_of_the_Construction%2C_1888.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "local_path": "assets/public/assets/archive/eiffel_tower_1888_construction.jpg",
+      "author": "Louis-Emile Durandelle",
+      "year": "1888",
+      "license": "Public domain",
+      "license_url": "",
+      "attribution_text": "Louis-Emile Durandelle · Public domain · Wikimedia Commons",
+      "description": "The Centennial Exposition of 1889 was organized by the French government to commemorate the French Revolution. Bridge engineer Gustave Eiffel's 984-foot (300-meter) tower of open-lattice wrought iron was selected in a competition to erect a memorial at the exposition. Twice as high as the dome of St",
+      "width": 3277,
+      "height": 4169,
+      "used_in_scene": []
+    },
+    {
+      "id": "pont_alexandre_iii_1900",
+      "kind": "archival_photo",
+      "source": "wikimedia_commons",
+      "file_title": "File:Expo 1900-pont Alexandre III-3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Expo_1900-pont_Alexandre_III-3.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Expo_1900-pont_Alexandre_III-3.jpg/1920px-Expo_1900-pont_Alexandre_III-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "local_path": "assets/public/assets/archive/pont_alexandre_iii_1900.jpg",
+      "author": "auteur inconnu",
+      "year": "1900",
+      "license": "Public domain",
+      "license_url": "",
+      "attribution_text": "auteur inconnu · Public domain · Wikimedia Commons",
+      "description": "Une des illustrations du Catalogue remboursable de l'Expo 1900",
+      "width": 2836,
+      "height": 2096,
+      "used_in_scene": [
+        "bonus-s02-schneider-letellier"
+      ]
+    },
+    {
+      "id": "thien_mu_phuoc_duyen_2012",
+      "kind": "archival_photo",
+      "source": "wikimedia_commons",
+      "file_title": "File:Phước Duyên tower, Thiên Mụ Pagoda, Hue, Vietnam (7073485279).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ph%C6%B0%E1%BB%9Bc_Duy%C3%AAn_tower,_Thi%C3%AAn_M%E1%BB%A5_Pagoda,_Hue,_Vietnam_(7073485279).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Ph%C6%B0%E1%BB%9Bc_Duy%C3%AAn_tower%2C_Thi%C3%AAn_M%E1%BB%A5_Pagoda%2C_Hue%2C_Vietnam_%287073485279%29.jpg/1920px-Ph%C6%B0%E1%BB%9Bc_Duy%C3%AAn_tower%2C_Thi%C3%AAn_M%E1%BB%A5_Pagoda%2C_Hue%2C_Vietnam_%287073485279%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "local_path": "assets/public/assets/archive/thien_mu_phuoc_duyen_2012.jpg",
+      "author": "David McKelvey from Brisbane, Australia",
+      "year": "2012",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "attribution_text": "David McKelvey from Brisbane, Australia · CC BY 2.0 · Wikimedia Commons",
+      "description": "<a href=\"http://en.wikipedia.org/wiki/Thiên_Mụ_Pagoda\" rel=\"nofollow\">Thiên Mụ Pagoda</a>  is a historic temple in the city of Huế in Vietnam. Its pagoda has seven storeys and is the tallest in Vietnam. The temple is often the subject of folk rhymes and ca dao about Huế, such is its iconic status an",
+      "width": 3216,
+      "height": 1808,
+      "used_in_scene": [
+        "ep10-s02-tu-nhan"
+      ]
+    },
+    {
+      "id": "truong_tien_2019_panorama",
+      "kind": "archival_photo",
+      "source": "wikimedia_commons",
+      "file_title": "File:Truong Tien bridge (I).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Truong_Tien_bridge_(I).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Truong_Tien_bridge_%28I%29.jpg/1920px-Truong_Tien_bridge_%28I%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "local_path": "assets/public/assets/archive/truong_tien_2019_panorama.jpg",
+      "author": "This Photo was taken by Supanut Arunoprayote.\n\nFeel free to use any of my images, but please mention me as the author and may send me a message.  (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่",
+      "year": "2019",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "attribution_text": "This Photo was taken by Supanut Arunoprayote.\n\nFeel free to use any of my images, but please mention me as the author and may send me a message.  (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่ · CC BY 4.0 · Wikimedia Commons",
+      "description": "The panoramic view of Truong Tien bridge crossing Perfume River in Hué, Vietnam.",
+      "width": 7339,
+      "height": 2760,
+      "used_in_scene": []
+    },
+    {
+      "id": "truong_tien_2024_grey",
+      "kind": "archival_photo",
+      "source": "wikimedia_commons",
+      "file_title": "File:2024-07 Cầu Trường Tiền - Truong Tien Bridge - Huế - img 07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-07_C%E1%BA%A7u_Tr%C6%B0%E1%BB%9Dng_Ti%E1%BB%81n_-_Truong_Tien_Bridge_-_Hu%E1%BA%BF_-_img_07.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/2024-07_C%E1%BA%A7u_Tr%C6%B0%E1%BB%9Dng_Ti%E1%BB%81n_-_Truong_Tien_Bridge_-_Hu%E1%BA%BF_-_img_07.jpg/1920px-2024-07_C%E1%BA%A7u_Tr%C6%B0%E1%BB%9Dng_Ti%E1%BB%81n_-_Truong_Tien_Bridge_-_Hu%E1%BA%BF_-_img_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "local_path": "assets/public/assets/archive/truong_tien_2024_grey.jpg",
+      "author": "Chainwit.",
+      "year": "2024",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "attribution_text": "Chainwit. · CC BY 4.0 · Wikimedia Commons",
+      "description": "Trường Tiền Bridge, Huế",
+      "width": 4032,
+      "height": 3024,
+      "used_in_scene": [
+        "bonus-s05-tai-thiet-2026"
+      ]
+    },
+    {
+      "id": "portrait_gustave_eiffel",
+      "kind": "archival_portrait",
+      "source": "wikimedia_commons",
+      "file_title": "File:Gustave Eiffel 1888 Nadar2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gustave_Eiffel_1888_Nadar2.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Gustave_Eiffel_1888_Nadar2.jpg/500px-Gustave_Eiffel_1888_Nadar2.jpg",
+      "local_path": "assets/public/assets/portraits/gustave_eiffel.jpg",
+      "author": "Nadar (Félix Tournachon)",
+      "year": "1888",
+      "license": "Public domain",
+      "license_url": "",
+      "attribution_text": "Nadar (1888) · Public domain · Wikimedia Commons",
+      "description": "Portrait of Gustave Eiffel by Nadar, 1888 (cropped & sepia-toned for 2D comic badge)",
+      "width": 256,
+      "height": 256,
+      "used_in_scene": [
+        "bonus-s03-eiffel-rot-thau"
+      ]
+    },
+    {
+      "id": "portrait_thanh_thai",
+      "kind": "archival_portrait",
+      "source": "wikimedia_commons",
+      "file_title": "File:Emperor Thanh Thai.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Emperor_Thanh_Thai.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Annam_-_Hu%C3%A9_-_Empereur_d%27Annam_en_Costume_de_Ville.jpg/500px-Annam_-_Hu%C3%A9_-_Empereur_d%27Annam_en_Costume_de_Ville.jpg",
+      "local_path": "assets/public/assets/portraits/thanh_thai.jpg",
+      "author": "Bưu ảnh thuộc địa Pháp đầu TK XX",
+      "year": "ca. 1900",
+      "license": "Public domain",
+      "license_url": "",
+      "attribution_text": "Annam – Huế · Public domain · Wikimedia Commons",
+      "description": "Portrait of Emperor Thanh Thai (cropped & sepia-toned for 2D comic badge)",
+      "width": 256,
+      "height": 256,
+      "used_in_scene": []
+    },
+    {
+      "id": "portrait_paul_doumer",
+      "kind": "archival_portrait",
+      "source": "wikimedia_commons",
+      "file_title": "File:Paul Doumer portrait.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Paul_Doumer_portrait.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Paul_Doumer_portrait.jpg/500px-Paul_Doumer_portrait.jpg",
+      "local_path": "assets/public/assets/portraits/paul_doumer.jpg",
+      "author": "Anonymous",
+      "year": "ca. 1900",
+      "license": "Public domain",
+      "license_url": "",
+      "attribution_text": "Anonymous · Public domain · Wikimedia Commons",
+      "description": "Portrait of Paul Doumer (cropped & sepia-toned for 2D comic badge)",
+      "width": 256,
+      "height": 256,
+      "used_in_scene": [
+        "bonus-s01-dau-thau-1897"
+      ]
+    }
+  ],
+  "generated_by": "fetch_archive_assets.py",
+  "rejected": [
+    {
+      "file_title": "File:Chùa Thiên Mụ - Huế (2024) - img 06.jpg",
+      "reason": "Kiểm tra bằng mắt: ảnh là mặt sông Hương nhìn từ bờ, không thấy chùa/tháp → không dùng cho cảnh chùa Thiên Mụ",
+      "checked": "2026-12-17"
+    }
+  ]
+}

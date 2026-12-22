@@ -1,0 +1,61 @@
+{
+  "updated_at": "2026-12-18T06:41:28.395Z",
+  "scenes": {
+    "ep03-cover": {
+      "ep": "ep03",
+      "scene": "cover",
+      "file": "episodes/ep03/scenes/cover.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:38:35.583Z"
+    },
+    "ep03-s01-hook": {
+      "ep": "ep03",
+      "scene": "s01-hook",
+      "file": "episodes/ep03/scenes/scene_01.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:38:37.726Z"
+    },
+    "ep03-s02-thiet-ke-1900": {
+      "ep": "ep03",
+      "scene": "s02-thiet-ke-1900",
+      "file": "episodes/ep03/scenes/scene_02.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:38:39.619Z"
+    },
+    "ep03-s03-dua-ra-ngoai": {
+      "ep": "ep03",
+      "scene": "s03-dua-ra-ngoai",
+      "file": "episodes/ep03/scenes/scene_03.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:38:41.642Z"
+    },
+    "ep03-s04-long-xe": {
+      "ep": "ep03",
+      "scene": "s04-long-xe",
+      "file": "episodes/ep03/scenes/scene_04.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:38:43.646Z"
+    },
+    "ep03-s05-bao-lon": {
+      "ep": "ep03",
+      "scene": "s05-bao-lon",
+      "file": "episodes/ep03/scenes/scene_05.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:38:45.543Z"
+    },
+    "ep03-s06-tap-sau": {
+      "ep": "ep03",
+      "scene": "s06-tap-sau",
+      "file": "episodes/ep03/scenes/scene_06.png",
+      "status": "done",
+      "error": null,
+      "rendered_at": "2026-12-18T06:41:28.395Z"
+    }
+  }
+}

@@ -1,0 +1,292 @@
+[
+ {
+  "key": "s1_years",
+  "scene": "ep08-s01-hook",
+  "phrase": "Hai năm liền",
+  "what": "Chip năm 2025 (cầu sông) + 2026 (cầu biển)",
+  "t": 0.28,
+  "frame": 8,
+  "cue": "Hai năm liền, Huế có thêm hai",
+  "t_rel": 0.28
+ },
+ {
+  "key": "s1_long",
+  "scene": "ep08-s01-hook",
+  "phrase": "hàng lọng vàng",
+  "what": "Lọng trên cầu sáng vàng + tag LỌNG VÀNG",
+  "t": 3.22,
+  "frame": 97,
+  "cue": "cây có cả hàng lọng vàng trên sông Hương, một",
+  "t_rel": 3.22
+ },
+ {
+  "key": "s1_song",
+  "scene": "ep08-s01-hook",
+  "phrase": "sông Hương",
+  "what": "Tag SÔNG HƯƠNG chỉ mặt nước",
+  "t": 3.96,
+  "frame": 119,
+  "cue": "lọng vàng trên sông Hương, một cây vắt ngang",
+  "t_rel": 3.96
+ },
+ {
+  "key": "s1_sea",
+  "scene": "ep08-s01-hook",
+  "phrase": "vắt ngang cửa biển",
+  "what": "Khung chèn cầu vượt biển + tag CỬA BIỂN",
+  "t": 4.89,
+  "frame": 147,
+  "cue": "Hương, một cây vắt ngang cửa biển. Bạn biết tên hai",
+  "t_rel": 4.89
+ },
+ {
+  "key": "s1_ask",
+  "scene": "ep08-s01-hook",
+  "phrase": "Bạn biết tên",
+  "what": "2 biển tên CẦU ??? rơi xuống + linh vật nhún vai",
+  "t": 6.41,
+  "frame": 192,
+  "cue": "ngang cửa biển. Bạn biết tên hai cây cầu này",
+  "t_rel": 6.41
+ },
+ {
+  "key": "s1_q",
+  "scene": "ep08-s01-hook",
+  "phrase": "chưa",
+  "what": "Mộc TÊN CHI? đập xuống",
+  "t": 7.69,
+  "frame": 231,
+  "cue": "cây cầu này chưa?",
+  "t_rel": 7.69
+ },
+ {
+  "key": "s2_first",
+  "scene": "ep08-s02-nguyen-hoang",
+  "phrase": "Cây thứ nhất",
+  "what": "Linh vật chỉ tay vào cầu",
+  "t": 9.0,
+  "frame": 270,
+  "cue": "Cây thứ nhất là cầu Nguyễn Hoàng,",
+  "t_rel": 0.21
+ },
+ {
+  "key": "s2_name",
+  "scene": "ep08-s02-nguyen-hoang",
+  "phrase": "cầu Nguyễn Hoàng",
+  "what": "Biển tên CẦU NGUYỄN HOÀNG + mũi tên",
+  "t": 9.68,
+  "frame": 290,
+  "cue": "thứ nhất là cầu Nguyễn Hoàng, thông xe ngày hai",
+  "t_rel": 0.89
+ },
+ {
+  "key": "s2_open",
+  "scene": "ep08-s02-nguyen-hoang",
+  "phrase": "thông xe",
+  "what": "Thẻ THÔNG XE 26/3/2025",
+  "t": 10.46,
+  "frame": 314,
+  "cue": "cầu Nguyễn Hoàng, thông xe ngày hai mươi sáu",
+  "t_rel": 1.67
+ },
+ {
+  "key": "s2_len",
+  "scene": "ep08-s02-nguyen-hoang",
+  "phrase": "dài khoảng",
+  "what": "Thước đo kéo dọc cầu (wipe)",
+  "t": 14.07,
+  "frame": 422,
+  "cue": "năm 2025. Cầu dài khoảng ba trăm tám mươi",
+  "t_rel": 5.28
+ },
+ {
+  "key": "s2_380",
+  "scene": "ep08-s02-nguyen-hoang",
+  "phrase": "ba trăm tám mươi mét",
+  "what": "Nhãn ~380 m bật lên",
+  "t": 14.56,
+  "frame": 437,
+  "cue": "Cầu dài khoảng ba trăm tám mươi mét.",
+  "t_rel": 5.77
+ },
+ {
+  "key": "s3_w",
+  "scene": "ep08-s03-mat-cau",
+  "phrase": "rộng tới",
+  "what": "Thước đo bề rộng mặt cắt (wipe) + linh vật kính lúp",
+  "t": 16.88,
+  "frame": 506,
+  "cue": "Mặt cầu rộng tới bốn mươi ba mét,",
+  "t_rel": 0.65
+ },
+ {
+  "key": "s3_43",
+  "scene": "ep08-s03-mat-cau",
+  "phrase": "bốn mươi ba mét",
+  "what": "Nhãn 43 m",
+  "t": 17.26,
+  "frame": 518,
+  "cue": "cầu rộng tới bốn mươi ba mét, đủ chỗ cho sáu",
+  "t_rel": 1.04
+ },
+ {
+  "key": "s3_lanes",
+  "scene": "ep08-s03-mat-cau",
+  "phrase": "sáu làn xe",
+  "what": "Số làn 1→6 bật lần lượt",
+  "t": 18.57,
+  "frame": 557,
+  "cue": "đủ chỗ cho sáu làn xe chạy song song.",
+  "t_rel": 2.34
+ },
+ {
+  "key": "s3_card",
+  "scene": "ep08-s03-mat-cau",
+  "phrase": "chạy song song",
+  "what": "Thẻ = 6 LÀN XE",
+  "t": 19.11,
+  "frame": 573,
+  "cue": "sáu làn xe chạy song song.",
+  "t_rel": 2.88
+ },
+ {
+  "key": "s4_look",
+  "scene": "ep08-s04-64-long",
+  "phrase": "Nhìn dọc thân cầu",
+  "what": "Kính lúp phóng to 1 cây lọng + linh vật",
+  "t": 20.76,
+  "frame": 623,
+  "cue": "Nhìn dọc thân cầu sẽ thấy hàng lọng",
+  "t_rel": 0.21
+ },
+ {
+  "key": "s4_long",
+  "scene": "ep08-s04-64-long",
+  "phrase": "hàng lọng vàng",
+  "what": "Hàng lọng sáng lần lượt dọc cầu + tag LỌNG VÀNG",
+  "t": 21.81,
+  "frame": 654,
+  "cue": "cầu sẽ thấy hàng lọng vàng, tổng cộng sáu mươi",
+  "t_rel": 1.26
+ },
+ {
+  "key": "s4_64",
+  "scene": "ep08-s04-64-long",
+  "phrase": "sáu mươi tư cây",
+  "what": "HERO: 64 LỌNG đập xuống",
+  "t": 22.97,
+  "frame": 689,
+  "cue": "vàng, tổng cộng sáu mươi tư cây. Lần sau đi qua,",
+  "t_rel": 2.42
+ },
+ {
+  "key": "s4_count",
+  "scene": "ep08-s04-64-long",
+  "phrase": "đếm lại",
+  "what": "Tag ĐẾM THỬ NHA! + vạch đếm",
+  "t": 25.73,
+  "frame": 772,
+  "cue": "qua, bạn thử đếm lại xem có đủ không",
+  "t_rel": 5.18
+ },
+ {
+  "key": "s5_name",
+  "scene": "ep08-s05-thuan-an",
+  "phrase": "cầu vượt cửa biển Thuận An",
+  "what": "Biển tên CẦU VƯỢT CỬA BIỂN THUẬN AN + linh vật chỉ",
+  "t": 28.63,
+  "frame": 859,
+  "cue": "thứ hai là cầu vượt cửa biển Thuận An, thông xe kỹ thuật",
+  "t_rel": 0.84
+ },
+ {
+  "key": "s5_open",
+  "scene": "ep08-s05-thuan-an",
+  "phrase": "thông xe kỹ thuật",
+  "what": "Mộc THÔNG XE KỸ THUẬT · 30/4/2026",
+  "t": 29.91,
+  "frame": 897,
+  "cue": "biển Thuận An, thông xe kỹ thuật ngày ba mươi tháng",
+  "t_rel": 2.12
+ },
+ {
+  "key": "s5_len",
+  "scene": "ep08-s05-thuan-an",
+  "phrase": "dài khoảng",
+  "what": "Thước đo kéo dọc cầu (wipe)",
+  "t": 33.65,
+  "frame": 1010,
+  "cue": "năm 2026. Cầu dài khoảng hai phẩy ba sáu",
+  "t_rel": 5.86
+ },
+ {
+  "key": "s5_236",
+  "scene": "ep08-s05-thuan-an",
+  "phrase": "hai phẩy ba sáu cây số",
+  "what": "Nhãn ~2,36 km",
+  "t": 34.08,
+  "frame": 1022,
+  "cue": "Cầu dài khoảng hai phẩy ba sáu cây số.",
+  "t_rel": 6.29
+ },
+ {
+  "key": "s6_lanes",
+  "scene": "ep08-s06-tap-sau",
+  "phrase": "bốn làn xe",
+  "what": "Mặt cắt 4 làn + số 1→4 + thẻ 4 LÀN XE",
+  "t": 36.68,
+  "frame": 1100,
+  "cue": "Cầu có bốn làn xe, nối hai bờ cửa",
+  "t_rel": 0.55
+ },
+ {
+  "key": "s6_join",
+  "scene": "ep08-s06-tap-sau",
+  "phrase": "nối hai bờ",
+  "what": "Mũi tên 2 chiều nối 2 bờ cát",
+  "t": 37.5,
+  "frame": 1125,
+  "cue": "bốn làn xe, nối hai bờ cửa biển. Tập sau,",
+  "t_rel": 1.38
+ },
+ {
+  "key": "s6_next",
+  "scene": "ep08-s06-tap-sau",
+  "phrase": "Tập sau",
+  "what": "Thẻ TẬP SAU + linh vật chỉ",
+  "t": 39.29,
+  "frame": 1179,
+  "cue": "bờ cửa biển. Tập sau, mình về chùa Thiên",
+  "t_rel": 3.16
+ },
+ {
+  "key": "s6_tm",
+  "scene": "ep08-s06-tap-sau",
+  "phrase": "chùa Thiên Mụ",
+  "what": "Tháp chùa Thiên Mụ bật lên",
+  "t": 40.25,
+  "frame": 1208,
+  "cue": "sau, mình về chùa Thiên Mụ: chùa có trước năm",
+  "t_rel": 4.12
+ },
+ {
+  "key": "s6_1601",
+  "scene": "ep08-s06-tap-sau",
+  "phrase": "trước năm 1601",
+  "what": "Dòng CÓ TRƯỚC 1601?",
+  "t": 41.38,
+  "frame": 1241,
+  "cue": "Mụ: chùa có trước năm 1601, thế sao lại gọi",
+  "t_rel": 5.26
+ },
+ {
+  "key": "s6_linh",
+  "scene": "ep08-s06-tap-sau",
+  "phrase": "Linh Mụ",
+  "what": "Biển LINH MỤ?",
+  "t": 43.65,
+  "frame": 1310,
+  "cue": "lại gọi là Linh Mụ?",
+  "t_rel": 7.52
+ }
+]

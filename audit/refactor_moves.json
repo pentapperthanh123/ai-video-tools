@@ -1,0 +1,105 @@
+{
+  "batches": [
+    {
+      "at": "2026-12-18T21:53:20",
+      "moves": [
+        {
+          "from": "video/src/episodes",
+          "to": "projects/hue-history/src/episodes"
+        },
+        {
+          "from": "video/src/shared",
+          "to": "projects/hue-history/src/shared"
+        },
+        {
+          "from": "video/src/legacy",
+          "to": "projects/hue-history/src/legacy"
+        },
+        {
+          "from": "video/src/compositions",
+          "to": "projects/hue-history/src/_replaced_by_core/compositions"
+        },
+        {
+          "from": "video/public",
+          "to": "projects/hue-history/assets/public"
+        },
+        {
+          "from": "shared/audio",
+          "to": "projects/hue-history/assets/audio/library"
+        },
+        {
+          "from": "shared/mascot",
+          "to": "projects/hue-history/assets/mascot"
+        },
+        {
+          "from": "shared/data/entities.json",
+          "to": "projects/hue-history/data/entities.json"
+        },
+        {
+          "from": "assets/audio/sources_audio.json",
+          "to": "projects/hue-history/assets/audio/sources_audio.json"
+        },
+        {
+          "from": "assets/audio/ai_sfx_prompts.json",
+          "to": "projects/hue-history/assets/audio/ai_sfx_prompts.json"
+        },
+        {
+          "from": "assets/audio/cc0_manifest.json",
+          "to": "projects/hue-history/assets/audio/cc0_manifest.json"
+        },
+        {
+          "from": "assets/audio/cache",
+          "to": "projects/hue-history/assets/audio/cache"
+        },
+        {
+          "from": "episodes",
+          "to": "projects/hue-history/episodes"
+        },
+        {
+          "from": "dist_final",
+          "to": "projects/hue-history/dist_final"
+        },
+        {
+          "from": "projects/hue-history/assets/audio/library/intro_outro_cues.json",
+          "to": "projects/hue-history/assets/audio/intro_outro_cues.json"
+        },
+        {
+          "from": "projects/hue-history/assets/public/assets/sources.json",
+          "to": "projects/hue-history/assets/sources.json"
+        },
+        {
+          "from": "projects/hue-history/src/shared/data/entities.json",
+          "to": "projects/hue-history/src/_replaced_by_core/entities.video-src-copy.json"
+        }
+      ],
+      "json_rewrites": [
+        [
+          "shared/audio/intro_outro_cues.json",
+          "assets/audio/intro_outro_cues.json"
+        ],
+        [
+          "shared/audio/",
+          "assets/audio/library/"
+        ],
+        [
+          "video/public/",
+          "assets/public/"
+        ],
+        [
+          "assets/audio/cc0/",
+          "assets/audio/cc0/"
+        ]
+      ]
+    },
+    {
+      "at": "2026-12-18T23:40:00",
+      "moves": [
+        {
+          "from": "projects/hue-history/src/episodes/bonus/asset_plan.json",
+          "to": "projects/hue-history/src/_replaced_by_core/bonus.asset_plan.long-duplicate.json"
+        }
+      ],
+      "note": "byte-identical duplicate of episodes/bonus_dau_thau_eiffel/asset_plan.long.json (old ep01-* ids)"
+    }
+  ]
+}

@@ -1,0 +1,1030 @@
+{
+  "ep": "ep12",
+  "scenes": [
+    {
+      "id": "ep12-cover",
+      "label": "Ảnh bìa",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "TIN ĐỒN DÂN GIANLÊN CHÙA LÀ CHIA TAY?Thực tế chùa từng tổ chức Lễ Hằng Thuận!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 21,
+            "y": 18,
+            "w": 435,
+            "h": 224
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "TIN ĐỒN DÂN GIAN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 43,
+            "y": 24,
+            "w": 289,
+            "h": 49
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "CHUÔNG 1815108 TIẾNG CHUÔNGNắm tay nhau mà nghe tiếng chuông",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 497,
+            "y": 19,
+            "w": 390,
+            "h": 229
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "CHUÔNG 1815",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 524,
+            "y": 22,
+            "w": 227,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e12c-st",
+          "parent_id": null,
+          "text_excerpt": "TIN ĐỒN THÔI!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 45,
+            "y": 240,
+            "w": 298,
+            "h": 94
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-5",
+          "parent_id": null,
+          "text_excerpt": "LỄ HẰNG THUẬN & CHUÔNG 1815Chùa chúc phúc đôi lứa · không có lời nguyền!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 23,
+            "y": 877,
+            "w": 393,
+            "h": 157
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "LỄ HẰNG THUẬN & CHUÔNG 1815",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 45,
+            "y": 879,
+            "w": 369,
+            "h": 78
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e12c-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e12c-bub",
+          "parent_id": null,
+          "text_excerpt": "Nghe 108 tiếng chuông 1815 nghen!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 426,
+            "y": 1026,
+            "w": 290,
+            "h": 120
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep12-s01-hook",
+      "label": "S1 · Đang yêu lên Thiên Mụ chia tay?",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "LỜI DỌA QUEN TAI KHI ĐI HUẾĐI HUẾ MÀ ĐANG YÊU...“Coi chừng lên chùa Thiên Mụ về chia tay!”",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 20,
+            "w": 484,
+            "h": 237
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "LỜI DỌA QUEN TAI KHI ĐI HUẾ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 22,
+            "w": 437,
+            "h": 49
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e12s1-q",
+          "parent_id": null,
+          "text_excerpt": "CÓ THẬT KHÔNG?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 553,
+            "y": 120,
+            "w": 339,
+            "h": 102
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "Lời đồn truyền miệng qua nhiều thế hệ du khách tới Huế",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 874,
+            "w": 695,
+            "h": 63
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Rứa lời nguyền chia tay có thật không?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 952,
+            "w": 474,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e12s1-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e12s1-bub",
+          "parent_id": null,
+          "text_excerpt": "Thực hư lời nguyền ni ra sao?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 442,
+            "y": 1028,
+            "w": 274,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep12-s02-tin-don",
+      "label": "S2 · NNC. Hồ Vĩnh: chỉ là tin đồn",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "e12s2-hv",
+          "parent_id": null,
+          "text_excerpt": "NHÀ NGHIÊN CỨUĐương đạiNNC. Hồ VĩnhNhà nghiên cứu văn hóa dân gian Huế",
+          "text_overflow": false,
+          "citation": {
+            "entity_id": "ho_vinh",
+            "full_name": "NNC. Hồ Vĩnh",
+            "role_subtitle": "Nhà nghiên cứu văn hóa dân gian Huế",
+            "avatar_type": "role_icon",
+            "avatar_license": "Series Original 2D Role Icon",
+            "avatar_source": "",
+            "has_avatar": true
+          },
+          "bbox": {
+            "x": 22,
+            "y": 20,
+            "w": 453,
+            "h": 185
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": "e12s2-hv",
+          "text_excerpt": "NHÀ NGHIÊN CỨU",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 41,
+            "y": 25,
+            "w": 247,
+            "h": 42
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "KẾT LUẬN TƯ LIỆUKHÔNG PHẢI SỰ THẬT!Chỉ là lời đồn dân gian truyền miệng rồi tưởng thiệt",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 506,
+            "y": 20,
+            "w": 453,
+            "h": 190
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "KẾT LUẬN TƯ LIỆU",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 531,
+            "y": 22,
+            "w": 284,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Truyền miệng dân gian bên bờ sông Hương",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 70,
+            "y": 322,
+            "w": 510,
+            "h": 57
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "Câu chuyện truyền tai bên đồi Hà Khê",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 70,
+            "y": 664,
+            "w": 462,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "“Nghe nói đôi lứa lên chùa dễ chia tay...”",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 70,
+            "y": 410,
+            "w": 497,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": null,
+          "text_excerpt": "Người này kể người kia...",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 757,
+            "w": 318,
+            "h": 54
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-8",
+          "parent_id": null,
+          "text_excerpt": "...nghe riết thành “lời nguyền”!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 828,
+            "w": 381,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e12s2-st",
+          "parent_id": null,
+          "text_excerpt": "TIN ĐỒN DÂN GIAN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 538,
+            "y": 536,
+            "w": 358,
+            "h": 108
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-10",
+          "parent_id": null,
+          "text_excerpt": "Không có sử sách nào ghi lại",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 898,
+            "w": 370,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-11",
+          "parent_id": null,
+          "text_excerpt": "Chỉ là tin đồn truyền miệng",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 967,
+            "w": 342,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-12",
+          "parent_id": null,
+          "text_excerpt": "XÁC MINH TƯ LIỆU HUẾKhông có ghi chép chính sử — chỉ là tin đồn truyền tai nhau qua nhiều đời!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 519,
+            "y": 756,
+            "w": 434,
+            "h": 131
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-13",
+          "parent_id": null,
+          "text_excerpt": "XÁC MINH TƯ LIỆU HUẾ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 542,
+            "y": 759,
+            "w": 348,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-14",
+          "parent_id": null,
+          "text_excerpt": "Không có trong sử liệu triều Nguyễn",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 520,
+            "y": 912,
+            "w": 439,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e12s2-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e12s2-bub",
+          "parent_id": null,
+          "text_excerpt": "Nghe riết hóa tin thiệt đó!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 442,
+            "y": 1028,
+            "w": 274,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep12-s03-hang-thuan",
+      "label": "S3 · Chùa từng tổ chức lễ hằng thuận",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "NGƯỢC ĐỜI CHƯA?CHÙA THIÊN MỤTừng tổ chức LỄ HẰNG THUẬNTức là lễ cưới trang nghiêm theo nghi thức nhà Phật!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 20,
+            "w": 444,
+            "h": 250
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "NGƯỢC ĐỜI CHƯA?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 25,
+            "w": 285,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "Ý NGHĨA CHÍNHCHÚC PHÚC ĐÔI LỨACầu chúc vợ chồng hòa thuận, gắn bó bền lâu",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 514,
+            "y": 20,
+            "w": 441,
+            "h": 186
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "Ý NGHĨA CHÍNH",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 539,
+            "y": 23,
+            "w": 247,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e12s3-st",
+          "parent_id": null,
+          "text_excerpt": "NGUYỀN SAO ĐƯỢC?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 314,
+            "y": 636,
+            "w": 333,
+            "h": 83
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "Chùa đi chúc phúc cho người ta, răng lại nguyền chia tay?!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 28,
+            "y": 943,
+            "w": 750,
+            "h": 64
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e12s3-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e12s3-bub",
+          "parent_id": null,
+          "text_excerpt": "Chùa chúc phúc chớ đâu nguyền!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 442,
+            "y": 1028,
+            "w": 274,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep12-s04-chuong-1815",
+      "label": "S4 · Điều đáng nhớ: chuông đúc 1815",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "NHỚ CHI Ở THIÊN MỤ?KHÔNG PHẢI LỜI NGUYỀN!Mà là thanh âm vang vọng bên đồi Hà Khê",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 20,
+            "w": 434,
+            "h": 224
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "NHỚ CHI Ở THIÊN MỤ?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 24,
+            "w": 331,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "CỔ VẬT ĐỜI GIA LONGCHUÔNG ĐÚC NĂM 1815Treo trên lầu chuông trước chùa Thiên Mụ!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 498,
+            "y": 20,
+            "w": 460,
+            "h": 243
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "CỔ VẬT ĐỜI GIA LONG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 523,
+            "y": 22,
+            "w": 328,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e12s4-st",
+          "parent_id": null,
+          "text_excerpt": "CHUÔNG ĐÚC 1815!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 38,
+            "y": 259,
+            "w": 358,
+            "h": 102
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "Mỗi buổi chiều vọng xuống sông Hương — không phải quả 1710 treo tĩnh!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 922,
+            "w": 903,
+            "h": 67
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e12s4-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e12s4-bub",
+          "parent_id": null,
+          "text_excerpt": "Quả chuông 1815 ni mới thỉnh!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 442,
+            "y": 1028,
+            "w": 274,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep12-s05-108-tieng",
+      "label": "S5 · 108 tiếng chuông & mở hồ sơ Eiffel",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "sky_bg",
+          "id": "sky_bg",
+          "bbox": {
+            "x": -4,
+            "y": 0,
+            "w": 1007,
+            "h": 1280
+          },
+          "horizon_y": 684
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e12s5-cloud-0",
+          "bbox": {
+            "x": 46,
+            "y": 392,
+            "w": 133,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e12s5-cloud-1",
+          "bbox": {
+            "x": 420,
+            "y": 368,
+            "w": 129,
+            "h": 50
+          }
+        },
+        {
+          "layer_type": "cloud",
+          "id": "e12s5-cloud-2",
+          "bbox": {
+            "x": 750,
+            "y": 375,
+            "w": 137,
+            "h": 53
+          }
+        },
+        {
+          "layer_type": "horizon",
+          "id": "horizon",
+          "bbox": {
+            "x": -4,
+            "y": 586,
+            "w": 1007,
+            "h": 115
+          },
+          "landmarks": [
+            "ngu_binh",
+            "ky_dai",
+            "pho_hue",
+            "treeline"
+          ],
+          "excluded_landmarks": [
+            "thien_mu"
+          ]
+        },
+        {
+          "layer_type": "river",
+          "id": "river",
+          "bbox": {
+            "x": -56,
+            "y": 684,
+            "w": 1140,
+            "h": 596
+          },
+          "river_y": 684
+        },
+        {
+          "layer_type": "bridge_system",
+          "id": "e12s5-bridge-system",
+          "bridge_type": "truong_tien",
+          "perspective": "side",
+          "left_abutment": 0,
+          "right_abutment_end": 984,
+          "stage_width": 984,
+          "horizon_y": 684,
+          "bbox": {
+            "x": 0,
+            "y": 519,
+            "w": 984,
+            "h": 383
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-7",
+          "parent_id": null,
+          "text_excerpt": "CHUÔNG 1815 · MỖI LẦN THỈNHĐỦ 108 TIẾNGThỉnh chậm rãi, từng tiếng mộtCứ nắm tay nhau mà nghe chuông nghen!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 20,
+            "w": 454,
+            "h": 248
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-8",
+          "parent_id": null,
+          "text_excerpt": "CHUÔNG 1815 · MỖI LẦN THỈNH",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 22,
+            "w": 429,
+            "h": 79
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-9",
+          "parent_id": null,
+          "text_excerpt": "TẬP PHỤ · MỞ HỒ SƠDỰNG LẠIHãng Eiffel?CẦU TRƯỜNG TIỀNCó chắc hãng Eiffel xây từ đầu?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 500,
+            "y": 20,
+            "w": 463,
+            "h": 279
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-10",
+          "parent_id": null,
+          "text_excerpt": "TẬP PHỤ · MỞ HỒ SƠ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 526,
+            "y": 22,
+            "w": 307,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e12s5-st",
+          "parent_id": null,
+          "text_excerpt": "108 TIẾNG CHUÔNG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 38,
+            "y": 274,
+            "w": 310,
+            "h": 88
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-12",
+          "parent_id": null,
+          "text_excerpt": "Lần sau lên Thiên Mụ: nắm tay nhau nghe chuông nghen!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 28,
+            "y": 930,
+            "w": 733,
+            "h": 64
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e12s5-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e12s5-bub",
+          "parent_id": null,
+          "text_excerpt": "Tập phụ mở hồ sơ Trường Tiền!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 436,
+            "y": 1028,
+            "w": 280,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": [
+        {
+          "id": "e12s5-br",
+          "left_abutment": -30,
+          "right_abutment_end": 1230
+        }
+      ]
+    }
+  ]
+}

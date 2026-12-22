@@ -1,0 +1,803 @@
+{
+  "ep": "ep10",
+  "scenes": [
+    {
+      "id": "ep10-cover",
+      "label": "Ảnh bìa",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "NGÔI ĐÌNH 1904BIẾN MẤT SAU BÃO THÌNPhía trước tháp từng có đình Hương Nguyện",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 21,
+            "y": 19,
+            "w": 415,
+            "h": 218
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "NGÔI ĐÌNH 1904",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 43,
+            "y": 24,
+            "w": 254,
+            "h": 48
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "THÁP PHƯỚC DUYÊN (1844)7 TẦNG · BÁT GIÁC · 21 mThuở đầu mang tên “Tháp Từ Nhân”",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 457,
+            "y": 19,
+            "w": 426,
+            "h": 255
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "THÁP PHƯỚC DUYÊN (1844)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 483,
+            "y": 21,
+            "w": 400,
+            "h": 82
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e10c-st",
+          "parent_id": null,
+          "text_excerpt": "ĐÌNH 1904 ĐI MÔ?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 484,
+            "y": 270,
+            "w": 357,
+            "h": 96
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e10c-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1069,
+            "w": 233,
+            "h": 211
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e10c-bub",
+          "parent_id": null,
+          "text_excerpt": "Cầu thang xoắn & đình 1904!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 410,
+            "y": 1026,
+            "w": 300,
+            "h": 94
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep10-s01-hook",
+      "label": "S1 · Tháp 7 tầng & ngôi đình mất dấu",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-0",
+          "parent_id": null,
+          "text_excerpt": "CHÙA THIÊN MỤ · ĐỒI HÀ KHÊ",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 20,
+            "w": 427,
+            "h": 58
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-1",
+          "parent_id": null,
+          "text_excerpt": "7 TẦNG PHƯỚC DUYÊNĐỨNG SỪNG SỮNGTrước kia trước tháp có ngôi đình đội bánh xe!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 494,
+            "y": 20,
+            "w": 408,
+            "h": 226
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-2",
+          "parent_id": null,
+          "text_excerpt": "7 TẦNG PHƯỚC DUYÊN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 519,
+            "y": 23,
+            "w": 336,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "BÁNH XE TRÊN NÓC?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 580,
+            "y": 390,
+            "w": 320,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e10s1-wh",
+          "parent_id": null,
+          "text_excerpt": "ĐI MÔ RỒI?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 476,
+            "y": 600,
+            "w": 303,
+            "h": 114
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e10s1-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e10s1-bub",
+          "parent_id": null,
+          "text_excerpt": "Ngôi đình trước tháp đi mô mất?",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 460,
+            "y": 1026,
+            "w": 256,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep10-s02-tu-nhan",
+      "label": "S2 · Tên gốc tháp Từ Nhân (1844)",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "TÊN GỌI NGÀY NAYTHÁP PHƯỚC DUYÊNXÂY NĂM 1844 (triều Thiệu Trị)Thuở đầu KHÔNG mang tên ni!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 407,
+            "y": 18,
+            "w": 476,
+            "h": 247
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "TÊN GỌI NGÀY NAY",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 434,
+            "y": 20,
+            "w": 294,
+            "h": 49
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-2",
+          "parent_id": null,
+          "text_excerpt": "Tên thuở đầu trong sử triều Nguyễn:",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 460,
+            "y": 390,
+            "w": 476,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e10s2-tn",
+          "parent_id": null,
+          "text_excerpt": "THÁP TỪ NHÂN!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 467,
+            "y": 460,
+            "w": 397,
+            "h": 118
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Khởi dựng năm 1844 triều vua Thiệu Trị bên đồi Hà Khê",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 874,
+            "w": 707,
+            "h": 63
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "Sau đổi thành tháp Phước Duyên 7 tầng",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 952,
+            "w": 480,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e10s2-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e10s2-bub",
+          "parent_id": null,
+          "text_excerpt": "Tên đầu tiên là tháp Từ Nhân!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 450,
+            "y": 1026,
+            "w": 266,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep10-s03-bat-giac",
+      "label": "S3 · Bát giác 21 m & cầu thang xoắn",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "MẶT BẰNG BÁT GIÁC8 CẠNH7 tầng thu nhỏ dần lên đỉnh",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 20,
+            "w": 423,
+            "h": 206
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "MẶT BẰNG BÁT GIÁC",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 24,
+            "w": 313,
+            "h": 46
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "MẶT CẮT BÊN TRONGCAO 21 mLõi rỗng đặt cầu thang xoắn ốc đi lên các tầng!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 478,
+            "y": 20,
+            "w": 407,
+            "h": 192
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "MẶT CẮT BÊN TRONG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 503,
+            "y": 23,
+            "w": 320,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "1 → 7 tầng · cao 21 m",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 39,
+            "y": 335,
+            "w": 317,
+            "h": 62
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "CẦU THANG XOẮN ỐC BÊN TRONG",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 490,
+            "y": 536,
+            "w": 460,
+            "h": 58
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e10s3-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e10s3-bub",
+          "parent_id": null,
+          "text_excerpt": "Bên trong có cầu thang xoắn ốc!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 442,
+            "y": 1026,
+            "w": 274,
+            "h": 117
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep10-s04-huong-nguyen",
+      "label": "S4 · Đình Hương Nguyện & bão 1904",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-0",
+          "parent_id": null,
+          "text_excerpt": "ĐÌNH HƯƠNG NGUYỆNNgôi đình từng dựng ngay phía trước thápNóc đình đội bánh xe lớn",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 23,
+            "y": 20,
+            "w": 433,
+            "h": 163
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-1",
+          "parent_id": null,
+          "text_excerpt": "ĐÌNH HƯƠNG NGUYỆN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 45,
+            "y": 24,
+            "w": 329,
+            "h": 47
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "PHÁP LUÂN= Bánh xe pháp của nhà Phật (8 nan)",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 485,
+            "y": 21,
+            "w": 400,
+            "h": 152
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "PHÁP LUÂN",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 509,
+            "y": 23,
+            "w": 192,
+            "h": 44
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "e10s4-sap",
+          "parent_id": null,
+          "text_excerpt": "SẬP · BÃO 1904!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 52,
+            "y": 506,
+            "w": 495,
+            "h": 153
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-5",
+          "parent_id": null,
+          "text_excerpt": "Sau trận bão lớn 1904, ngôi đình không còn nữa",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 36,
+            "y": 870,
+            "w": 623,
+            "h": 51
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e10s4-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e10s4-bub",
+          "parent_id": null,
+          "text_excerpt": "Bão Giáp Thìn 1904 đánh sập!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 460,
+            "y": 1026,
+            "w": 256,
+            "h": 90
+          }
+        }
+      ],
+      "raw_bridges": []
+    },
+    {
+      "id": "ep10-s05-chot",
+      "label": "S5 · Chỉ còn tên & mồi Tập 11",
+      "has_header": true,
+      "canvas_size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "panel_box": {
+        "x": 48,
+        "y": 600,
+        "w": 984,
+        "h": 1280
+      },
+      "elements": [
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-0",
+          "parent_id": null,
+          "text_excerpt": "Tháp Phước Duyên vẫn đứng vững",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 20,
+            "w": 438,
+            "h": 58
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-1",
+          "parent_id": null,
+          "text_excerpt": "ĐÌNH HƯƠNG NGUYỆNChỉ còn lại cái tên nơi khoảng sân trước tháp",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 533,
+            "y": 20,
+            "w": 426,
+            "h": 131
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-2",
+          "parent_id": null,
+          "text_excerpt": "TẬP 11 · SẮP RA天姥DỰNG LẠIChuông 1710 & Bia 1715DBA 599DỰNG LẠIXe Austin xanh DBA 599Chuông 3.285 cân (≠ kg) · Di vật DBA 599!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 22,
+            "y": 684,
+            "w": 497,
+            "h": 294
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-3",
+          "parent_id": null,
+          "text_excerpt": "TẬP 11 · SẮP RA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 44,
+            "y": 690,
+            "w": 251,
+            "h": 45
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-4",
+          "parent_id": null,
+          "text_excerpt": "Hẹn Tập 11: Chuông 1710 & Bia 1715!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 24,
+            "y": 1012,
+            "w": 466,
+            "h": 52
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "ui_card-5",
+          "parent_id": null,
+          "text_excerpt": "DẤU TÍCH TRƯỚC SÂN CHÙABão Thìn 1904 đánh sập ngôi đình Hương Nguyện — nay chỉ còn nền đá & cái tên!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 542,
+            "y": 696,
+            "w": 415,
+            "h": 184
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-6",
+          "parent_id": null,
+          "text_excerpt": "DẤU TÍCH TRƯỚC SÂN CHÙA",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 566,
+            "y": 699,
+            "w": 391,
+            "h": 79
+          }
+        },
+        {
+          "layer_type": "ui_pill",
+          "id": "ui_pill-7",
+          "parent_id": null,
+          "text_excerpt": "Tập 11: Chuông 1710 & Xe xanh!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 544,
+            "y": 876,
+            "w": 414,
+            "h": 55
+          }
+        },
+        {
+          "layer_type": "mascot",
+          "id": "e10s5-mascot",
+          "parent_id": null,
+          "anchor_mode": "bottom_bust",
+          "surface": null,
+          "ground_y": null,
+          "foot_y": 1280,
+          "river_y": null,
+          "boat_id": null,
+          "bbox": {
+            "x": 736,
+            "y": 1076,
+            "w": 225,
+            "h": 204
+          }
+        },
+        {
+          "layer_type": "ui_card",
+          "id": "e10s5-bub",
+          "parent_id": null,
+          "text_excerpt": "Tập 11 soi 2 Bảo vật Quốc gia!",
+          "text_overflow": false,
+          "citation": null,
+          "bbox": {
+            "x": 526,
+            "y": 1026,
+            "w": 194,
+            "h": 110
+          }
+        }
+      ],
+      "raw_bridges": []
+    }
+  ]
+}

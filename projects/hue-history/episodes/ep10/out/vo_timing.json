@@ -1,0 +1,1031 @@
+{
+ "ep": "ep10",
+ "engine": "edge-tts",
+ "voice": "vi-VN-NamMinhNeural",
+ "tempo": 1.22,
+ "fps": 30,
+ "durationSec": 47.229,
+ "syllables": 163,
+ "scenes": [
+  {
+   "id": "ep10-s01-hook",
+   "audio_start": 0.2,
+   "audio_end": 6.715,
+   "speech_end": 6.03,
+   "start": 0.0,
+   "end": 6.84
+  },
+  {
+   "id": "ep10-s02-tu-nhan",
+   "audio_start": 6.965,
+   "audio_end": 15.622,
+   "speech_end": 14.947,
+   "start": 6.84,
+   "end": 15.747
+  },
+  {
+   "id": "ep10-s03-bat-giac",
+   "audio_start": 15.872,
+   "audio_end": 24.337,
+   "speech_end": 23.659,
+   "start": 15.747,
+   "end": 24.462
+  },
+  {
+   "id": "ep10-s04-huong-nguyen",
+   "audio_start": 24.587,
+   "audio_end": 34.701,
+   "speech_end": 34.023,
+   "start": 24.462,
+   "end": 34.826
+  },
+  {
+   "id": "ep10-s05-chot",
+   "audio_start": 34.951,
+   "audio_end": 47.129,
+   "speech_end": 46.446,
+   "start": 34.826,
+   "end": 47.229
+  }
+ ],
+ "words": [
+  {
+   "scene": "ep10-s01-hook",
+   "w": "Tới",
+   "s": 0.282,
+   "e": 0.497
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "chùa",
+   "s": 0.497,
+   "e": 0.712
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "Thiên",
+   "s": 0.712,
+   "e": 0.897
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "Mụ,",
+   "s": 0.897,
+   "e": 1.184
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "ai",
+   "s": 1.337,
+   "e": 1.542
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "cũng",
+   "s": 1.542,
+   "e": 1.706
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "ngước",
+   "s": 1.706,
+   "e": 1.88
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "nhìn",
+   "s": 1.88,
+   "e": 2.055
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "ngọn",
+   "s": 2.055,
+   "e": 2.259
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "tháp",
+   "s": 2.259,
+   "e": 2.423
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "bảy",
+   "s": 2.423,
+   "e": 2.577
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "tầng.",
+   "s": 2.577,
+   "e": 2.843
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "Nhưng",
+   "s": 3.53,
+   "e": 3.766
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "ngôi",
+   "s": 3.766,
+   "e": 3.97
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "đình",
+   "s": 3.97,
+   "e": 4.165
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "có",
+   "s": 4.165,
+   "e": 4.257
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "bánh",
+   "s": 4.257,
+   "e": 4.421
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "xe",
+   "s": 4.421,
+   "e": 4.595
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "trên",
+   "s": 4.595,
+   "e": 4.77
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "nóc,",
+   "s": 4.77,
+   "e": 4.934
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "giờ",
+   "s": 5.098,
+   "e": 5.354
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "đi",
+   "s": 5.354,
+   "e": 5.487
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "đâu",
+   "s": 5.487,
+   "e": 5.62
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "mất",
+   "s": 5.62,
+   "e": 5.784
+  },
+  {
+   "scene": "ep10-s01-hook",
+   "w": "rồi?",
+   "s": 5.784,
+   "e": 6.03
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "Ngọn",
+   "s": 7.047,
+   "e": 7.426
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "tháp",
+   "s": 7.426,
+   "e": 7.6
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "tên",
+   "s": 7.6,
+   "e": 7.805
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "là",
+   "s": 7.805,
+   "e": 7.928
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "Phước",
+   "s": 7.928,
+   "e": 8.103
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "Duyên,",
+   "s": 8.103,
+   "e": 8.4
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "xây",
+   "s": 8.512,
+   "e": 8.758
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "năm",
+   "s": 8.758,
+   "e": 8.881
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "1844.",
+   "s": 8.881,
+   "e": 10.162
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "Nhưng",
+   "s": 10.848,
+   "e": 11.105
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "thuở",
+   "s": 11.105,
+   "e": 11.299
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "đầu,",
+   "s": 11.299,
+   "e": 11.555
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "tháp",
+   "s": 11.699,
+   "e": 11.883
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "không",
+   "s": 11.883,
+   "e": 12.109
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "mang",
+   "s": 12.109,
+   "e": 12.252
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "tên",
+   "s": 12.252,
+   "e": 12.426
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "này.",
+   "s": 12.426,
+   "e": 12.621
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "Tên",
+   "s": 13.307,
+   "e": 13.574
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "đầu",
+   "s": 13.574,
+   "e": 13.717
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "tiên",
+   "s": 13.717,
+   "e": 13.943
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "của",
+   "s": 13.943,
+   "e": 14.066
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "tháp",
+   "s": 14.066,
+   "e": 14.301
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "là",
+   "s": 14.301,
+   "e": 14.455
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "Từ",
+   "s": 14.455,
+   "e": 14.65
+  },
+  {
+   "scene": "ep10-s02-tu-nhan",
+   "w": "Nhân.",
+   "s": 14.65,
+   "e": 14.947
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "Tháp",
+   "s": 15.954,
+   "e": 16.17
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "có",
+   "s": 16.17,
+   "e": 16.262
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "bảy",
+   "s": 16.262,
+   "e": 16.436
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "tầng,",
+   "s": 16.436,
+   "e": 16.713
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "mặt",
+   "s": 16.846,
+   "e": 17.04
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "bằng",
+   "s": 17.04,
+   "e": 17.225
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "hình",
+   "s": 17.225,
+   "e": 17.399
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "bát",
+   "s": 17.399,
+   "e": 17.563
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "giác,",
+   "s": 17.563,
+   "e": 17.788
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "tức",
+   "s": 17.952,
+   "e": 18.137
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "là",
+   "s": 18.137,
+   "e": 18.29
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "tám",
+   "s": 18.29,
+   "e": 18.536
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "cạnh.",
+   "s": 18.536,
+   "e": 18.813
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "Tháp",
+   "s": 19.499,
+   "e": 19.725
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "cao",
+   "s": 19.725,
+   "e": 19.92
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "hai",
+   "s": 19.92,
+   "e": 20.073
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "mươi",
+   "s": 20.073,
+   "e": 20.186
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "mốt",
+   "s": 20.186,
+   "e": 20.391
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "mét.",
+   "s": 20.391,
+   "e": 20.596
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "Bên",
+   "s": 21.282,
+   "e": 21.569
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "trong",
+   "s": 21.569,
+   "e": 21.743
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "ruột",
+   "s": 21.743,
+   "e": 21.897
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "tháp",
+   "s": 21.897,
+   "e": 22.102
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "có",
+   "s": 22.102,
+   "e": 22.215
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "cả",
+   "s": 22.215,
+   "e": 22.327
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "một",
+   "s": 22.327,
+   "e": 22.512
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "cầu",
+   "s": 22.512,
+   "e": 22.686
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "thang",
+   "s": 22.686,
+   "e": 22.881
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "xoắn",
+   "s": 22.881,
+   "e": 23.126
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "ốc",
+   "s": 23.126,
+   "e": 23.249
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "đấy",
+   "s": 23.249,
+   "e": 23.413
+  },
+  {
+   "scene": "ep10-s03-bat-giac",
+   "w": "nhé.",
+   "s": 23.413,
+   "e": 23.659
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "Còn",
+   "s": 24.668,
+   "e": 24.904
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "ngôi",
+   "s": 24.904,
+   "e": 25.068
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "đình",
+   "s": 25.068,
+   "e": 25.232
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "biến",
+   "s": 25.232,
+   "e": 25.427
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "mất",
+   "s": 25.427,
+   "e": 25.601
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "là",
+   "s": 25.601,
+   "e": 25.765
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "đình",
+   "s": 25.765,
+   "e": 25.949
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "Hương",
+   "s": 25.949,
+   "e": 26.154
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "Nguyện.",
+   "s": 26.154,
+   "e": 26.482
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "Trên",
+   "s": 27.168,
+   "e": 27.445
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "nóc",
+   "s": 27.445,
+   "e": 27.578
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "đình",
+   "s": 27.578,
+   "e": 27.763
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "có",
+   "s": 27.763,
+   "e": 27.855
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "một",
+   "s": 27.855,
+   "e": 27.988
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "Pháp",
+   "s": 27.988,
+   "e": 28.193
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "luân,",
+   "s": 28.193,
+   "e": 28.5
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "tức",
+   "s": 28.644,
+   "e": 28.818
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "bánh",
+   "s": 28.818,
+   "e": 29.002
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "xe",
+   "s": 29.002,
+   "e": 29.207
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "pháp",
+   "s": 29.207,
+   "e": 29.433
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "của",
+   "s": 29.433,
+   "e": 29.576
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "nhà",
+   "s": 29.576,
+   "e": 29.74
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "Phật.",
+   "s": 29.74,
+   "e": 29.925
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "Rồi",
+   "s": 30.611,
+   "e": 30.867
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "trận",
+   "s": 30.867,
+   "e": 31.082
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "bão",
+   "s": 31.082,
+   "e": 31.246
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "năm",
+   "s": 31.246,
+   "e": 32.476
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "1904",
+   "s": 32.476,
+   "e": 32.476
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "ập",
+   "s": 32.476,
+   "e": 32.619
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "tới,",
+   "s": 32.619,
+   "e": 32.927
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "và",
+   "s": 33.08,
+   "e": 33.255
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "đình",
+   "s": 33.255,
+   "e": 33.429
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "Hương",
+   "s": 33.429,
+   "e": 33.613
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "Nguyện",
+   "s": 33.613,
+   "e": 33.798
+  },
+  {
+   "scene": "ep10-s04-huong-nguyen",
+   "w": "sập.",
+   "s": 33.798,
+   "e": 34.023
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "Giờ",
+   "s": 35.033,
+   "e": 35.299
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "tháp",
+   "s": 35.299,
+   "e": 35.514
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "vẫn",
+   "s": 35.514,
+   "e": 35.678
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "đứng",
+   "s": 35.678,
+   "e": 35.832
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "đó,",
+   "s": 35.832,
+   "e": 36.119
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "còn",
+   "s": 36.262,
+   "e": 36.467
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "đình",
+   "s": 36.467,
+   "e": 36.6
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "Hương",
+   "s": 36.6,
+   "e": 36.764
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "Nguyện",
+   "s": 36.764,
+   "e": 37.0
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "chỉ",
+   "s": 37.0,
+   "e": 37.123
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "còn",
+   "s": 37.123,
+   "e": 37.338
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "là",
+   "s": 37.338,
+   "e": 37.42
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "một",
+   "s": 37.42,
+   "e": 37.604
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "cái",
+   "s": 37.604,
+   "e": 37.748
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "tên.",
+   "s": 37.748,
+   "e": 38.035
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "Lần",
+   "s": 38.721,
+   "e": 38.977
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "tới",
+   "s": 38.977,
+   "e": 39.121
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "ghé",
+   "s": 39.121,
+   "e": 39.264
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "chùa,",
+   "s": 39.264,
+   "e": 39.571
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "nhớ",
+   "s": 39.715,
+   "e": 39.951
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "giúp",
+   "s": 39.951,
+   "e": 40.125
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "mình:",
+   "s": 40.125,
+   "e": 40.36
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "nơi",
+   "s": 40.524,
+   "e": 40.77
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "đây",
+   "s": 40.77,
+   "e": 40.893
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "từng",
+   "s": 40.893,
+   "e": 41.088
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "có",
+   "s": 41.088,
+   "e": 41.17
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "một",
+   "s": 41.17,
+   "e": 41.334
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "ngôi",
+   "s": 41.334,
+   "e": 41.508
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "đình",
+   "s": 41.508,
+   "e": 41.651
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "nhé.",
+   "s": 41.651,
+   "e": 41.897
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "Tập",
+   "s": 42.584,
+   "e": 42.789
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "sau,",
+   "s": 42.789,
+   "e": 43.096
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "mình",
+   "s": 43.209,
+   "e": 43.373
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "soi",
+   "s": 43.373,
+   "e": 43.588
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "hai",
+   "s": 43.588,
+   "e": 43.711
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "Bảo",
+   "s": 43.711,
+   "e": 43.875
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "vật",
+   "s": 43.875,
+   "e": 44.018
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "Quốc",
+   "s": 44.018,
+   "e": 44.182
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "gia",
+   "s": 44.182,
+   "e": 44.377
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "và",
+   "s": 44.377,
+   "e": 44.479
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "chiếc",
+   "s": 44.479,
+   "e": 44.633
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "xe",
+   "s": 44.633,
+   "e": 44.797
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "xanh",
+   "s": 44.797,
+   "e": 45.022
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "DBA",
+   "s": 45.022,
+   "e": 45.453
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "599",
+   "s": 45.453,
+   "e": 46.231
+  },
+  {
+   "scene": "ep10-s05-chot",
+   "w": "nhé!",
+   "s": 46.231,
+   "e": 46.446
+  }
+ ]
+}

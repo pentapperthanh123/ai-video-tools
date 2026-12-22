@@ -1,0 +1,230 @@
+[
+  {
+    "key": "s1_quote",
+    "scene": "ep01-s01-hook",
+    "phrase": "cầu Trường Tiền sáu vài",
+    "what": "Thẻ ca dao: Cầu Trường Tiền sáu vài, mười hai nhịp"
+  },
+  {
+    "key": "s1_12",
+    "scene": "ep01-s01-hook",
+    "phrase": "mười hai nhịp",
+    "what": "Tô số 12 NHỊP trên thẻ ca dao"
+  },
+  {
+    "key": "s1_look",
+    "scene": "ep01-s01-hook",
+    "phrase": "nhìn lên cầu",
+    "what": "Linh vật nhún vai ngước nhìn cầu"
+  },
+  {
+    "key": "s1_count",
+    "scene": "ep01-s01-hook",
+    "phrase": "chỉ đếm được",
+    "what": "Số 1→6 bật lần lượt trên 6 vòm (pop)"
+  },
+  {
+    "key": "s1_six",
+    "scene": "ep01-s01-hook",
+    "phrase": "đúng sáu nhịp",
+    "what": "Mộc CHỈ THẤY 6? đập xuống"
+  },
+  {
+    "key": "s2_ok",
+    "scene": "ep01-s02-dem-nhip",
+    "phrase": "bạn đếm đúng",
+    "what": "Mộc ĐẾM ĐÚNG (xanh)"
+  },
+  {
+    "key": "s2_def",
+    "scene": "ep01-s02-dem-nhip",
+    "phrase": "Một nhịp là",
+    "what": "Thẻ định nghĩa 1 NHỊP = KHOẢNG GIỮA 2 TRỤ"
+  },
+  {
+    "key": "s2_piers",
+    "scene": "ep01-s02-dem-nhip",
+    "phrase": "hai trụ",
+    "what": "2 mũi tên chỉ 2 trụ của nhịp 1"
+  },
+  {
+    "key": "s2_south",
+    "scene": "ep01-s02-dem-nhip",
+    "phrase": "bờ nam",
+    "what": "Nhãn BỜ NAM (trái)"
+  },
+  {
+    "key": "s2_north",
+    "scene": "ep01-s02-dem-nhip",
+    "phrase": "bờ bắc",
+    "what": "Nhãn BỜ BẮC (phải)"
+  },
+  {
+    "key": "s2_n1",
+    "scene": "ep01-s02-dem-nhip",
+    "phrase": "một, hai",
+    "what": "Nhịp 1 tô vàng + số 1 (tick gỗ)"
+  },
+  {
+    "key": "s2_n2",
+    "scene": "ep01-s02-dem-nhip",
+    "phrase": "hai, ba",
+    "what": "Nhịp 2 + số 2"
+  },
+  {
+    "key": "s2_n3",
+    "scene": "ep01-s02-dem-nhip",
+    "phrase": "ba, bốn",
+    "what": "Nhịp 3 + số 3"
+  },
+  {
+    "key": "s2_n4",
+    "scene": "ep01-s02-dem-nhip",
+    "phrase": "bốn, năm",
+    "what": "Nhịp 4 + số 4"
+  },
+  {
+    "key": "s2_n5",
+    "scene": "ep01-s02-dem-nhip",
+    "phrase": "năm, sáu",
+    "what": "Nhịp 5 + số 5"
+  },
+  {
+    "key": "s2_n6",
+    "scene": "ep01-s02-dem-nhip",
+    "phrase": "sáu. Đúng",
+    "what": "Nhịp 6 + số 6"
+  },
+  {
+    "key": "s2_total",
+    "scene": "ep01-s02-dem-nhip",
+    "phrase": "Đúng sáu khoảng",
+    "what": "Thẻ = 6 NHỊP (chime)"
+  },
+  {
+    "key": "s3_vay",
+    "scene": "ep01-s03-12-vay",
+    "phrase": "Còn vày",
+    "what": "Thẻ thuật ngữ VÀY"
+  },
+  {
+    "key": "s3_vi",
+    "scene": "ep01-s03-12-vay",
+    "phrase": "chữ vì",
+    "what": "Dòng ← biến âm của VÌ"
+  },
+  {
+    "key": "s3_comb",
+    "scene": "ep01-s03-12-vay",
+    "phrase": "vành lược",
+    "what": "Tô sáng vòng thép vành lược + nhãn"
+  },
+  {
+    "key": "s3_two",
+    "scene": "ep01-s03-12-vay",
+    "phrase": "Mỗi nhịp có hai vày",
+    "what": "Ngoặc 2 vày trên nhịp 1"
+  },
+  {
+    "key": "s3_front",
+    "scene": "ep01-s03-12-vay",
+    "phrase": "bên trước",
+    "what": "Hàng vày trước đỏ gạch + số 1–6"
+  },
+  {
+    "key": "s3_back",
+    "scene": "ep01-s03-12-vay",
+    "phrase": "bên sau",
+    "what": "Hàng vày sau tím than + số 7–12"
+  },
+  {
+    "key": "s3_mult",
+    "scene": "ep01-s03-12-vay",
+    "phrase": "Sáu nhịp nhân hai",
+    "what": "Phép tính 6 × 2 (xoẹt)"
+  },
+  {
+    "key": "s3_12",
+    "scene": "ep01-s03-12-vay",
+    "phrase": "mười hai vày",
+    "what": "= 12 VÀY đập xuống (ting)"
+  },
+  {
+    "key": "s4_q",
+    "scene": "ep01-s04-dao-chu",
+    "phrase": "câu hát lại thành",
+    "what": "Thẻ CÂU HÁT: 6 VÀI · 12 NHỊP"
+  },
+  {
+    "key": "s4_ts",
+    "scene": "ep01-s04-dao-chu",
+    "phrase": "Trần Đức Anh Sơn",
+    "what": "Hồ sơ TS. Trần Đức Anh Sơn + linh vật đọc hồ sơ"
+  },
+  {
+    "key": "s4_truth",
+    "scene": "ep01-s04-dao-chu",
+    "phrase": "mười hai vày, sáu nhịp",
+    "what": "Thẻ THỰC TẾ: 12 VÀY · 6 NHỊP"
+  },
+  {
+    "key": "s4_swap",
+    "scene": "ep01-s04-dao-chu",
+    "phrase": "đảo chữ",
+    "what": "Mũi tên chéo đổi chỗ 12 ⇄ 6 (lật giấy)"
+  },
+  {
+    "key": "s4_rhyme",
+    "scene": "ep01-s04-dao-chu",
+    "phrase": "dễ bắt vần",
+    "what": "Tag THUẬN TAI · DỄ BẮT VẦN"
+  },
+  {
+    "key": "s4_variant",
+    "scene": "ep01-s04-dao-chu",
+    "phrase": "dị bản",
+    "what": "Thẻ dị bản: Cầu Trường Tiền sáu nhịp…"
+  },
+  {
+    "key": "s5_xm",
+    "scene": "ep01-s05-xi-moong",
+    "phrase": "xi-moong",
+    "what": "Thẻ XI-MĂNG → XI-MOONG"
+  },
+  {
+    "key": "s5_doc",
+    "scene": "ep01-s05-xi-moong",
+    "phrase": "đọc trại",
+    "what": "Tag đọc trại cho ăn vần"
+  },
+  {
+    "key": "s5_con",
+    "scene": "ep01-s05-xi-moong",
+    "phrase": "chữ con",
+    "what": "Gạch chân sáng chữ con (ding)"
+  },
+  {
+    "key": "s5_tron",
+    "scene": "ep01-s05-xi-moong",
+    "phrase": "tròn",
+    "what": "Gạch chân sáng chữ tròn (ding)"
+  },
+  {
+    "key": "s5_next",
+    "scene": "ep01-s05-xi-moong",
+    "phrase": "Tập sau",
+    "what": "Thẻ mồi TẬP 2 + linh vật chỉ tay"
+  },
+  {
+    "key": "s5_sign1",
+    "scene": "ep01-s05-xi-moong",
+    "phrase": "Trường Tiền",
+    "what": "Biển TRƯỜNG TIỀN"
+  },
+  {
+    "key": "s5_sign2",
+    "scene": "ep01-s05-xi-moong",
+    "phrase": "Tràng Tiền",
+    "what": "Biển TRÀNG TIỀN + dấu ≠"
+  }
+]

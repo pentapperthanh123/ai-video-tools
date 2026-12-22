@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "id": "hue-3d",
+  "title": "Huế Của Tui 3D — Chuyện trên đôi bờ Hương Giang (bản hoạt hình 3D)",
+  "series_title": "Chuyện trên đôi bờ Hương Giang",
+  "channel_title": "Huế Của Tui",
+  "language": "vi",
+  "theme": "neo-brutalist-paper",
+  "packs": [],
+  "default_profile": "tiktok_9x16",
+  "profiles": [
+    "tiktok_9x16"
+  ],
+  "font_subsets": [
+    "vietnamese",
+    "latin",
+    "latin-ext"
+  ],
+  "intro_sec": 1.5,
+  "outro_sec": 3.0,
+  "episode_ids": [
+    "ep01",
+    "ep02",
+    "ep03",
+    "ep04",
+    "ep05",
+    "ep06",
+    "ep07",
+    "ep08",
+    "ep09",
+    "ep10",
+    "ep11",
+    "ep12",
+    "bonus_dau_thau_eiffel"
+  ],
+  "episode_aliases": {
+    "bonus_dau_thau_eiffel": "bonus"
+  },
+  "tts_voice": "vi-VN-HoaiMyNeural",
+  "subtitle": {
+    "effect": "pill_classic",
+    "boxMode": "auto",
+    "fontSizeScale": 1.0,
+    "bottomRatio": 0.0438,
+    "maxWordsPerLine": 5,
+    "combineTokensMs": 1400,
+    "uppercase": false,
+    "fontWeight": 700,
+    "textColor": "#FFF6E6",
+    "highlightColor": "#F6C445",
+    "boxColor": "#241726",
+    "strokeColor": "#241726",
+    "strokeWidthScale": 1.0,
+    "shadowColor": "#F6C445"
+  },
+  "paths": {
+    "src": "src",
+    "episodes": "episodes",
+    "dist": "dist_final",
+    "public": "assets/public",
+    "audio_library": "../hue-history/assets/audio/library",
+    "audio_meta": "assets/audio",
+    "sources_images": "assets/sources.json",
+    "sources_audio": "../hue-history/assets/audio/sources_audio.json",
+    "entities": "../hue-history/data/entities.json",
+    "facts_lock": "../hue-history/data/facts_lock.json",
+    "qa_rules": "data/qa_rules.json",
+    "audit": "audit"
+  },
+  "episode_overrides": {
+    "bonus_dau_thau_eiffel": {
+      "qa_profile": "long_vertical",
+      "note": "Tập phụ dựng 3D theo bản dài đang phát hành (~220 s, cùng VO/master với hue-history)."
+    }
+  }
+}

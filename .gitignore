@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Media & raw assets (không commit video/audio nặng lên git)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.zip
+
+# Node / Remotion / Three.js
+node_modules/
+video/out/
+video/build/
+.remotion/
+
+# Temp & OS
+tmp/
+_archive_*/
+.DS_Store
+Thumbs.db
+.env
+.env.local
+
+# cartoon-3d-short: khung hình tham chiếu của kênh khác — chỉ học phong cách, không commit/đăng
+.agents/skills/cartoon-3d-short/references/frames/
+.agents/skills/cartoon-3d-short/references/sheets/
+.claude/skills/cartoon-3d-short/references/frames/
+.claude/skills/cartoon-3d-short/references/sheets/

@@ -1,0 +1,42 @@
+{
+  "assets": 9,
+  "fail": 0,
+  "warn": 3,
+  "findings": [
+    {
+      "level": "WARN",
+      "area": "usage",
+      "msg": "eiffel_tower_1888_construction: declared but not used in code"
+    },
+    {
+      "level": "WARN",
+      "area": "usage",
+      "msg": "truong_tien_2019_panorama: declared but not used in code"
+    },
+    {
+      "level": "WARN",
+      "area": "usage",
+      "msg": "portrait_thanh_thai: declared but not used in code"
+    }
+  ],
+  "usage": {
+    "assets/portraits/paul_doumer.jpg": [
+      "bonus-s01-dau-thau-1897"
+    ],
+    "assets/archive/pont_alexandre_iii_1900.jpg": [
+      "bonus-s02-schneider-letellier"
+    ],
+    "assets/portraits/gustave_eiffel.jpg": [
+      "bonus-s03-eiffel-rot-thau"
+    ],
+    "assets/archive/cau_mong_saigon.jpg": [
+      "bonus-s03-eiffel-rot-thau"
+    ],
+    "assets/archive/truong_tien_2024_grey.jpg": [
+      "bonus-s05-tai-thiet-2026"
+    ],
+    "assets/archive/thien_mu_phuoc_duyen_2012.jpg": [
+      "ep10-s02-tu-nhan"
+    ]
+  }
+}
