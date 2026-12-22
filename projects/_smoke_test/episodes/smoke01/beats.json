@@ -1,7 +1,0 @@
-[
-  { "key": "s1_start", "t": 0.0 },
-  { "key": "s1_stamp", "t": 1.2 },
-  { "key": "s2_start", "t": 2.5 },
-  { "key": "s2_cite", "t": 2.9 },
-  { "key": "s2_tick", "t": 3.6 }
-]

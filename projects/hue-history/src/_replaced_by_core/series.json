@@ -1,7 +1,0 @@
-{
-  "series": "Chuyện trên đôi bờ Hương Giang",
-  "channel": "Huế Của Tui",
-  "intro_sec": 1.5,
-  "outro_sec": 3.0,
-  "_doc": "Single source of truth for the intro/outro length: read by EpisodeVideo.tsx (video) and scripts/build_audio_mix.py (audio master = intro + VO + outro)."
-}
