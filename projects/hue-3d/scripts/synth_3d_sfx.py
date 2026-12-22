@@ -218,11 +218,262 @@ def flag_flutter() -> np.ndarray:
     return norm(x, -5.0)
 
 
+def _stereo(x: np.ndarray, pan: float = 0.0) -> np.ndarray:
+    l, r = np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)
+    return np.stack([x * l, x * r], axis=1).astype(np.float32)
+
+
+def light_switch_tock(k: int) -> np.ndarray:
+    """Crisp pentatonic glass/relay click as each bridge span light turns on."""
+    penta = [0, 2, 4, 7, 9, 12]
+    f = 1046.5 * 2 ** (penta[k] / 12)
+    d = 0.14
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    click = bp(np.random.default_rng(1900 + k).standard_normal(n).astype(np.float32), 2200, 7500) * np.exp(-t / 0.008) * 0.7
+    tone = (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 2.02 * t)) * np.exp(-t / 0.038)
+    x = (click + tone) * np.minimum(1.0, t / 0.0015)
+    return norm(_stereo(x, 0.0), -4.0)
+
+
+def count_pop(k: int) -> np.ndarray:
+    """Musical ascending pop/ting for counting 1..6."""
+    penta = [0, 2, 4, 7, 9, 12]
+    f0 = 523.25 * 2 ** (penta[k] / 12)
+    d = 0.22
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    sweep = f0 * (1.0 + 0.35 * np.exp(-t / 0.018))
+    x = np.sin(2 * np.pi * np.cumsum(sweep) / SR) * np.exp(-t / 0.055)
+    x += 0.3 * np.sin(2 * np.pi * f0 * 2 * t) * np.exp(-t / 0.035)
+    x *= np.minimum(1.0, t / 0.002)
+    return norm(_stereo(x, 0.0), -3.5)
+
+
+def open_boom_whoosh() -> np.ndarray:
+    rng = np.random.default_rng(2001)
+    d = 0.75
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    w = rng.standard_normal((n, 2)).astype(np.float32)
+    air = bp(w, 280, 1800) * np.exp(-((t - 0.14) / 0.14) ** 2)[:, None] * 0.55
+    boom_f = 105.0 * np.exp(-t / 0.18) + 46.0
+    boom = np.sin(2 * np.pi * np.cumsum(boom_f) / SR) * np.exp(-t / 0.24) * np.minimum(1.0, t / 0.008)
+    return norm(air + np.stack([boom, boom], axis=1), -2.5)
+
+
+def cam_whoosh_orbit() -> np.ndarray:
+    rng = np.random.default_rng(2002)
+    d = 0.65
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    w = rng.standard_normal((n, 2)).astype(np.float32)
+    env = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2
+    pan = np.linspace(-0.75, 0.75, n)
+    l = np.cos((pan + 1) * np.pi / 4)[:, None]
+    r = np.sin((pan + 1) * np.pi / 4)[:, None]
+    mid = bp(w, 420, 2600) * env[:, None]
+    st = np.concatenate([mid[:, :1] * l, mid[:, 1:] * r], axis=1)
+    return norm(st, -3.5)
+
+
+def swap_zip_whoosh() -> np.ndarray:
+    rng = np.random.default_rng(2003)
+    d = 0.52
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    w = rng.standard_normal(n).astype(np.float32)
+    zip_a = bp(_stereo(w, -0.5), 900, 3800) * np.exp(-((t - 0.12) / 0.06) ** 2)[:, None]
+    zip_b = bp(_stereo(w, 0.5), 1100, 4400) * np.exp(-((t - 0.28) / 0.06) ** 2)[:, None]
+    sub = _stereo(np.sin(2 * np.pi * (140 * np.exp(-t / 0.08) + 52) * t) * np.exp(-t / 0.15) * 0.7, 0.0)
+    return norm(zip_a + zip_b + sub, -3.0)
+
+
+def tease_stinger_chime() -> np.ndarray:
+    """Two-note pentatonic hook chime ending with an open upward fifth."""
+    d = 0.85
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for t0, f in [(0.0, 587.33), (0.16, 880.0)]:
+        k = t >= t0
+        tt = t[k] - t0
+        x[k] += (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2 * tt)) * np.exp(-tt / 0.22) * np.minimum(1.0, tt / 0.004)
+    return norm(_stereo(x, 0.0), -3.5)
+
+
+def soft_riser() -> np.ndarray:
+    rng = np.random.default_rng(2004)
+    d = 1.4
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    w = rng.standard_normal((n, 2)).astype(np.float32)
+    env = (t / d) ** 2.2
+    hi = bp(w, 1200, 5200) * env[:, None] * 0.6
+    tone = _stereo(np.sin(2 * np.pi * np.cumsum(np.linspace(180, 620, n)) / SR) * env * 0.45, 0.0)
+    return norm(hi + tone, -4.0)
+
+
+def whoosh_in() -> np.ndarray:
+    rng = np.random.default_rng(2005)
+    d = 0.35
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    w = rng.standard_normal((n, 2)).astype(np.float32)
+    env = (t / d) ** 1.6 * np.exp(-np.maximum(0, t - 0.25) / 0.04)
+    return norm(bp(w, 500, 3200) * env[:, None], -3.0)
+
+
+def rubber_stamp_slam() -> np.ndarray:
+    rng = np.random.default_rng(2006)
+    d = 0.38
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    thud = np.sin(2 * np.pi * (160 * np.exp(-t / 0.025) + 55) * t) * np.exp(-t / 0.085)
+    slap = bp(rng.standard_normal(n).astype(np.float32), 700, 3800) * np.exp(-t / 0.02) * 0.65
+    return norm(_stereo((thud + slap) * np.minimum(1.0, t / 0.002), 0.0), -2.0)
+
+
+def stamp_sub_thump() -> np.ndarray:
+    d = 0.45
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    f = 92 * np.exp(-t / 0.06) + 42
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.16) * np.minimum(1.0, t / 0.004)
+    return norm(_stereo(x, 0.0), -2.5)
+
+
+def ding_winner_chime() -> np.ndarray:
+    d = 0.9
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for t0, f in [(0.0, 880.0), (0.08, 1174.66), (0.16, 1318.51)]:
+        k = t >= t0
+        tt = t[k] - t0
+        x[k] += (np.sin(2 * np.pi * f * tt) + 0.25 * np.sin(2 * np.pi * f * 2 * tt)) * np.exp(-tt / 0.26)
+    return norm(_stereo(x * np.minimum(1.0, t / 0.003), 0.0), -3.5)
+
+
+def timeline_active_chime() -> np.ndarray:
+    d = 0.65
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    x = (np.sin(2 * np.pi * 659.25 * t) + 0.5 * np.sin(2 * np.pi * 987.77 * t)) * np.exp(-t / 0.18)
+    return norm(_stereo(x * np.minimum(1.0, t / 0.004), 0.0), -4.0)
+
+
+def mascot_pop() -> np.ndarray:
+    return label_pop(460.0)
+
+
+def outro_pop() -> np.ndarray:
+    return label_pop(640.0)
+
+
+def glass_glint() -> np.ndarray:
+    d = 0.55
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    x = (np.sin(2 * np.pi * 1760 * t) + 0.5 * np.sin(2 * np.pi * 2637 * t)) * np.exp(-t / 0.14) * np.minimum(1.0, t / 0.003)
+    return norm(_stereo(x, 0.2), -4.0)
+
+
+def archival_folder_flip() -> np.ndarray:
+    rng = np.random.default_rng(2007)
+    d = 0.32
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    w = rng.standard_normal((n, 2)).astype(np.float32)
+    env = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2
+    return norm(bp(w, 1200, 4800) * env[:, None], -4.5)
+
+
+def rivet_hammer_hit() -> np.ndarray:
+    rng = np.random.default_rng(2008)
+    d = 0.42
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    clang = (np.sin(2 * np.pi * 412 * t) + 0.6 * np.sin(2 * np.pi * 965 * t) + 0.35 * np.sin(2 * np.pi * 1610 * t)) * np.exp(-t / 0.12)
+    hit = bp(rng.standard_normal(n).astype(np.float32), 1400, 6200) * np.exp(-t / 0.015) * 0.5
+    return norm(_stereo((clang + hit) * np.minimum(1.0, t / 0.0015), 0.0), -3.0)
+
+
+def bgm_investigative_hue(dur: float = 24.0) -> np.ndarray:
+    """108 BPM D-pentatonic plucked rhythmic bed leaving 1.5-3.5 kHz clean for VO."""
+    step_s = 60.0 / 108.0 / 2.0  # eighth note (~0.2778s)
+    total_steps = int(round((dur + 1.5) / step_s))
+    n = int(total_steps * step_s * SR)
+    t_all = np.arange(n) / SR
+    melody = [293.66, 329.63, 392.00, 440.00, 493.88, 440.00, 392.00, 329.63]  # D4 E4 G4 A4 B4
+    bass = [73.42, 73.42, 98.00, 98.00, 110.00, 110.00, 98.00, 82.41]
+    out = np.zeros((n, 2), np.float32)
+    rng = np.random.default_rng(2101)
+    for idx in range(total_steps):
+        s = int(idx * step_s * SR)
+        m = min(int(0.32 * SR), n - s)
+        if m <= 0:
+            break
+        tt = np.arange(m) / SR
+        f = melody[idx % len(melody)]
+        pluck = (np.sin(2 * np.pi * f * tt) + 0.28 * np.sin(2 * np.pi * f * 2 * tt)) * np.exp(-tt / 0.14) * np.minimum(1.0, tt / 0.005)
+        pan = -0.25 if idx % 2 == 0 else 0.25
+        out[s:s + m] += _stereo(pluck * 0.24, pan)
+        if idx % 2 == 0:
+            bf = bass[(idx // 2) % len(bass)]
+            mb = min(int(0.5 * SR), n - s)
+            ttb = np.arange(mb) / SR
+            bnote = np.sin(2 * np.pi * bf * ttb) * np.exp(-ttb / 0.28) * np.minimum(1.0, ttb / 0.01)
+            out[s:s + mb] += _stereo(bnote * 0.35, 0.0)
+        if idx % 2 == 1:
+            mh = min(int(0.06 * SR), n - s)
+            sh = bp(rng.standard_normal(mh).astype(np.float32), 4500, 8500) * np.exp(-np.arange(mh) / SR / 0.015)
+            out[s:s + mh] += _stereo(sh * 0.06, 0.15)
+    out = lp(out, 2800) + 0.04 * _stereo(np.sin(2 * np.pi * 146.83 * t_all), 0.0)
+    return norm(loopable(out), -6.5)
+
+
+def bgm_warm_heritage(dur: float = 24.0) -> np.ndarray:
+    """84 BPM warm pentatonic pad + gentle arpeggio."""
+    step_s = 60.0 / 84.0  # quarter note
+    total_steps = int(round((dur + 1.5) / step_s))
+    n = int(total_steps * step_s * SR)
+    t_all = np.arange(n) / SR
+    arp = [293.66, 392.00, 440.00, 493.88, 587.33, 493.88, 440.00, 392.00]
+    pad_freqs = [146.83, 220.00, 293.66]
+    out = np.zeros((n, 2), np.float32)
+    pad = sum(np.sin(2 * np.pi * f * t_all) for f in pad_freqs) * (0.08 + 0.02 * np.sin(2 * np.pi * 0.2 * t_all))
+    out += _stereo(pad, 0.0)
+    for idx in range(total_steps):
+        s = int(idx * step_s * SR)
+        m = min(int(0.75 * SR), n - s)
+        if m <= 0:
+            break
+        tt = np.arange(m) / SR
+        f = arp[idx % len(arp)]
+        note = (np.sin(2 * np.pi * f * tt) + 0.2 * np.sin(2 * np.pi * f * 2 * tt)) * np.exp(-tt / 0.35) * np.minimum(1.0, tt / 0.008)
+        out[s:s + m] += _stereo(note * 0.22, 0.18 if idx % 2 == 0 else -0.18)
+    out = lp(out, 2600)
+    return norm(loopable(out), -6.5)
+
+
 def main() -> int:
     items = {
         "ambience/night_river_insects_loop.wav": night_bed(),
         "ambience/day_river_birds_loop.wav": day_bed(),
         "ambience/wind_golden_loop.wav": wind_bed(),
+        "bgm/bgm_investigative_hue_3d.wav": bgm_investigative_hue(),
+        "bgm/bgm_warm_heritage_3d.wav": bgm_warm_heritage(),
+        "impact/open_boom_whoosh.wav": open_boom_whoosh(),
+        "impact/cam_whoosh_orbit.wav": cam_whoosh_orbit(),
+        "impact/swap_zip_whoosh.wav": swap_zip_whoosh(),
+        "impact/tease_stinger_chime.wav": tease_stinger_chime(),
+        "impact/soft_riser.wav": soft_riser(),
+        "impact/whoosh_in.wav": whoosh_in(),
+        "impact/rubber_stamp_slam.wav": rubber_stamp_slam(),
+        "impact/stamp_sub_thump.wav": stamp_sub_thump(),
+        "impact/ding_winner_chime.wav": ding_winner_chime(),
+        "impact/rivet_hammer_hit_01.wav": rivet_hammer_hit(),
         "ui/label_pop_soft.wav": label_pop(),
         "ui/label_pop_soft_02.wav": label_pop(600.0),
         "ui/label_pop_soft_03.wav": label_pop(450.0),
@@ -230,6 +481,13 @@ def main() -> int:
         "ui/cloth_swish_01.wav": cloth_swish(0, 0.2),
         "ui/cloth_swish_02.wav": cloth_swish(1, 0.26),
         "ui/flag_flutter.wav": flag_flutter(),
+        "ui/timeline_active_chime.wav": timeline_active_chime(),
+        "ui/mascot_pop.wav": mascot_pop(),
+        "ui/outro_pop.wav": outro_pop(),
+        "ui/glass_glint.wav": glass_glint(),
+        "ui/archival_folder_flip.wav": archival_folder_flip(),
+        **{f"ui/light_switch_tock_{k + 1:02d}.wav": light_switch_tock(k) for k in range(6)},
+        **{f"ui/count_pop_{k + 1:02d}.wav": count_pop(k) for k in range(6)},
         **{f"ui/span_light_{k + 1:02d}.wav": span_light(k) for k in range(6)},
         **{f"ui/cam_glide_{s + 1:02d}.wav": cam_glide(s, d) for s, d in enumerate([0.9, 1.2, 0.75])},
     }

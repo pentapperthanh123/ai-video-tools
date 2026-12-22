@@ -50,7 +50,7 @@ const Inner: React.FC<{ ep: Episode3D; t: number; tex: Record<MascotPose, THREE.
   const world = useMemo(() => new HueWorld(ep.sets, tex), [ep.sets, tex]);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
-    lens: new LensBlur({ maxCoC: 18, nearScale: 0.35 }),
+    lens: new LensBlur({ maxCoC: 18, nearScale: 0.75 }),
     bloom: makeBloom(),
     tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
     grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
@@ -74,7 +74,7 @@ const Inner: React.FC<{ ep: Episode3D; t: number; tex: Record<MascotPose, THREE.
   const fp = focusAt(shot, t);
   fpt.set(fp[0], fp[1], fp[2]);
   fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
-  fx.lens.cInf = shot.blur ?? 6;
+  fx.lens.cInf = typeof shot.blur === "function" ? shot.blur(t) : (shot.blur ?? 6);
   gradeFor(fx.grade, shot.light);
   return (
     <>
@@ -92,6 +92,21 @@ export const Stage3D: React.FC<{ readonly ep: Episode3D; readonly tOffset?: numb
   const t = stillAt ?? frame / fps + tOffset;
   const shot = shotAt(ep.shots, t);
   const chip = showChip ? (ep.chips?.[shot.id] ?? ep.chip) : undefined;
+  const isStill = stillAt !== undefined;
+  let flashOpacity = 0;
+  if (!isStill && shot.flashAt) {
+    for (const fa of shot.flashAt) {
+      const df = (t - fa) * fps;
+      if (df >= 0 && df <= 4) flashOpacity = Math.max(flashOpacity, 0.85 * (1 - df / 4));
+    }
+  }
+  let xfadeOpacity = 0;
+  if (!isStill && shot.xfade && shot.xfade > 0) {
+    const dt = t - shot.a;
+    if (dt >= 0 && dt < shot.xfade) {
+      xfadeOpacity = 0.42 * (1 - dt / shot.xfade);
+    }
+  }
   return (
     <AbsoluteFill style={{ background: "#9fc3e8" }}>
       {tex ? (
@@ -100,7 +115,9 @@ export const Stage3D: React.FC<{ readonly ep: Episode3D; readonly tOffset?: numb
           <Inner ep={ep} t={t} tex={tex} aspect={width / height} />
         </ThreeCanvas>
       ) : null}
-      <OverlayLayer overlays={ep.overlays} shots={ep.shots} t={t} chip={chip} />
+      <OverlayLayer overlays={ep.overlays} shots={ep.shots} t={t} chip={chip} still={isStill} />
+      {xfadeOpacity > 0 ? <AbsoluteFill style={{ background: "#fff6e6", opacity: xfadeOpacity, pointerEvents: "none" }} /> : null}
+      {flashOpacity > 0 ? <AbsoluteFill style={{ background: "#ffffff", opacity: flashOpacity, pointerEvents: "none" }} /> : null}
     </AbsoluteFill>
   );
 };

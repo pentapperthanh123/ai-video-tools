@@ -1,0 +1,37 @@
+{
+  "ep": "ep01",
+  "engine": "edge-tts",
+  "voice": "vi-VN-HoaiMyNeural",
+  "tempo": 1.12,
+  "gap_sec": 0.30,
+  "lead_in_sec": 0.20,
+  "tail_sec": 0.50,
+  "ref_audio": "",
+  "viet_tts_url": "http://127.0.0.1:8298",
+  "scenes": [
+    {
+      "id": "ep01-s01-hook",
+      "text": "Nhìn cầu Trường Tiền chỉ có sáu vòm, vậy mười hai ở đâu ra?"
+    },
+    {
+      "id": "ep01-s02-dem-nhip",
+      "text": "Thật ra bạn đếm đúng rồi đấy. Bảy trụ cầu từ bờ nam qua bờ bắc chia đúng sáu khoảng, tức là sáu nhịp."
+    },
+    {
+      "id": "ep01-s03-12-vay",
+      "text": "Muốn tìm đủ mười hai, cứ nhìn hai bên hông cầu này. Mỗi nhịp có hai vòng thép hình vành lược, gọi là vày, biến âm của chữ vì. Sáu nhịp nhân đôi hai bên, thành đúng mười hai vày luôn!"
+    },
+    {
+      "id": "ep01-s04-dao-chu",
+      "text": "Ơ khoan, đúng ra mười hai vày, sáu nhịp, thế sao lại hát ngược? Theo tiến sĩ Trần Đức Anh Sơn, dân gian biết rõ, nhưng cố tình đảo chữ cho thuận tai, dễ bắt vần. Có dị bản còn hát gọn: cầu Trường Tiền sáu nhịp."
+    },
+    {
+      "id": "ep01-s05-xi-moong",
+      "text": "Giống hệt câu đúc lại xi-moong vậy: đọc chệch từ xi-măng chỉ để ăn vần với chữ con, chữ tròn cho xuôi tai."
+    },
+    {
+      "id": "ep01-s06-teaser",
+      "text": "Mà chuyện cây cầu này chưa hết đâu nhé: cùng một cây cầu lại có tới hai tấm biển, Trường Tiền và Tràng Tiền. Tập hai mình giải mã nhé!"
+    }
+  ]
+}

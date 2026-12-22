@@ -19,6 +19,78 @@
       "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
     },
     {
+      "path": "assets/audio/library/bgm/bgm_investigative_hue_3d.wav",
+      "duration_s": 24.056,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/bgm/bgm_warm_heritage_3d.wav",
+      "duration_s": 24.214,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/impact/open_boom_whoosh.wav",
+      "duration_s": 0.75,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/impact/cam_whoosh_orbit.wav",
+      "duration_s": 0.65,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/impact/swap_zip_whoosh.wav",
+      "duration_s": 0.52,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/impact/tease_stinger_chime.wav",
+      "duration_s": 0.85,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/impact/soft_riser.wav",
+      "duration_s": 1.4,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/impact/whoosh_in.wav",
+      "duration_s": 0.35,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/impact/rubber_stamp_slam.wav",
+      "duration_s": 0.38,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/impact/stamp_sub_thump.wav",
+      "duration_s": 0.45,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/impact/ding_winner_chime.wav",
+      "duration_s": 0.9,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/impact/rivet_hammer_hit_01.wav",
+      "duration_s": 0.42,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
       "path": "assets/audio/library/ui/label_pop_soft.wav",
       "duration_s": 0.16,
       "license": "series original",
@@ -57,6 +129,108 @@
     {
       "path": "assets/audio/library/ui/flag_flutter.wav",
       "duration_s": 1.2,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/timeline_active_chime.wav",
+      "duration_s": 0.65,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/mascot_pop.wav",
+      "duration_s": 0.16,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/outro_pop.wav",
+      "duration_s": 0.16,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/glass_glint.wav",
+      "duration_s": 0.55,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/archival_folder_flip.wav",
+      "duration_s": 0.32,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/light_switch_tock_01.wav",
+      "duration_s": 0.14,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/light_switch_tock_02.wav",
+      "duration_s": 0.14,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/light_switch_tock_03.wav",
+      "duration_s": 0.14,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/light_switch_tock_04.wav",
+      "duration_s": 0.14,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/light_switch_tock_05.wav",
+      "duration_s": 0.14,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/light_switch_tock_06.wav",
+      "duration_s": 0.14,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/count_pop_01.wav",
+      "duration_s": 0.22,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/count_pop_02.wav",
+      "duration_s": 0.22,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/count_pop_03.wav",
+      "duration_s": 0.22,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/count_pop_04.wav",
+      "duration_s": 0.22,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/count_pop_05.wav",
+      "duration_s": 0.22,
+      "license": "series original",
+      "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+    },
+    {
+      "path": "assets/audio/library/ui/count_pop_06.wav",
+      "duration_s": 0.22,
       "license": "series original",
       "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
     },

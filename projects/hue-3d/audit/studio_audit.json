@@ -6,12 +6,12 @@
       "short": "ep01",
       "data_dir": true,
       "src_dir": true,
-      "scenes_png": 0,
+      "scenes_png": 2,
       "cue_sheet": true,
       "qa_profile": "tiktok_9x16",
       "master_mp3": true,
       "srt": true,
-      "final_mp4": true
+      "final_mp4": false
     },
     {
       "episode": "ep02",
@@ -21,7 +21,7 @@
       "scenes_png": 0,
       "cue_sheet": false,
       "qa_profile": "tiktok_9x16",
-      "master_mp3": true,
+      "master_mp3": false,
       "srt": true,
       "final_mp4": false
     },
@@ -33,7 +33,7 @@
       "scenes_png": 0,
       "cue_sheet": false,
       "qa_profile": "tiktok_9x16",
-      "master_mp3": true,
+      "master_mp3": false,
       "srt": true,
       "final_mp4": false
     },
@@ -45,7 +45,7 @@
       "scenes_png": 0,
       "cue_sheet": false,
       "qa_profile": "tiktok_9x16",
-      "master_mp3": true,
+      "master_mp3": false,
       "srt": true,
       "final_mp4": false
     },
@@ -57,7 +57,7 @@
       "scenes_png": 0,
       "cue_sheet": false,
       "qa_profile": "tiktok_9x16",
-      "master_mp3": true,
+      "master_mp3": false,
       "srt": true,
       "final_mp4": false
     },
@@ -69,7 +69,7 @@
       "scenes_png": 0,
       "cue_sheet": false,
       "qa_profile": "tiktok_9x16",
-      "master_mp3": true,
+      "master_mp3": false,
       "srt": true,
       "final_mp4": false
     },
@@ -81,7 +81,7 @@
       "scenes_png": 0,
       "cue_sheet": false,
       "qa_profile": "tiktok_9x16",
-      "master_mp3": true,
+      "master_mp3": false,
       "srt": true,
       "final_mp4": false
     },
@@ -93,7 +93,7 @@
       "scenes_png": 0,
       "cue_sheet": false,
       "qa_profile": "tiktok_9x16",
-      "master_mp3": true,
+      "master_mp3": false,
       "srt": true,
       "final_mp4": false
     },
@@ -105,7 +105,7 @@
       "scenes_png": 0,
       "cue_sheet": false,
       "qa_profile": "tiktok_9x16",
-      "master_mp3": true,
+      "master_mp3": false,
       "srt": true,
       "final_mp4": false
     },
@@ -117,7 +117,7 @@
       "scenes_png": 0,
       "cue_sheet": false,
       "qa_profile": "tiktok_9x16",
-      "master_mp3": true,
+      "master_mp3": false,
       "srt": true,
       "final_mp4": false
     },
@@ -129,7 +129,7 @@
       "scenes_png": 0,
       "cue_sheet": false,
       "qa_profile": "tiktok_9x16",
-      "master_mp3": true,
+      "master_mp3": false,
       "srt": true,
       "final_mp4": false
     },
@@ -141,7 +141,7 @@
       "scenes_png": 0,
       "cue_sheet": false,
       "qa_profile": "tiktok_9x16",
-      "master_mp3": true,
+      "master_mp3": false,
       "srt": true,
       "final_mp4": false
     },
@@ -153,7 +153,7 @@
       "scenes_png": 0,
       "cue_sheet": false,
       "qa_profile": "long_vertical",
-      "master_mp3": true,
+      "master_mp3": false,
       "srt": true,
       "final_mp4": false
     }

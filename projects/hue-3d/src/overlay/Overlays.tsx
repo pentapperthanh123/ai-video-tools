@@ -19,8 +19,12 @@ export type OverlaySpec =
 
 const OUT = 0.25; // fade-out seconds
 
-const useAppear = (at: number, until: number | undefined, t: number) => {
+const useAppear = (at: number, until: number | undefined, t: number, still = false) => {
   const { fps } = useVideoConfig();
+  if (still || at < 0) {
+    const ok = still ? (at <= t && (until === undefined || t < until)) : (until === undefined || t < until);
+    return { s: 1, alpha: ok ? 1 : 0, live: ok };
+  }
   const f = Math.round((t - at) * fps);
   const s = spring({ frame: f, fps, config: { damping: 13, stiffness: 190, mass: 0.7 } });
   const out = until === undefined ? 1 : interpolate(t, [until - OUT, until], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -29,8 +33,8 @@ const useAppear = (at: number, until: number | undefined, t: number) => {
 
 const anchorX = (align: "l" | "c" | "r" | undefined) => (align === "l" ? "0%" : align === "r" ? "-100%" : "-50%");
 
-const Card: React.FC<{ o: Extract<OverlaySpec, { kind: "card" }>; t: number; u: number }> = ({ o, t, u }) => {
-  const { s, alpha, live } = useAppear(o.at, o.until, t);
+const Card: React.FC<{ o: Extract<OverlaySpec, { kind: "card" }>; t: number; u: number; still: boolean }> = ({ o, t, u, still }) => {
+  const { s, alpha, live } = useAppear(o.at, o.until, t, still);
   if (!live) return null;
   const tone = TONES[o.tone ?? "cream"], size = (o.size ?? 54) * u;
   return (
@@ -47,8 +51,8 @@ const Card: React.FC<{ o: Extract<OverlaySpec, { kind: "card" }>; t: number; u: 
   );
 };
 
-const Stamp: React.FC<{ o: Extract<OverlaySpec, { kind: "stamp" }>; t: number; u: number }> = ({ o, t, u }) => {
-  const { s, alpha, live } = useAppear(o.at, o.until, t);
+const Stamp: React.FC<{ o: Extract<OverlaySpec, { kind: "stamp" }>; t: number; u: number; still: boolean }> = ({ o, t, u, still }) => {
+  const { s, alpha, live } = useAppear(o.at, o.until, t, still);
   if (!live) return null;
   const tone = TONES[o.tone ?? "red"], size = (o.size ?? 70) * u;
   const slam = 1.7 - 0.7 * s;
@@ -63,8 +67,8 @@ const Stamp: React.FC<{ o: Extract<OverlaySpec, { kind: "stamp" }>; t: number; u
   );
 };
 
-const Big: React.FC<{ o: Extract<OverlaySpec, { kind: "big" }>; t: number; u: number }> = ({ o, t, u }) => {
-  const { s, alpha, live } = useAppear(o.at, o.until, t);
+const Big: React.FC<{ o: Extract<OverlaySpec, { kind: "big" }>; t: number; u: number; still: boolean }> = ({ o, t, u, still }) => {
+  const { s, alpha, live } = useAppear(o.at, o.until, t, still);
   if (!live) return null;
   const tone = TONES[o.tone ?? "gold"], size = (o.size ?? 190) * u, stroke = 10 * u;
   return (
@@ -80,8 +84,8 @@ const Big: React.FC<{ o: Extract<OverlaySpec, { kind: "big" }>; t: number; u: nu
   );
 };
 
-const Tag: React.FC<{ o: Extract<OverlaySpec, { kind: "tag" }>; t: number; u: number }> = ({ o, t, u }) => {
-  const { s, alpha, live } = useAppear(o.at, o.until, t);
+const Tag: React.FC<{ o: Extract<OverlaySpec, { kind: "tag" }>; t: number; u: number; still: boolean }> = ({ o, t, u, still }) => {
+  const { s, alpha, live } = useAppear(o.at, o.until, t, still);
   if (!live) return null;
   const tone = TONES[o.tone ?? "ink"], size = (o.size ?? 38) * u;
   return (
@@ -94,8 +98,8 @@ const Tag: React.FC<{ o: Extract<OverlaySpec, { kind: "tag" }>; t: number; u: nu
   );
 };
 
-const Quote: React.FC<{ o: Extract<OverlaySpec, { kind: "quote" }>; t: number; u: number }> = ({ o, t, u }) => {
-  const { s, alpha, live } = useAppear(o.at, o.until, t);
+const Quote: React.FC<{ o: Extract<OverlaySpec, { kind: "quote" }>; t: number; u: number; still: boolean }> = ({ o, t, u, still }) => {
+  const { s, alpha, live } = useAppear(o.at, o.until, t, still);
   if (!live) return null;
   const tone = TONES[o.tone ?? "cream"], size = (o.size ?? 58) * u;
   return (
@@ -110,8 +114,8 @@ const Quote: React.FC<{ o: Extract<OverlaySpec, { kind: "quote" }>; t: number; u
   );
 };
 
-const Mark: React.FC<{ o: Extract<OverlaySpec, { kind: "mark" }>; t: number; u: number; shot: ShotSpec; aspect: number }> = ({ o, t, u, shot, aspect }) => {
-  const { s, alpha, live } = useAppear(o.at, o.until, t);
+const Mark: React.FC<{ o: Extract<OverlaySpec, { kind: "mark" }>; t: number; u: number; shot: ShotSpec; aspect: number; still: boolean }> = ({ o, t, u, shot, aspect, still }) => {
+  const { s, alpha, live } = useAppear(o.at, o.until, t, still);
   if (!live || (o.only && o.only !== shot.id)) return null;
   const p = project(shot, t, o.world, aspect);
   if (!p.visible) return null;
@@ -133,7 +137,7 @@ const Chip: React.FC<{ text: string; u: number }> = ({ text, u }) => (
   </div>
 );
 
-export const OverlayLayer: React.FC<{ overlays: readonly OverlaySpec[]; shots: readonly ShotSpec[]; t: number; chip?: string }> = ({ overlays, shots, t, chip }) => {
+export const OverlayLayer: React.FC<{ overlays: readonly OverlaySpec[]; shots: readonly ShotSpec[]; t: number; chip?: string; still?: boolean }> = ({ overlays, shots, t, chip, still = false }) => {
   const { width, height } = useVideoConfig();
   const u = width / REF_W, aspect = width / height, shot = shotAt(shots, t);
   return (
@@ -141,12 +145,12 @@ export const OverlayLayer: React.FC<{ overlays: readonly OverlaySpec[]; shots: r
       {chip ? <Chip text={chip} u={u} /> : null}
       {overlays.map((o, i) => {
         switch (o.kind) {
-          case "card": return <Card key={i} o={o} t={t} u={u} />;
-          case "stamp": return <Stamp key={i} o={o} t={t} u={u} />;
-          case "big": return <Big key={i} o={o} t={t} u={u} />;
-          case "tag": return <Tag key={i} o={o} t={t} u={u} />;
-          case "quote": return <Quote key={i} o={o} t={t} u={u} />;
-          case "mark": return <Mark key={i} o={o} t={t} u={u} shot={shot} aspect={aspect} />;
+          case "card": return <Card key={i} o={o} t={t} u={u} still={still} />;
+          case "stamp": return <Stamp key={i} o={o} t={t} u={u} still={still} />;
+          case "big": return <Big key={i} o={o} t={t} u={u} still={still} />;
+          case "tag": return <Tag key={i} o={o} t={t} u={u} still={still} />;
+          case "quote": return <Quote key={i} o={o} t={t} u={u} still={still} />;
+          case "mark": return <Mark key={i} o={o} t={t} u={u} shot={shot} aspect={aspect} still={still} />;
           default: return null;
         }
       })}

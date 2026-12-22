@@ -1,190 +1,270 @@
-// Tập 01 (3D): "6 vài 12 nhịp — đếm đâu ra?". Same VO / timing / beats as the 2D release (hue-history ep01);
-// on-screen text copied from the 2D scenes (facts_lock ep01_lock). Beats = absolute body seconds.
-import { BEATS as B } from "@projects/hue-history/src/episodes/ep01/beats";
-import { TIMING } from "@projects/hue-history/src/episodes/ep01/timing";
+// Tập 01 (3D): "6 vài 12 nhịp — đếm đâu ra?" (Nâng cấp đồng bộ Hook 0–3s, Huế Level 2, 3D Cinematography & Overlays).
+import { BEATS as B } from "./beats";
+import { TIMING } from "./timing";
 import type { OverlaySpec } from "../../overlay/Overlays";
 import { SETS } from "../../three/sets";
 import { TT, TT_ANCHOR, ttMid, ttX } from "../../three/sets/truongTien";
 import { orbit, ShotSpec } from "../../three/spec";
 import { makeEpisode3D } from "../make";
-import VO from "@projects/hue-3d/episodes/ep01/out/vo_timing.json"; // copied from hue-history by scripts/sync_from_2d.py
+import VO from "@projects/hue-3d/episodes/ep01/out/vo_timing.json";
 
 const S = TIMING.scenes;
 const GOLD = "#f6c445", RED = "#d9483b", INDIGO = "#7b4fd0";
-const DY = TT.DECK + 0.3; // walkway / deck height for characters
-// VO words: Mèo Mệ "speaks" the narration (mouth on each word, gestures while talking)
+const DY = TT.DECK + 0.3;
 const TALK = VO.words.map(({ s, e, w }) => ({ s, e, w }));
-const upTo = (t: number, beats: number[]) => beats.filter((b) => t >= b).length; // how many beats have fired
+const upTo = (t: number, beats: readonly number[]) => beats.filter((b) => t >= b).length;
 
 const counting = (t: number) => {
-  const n = upTo(t, [B.s2_n1, B.s2_n2, B.s2_n3, B.s2_n4, B.s2_n5, B.s2_n6]);
+  const n = upTo(t, [0, 1, 2, 3, 4, 5].map((k) => B.s2_count + k * 0.14));
   const hl: Record<number, string> = {};
   for (let i = 1; i <= n; i++) hl[i] = GOLD;
   return hl;
 };
 
 const shots: ShotSpec[] = [
-  // S1 · hook at night: the bridge's colour show behind Mèo Mệ, then a high wide where the 6 spans light up one by
-  // one ("sao chỉ đếm được đúng sáu nhịp?") — each span its own colour, so "6" is obvious at a glance
+  // S1 (0.00 -> 4.359) · Hook ngay 0–3s: vào thẳng bờ sông đêm, đèn 6 vòm bật nối tiếp, rồi kéo rộng toàn cầu khi hỏi "12 ở mô ra?"
   {
-    id: "s1a", a: S[0].start, b: 4.4, set: "truongTien", light: "night", blur: 9,
-    params: () => ({ lights: "rainbow" }),
+    id: "s1a", a: S[0].start, b: B.s1_why12, set: "truongTien", light: "night", blur: 13,
+    params: (t) => ({ lights: "rainbow", litSpans: 1 + upTo(t, [0.18, 0.38, 0.58, 0.78, 0.98]) }),
     cam: [
-      { t: 0, pos: [-139, 7.4, 38], look: [-80, 9.5, -2], fov: 40 },
-      { t: 4.4, pos: [-138.5, 7.9, 37.2], look: [-76, 10.5, -2], fov: 40 },
+      { t: 0, pos: [-137.0, 6.2, 38.0], look: [-102, 9.2, 2], fov: 48, roll: -0.065 },
+      { t: B.s1_why12, pos: [-134.2, 7.0, 32.0], look: [-84, 10.6, -2], fov: 37, roll: -0.015 },
     ],
     cast: [
-      { kind: "mascot", pose: [{ t: 0, pose: "neutral" }, { t: B.s1_quote, pose: "pointing" }, { t: B.s1_look, pose: "shrug_question" }], pos: [-131.0, TT.BANK, 32.0], h: 2.8, hopAt: [B.s1_look], talk: TALK },
+      { kind: "mascot", pose: [{ t: 0, pose: "surprised" }, { t: 0.75, pose: "pointing" }], pos: [-131.0, TT.BANK, 29.0], h: 2.8, hopAt: [0.22, B.s1_six_voms], talk: TALK },
+      { kind: "folk", v: 1, pos: [-134.5, TT.BANK + 0.03, 18], walkTo: [-134.5, TT.BANK + 0.03, 30], from: 0, to: 3, scale: 0.92 },
+      { kind: "folk", v: 4, pos: [-135.5, TT.BANK + 0.03, 40], walkTo: [-135.5, TT.BANK + 0.03, 28], from: 0, to: 3, scale: 0.9 },
+    ],
+    fx: [
+      { kind: "stars", at: 0.22, pos: [-131.0, TT.BANK + 3.1, 29.0], size: 2.3, dur: 0.45 },
+      { kind: "burst", at: B.s1_six_voms, pos: [-129.3, TT.BANK + 2.35, 28.8], size: 1.9, dur: 0.36, color: "#ffd84a" },
+      { kind: "ring", at: 0.35, pos: [-100, 0.2, 10], size: 18, dur: 0.85 },
     ],
   },
   {
-    id: "s1b", a: 4.4, b: S[0].end, set: "truongTien", light: "night", blur: 3,
-    params: (t) => ({ lights: "rainbow", litSpans: upTo(t, [0, 1, 2, 3, 4, 5].map((k) => B.s1_count + k * 0.11)) }),
+    id: "s1b", a: B.s1_why12, b: S[0].end, set: "truongTien", light: "night", blur: 0,
+    kicks: [{ at: B.s1_why12, amp: 1.15, frames: 7 }],
+    flashAt: [S[0].end - 0.05],
+    params: () => ({ lights: "rainbow", litSpans: TT.N }),
     cam: [
-      { t: 4.4, pos: [-262, 62, 118], look: [-8, 4, -6], fov: 44 },
-      { t: S[0].end, pos: [-254, 58, 112], look: [-6, 5, -6], fov: 44 },
-    ],
-  },
-  // S2 · "1 nhịp = khoảng cầu giữa 2 trụ", then count 1→6 from the south bank along the bridge
-  {
-    // day reveal on the south bank: Mèo Mệ explains "1 nhịp = khoảng cầu bắc giữa 2 trụ" in front of span 1 …
-    id: "s2a", a: S[1].start, b: 10.4, set: "truongTien", light: "day", blur: 7,
-    cam: [
-      { t: S[1].start, pos: [-139.5, 7.2, 24], look: [-98, 10.5, -3], fov: 42 },
-      { t: 10.4, pos: [-139.0, 7.4, 23.4], look: [-97, 10.6, -3.6], fov: 42 },
+      orbit(B.s1_why12, [-14, 7, -4], 242, 31, 13, 43, 0.04),
+      orbit(S[0].end, [-10, 8, -4], 218, 20, 11, 40, 0),
     ],
     cast: [
-      { kind: "mascot", pose: [{ t: 0, pose: "neutral" }, { t: B.s2_def, pose: "pointing" }], pos: [-132.4, TT.BANK, 18.8], h: 2.8, hopAt: [B.s2_ok], talk: TALK },
+      { kind: "mascot", pose: "shrug_question", pos: [-131.0, TT.BANK, 29.0], h: 3.1, hopAt: [B.s1_why12 + 0.2], talk: TALK },
+    ],
+    fx: [
+      { kind: "ring", at: B.s1_why12 + 0.12, pos: [ttMid(3), 0.2, 8], size: 24, dur: 0.9 },
     ],
   },
+
+  // S2 (4.359 -> 11.649) · "Bạn đếm đúng rồi đó": xác nhận nhanh + tô sáng 7 trụ cầu + 6 nhịp bật vàng 1→6
   {
-    // … then the whole of span 1 between its two piers (needs the orbit: a span is wider than the 9:16 frame up close)
-    id: "s2c", a: 10.4, b: 12.0, set: "truongTien", light: "day", blur: 7,
-    params: (t) => ({ hl: t >= B.s2_piers ? { 1: GOLD } : {} }),
-    cam: [orbit(10.4, [ttMid(1), 8, 0], 128, 27, 7, 40), orbit(12.0, [ttMid(1), 8, 0], 122, 24, 6, 40)],
-  },
-  {
-    id: "s2b", a: 12.0, b: S[1].end, set: "truongTien", light: "day", blur: 2,
-    params: (t) => ({ hl: counting(t) }),
+    id: "s2a", a: S[1].start, b: B.s2_piers, set: "truongTien", light: "day", xfade: 0.24, blur: 12,
+    kicks: [{ at: B.s2_ok, amp: 1.0, frames: 6 }],
     cam: [
-      { t: 12.0, pos: [-228, 38, 84], look: [-44, 6, -4], fov: 42 },
-      { t: S[1].end, pos: [-222, 41, 80], look: [-40, 6, -4], fov: 42 },
+      { t: S[1].start, pos: [-138.8, 7.0, 25.0], look: [-104, 9.6, 2], fov: 44, roll: 0.04 },
+      { t: B.s2_piers, pos: [-134.8, 7.3, 21.6], look: [-96, 10.2, -3], fov: 37, roll: 0 },
+    ],
+    cast: [
+      { kind: "mascot", pose: [{ t: 0, pose: "neutral" }, { t: B.s2_ok, pose: "pointing" }], pos: [-132.2, TT.BANK, 18.8], h: 2.8, hopAt: [B.s2_ok], talk: TALK },
+      { kind: "folk", v: 3, pos: [-135, TT.BANK + 0.03, 12], walkTo: [-135, TT.BANK + 0.03, 24], from: S[1].start, to: B.s2_piers, scale: 0.94 },
     ],
   },
-  // S3 · vày: close on one comb truss, then both rows (front red 1–6, back indigo 7–12)
   {
-    id: "s3a", a: S[2].start, b: 23.0, set: "truongTien", light: "day", blur: 10,
-    params: (t) => ({ hl: {}, rows: t >= B.s3_comb ? { front: GOLD } : {} }),
+    id: "s2c", a: B.s2_piers, b: B.s2_count, set: "truongTien", light: "day", blur: 5,
+    params: () => ({ hl: { 1: GOLD }, hlPiers: [0, 1, 2, 3, 4, 5, 6] }),
     cam: [
-      { t: S[2].start, pos: [-96, DY + 1.6, 12], look: [-104, DY + 6, 3.4], fov: 46 },
-      { t: 23.0, pos: [-92, DY + 1.8, 13], look: [-102, DY + 6.5, 3.4], fov: 46 },
+      orbit(B.s2_piers, [ttMid(1), 7.5, 0], 146, 26, 8, 42, -0.02),
+      orbit(B.s2_count, [ttMid(2), 7.5, 0], 134, 17, 7, 40, 0),
     ],
   },
   {
-    id: "s3b", a: 23.0, b: S[2].end, set: "truongTien", light: "day", blur: 3,
+    id: "s2b", a: B.s2_count, b: S[1].end, set: "truongTien", light: "day", blur: 0,
+    kicks: [{ at: B.s2_total, amp: 1.15, frames: 7 }],
+    params: (t) => ({ hl: counting(t), hlPiers: [0, 1, 2, 3, 4, 5, 6] }),
+    cam: [
+      { t: B.s2_count, pos: [-188, 26, 72], look: [-64, 8, 0], fov: 42, roll: 0.02 },
+      { t: S[1].end, pos: [-54, 34, 88], look: [18, 8, 0], fov: 40, roll: 0 },
+    ],
+    cast: [
+      { kind: "folk", v: 0, pos: [-95, DY, 4.7], walkTo: [-65, DY, 4.7], from: B.s2_count, to: S[1].end, scale: 0.95 },
+      { kind: "folk", v: 5, pos: [10, DY, 4.7], walkTo: [-22, DY, 4.7], from: B.s2_count, to: S[1].end, scale: 0.95 },
+    ],
+  },
+
+  // S3 (11.649 -> 23.717) · Ngó hai bên hông cầu → Cận giàn thép vành lược → Tách trục 3D thấy 2 mặt trước/sau → = 12 VÀY
+  {
+    id: "s3a", a: S[2].start, b: 15.35, set: "truongTien", light: "day", blur: 8,
+    params: () => ({ rows: { front: RED, back: INDIGO } }),
+    cam: [
+      { t: S[2].start, pos: [-126, DY + 9.5, 16], look: [-92, DY + 4, 0], fov: 46, roll: -0.05 },
+      { t: 15.35, pos: [-112, DY + 6.0, 13.5], look: [-96, DY + 5.0, 2.5], fov: 42, roll: 0.02 },
+    ],
+    cast: [
+      { kind: "folk", v: 2, pos: [-115, DY, 4.8], walkTo: [-96, DY, 4.8], from: S[2].start, to: 15.35, scale: 0.95 },
+    ],
+  },
+  {
+    id: "s3b1", a: 15.35, b: B.s3_two, set: "truongTien", light: "day", blur: 11,
+    params: (t) => ({ rows: t >= B.s3_comb ? { front: GOLD } : {} }),
+    cam: [
+      { t: 15.35, pos: [-114, DY + 1.4, 8.6], look: [-98, DY + 5.4, 3.4], fov: 45, roll: -0.04 },
+      { t: B.s3_two, pos: [-86, DY + 4.8, 13.0], look: [-99, DY + 5.6, 3.4], fov: 41, roll: 0.03 },
+    ],
+    cast: [
+      { kind: "folk", v: 6, pos: [-84, DY, 4.6], walkTo: [-106, DY, 4.6], from: 15.35, to: B.s3_two, scale: 0.96 },
+    ],
+  },
+  {
+    id: "s3b2", a: B.s3_two, b: B.s3_12 - 0.12, set: "truongTien", light: "day", blur: 5,
     params: (t) => ({
       hl: t < B.s3_front ? { 1: GOLD } : {},
-      rows: { front: t >= B.s3_front ? RED : undefined, back: t >= B.s3_back ? INDIGO : undefined },
+      rows: { front: t >= B.s3_front ? RED : RED, back: t >= B.s3_back ? INDIGO : INDIGO },
     }),
     cam: [
-      { t: 23.0, pos: [-150, 30, 48], look: [-86, 9, 0], fov: 40 },
-      { t: 24.4, pos: [-258, 84, 122], look: [-4, 4, -6], fov: 44 },
-      { t: S[2].end, pos: [-252, 82, 118], look: [-2, 4, -6], fov: 44 },
+      { t: B.s3_two, pos: [-123, DY + 9.2, 11.8], look: [ttMid(1), DY + 4.4, 0], fov: 47, roll: 0.035 },
+      { t: B.s3_12 - 0.12, pos: [-186, 50, 68], look: [-18, 8, -2], fov: 42, roll: 0 },
     ],
   },
-  // S4 · đảo chữ: Mèo Mệ reads the dossier on the walkway; then a golden wide while the swap lands
   {
-    id: "s4a", a: S[3].start, b: 35.0, set: "truongTien", light: "day", blur: 12,
+    id: "s3b3", a: B.s3_12 - 0.12, b: S[2].end, set: "truongTien", light: "day", blur: 0,
+    kicks: [{ at: B.s3_12, amp: 1.4, frames: 8 }],
+    flashAt: [B.s3_12],
+    params: () => ({ rows: { front: RED, back: INDIGO } }),
     cam: [
-      { t: S[3].start, pos: [-50.5, DY + 1.9, 5.0], look: [-58, DY + 1.5, 4.8], fov: 44 },
-      { t: 35.0, pos: [-51.5, DY + 1.8, 5.0], look: [-58, DY + 1.5, 4.8], fov: 44 },
+      { t: B.s3_12 - 0.12, pos: [-226, 66, 98], look: [-4, 6, -4], fov: 43, roll: -0.02 },
+      { t: S[2].end, pos: [-210, 58, 90], look: [-4, 6, -4], fov: 39, roll: 0 },
+    ],
+  },
+
+  // S4 (23.717 -> 37.798) · Đảo chữ: Dolly theo Mèo Mệ → Cận mặt nước hoàng hôn ngược nắng → Kỳ Đài & Phu Văn Lâu sắc nét
+  {
+    id: "s4a", a: S[3].start, b: B.s4_ts, set: "truongTien", light: "day", blur: 13,
+    cam: [
+      { t: S[3].start, pos: [-50.5, DY + 1.85, 5.2], look: [-58, DY + 1.5, 4.8], fov: 43, roll: -0.03 },
+      { t: B.s4_ts, pos: [-59.0, DY + 1.75, 5.1], look: [-66, DY + 1.5, 4.8], fov: 37, roll: 0.02 },
     ],
     cast: [
-      { kind: "mascot", pose: [{ t: 0, pose: "magnifying_glass" }, { t: 30.82, pose: "shrug_question" }, { t: B.s4_ts, pose: "reading_archive" }], pos: [-58, DY, 4.8], h: 2.6, hopAt: [B.s4_ts], talk: TALK },
-      { kind: "folk", v: 2, pos: [-78, DY, 4.5], walkTo: [-62, DY, 4.5], from: S[3].start, to: 35, scale: 0.95 },
+      {
+        kind: "mascot",
+        pose: [{ t: 0, pose: "magnifying_glass" }, { t: 26.5, pose: "shrug_question" }],
+        pos: [-58, DY, 4.8],
+        walkTo: [-66, DY, 4.8],
+        from: S[3].start,
+        to: B.s4_ts,
+        h: 2.6,
+        hopAt: [B.s4_reverse],
+        talk: TALK,
+      },
+      { kind: "folk", v: 2, pos: [-78, DY, 4.5], walkTo: [-62, DY, 4.5], from: S[3].start, to: B.s4_ts, scale: 0.95 },
+      { kind: "folk", v: 5, pos: [-62, DY, -4.6], walkTo: [-76, DY, -4.6], from: S[3].start, to: B.s4_ts, scale: 0.94 },
     ],
   },
   {
-    // golden view from above the Kinh Thành wall: Kỳ Đài + Phu Văn Lâu (north-bank symbols) in front, the bridge beyond
-    id: "s4b", a: 35.0, b: S[3].end, set: "truongTien", light: "golden", blur: 3,
-    focus: [180, 12, -100],
+    id: "s4b1", a: B.s4_ts, b: B.s4_variant, set: "truongTien", light: "golden", xfade: 0.25, blur: 5,
+    kicks: [{ at: B.s4_swap, amp: 1.2, frames: 7 }],
+    params: () => ({ rows: { front: RED, back: INDIGO } }),
     cam: [
-      // from above the south bank, east of the bridge, looking north-west across the river: the bridge in front,
-      // Phu Văn Lâu + Kỳ Đài beyond it (upstream, on the left of the north end), as seen from the Lê Lợi side
-      { t: 35.0, pos: [-150, 60, 60], look: [172, 24, -96], fov: 30 },
-      { t: S[3].end, pos: [-136, 55, 50], look: [174, 25, -98], fov: 28 },
+      { t: B.s4_ts, pos: [-96, 6.4, 46], look: [8, 10.5, -12], fov: 39, roll: 0.04 },
+      { t: B.s4_variant, pos: [-66, 8.6, 34], look: [16, 11.2, -12], fov: 35, roll: 0 },
     ],
-    sunAz: -60, sunEl: 12,
-  },
-  // S5 · xi-moong (pier close-up), then the teaser for Tập 2 at sunset
-  {
-    id: "s5a", a: S[4].start, b: 47.0, set: "truongTien", light: "golden", blur: 8,
-    cam: [orbit(S[4].start, [ttX(2), 5, 6], 26, 34, 8, 40), orbit(47.0, [ttX(2), 5.5, 6], 22, 26, 6, 40)],
+    cast: [
+      { kind: "mascot", pose: "reading_archive", pos: [-82, DY, 4.8], h: 2.6, hopAt: [B.s4_swap], talk: TALK },
+    ],
+    sunAz: 6, sunEl: 7,
   },
   {
-    id: "s5b", a: 47.0, b: S[4].end + 1, set: "truongTien", light: "night", blur: 6,
-    params: () => ({ lights: "rainbow" }),
+    id: "s4b2", a: B.s4_variant, b: S[3].end, set: "truongTien", light: "golden", blur: 0,
+    focus: [180, 14, -96],
     cam: [
-      { t: 47.0, pos: [-139, 7.4, 38], look: [-80, 10, -2], fov: 40 },
-      { t: S[4].end, pos: [-139.5, 7.7, 38.5], look: [-76, 11, -2], fov: 40 },
+      { t: B.s4_variant, pos: [-144, 54, 54], look: [172, 23, -96], fov: 31, roll: -0.02 },
+      { t: S[3].end, pos: [-126, 47, 44], look: [174, 24, -98], fov: 28, roll: 0 },
     ],
-    cast: [{ kind: "mascot", pose: [{ t: 0, pose: "neutral" }, { t: 47.75, pose: "pointing" }], pos: [-131.0, TT.BANK, 32.0], h: 2.8, hopAt: [B.s5_next], talk: TALK }],
+    sunAz: -56, sunEl: 11,
+  },
+
+  // S5 (37.798 -> 44.487) · Xi-moong: Lướt sát trụ đá cầu trên mặt sông lúc hoàng hôn
+  {
+    id: "s5a", a: S[4].start, b: S[4].end, set: "truongTien", light: "golden", blur: 10,
+    kicks: [{ at: B.s5_xm, amp: 0.85, frames: 6 }],
+    params: () => ({ hlPiers: [2] }),
+    cam: [
+      orbit(S[4].start, [ttX(2), 4.4, 4], 22, 38, 7, 42, -0.03),
+      orbit(S[4].end, [ttX(2), 4.8, 4], 15, 18, 5, 38, 0),
+    ],
+  },
+
+  // S6 (44.487 -> 52.799) · Teaser Tập 2: Hai biển 3D đầu cầu Trường Tiền vs Tràng Tiền ban đêm
+  {
+    id: "s6a", a: S[5].start, b: S[5].end + 1, set: "truongTien", light: "night", xfade: 0.25, blur: 10,
+    kicks: [{ at: B.s6_sign1, amp: 0.9, frames: 6 }, { at: B.s6_ep2, amp: 1.0, frames: 6 }],
+    params: () => ({ lights: "rainbow", signs: true }),
+    cam: [
+      { t: S[5].start, pos: [-130.5, 7.6, 17.5], look: [-112, 9.2, 2], fov: 43, roll: -0.04 },
+      { t: S[5].end, pos: [-125.0, 8.3, 12.2], look: [-98, 9.8, -1], fov: 37, roll: 0 },
+    ],
+    cast: [
+      { kind: "mascot", pose: [{ t: 0, pose: "shrug_question" }, { t: B.s6_ep2, pose: "pointing" }], pos: [-129.0, TT.BANK, 12.5], h: 2.75, hopAt: [B.s6_sign1, B.s6_ep2], talk: TALK },
+      { kind: "folk", v: 4, pos: [-126, DY, 4.7], walkTo: [-114, DY, 4.7], from: S[5].start, to: S[5].end, scale: 0.94 },
+    ],
   },
 ];
 
 const overlays: OverlaySpec[] = [
-  // S1
-  { kind: "quote", at: B.s1_quote, until: 4.4, x: 0.5, y: 0.22, text: "Cầu Trường Tiền sáu vài, mười hai nhịp", source: "CA DAO XỨ HUẾ", w: 0.8, size: 60 },
-  { kind: "tag", at: B.s1_12, until: 4.4, x: 0.62, y: 0.34, text: "mười hai nhịp", tone: "gold", size: 42, rot: -4 },
-  ...[1, 2, 3, 4, 5, 6].map((i): OverlaySpec => ({ kind: "mark", at: B.s1_count + (i - 1) * 0.11, until: S[0].end, world: TT_ANCHOR.spanTop(i), text: String(i), size: 40, lift: 18, only: "s1b" })),
-  { kind: "stamp", at: B.s1_six, until: S[0].end, x: 0.5, y: 0.26, text: "CHỈ THẤY 6?", size: 92, tone: "red" },
-  // visual fact only (the bridge's night lighting changes colour span by span); no install date / specs claimed
-  { kind: "tag", at: 4.55, until: S[0].end, x: 0.5, y: 0.14, text: "ĐÊM XUỐNG · MỖI NHỊP MỘT MÀU", tone: "violet", size: 40, rot: -2 },
-  // S2
-  { kind: "stamp", at: B.s2_ok, until: 12.0, x: 0.5, y: 0.2, text: "ĐẾM ĐÚNG", size: 84, tone: "green", rot: -6 },
-  { kind: "card", at: B.s2_def, until: 12.0, x: 0.5, y: 0.34, kicker: "ĐỊNH NGHĨA", title: "1 NHỊP", lines: ["= khoảng cầu giữa 2 trụ"], w: 0.66, size: 64 },
-  { kind: "mark", at: B.s2_piers, until: 12.0, world: TT_ANCHOR.pier(0), text: "TRỤ", tone: "ink", size: 36, only: "s2c" },
-  { kind: "mark", at: B.s2_piers + 0.15, until: 12.0, world: TT_ANCHOR.pier(1), text: "TRỤ", tone: "ink", size: 36, only: "s2c" },
-  { kind: "tag", at: B.s2_south, until: S[1].end, x: 0.24, y: 0.74, text: "↓ BỜ NAM", tone: "sky", size: 38 },
-  { kind: "tag", at: B.s2_north, until: S[1].end, x: 0.74, y: 0.27, text: "BỜ BẮC ↑", tone: "sky", size: 38 },
-  ...[B.s2_n1, B.s2_n2, B.s2_n3, B.s2_n4, B.s2_n5, B.s2_n6].map((at, k): OverlaySpec => ({ kind: "mark", at, until: S[1].end, world: TT_ANCHOR.spanTop(k + 1), text: String(k + 1), size: 46, lift: 16, only: "s2b" })),
-  { kind: "big", at: B.s2_total, until: S[1].end, x: 0.5, y: 0.16, text: "= 6 NHỊP", size: 150, tone: "gold" },
-  // S3
-  { kind: "card", at: B.s3_vay, until: 23.0, x: 0.5, y: 0.2, kicker: "THUẬT NGỮ", title: "VÀY", lines: [], w: 0.5, size: 92 },
-  { kind: "tag", at: B.s3_vi, until: 23.0, x: 0.5, y: 0.31, text: "← biến âm của chữ “vì”", tone: "cream", size: 40 },
-  { kind: "tag", at: B.s3_comb, until: 23.0, x: 0.42, y: 0.66, text: "vòng thép hình vành lược", tone: "gold", size: 38, rot: -3 },
-  { kind: "mark", at: B.s3_two, until: B.s3_front, world: TT_ANCHOR.spanTop(1), text: "2 VÀY", size: 44, only: "s3b" },
-  ...[1, 2, 3, 4, 5, 6].map((i): OverlaySpec => ({ kind: "mark", at: B.s3_front + (i - 1) * 0.08, until: S[2].end, world: [ttMid(i), TT_ANCHOR.archTop(i, 1)[1] + 0.6, TT.TZ + 0.5], text: String(i), tone: "red", size: 34, lift: 14, only: "s3b" })),
-  ...[1, 2, 3, 4, 5, 6].map((i): OverlaySpec => ({ kind: "mark", at: B.s3_back + (i - 1) * 0.08, until: S[2].end, world: [ttMid(i) + 4, TT_ANCHOR.archTop(i, -1)[1] + 0.6, -TT.TZ - 0.5], text: String(i + 6), tone: "violet", size: 34, lift: 44, only: "s3b" })),
-  { kind: "big", at: B.s3_mult, until: S[2].end, x: 0.5, y: 0.15, text: "6 × 2", size: 150, tone: "cream" },
-  { kind: "stamp", at: B.s3_12, until: S[2].end, x: 0.5, y: 0.27, text: "= 12 VÀY", size: 88, tone: "red" },
-  // S4
-  { kind: "card", at: B.s4_q, until: 35.0, x: 0.5, y: 0.17, kicker: "CÂU HÁT", title: "6 VÀI · 12 NHỊP", w: 0.74, size: 66, tone: "cream" },
-  { kind: "card", at: B.s4_ts, until: 35.0, x: 0.5, y: 0.275, kicker: "THEO NGHIÊN CỨU · HỒ SƠ", title: "TS. Trần Đức Anh Sơn", lines: ["Đảo chữ cho thuận vần (vài / vày)"], w: 0.76, size: 46, tone: "gold", rot: 1.5 },
-  { kind: "card", at: B.s4_truth, until: S[3].end, x: 0.5, y: 0.14, kicker: "THỰC TẾ", title: "12 VÀY · 6 NHỊP", w: 0.7, size: 60, tone: "green" },
-  { kind: "big", at: B.s4_swap, until: S[3].end, x: 0.5, y: 0.225, text: "12 ⇄ 6", size: 100, tone: "gold" },
-  { kind: "tag", at: B.s4_rhyme, until: S[3].end, x: 0.5, y: 0.3, text: "THUẬN TAI · DỄ BẮT VẦN", tone: "red", size: 38, rot: -3 },
-  { kind: "quote", at: B.s4_variant, until: S[3].end, x: 0.5, y: 0.66, text: "Cầu Trường Tiền sáu nhịp…", source: "DỊ BẢN", w: 0.68, size: 48, rot: -1 },
-  // S5
-  { kind: "card", at: B.s5_xm, until: 47.0, x: 0.5, y: 0.18, kicker: "ĐỌC TRẠI", title: "đúc lại xi‑moong", lines: ["xi-măng → xi-moong"], w: 0.74, size: 64 },
-  { kind: "tag", at: B.s5_doc, until: 47.0, x: 0.5, y: 0.3, text: "CHO ĂN VẦN", tone: "red", size: 44, rot: -4 },
-  { kind: "tag", at: B.s5_con, until: 47.0, x: 0.36, y: 0.39, text: "con", tone: "gold", size: 56 },
-  { kind: "tag", at: B.s5_tron, until: 47.0, x: 0.64, y: 0.39, text: "tròn", tone: "gold", size: 56 },
-  { kind: "tag", at: B.s5_next, x: 0.5, y: 0.14, text: "TẬP 02", tone: "ink", size: 40 },
-  { kind: "card", at: B.s5_sign1, x: 0.28, y: 0.27, title: "TRƯỜNG TIỀN", lines: ["Bê tông (tên gốc)"], size: 46, tone: "silver", rot: -3 },
-  { kind: "card", at: B.s5_sign2, x: 0.72, y: 0.27, title: "TRÀNG TIỀN", lines: ["Khung sắt (1995)"], size: 46, tone: "silver", rot: 3 },
-  { kind: "big", at: B.s5_sign2, x: 0.5, y: 0.27, text: "≠", size: 110, tone: "red" },
+  // S1 (Hook 0–3s gọn gàng, không spam card)
+  { kind: "tag", at: -0.2, until: B.s1_why12, x: 0.5, y: 0.16, text: "6 VÀI · 12 NHỊP?", tone: "gold", size: 46, rot: -2 },
+  { kind: "stamp", at: B.s1_why12, until: S[0].end, x: 0.5, y: 0.22, text: "6 VÒM ≠ 12?", size: 88, tone: "red" },
+
+  // S2 (Bờ Nam/Bắc an toàn ở y <= 0.65, không đè phụ đề)
+  { kind: "stamp", at: B.s2_ok, until: B.s2_piers, x: 0.5, y: 0.19, text: "ĐẾM ĐÚNG", size: 84, tone: "green", rot: -5 },
+  { kind: "card", at: B.s2_piers, until: B.s2_count, x: 0.5, y: 0.19, kicker: "KHOẢNG CẦU", title: "7 TRỤ = 6 NHỊP", w: 0.68, size: 58 },
+  { kind: "tag", at: B.s2_south, until: S[1].end, x: 0.23, y: 0.65, text: "↓ BỜ NAM", tone: "sky", size: 38 },
+  { kind: "tag", at: B.s2_north, until: S[1].end, x: 0.77, y: 0.25, text: "BỜ BẮC ↑", tone: "sky", size: 38 },
+  ...[0, 1, 2, 3, 4, 5].map((k): OverlaySpec => ({ kind: "mark", at: B.s2_count + k * 0.14, until: B.s2_total + 0.15, world: TT_ANCHOR.spanTop(k + 1), text: String(k + 1), size: 44, lift: 16, only: "s2b" })),
+  { kind: "big", at: B.s2_total, until: S[1].end, x: 0.5, y: 0.16, text: "= 6 NHỊP", size: 146, tone: "gold" },
+
+  // S3 (Vày = vì, tách 2 mặt trước đỏ / sau tím rõ ràng)
+  { kind: "card", at: 15.4, until: B.s3_two, x: 0.5, y: 0.18, kicker: "VÒNG THÉP VÀNH LƯỢC", title: "VÀY (chữ “vì”)", w: 0.7, size: 58, tone: "gold" },
+  { kind: "mark", at: B.s3_two, until: B.s3_12 - 0.12, world: TT_ANCHOR.archTop(1, 1), text: "VÀY TRƯỚC", tone: "red", size: 34, lift: 22, only: "s3b2" },
+  { kind: "mark", at: B.s3_two + 0.15, until: B.s3_12 - 0.12, world: TT_ANCHOR.archTop(1, -1), text: "VÀY SAU", tone: "violet", size: 34, lift: 44, only: "s3b2" },
+  ...[1, 2, 3, 4, 5, 6].map((i): OverlaySpec => ({ kind: "mark", at: B.s3_front + (i - 1) * 0.06, until: B.s3_12 - 0.12, world: [ttMid(i), TT_ANCHOR.archTop(i, 1)[1] + 0.6, TT.TZ + 0.5], text: String(i), tone: "red", size: 32, lift: 14, only: "s3b2" })),
+  ...[1, 2, 3, 4, 5, 6].map((i): OverlaySpec => ({ kind: "mark", at: B.s3_back + (i - 1) * 0.06, until: B.s3_12 - 0.12, world: [ttMid(i) + 4, TT_ANCHOR.archTop(i, -1)[1] + 0.6, -TT.TZ - 0.5], text: String(i + 6), tone: "violet", size: 32, lift: 38, only: "s3b2" })),
+  { kind: "big", at: B.s3_12 - 0.12, until: S[2].end, x: 0.5, y: 0.16, text: "6 × 2", size: 145, tone: "cream" },
+  { kind: "stamp", at: B.s3_12, until: S[2].end, x: 0.5, y: 0.28, text: "= 12 VÀY", size: 88, tone: "red" },
+
+  // S4 (Từng thẻ một không xếp chồng, 12 ⇄ 6 ngay giữa lúc đảo chữ)
+  { kind: "card", at: B.s4_q, until: B.s4_ts, x: 0.5, y: 0.18, kicker: "NGƯỢC ĐỜI?", title: "12 VÀY · 6 NHỊP", w: 0.72, size: 60, tone: "cream" },
+  { kind: "card", at: B.s4_ts, until: B.s4_swap, x: 0.5, y: 0.18, kicker: "THEO NGHIÊN CỨU", title: "TS. Trần Đức Anh Sơn", lines: ["Đảo chữ cho thuận tai, dễ bắt vần"], w: 0.78, size: 46, tone: "gold", rot: 1.5 },
+  { kind: "big", at: B.s4_swap, until: B.s4_variant, x: 0.5, y: 0.21, text: "12 ⇄ 6", sub: "6 vài · 12 nhịp cho thuận tai", size: 112, tone: "gold" },
+  { kind: "quote", at: B.s4_variant, until: S[3].end, x: 0.5, y: 0.63, text: "Cầu Trường Tiền sáu nhịp…", source: "DỊ BẢN", w: 0.68, size: 48, rot: -1 },
+
+  // S5 (Xi-moong)
+  { kind: "card", at: B.s5_xm, until: S[4].end, x: 0.5, y: 0.18, kicker: "ĐỌC TRẠI CHO XUÔI", title: "đúc lại xi‑moong", lines: ["xi-măng → xi-moong"], w: 0.74, size: 60 },
+  { kind: "tag", at: B.s5_con, until: S[4].end, x: 0.36, y: 0.33, text: "con", tone: "gold", size: 54 },
+  { kind: "tag", at: B.s5_tron, until: S[4].end, x: 0.64, y: 0.33, text: "tròn", tone: "gold", size: 54 },
+
+  // S6 (Teaser Tập 2)
+  { kind: "tag", at: B.s6_next, x: 0.5, y: 0.14, text: "TẬP 02", tone: "ink", size: 42 },
+  { kind: "card", at: B.s6_sign1, x: 0.28, y: 0.27, title: "TRƯỜNG TIỀN", lines: ["Tấm biển #1"], size: 44, tone: "silver", rot: -3 },
+  { kind: "card", at: B.s6_sign2, x: 0.72, y: 0.27, title: "TRÀNG TIỀN", lines: ["Tấm biển #2"], size: 44, tone: "silver", rot: 3 },
+  { kind: "big", at: B.s6_sign2, x: 0.5, y: 0.27, text: "≠", size: 108, tone: "red" },
 ];
 
 const CHIPS: Record<string, string> = {
-  s1a: "TẬP 01 · MỞ BÀI", s1b: "TẬP 01 · MỞ BÀI", s2a: "TẬP 01 · ĐẾM NHỊP", s2c: "TẬP 01 · ĐẾM NHỊP", s2b: "TẬP 01 · ĐẾM NHỊP", s3a: "TẬP 01 · 12 VÀY", s3b: "TẬP 01 · 12 VÀY",
-  s4a: "TẬP 01 · ĐẢO CHỮ", s4b: "TẬP 01 · ĐẢO CHỮ", s5a: "TẬP 01 · CHỐT", s5b: "TẬP 01 · CHỐT",
+  s1a: "TẬP 01 · 6 VÒM ≠ 12?", s1b: "TẬP 01 · 6 VÒM ≠ 12?",
+  s2a: "TẬP 01 · ĐẾM NHỊP", s2c: "TẬP 01 · ĐẾM NHỊP", s2b: "TẬP 01 · ĐẾM NHỊP",
+  s3a: "TẬP 01 · 12 VÀY", s3b1: "TẬP 01 · 12 VÀY", s3b2: "TẬP 01 · 12 VÀY", s3b3: "TẬP 01 · 12 VÀY",
+  s4a: "TẬP 01 · ĐẢO CHỮ", s4b1: "TẬP 01 · ĐẢO CHỮ", s4b2: "TẬP 01 · ĐẢO CHỮ",
+  s5a: "TẬP 01 · XI-MOONG", s6a: "TẬP 01 · HẸN TẬP 2",
 };
 
 const COVER_SHOT: ShotSpec = {
-  id: "cover", a: 0, b: 1, set: "truongTien", light: "golden", blur: 4,
+  id: "cover", a: 0, b: 1, set: "truongTien", light: "golden", blur: 0,
   params: () => ({ hl: { 1: GOLD, 2: GOLD, 3: GOLD, 4: GOLD, 5: GOLD, 6: GOLD } }),
-  cam: [{ t: 0, pos: [-228, 38, 84], look: [-44, 6, -4], fov: 42 }],
+  cam: [{ t: 0, pos: [-144, 13.5, 42], look: [-65, 11, -6], fov: 40, roll: -0.03 }],
+  cast: [{ kind: "mascot", pose: "pointing", pos: [-116, DY, 4.7], h: 3.1 }],
+  sunAz: -50, sunEl: 12,
 };
 
 export const EP01_3D = makeEpisode3D({
@@ -192,15 +272,14 @@ export const EP01_3D = makeEpisode3D({
   name: "EP01-6-Vai-12-Nhip",
   title: "6 vài 12 nhịp — đếm đâu ra?",
   timing: TIMING,
-  srtPath: "subtitles/ep01.3d.srt", // re-cut phrases (scripts/resegment_srt.py), same words as the VO
+  srtPath: "subtitles/ep01.3d.srt",
   body: { sets: SETS, shots, overlays, chips: CHIPS },
   cover: {
     sets: SETS, shots: [COVER_SHOT],
     overlays: [
-      { kind: "tag", at: 0, x: 0.5, y: 0.1, text: "HUẾ CỦA TUI · TẬP 01", size: 34, tone: "ink" },
-      { kind: "big", at: -1, x: 0.5, y: 0.2, text: "6 VÀI", size: 170, tone: "gold" },
-      { kind: "big", at: -1, x: 0.5, y: 0.31, text: "12 NHỊP", size: 150, tone: "cream" },
-      { kind: "stamp", at: -1, x: 0.5, y: 0.43, text: "ĐẾM ĐÂU RA?", size: 84, tone: "red" },
+      { kind: "tag", at: -1, x: 0.5, y: 0.09, text: "HUẾ CỦA TUI · TẬP 01", size: 34, tone: "ink" },
+      { kind: "big", at: -1, x: 0.5, y: 0.18, text: "6 VÀI · 12 NHỊP", size: 128, tone: "gold" },
+      { kind: "stamp", at: -1, x: 0.5, y: 0.30, text: "ĐẾM ĐÂU RA?", size: 78, tone: "red" },
     ],
   },
 });

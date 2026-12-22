@@ -172,16 +172,19 @@ export class Cast {
       if ((a.from !== undefined && t < a.from) || (a.to !== undefined && t >= a.to)) continue;
       if (a.kind === "mascot") {
         const m = this.mascot(im++), h = a.h ?? 2.6;
+        const wk = a.walkTo && a.from !== undefined && a.to !== undefined ? clamp01((t - a.from) / (a.to - a.from)) : 0;
+        const wp: V3 = a.walkTo ? lerp3(a.pos, a.walkTo, wk) : a.pos;
+        const walkBob = a.walkTo && wk > 0 && wk < 1 ? Math.abs(Math.sin(t * 9)) * 0.05 * h : 0;
         const pose = poseAt(a.pose, t);
         const body = m.puppet.draw(pose, this.tex[pose].image as CanvasImageSource, t, a.talk);
         m.mat.map = m.puppet.tex;
         const hop = (a.hopAt ?? []).reduce((s, t0) => s + hop1(t, t0), 0) * 0.22 * h;
-        const yaw = yawTo(a.pos[0], a.pos[2]), sw = body.sway * h;
-        m.mesh.position.set(a.pos[0] + Math.cos(yaw) * sw, a.pos[1] + hop, a.pos[2] - Math.sin(yaw) * sw);
+        const yaw = yawTo(wp[0], wp[2]), sw = body.sway * h;
+        m.mesh.position.set(wp[0] + Math.cos(yaw) * sw, wp[1] + hop + walkBob, wp[2] - Math.sin(yaw) * sw);
         m.mesh.rotation.set(0, yaw, body.lean);
         m.mesh.scale.set((h * (a.mirror ? -1 : 1)) / (1 + (body.squash - 1) / 2), h * body.squash, 1);
         m.mesh.visible = true;
-        blob(a.pos[0], a.pos[1], a.pos[2], 0.55 * h);
+        blob(wp[0], wp[1], wp[2], 0.55 * h);
       } else {
         const k = a.walkTo && a.from !== undefined && a.to !== undefined ? clamp01((t - a.from) / (a.to - a.from)) : 0;
         const p: V3 = a.walkTo ? lerp3(a.pos, a.walkTo, k) : a.pos;

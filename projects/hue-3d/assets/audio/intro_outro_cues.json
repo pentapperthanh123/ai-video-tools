@@ -1,11 +1,11 @@
 {
- "_doc": "hue-3d intro/outro sound (ChannelIntro3D golden orbit + stamp at 0.6 s; ChannelOutro3D night bridge). Same structure as hue-history's, minus paper foley.",
+ "_doc": "hue-3d intro/outro sound using verified CC0 Freesound studio assets + 3D spatial glides.",
  "bus2_hero_sfx": [
   {
    "id": "intro_riser",
    "anchor": "intro",
    "time_s": 0.0,
-   "asset": "../hue-history/assets/audio/library/ui_sfx/soft_riser.wav",
+   "asset": "assets/audio/library/ui_sfx/soft_riser.wav",
    "x": 540,
    "gain_db": -13.0,
    "group": "intro_build"
@@ -14,27 +14,27 @@
    "id": "intro_whoosh",
    "anchor": "intro",
    "time_s": 0.14,
-   "asset": "../hue-history/assets/audio/library/impact_sfx/whoosh_in.wav",
+   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
    "x": 540,
-   "gain_db": -9.0,
+   "gain_db": -9.5,
    "group": "intro_stamp"
   },
   {
    "id": "intro_stamp",
    "anchor": "intro",
    "time_s": 0.6,
-   "asset": "../hue-history/assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
    "x": 540,
-   "gain_db": -7.0,
+   "gain_db": -7.5,
    "group": "intro_stamp"
   },
   {
    "id": "intro_stamp_sub",
    "anchor": "intro",
    "time_s": 0.6,
-   "asset": "../hue-history/assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
    "x": 540,
-   "gain_db": -8.5,
+   "gain_db": -9.0,
    "group": "intro_stamp"
   }
  ],
@@ -51,41 +51,41 @@
    "id": "intro_tag_pop",
    "anchor": "intro",
    "time_s": 0.3,
-   "asset": "assets/audio/library/ui/label_pop_soft.wav",
+   "asset": "assets/audio/library/ui_sfx/mascot_pop.wav",
    "x": 540,
-   "gain_db": -12.0
+   "gain_db": -12.5
   },
   {
    "id": "intro_chime",
    "anchor": "intro",
    "time_s": 0.9,
-   "asset": "../hue-history/assets/audio/library/ui_sfx/timeline_active_chime.wav",
+   "asset": "assets/audio/library/ui_sfx/timeline_active_chime.wav",
    "x": 540,
-   "gain_db": -10.5
+   "gain_db": -11.5
   },
   {
    "id": "outro_card_pop",
    "anchor": "outro",
    "time_s": 0.1,
-   "asset": "assets/audio/library/ui/label_pop_soft.wav",
+   "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav",
    "x": 300,
-   "gain_db": -11.0
+   "gain_db": -12.0
   },
   {
    "id": "outro_mascot_pop",
    "anchor": "outro",
    "time_s": 0.25,
-   "asset": "../hue-history/assets/audio/library/ui_sfx/mascot_pop.wav",
+   "asset": "assets/audio/library/ui_sfx/mascot_pop.wav",
    "x": 820,
-   "gain_db": -11.0
+   "gain_db": -12.0
   },
   {
    "id": "outro_follow_pop",
    "anchor": "outro",
    "time_s": 0.65,
-   "asset": "../hue-history/assets/audio/library/ui_sfx/outro_pop.wav",
+   "asset": "assets/audio/library/ui_sfx/outro_pop.wav",
    "x": 300,
-   "gain_db": -8.5
+   "gain_db": -9.5
   },
   {
    "id": "outro_shimmer",
@@ -99,9 +99,9 @@
    "id": "outro_chime",
    "anchor": "outro",
    "time_s": 1.45,
-   "asset": "../hue-history/assets/audio/library/ui_sfx/timeline_active_chime.wav",
+   "asset": "assets/audio/library/ui_sfx/timeline_active_chime.wav",
    "x": 540,
-   "gain_db": -12.0
+   "gain_db": -12.5
   }
  ]
 }

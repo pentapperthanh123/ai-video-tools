@@ -153,6 +153,30 @@ export const TRUONG_TIEN: SetDef = {
     sb.add(box(TT.X0, TT.DECK - 0.2, -TT.TZ + 0.3, -TT.X0, TT.DECK + 0.25, TT.TZ - 0.3), deckM);
     sb.add(box(TT.X0, TT.DECK - 0.9, -TT.TZ - 0.2, -TT.X0, TT.DECK - 0.2, TT.TZ + 0.2), metal("#8b939b", "girder"));
     sb.build(G);
+    // river piers 0..6 highlight collars (abutments 0 & 6 + 5 river piers 1..5)
+    const pierHlG: THREE.Group[] = [];
+    const pierHlMat = new THREE.MeshBasicMaterial({ color: "#f6c445", transparent: true, opacity: 0.88 });
+    for (let i = 0; i <= TT.N; i++) {
+      const pg = new THREE.Group();
+      const m = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.55, 13.4), pierHlMat);
+      m.position.set(ttX(i), TT.DECK - 0.35, 0);
+      m.layers.set(NOINK);
+      pg.add(m);
+      pg.visible = false;
+      G.add(pg);
+      pierHlG.push(pg);
+    }
+    // 2 bridge-end signboards (south & north approaches, activated when params.signs === true)
+    const signG = new THREE.Group(), sigB = new Batch();
+    const postM = metal("#2d313c", "signpost"), boardM = flat("#fff6e6"), rimM = flat("#241726");
+    for (const sx of [-TT.BANK_X - 4, TT.BANK_X + 4]) {
+      sigB.add(rod([sx, TT.BANK, 7.2], [sx, TT.DECK + 2.8, 7.2], 0.14, 6), postM);
+      sigB.add(boxC(sx, TT.DECK + 2.1, 7.2, 0.28, 1.3, 3.2), rimM);
+      sigB.add(boxC(sx, TT.DECK + 2.1, 7.2, 0.32, 1.1, 2.95), boardM);
+    }
+    sigB.build(signG);
+    signG.visible = false;
+    G.add(signG);
     // outside walkways + balconies (own group: hidden for the 1900 layout)
     const walkG = new THREE.Group(), wb = new Batch();
     for (const s of [-1, 1]) {
@@ -226,8 +250,43 @@ export const TRUONG_TIEN: SetDef = {
         lampNightB.add(boxC(x, TT.BANK + 4.3, z, 0.5, 0.4, 0.5), glow("#ffd890", 3.2));
       }
     }
-    sampan(tb, -60, 60, 0.2); sampan(tb, 35, -90, -0.4); sampan(tb, 85, 140, 0.1);
+    for (const s of [-1, 1]) {
+      for (let z = -260; z <= 260; z += 18) {
+        if (Math.abs(z) < 12) continue;
+        tb.add(boxC(s * (TT.BANK_X + 0.65), TT.BANK + 0.45, z, 0.42, 0.8, 0.42), stone);
+      }
+      tb.add(box(s * (TT.BANK_X + 0.55), TT.BANK + 0.18, -260, s * (TT.BANK_X + 0.75), TT.BANK + 0.32, -12), stone);
+      tb.add(box(s * (TT.BANK_X + 0.55), TT.BANK + 0.18, 12, s * (TT.BANK_X + 0.75), TT.BANK + 0.32, 260), stone);
+    }
     tb.build(G);
+    // animated river sampans (drift along z with wave roll) + night hoa đăng lanterns
+    const boats: Array<{ group: THREE.Group; x: number; z0: number; yaw: number; speed: number; phase: number }> = [];
+    const boatSpecs: Array<[number, number, number, number]> = [
+      [-60, 48, 0.18, 1.8],
+      [35, -82, -0.35, 2.4],
+      [82, 125, 0.12, 1.5],
+      [-28, -42, 0.25, 2.1],
+    ];
+    for (let i = 0; i < boatSpecs.length; i++) {
+      const [bx, bz, byaw, spd] = boatSpecs[i];
+      const bg = new THREE.Group(), bb = new Batch();
+      sampan(bb, 0, 0, 0);
+      bb.build(bg);
+      G.add(bg);
+      boats.push({ group: bg, x: bx, z0: bz, yaw: byaw, speed: spd, phase: i * 1.7 });
+    }
+    const lanternG = new THREE.Group(), lanMat = glow("#ffb84d", 2.8);
+    const lanGeo = new THREE.SphereGeometry(0.28, 6, 4);
+    const lanterns: Array<{ mesh: THREE.Mesh; z0: number; speed: number; phase: number }> = [];
+    for (let i = 0; i < 14; i++) {
+      const m = new THREE.Mesh(lanGeo, lanMat);
+      m.position.set(-96 + ((i * 37) % 192), 0.22, -90 + i * 14);
+      m.layers.set(NOINK);
+      lanternG.add(m);
+      lanterns.push({ mesh: m, z0: m.position.z, speed: 0.7 + (i % 3) * 0.25, phase: i * 0.9 });
+    }
+    lanternG.visible = false;
+    G.add(lanternG);
     const lampNightG = new THREE.Group();
     lampNightB.build(lampNightG, { cast: false, receive: false });
     lampNightG.visible = false; G.add(lampNightG);
@@ -267,6 +326,22 @@ export const TRUONG_TIEN: SetDef = {
         ledG.visible = rainbow;
         reflG.visible = rainbow;
         lampNightG.visible = light === "night";
+        lanternG.visible = light === "night";
+        signG.visible = p.signs === true;
+        const hlPiers = Array.isArray(p.hlPiers) ? (p.hlPiers as number[]) : [];
+        pierHlG.forEach((pg, idx) => { pg.visible = hlPiers.includes(idx); });
+        for (const b of boats) {
+          const zWrap = (((b.z0 + b.speed * t + 160) % 320) + 320) % 320 - 160;
+          b.group.position.set(b.x, Math.sin(t * 1.9 + b.phase) * 0.08, zWrap);
+          b.group.rotation.set(Math.sin(t * 1.5 + b.phase) * 0.025, b.yaw, Math.cos(t * 2.1 + b.phase) * 0.035);
+        }
+        if (lanternG.visible) {
+          for (const l of lanterns) {
+            const zWrap = (((l.z0 + l.speed * t + 130) % 260) + 260) % 260 - 130;
+            l.mesh.position.y = 0.2 + Math.sin(t * 2.4 + l.phase) * 0.05;
+            l.mesh.position.z = zWrap;
+          }
+        }
         north.update(t, p.flag !== "none", light === "night");
         for (const list of [parts, inner]) for (const part of list) {
           const c = hl[part.span] ?? (part.side > 0 ? rows.front : rows.back) ?? paint;

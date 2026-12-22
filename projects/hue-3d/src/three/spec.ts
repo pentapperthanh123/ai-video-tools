@@ -19,6 +19,7 @@ export type ActorSpec =
       readonly kind: "mascot";
       readonly pose: MascotPose | ReadonlyArray<{ readonly t: number; readonly pose: MascotPose }>;
       readonly pos: V3;
+      readonly walkTo?: V3;
       readonly h?: number; // card height (m), default 2.6
       readonly mirror?: boolean;
       readonly hopAt?: readonly number[]; // little reaction hops (body seconds)
@@ -45,6 +46,8 @@ export type FxSpec = { readonly kind: FxKind; readonly at: number; readonly pos:
 
 export type SetParams = Readonly<Record<string, unknown>>;
 
+export type KickSpec = { readonly at: number; readonly amp?: number; readonly frames?: number };
+
 export type ShotSpec = {
   readonly id: string;
   readonly a: number; // body seconds
@@ -57,10 +60,16 @@ export type ShotSpec = {
   readonly cast?: readonly ActorSpec[];
   readonly fx?: readonly FxSpec[];
   /** Thin-lens blur of the background: radius (px at the reference height) of things at infinity. 0 = sharp. */
-  readonly blur?: number;
+  readonly blur?: number | ((t: number) => number);
   /** depth-of-field focus point. Default: the first visible character of the shot (so faces stay sharp),
    *  else the camera's look target. */
-  readonly focus?: V3;
+  readonly focus?: V3 | ((t: number) => V3);
+  /** Impact camera flip-shakes: alternating (-1)^frame damped displacement starting at `at`. */
+  readonly kicks?: readonly KickSpec[];
+  /** Brief white camera flashes (body seconds). */
+  readonly flashAt?: readonly number[];
+  /** Soft cross-transition veil (seconds) at shot entry `a`. */
+  readonly xfade?: number;
   readonly sunAz?: number; // camera-relative sun azimuth override (deg)
   readonly sunEl?: number;
 };
@@ -79,20 +88,42 @@ export const DEFAULT_FOV = 40;
  *  steady move instead of a lurch in the middle of the shot */
 export const camEase = (x: number) => { const t = clamp01(x); return 0.5 - 0.5 * Math.cos(Math.PI * t); };
 
+const applyKicks = (base: CamPose, kicks: readonly KickSpec[] | undefined, t: number): CamPose => {
+  if (!kicks || kicks.length === 0) return base;
+  let dy = 0, dr = 0;
+  for (const k of kicks) {
+    const frames = k.frames ?? 7;
+    const f = (t - k.at) * 30;
+    if (f < 0 || f > frames) continue;
+    const u = f / frames;
+    const sgn = Math.round(f) % 2 === 0 ? 1 : -1;
+    const env = (1 - u) * (1 - u) * (k.amp ?? 1);
+    dy += sgn * 0.28 * env;
+    dr += sgn * 0.014 * env;
+  }
+  if (dy === 0 && dr === 0) return base;
+  return { ...base, look: [base.look[0], base.look[1] + dy, base.look[2]], roll: base.roll + dr };
+};
+
 export const camAt = (shot: ShotSpec, t: number): CamPose => {
   const K = shot.cam;
   if (K.length === 0) return { pos: [0, 10, 60], look: [0, 5, 0], fov: DEFAULT_FOV, roll: 0 };
   const pose = (k: CamKey): CamPose => ({ pos: k.pos, look: k.look, fov: k.fov ?? DEFAULT_FOV, roll: k.roll ?? 0 });
-  if (t <= K[0].t || K.length === 1) return pose(K[0]);
-  for (let i = 0; i < K.length - 1; i++) {
-    const A = K[i], B = K[i + 1];
-    if (t <= B.t) {
-      const k = camEase((t - A.t) / Math.max(1e-3, B.t - A.t));
-      const pa = pose(A), pb = pose(B);
-      return { pos: lerp3(pa.pos, pb.pos, k), look: lerp3(pa.look, pb.look, k), fov: lerp(pa.fov, pb.fov, k), roll: lerp(pa.roll, pb.roll, k) };
+  let res: CamPose;
+  if (t <= K[0].t || K.length === 1) res = pose(K[0]);
+  else {
+    res = pose(K[K.length - 1]);
+    for (let i = 0; i < K.length - 1; i++) {
+      const A = K[i], B = K[i + 1];
+      if (t <= B.t) {
+        const k = camEase((t - A.t) / Math.max(1e-3, B.t - A.t));
+        const pa = pose(A), pb = pose(B);
+        res = { pos: lerp3(pa.pos, pb.pos, k), look: lerp3(pa.look, pb.look, k), fov: lerp(pa.fov, pb.fov, k), roll: lerp(pa.roll, pb.roll, k) };
+        break;
+      }
     }
   }
-  return pose(K[K.length - 1]);
+  return applyKicks(res, shot.kicks, t);
 };
 
 export const shotAt = (shots: readonly ShotSpec[], t: number): ShotSpec => {
@@ -142,10 +173,14 @@ export const orbit = (t: number, target: V3, d: number, az: number, el: number, 
 
 /** where the lens focuses at t: shot.focus, else the first character visible at t (chest height), else the look target */
 export const focusAt = (shot: ShotSpec, t: number): V3 => {
-  if (shot.focus) return shot.focus;
+  if (shot.focus) return typeof shot.focus === "function" ? shot.focus(t) : shot.focus;
   for (const a of shot.cast ?? []) {
     if ((a.from !== undefined && t < a.from) || (a.to !== undefined && t >= a.to)) continue;
-    if (a.kind === "mascot") return [a.pos[0], a.pos[1] + 0.55 * (a.h ?? 2.6), a.pos[2]];
+    if (a.kind === "mascot") {
+      const k = a.walkTo && a.from !== undefined && a.to !== undefined ? clamp01((t - a.from) / (a.to - a.from)) : 0;
+      const p = a.walkTo ? lerp3(a.pos, a.walkTo, k) : a.pos;
+      return [p[0], p[1] + 0.55 * (a.h ?? 2.6), p[2]];
+    }
     const k = a.walkTo && a.from !== undefined && a.to !== undefined ? clamp01((t - a.from) / (a.to - a.from)) : 0;
     const p = a.walkTo ? lerp3(a.pos, a.walkTo, k) : a.pos;
     return [p[0], p[1] + 1.2 * (a.scale ?? 1), p[2]];

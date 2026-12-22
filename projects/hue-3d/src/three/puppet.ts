@@ -118,6 +118,21 @@ const drawMouth = (g: CanvasRenderingContext2D, pose: MascotPose, open: number, 
   g.stroke();
 };
 
+const BLINK_PERIOD = 2.1;
+const BLINK_DUR = 0.13;
+const isBlinking = (t: number) => {
+  const ph = ((t + 0.45) % BLINK_PERIOD + BLINK_PERIOD) % BLINK_PERIOD;
+  return ph < BLINK_DUR;
+};
+const drawBlink = (g: CanvasRenderingContext2D) => {
+  g.strokeStyle = INK; g.lineWidth = 4.5; g.lineCap = "round";
+  for (const ex of [205, 275]) {
+    g.fillStyle = SKIN;
+    g.beginPath(); g.ellipse(ex, 226, 17, 13, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(ex, 228, 12, Math.PI * 0.12, Math.PI * 0.88); g.stroke();
+  }
+};
+
 const deg = Math.PI / 180;
 /** one canvas texture per on-screen mascot; draw() recomposes it for (pose, t) */
 export class Puppet {
@@ -132,15 +147,16 @@ export class Puppet {
   draw(pose: MascotPose, img: CanvasImageSource, t: number, words?: readonly TalkWord[]) {
     const L = layersFor(pose, img);
     const s = talkState(t, words);
+    const blink = pose !== "surprised" && isBlinking(t);
     const idle = Math.sin((2 * Math.PI * t) / 2.8);
-    const tilt = (1.3 * Math.sin(2 * Math.PI * 0.55 * t + 0.6) * s.env + 0.3 * idle) * deg;
+    const tilt = (1.5 * Math.sin(2 * Math.PI * 0.55 * t + 0.6) * s.env + 0.45 * idle) * deg;
     const dip = 1.8 * s.open + 0.8 * s.beat;
     const limbA = L.limbs.map(({ l }) => {
       if (pose === "pointing") return -(2.5 * s.open + 2.2 * Math.sin(2 * Math.PI * 0.8 * t) * s.env + 1.0 * idle) * deg; // jab up/down
       const lift = (0.5 + 0.5 * Math.sin(2 * Math.PI * 1.2 * t)) * s.env * 7 + 1.5 * idle;           // shrug bounce
       return -l.side * lift * deg;
     });
-    const key = `${pose}|${Math.round(tilt * 2000)}|${Math.round(dip * 4)}|${limbA.map((a) => Math.round(a * 2000)).join(",")}|${Math.round(s.open * 20)}|${s.shape}`;
+    const key = `${pose}|${Math.round(tilt * 2000)}|${Math.round(dip * 4)}|${limbA.map((a) => Math.round(a * 2000)).join(",")}|${Math.round(s.open * 20)}|${s.shape}|${blink ? 1 : 0}`;
     if (key !== this.key) {
       this.key = key;
       const g = this.canvas.getContext("2d")!;
@@ -152,6 +168,7 @@ export class Puppet {
       g.save();
       g.translate(HEAD_PIVOT[0], HEAD_PIVOT[1] + dip); g.rotate(tilt); g.translate(-HEAD_PIVOT[0], -HEAD_PIVOT[1]);
       g.drawImage(L.head, 0, 0);
+      if (blink) drawBlink(g);
       drawMouth(g, pose, s.open, s.shape);
       g.restore();
       this.tex.needsUpdate = true;

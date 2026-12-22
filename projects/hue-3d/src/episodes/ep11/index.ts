@@ -1,5 +1,5 @@
 // STUB — replace with the real 3D episode (pattern: episodes/ep01/index.ts). Same VO / timing / beats as hue-history ep11.
-import { TIMING } from "@projects/hue-history/src/episodes/ep11/timing";
+import { TIMING } from "./timing";
 import { SETS } from "../../three/sets";
 import { orbit, ShotSpec } from "../../three/spec";
 import { makeEpisode3D } from "../make";
