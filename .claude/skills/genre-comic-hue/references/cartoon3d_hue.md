@@ -22,7 +22,7 @@ Skill ngoài `cartoon-3d-short` (nguồn `mromidev/claude-animated-shorts`, MIT,
 
 ## Project `hue-3d` (đã dựng)
 
-Bản 3D của series nằm ở `projects/hue-3d/`. Bản 2D `hue-history` giữ nguyên. Hai bản dùng chung VO, master mix và SRT: `scripts/sync_from_2d.py` chép sang và ghi sha256. Hai bản cũng dùng chung `facts_lock`, `entities` và `era_rules` (trỏ đường dẫn về hue-history).
+Bản 3D của series nằm ở `projects/hue-3d/`. Bản 2D `hue-history` đã lưu trữ và gỡ khỏi repo (xem lại ở commit `79ef9ba`). Bản 3D tự giữ VO, SRT, `facts_lock`, `entities` và `era_rules` trong `projects/hue-3d/`.
 
 | Phần | File |
 |---|---|
@@ -48,7 +48,7 @@ Bản 3D của series nằm ở `projects/hue-3d/`. Bản 2D `hue-history` giữ
 6. Chữ trên màn hình nằm ngoài vùng phụ đề (y > 0,83) và thanh nút TikTok (x > 0,86, y 0,46–0,83).
 7. QA độ mượt: `python projects/hue-3d/scripts/motion_qa.py <mp4>`. FREEZE (khung lặp giữa chuyển động) là không đạt; JERK chỉ để tham khảo vì cả nhịp bật thẻ chữ cũng bị đếm vào.
 8. Xem trước trong Remotion Studio không chạy kịp thời gian thực với cảnh 3D nặng, nên hình sẽ giật. Đánh giá độ mượt trên file mp4 đã render.
-9. **Âm thanh riêng cho bản 3D.** Không dùng lại foley giấy của bản 2D (trượt thẻ, bút dạ, lật hồ sơ, giấy rung). Mỗi tập 3D có `projects/hue-3d/episodes/<ep>/audio_cue_sheet.json` riêng: tiếng bật nhãn mềm cho nhãn/thẻ, tiếng gió nhẹ dưới mỗi cú cắt camera, nền âm theo ánh sáng (đêm: sông + côn trùng; ngày: sông + chim; hoàng hôn: gió). Âm tự tổng hợp nằm ở `projects/hue-3d/assets/audio/library/` (`scripts/synth_3d_sfx.py`). Trộn bằng `studio.py mix --project hue-3d --ep <ep>`; `sync_from_2d.py` sẽ không chép đè master của tập đã có cue sheet riêng.
+9. **Âm thanh riêng cho bản 3D.** Không dùng lại foley giấy của bản 2D (trượt thẻ, bút dạ, lật hồ sơ, giấy rung). Mỗi tập 3D có `projects/hue-3d/episodes/<ep>/audio_cue_sheet.json` riêng: tiếng bật nhãn mềm cho nhãn/thẻ, tiếng gió nhẹ dưới mỗi cú cắt camera, nền âm theo ánh sáng (đêm: sông + côn trùng; ngày: sông + chim; hoàng hôn: gió). Âm tự tổng hợp nằm ở `projects/hue-3d/assets/audio/library/` (`scripts/synth_3d_sfx.py`). Trộn bằng `studio.py mix --project hue-3d --ep <ep>`.
 10. **Đèn đổi màu ban đêm chỉ là hình ảnh.** Cầu đổi màu từng nhịp (`lights: "rainbow"`, `litSpans`) dùng để minh họa đếm nhịp. Không ghi năm lắp đặt hay thông số hệ thống chiếu sáng khi chưa có nguồn: `[CẦN XÁC MINH]`.
 11. **Trục thế giới và vị trí bờ bắc.** `+x` = bắc, `+y` = lên, nên `+z` = **đông**. Sông Hương chảy về `+z` (tây → đông), thượng nguồn là `-z`. Kỳ Đài và Phu Văn Lâu nằm ở bờ bắc, phía **tây** (thượng nguồn, `-z`) của đầu cầu bắc; khoảng cách đã được thu ngắn để lọt khung. Góc nhìn chuẩn là đứng phía bờ nam nhìn qua sông: cầu ở tiền cảnh, hai công trình nằm phía trên cầu trong khung, lệch về bên trái. Đặt sai phía (ở hạ lưu, hoặc dưới cầu trong khung) là lỗi người dùng đã báo. Lá cờ trên Kỳ Đài là cờ hiện nay, nên chỉ dùng trong cảnh hiện tại (theo `era_rules.json`).
 12. Tập còn stub vẫn phải mang **tựa thật** của bản 2D, vì outro của tập trước in tựa tập sau.

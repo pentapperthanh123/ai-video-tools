@@ -3,7 +3,7 @@
 // from disk when present, else from the last commit (archived channels). Usage: node scripts/test_core_seams.mjs
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadCore, ROOT } from "./lib/load-core.mjs";
 
@@ -46,12 +46,15 @@ const git = (...args) => execFileSync("git", ["-c", "core.quotepath=off", ...arg
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const tracked = git("ls-tree", "-r", "--name-only", "HEAD", "projects").split("\n");
 const untracked = git("ls-files", "-o", "--exclude-standard", "projects").split("\n");
-const files = [...new Set([...tracked, ...untracked])].filter((f) => /\/vo\.json$|cue_sheet[^/]*\.json$|\/audio_cue[^/]*\.json$/.test(f));
+// Samples of removed channels (from 79ef9ba): one file per legacy shape.
+const FIXTURES = "scripts/tests/fixtures/legacy";
+const samples = readdirSync(join(ROOT, FIXTURES), { recursive: true }).map((f) => `${FIXTURES}/${String(f).replaceAll("\\", "/")}`);
+const files = [...new Set([...tracked, ...untracked, ...samples])].filter((f) => /\/vo\.json$|cue_sheet[^/]*\.json$|\/audio_cue[^/]*\.json$/.test(f));
 const perProject = {};
 for (const f of files) {
   const onDisk = existsSync(join(ROOT, f));
   const read = () => (onDisk ? readFileSync(join(ROOT, f), "utf8") : git("show", `HEAD:${f}`));
-  const slug = f.split("/")[1];
+  const slug = f.startsWith(FIXTURES) ? `${f.split("/")[4]} (mẫu)` : f.split("/")[1];
   const row = (perProject[slug] ??= { vo: 0, cues: 0, source: new Set() });
   row.source.add(onDisk ? "đĩa" : "git HEAD");
   try {

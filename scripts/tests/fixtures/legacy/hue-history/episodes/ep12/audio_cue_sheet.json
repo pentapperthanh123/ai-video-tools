@@ -1,0 +1,101 @@
+{
+ "episode": "ep12",
+ "title": "Đang yêu lên chùa Thiên Mụ chia tay? Thực hư từ NNC. Hồ Vĩnh & 108 tiếng chuông 1815",
+ "_doc": "VO-relative cue times from beats (episodes/ep12/beats.json). Intro/outro cues appended by build_audio_mix.py.",
+ "total_duration_s": "auto",
+ "bus1_vo": {
+  "asset": "episodes/ep12/out/ep12_vo.wav",
+  "start_s": 0.0,
+  "gain_db": 0.0
+ },
+ "bus2_hero_sfx": [
+  {
+   "id": "hero_s2_whoosh",
+   "beat": "s2_rumor",
+   "offset_s": -0.18,
+   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "x": 540,
+   "gain_db": -6.5,
+   "group": "hero_s2"
+  },
+  {
+   "id": "hero_s2_slam",
+   "beat": "s2_rumor",
+   "offset_s": 0.0,
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "x": 540,
+   "gain_db": -4.0,
+   "bgm_drop_before_ms": 200,
+   "bgm_drop_db": -22.0,
+   "group": "hero_s2"
+  },
+  {
+   "id": "hero_s2_sub",
+   "beat": "s2_rumor",
+   "offset_s": 0.0,
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "x": 540,
+   "gain_db": -5.5,
+   "group": "hero_s2"
+  },
+  {
+   "id": "hero_s2_paper",
+   "beat": "s2_rumor",
+   "offset_s": 0.03,
+   "asset": "assets/audio/library/impact_sfx/paper_rattle_short.wav",
+   "x": 540,
+   "gain_db": -10.5,
+   "group": "hero_s2"
+  },
+  {
+   "id": "s3_vs_slam",
+   "beat": "s3_vs",
+   "offset_s": 0.0,
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "x": 540,
+   "gain_db": -6.0,
+   "group": "s3_vs"
+  }
+ ],
+ "bus3_ui_sfx": [
+  { "id": "s1_love", "beat": "s1_love", "offset_s": -0.05, "asset": "assets/audio/library/ui_sfx/count_pop_01.wav", "x": 280, "gain_db": -12.0, "pitch_jitter": 0.8, "gain_jitter_db": 1.0 },
+  { "id": "s1_warn", "beat": "s1_warn", "offset_s": -0.08, "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav", "x": 300, "gain_db": -11.5, "pitch_jitter": 0.8, "gain_jitter_db": 1.0 },
+  { "id": "s1_temple", "beat": "s1_temple", "offset_s": 0.0, "asset": "assets/audio/library/ambience/temple_bell_1815_tail.wav", "x": 720, "gain_db": -17.0, "pitch_jitter": 0.3, "gain_jitter_db": 0.5 },
+  { "id": "s1_split", "beat": "s1_split", "offset_s": -0.05, "asset": "assets/audio/library/ui_sfx/door_close_clack.wav", "x": 280, "gain_db": -11.5, "pitch_jitter": 0.7, "gain_jitter_db": 1.0 },
+  { "id": "s1_curse", "beat": "s1_curse", "offset_s": -0.08, "asset": "assets/audio/library/ui_sfx/cross_section_whoosh.wav", "x": 280, "gain_db": -11.5, "pitch_jitter": 0.7, "gain_jitter_db": 1.0 },
+  { "id": "s1_q", "beat": "s1_q", "offset_s": -0.05, "asset": "assets/audio/library/ui_sfx/mascot_pop.wav", "x": 820, "gain_db": -11.5, "pitch_jitter": 0.8, "gain_jitter_db": 1.0 },
+
+  { "id": "s2_nnc", "beat": "s2_nnc", "offset_s": -0.1, "asset": "assets/audio/library/ui_sfx/archival_folder_flip.wav", "x": 260, "gain_db": -11.0, "pitch_jitter": 0.8, "gain_jitter_db": 1.0 },
+  { "id": "s2_curse", "beat": "s2_curse", "offset_s": -0.08, "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav", "x": 740, "gain_db": -11.5, "pitch_jitter": 0.8, "gain_jitter_db": 1.0 },
+  { "id": "s2_p1", "beat": "s2_p1", "offset_s": -0.05, "asset": "assets/audio/library/ui_sfx/count_pop_02.wav", "x": 240, "gain_db": -12.0, "pitch_jitter": 0.8, "gain_jitter_db": 1.0 },
+  { "id": "s2_p2", "beat": "s2_p2", "offset_s": -0.05, "asset": "assets/audio/library/ui_sfx/count_pop_03.wav", "x": 260, "gain_db": -12.0, "pitch_jitter": 0.8, "gain_jitter_db": 1.0 },
+  { "id": "s2_believe", "beat": "s2_believe", "offset_s": -0.05, "asset": "assets/audio/library/ui_sfx/dossier_tap_01.wav", "x": 720, "gain_db": -11.5, "pitch_jitter": 0.8, "gain_jitter_db": 1.0 },
+
+  { "id": "s3_twist", "beat": "s3_twist", "offset_s": -0.08, "asset": "assets/audio/library/ui_sfx/mascot_pop.wav", "x": 820, "gain_db": -11.5, "pitch_jitter": 0.8, "gain_jitter_db": 1.0 },
+  { "id": "s3_ht", "beat": "s3_ht", "offset_s": -0.08, "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav", "x": 280, "gain_db": -11.5, "pitch_jitter": 0.8, "gain_jitter_db": 1.0 },
+  { "id": "s3_buddha", "beat": "s3_buddha", "offset_s": -0.05, "asset": "assets/audio/library/ui_sfx/glass_glint.wav", "x": 540, "gain_db": -11.5, "pitch_jitter": 0.6, "gain_jitter_db": 1.0 },
+  { "id": "s3_bless", "beat": "s3_bless", "offset_s": -0.05, "asset": "assets/audio/library/ui_sfx/timeline_active_chime.wav", "x": 740, "gain_db": -11.5, "pitch_jitter": 0.6, "gain_jitter_db": 1.0 },
+  { "id": "s3_why", "beat": "s3_why", "offset_s": -0.05, "asset": "assets/audio/library/ui_sfx/mascot_pop.wav", "x": 820, "gain_db": -12.0, "pitch_jitter": 0.8, "gain_jitter_db": 1.0 },
+
+  { "id": "s4_q", "beat": "s4_q", "offset_s": -0.08, "asset": "assets/audio/library/ui_sfx/archival_folder_flip.wav", "x": 260, "gain_db": -11.0, "pitch_jitter": 0.8, "gain_jitter_db": 1.0 },
+  { "id": "s4_notcurse", "beat": "s4_notcurse", "offset_s": -0.05, "asset": "assets/audio/library/ui_sfx/cross_section_whoosh.wav", "x": 360, "gain_db": -11.5, "pitch_jitter": 0.7, "gain_jitter_db": 1.0 },
+  { "id": "s4_bell", "beat": "s4_bell", "offset_s": 0.0, "asset": "assets/audio/library/ambience/temple_bell_1815_tail.wav", "x": 540, "gain_db": -13.0, "pitch_jitter": 0.2, "gain_jitter_db": 0.4 },
+  { "id": "s4_1815", "beat": "s4_1815", "offset_s": -0.05, "asset": "assets/audio/library/ui_sfx/timeline_tick_06.wav", "x": 740, "gain_db": -12.0, "pitch_jitter": 0.6, "gain_jitter_db": 1.0 },
+
+  { "id": "s5_108", "beat": "s5_108", "offset_s": 0.0, "asset": "assets/audio/library/ambience/temple_bell_1815_tail.wav", "x": 300, "gain_db": -13.5, "pitch_jitter": 0.2, "gain_jitter_db": 0.4 },
+  { "id": "s5_each", "beat": "s5_each", "offset_s": -0.05, "asset": "assets/audio/library/ui_sfx/timeline_tick_01.wav", "x": 320, "gain_db": -12.0, "pitch_jitter": 0.5, "gain_jitter_db": 0.8 },
+  { "id": "s5_couple", "beat": "s5_couple", "offset_s": -0.05, "asset": "assets/audio/library/ui_sfx/timeline_active_chime.wav", "x": 540, "gain_db": -11.5, "pitch_jitter": 0.6, "gain_jitter_db": 1.0 },
+  { "id": "s5_next", "beat": "s5_next", "offset_s": -0.1, "asset": "assets/audio/library/ui_sfx/mascot_pop.wav", "x": 820, "gain_db": -11.5, "pitch_jitter": 0.8, "gain_jitter_db": 1.0 },
+  { "id": "s5_bridge", "beat": "s5_bridge", "offset_s": -0.08, "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav", "x": 740, "gain_db": -11.5, "pitch_jitter": 0.8, "gain_jitter_db": 1.0 },
+  { "id": "s5_eiffel", "beat": "s5_eiffel", "offset_s": -0.05, "asset": "assets/audio/library/ui_sfx/outro_pop.wav", "x": 760, "gain_db": -11.5, "pitch_jitter": 0.6, "gain_jitter_db": 1.0 }
+ ],
+ "bus4_ambience": [
+  { "id": "amb_song_huong", "asset": "assets/audio/library/ambience/song_huong_soft_loop.wav", "start_s": 0.0, "end_s": "auto", "gain_db": -16.5, "fade_in_s": 0.8, "fade_out_s": 1.5 },
+  { "id": "amb_archive_room", "asset": "assets/audio/library/ambience/archive_room_air.wav", "start_s": 0.0, "end_s": "auto", "gain_db": -22.5, "fade_in_s": 1.0, "fade_out_s": 1.5 }
+ ],
+ "bus5_bgm": [
+  { "id": "bgm_investigate", "asset": "assets/audio/library/bgm/bgm_investigative_hue.wav", "start_s": 0.0, "end_s": 16.8, "gain_db": -10.5, "fade_in_s": 0.4, "fade_out_s": 1.0 },
+  { "id": "bgm_warm", "asset": "assets/audio/library/bgm/bgm_warm_heritage.wav", "start_s": 16.4, "end_s": "auto", "gain_db": -10.0, "fade_in_s": 1.0, "fade_out_s": 1.5 }
+ ]
+}
+

@@ -32,6 +32,6 @@
       "reason": "Tháp Phước Duyên (chùa Thiên Mụ) nằm thượng nguồn ~5 km — không xuất hiện trong khung nhìn thẳng cầu Trường Tiền."
     }
   ],
-  "era_rules_path": "../hue-history/data/era_rules.json",
+  "era_rules_path": "data/era_rules.json",
   "water_fallback_to_horizon": true
 }

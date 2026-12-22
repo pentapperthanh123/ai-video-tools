@@ -1,6 +1,6 @@
 // Turns a 3D episode spec into the engine's EpisodeDef: one body still spanning the whole VO (one ThreeCanvas,
-// shots cut inside it), a cover still, the shared master mix + SRT (copied from hue-history by
-// scripts/sync_from_2d.py). Ids are prefixed so they never collide with the 2D release ("ep01-3d-…", "H3D-…").
+// shots cut inside it), a cover still, the master mix + SRT of the
+// episode (assets/public). Ids are prefixed so they never collide with the 2D release ("ep01-3d-…", "H3D-…").
 import React from "react";
 import type { EpisodeDef, Timing } from "@core/engine/types";
 import { timelineFromTiming } from "@core/engine/types";
