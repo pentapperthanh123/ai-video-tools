@@ -52,8 +52,8 @@ def check_script(cfg: dict) -> list[str]:
     err: list[str] = []
     chapters = [c["id"] for c in cfg["chapters"]]
     scenes = cfg["scenes"]
-    if not 1.0 <= float(cfg["tempo"]) <= 1.05:
-        err.append(f"tempo {cfg['tempo']} nằm ngoài 1.00-1.05")
+    if not 1.0 <= float(cfg["tempo"]) <= 1.10:
+        err.append(f"tempo {cfg['tempo']} nằm ngoài 1.00-1.10")
     for i, sc in enumerate(scenes):
         sid = sc["id"]
         for key in ("displayText", "spokenText", "text"):
@@ -71,11 +71,11 @@ def check_script(cfg: dict) -> list[str]:
         err += [f"{sid}: phụ đề dài {len(c)} ký tự: {c}" for c in sc["captions"] if len(c) > MAX_CAPTION]
         if sc["chapter"] not in chapters:
             err.append(f"{sid}: chương {sc['chapter']} chưa khai báo")
-        if not 1.0 <= float(sc.get("tempo", cfg["tempo"])) <= 1.05:
-            err.append(f"{sid}: tempo ngoài 1.00-1.05")
+        if not 1.0 <= float(sc.get("tempo", cfg["tempo"])) <= 1.10:
+            err.append(f"{sid}: tempo ngoài 1.00-1.10")
         last_of_chapter = i + 1 < len(scenes) and scenes[i + 1]["chapter"] != sc["chapter"]
-        if last_of_chapter and not 0.35 <= float(sc["gap_after_sec"]) <= 0.45:
-            err.append(f"{sid}: nghỉ giữa chương {sc['gap_after_sec']} ngoài 0.35-0.45")
+        if last_of_chapter and not 0.25 <= float(sc["gap_after_sec"]) <= 0.45:
+            err.append(f"{sid}: nghỉ giữa chương {sc['gap_after_sec']} ngoài 0.25-0.45")
     ids = {s["id"]: s for s in scenes}
     seen: set[str] = set()
     for b in BEAT_MAP:
@@ -141,6 +141,7 @@ async def raw_audio(sc: dict, cfg: dict, cache: Path, gate: asyncio.Semaphore) -
             else:
                 raise SystemExit(f"engine lạ: {engine}")
             meta.write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
+            await asyncio.sleep(0.6)
     return audio, json.loads(meta.read_text(encoding="utf-8"))
 
 
@@ -231,7 +232,7 @@ async def build(args: argparse.Namespace) -> int:
     out_dir = EP_DIR / "out"
     cache = out_dir / "vo_cache"
     cache.mkdir(parents=True, exist_ok=True)
-    gate = asyncio.Semaphore(2)
+    gate = asyncio.Semaphore(1)
     raw = await asyncio.gather(*(raw_audio(sc, cfg, cache, gate) for sc in cfg["scenes"]))
 
     cursor = float(cfg["lead_in_sec"])

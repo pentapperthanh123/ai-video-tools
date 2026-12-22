@@ -25,8 +25,8 @@
     "latin",
     "latin-ext"
   ],
-  "intro_sec": 1.5,
-  "outro_sec": 3.0,
+  "intro_sec": 0.0,
+  "outro_sec": 1.8,
   "episode_ids": [
     "ep01",
     "ep02",
@@ -49,7 +49,7 @@
   "subtitle": {
     "effect": "pill_classic",
     "boxMode": "auto",
-    "fontSizeScale": 1.0,
+    "fontSizeScale": 1,
     "bottomRatio": 0.0438,
     "maxWordsPerLine": 5,
     "combineTokensMs": 1400,
@@ -59,7 +59,7 @@
     "highlightColor": "#F6C445",
     "boxColor": "#241726",
     "strokeColor": "#241726",
-    "strokeWidthScale": 1.0,
+    "strokeWidthScale": 1,
     "shadowColor": "#F6C445"
   },
   "paths": {
@@ -77,8 +77,29 @@
     "audit": "audit"
   },
   "episode_overrides": {
+    "ep01": {
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "subtitle": {
+        "effect": "capcut_pop_word",
+        "boxMode": "auto",
+        "fontSizeScale": 1,
+        "bottomRatio": 0.0438,
+        "maxWordsPerLine": 5,
+        "combineTokensMs": 1400,
+        "uppercase": false,
+        "fontWeight": 700,
+        "textColor": "#FFF6E6",
+        "highlightColor": "#F6C445",
+        "boxColor": "#241726",
+        "strokeColor": "#241726",
+        "strokeWidthScale": 1,
+        "shadowColor": "#F6C445"
+      }
+    },
     "bonus_dau_thau_eiffel": {
       "qa_profile": "long_vertical",
+      "show_subtitles": false,
       "note": "Tập phụ dựng 3D theo bản dài đang phát hành (~220 s, cùng VO/master với hue-history)."
     }
   }

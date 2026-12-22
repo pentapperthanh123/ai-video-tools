@@ -41,6 +41,6 @@ export const makeEpisode3D = (i: Ep3DInput): EpisodeDef => {
     timeline: [{ id: bodyId, from: 0, dur: frames }],
     durationInFrames: frames,
     voiceoverSrc: i.voiceoverSrc ?? `audio/${i.ep}-master.mp3`,
-    srtPath: i.srtPath ?? `subtitles/${i.ep}.srt`,
+    srtPath: i.srtPath ?? "",
   };
 };

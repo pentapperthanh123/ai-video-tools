@@ -21,5 +21,6 @@ Tri thức domain cho các kênh về **Huế**: chính tả địa danh và mó
 | `.agents/skills/hue-voice-localizer/references/voice-levels.md` | Level 1/2/3 |
 | `.agents/skills/hue-voice-localizer/references/hue-lexicon.md` | Từ vựng Huế theo sắc thái |
 | `.agents/skills/genre-comic-hue/references/cartoon3d_hue.md` | Luật thay thế cho cảnh 3D Huế |
+| `.agents/skills/hue-3d-short/SKILL.md` | Quy trình hợp nhất cho video 3D toon Huế (`hue-3d`, tách khỏi `genre-comic-hue` 2D) |
 
 Dữ kiện khóa **theo tập** (claim, nguồn, `verified`) vẫn nằm trong `projects/<channel>/data/facts_lock.json` của từng kênh. Kho này chỉ chứa dữ kiện dùng chung nhiều tập hoặc nhiều kênh.

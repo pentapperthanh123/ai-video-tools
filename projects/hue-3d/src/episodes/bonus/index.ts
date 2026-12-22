@@ -15,7 +15,7 @@ export const BONUS_3D = makeEpisode3D({
   timing: TIMING,
   // released long cut (220.5 s master = 1.5 s intro + 6481 body frames + 3 s outro), same as hue-history BONUS
   frames: 6481,
-  srtPath: "subtitles/tap-1-cau-truong-tien.srt",
+  srtPath: "",
   body: { sets: SETS, shots, overlays: [] },
   cover: { sets: SETS, shots, overlays: [] },
 });

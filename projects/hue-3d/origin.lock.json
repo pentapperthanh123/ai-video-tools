@@ -12,9 +12,9 @@
     "categorySkills": {
       "mode": "link",
       "source": "blueprint:3d-showcase",
-      "sha256": "337708fe5f2a8750a007ff7124f14d9e681895ec3f181e5a8d305972bd82e10a",
+      "sha256": "dfbbebeb03b479d38bdf53ed3d5526eef9f6455e69e28d9630bffba2909f5b45",
       "files": {
-        "blueprints/3d-showcase/skills/3d-scene.framework.md": "9630ea668dba63baefa25e5fe618e57eb1145a03052fe5c05a90a15fcec8a6f6"
+        "blueprints/3d-showcase/skills/3d-scene.framework.md": "c17bad010ec364543cd5fcbb835cbca01890f97be0a43ea782e920c255c04794"
       }
     },
     "visualTheme": {
@@ -61,14 +61,14 @@
       "access": "rw",
       "mode": "link",
       "path": "knowledge/vn-hue-heritage",
-      "sha256": "f235f7bfd17ce4c0f03348e469d1906a508c58122fe7b981db2af0feb7489871",
+      "sha256": "63c5f3113e938a5c2a56cae2aaade2c0c555784f4dff4352474b74414bca83c3",
       "fileCount": 7,
       "files": {
         "entities.json": "218b6c07a23ef75dfe6d823c19ae4b0e635a684a6de729a455f7c2d387832bab",
         "facts/facts.json": "bffeea659d668787d4e93ede543657920077a683f7f56deb02ec25de90b1ed65",
         "facts/README.md": "58c32ece93221a512e68cc0ef458e5bb3c993d00ad50cb1b395b5e8ca5299cc8",
-        "INDEX.md": "de64a57c051ad6861456361f9e5625a4213bdef84eb860a775087a76f3b37b50",
-        "knowledge.json": "38ee6da43b04790c206084389ae37d83b12f9b48161f7a5b564134bf6f2404b5",
+        "INDEX.md": "8789333b10580ae291a46a03a172fc9a68c72bd018332059f8704509d71c32ea",
+        "knowledge.json": "6ba1a2c025a6bf60a1acfdf5bec126c3915537cadc48d27db72a0246b6cf944e",
         "places-glossary.md": "5b45905286fd8e84b6b3c95284389b7441378b7d3780a0c3f7aab2ec1f94f6b0",
         "pronunciation_dict.json": "f1ae05ed64799a7638946462959388c1c26134a9787fff3e84b24c73fa7b6167"
       }
@@ -89,6 +89,6 @@
     }
   },
   "generated": {
-    "channel/resolved.json": "3274859b3ddfb4233a7d59486920aadbb3fa3d7939a1fae0ade89d86428ab0d5"
+    "channel/resolved.json": "f954529c184b329eafae12a6153e48e70998073eedcfb4e3894a6b077182f24f"
   }
 }

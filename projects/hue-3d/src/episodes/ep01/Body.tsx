@@ -12,7 +12,7 @@ import { Chapter5 } from "./chapter5";
 import { Transitions } from "./fx";
 import { EP01_BRIDGE, SET_ID } from "./set";
 import { SHOTS } from "./shots";
-import { Captions, CH, ClockProvider, MascotFrame, Sheet, SourceLine, TopBar } from "./ui";
+import { CH, ClockProvider, MascotFrame, Sheet, SourceLine, TopBar } from "./ui";
 
 const SETS = { [SET_ID]: EP01_BRIDGE };
 const STAGE: Episode3D = { sets: SETS, shots: SHOTS, overlays: [] };
@@ -37,7 +37,6 @@ export const Ep01Body: React.FC = () => {
           <Transitions page={CH.c3.start} cloud={CH.c4.start} iris={CH.c5.start} />
           <TopBar />
           <MascotFrame />
-          <Captions />
           <SourceLine />
         </Sheet>
       </ClockProvider>

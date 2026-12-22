@@ -40,18 +40,13 @@
         "threejs-geometry",
         "threejs-materials",
         "threejs-lighting",
-        "threejs-animation",
         "threejs-shaders",
         "threejs-textures",
-        "threejs-loaders",
-        "threejs-asset-pipeline",
         "threejs-postprocessing",
-        "threejs-interaction",
         "threejs-performance",
         "humanizer-vi",
         "style-guide-vi",
-        "grammar-checker-vi",
-        "translationese-cleaner-vi"
+        "grammar-checker-vi"
       ],
       "frameworks": [
         "blueprints/3d-showcase/skills/3d-scene.framework.md"

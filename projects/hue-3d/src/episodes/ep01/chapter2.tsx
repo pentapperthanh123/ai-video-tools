@@ -7,7 +7,7 @@ import { BEATS as B } from "./beats";
 import { T_ABUT, T_PIER, T_SPAN, T_VAY } from "./counts";
 import { TZ_IN } from "./set";
 import { EX12, shotOf } from "./shots";
-import { BLUE, body, box, CH, CORAL, display, drift, GOLD, H, Ink, LINE, PAPER, Pill, Pin, pj, pop, Put, ramp, Sheet, Slots, Svg, useT, W, win } from "./ui";
+import { BLUE, body, box, CH, CORAL, display, drift, GOLD, H, Ink, LINE, PAPER, Pill, Pin, pj, pop, Put, ramp, Sheet, Svg, useT, W, win } from "./ui";
 
 const RED = "#ef4b3a", VIO = "#8a55e6";
 
@@ -79,15 +79,15 @@ const TitleBlock: React.FC = () => {
   if (t < a || t >= b) return null;
   const cells = [["VẬT LIỆU", "thép", B.c2_thep], ["DÁNG", "vành lược", B.c2_luoc], ["BẮC QUA", "sông Hương", B.c2_song]] as const;
   return (
-    <Put x={W / 2} y={262} ay={0} w={W - 80} o={win(t, a, b)} s={0.96 + 0.04 * pop(t, a)} style={{ border: `5px solid ${LINE}`, background: "rgba(13,50,118,0.82)", color: PAPER, boxShadow: `9px 10px 0 ${INK}` }}>
-      <div style={{ ...display(56, PAPER), textAlign: "center", borderBottom: `4px solid ${LINE}`, padding: "12px 0 2px" }}>CẦU TRƯỜNG TIỀN</div>
+    <Put x={W / 2} y={248} ay={0} w={W - 96} o={win(t, a, b)} s={0.96 + 0.04 * pop(t, a)} style={{ border: `5px solid ${LINE}`, background: "rgba(13,50,118,0.82)", color: PAPER, boxShadow: `9px 10px 0 ${INK}` }}>
+      <div style={{ ...display(50, PAPER), textAlign: "center", borderBottom: `4px solid ${LINE}`, padding: "9px 0 2px" }}>CẦU TRƯỜNG TIỀN</div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1.15fr 1.25fr" }}>
         {cells.map(([k, v, at], i) => {
           const p = pop(t, at - 0.03, 12, 220);
           return (
-            <div key={k} style={{ borderLeft: i ? `4px solid ${LINE}` : undefined, padding: "10px 18px 12px", minHeight: 104, boxSizing: "border-box", background: p > 0 ? `rgba(246,196,69,${0.34 * Math.max(0, 1 - (t - at) / 0.7)})` : undefined }}>
-              <div style={{ ...body(24, "#a9d6ff"), letterSpacing: 2 }}>{k}</div>
-              <div style={{ ...display(47, GOLD), opacity: Math.min(1, p * 2), transform: `translateY(${(1 - p) * 26}px)` }}>{v}</div>
+            <div key={k} style={{ borderLeft: i ? `4px solid ${LINE}` : undefined, padding: "8px 16px 10px", minHeight: 90, boxSizing: "border-box", background: p > 0 ? `rgba(246,196,69,${0.34 * Math.max(0, 1 - (t - at) / 0.7)})` : undefined }}>
+              <div style={{ ...body(22, "#a9d6ff"), letterSpacing: 2 }}>{k}</div>
+              <div style={{ ...display(44, GOLD), opacity: Math.min(1, p * 2), transform: `translateY(${(1 - p) * 20}px)` }}>{v}</div>
             </div>
           );
         })}
@@ -244,7 +244,7 @@ const Twelve: React.FC = () => {
     const side = n % 2 ? 1 : -1, h = 5.2; // middle of the unfolded arch
     return [ttMid(Math.ceil(n / 2)), TT.DECK + 0.4 + h * Math.cos(un), side * (TZ_IN + ex + h * Math.sin(un))];
   };
-  const shown = T_VAY.filter((x) => t >= x).length, big = pop(t, hero, 10, 230, 0.8);
+  const big = pop(t, hero, 10, 230, 0.8);
   return (
     <>
       {T_VAY.map((x, i) => {
@@ -256,11 +256,8 @@ const Twelve: React.FC = () => {
       </Put>
       {t >= hero ? (
         <>
-          <Put x={W / 2} y={470} s={big * (1 + drift(t, 0.012, 1.1))} r={-3}><Ink size={150} color={PAPER}>6 × 2 =</Ink></Put>
-          <Put x={W / 2} y={672} s={pop(t, hero + 0.1, 10, 220, 0.8) * (1 + drift(t, 0.015, 1.1))} r={-3}><Ink size={232} color={GOLD}>12 VÀY</Ink></Put>
-          <Put x={W / 2} y={930} s={0.7 + 0.3 * pop(t, hero + 0.18)} o={win(t, hero + 0.18, end + 1)} r={1.2} style={{ ...box(PAPER, INK, "22px 30px 20px") }}>
-            <Slots filled={(n) => ({ k: n > shown ? 0 : pop(t, hero + 0.2 + ((n - 1) % 6) * 0.045), color: n <= 6 ? RED : VIO })} hint={() => 0} />
-          </Put>
+          <Put x={W / 2} y={404} s={big * (1 + drift(t, 0.012, 1.1))} r={-3}><Ink size={146} color={PAPER}>6 × 2 =</Ink></Put>
+          <Put x={W / 2} y={602} s={pop(t, hero + 0.08, 10, 220, 0.8) * (1 + drift(t, 0.015, 1.1))} r={-3}><Ink size={236} color={GOLD}>12 VÀY</Ink></Put>
         </>
       ) : null}
     </>

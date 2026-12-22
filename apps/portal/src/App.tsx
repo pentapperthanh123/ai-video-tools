@@ -1,5 +1,6 @@
 import React from "react";
 import { Moon, RefreshCw, Sun } from "lucide-react";
+import { JobsPopover } from "./components/JobsPopover";
 import { Sidebar } from "./components/Sidebar";
 import { ROUTES, ROUTE_META } from "./constants/routes";
 import { JOB_STATUS, THEME_MODE } from "./constants/studio";
@@ -31,7 +32,7 @@ export const App: React.FC = () => {
   const meta = ROUTE_META[route];
 
   return (
-    <div className={`app-shell ${route === ROUTES.DASHBOARD ? "app-shell-fixed" : ""}`}>
+    <div className="app-shell">
       <Sidebar
         active={route}
         onNavigate={navigateRoute}
@@ -52,12 +53,13 @@ export const App: React.FC = () => {
             <div className="topbar-sub">{meta.subtitle}</div>
           </div>
           <div className="topbar-actions">
-            {activeJobsCount > 0 ? (
-              <button type="button" className="btn btn-sm" onClick={() => navigateRoute(ROUTES.JOBS)}>
-                <span className="dot" style={{ background: "var(--color-primary)" }} />
-                {activeJobsCount} job đang chạy
-              </button>
-            ) : null}
+            <JobsPopover
+              jobs={jobs}
+              activeCount={activeJobsCount}
+              onCancel={cancelJob}
+              onRerun={rerunJob}
+              onOpenFullQueue={() => navigateRoute(ROUTES.JOBS)}
+            />
             <button
               type="button"
               className="btn btn-sm"
@@ -72,7 +74,7 @@ export const App: React.FC = () => {
           </div>
         </header>
 
-        <main className={`page-content ${route === ROUTES.DASHBOARD ? "page-content-dashboard" : ""}`}>
+        <main className="page-content">
           {error ? <div className="alert alert-danger">Không tải được dữ liệu Portal API: {error}</div> : null}
           {!overview || !catalog ? (
             <div className="card empty-state">Đang khởi tạo Studio Portal...</div>

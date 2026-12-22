@@ -33,19 +33,19 @@ export const Chapter1: React.FC = () => {
         {row(484, -3, 206, GOLD, [["SÁU", 3], ["VÀI,", 4]])}
         {row(652, 1.5, 118, PINK, [["MƯỜI", 5], ["HAI", 6], ["NHỊP”", 7]])}
       </div>
-      <Put x={W / 2} y={596} s={0.7 + 0.3 * pop(t, B.c1_dem + 0.05)} o={win(t, B.c1_dem + 0.05, end + 1)} r={-1 + drift(t, 0.5, 2.9)} style={{ ...box(PAPER, INK, "16px 30px 20px"), display: "flex", flexDirection: "column", gap: 10 }}>
-        <div style={{ ...body(36), display: "flex", justifyContent: "space-between" }}>
+      <Put x={W / 2} y={500} s={0.7 + 0.3 * pop(t, B.c1_dem + 0.05)} o={win(t, B.c1_dem + 0.05, end + 1)} r={-1 + drift(t, 0.5, 2.9)} style={{ ...box(PAPER, INK, "12px 22px 14px"), display: "flex", flexDirection: "column", gap: 8 }}>
+        <div style={{ ...body(32), display: "flex", justifyContent: "space-between" }}>
           <span>Thấy <b style={{ color: "#b77a00" }}>{T_ARCH.filter((x) => t >= x).length}</b> vòm thép</span>
           <span style={{ color: RED, opacity: ramp(t, B.c1_rua - 0.1, 0.2) }}>Ca dao nói tới 12</span>
         </div>
-        <Slots filled={found} hint={ask} />
+        <Slots filled={found} hint={ask} cell={98} />
       </Put>
       {T_ARCH.map((x, i) => (
         <React.Fragment key={i}>
           {["c1b", "c1c"].map((id) => <Pin key={id} shot={SHOTS.find((s) => s.id === id)!} at={x} until={end + 0.05} world={TT_ANCHOR.spanTop(i + 1)} size={Math.max(34, 58 - i * 5)} lift={26}>{i + 1}</Pin>)}
         </React.Fragment>
       ))}
-      <Stamp x={600} y={1186} at={B.c1_rua + 0.3} until={end + 0.05} size={122} r={-5}>12 Ở ĐÂU?</Stamp>
+      <Stamp x={600} y={1140} at={B.c1_rua + 0.25} until={end + 0.05} size={122} r={-5}>12 Ở ĐÂU?</Stamp>
     </div>
   );
 };

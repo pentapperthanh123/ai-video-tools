@@ -18,7 +18,7 @@ const base = makeEpisode3D({
   cover: { sets, shots: [COVER_SHOT], overlays: [] },
 });
 
-/** Same ids, timeline and master as before; EP01 draws its own body and cover (own captions, so the engine caption track is off). */
+/** Same ids, timeline and master as before; EP01 draws its own body and cover without bottom subtitles. */
 const OWN: Readonly<Record<string, React.FC>> = { "ep01-3d-body": Ep01Body, "ep01-3d-cover": Ep01Cover };
 export const EP01_3D: EpisodeDef = {
   ...base,

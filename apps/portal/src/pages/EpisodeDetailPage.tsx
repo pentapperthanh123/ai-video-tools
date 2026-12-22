@@ -21,17 +21,11 @@ import type { EnqueueJobPayload } from "../api/client";
 import { CollapsibleSection } from "../components/CollapsibleSection";
 import { EpisodePreviewPlayer } from "../components/EpisodePreviewPlayer";
 import { EpisodeVoiceoverPanel } from "../components/EpisodeVoiceoverPanel";
-import {
-  CAPTION_BOX_MODE_OPTIONS,
-  DEFAULT_SUBTITLE_PRESET,
-  EPISODE_FILE_TYPE,
-  EPISODE_QUICK_PROMPTS,
-  SUBTITLE_EFFECT_OPTIONS,
-  TTS_VOICE_OPTIONS,
-} from "../constants/studio";
+import { JOB_STATUS, CAPTION_BOX_MODE_OPTIONS, DEFAULT_SUBTITLE_PRESET, EPISODE_FILE_TYPE, EPISODE_QUICK_PROMPTS, SUBTITLE_EFFECT_OPTIONS, TTS_VOICE_OPTIONS } from "../constants/studio";
 import { useEpisodeAgent } from "../hooks/useEpisodeAgent";
 import { useEpisodeDetail } from "../hooks/useEpisodeDetail";
 import { useUrlSearchParam } from "../hooks/usePortalRouter";
+import { useTrackedJob } from "../hooks/useTtsStatus";
 import type { CatalogData, EpisodeVoConfig, JobRecord, SubtitlePresetConfig } from "../types/studio";
 
 type EpisodeDetailPageProps = {
@@ -70,6 +64,15 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
   const setTab = (next: StudioTab) => setTabRaw(next);
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const [trackedVoJobId, setTrackedVoJobId] = useState<string | null>(null);
+  const [trackedRenderJobId, setTrackedRenderJobId] = useState<string | null>(null);
+  const [pendingRenderNotice, setPendingRenderNotice] = useState(false);
+
+  const trackedRenderJob = useTrackedJob(trackedRenderJobId, () => {
+    setPendingRenderNotice(false);
+    refresh();
+    onToast(`Đã render xong MP4 mới cho ${epId.toUpperCase()}`);
+  });
+  const isRenderingMp4 = trackedRenderJob?.status === JOB_STATUS.QUEUED || trackedRenderJob?.status === JOB_STATUS.RUNNING;
 
   // Per-episode custom config state
   const [epTitle, setEpTitle] = useState("");
@@ -138,17 +141,44 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
 
   const selectedProviderObj = providers.find((p) => p.id === provider);
 
-  const handleSaveEpisodeCustom = () => {
-    saveConfig({
-      title: epTitle,
-      qa_profile: qaProfile !== project.defaultProfile ? qaProfile : "",
-      tts_voice: ttsVoice !== (project.ttsVoice ?? "") ? ttsVoice : "",
-      cue_sheet: cueSheetName !== "audio_cue_sheet.json" ? cueSheetName : "",
-      note,
-      show_subtitles: showSubtitles,
-      audio_enabled: audioEnabled,
-      subtitle: sub,
+  const buildEpisodePatch = () => ({
+    title: epTitle,
+    qa_profile: qaProfile !== project.defaultProfile ? qaProfile : "",
+    tts_voice: ttsVoice !== (project.ttsVoice ?? "") ? ttsVoice : "",
+    cue_sheet: cueSheetName !== "audio_cue_sheet.json" ? cueSheetName : "",
+    note,
+    show_subtitles: showSubtitles,
+    audio_enabled: audioEnabled,
+    subtitle: sub,
+  });
+
+  const enqueueRenderMp4 = async () => {
+    const job = await onEnqueueJob({
+      action: "render",
+      project: project.slug,
+      ep: episode.short,
+      profile: qaProfile || project.defaultProfile,
+      props: {
+        showSubtitles,
+        ...(audioEnabled ? {} : { voiceoverSrc: "" }),
+        subtitle: sub,
+      },
     });
+    if (job && typeof job === "object" && "id" in job) {
+      setTrackedRenderJobId(job.id);
+      setPendingRenderNotice(false);
+    }
+  };
+
+  const handleSaveEpisodeCustom = async () => {
+    const updated = await saveConfig(buildEpisodePatch());
+    if (updated) setPendingRenderNotice(true);
+  };
+
+  const handleSaveAndRenderMp4 = async () => {
+    const updated = await saveConfig(buildEpisodePatch());
+    if (!updated) return;
+    await enqueueRenderMp4();
   };
 
   const handleSendPrompt = async (e: React.FormEvent) => {
@@ -222,24 +252,8 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
           <button type="button" className="btn btn-sm" onClick={() => onEnqueueJob({ action: "qa-video", project: project.slug, ep: episode.short })}>
             QA-V
           </button>
-          <button
-            type="button"
-            className="btn btn-sm btn-primary"
-            onClick={() =>
-              onEnqueueJob({
-                action: "render",
-                project: project.slug,
-                ep: episode.short,
-                profile: qaProfile || project.defaultProfile,
-                props: {
-                  showSubtitles,
-                  ...(audioEnabled ? {} : { voiceoverSrc: "" }),
-                  subtitle: sub,
-                },
-              })
-            }
-          >
-            <Play size={12} /> Render MP4
+          <button type="button" className="btn btn-sm btn-primary" disabled={isRenderingMp4} onClick={enqueueRenderMp4}>
+            <Play size={12} /> {isRenderingMp4 ? "Đang Render..." : "Render MP4"}
           </button>
           <button type="button" className="btn btn-sm" onClick={refresh} title="Làm mới">
             <RefreshCw size={12} />
@@ -437,14 +451,45 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
                     </label>
                   </div>
 
-                  <div className="row-between" style={{ marginTop: 10 }}>
+                  {trackedRenderJob ? (
+                    <div
+                      className={`alert ${
+                        trackedRenderJob.status === JOB_STATUS.FAILED
+                          ? "alert-danger"
+                          : trackedRenderJob.status === JOB_STATUS.SUCCEEDED
+                            ? "alert-success"
+                            : "alert-info"
+                      }`}
+                      style={{ marginTop: 10 }}
+                    >
+                      <div className="row-between" style={{ marginBottom: trackedRenderJob.lastLog ? 4 : 0 }}>
+                        <span style={{ fontWeight: 600 }}>
+                          {trackedRenderJob.label} · {trackedRenderJob.status}
+                          {trackedRenderJob.durationSec !== null ? ` (${trackedRenderJob.durationSec}s)` : ""}
+                        </span>
+                        {trackedRenderJob.error ? <span className="mono small">{trackedRenderJob.error}</span> : null}
+                      </div>
+                      {trackedRenderJob.lastLog ? <div className="mono small">{trackedRenderJob.lastLog}</div> : null}
+                    </div>
+                  ) : pendingRenderNotice ? (
+                    <div className="alert" style={{ marginTop: 10 }}>
+                      Đã lưu cấu hình ra đĩa — file MP4 hiện tại vẫn là bản cũ cho tới khi bấm <b>Lưu &amp; Render lại MP4</b>.
+                    </div>
+                  ) : null}
+
+                  <div className="row-between" style={{ marginTop: 10, flexWrap: "wrap", gap: 8 }}>
                     <label className="row small" style={{ cursor: "pointer" }}>
                       <input type="checkbox" checked={sub.uppercase} onChange={(e) => setSub({ ...sub, uppercase: e.target.checked })} />
                       <span>UPPERCASE</span>
                     </label>
-                    <button type="button" className="btn btn-sm btn-primary" disabled={saving} onClick={handleSaveEpisodeCustom}>
-                      <Save size={12} /> {saving ? "Đang lưu..." : "Lưu tuỳ chỉnh tập"}
-                    </button>
+                    <div className="row" style={{ gap: 6, flexWrap: "wrap" }}>
+                      <button type="button" className="btn btn-sm" disabled={saving || isRenderingMp4} onClick={handleSaveEpisodeCustom}>
+                        <Save size={12} /> {saving ? "Đang lưu..." : "Chỉ lưu cấu hình"}
+                      </button>
+                      <button type="button" className="btn btn-sm btn-primary" disabled={saving || isRenderingMp4} onClick={handleSaveAndRenderMp4}>
+                        <Play size={12} /> {isRenderingMp4 ? "Đang Render MP4..." : "Lưu & Render lại MP4"}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -468,19 +513,7 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
                 subtitle={sub}
                 onToggleShowSubtitles={() => setShowSubtitles((v) => !v)}
                 onToggleAudioEnabled={() => setAudioEnabled((v) => !v)}
-                onRequestRenderMp4={() =>
-                  onEnqueueJob({
-                    action: "render",
-                    project: project.slug,
-                    ep: episode.short,
-                    profile: qaProfile || project.defaultProfile,
-                    props: {
-                      showSubtitles,
-                      ...(audioEnabled ? {} : { voiceoverSrc: "" }),
-                      subtitle: sub,
-                    },
-                  })
-                }
+                onRequestRenderMp4={enqueueRenderMp4}
               />
             </div>
           ) : null}

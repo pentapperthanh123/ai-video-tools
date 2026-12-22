@@ -1489,32 +1489,15 @@
   gap: 10px;
 }
 
-/* ── 100vh Studio Dashboard ─────────────────────────────────────────────── */
-.app-shell.app-shell-fixed {
-  height: 100vh;
-  overflow: hidden;
-}
-
-.app-shell.app-shell-fixed .main-area {
-  height: 100vh;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.page-content-dashboard {
-  flex: 1;
-  min-height: 0;
-  padding: 10px 16px 12px;
-  overflow: hidden;
-}
-
-.dashboard-viewport {
-  height: 100%;
-  min-height: 0;
+/* ── Laptop-First Studio Dashboard ─────────────────────────────────────── */
+.dashboard-stack {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  overflow: hidden;
+  gap: 12px;
+}
+
+.kpi-grid-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .kpi-card.clickable {
@@ -1528,23 +1511,59 @@
   border-color: var(--color-primary);
 }
 
-.dash-quickbar {
+.kpi-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: 10px 14px;
+  padding: 8px 12px;
   background: var(--bg-container);
   border: 1px solid var(--border-color);
 }
 
-.dash-main-grid {
-  flex: 1;
-  min-height: 0;
+.dash-toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dash-toolbar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  margin-right: 2px;
+}
+
+.dash-toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-color);
+}
+
+.gate-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  height: 26px;
+  padding: 0 9px;
+  background: var(--bg-layout);
+}
+
+.dash-primary-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 10px;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 12px;
+  align-items: stretch;
 }
 
 .dash-panel {
@@ -1552,8 +1571,7 @@
   border: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
+  min-width: 0;
 }
 
 .dash-panel-head {
@@ -1561,29 +1579,219 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 9px 12px;
   border-bottom: 1px solid var(--border-color);
-  flex-shrink: 0;
 }
 
 .dash-panel-body {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
   padding: 10px 12px;
 }
 
-@media (max-width: 1040px) {
-  .app-shell.app-shell-fixed,
-  .app-shell.app-shell-fixed .main-area,
-  .page-content-dashboard,
-  .dashboard-viewport {
-    height: auto;
-    overflow: visible;
+.dash-panel-body-flush {
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-empty-jobs {
+  flex: 1;
+  min-height: 148px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px 16px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.dash-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.dash-cat-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 11px;
+  background: var(--bg-layout);
+  border: 1px solid var(--border-color);
+  border-left-width: 3px;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.dash-cat-card:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.dash-cat-main {
+  min-width: 0;
+}
+
+.dash-cat-title {
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1280px) {
+  .dash-toolbar-divider {
+    display: none;
   }
-  .dash-main-grid {
+}
+
+@media (max-width: 1120px) {
+  .kpi-grid-5 {
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  }
+  .dash-primary-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── Topbar Jobs Progress Popover ───────────────────────────────────────── */
+.jobs-popover-wrap {
+  position: relative;
+}
+
+.jobs-trigger-active {
+  border-color: var(--color-primary);
+}
+
+.jobs-dot-pulse {
+  animation: jobsPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes jobsPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.jobs-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 440px;
+  max-width: calc(100vw - 24px);
+  background: var(--bg-container);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+}
+
+.jobs-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-elevated);
+}
+
+.jobs-popover-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.jobs-popover-body {
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jobs-popover-item {
+  padding: 9px 10px;
+  background: var(--bg-layout);
+  border: 1px solid var(--border-color);
+}
+
+.jobs-popover-item.is-active {
+  border-color: var(--color-primary);
+}
+
+.jobs-progress-track {
+  margin-top: 7px;
+  height: 4px;
+  width: 100%;
+  background: var(--border-color);
+  overflow: hidden;
+  position: relative;
+}
+
+.jobs-progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 250ms ease;
+}
+
+.jobs-progress-indeterminate {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 38%;
+  background: var(--color-primary);
+  animation: jobsIndeterminate 1.2s ease-in-out infinite;
+}
+
+@keyframes jobsIndeterminate {
+  0% {
+    left: -38%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.jobs-last-log {
+  margin-top: 6px;
+  padding: 4px 7px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jobs-inline-log {
+  margin: 7px 0 0;
+  padding: 7px 8px;
+  max-height: 150px;
+  overflow-y: auto;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 

@@ -675,6 +675,45 @@
       "channels": 2,
       "duration_s": 6.0,
       "used_in_scene": "ep07 (Thao Long sluice gates) (CC0)"
+    },
+    {
+      "id": "bgm_groove_cinematic",
+      "path": "assets/audio/library/bgm/bgm_groove_cinematic.wav",
+      "category": "bgm",
+      "source_type": "freesound_cc0_public",
+      "author": "Seth_Makes_Sounds",
+      "license": "Creative Commons 0 (CC0 1.0)",
+      "url": "https://freesound.org/people/Seth_Makes_Sounds/sounds/687006/",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 173.0,
+      "used_in_scene": "Cinematic lofi groove BGM for cold-open & pacing (CC0)"
+    },
+    {
+      "id": "bgm_story_guitar",
+      "path": "assets/audio/library/bgm/bgm_story_guitar.wav",
+      "category": "bgm",
+      "source_type": "freesound_cc0_public",
+      "author": "Seth_Makes_Sounds",
+      "license": "Creative Commons 0 (CC0 1.0)",
+      "url": "https://freesound.org/people/Seth_Makes_Sounds/sounds/691837/",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 188.211,
+      "used_in_scene": "Warm acoustic guitar groove BGM for ca dao & storytelling (CC0)"
+    },
+    {
+      "id": "bgm_uplifting_beat",
+      "path": "assets/audio/library/bgm/bgm_uplifting_beat.wav",
+      "category": "bgm",
+      "source_type": "freesound_cc0_public",
+      "author": "Seth_Makes_Sounds",
+      "license": "Creative Commons 0 (CC0 1.0)",
+      "url": "https://freesound.org/people/Seth_Makes_Sounds/sounds/670819/",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 160.0,
+      "used_in_scene": "Upbeat percussive BGM for bridge rebuild & reveal (CC0)"
     }
   ]
 }

@@ -728,6 +728,45 @@
       "used_in_scene": "Dramatic tension piano loop BGM (CC0)"
     },
     {
+      "id": "bgm_groove_cinematic",
+      "category": "bgm",
+      "query": "Cinematic Lofi Beat",
+      "sound_url": "https://freesound.org/people/Seth_Makes_Sounds/sounds/687006/",
+      "preview_mp3": "https://cdn.freesound.org/previews/687/687006_13228046-hq.mp3",
+      "author": "Seth_Makes_Sounds",
+      "target_path": "assets/audio/library/bgm/bgm_groove_cinematic.wav",
+      "target_lufs": -17.0,
+      "fade_in_s": 0.25,
+      "fade_out_s": 0.5,
+      "used_in_scene": "Cinematic lofi groove BGM for cold-open & pacing (CC0)"
+    },
+    {
+      "id": "bgm_story_guitar",
+      "category": "bgm",
+      "query": "Easy Going Music Loop",
+      "sound_url": "https://freesound.org/people/Seth_Makes_Sounds/sounds/691837/",
+      "preview_mp3": "https://cdn.freesound.org/previews/691/691837_13228046-hq.mp3",
+      "author": "Seth_Makes_Sounds",
+      "target_path": "assets/audio/library/bgm/bgm_story_guitar.wav",
+      "target_lufs": -17.5,
+      "fade_in_s": 0.3,
+      "fade_out_s": 0.6,
+      "used_in_scene": "Warm acoustic guitar groove BGM for ca dao & storytelling (CC0)"
+    },
+    {
+      "id": "bgm_uplifting_beat",
+      "category": "bgm",
+      "query": "Free Uplifting Music",
+      "sound_url": "https://freesound.org/people/Seth_Makes_Sounds/sounds/670819/",
+      "preview_mp3": "https://cdn.freesound.org/previews/670/670819_13228046-hq.mp3",
+      "author": "Seth_Makes_Sounds",
+      "target_path": "assets/audio/library/bgm/bgm_uplifting_beat.wav",
+      "target_lufs": -17.0,
+      "fade_in_s": 0.25,
+      "fade_out_s": 0.6,
+      "used_in_scene": "Upbeat percussive BGM for bridge rebuild & reveal (CC0)"
+    },
+    {
       "id": "steam_train_horn",
       "category": "cc0_foley",
       "query": "train horn 28",

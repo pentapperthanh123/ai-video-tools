@@ -17,7 +17,7 @@ const OUTRO_SHOT: ShotSpec = {
   id: "outro", a: 0, b: 3, set: "truongTien", light: "night", blur: 6,
   params: () => ({ lights: "rainbow" }),
   cam: [orbit(0, TT_ANCHOR.spanTop(3), 260, -24, 6, 34), orbit(3, TT_ANCHOR.spanTop(3), 245, -30, 5, 34)],
-  cast: [{ kind: "mascot", pose: "pointing", pos: [-139, 5, 38], h: 3.2, from: 0 }],
+  cast: [{ kind: "mascot", pose: "pointing", pos: [-144, 5, 38], walkTo: [-136, 5, 38], h: 3.2, from: 0, to: 3 }],
 };
 
 export const ChannelIntro3D: React.FC<{ readonly ep: string; readonly title: string }> = ({ ep, title }) => {

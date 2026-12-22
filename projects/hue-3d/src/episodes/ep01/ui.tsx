@@ -215,42 +215,42 @@ export const SourceLine: React.FC = () => {
   const t = useT(), s = SOURCES.find((x) => t >= x.a && t < x.b);
   if (!s) return null;
   return (
-    <Put x={CAP.x + 2} y={1514} ax={0} ay={0} o={win(t, s.a, s.b, 0.25)} style={{ ...body(25, PAPER), fontWeight: 700, background: "rgba(36,23,38,0.72)", borderRadius: 10, padding: "4px 14px", whiteSpace: "nowrap" }}>{s.text}</Put>
+    <Put x={40} y={1554} ax={0} ay={0} o={win(t, s.a, s.b, 0.25)} style={{ ...body(25, PAPER), fontWeight: 700, background: "rgba(36,23,38,0.72)", borderRadius: 10, padding: "4px 14px", whiteSpace: "nowrap" }}>{s.text}</Put>
   );
 };
 
 // ---------------------------------------------------------------- chrome: framed mascot
 type Prop = "ruler" | "rain" | "quill" | "none";
-type Act = { readonly t: number; readonly pose: MascotPose; readonly bg: string; readonly prop?: Prop; readonly nod?: boolean };
+type Act = { readonly t: number; readonly pose: MascotPose; readonly bg: string; readonly x?: number; readonly prop?: Prop; readonly nod?: boolean };
 const ACTS: readonly Act[] = [
-  { t: 0, pose: "surprised", bg: "#ff8fb8" },
-  { t: B.c1_dem, pose: "pointing", bg: "#8fd3ff" },
-  { t: B.c1_rua, pose: "shrug_question", bg: GOLD },
-  { t: CH.c2.start, pose: "pointing", bg: "#8fd3ff", prop: "ruler" },
-  { t: B.c2_hop_dong, pose: "reading_archive", bg: "#8fd3ff" },
-  { t: B.c2_gac, pose: "pointing", bg: GOLD },
-  { t: B.c2_moi_nhip, pose: "pointing", bg: "#8fd3ff", prop: "ruler" },
-  { t: B.c2_ngo, pose: "magnifying_glass", bg: "#a8e6b0" },
-  { t: B.c2_vay, pose: "neutral", bg: GOLD, nod: true },
-  { t: B.c2_nhan, pose: "pointing", bg: "#a8e6b0" },
-  { t: B.c2_12, pose: "surprised", bg: GOLD },
-  { t: CH.c3.start, pose: "shrug_question", bg: "#ffb08f" },
-  { t: B.c3_khong, pose: "neutral", bg: "#a8e6b0", nod: true },
-  { t: B.c3_ca_dao, pose: "reading_archive", bg: "#f4d9a0" },
-  { t: B.c3_ts, pose: "magnifying_glass", bg: "#f4d9a0" },
-  { t: B.c3_biet, pose: "neutral", bg: "#f4d9a0", nod: true },
-  { t: B.c3_dao, pose: "surprised", bg: GOLD },
-  { t: B.c3_tai, pose: "neutral", bg: GOLD, nod: true },
-  { t: CH.c4.start, pose: "reading_archive", bg: "#9fb4c4" },
-  { t: B.c4_bao, pose: "surprised", bg: "#7f95a8", prop: "rain" },
-  { t: B.c4_sua, pose: "pointing", bg: "#8fd3ff" },
-  { t: B.c4_moi_la, pose: "magnifying_glass", bg: "#d9d5ca" },
-  { t: B.c4_ke, pose: "reading_archive", bg: "#f4d9a0" },
-  { t: B.c4_xi_mang, pose: "pointing", bg: GOLD },
-  { t: CH.c5.start, pose: "neutral", bg: "#b9a4ff" },
-  { t: B.c5_hai_bien, pose: "surprised", bg: "#b9a4ff" },
-  { t: B.c5_ten, pose: "shrug_question", bg: GOLD },
-  { t: B.c5_tap2, pose: "pointing", bg: "#ff8fb8" },
+  { t: 0, pose: "surprised", bg: "#ff8fb8", x: 168 },
+  { t: B.c1_dem, pose: "pointing", bg: "#8fd3ff", x: 250 },
+  { t: B.c1_rua, pose: "shrug_question", bg: GOLD, x: 180 },
+  { t: CH.c2.start, pose: "pointing", bg: "#8fd3ff", x: 210, prop: "ruler" },
+  { t: B.c2_hop_dong, pose: "reading_archive", bg: "#8fd3ff", x: 390 },
+  { t: B.c2_gac, pose: "pointing", bg: GOLD, x: 580 },
+  { t: B.c2_moi_nhip, pose: "pointing", bg: "#8fd3ff", x: 690, prop: "ruler" },
+  { t: B.c2_ngo, pose: "magnifying_glass", bg: "#a8e6b0", x: 520 },
+  { t: B.c2_vay, pose: "neutral", bg: GOLD, x: 330, nod: true },
+  { t: B.c2_nhan, pose: "pointing", bg: "#a8e6b0", x: 180 },
+  { t: B.c2_12, pose: "surprised", bg: GOLD, x: 360 },
+  { t: CH.c3.start, pose: "shrug_question", bg: "#ffb08f", x: 200 },
+  { t: B.c3_khong, pose: "neutral", bg: "#a8e6b0", x: 360, nod: true },
+  { t: B.c3_ca_dao, pose: "reading_archive", bg: "#f4d9a0", x: 560 },
+  { t: B.c3_ts, pose: "magnifying_glass", bg: "#f4d9a0", x: 680 },
+  { t: B.c3_biet, pose: "neutral", bg: "#f4d9a0", x: 520, nod: true },
+  { t: B.c3_dao, pose: "surprised", bg: GOLD, x: 320 },
+  { t: B.c3_tai, pose: "neutral", bg: GOLD, x: 190, nod: true },
+  { t: CH.c4.start, pose: "reading_archive", bg: "#9fb4c4", x: 260 },
+  { t: B.c4_bao, pose: "surprised", bg: "#7f95a8", x: 440, prop: "rain" },
+  { t: B.c4_sua, pose: "pointing", bg: "#8fd3ff", x: 640 },
+  { t: B.c4_moi_la, pose: "magnifying_glass", bg: "#d9d5ca", x: 500 },
+  { t: B.c4_ke, pose: "reading_archive", bg: "#f4d9a0", x: 310 },
+  { t: B.c4_xi_mang, pose: "pointing", bg: GOLD, x: 185 },
+  { t: CH.c5.start, pose: "neutral", bg: "#b9a4ff", x: 270 },
+  { t: B.c5_hai_bien, pose: "surprised", bg: "#b9a4ff", x: 480 },
+  { t: B.c5_ten, pose: "shrug_question", bg: GOLD, x: 660 },
+  { t: B.c5_tap2, pose: "pointing", bg: "#ff8fb8", x: 540 },
 ];
 // bust crop of the 480 x 640 pose picture: centre x, centre y, side
 const CROP: Record<MascotPose, readonly [number, number, number]> = {
@@ -267,12 +267,26 @@ export const useMascots = () => {
 };
 
 export const PIP = { x: 158, y: 1402, d: 232 };
-/** Mèo Mệ always lives in this round frame; she is never dropped onto the 3D river again */
+const glideEase = (u: number) => { const c = clamp01(u); return 0.5 - 0.5 * Math.cos(Math.PI * c); };
+
+/** Mèo Mệ moves smoothly along the lower band instead of jumping upward on pose changes */
 export const MascotFrame: React.FC<{ readonly act?: Act; readonly x?: number; readonly y?: number; readonly d?: number; readonly talk?: boolean }> = ({ act, x = PIP.x, y = PIP.y, d = PIP.d, talk = true }) => {
   const t = useT(), tex = useMascots(), ref = useRef<HTMLCanvasElement>(null), puppet = useMemo(() => new Puppet(), []);
-  const a = act ?? ACTS.reduce((cur, n) => (t >= n.t ? n : cur), ACTS[0]);
-  const since = Math.max(0, t - a.t), k = act ? 1 : pop(t, a.t, 11, 200), res = 2;
-  const nod = a.nod ? 9 * Math.abs(Math.sin(since * 5.2)) * Math.exp(-since * 0.45) : 0;
+  let actIdx = 0;
+  for (let i = 0; i < ACTS.length; i++) if (t >= ACTS[i].t) actIdx = i;
+  const a = act ?? ACTS[actIdx];
+  const prev = act ? a : ACTS[Math.max(0, actIdx - 1)];
+  const since = Math.max(0, t - a.t), res = 2;
+  const moveDur = Math.max(0.45, Math.min(1.1, (a.t - prev.t) * 0.55 || 0.55));
+  const moveU = act ? 1 : glideEase(since / moveDur);
+  const fromX = prev.x ?? x, toX = a.x ?? x;
+  const posX = act ? x : fromX + (toX - fromX) * moveU;
+  const moving = !act && Math.abs(toX - fromX) > 2 && moveU > 0.02 && moveU < 0.98;
+  const dir = toX >= fromX ? 1 : -1;
+  // subtle horizontal step/lean while gliding (zero vertical hop)
+  const slideIn = act ? 0 : (1 - glideEase(since / 0.24)) * -14 * dir;
+  const walkLean = moving ? Math.sin(t * 7.5) * 2.2 * dir : 0;
+  const walkShiftX = moving ? Math.sin(t * 7.5) * 4 : 0;
   const [cx, cy, side] = CROP[a.pose];
   useLayoutEffect(() => {
     const c = ref.current;
@@ -283,19 +297,19 @@ export const MascotFrame: React.FC<{ readonly act?: Act; readonly x?: number; re
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
     g.imageSmoothingQuality = "high";
     const f = c.width / side;
-    g.drawImage(puppet.canvas, -(cx - side / 2) * f, -(cy - side / 2 - nod) * f, 480 * f, 640 * f);
+    g.drawImage(puppet.canvas, -(cx - side / 2) * f, -(cy - side / 2) * f, 480 * f, 640 * f);
   });
   const rays = Array.from({ length: 12 }, (_, i) => i * 30);
   return (
-    <div style={{ position: "absolute", left: x - d / 2, top: y - d / 2, width: d, height: d, transform: `scale(${0.9 + 0.1 * k}) rotate(${drift(t, 0.9, 3.4)}deg)` }}>
+    <div style={{ position: "absolute", left: posX - d / 2, top: y - d / 2, width: d, height: d, transform: `rotate(${drift(t, 0.9, 3.4) + walkLean}deg)` }}>
       <div style={{ position: "absolute", inset: -9, borderRadius: "50%", background: PAPER, border: `6px solid ${INK}`, boxShadow: `9px 11px 0 ${INK}` }} />
       <div style={{ position: "absolute", inset: 4, borderRadius: "50%", overflow: "hidden", background: a.bg, border: `5px solid ${INK}`, boxSizing: "border-box" }}>
         <svg viewBox="-100 -100 200 200" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transform: `rotate(${t * 9}deg)` }}>
           {rays.map((r) => <path key={r} d="M0 0 L-13 -150 L13 -150 Z" fill="#ffffff" opacity={0.28} transform={`rotate(${r})`} />)}
         </svg>
-        <canvas ref={ref} width={d * res} height={d * res} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transform: `translateY(${(1 - k) * 46}px)` }} />
+        <canvas ref={ref} width={d * res} height={d * res} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transform: `translateX(${slideIn + walkShiftX}px)` }} />
         {a.prop === "ruler" ? (
-          <svg viewBox="0 0 232 232" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transform: `translate(${(1 - k) * -90}px, ${(1 - k) * 60}px) rotate(${-8 + drift(t, 3, 1.6)}deg)` }}>
+          <svg viewBox="0 0 232 232" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transform: `translateX(${(1 - glideEase(since / 0.28)) * -70}px) rotate(${-8 + drift(t, 3, 1.6)}deg)` }}>
             <rect x={-6} y={168} width={250} height={34} fill={GOLD} stroke={INK} strokeWidth={6} />
             {Array.from({ length: 15 }, (_, i) => <line key={i} x1={6 + i * 16} y1={168} x2={6 + i * 16} y2={i % 5 === 0 ? 189 : 180} stroke={INK} strokeWidth={4} />)}
           </svg>

@@ -12,51 +12,52 @@ const [C1, C2, C3, C4, C5] = CHAPTERS;
 const DY = TT.DECK + 0.3;
 
 /** how far the two rows stand apart (m) while the 12 vày are counted */
-export const EX12 = 10;
+export const EX12 = 13;
 
 const P = (p: BridgeParams & SetParams): SetParams => p;
 /** deck and railings as the sources describe 1900–1906: walkways inside the trusses, no balconies, no flag tower flag */
 const OLD_LAYOUT = { walk: "inside", balconies: false, flag: "none", paint: "grey" } as const;
 
 export const SHOTS: readonly ShotSpec[] = [
-  // ---------------- 1 · 12 ở đâu? (đêm, chữ động) ----------------
+  // ---------------- 1 · 12 ở đâu? (cold-open 0.00s: bay sát mặt nước vào vòm cầu đêm) ----------------
   {
-    id: "c1a", a: 0, b: B.c1_dem, set: SET_ID, light: "night", blur: 4,
-    params: (t) => ({ lights: "rainbow", litSpans: 1 + spread(0.1, B.c1_nhip, 5).filter((x) => t >= x).length }),
+    id: "c1a", a: 0, b: B.c1_dem, set: SET_ID, light: "night", blur: 3,
+    params: (t) => ({ lights: "rainbow", litSpans: 1 + spread(0.05, B.c1_nhip, 5).filter((x) => t >= x).length }),
     cam: [
-      { t: 0, pos: [-114, 3.4, 27], look: [-72, 13.5, -4], fov: 54, roll: -0.07 },
-      { t: B.c1_dem, pos: [-92, 5.0, 36], look: [-22, 11.5, -4], fov: 47, roll: 0.02 },
+      { t: 0, pos: [-98, 2.8, 22], look: [-64, 12.5, -2], fov: 56, roll: -0.07 },
+      { t: B.c1_dem, pos: [-72, 8.6, 19], look: [-18, 11.5, -3], fov: 48, roll: 0.02 },
     ],
   },
   {
     id: "c1b", a: B.c1_dem, b: B.c1_rua, set: SET_ID, light: "night", blur: 0,
-    kicks: [{ at: B.c1_dem, amp: 0.7, frames: 6 }],
+    xfade: 0.14,
+    kicks: [{ at: B.c1_dem, amp: 0.9, frames: 6 }],
     params: () => ({ lights: "rainbow", litSpans: 6 }),
     cam: [
-      { t: B.c1_dem, pos: [-220, 40, 100], look: [-38, 24, -4], fov: 47, roll: 0.02 },
-      { t: B.c1_rua, pos: [-208, 47, 84], look: [-42, 23, -5], fov: 46.5, roll: 0 },
+      { t: B.c1_dem, pos: [-204, 38, 92], look: [-36, 22, -4], fov: 48, roll: 0.02 },
+      { t: B.c1_rua, pos: [-190, 45, 76], look: [-40, 21, -5], fov: 46.5, roll: 0 },
     ],
   },
   {
     id: "c1c", a: B.c1_rua, b: C1.end, set: SET_ID, light: "night", blur: 0,
-    kicks: [{ at: B.c1_rua + 0.3, amp: 1.2, frames: 7 }],
+    kicks: [{ at: B.c1_rua + 0.25, amp: 1.3, frames: 7 }],
+    flashAt: [B.c1_rua + 0.25],
     params: () => ({ lights: "rainbow", litSpans: 6 }),
     cam: [
-      { t: B.c1_rua, pos: [-208, 47, 84], look: [-42, 23, -5], fov: 46.5 },
-      { t: C1.end, pos: [-196, 55, 68], look: [-46, 22, -6], fov: 46.5, roll: -0.03 },
+      { t: B.c1_rua, pos: [-190, 45, 76], look: [-40, 21, -5], fov: 46.5 },
+      { t: C1.end, pos: [-176, 52, 60], look: [-42, 20, -6], fov: 45.5, roll: -0.03 },
     ],
   },
 
   // ---------------- 2 · Giải phẫu cây cầu ----------------
-  // bản vẽ: từ mặt nước sát vòm vành lược, lùi ra tới khi thấy trọn 402,6 m
+  // bản vẽ: bay thấp dọc mặt nước lùi chéo để thấy rõ vòm thép 402,6 m
   {
     id: "c2a", a: C2.start, b: B.c2_hop_dong, set: SET_ID, light: "day", blur: 0,
     params: () => P(OLD_LAYOUT),
     cam: [
-      { t: C2.start, pos: [-109, 8.5, -47], look: [-76, 13, 0], fov: 46, roll: -0.04 },
-      { t: B.c2_song - 0.1, pos: [-184, 34, -78], look: [-74, 10, 0], fov: 45 },
-      { t: B.c2_dai + 0.55, pos: [-262, 96, -64], look: [-56, -8, 0], fov: 44.5 },
-      { t: B.c2_hop_dong, pos: [-264, 99, -56], look: [-56, -8, 0], fov: 44 },
+      { t: C2.start, pos: [-112, 9.5, -45], look: [-72, 13, 0], fov: 48, roll: -0.04 },
+      { t: B.c2_song, pos: [-168, 28, -68], look: [-64, 10, 0], fov: 46 },
+      { t: B.c2_hop_dong, pos: [-224, 62, -56], look: [-48, 2, 0], fov: 45, roll: 0 },
     ],
   },
   // lắp từng nhịp giữa hai mốc 1897 và 1900, nhìn từ bờ bắc
@@ -123,20 +124,20 @@ export const SHOTS: readonly ShotSpec[] = [
       { t: B.c2_nhan, pos: [-90, 11.6, 38], look: [-99, 15, 4], fov: 41, roll: 0.03 },
     ],
   },
-  // hai hàng tách rời: sáng từng cặp tới đủ 12
+  // hai hàng tách rời: sáng từng cặp tới đủ 12 (bay gần vào 12 vày 3D đang mở ra)
   {
     id: "c2h", a: B.c2_nhan, b: C2.end, set: SET_ID, light: "day", blur: 0,
-    kicks: [{ at: B.c2_12, amp: 1.5, frames: 9 }],
+    kicks: [{ at: B.c2_12, amp: 1.6, frames: 9 }],
     flashAt: [B.c2_12],
     params: (t) => {
       const vay: Record<number, string> = {};
       for (let i = 0; i < 12; i++) if (t >= T_VAY[i]) vay[i + 1] = i % 2 ? VIOLET : RED;
-      return P({ ...OLD_LAYOUT, vay, vayGlow: 0.9, explode: EX12, unfold: 1.2 * ramp(t, B.c2_nhan - 0.1, 0.55) });
+      return P({ ...OLD_LAYOUT, vay, vayGlow: 1.0, explode: EX12, unfold: 1.25 * ramp(t, B.c2_nhan - 0.1, 0.5) });
     },
     cam: [
-      { t: B.c2_nhan, pos: [-214, 84, 34], look: [-62, 6, 0], fov: 49 },
-      { t: B.c2_nhan + 0.9, pos: [-216, 106, 6], look: [-54, 6, 0], fov: 52 },
-      { t: C2.end, pos: [-212, 114, -4], look: [-54, 6, 0], fov: 51 },
+      { t: B.c2_nhan, pos: [-176, 66, 26], look: [-48, 8, 0], fov: 50 },
+      { t: B.c2_12, pos: [-180, 82, 4], look: [-42, 8, 0], fov: 52 },
+      { t: C2.end, pos: [-172, 88, -6], look: [-40, 8, 0], fov: 51 },
     ],
   },
 
@@ -190,27 +191,29 @@ export const SHOTS: readonly ShotSpec[] = [
 
   // ---------------- 4 · Bão năm Thìn, đúc lại, xi-moong ----------------
   {
-    id: "c4a", a: C4.start, b: B.c4_bao, set: SET_ID, light: "storm", blur: 2,
-    params: (t) => P({ ...OLD_LAYOUT, deck: "wood", swell: 0.25 + 0.6 * ramp(t, C4.start, B.c4_bao - C4.start) }),
+    id: "c4a", a: C4.start, b: B.c4_cuon - 0.35, set: SET_ID, light: "storm", blur: 2,
+    kicks: [{ at: B.c4_bao, amp: 1.1, frames: 7 }],
+    params: (t) => P({ ...OLD_LAYOUT, deck: "wood", swell: 0.3 + 0.7 * ramp(t, C4.start, B.c4_cuon - 0.35 - C4.start) }),
     cam: [
-      { t: C4.start, pos: [92, 6.2, 104], look: [14, 14, 0], fov: 46, roll: -0.03 },
-      { t: B.c4_bao, pos: [70, 9.5, 88], look: [-4, 12, 0], fov: 49, roll: 0.04 },
+      { t: C4.start, pos: [88, 6.0, 98], look: [14, 14, 0], fov: 47, roll: -0.03 },
+      { t: B.c4_cuon - 0.35, pos: [62, 9.2, 80], look: [-4, 12, 0], fov: 51, roll: 0.04 },
     ],
   },
   {
-    id: "c4b", a: B.c4_bao, b: B.c4_sua, set: SET_ID, light: "storm", blur: 0,
-    kicks: T_FALL.map((x, i) => ({ at: x + FALL_DUR * 0.86, amp: 1.5 + 0.2 * i, frames: 10 })).concat([{ at: B.c4_bao, amp: 1.2, frames: 9 }]),
+    id: "c4b", a: B.c4_cuon - 0.35, b: B.c4_sua, set: SET_ID, light: "storm", blur: 0,
+    flashAt: [B.c4_cuon - 0.25],
+    kicks: T_FALL.map((x, i) => ({ at: x + FALL_DUR * 0.86, amp: 1.6 + 0.2 * i, frames: 10 })).concat([{ at: B.c4_cuon - 0.25, amp: 1.3, frames: 9 }]),
     params: (t) => {
       const fall: Record<number, number> = {};
       FALL_ORDER.forEach((s, i) => { fall[s] = clamp01((t - T_FALL[i]) / FALL_DUR); });
       return P({ ...OLD_LAYOUT, deck: "wood", swell: 1, fall });
     },
     cam: [
-      { t: B.c4_bao, pos: [-106, 34, 82], look: [14, 9, 2], fov: 50, roll: 0.05 },
-      { t: B.c4_xuong, pos: [-96, 30, 88], look: [18, 8, 4], fov: 50, roll: -0.04 },
-      { t: B.c4_sua, pos: [-90, 32, 92], look: [22, 8, 4], fov: 49.5, roll: 0.02 },
+      { t: B.c4_cuon - 0.35, pos: [-96, 32, 78], look: [16, 9, 2], fov: 51, roll: 0.05 },
+      { t: B.c4_xuong, pos: [-86, 28, 84], look: [20, 8, 4], fov: 51, roll: -0.04 },
+      { t: B.c4_sua, pos: [-82, 30, 88], look: [24, 8, 4], fov: 50, roll: 0.02 },
     ],
-    fx: FALL_ORDER.map((s, i) => ({ kind: "splash" as const, at: T_FALL[i] + FALL_DUR * 0.7, pos: [ttMid(s), 5.5, 13] as const, size: 34, dur: 0.75 })),
+    fx: FALL_ORDER.map((s, i) => ({ kind: "splash" as const, at: T_FALL[i] + FALL_DUR * 0.7, pos: [ttMid(s), 5.5, 13] as const, size: 36, dur: 0.75 })),
   },
   {
     id: "c4c", a: B.c4_sua, b: B.c4_van_go, set: SET_ID, light: "day", blur: 0, flashAt: [B.c4_sua],
@@ -271,14 +274,14 @@ export const SHOTS: readonly ShotSpec[] = [
     sunAz: 5, sunEl: 9,
   },
 
-  // ---------------- 5 · Hẹn Tập 2 (đêm lên đèn) ----------------
+  // ---------------- 5 · Hẹn Tập 2 (đêm lên đèn: bay xuyên vòm cầu) ----------------
   {
-    id: "c5a", a: C5.start, b: B.c5_hai_bien, set: SET_ID, light: "night", blur: 5,
+    id: "c5a", a: C5.start, b: B.c5_hai_bien, set: SET_ID, light: "night", blur: 4,
     params: () => P({ lights: "rainbow", boards: true }),
     cam: [
-      { t: C5.start, pos: [96, DY + 3.0, 0.3], look: [40, DY + 4.4, 0], fov: 54, roll: 0.05 },
-      { t: B.c5_mot_cau + 0.4, pos: [-20, DY + 2.7, -0.4], look: [-76, DY + 4.4, 0], fov: 57, roll: -0.03 },
-      { t: B.c5_hai_bien, pos: [-101, DY + 3.0, 0.6], look: [-140, DY + 3.0, 6], fov: 50, roll: 0.01 },
+      { t: C5.start, pos: [82, DY + 2.4, 0.2], look: [30, DY + 4.2, 0], fov: 58, roll: 0.06 },
+      { t: B.c5_mot_cau + 0.3, pos: [-26, DY + 2.5, -0.3], look: [-84, DY + 4.2, 0], fov: 59, roll: -0.03 },
+      { t: B.c5_hai_bien, pos: [-98, DY + 2.8, 0.5], look: [-138, DY + 3.0, 6], fov: 52, roll: 0.01 },
     ],
   },
   {

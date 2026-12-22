@@ -2,31 +2,31 @@
   "episode": "ep01",
   "platform": null,
   "project": "hue-3d",
-  "profile": "long_vertical",
+  "profile": "tiktok_9x16",
   "master_file": "episodes\\ep01\\out\\ep01_master.wav",
   "measurements": {
-    "integrated_lufs": -15.9,
-    "lra_lu": 1.9,
+    "integrated_lufs": -16.0,
+    "lra_lu": 1.8,
     "true_peak_dbtp": -1.5,
     "dead_air_spans": [],
     "loud_sfx_collisions": [],
     "vo_to_bgm_ratio": {
-      "active_vo_windows": 747,
-      "avg_vo_rms_dbfs": -21.27,
-      "avg_ducked_bed_rms_dbfs": -38.84,
-      "avg_vo_to_bed_db": 17.57,
-      "min_vo_to_bed_db": -2.85
+      "active_vo_windows": 591,
+      "avg_vo_rms_dbfs": -21.37,
+      "avg_ducked_bed_rms_dbfs": -37.68,
+      "avg_vo_to_bed_db": 16.31,
+      "min_vo_to_bed_db": -3.06
     },
     "clipped_samples": 0,
     "mono_compatibility": {
-      "correlation": 0.96,
-      "mono_loss_db": 0.09,
+      "correlation": 0.949,
+      "mono_loss_db": 0.11,
       "ok": true
     },
     "loud_sfx_stacks_over_2": [],
-    "duration_s": 99.08,
-    "expected_duration_s": 99.08,
-    "sfx_cue_count": 214
+    "duration_s": 68.36,
+    "expected_duration_s": 68.36,
+    "sfx_cue_count": 206
   },
   "checks": {
     "lufs_in_target_range": true,
@@ -37,7 +37,7 @@
     "no_clipping": true,
     "max_2_loud_sfx_stacked": true,
     "duration_matches_video": true,
-    "micro_length_ok": false
+    "micro_length_ok": true
   },
-  "passed": false
+  "passed": true
 }

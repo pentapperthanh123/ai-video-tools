@@ -1,6 +1,6 @@
 # Framework: Cảnh 3D trong Remotion (tổng quát)
 
-Khung cho kênh dựng cảnh 3D bằng `@remotion/three`. Chi tiết kỹ thuật lấy từ nhóm skill `threejs-*` và `cartoon-3d-short`. Luật riêng theo vùng (địa danh, nhân vật, cấm kỵ) đến từ kho domain được mount, ví dụ `{{KNOWLEDGE_INDEX}}`.
+Khung cho kênh dựng cảnh 3D bằng `@remotion/three`. Không nạp toàn bộ các skill 3D/2D cùng lúc: mặc định chỉ dùng nhóm `threejs-*` lõi cho hình khối procedural + `cartoon-3d-short` làm tham chiếu look (bản Huế dùng skill hợp nhất `hue-3d-short` từ kho `vn-hue-heritage`). Nếu kênh có nạp file `.glb`/`.gltf`, animation xương hoặc tương tác chuột mới `extend` thêm `threejs-loaders`, `threejs-asset-pipeline`, `threejs-animation`, `threejs-interaction`.
 
 ## Luật bắt buộc
 

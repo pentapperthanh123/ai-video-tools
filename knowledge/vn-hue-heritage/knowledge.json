@@ -18,7 +18,8 @@
   "skills": [
     "hue-reup-adapter",
     "hue-voice-localizer",
-    "genre-comic-hue"
+    "genre-comic-hue",
+    "hue-3d-short"
   ],
   "voice": {
     "levels": ".agents/skills/hue-voice-localizer/references/voice-levels.md",
@@ -49,6 +50,10 @@
     {
       "path": ".agents/skills/genre-comic-hue/references/cartoon3d_hue.md",
       "role": "Luật thay thế cho cảnh 3D Huế"
+    },
+    {
+      "path": ".agents/skills/hue-3d-short/SKILL.md",
+      "role": "Quy trình hợp nhất cho video 3D toon Huế (hue-3d)"
     }
   ],
   "provenance": [

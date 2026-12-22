@@ -78,7 +78,23 @@
         "audio",
         "qa"
       ],
-      "domainKnowledge": "vn-hue-heritage"
+      "domainKnowledge": "vn-hue-heritage",
+      "blueprints": [
+        "heritage-reup"
+      ]
+    },
+    "hue-3d-short": {
+      "group": "domain",
+      "tasks": [
+        "visual",
+        "audio",
+        "qa",
+        "3d"
+      ],
+      "domainKnowledge": "vn-hue-heritage",
+      "blueprints": [
+        "3d-showcase"
+      ]
     },
     "hue-story-audio-designer": {
       "group": "deprecated",
@@ -93,9 +109,7 @@
     "cartoon-3d-short": {
       "group": "3d-short",
       "tasks": [
-        "3d",
-        "visual",
-        "audio"
+        "3d"
       ]
     },
     "remotion-best-practices": {

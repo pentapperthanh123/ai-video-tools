@@ -6,7 +6,7 @@ import { staticFile } from "remotion";
 import { Pen, bodyFront, hueFolk, fxBurst, fxStars, fxRing, fxPuff, fxSplash, fxContact, Expr } from "./engine/toon";
 import { NOINK } from "./engine/ink";
 import { cardShade, blobMaterial, CARD_K } from "./engine/cardshade";
-import { ActorSpec, FxSpec, MASCOT_POSES, MascotPose, poseAt, clamp01, lerp3, V3 } from "./spec";
+import { ActorSpec, camEase, FxSpec, MASCOT_POSES, MascotPose, poseAt, clamp01, lerp3, V3 } from "./spec";
 import { Puppet } from "./puppet";
 
 // ---------------- canvas pool ----------------
@@ -146,7 +146,6 @@ const FX_CANVAS: Record<FxSpec["kind"], [number, number, (p: Pen, t: number, col
 };
 const FOLK_EXPR: Record<string, Expr> = { neutral: "neutral", grin: "grin", laugh: "laugh", nervous: "nervous", shock: "shock", relief: "relief", stern: "stern" };
 const CONTACT = "#9a8f9e";
-const hop1 = (t: number, t0: number) => { const k = (t - t0) / 0.4; return k > 0 && k < 1 ? Math.sin(Math.PI * k) : 0; };
 
 /** poses every card of the shot at body time t (pure function of t + specs; canvases are cached by drawing key) */
 export class Cast {
@@ -172,21 +171,21 @@ export class Cast {
       if ((a.from !== undefined && t < a.from) || (a.to !== undefined && t >= a.to)) continue;
       if (a.kind === "mascot") {
         const m = this.mascot(im++), h = a.h ?? 2.6;
-        const wk = a.walkTo && a.from !== undefined && a.to !== undefined ? clamp01((t - a.from) / (a.to - a.from)) : 0;
+        const wk = a.walkTo && a.from !== undefined && a.to !== undefined ? camEase(clamp01((t - a.from) / (a.to - a.from))) : 0;
         const wp: V3 = a.walkTo ? lerp3(a.pos, a.walkTo, wk) : a.pos;
-        const walkBob = a.walkTo && wk > 0 && wk < 1 ? Math.abs(Math.sin(t * 9)) * 0.05 * h : 0;
+        const walking = Boolean(a.walkTo && wk > 0.01 && wk < 0.99);
+        const walkLean = walking ? Math.sin(t * 7) * 0.035 : 0;
         const pose = poseAt(a.pose, t);
         const body = m.puppet.draw(pose, this.tex[pose].image as CanvasImageSource, t, a.talk);
         m.mat.map = m.puppet.tex;
-        const hop = (a.hopAt ?? []).reduce((s, t0) => s + hop1(t, t0), 0) * 0.22 * h;
-        const yaw = yawTo(wp[0], wp[2]), sw = body.sway * h;
-        m.mesh.position.set(wp[0] + Math.cos(yaw) * sw, wp[1] + hop + walkBob, wp[2] - Math.sin(yaw) * sw);
-        m.mesh.rotation.set(0, yaw, body.lean);
+        const yaw = yawTo(wp[0], wp[2]), sw = (body.sway + (walking ? Math.sin(t * 7) * 0.015 : 0)) * h;
+        m.mesh.position.set(wp[0] + Math.cos(yaw) * sw, wp[1], wp[2] - Math.sin(yaw) * sw);
+        m.mesh.rotation.set(0, yaw, body.lean + walkLean);
         m.mesh.scale.set((h * (a.mirror ? -1 : 1)) / (1 + (body.squash - 1) / 2), h * body.squash, 1);
         m.mesh.visible = true;
         blob(wp[0], wp[1], wp[2], 0.55 * h);
       } else {
-        const k = a.walkTo && a.from !== undefined && a.to !== undefined ? clamp01((t - a.from) / (a.to - a.from)) : 0;
+        const k = a.walkTo && a.from !== undefined && a.to !== undefined ? camEase(clamp01((t - a.from) / (a.to - a.from))) : 0;
         const p: V3 = a.walkTo ? lerp3(a.pos, a.walkTo, k) : a.pos;
         const mode = a.mode ?? (a.walkTo ? "stroll" : "stand");
         const phase = mode === "stand" ? 0 : q((t * 0.75 + a.v * 0.37) % 1, 40);

@@ -47,18 +47,13 @@
         "threejs-geometry",
         "threejs-materials",
         "threejs-lighting",
-        "threejs-animation",
         "threejs-shaders",
         "threejs-textures",
-        "threejs-loaders",
-        "threejs-asset-pipeline",
         "threejs-postprocessing",
-        "threejs-interaction",
         "threejs-performance",
         "humanizer-vi",
         "style-guide-vi",
-        "grammar-checker-vi",
-        "translationese-cleaner-vi"
+        "grammar-checker-vi"
       ],
       "frameworks": [
         "blueprints/3d-showcase/skills/3d-scene.framework.md"
@@ -128,7 +123,8 @@
       "skills": [
         "hue-reup-adapter",
         "hue-voice-localizer",
-        "genre-comic-hue"
+        "genre-comic-hue",
+        "hue-3d-short"
       ],
       "voice": {
         "levels": ".agents/skills/hue-voice-localizer/references/voice-levels.md",
@@ -161,6 +157,7 @@
     "cartoon-3d-short",
     "genre-comic-hue",
     "grammar-checker-vi",
+    "hue-3d-short",
     "hue-reup-adapter",
     "hue-voice-localizer",
     "humanizer-vi",
@@ -169,20 +166,15 @@
     "remotion-markup",
     "remotion-render",
     "style-guide-vi",
-    "threejs-animation",
-    "threejs-asset-pipeline",
     "threejs-fundamentals",
     "threejs-geometry",
-    "threejs-interaction",
     "threejs-lighting",
-    "threejs-loaders",
     "threejs-materials",
     "threejs-performance",
     "threejs-postprocessing",
     "threejs-react-three-fiber",
     "threejs-shaders",
     "threejs-textures",
-    "translationese-cleaner-vi",
     "video-audio-5layer",
     "video-core-qa",
     "video-reference-deconstructor"

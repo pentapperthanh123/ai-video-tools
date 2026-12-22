@@ -1,21 +1,18 @@
 {
   "_doc": [
-    "EP01 v2, 5 chương. Đọc bằng: python projects/hue-3d/episodes/ep01/tools/build_vo.py",
-    "displayText = chữ chuẩn chính tả cho phụ đề. spokenText = chữ đưa cho máy đọc (số, năm, viết tắt đã viết ra chữ).",
-    "text luôn bằng spokenText: để core/audio/make_episode_vo.py và Portal (chỉ biết trường text) vẫn đọc đúng.",
-    "captions: cách ngắt phụ đề; ghép lại phải ra đúng displayText.",
-    "Đổi giọng: sửa engine/voice/tempo ở đây rồi chạy lại build_vo.py. Phụ đề, mốc hình và mốc tiếng tự dời theo.",
-    "tempo giữ trong 1.00-1.05. gap_after_sec giữa hai chương giữ trong 0.35-0.45. max_pause_sec là quãng nghỉ dài nhất bên trong một đoạn."
+    "EP01 v3.1, 5 chương — văn nói Huế Level 2 siêu gọn (<65s tổng video, đạt micro_length_ok <= 70s).",
+    "displayText = chữ chuẩn chính tả; spokenText = chữ cho TTS đọc (không số, không viết tắt).",
+    "text luôn bằng spokenText."
   ],
   "ep": "ep01",
-  "version": 2,
+  "version": 3,
   "engine": "edge-tts",
   "voice": "vi-VN-HoaiMyNeural",
-  "tempo": 1.05,
-  "gap_sec": 0.28,
-  "lead_in_sec": 0.12,
-  "tail_sec": 0.7,
-  "max_pause_sec": 0.42,
+  "tempo": 1.09,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.2,
+  "max_pause_sec": 0.16,
   "ref_audio": "",
   "viet_tts_url": "http://127.0.0.1:8298",
   "chapters": [
@@ -29,75 +26,75 @@
     {
       "id": "ep01-c1-hook",
       "chapter": "c1",
-      "displayText": "“Cầu Trường Tiền sáu vài, mười hai nhịp.” Mà đếm hoài chỉ thấy sáu vòm thép. Rứa mười hai nằm ở mô?",
-      "spokenText": "Cầu Trường Tiền sáu vài, mười hai nhịp. Mà đếm hoài chỉ thấy sáu vòm thép. Rứa mười hai nằm ở mô?",
-      "text": "Cầu Trường Tiền sáu vài, mười hai nhịp. Mà đếm hoài chỉ thấy sáu vòm thép. Rứa mười hai nằm ở mô?",
-      "captions": ["“Cầu Trường Tiền sáu vài,", "mười hai nhịp.”", "Mà đếm hoài chỉ thấy sáu vòm thép.", "Rứa mười hai nằm ở mô?"],
-      "max_pause_sec": 0.24,
-      "gap_after_sec": 0.4
+      "displayText": "“Cầu Trường Tiền sáu vài, mười hai nhịp.” Đếm hoài chỉ thấy sáu vòm thép à, rứa mười hai nằm ở mô?",
+      "spokenText": "Cầu Trường Tiền sáu vài, mười hai nhịp. Đếm hoài chỉ thấy sáu vòm thép à, rứa mười hai nằm ở mô?",
+      "text": "Cầu Trường Tiền sáu vài, mười hai nhịp. Đếm hoài chỉ thấy sáu vòm thép à, rứa mười hai nằm ở mô?",
+      "captions": ["“Cầu Trường Tiền sáu vài,", "mười hai nhịp.”", "Đếm hoài chỉ thấy sáu vòm thép à,", "rứa mười hai nằm ở mô?"],
+      "max_pause_sec": 0.14,
+      "gap_after_sec": 0.28
     },
     {
       "id": "ep01-c2-ly-lich",
       "chapter": "c2",
-      "displayText": "Cầu ni bằng thép, dáng vành lược, bắc ngang sông Hương, dài 402,6 m. Hợp đồng ký cuối năm 1897, tới năm 1900 thì khánh thành, đời vua Thành Thái.",
-      "spokenText": "Cầu ni bằng thép, dáng vành lược, bắc ngang sông Hương, dài bốn trăm linh hai phẩy sáu mét. Hợp đồng ký cuối năm một tám chín bảy, tới năm một ngàn chín trăm thì khánh thành, đời vua Thành Thái.",
-      "text": "Cầu ni bằng thép, dáng vành lược, bắc ngang sông Hương, dài bốn trăm linh hai phẩy sáu mét. Hợp đồng ký cuối năm một tám chín bảy, tới năm một ngàn chín trăm thì khánh thành, đời vua Thành Thái.",
-      "captions": ["Cầu ni bằng thép, dáng vành lược,", "bắc ngang sông Hương, dài 402,6 m.", "Hợp đồng ký cuối năm 1897,", "tới năm 1900 thì khánh thành,", "đời vua Thành Thái."],
-      "gap_after_sec": 0.28
+      "displayText": "Cầu thép vành lược ni dài 402,6 m, ký cuối 1897, năm 1900 khánh thành đời Thành Thái.",
+      "spokenText": "Cầu thép vành lược ni dài bốn trăm linh hai phẩy sáu mét, ký cuối một tám chín bảy, năm một ngàn chín trăm khánh thành đời Thành Thái.",
+      "text": "Cầu thép vành lược ni dài bốn trăm linh hai phẩy sáu mét, ký cuối một tám chín bảy, năm một ngàn chín trăm khánh thành đời Thành Thái.",
+      "captions": ["Cầu thép vành lược ni dài 402,6 m,", "ký cuối 1897,", "năm 1900 khánh thành đời Thành Thái."],
+      "gap_after_sec": 0.10
     },
     {
       "id": "ep01-c2-tru-mo-nhip",
       "chapter": "c2",
-      "displayText": "Cầu gác lên năm trụ giữa sông và hai mố ở hai bờ, chia đúng sáu nhịp. Mỗi nhịp dài chừng 67 m, mặt cầu hồi đó rộng 6 m.",
-      "spokenText": "Cầu gác lên năm trụ giữa sông và hai mố ở hai bờ, chia đúng sáu nhịp. Mỗi nhịp dài chừng sáu mươi bảy mét, mặt cầu hồi đó rộng sáu mét.",
-      "text": "Cầu gác lên năm trụ giữa sông và hai mố ở hai bờ, chia đúng sáu nhịp. Mỗi nhịp dài chừng sáu mươi bảy mét, mặt cầu hồi đó rộng sáu mét.",
-      "captions": ["Cầu gác lên năm trụ giữa sông", "và hai mố ở hai bờ,", "chia đúng sáu nhịp.", "Mỗi nhịp dài chừng 67 m,", "mặt cầu hồi đó rộng 6 m."],
-      "gap_after_sec": 0.3
+      "displayText": "Năm trụ giữa sông, hai mố hai bờ là đúng sáu nhịp, mỗi nhịp chừng 67 m, rộng 6 m.",
+      "spokenText": "Năm trụ giữa sông, hai mố hai bờ là đúng sáu nhịp, mỗi nhịp chừng sáu mươi bảy mét, rộng sáu mét.",
+      "text": "Năm trụ giữa sông, hai mố hai bờ là đúng sáu nhịp, mỗi nhịp chừng sáu mươi bảy mét, rộng sáu mét.",
+      "captions": ["Năm trụ giữa sông, hai mố hai bờ", "là đúng sáu nhịp,", "mỗi nhịp chừng 67 m, rộng 6 m."],
+      "gap_after_sec": 0.10
     },
     {
       "id": "ep01-c2-vay",
       "chapter": "c2",
-      "displayText": "Giờ ngó sang hai bên hông. Nhịp nào cũng có hai vòng thép đối xứng nhau, tiếng Huế gọi là vày, hay vài, từ chữ vì mà ra. Sáu nhịp nhân hai bên, vừa đúng mười hai vày.",
-      "spokenText": "Giờ ngó sang hai bên hông. Nhịp nào cũng có hai vòng thép đối xứng nhau, tiếng Huế gọi là vày, hay vài, từ chữ vì mà ra. Sáu nhịp nhân hai bên, vừa đúng mười hai vày.",
-      "text": "Giờ ngó sang hai bên hông. Nhịp nào cũng có hai vòng thép đối xứng nhau, tiếng Huế gọi là vày, hay vài, từ chữ vì mà ra. Sáu nhịp nhân hai bên, vừa đúng mười hai vày.",
-      "captions": ["Giờ ngó sang hai bên hông.", "Nhịp nào cũng có hai vòng thép", "đối xứng nhau,", "tiếng Huế gọi là vày, hay vài,", "từ chữ vì mà ra.", "Sáu nhịp nhân hai bên,", "vừa đúng mười hai vày."],
-      "gap_after_sec": 0.45
+      "displayText": "Tách hai hông ra coi: nhịp mô cũng có hai vòng thép, Huế kêu là vày hay vài, từ chữ vì. Sáu nhịp nhân hai, vừa tròn mười hai vày!",
+      "spokenText": "Tách hai hông ra coi: nhịp mô cũng có hai vòng thép, Huế kêu là vày hay vài, từ chữ vì. Sáu nhịp nhân hai, vừa tròn mười hai vày!",
+      "text": "Tách hai hông ra coi: nhịp mô cũng có hai vòng thép, Huế kêu là vày hay vài, từ chữ vì. Sáu nhịp nhân hai, vừa tròn mười hai vày!",
+      "captions": ["Tách hai hông ra coi:", "nhịp mô cũng có hai vòng thép,", "Huế kêu là vày hay vài, từ chữ vì.", "Sáu nhịp nhân hai, vừa tròn mười hai vày!"],
+      "gap_after_sec": 0.28
     },
     {
       "id": "ep01-c3-di-ban",
       "chapter": "c3",
-      "displayText": "Rứa là người xưa đếm nhầm hả? Dạ không. Ca dao vẫn còn câu đếm đúng: “Cầu Trường Tiền mười hai vài, sáu nhịp. Anh qua không kịp, tội lắm em ơi.” Lại có câu: “Cầu Trường Tiền sáu nhịp, bến đò Ghềnh bắc ngang.”",
-      "spokenText": "Rứa là người xưa đếm nhầm hả? Dạ không. Ca dao vẫn còn câu đếm đúng: Cầu Trường Tiền mười hai vài, sáu nhịp. Anh qua không kịp, tội lắm em ơi. Lại có câu: Cầu Trường Tiền sáu nhịp, bến đò Ghềnh bắc ngang.",
-      "text": "Rứa là người xưa đếm nhầm hả? Dạ không. Ca dao vẫn còn câu đếm đúng: Cầu Trường Tiền mười hai vài, sáu nhịp. Anh qua không kịp, tội lắm em ơi. Lại có câu: Cầu Trường Tiền sáu nhịp, bến đò Ghềnh bắc ngang.",
-      "captions": ["Rứa là người xưa đếm nhầm hả?", "Dạ không.", "Ca dao vẫn còn câu đếm đúng:", "“Cầu Trường Tiền mười hai vài, sáu nhịp.", "Anh qua không kịp, tội lắm em ơi.”", "Lại có câu:", "“Cầu Trường Tiền sáu nhịp,", "bến đò Ghềnh bắc ngang.”"],
-      "gap_after_sec": 0.35
+      "displayText": "Hồi xưa đếm nhầm hả? Không đâu! Ca dao vẫn còn câu: “Cầu Trường Tiền mười hai vài, sáu nhịp. Anh qua không kịp, tội lắm em ơi.” Lại có câu: “Cầu Trường Tiền sáu nhịp, bến đò Ghềnh bắc ngang.”",
+      "spokenText": "Hồi xưa đếm nhầm hả? Không đâu! Ca dao vẫn còn câu: Cầu Trường Tiền mười hai vài, sáu nhịp. Anh qua không kịp, tội lắm em ơi. Lại có câu: Cầu Trường Tiền sáu nhịp, bến đò Ghềnh bắc ngang.",
+      "text": "Hồi xưa đếm nhầm hả? Không đâu! Ca dao vẫn còn câu: Cầu Trường Tiền mười hai vài, sáu nhịp. Anh qua không kịp, tội lắm em ơi. Lại có câu: Cầu Trường Tiền sáu nhịp, bến đò Ghềnh bắc ngang.",
+      "captions": ["Hồi xưa đếm nhầm hả? Không đâu!", "Ca dao vẫn còn câu:", "“Cầu Trường Tiền mười hai vài, sáu nhịp.", "Anh qua không kịp, tội lắm em ơi.”", "Lại có câu:", "“Cầu Trường Tiền sáu nhịp,", "bến đò Ghềnh bắc ngang.”"],
+      "gap_after_sec": 0.10
     },
     {
       "id": "ep01-c3-dao-chu",
       "chapter": "c3",
-      "displayText": "Theo TS. Trần Đức Anh Sơn, người xưa biết rõ cả, chỉ cố tình đảo thành sáu vài, mười hai nhịp, cho thuận tai, dễ bắt vần.",
-      "spokenText": "Theo tiến sĩ Trần Đức Anh Sơn, người xưa biết rõ cả, chỉ cố tình đảo thành sáu vài, mười hai nhịp, cho thuận tai, dễ bắt vần.",
-      "text": "Theo tiến sĩ Trần Đức Anh Sơn, người xưa biết rõ cả, chỉ cố tình đảo thành sáu vài, mười hai nhịp, cho thuận tai, dễ bắt vần.",
-      "captions": ["Theo TS. Trần Đức Anh Sơn,", "người xưa biết rõ cả,", "chỉ cố tình đảo thành", "sáu vài, mười hai nhịp,", "cho thuận tai, dễ bắt vần."],
-      "gap_after_sec": 0.45
+      "displayText": "TS. Trần Đức Anh Sơn chỉ ra: người xưa cố tình đảo thành sáu vài, mười hai nhịp cho thuận tai, dễ bắt vần thôi!",
+      "spokenText": "Tiến sĩ Trần Đức Anh Sơn chỉ ra: người xưa cố tình đảo thành sáu vài, mười hai nhịp cho thuận tai, dễ bắt vần thôi!",
+      "text": "Tiến sĩ Trần Đức Anh Sơn chỉ ra: người xưa cố tình đảo thành sáu vài, mười hai nhịp cho thuận tai, dễ bắt vần thôi!",
+      "captions": ["TS. Trần Đức Anh Sơn chỉ ra:", "người xưa cố tình đảo thành", "sáu vài, mười hai nhịp", "cho thuận tai, dễ bắt vần thôi!"],
+      "gap_after_sec": 0.28
     },
     {
       "id": "ep01-c4-bao-1904",
       "chapter": "c4",
-      "displayText": "Ca dao còn giữ một chuyện nữa. Ngày 11/9/1904, trận bão năm Thìn cuốn phăng bốn vài cầu xuống sông Hương.",
-      "spokenText": "Ca dao còn giữ một chuyện nữa. Ngày mười một tháng chín, năm một chín linh bốn, trận bão năm Thìn cuốn phăng bốn vài cầu xuống sông Hương.",
-      "text": "Ca dao còn giữ một chuyện nữa. Ngày mười một tháng chín, năm một chín linh bốn, trận bão năm Thìn cuốn phăng bốn vài cầu xuống sông Hương.",
-      "captions": ["Ca dao còn giữ một chuyện nữa.", "Ngày 11/9/1904,", "trận bão năm Thìn cuốn phăng", "bốn vài cầu xuống sông Hương."],
-      "gap_after_sec": 0.35
+      "displayText": "Ca dao còn lưu trận bão năm Thìn 11/9/1904: gió quật bay bốn vài cầu xuống sông Hương!",
+      "spokenText": "Ca dao còn lưu trận bão năm Thìn ngày mười một tháng chín năm một chín linh bốn: gió quật bay bốn vài cầu xuống sông Hương!",
+      "text": "Ca dao còn lưu trận bão năm Thìn ngày mười một tháng chín năm một chín linh bốn: gió quật bay bốn vài cầu xuống sông Hương!",
+      "captions": ["Ca dao còn lưu trận bão", "năm Thìn 11/9/1904:", "gió quật bay bốn vài cầu xuống sông Hương!"],
+      "gap_after_sec": 0.10
     },
     {
       "id": "ep01-c4-duc-lai",
       "chapter": "c4",
-      "displayText": "Sửa tới năm 1906, mặt cầu lót ván được đúc lại bằng bê tông cốt thép, kỹ thuật còn mới lạ hồi đó. Người ta kể, từ đó mới có câu hát:",
-      "spokenText": "Sửa tới năm một chín linh sáu, mặt cầu lót ván được đúc lại bằng bê tông cốt thép, kỹ thuật còn mới lạ hồi đó. Người ta kể, từ đó mới có câu hát:",
-      "text": "Sửa tới năm một chín linh sáu, mặt cầu lót ván được đúc lại bằng bê tông cốt thép, kỹ thuật còn mới lạ hồi đó. Người ta kể, từ đó mới có câu hát:",
-      "captions": ["Sửa tới năm 1906,", "mặt cầu lót ván được đúc lại", "bằng bê tông cốt thép,", "kỹ thuật còn mới lạ hồi đó.", "Người ta kể, từ đó mới có câu hát:"],
-      "gap_after_sec": 0.35
+      "displayText": "Sửa tới 1906, mặt cầu lót ván được đúc bê tông cốt thép, mới tinh luôn. Dân Huế đặt liền câu hát:",
+      "spokenText": "Sửa tới một chín linh sáu, mặt cầu lót ván được đúc bê tông cốt thép, mới tinh luôn. Dân Huế đặt liền câu hát:",
+      "text": "Sửa tới một chín linh sáu, mặt cầu lót ván được đúc bê tông cốt thép, mới tinh luôn. Dân Huế đặt liền câu hát:",
+      "captions": ["Sửa tới 1906, mặt cầu lót ván", "được đúc bê tông cốt thép,", "mới tinh luôn.", "Dân Huế đặt liền câu hát:"],
+      "gap_after_sec": 0.10
     },
     {
       "id": "ep01-c4-ca-dao",
@@ -106,26 +103,26 @@
       "spokenText": "Chợ Đông Ba đem ra ngoài giại, cầu Trường Tiền đúc lại xi moong, ơi người lỡ hội chồng con, về đây gá nghĩa vuông tròn với ta.",
       "text": "Chợ Đông Ba đem ra ngoài giại, cầu Trường Tiền đúc lại xi moong, ơi người lỡ hội chồng con, về đây gá nghĩa vuông tròn với ta.",
       "captions": ["“Chợ Đông Ba đem ra ngoài giại,", "Cầu Trường Tiền đúc lại xi-moong,", "Ơi người lỡ hội chồng con,", "Về đây gá nghĩa vuông tròn với ta.”"],
-      "tempo": 1.0,
-      "max_pause_sec": 0.5,
-      "gap_after_sec": 0.35
+      "tempo": 1.08,
+      "max_pause_sec": 0.22,
+      "gap_after_sec": 0.10
     },
     {
       "id": "ep01-c4-van",
       "chapter": "c4",
-      "displayText": "Xi măng đọc chệch thành xi-moong, cho bắt vần với chữ con, chữ tròn.",
-      "spokenText": "Xi măng đọc chệch thành xi moong, cho bắt vần với chữ con, chữ tròn.",
-      "text": "Xi măng đọc chệch thành xi moong, cho bắt vần với chữ con, chữ tròn.",
-      "captions": ["Xi măng đọc chệch thành xi-moong,", "cho bắt vần với chữ con, chữ tròn."],
-      "gap_after_sec": 0.45
+      "displayText": "Xi măng đọc chệch thành xi-moong, cho vần với chữ con, chữ tròn đó!",
+      "spokenText": "Xi măng đọc chệch thành xi moong, cho vần với chữ con, chữ tròn đó!",
+      "text": "Xi măng đọc chệch thành xi moong, cho vần với chữ con, chữ tròn đó!",
+      "captions": ["Xi măng đọc chệch thành xi-moong,", "cho vần với chữ con, chữ tròn đó!"],
+      "gap_after_sec": 0.28
     },
     {
       "id": "ep01-c5-tap-2",
       "chapter": "c5",
-      "displayText": "Mà chuyện vẫn chưa hết. Cùng một cây cầu, lại có tới hai tấm biển: Trường Tiền và Tràng Tiền. Tên nào mới là tên gốc? Tập 2 mình giải mã nghen.",
-      "spokenText": "Mà chuyện vẫn chưa hết. Cùng một cây cầu, lại có tới hai tấm biển: Trường Tiền, và Tràng Tiền. Tên nào mới là tên gốc? Tập hai mình giải mã nghen.",
-      "text": "Mà chuyện vẫn chưa hết. Cùng một cây cầu, lại có tới hai tấm biển: Trường Tiền, và Tràng Tiền. Tên nào mới là tên gốc? Tập hai mình giải mã nghen.",
-      "captions": ["Mà chuyện vẫn chưa hết.", "Cùng một cây cầu, lại có tới hai tấm biển:", "Trường Tiền và Tràng Tiền.", "Tên nào mới là tên gốc?", "Tập 2 mình giải mã nghen."],
+      "displayText": "Chưa hết đâu: một cây cầu lại treo hai tên, Trường Tiền và Tràng Tiền. Tên mô gốc? Tập 2 bóc tiếp nghen!",
+      "spokenText": "Chưa hết đâu: một cây cầu lại treo hai tên, Trường Tiền và Tràng Tiền. Tên mô gốc? Tập hai bóc tiếp nghen!",
+      "text": "Chưa hết đâu: một cây cầu lại treo hai tên, Trường Tiền và Tràng Tiền. Tên mô gốc? Tập hai bóc tiếp nghen!",
+      "captions": ["Chưa hết đâu:", "một cây cầu lại treo hai tên,", "Trường Tiền và Tràng Tiền.", "Tên mô gốc? Tập 2 bóc tiếp nghen!"],
       "gap_after_sec": 0
     }
   ]

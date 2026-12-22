@@ -875,7 +875,15 @@ def build_context(cid: str, task: str) -> dict:
     groups = {reg_skills.get(s, {}).get("group") for s in resolved["skills"]}
     mounted = {k["id"] for k in resolved["knowledge"]}
 
-    skills = [s for s in resolved["skills"] if task in reg_skills.get(s, {}).get("tasks", [])]
+    skills = []
+    for s in resolved["skills"]:
+        spec = reg_skills.get(s, {})
+        if task not in spec.get("tasks", []):
+            continue
+        bp_filter = spec.get("blueprints")
+        if bp_filter and resolved["blueprint"] not in bp_filter:
+            continue
+        skills.append(s)
     unregistered = [s for s in resolved["skills"] if s not in reg_skills]
 
     knowledge = [k["index"] for k in resolved["knowledge"] if task in k["tasks"]]

@@ -27,12 +27,12 @@ const Leaf: React.FC<{ top: string; big: string; foot?: string; mark?: number; s
 );
 
 const Calendar: React.FC = () => {
-  const t = useT(), a = CH.c4.start - 0.02, b = B.c4_bao + 0.62;
+  const t = useT(), a = CH.c4.start - 0.02, b = B.c4_cuon - 0.05;
   if (t < a || t >= b) return null;
-  const w = 560, h = 610, storm = ramp(t, a, B.c4_bao - a), off = clamp01((t - B.c4_bao + 0.04) / 0.6), torn = T_TEAR.filter((x) => t >= x).length;
+  const w = 520, h = 560, storm = ramp(t, a, B.c4_bao - a), off = clamp01((t - (B.c4_cuon - 0.55)) / 0.45), torn = T_TEAR.filter((x) => t >= x).length;
   const page = (i: number) => (i < LEAVES.length
-    ? <Leaf top="NĂM" big={LEAVES[i]} size={232} />
-    : <Leaf top="THÁNG 9" big="11" foot="1904 · GIÁP THÌN" mark={ramp(t, sayAt("ep01-c4-bao-1904", "11/9/1904") + 1.35, 0.5)} size={330} />);
+    ? <Leaf top="NĂM" big={LEAVES[i]} size={214} />
+    : <Leaf top="THÁNG 9" big="11" foot="1904 · GIÁP THÌN" mark={ramp(t, sayAt("ep01-c4-bao-1904", "11/9/1904") + 0.85, 0.4)} size={300} />);
   const land = t >= T_TEAR[4] ? 1 + 0.1 * Math.exp(-(t - T_TEAR[4]) / 0.1) : 1;
   return (
     <Put x={W / 2 - 1100 * off * off} y={640 - 620 * off * off} s={(0.6 + 0.4 * pop(t, a, 14, 150)) * land} r={drift(t, 0.6 + 2.6 * storm, 0.62 - 0.2 * storm) - 70 * off * off} style={{ width: w, height: h }}>
@@ -60,11 +60,11 @@ const Storm: React.FC = () => {
   return (
     <>
       <Gloom k={0.35 * Math.min(1, k * 3) + 0.65 * k} />
-      <Lightning at={B.c4_bao} x={820} to={[640, 880]} seed={4} />
+      <Lightning at={B.c4_cuon - 0.25} x={820} to={[640, 880]} seed={4} />
       <Lightning at={T_FALL[1] + 0.12} x={250} to={[420, 760]} seed={9} />
       <Lightning at={T_FALL[3] + 0.1} x={930} to={[800, 700]} seed={14} />
       <Rain k={k} />
-      <Gusts from={B.c4_ngay - 0.4} to={B.c4_xuong + 0.3} />
+      <Gusts from={B.c4_bao - 0.3} to={B.c4_xuong + 0.3} />
     </>
   );
 };
@@ -78,7 +78,7 @@ const Falling: React.FC = () => {
         const at: V3 = [ttMid(s), lerp(top[1], 6, f), lerp(top[2], 14, f)];
         return <Pin key={s} shot={shot} at={T_FALL[i]} until={shot.b} world={at} size={62} bg={RED} fg={PAPER} lift={40}>{i + 1}</Pin>;
       })}
-      <Stamp x={W / 2} y={346} at={B.c4_bao + 0.1} until={shot.b} size={112} color="#c8372d" r={-4}>BÃO NĂM THÌN</Stamp>
+      <Stamp x={W / 2} y={336} at={B.c4_cuon - 0.25} until={shot.b} size={112} color="#c8372d" r={-4}>BÃO NĂM THÌN</Stamp>
       {n > 0 && t < shot.b ? (
         <Put x={W / 2} y={524} s={(0.6 + 0.4 * pop(t, T_FALL[0])) * (1 + 0.14 * Math.exp(-(t - T_FALL[n - 1]) / 0.09))} r={2 + drift(t, 0.8, 1.4)} o={win(t, T_FALL[0], shot.b)}>
           <Ink size={120} color={GOLD}>{n} VÀI CẦU</Ink>
@@ -126,9 +126,9 @@ const Deck: React.FC = () => {
 const Section: React.FC = () => {
   const t = useT(), a = B.c4_moi_la, b = B.c4_ke + 0.02;
   if (t < a || t >= b) return null;
-  const k = ramp(t, a, 0.5), neu = pop(t, sayAt("ep01-c4-duc-lai", "mới lạ"), 11, 220), x0 = 70, w = 760, y0 = 70, h = 190;
+  const k = ramp(t, a, 0.5), neu = pop(t, sayAt("ep01-c4-duc-lai", "mới tinh"), 11, 220), x0 = 70, w = 760, y0 = 70, h = 190;
   return (
-    <Put x={W / 2} y={505} o={win(t, a, b)} s={0.7 + 0.3 * pop(t, a)} r={-1 + drift(t, 0.5, 2.6)} style={{ ...box(PAPER, INK, "22px 26px 16px"), width: 960 }}>
+    <Put x={W / 2} y={445} o={win(t, a, b)} s={(0.65 + 0.35 * pop(t, a)) * 0.88} r={-1 + drift(t, 0.5, 2.6)} style={{ ...box(PAPER, INK, "18px 24px 14px"), width: 920 }}>
       <div style={{ ...display(54), textAlign: "center" }}>MẶT CẦU CẮT NGANG</div>
       <svg width={896} height={352} viewBox="0 0 896 352" style={{ display: "block" }}>
         <defs><clipPath id="ep01-slab"><rect x={x0} y={y0} width={w * k} height={h} rx={10} /></clipPath></defs>
