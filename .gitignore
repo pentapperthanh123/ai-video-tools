@@ -15,10 +15,13 @@ venv/
 *.aac
 *.zip
 
-# Node / Remotion / Three.js
+# Node / Remotion / Three.js / Portal
 node_modules/
 video/out/
 video/build/
+apps/portal/dist/
+audit/portal_jobs.json
+audit/agent_prompts/
 .remotion/
 
 # Temp & OS
@@ -34,3 +37,28 @@ Thumbs.db
 .agents/skills/cartoon-3d-short/references/sheets/
 .claude/skills/cartoon-3d-short/references/frames/
 .claude/skills/cartoon-3d-short/references/sheets/
+
+# Reference Lab (core/analyzer): media nguồn + dẫn xuất trực tiếp từ footage/lời thoại gốc không commit (clean-room)
+**/02_research/*/raw/
+**/02_research/*/frames/
+**/02_research/*/contact_sheet_ref.png
+**/02_research/*/transcript_timed.json
+
+# Vệ sinh artifact (scripts/cleanup_workspace.py, skill repo-hygiene)
+audit/_quarantine/
+audit/runs/
+audit/archive/
+*.log
+*.tmp
+!audit/gates/**/*.log
+!audit/refactor_golden_after/**/*.log
+
+# RenderJob (core/jobs): kết quả dựng lại được từ job + render.lock.json
+projects/*/out/
+projects/*/assets/public/jobs/
+
+# Video QA (core/qa/video_qa_probe.py): khung hình trích từ video; giữ contact sheet, qa_metrics.json, qa_report.md
+audit/video_qa/*/frames/
+audit/video_qa/*/safe_zone_overlay.png
+projects/*/audit/video_qa/*/frames/
+projects/*/audit/video_qa/*/safe_zone_overlay.png
