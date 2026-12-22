@@ -1,0 +1,371 @@
+{
+  "schemaVersion": "1.0",
+  "_doc": "Registry dùng bởi scripts/channel_ctl.py (load-context, doctor). Gắn mỗi skill/rule với tác vụ; skill nhóm 'domain' chỉ hợp lệ khi kênh mount kho tri thức domainKnowledge. Không thay thế skills-lock.json.",
+  "tasks": [
+    "research",
+    "script",
+    "visual",
+    "audio",
+    "qa",
+    "3d"
+  ],
+  "skills": {
+    "video-core-qa": {
+      "group": "core",
+      "tasks": [
+        "visual",
+        "qa",
+        "3d"
+      ]
+    },
+    "video-audio-5layer": {
+      "group": "core",
+      "tasks": [
+        "audio",
+        "qa"
+      ]
+    },
+    "tiktok-hook-deconstructor": {
+      "group": "editorial",
+      "tasks": [
+        "research"
+      ]
+    },
+    "humanizer-vi": {
+      "group": "editorial-vi",
+      "tasks": [
+        "script"
+      ]
+    },
+    "style-guide-vi": {
+      "group": "editorial-vi",
+      "tasks": [
+        "script",
+        "qa"
+      ]
+    },
+    "grammar-checker-vi": {
+      "group": "editorial-vi",
+      "tasks": [
+        "script",
+        "qa"
+      ]
+    },
+    "translationese-cleaner-vi": {
+      "group": "editorial-vi",
+      "tasks": [
+        "script"
+      ]
+    },
+    "hue-reup-adapter": {
+      "group": "domain",
+      "tasks": [
+        "script"
+      ],
+      "domainKnowledge": "vn-hue-heritage"
+    },
+    "hue-voice-localizer": {
+      "group": "domain",
+      "tasks": [
+        "script"
+      ],
+      "domainKnowledge": "vn-hue-heritage"
+    },
+    "genre-comic-hue": {
+      "group": "domain",
+      "tasks": [
+        "visual",
+        "audio",
+        "qa"
+      ],
+      "domainKnowledge": "vn-hue-heritage"
+    },
+    "hue-story-audio-designer": {
+      "group": "deprecated",
+      "tasks": [],
+      "redirect": "video-audio-5layer"
+    },
+    "hue-story-illustrator": {
+      "group": "deprecated",
+      "tasks": [],
+      "redirect": "genre-comic-hue"
+    },
+    "cartoon-3d-short": {
+      "group": "3d-short",
+      "tasks": [
+        "3d",
+        "visual",
+        "audio"
+      ]
+    },
+    "remotion-best-practices": {
+      "group": "remotion",
+      "tasks": [
+        "visual",
+        "3d"
+      ]
+    },
+    "remotion-markup": {
+      "group": "remotion",
+      "tasks": [
+        "visual",
+        "3d"
+      ]
+    },
+    "remotion-captions": {
+      "group": "remotion",
+      "tasks": [
+        "visual"
+      ]
+    },
+    "remotion-maps": {
+      "group": "remotion",
+      "tasks": [
+        "visual"
+      ]
+    },
+    "remotion-studio": {
+      "group": "remotion",
+      "tasks": [
+        "visual"
+      ]
+    },
+    "remotion-render": {
+      "group": "remotion",
+      "tasks": [
+        "visual",
+        "qa"
+      ]
+    },
+    "remotion-interactivity": {
+      "group": "remotion",
+      "tasks": [
+        "visual"
+      ]
+    },
+    "remotion-elements": {
+      "group": "remotion",
+      "tasks": [
+        "visual"
+      ]
+    },
+    "remotion-multimedia": {
+      "group": "remotion",
+      "tasks": [
+        "visual",
+        "audio"
+      ]
+    },
+    "remotion-create": {
+      "group": "remotion-maintenance",
+      "tasks": []
+    },
+    "remotion-docs": {
+      "group": "remotion-maintenance",
+      "tasks": []
+    },
+    "remotion-license": {
+      "group": "remotion-maintenance",
+      "tasks": []
+    },
+    "remotion-saas": {
+      "group": "remotion-maintenance",
+      "tasks": []
+    },
+    "remotion-upgrade": {
+      "group": "remotion-maintenance",
+      "tasks": []
+    },
+    "threejs-fundamentals": {
+      "group": "threejs",
+      "tasks": [
+        "3d"
+      ]
+    },
+    "threejs-react-three-fiber": {
+      "group": "threejs",
+      "tasks": [
+        "3d"
+      ]
+    },
+    "threejs-geometry": {
+      "group": "threejs",
+      "tasks": [
+        "3d"
+      ]
+    },
+    "threejs-materials": {
+      "group": "threejs",
+      "tasks": [
+        "3d"
+      ]
+    },
+    "threejs-lighting": {
+      "group": "threejs",
+      "tasks": [
+        "3d"
+      ]
+    },
+    "threejs-animation": {
+      "group": "threejs",
+      "tasks": [
+        "3d"
+      ]
+    },
+    "threejs-shaders": {
+      "group": "threejs",
+      "tasks": [
+        "3d"
+      ]
+    },
+    "threejs-textures": {
+      "group": "threejs",
+      "tasks": [
+        "3d"
+      ]
+    },
+    "threejs-loaders": {
+      "group": "threejs",
+      "tasks": [
+        "3d"
+      ]
+    },
+    "threejs-asset-pipeline": {
+      "group": "threejs",
+      "tasks": [
+        "3d"
+      ]
+    },
+    "threejs-postprocessing": {
+      "group": "threejs",
+      "tasks": [
+        "3d"
+      ]
+    },
+    "threejs-interaction": {
+      "group": "threejs",
+      "tasks": [
+        "3d"
+      ]
+    },
+    "threejs-performance": {
+      "group": "threejs",
+      "tasks": [
+        "3d",
+        "qa"
+      ]
+    },
+    "repo-hygiene": {
+      "group": "maintenance",
+      "tasks": []
+    },
+    "video-reference-deconstructor": {
+      "group": "core",
+      "tasks": [
+        "research"
+      ]
+    }
+  },
+  "rules": {
+    ".claude/rules/core-boundaries.md": {
+      "tasks": [
+        "visual",
+        "qa",
+        "3d"
+      ]
+    },
+    ".claude/rules/reup-fact-safety.md": {
+      "tasks": [
+        "research",
+        "script"
+      ]
+    },
+    ".claude/rules/tiktok-script-format.md": {
+      "tasks": [
+        "script"
+      ]
+    },
+    ".claude/rules/hue-local-voice.md": {
+      "tasks": [
+        "script"
+      ],
+      "domainKnowledge": "vn-hue-heritage"
+    },
+    ".claude/rules/remotion-threejs-video.md": {
+      "tasks": [
+        "visual",
+        "3d"
+      ]
+    },
+    ".claude/rules/threejs-only.md": {
+      "tasks": [
+        "visual",
+        "3d",
+        "qa"
+      ],
+      "requiresSkillGroup": "threejs"
+    },
+    ".claude/rules/channel-hue-history.md": {
+      "tasks": [
+        "research",
+        "script",
+        "visual",
+        "audio",
+        "qa"
+      ],
+      "channels": [
+        "hue-history"
+      ]
+    }
+  },
+  "frameworks": {
+    "reup-adapter.framework.md": [
+      "research",
+      "script"
+    ],
+    "voice-localizer.framework.md": [
+      "script"
+    ],
+    "3d-scene.framework.md": [
+      "visual",
+      "3d"
+    ],
+    "explainer.framework.md": [
+      "research",
+      "script",
+      "visual"
+    ]
+  },
+  "taskData": {
+    "research": [
+      "{channelRoot}/channel.manifest.json",
+      "{contentRoot}/01_inbox/",
+      "{contentRoot}/02_research/"
+    ],
+    "script": [
+      "{projectRoot}/data/facts_lock.json",
+      "{projectRoot}/data/entities.json",
+      "{contentRoot}/03_scripts/"
+    ],
+    "visual": [
+      "{projectRoot}/project.config.json",
+      "{projectRoot}/data/entities.json",
+      "{projectRoot}/assets/sources.json"
+    ],
+    "audio": [
+      "{projectRoot}/project.config.json",
+      "{projectRoot}/assets/audio/sources_audio.json",
+      "config/qa_profiles.json"
+    ],
+    "qa": [
+      "{projectRoot}/project.config.json",
+      "{projectRoot}/data/qa_rules.json",
+      "{projectRoot}/data/facts_lock.json",
+      "config/qa_profiles.json"
+    ],
+    "3d": [
+      "{projectRoot}/project.config.json",
+      "{projectRoot}/data/entities.json"
+    ]
+  }
+}

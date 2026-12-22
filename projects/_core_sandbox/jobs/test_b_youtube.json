@@ -1,0 +1,12 @@
+{
+  "extends": "_base.json",
+  "id": "test_b_youtube",
+  "title": "Test B: ngang 16:9, 60 fps, editorial-light",
+  "profile": {
+    "ref": "youtube_16x9",
+    "fps": 60
+  },
+  "theme": {
+    "ref": "editorial-light"
+  }
+}

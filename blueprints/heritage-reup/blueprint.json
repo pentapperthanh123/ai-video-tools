@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0",
+  "id": "heritage-reup",
+  "title": "Reup/kể chuyện di sản & địa phương (2D comic, kịch bản reup sạch)",
+  "description": "Kênh chuyển thể cấu trúc video ngắn sang một địa phương cụ thể và kể chuyện lịch sử–di sản bằng comic 2D. Phần địa phương (glossary, giọng, skill domain) đến từ kho tri thức domain được mount, không nằm trong blueprint.",
+  "primaryCategory": "history-heritage",
+  "categories": [
+    "history-heritage",
+    "hue-cua-tui",
+    "map-travel"
+  ],
+  "defaults": {
+    "profile": "tiktok_9x16",
+    "profiles": [
+      "tiktok_9x16",
+      "reels_9x16"
+    ],
+    "theme": "neo-brutalist-paper",
+    "packs": [
+      "comic-explainer"
+    ],
+    "videoType": "comic-2d",
+    "language": "vi"
+  },
+  "parts": {
+    "coreSkills": {
+      "skills": [
+        "video-core-qa",
+        "video-audio-5layer",
+        "video-reference-deconstructor"
+      ]
+    },
+    "categorySkills": {
+      "skills": [
+        "tiktok-hook-deconstructor",
+        "humanizer-vi",
+        "style-guide-vi",
+        "grammar-checker-vi",
+        "translationese-cleaner-vi",
+        "remotion-best-practices",
+        "remotion-markup",
+        "remotion-captions",
+        "remotion-maps",
+        "remotion-render"
+      ],
+      "frameworks": [
+        "blueprints/heritage-reup/skills/reup-adapter.framework.md"
+      ]
+    },
+    "visualTheme": {
+      "theme": "neo-brutalist-paper",
+      "tokens": {}
+    },
+    "packs": {
+      "packs": [
+        "comic-explainer"
+      ]
+    },
+    "voice": {
+      "skills": [
+        "humanizer-vi"
+      ],
+      "framework": "blueprints/heritage-reup/skills/voice-localizer.framework.md",
+      "level": 2,
+      "pronouns": "mình – mọi người",
+      "ttsVoice": "vi-VN-HoaiMyNeural",
+      "dialectSource": "knowledge"
+    },
+    "audioPalette": {
+      "skills": [
+        "video-audio-5layer"
+      ],
+      "buses": [
+        "VO",
+        "Hero SFX",
+        "UI Foley",
+        "Ambience",
+        "BGM"
+      ],
+      "loudnessProfile": "{defaultProfile}",
+      "profilesFile": "config/qa_profiles.json",
+      "paletteDoc": null
+    },
+    "qaRules": {
+      "profile": "{defaultProfile}",
+      "rulesFile": "projects/{channelId}/data/qa_rules.json",
+      "factsLock": "projects/{channelId}/data/facts_lock.json",
+      "gates": [
+        "boundaries",
+        "schemas",
+        "fonts",
+        "layout",
+        "video",
+        "audio",
+        "facts"
+      ]
+    }
+  },
+  "defaultKnowledge": [
+    {
+      "id": "shared-production",
+      "access": "ro"
+    }
+  ],
+  "contentTemplates": "content-templates"
+}

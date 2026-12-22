@@ -1,0 +1,3254 @@
+{
+  "schemaVersion": "2.0",
+  "createdAt": "2026-12-22T15:56:27",
+  "scopes": [
+    "audit_flat",
+    "audit_runs",
+    "research_raw",
+    "python_cache",
+    "temp_logs",
+    "test_leftovers"
+  ],
+  "channel": null,
+  "keep_runs": null,
+  "include_tracked": false,
+  "items": [
+    {
+      "path": "audit/agent_prompts",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "dir",
+      "class": "KEEP_ACTIVE",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "Portal ghi lịch sử prompt ở đây",
+      "size": 15119,
+      "files": 1,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T12:07:29",
+      "sha256": null,
+      "references": [
+        {
+          "file": "apps/portal/server/agent-service.mjs",
+          "line": 10,
+          "kind": "name"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/archive_timestamp.txt",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "mốc thời gian của bản lưu trữ không còn trong workspace",
+      "size": 17,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/asset_manifest_report.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "báo cáo tài sản",
+      "size": 1040,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": ".agents/skills/genre-comic-hue/scripts/asset_manifest_check.py",
+          "line": 17,
+          "kind": "name"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/scripts/asset_manifest_check.py",
+          "line": 17,
+          "kind": "name"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/audio_qa_report.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "báo cáo QA âm thanh",
+      "size": 4557,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/audio/audio_qa_check.py",
+          "line": 288,
+          "kind": "name"
+        },
+        {
+          "file": ".agents/skills/genre-comic-hue/references/audio_hue.md",
+          "line": 46,
+          "kind": "name"
+        },
+        {
+          "file": ".agents/skills/video-audio-5layer/references/mix_rules.md",
+          "line": 72,
+          "kind": "name"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/references/audio_hue.md",
+          "line": 46,
+          "kind": "name"
+        },
+        {
+          "file": ".claude/skills/video-audio-5layer/references/mix_rules.md",
+          "line": 72,
+          "kind": "name"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/audit_report.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "KEEP_ACTIVE",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "báo cáo gốc, skill genre-comic-hue dẫn tới",
+      "size": 5294,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": ".agents/skills/genre-comic-hue/SKILL.md",
+          "line": 21,
+          "kind": "name"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/SKILL.md",
+          "line": 21,
+          "kind": "name"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/before_after_logic_fix.png",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "snapshot trước khi sửa",
+      "size": 2798358,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/before_after_pairs.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "snapshot trước khi sửa",
+      "size": 1082,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": ".agents/skills/genre-comic-hue/scripts/render_contact_sheet.py",
+          "line": 6,
+          "kind": "name"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/scripts/render_contact_sheet.py",
+          "line": 6,
+          "kind": "name"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/before_ep01_stills",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "dir",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "snapshot trước khi sửa",
+      "size": 21762577,
+      "files": 7,
+      "git_tracked": true,
+      "tracked_files": 7,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/benchmark_smoke.log",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "log tạm",
+      "size": 82843,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": [
+        {
+          "file": "audit/core_refactor_report.md",
+          "line": 220,
+          "kind": "name"
+        }
+      ]
+    },
+    {
+      "path": "audit/bonus_beat_sheet.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "beat sheet của tập đã xong",
+      "size": 12932,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/cartoon3d_agent_brief.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "MANUAL_REVIEW",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "không ai tham chiếu nhưng việc chưa xong (state còn in_progress/pending)",
+      "size": 6350,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/cartoon3d_rebuild_state.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "MANUAL_REVIEW",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "không ai tham chiếu nhưng việc chưa xong (state còn in_progress/pending)",
+      "size": 2507,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/contact_sheet_AFTER_ep01.png",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "ảnh tổng hợp kết quả",
+      "size": 882642,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": ".agents/skills/genre-comic-hue/SKILL.md",
+          "line": 23,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/genre-comic-hue/scripts/render_contact_sheet.py",
+          "line": 4,
+          "kind": "name"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/SKILL.md",
+          "line": 23,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/scripts/render_contact_sheet.py",
+          "line": 4,
+          "kind": "name"
+        }
+      ],
+      "docReferences": [
+        {
+          "file": "audit/micro_subagent_brief.md",
+          "line": 11,
+          "kind": "name"
+        },
+        {
+          "file": "audit/micro_subagent_brief.md",
+          "line": 31,
+          "kind": "pattern"
+        }
+      ]
+    },
+    {
+      "path": "audit/contact_sheet_AFTER_ep02.png",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "ảnh tổng hợp kết quả",
+      "size": 980028,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": ".agents/skills/genre-comic-hue/SKILL.md",
+          "line": 23,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/SKILL.md",
+          "line": 23,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": [
+        {
+          "file": "audit/micro_subagent_brief.md",
+          "line": 31,
+          "kind": "pattern"
+        }
+      ]
+    },
+    {
+      "path": "audit/contact_sheet_AFTER_ep03.png",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "ảnh tổng hợp kết quả",
+      "size": 924626,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": ".agents/skills/genre-comic-hue/SKILL.md",
+          "line": 23,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/SKILL.md",
+          "line": 23,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": [
+        {
+          "file": "audit/micro_subagent_brief.md",
+          "line": 31,
+          "kind": "pattern"
+        }
+      ]
+    },
+    {
+      "path": "audit/contact_sheet_AFTER_ep04.png",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "ảnh tổng hợp kết quả",
+      "size": 1109129,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": ".agents/skills/genre-comic-hue/SKILL.md",
+          "line": 23,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/SKILL.md",
+          "line": 23,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": [
+        {
+          "file": "audit/micro_subagent_brief.md",
+          "line": 31,
+          "kind": "pattern"
+        }
+      ]
+    },
+    {
+      "path": "audit/contact_sheet_BEFORE.png",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "snapshot trước khi sửa",
+      "size": 4900112,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": ".agents/skills/genre-comic-hue/SKILL.md",
+          "line": 21,
+          "kind": "name"
+        },
+        {
+          "file": ".agents/skills/genre-comic-hue/scripts/render_contact_sheet.py",
+          "line": 5,
+          "kind": "name"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/SKILL.md",
+          "line": 21,
+          "kind": "name"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/scripts/render_contact_sheet.py",
+          "line": 5,
+          "kind": "name"
+        }
+      ],
+      "docReferences": [
+        {
+          "file": "audit/audit_report.md",
+          "line": 3,
+          "kind": "name"
+        }
+      ]
+    },
+    {
+      "path": "audit/contact_sheet_ep01_AFTER.png",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "ảnh tổng hợp kết quả",
+      "size": 2044694,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/core_refactor_report.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "KEEP_ACTIVE",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "báo cáo gốc, _legacy_redirects dẫn tới",
+      "size": 25449,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": ".agents/skills/_legacy_redirects/README.md",
+          "line": 3,
+          "kind": "name"
+        },
+        {
+          "file": ".claude/skills/_legacy_redirects/README.md",
+          "line": 3,
+          "kind": "name"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/core_refactor_state.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "state của đợt refactor đã xong",
+      "size": 2749,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "scripts/_refactor_state.py",
+          "line": 5,
+          "kind": "name"
+        }
+      ],
+      "docReferences": [
+        {
+          "file": "audit/core_refactor_report.md",
+          "line": 3,
+          "kind": "name"
+        }
+      ]
+    },
+    {
+      "path": "audit/dom_geometry_bonus.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đo DOM",
+      "size": 38202,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 496,
+          "kind": "pattern"
+        },
+        {
+          "file": "video/scripts/inspect-geometry.mjs",
+          "line": 20,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/dom_geometry_ep01.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đo DOM",
+      "size": 29032,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 496,
+          "kind": "pattern"
+        },
+        {
+          "file": "video/scripts/inspect-geometry.mjs",
+          "line": 20,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/dom_geometry_ep02.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đo DOM",
+      "size": 26184,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 496,
+          "kind": "pattern"
+        },
+        {
+          "file": "video/scripts/inspect-geometry.mjs",
+          "line": 20,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/dom_geometry_ep03.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đo DOM",
+      "size": 29868,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 496,
+          "kind": "pattern"
+        },
+        {
+          "file": "video/scripts/inspect-geometry.mjs",
+          "line": 20,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/dom_geometry_ep04.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đo DOM",
+      "size": 32765,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 496,
+          "kind": "pattern"
+        },
+        {
+          "file": "video/scripts/inspect-geometry.mjs",
+          "line": 20,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/dom_geometry_ep05.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đo DOM",
+      "size": 20910,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 496,
+          "kind": "pattern"
+        },
+        {
+          "file": "video/scripts/inspect-geometry.mjs",
+          "line": 20,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/dom_geometry_ep06.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đo DOM",
+      "size": 22091,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 496,
+          "kind": "pattern"
+        },
+        {
+          "file": "video/scripts/inspect-geometry.mjs",
+          "line": 20,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/dom_geometry_ep07.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đo DOM",
+      "size": 21585,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 496,
+          "kind": "pattern"
+        },
+        {
+          "file": "video/scripts/inspect-geometry.mjs",
+          "line": 20,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/dom_geometry_ep08.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đo DOM",
+      "size": 22320,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 496,
+          "kind": "pattern"
+        },
+        {
+          "file": "video/scripts/inspect-geometry.mjs",
+          "line": 20,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/dom_geometry_ep09.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đo DOM",
+      "size": 29987,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 496,
+          "kind": "pattern"
+        },
+        {
+          "file": "video/scripts/inspect-geometry.mjs",
+          "line": 20,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/dom_geometry_ep10.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đo DOM",
+      "size": 21060,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 496,
+          "kind": "pattern"
+        },
+        {
+          "file": "video/scripts/inspect-geometry.mjs",
+          "line": 20,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/dom_geometry_ep11.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đo DOM",
+      "size": 32743,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 496,
+          "kind": "pattern"
+        },
+        {
+          "file": "video/scripts/inspect-geometry.mjs",
+          "line": 20,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/dom_geometry_ep12.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đo DOM",
+      "size": 27248,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 496,
+          "kind": "pattern"
+        },
+        {
+          "file": "video/scripts/inspect-geometry.mjs",
+          "line": 20,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        },
+        {
+          "file": ".claude/skills/video-core-qa/references/spatial-physics-qa.md",
+          "line": 9,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/ep04_attribution_fix.log",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "log tạm",
+      "size": 3969,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/ep05_beat_sheet.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "beat sheet của tập đã xong",
+      "size": 4271,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/ep06_beat_sheet.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "beat sheet của tập đã xong",
+      "size": 5956,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/ep07_beat_sheet.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "beat sheet của tập đã xong",
+      "size": 5336,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/ep08_beat_sheet.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "beat sheet của tập đã xong",
+      "size": 4298,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/ep09_beat_sheet.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "beat sheet của tập đã xong",
+      "size": 2735,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/ep10_beat_sheet.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "beat sheet của tập đã xong",
+      "size": 4821,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/ep11_beat_sheet.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "beat sheet của tập đã xong",
+      "size": 4802,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/ep12_beat_sheet.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "beat sheet của tập đã xong",
+      "size": 5264,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/gates",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "dir",
+      "class": "KEEP_ACTIVE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "bằng chứng gate, được dẫn trong core_refactor_report.md",
+      "size": 19922,
+      "files": 6,
+      "git_tracked": true,
+      "tracked_files": 6,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": [
+        {
+          "file": "audit/core_refactor_report.md",
+          "line": 11,
+          "kind": "name"
+        }
+      ]
+    },
+    {
+      "path": "audit/huecuatui_gap_audit.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "ORPHAN",
+      "action": "archive_zip",
+      "rule_action": "archive_zip",
+      "reason": "báo cáo của một đợt việc",
+      "size": 6778,
+      "files": 1,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T14:02:31",
+      "sha256": "cecf8971aca9c39439b1466aa3b77f3e3baf4a31bb85c896acbaa6e204f2fbd2",
+      "references": [],
+      "docReferences": [
+        {
+          "file": "audit/huecuatui_upgrade_report.md",
+          "line": 3,
+          "kind": "name"
+        }
+      ]
+    },
+    {
+      "path": "audit/huecuatui_upgrade_report.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "ORPHAN",
+      "action": "archive_zip",
+      "rule_action": "archive_zip",
+      "reason": "báo cáo của một đợt việc",
+      "size": 14564,
+      "files": 1,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:55:11",
+      "sha256": "b610f3dd76780666d3e08e75b7af9f37dd5d1529df073289fbc1b33c9c1391c5",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/jobs_fix_wave10.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "danh sách job render một lần, trỏ tới ổ đĩa của máy khác",
+      "size": 134,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/jobs_fix_wave2.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "danh sách job render một lần, trỏ tới ổ đĩa của máy khác",
+      "size": 3799,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/jobs_fix_wave3.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "danh sách job render một lần, trỏ tới ổ đĩa của máy khác",
+      "size": 3460,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/jobs_fix_wave4.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "danh sách job render một lần, trỏ tới ổ đĩa của máy khác",
+      "size": 2435,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/jobs_fix_wave5.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "danh sách job render một lần, trỏ tới ổ đĩa của máy khác",
+      "size": 1365,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/jobs_fix_wave6.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "danh sách job render một lần, trỏ tới ổ đĩa của máy khác",
+      "size": 1019,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/jobs_fix_wave7.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "danh sách job render một lần, trỏ tới ổ đĩa của máy khác",
+      "size": 686,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/jobs_fix_wave8.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "danh sách job render một lần, trỏ tới ổ đĩa của máy khác",
+      "size": 513,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/jobs_fix_wave9.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "danh sách job render một lần, trỏ tới ổ đĩa của máy khác",
+      "size": 355,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/micro_status.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "bảng trạng thái đợt micro",
+      "size": 1842,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/micro_subagent_brief.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "brief của đợt micro đã xong",
+      "size": 12045,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": ".agents/skills/genre-comic-hue/SKILL.md",
+          "line": 62,
+          "kind": "name"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/SKILL.md",
+          "line": 62,
+          "kind": "name"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/migration_plan.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kế hoạch chuyển đổi đã xong",
+      "size": 4977,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [
+        {
+          "file": ".agents/skills/genre-comic-hue/SKILL.md",
+          "line": 21,
+          "kind": "name"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/SKILL.md",
+          "line": 21,
+          "kind": "name"
+        }
+      ],
+      "docReferences": [
+        {
+          "file": "audit/audit_report.md",
+          "line": 3,
+          "kind": "name"
+        }
+      ]
+    },
+    {
+      "path": "audit/pack_list.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "KEEP_ACTIVE",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "studio.py build-pack-list ghi lại mỗi lần chạy",
+      "size": 657,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T14:20:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "scripts/studio.py",
+          "line": 156,
+          "kind": "name"
+        }
+      ],
+      "docReferences": [
+        {
+          "file": "audit/core_refactor_report.md",
+          "line": 258,
+          "kind": "name"
+        }
+      ]
+    },
+    {
+      "path": "audit/pipeline_state.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "state cũ, mọi bước đều done",
+      "size": 1446,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/portal_jobs.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "KEEP_ACTIVE",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "trạng thái Render Queue của Portal",
+      "size": 7889,
+      "files": 1,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T14:39:58",
+      "sha256": null,
+      "references": [
+        {
+          "file": "apps/portal/server/job-runner.mjs",
+          "line": 9,
+          "kind": "name"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/ref_deconstructor_report.md",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "ORPHAN",
+      "action": "archive_zip",
+      "rule_action": "archive_zip",
+      "reason": "báo cáo của một đợt việc",
+      "size": 13415,
+      "files": 1,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:55:11",
+      "sha256": "4aece2a9fc5891961f6d589fd2b7b7f5038c8bd78354e2cf49fea8d1cfb54a86",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/ref_lab_sample",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "dir",
+      "class": "ARCHIVE_RUN",
+      "status": "PROTECTED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "mẫu đầu ra của Reference Lab",
+      "size": 401150,
+      "files": 13,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T14:41:09",
+      "sha256": null,
+      "references": [],
+      "docReferences": [
+        {
+          "file": "audit/ref_deconstructor_report.md",
+          "line": 194,
+          "kind": "name"
+        }
+      ]
+    },
+    {
+      "path": "audit/refactor_before_after_hue.png",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đợt refactor",
+      "size": 1668104,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:10",
+      "sha256": null,
+      "references": [],
+      "docReferences": [
+        {
+          "file": "audit/core_refactor_report.md",
+          "line": 17,
+          "kind": "name"
+        }
+      ]
+    },
+    {
+      "path": "audit/refactor_golden_after",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "dir",
+      "class": "KEEP_ACTIVE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "golden baseline cần track Git; ảnh before/after trùng byte là kết quả PASS, không phải bản thừa",
+      "size": 398569013,
+      "files": 132,
+      "git_tracked": true,
+      "tracked_files": 132,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [],
+      "docReferences": [
+        {
+          "file": "audit/core_refactor_report.md",
+          "line": 17,
+          "kind": "name"
+        }
+      ]
+    },
+    {
+      "path": "audit/refactor_inventory.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả đợt refactor",
+      "size": 6957,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/refactor_moves.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "KEEP_ACTIVE",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "nhật ký để rollback_core_refactor.py chạy ngược",
+      "size": 3172,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "scripts/migrate_hue_history.py",
+          "line": 3,
+          "kind": "name"
+        },
+        {
+          "file": "scripts/rollback_core_refactor.py",
+          "line": 1,
+          "kind": "name"
+        }
+      ],
+      "docReferences": [
+        {
+          "file": "audit/core_refactor_report.md",
+          "line": 132,
+          "kind": "name"
+        }
+      ]
+    },
+    {
+      "path": "audit/regen_state.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "KEEP_ACTIVE",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "checkpoint sinh ảnh, AGENTS.md dẫn tới",
+      "size": 8793,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": ".agents/skills/genre-comic-hue/SKILL.md",
+          "line": 22,
+          "kind": "name"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/SKILL.md",
+          "line": 22,
+          "kind": "name"
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 49,
+          "kind": "name"
+        }
+      ],
+      "docReferences": [
+        {
+          "file": "audit/micro_subagent_brief.md",
+          "line": 120,
+          "kind": "name"
+        }
+      ]
+    },
+    {
+      "path": "audit/regen_state_ep01_logic.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "state phụ của một đợt sửa đã xong",
+      "size": 1461,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_audit_BEFORE.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "snapshot trước khi sửa",
+      "size": 9798,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_qa_bonus_check.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả QA layout",
+      "size": 4151,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 497,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_qa_ep01.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả QA layout",
+      "size": 2997,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 497,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_qa_ep02.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả QA layout",
+      "size": 3034,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 497,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_qa_ep03.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả QA layout",
+      "size": 3500,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 497,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_qa_ep04.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả QA layout",
+      "size": 3528,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 497,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_qa_ep05.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả QA layout",
+      "size": 3054,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 497,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_qa_ep06.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả QA layout",
+      "size": 3075,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 497,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_qa_ep07.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả QA layout",
+      "size": 3533,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 497,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_qa_ep08.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả QA layout",
+      "size": 3567,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 497,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_qa_ep09.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả QA layout",
+      "size": 3073,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 497,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_qa_ep10.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả QA layout",
+      "size": 3110,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 497,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_qa_ep11.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả QA layout",
+      "size": 3550,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 497,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_qa_ep12.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả QA layout",
+      "size": 3131,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 497,
+          "kind": "pattern"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/spatial_qa_report.json",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "file",
+      "class": "ARCHIVE_RUN",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "archive_zip",
+      "reason": "kết quả QA layout",
+      "size": 3567,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:11",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/layout_logic_qa.py",
+          "line": 497,
+          "kind": "pattern"
+        },
+        {
+          "file": ".agents/skills/genre-comic-hue/SKILL.md",
+          "line": 79,
+          "kind": "name"
+        },
+        {
+          "file": ".agents/skills/genre-comic-hue/references/qa_checklist.md",
+          "line": 37,
+          "kind": "name"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/SKILL.md",
+          "line": 79,
+          "kind": "name"
+        },
+        {
+          "file": ".claude/skills/genre-comic-hue/references/qa_checklist.md",
+          "line": 37,
+          "kind": "name"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "audit/video_qa",
+      "scope": "audit_flat",
+      "channel": null,
+      "type": "dir",
+      "class": "MANUAL_REVIEW",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "QA video của kênh đã lưu trữ; code hiện ghi vào projects/<kênh>/audit/video_qa, không đọc bản ở root",
+      "size": 532538976,
+      "files": 1002,
+      "git_tracked": true,
+      "tracked_files": 33,
+      "mtime": "2026-12-22T09:08:14",
+      "sha256": null,
+      "references": [
+        {
+          "file": "core/qa/video_qa_probe.py",
+          "line": 297,
+          "kind": "name"
+        },
+        {
+          "file": "projects/hue-3d/audit/video_qa/ep01_final_candidate/qa_metrics.json",
+          "line": 39,
+          "kind": "name"
+        }
+      ],
+      "docReferences": [
+        {
+          "file": "audit/core_refactor_report.md",
+          "line": 19,
+          "kind": "name"
+        }
+      ]
+    },
+    {
+      "path": "audit/runs/2026-12-22_core-sandbox_benchmark",
+      "scope": "audit_runs",
+      "channel": null,
+      "type": "dir",
+      "class": "KEEP_ACTIVE",
+      "status": "ORPHAN",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "trong 3 lượt chạy gần nhất",
+      "size": 118853,
+      "files": 1,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:38:00",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/runs/2026-12-22_global_approved-cleanup",
+      "scope": "audit_runs",
+      "channel": null,
+      "type": "dir",
+      "class": "KEEP_ACTIVE",
+      "status": "ORPHAN",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "trong 3 lượt chạy gần nhất",
+      "size": 190860,
+      "files": 17,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:56:24",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/runs/2026-12-22_global_core-upgrade",
+      "scope": "audit_runs",
+      "channel": null,
+      "type": "dir",
+      "class": "KEEP_ACTIVE",
+      "status": "ORPHAN",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "trong 3 lượt chạy gần nhất",
+      "size": 87313,
+      "files": 16,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:44:04",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/runs/2026-12-22_global_hygiene-v2",
+      "scope": "audit_runs",
+      "channel": null,
+      "type": "dir",
+      "class": "ARCHIVE_RUN",
+      "status": "ORPHAN",
+      "action": "archive_zip",
+      "rule_action": "archive_zip",
+      "reason": "cũ hơn số lượt chạy cần giữ",
+      "size": 4211,
+      "files": 3,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:19:22",
+      "sha256": "cc9463c6410240054c28f1d264d1b6ecaa1dbf27b5c0eb2e637f7a6bad04681b",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "audit/runs/2026-12-22_hygiene",
+      "scope": "audit_runs",
+      "channel": null,
+      "type": "dir",
+      "class": "ARCHIVE_RUN",
+      "status": "ORPHAN",
+      "action": "archive_zip",
+      "rule_action": "archive_zip",
+      "reason": "cũ hơn số lượt chạy cần giữ",
+      "size": 3585,
+      "files": 2,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:08:13",
+      "sha256": "6e370565f8c45869ab1e7f2c57ebd7b99eb19ef1e4bf161942cf480df752c77d",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "content/hue-3d/02_research/_test-ref-ep01/raw",
+      "scope": "research_raw",
+      "channel": "hue-3d",
+      "type": "dir",
+      "class": "MANUAL_REVIEW",
+      "status": "REFERENCED",
+      "action": "none",
+      "rule_action": "none",
+      "reason": "Video/audio nguồn của Reference Lab. Không commit nên không lấy lại được từ Git: chỉ báo cáo dung lượng.",
+      "size": 78031300,
+      "files": 1,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T14:32:02",
+      "sha256": null,
+      "references": [
+        {
+          "file": "content/hue-3d/02_research/_test-ref-ep01/ref_blueprint.json",
+          "line": 24,
+          "kind": "name"
+        },
+        {
+          "file": "content/hue-3d/02_research/_test-ref-ep01/ref_blueprint.template.json",
+          "line": 24,
+          "kind": "name"
+        },
+        {
+          "file": "content/hue-3d/02_research/_test-ref-ep01/ref_metrics.json",
+          "line": 23,
+          "kind": "name"
+        }
+      ],
+      "docReferences": []
+    },
+    {
+      "path": "core/__pycache__",
+      "scope": "python_cache",
+      "channel": null,
+      "type": "dir",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "NOT_CHECKED",
+      "action": "quarantine",
+      "rule_action": "quarantine",
+      "reason": "Cache Python tự sinh lại.",
+      "size": 15177,
+      "files": 2,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T09:58:29",
+      "sha256": "4f61b1a3209c600b12bb3be570ffcc5c1e76bb2abcbe0d7c4ebeadbf27d303a1",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "core/analyzer/__pycache__",
+      "scope": "python_cache",
+      "channel": null,
+      "type": "dir",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "NOT_CHECKED",
+      "action": "quarantine",
+      "rule_action": "quarantine",
+      "reason": "Cache Python tự sinh lại.",
+      "size": 156664,
+      "files": 4,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:39:44",
+      "sha256": "87f17056c3e8a0505a64452073c6b34948b2fd49688a2733481a056fe2c00e13",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "core/audio/__pycache__",
+      "scope": "python_cache",
+      "channel": null,
+      "type": "dir",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "NOT_CHECKED",
+      "action": "quarantine",
+      "rule_action": "quarantine",
+      "reason": "Cache Python tự sinh lại.",
+      "size": 135455,
+      "files": 10,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:27:57",
+      "sha256": "35544b6a575222f8d471cb4211454838e037508b05016745b0bee3e743e4ce11",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "core/contracts/__pycache__",
+      "scope": "python_cache",
+      "channel": null,
+      "type": "dir",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "NOT_CHECKED",
+      "action": "quarantine",
+      "rule_action": "quarantine",
+      "reason": "Cache Python tự sinh lại.",
+      "size": 68021,
+      "files": 4,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T14:59:32",
+      "sha256": "76ff3a6f305556c48ae8bc3df542849c78828bf7f795f5d3be019cf577cff71a",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "core/io/__pycache__",
+      "scope": "python_cache",
+      "channel": null,
+      "type": "dir",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "NOT_CHECKED",
+      "action": "quarantine",
+      "rule_action": "quarantine",
+      "reason": "Cache Python tự sinh lại.",
+      "size": 15170,
+      "files": 2,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:19:59",
+      "sha256": "7fdad61518899ed3bf775c0ea3d22e537618fe182be29c090d6aaead8f32f4f9",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "core/jobs/__pycache__",
+      "scope": "python_cache",
+      "channel": null,
+      "type": "dir",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "NOT_CHECKED",
+      "action": "quarantine",
+      "rule_action": "quarantine",
+      "reason": "Cache Python tự sinh lại.",
+      "size": 35295,
+      "files": 3,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:38:50",
+      "sha256": "8b8ba3ad479e88e561d3a8656b8e64533b41b67e8b80cfcae99dc2a378174ce6",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "core/qa/__pycache__",
+      "scope": "python_cache",
+      "channel": null,
+      "type": "dir",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "NOT_CHECKED",
+      "action": "quarantine",
+      "rule_action": "quarantine",
+      "reason": "Cache Python tự sinh lại.",
+      "size": 29006,
+      "files": 4,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:55:22",
+      "sha256": "4575f78e1ca4f5f1d604f966c39427fac3114d11d6d375f1daceff31a318ada9",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "core/tests/__pycache__",
+      "scope": "python_cache",
+      "channel": null,
+      "type": "dir",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "NOT_CHECKED",
+      "action": "quarantine",
+      "rule_action": "quarantine",
+      "reason": "Cache Python tự sinh lại.",
+      "size": 60412,
+      "files": 5,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:35:55",
+      "sha256": "f7e1bf57692588f96d55a9319dbc6a90ec0b675fc78ec2723a69cd2c9a367304",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "scripts/__pycache__",
+      "scope": "python_cache",
+      "channel": null,
+      "type": "dir",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "NOT_CHECKED",
+      "action": "quarantine",
+      "rule_action": "quarantine",
+      "reason": "Cache Python tự sinh lại.",
+      "size": 213008,
+      "files": 3,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:29:26",
+      "sha256": "14e7cc4f4828fe215d708538451d1029c7394b31717a6184e445b2c861b55e38",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "scripts/tests/__pycache__",
+      "scope": "python_cache",
+      "channel": null,
+      "type": "dir",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "NOT_CHECKED",
+      "action": "quarantine",
+      "rule_action": "quarantine",
+      "reason": "Cache Python tự sinh lại.",
+      "size": 30483,
+      "files": 1,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:18:01",
+      "sha256": "f9ef52d6fb2ab242bd6b8439b1de65d7d69a7b97181f278a88cb9596a423f693",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "projects/_core_sandbox/out/test_a_tiktok.log",
+      "scope": "temp_logs",
+      "channel": "_core_sandbox",
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "ORPHAN",
+      "action": "quarantine",
+      "rule_action": "quarantine",
+      "reason": "Log và file tạm rơi vãi ngoài audit/runs/.",
+      "size": 1206,
+      "files": 1,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:32:55",
+      "sha256": "1e6e46dd887793bdc4f02b0ba2c246d8e98dad18a9bb45d25927495bf33d09f6",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "projects/_core_sandbox/out/test_b_youtube.log",
+      "scope": "temp_logs",
+      "channel": "_core_sandbox",
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "ORPHAN",
+      "action": "quarantine",
+      "rule_action": "quarantine",
+      "reason": "Log và file tạm rơi vãi ngoài audit/runs/.",
+      "size": 1160,
+      "files": 1,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:31:14",
+      "sha256": "7703fcb11946d6c73632aa01582ddbf776d051cbfcd85b0d79a38da3093341c6",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "projects/_core_sandbox/out/test_c_square.log",
+      "scope": "temp_logs",
+      "channel": "_core_sandbox",
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "ORPHAN",
+      "action": "quarantine",
+      "rule_action": "quarantine",
+      "reason": "Log và file tạm rơi vãi ngoài audit/runs/.",
+      "size": 1154,
+      "files": 1,
+      "git_tracked": false,
+      "tracked_files": 0,
+      "mtime": "2026-12-22T15:31:42",
+      "sha256": "4c9c17611bcc4d8a9f0fe2436567cfd03a52664c7d749cc7cf7dcfa0e42a7dfc",
+      "references": [],
+      "docReferences": []
+    },
+    {
+      "path": "projects/hue-3d/audit/render_ep01.log",
+      "scope": "temp_logs",
+      "channel": "hue-3d",
+      "type": "file",
+      "class": "QUARANTINE_CANDIDATE",
+      "status": "GIT_TRACKED",
+      "action": "none",
+      "rule_action": "quarantine",
+      "reason": "Log và file tạm rơi vãi ngoài audit/runs/.",
+      "size": 4162,
+      "files": 1,
+      "git_tracked": true,
+      "tracked_files": 1,
+      "mtime": "2026-12-22T09:08:15",
+      "sha256": null,
+      "references": [],
+      "docReferences": []
+    }
+  ],
+  "duplicates": [
+    {
+      "sha256": "7383676667501583d7c6716a9d8a341e7c8ca75681a6710ddc33510517cf1cb4",
+      "size": 3287886,
+      "paths": [
+        "audit/refactor_golden_after/frames/after_rerun/f00960.png",
+        "audit/refactor_golden_after/frames/before/f00960.png",
+        "audit/refactor_golden_after/frames/before_rerun/f00960.png"
+      ]
+    },
+    {
+      "sha256": "8965242426f1eb005ac67b7766b93e1484130b50f516cc31f718824cf57e61e5",
+      "size": 3247927,
+      "paths": [
+        "audit/refactor_golden_after/frames/after_rerun/f01140.png",
+        "audit/refactor_golden_after/frames/before/f01140.png",
+        "audit/refactor_golden_after/frames/before_rerun/f01140.png"
+      ]
+    },
+    {
+      "sha256": "c0ef98ccf9bf1636f29bdc4eebcebfdd2e43df99fe02b8fb6c07ad708c46594f",
+      "size": 3163556,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00150.png",
+        "audit/refactor_golden_after/frames/after_rerun/f00150.png",
+        "audit/refactor_golden_after/frames/before_rerun/f00150.png"
+      ]
+    },
+    {
+      "sha256": "67d3ff1d76d007a1bb36406367743b6230c646d9e6e51cb121cf33fc3edd58b1",
+      "size": 3108247,
+      "paths": [
+        "audit/refactor_golden_after/frames/after_rerun/f01320.png",
+        "audit/refactor_golden_after/frames/before/f01320.png",
+        "audit/refactor_golden_after/frames/before_rerun/f01320.png"
+      ]
+    },
+    {
+      "sha256": "ea20c3670cbb04ac2c654289ad824a8abcaad29d89da4a505ef7c121218a2407",
+      "size": 4090871,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00000.png",
+        "audit/refactor_golden_after/frames/before/f00000.png"
+      ]
+    },
+    {
+      "sha256": "1a0dbfd666b25836b9b2f85271ea5d9c1573573dab5b439eb17051f4c8a4e8c2",
+      "size": 3979755,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00030.png",
+        "audit/refactor_golden_after/frames/before/f00030.png"
+      ]
+    },
+    {
+      "sha256": "83bd5614681268ea79bb1e7a6f83a91525c62d2694672cef4ba2d8763dc9907a",
+      "size": 3324804,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01020.png",
+        "audit/refactor_golden_after/frames/before/f01020.png"
+      ]
+    },
+    {
+      "sha256": "2665aa1a12599badb80a452575a9af8ef3003b93ef3b54270ffade164ad2920e",
+      "size": 3321474,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00990.png",
+        "audit/refactor_golden_after/frames/before/f00990.png"
+      ]
+    },
+    {
+      "sha256": "e7f745c63ca4605542ef7a2fbaadbb196fd177e5c8216d6b520d59b0b23193a4",
+      "size": 3286153,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01050.png",
+        "audit/refactor_golden_after/frames/before/f01050.png"
+      ]
+    },
+    {
+      "sha256": "92e85f1e7b8f7055399cab79a627dc3dfd8329f898c65e1e537d7c8b3343a5bf",
+      "size": 3283807,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00300.png",
+        "audit/refactor_golden_after/frames/before/f00300.png"
+      ]
+    },
+    {
+      "sha256": "cf1da206dce43d52115c6908fa89a8f6c82a7768d8f74a1dbc81cc08c893aa4c",
+      "size": 3279333,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01080.png",
+        "audit/refactor_golden_after/frames/before/f01080.png"
+      ]
+    },
+    {
+      "sha256": "c4b009d1beb596ddf443347c0bc31b7b3c71997cb0c4eb2356782215de9cf6f5",
+      "size": 3268466,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00270.png",
+        "audit/refactor_golden_after/frames/before/f00270.png"
+      ]
+    },
+    {
+      "sha256": "8ed6ecf0fcbf33914585e8955a0ffac744eb9d7d93c259d0537f1e3b82e744aa",
+      "size": 3257462,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01110.png",
+        "audit/refactor_golden_after/frames/before/f01110.png"
+      ]
+    },
+    {
+      "sha256": "b21dbc091a4043f63fdd72192f3757ad55b2a39b74e3b5c92f989439417bc70d",
+      "size": 3243849,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01170.png",
+        "audit/refactor_golden_after/frames/before/f01170.png"
+      ]
+    },
+    {
+      "sha256": "e90eca5cbc84d1b58834734bbd3c1c3659be9666180417bf80967792b9b5f895",
+      "size": 3229507,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01200.png",
+        "audit/refactor_golden_after/frames/before/f01200.png"
+      ]
+    },
+    {
+      "sha256": "fb99725044d169cd9839f4a8c7d34188c022733b45cb277de91bec69085e523f",
+      "size": 3226636,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01230.png",
+        "audit/refactor_golden_after/frames/before/f01230.png"
+      ]
+    },
+    {
+      "sha256": "7f3e9f3a89ee5815422c7d83c6f19ceb429fc38b49a96539f0119f43b1cf007a",
+      "size": 3220627,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00390.png",
+        "audit/refactor_golden_after/frames/before/f00390.png"
+      ]
+    },
+    {
+      "sha256": "0868c2115d85247a3f3fbb83579fa1b1e4dc8fbe30f143e1795a98599ba07d73",
+      "size": 3217842,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01260.png",
+        "audit/refactor_golden_after/frames/before/f01260.png"
+      ]
+    },
+    {
+      "sha256": "9b99ae97002592df0a075074e006790c93a9e13920f1c76386aae14ee5a2785e",
+      "size": 3212184,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01290.png",
+        "audit/refactor_golden_after/frames/before/f01290.png"
+      ]
+    },
+    {
+      "sha256": "6fbb5ab9a779b90f2bd60c4837c61659030239d3ab1158d5212f7948e57dd653",
+      "size": 3211928,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00060.png",
+        "audit/refactor_golden_after/frames/before/f00060.png"
+      ]
+    },
+    {
+      "sha256": "077f443383569beda1c2b13cfaf582f65e5b639d824673ea1f3e1fae4037aa6d",
+      "size": 3206888,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00330.png",
+        "audit/refactor_golden_after/frames/before/f00330.png"
+      ]
+    },
+    {
+      "sha256": "4880f01d294adcb586cdac46dac0a2b59ad39dcc64d15a0cc1ca7080240b2323",
+      "size": 3203329,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01590.png",
+        "audit/refactor_golden_after/frames/before/f01590.png"
+      ]
+    },
+    {
+      "sha256": "35c975395931cb86501dcd513e5bad121d2bc976f3e71902ebe39f6a48f8dde8",
+      "size": 3196227,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00360.png",
+        "audit/refactor_golden_after/frames/before/f00360.png"
+      ]
+    },
+    {
+      "sha256": "770920c107ee97d9e321e13037b8f1441db40642f7a95ab76fc33f8b99170aef",
+      "size": 3188068,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00420.png",
+        "audit/refactor_golden_after/frames/before/f00420.png"
+      ]
+    },
+    {
+      "sha256": "1de960cdf5ea6f2ba52bf160dfdeed9d669dc2d2043572a1c819e05330daf250",
+      "size": 3171979,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00090.png",
+        "audit/refactor_golden_after/frames/before/f00090.png"
+      ]
+    },
+    {
+      "sha256": "9ac1562120c2c8a55a2745c3e4232a95334f2b7b75a3e8b856af8204b99c9ceb",
+      "size": 3167541,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00120.png",
+        "audit/refactor_golden_after/frames/before/f00120.png"
+      ]
+    },
+    {
+      "sha256": "69cc8ddfbe81014735830d93dadc8f62789d67ecafd5c36224fbdd15db376d3e",
+      "size": 3154347,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01620.png",
+        "audit/refactor_golden_after/frames/before/f01620.png"
+      ]
+    },
+    {
+      "sha256": "edea845ea2093d77a4e9ee09845fca4329a52a223e5d161c5b0ca420f151220e",
+      "size": 3153090,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01650.png",
+        "audit/refactor_golden_after/frames/before/f01650.png"
+      ]
+    },
+    {
+      "sha256": "9b241117c187deda5065bc96c72ab580d23666edc4294e12ec56574a6a86f8a1",
+      "size": 3148768,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00180.png",
+        "audit/refactor_golden_after/frames/before/f00180.png"
+      ]
+    },
+    {
+      "sha256": "8aacd91f66c9f91055073a20260bd36173ebb1595360d4d21e38368c3565fef2",
+      "size": 3135579,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00240.png",
+        "audit/refactor_golden_after/frames/before/f00240.png"
+      ]
+    },
+    {
+      "sha256": "49280ee295307f9b92d105381bb9cf22c5b6f538c82e4585c6f9de36b41de0f7",
+      "size": 3130264,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00600.png",
+        "audit/refactor_golden_after/frames/before/f00600.png"
+      ]
+    },
+    {
+      "sha256": "05053bb63846c1df350e5ea0390d3a18262c44abc155e132c3369367ebe5d432",
+      "size": 3122648,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00210.png",
+        "audit/refactor_golden_after/frames/before/f00210.png"
+      ]
+    },
+    {
+      "sha256": "1fc892ff4a98898785c809e2944e9ea8cabe041883579c25e1606a05ac301d27",
+      "size": 3108902,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00630.png",
+        "audit/refactor_golden_after/frames/before/f00630.png"
+      ]
+    },
+    {
+      "sha256": "b50ff57a3ee1484a11ee811c7ed281f60f97b3cc6611545eecbfcef7fa7d3de7",
+      "size": 3101156,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00570.png",
+        "audit/refactor_golden_after/frames/before/f00570.png"
+      ]
+    },
+    {
+      "sha256": "d6b6e3850284d9cad20fb3fb3d96a82c0234c888db14b5be5ea899d30a21a620",
+      "size": 3096941,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00660.png",
+        "audit/refactor_golden_after/frames/before/f00660.png"
+      ]
+    },
+    {
+      "sha256": "3572e3e73fb32b69453944867426c4a857d0c756cded72a5b1f221678f8c6207",
+      "size": 3094643,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00720.png",
+        "audit/refactor_golden_after/frames/before/f00720.png"
+      ]
+    },
+    {
+      "sha256": "e56f7af8d390a00c3e40f4788a8bf75f462491b492c79d5c6489fe1be2c7a0f6",
+      "size": 3079532,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00780.png",
+        "audit/refactor_golden_after/frames/before/f00780.png"
+      ]
+    },
+    {
+      "sha256": "0e827658ab906748b7eaf2deac5e2cbb260a7be8fb6d5068367906ce580f61a9",
+      "size": 3073206,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01350.png",
+        "audit/refactor_golden_after/frames/before/f01350.png"
+      ]
+    },
+    {
+      "sha256": "3b67e77b03bf4f24b018c2d54bb3b9ee27da83334c6a9d537b82f0f9d13ea123",
+      "size": 3060955,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00750.png",
+        "audit/refactor_golden_after/frames/before/f00750.png"
+      ]
+    },
+    {
+      "sha256": "25aafdea64547ce586af5d789f5cfece42aa9f1e13b1b3d72d5c324390272ec5",
+      "size": 3051658,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00690.png",
+        "audit/refactor_golden_after/frames/before/f00690.png"
+      ]
+    },
+    {
+      "sha256": "280111f3d1d3735210f34f224842c9612d687b4f94cf9aa597c8c99fb4e620db",
+      "size": 3049336,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00840.png",
+        "audit/refactor_golden_after/frames/before/f00840.png"
+      ]
+    },
+    {
+      "sha256": "27936d43a202163e88f5def4220d4f4a4da19e3ae21e17d31b56505233bf63f7",
+      "size": 3040722,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00810.png",
+        "audit/refactor_golden_after/frames/before/f00810.png"
+      ]
+    },
+    {
+      "sha256": "bf5cee682571c9a81aa08eca2c7e75e2d588984bf0d879ef46465c6c41461995",
+      "size": 3030246,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01380.png",
+        "audit/refactor_golden_after/frames/before/f01380.png"
+      ]
+    },
+    {
+      "sha256": "7a537f0c8be36769d2f375c39b468405061fe22771fbe7a989acf4832a26af82",
+      "size": 3020365,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00480.png",
+        "audit/refactor_golden_after/frames/before/f00480.png"
+      ]
+    },
+    {
+      "sha256": "bfddd852673d81f00b19bc0a6aeb2414c3f801ba57f54969b7b7acbe9bfcc7af",
+      "size": 3019282,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00450.png",
+        "audit/refactor_golden_after/frames/before/f00450.png"
+      ]
+    },
+    {
+      "sha256": "ae77eaf3b05ae73802423d4bfa2905f3ac476728b133e20acc19ed5792b869cb",
+      "size": 3018911,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00870.png",
+        "audit/refactor_golden_after/frames/before/f00870.png"
+      ]
+    },
+    {
+      "sha256": "82bff539bdf52e0bdefae75a6d0e42b6a6560c626f71b71095f4119807b5e680",
+      "size": 3016932,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00930.png",
+        "audit/refactor_golden_after/frames/before/f00930.png"
+      ]
+    },
+    {
+      "sha256": "2ec424f65b69f1e74ef13cdf2270e5ee58afcdacd90a2a0c11159190d73dfbd9",
+      "size": 3008114,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01560.png",
+        "audit/refactor_golden_after/frames/before/f01560.png"
+      ]
+    },
+    {
+      "sha256": "48124fd2bb8a42e621437086da3eb34ba2f66e5e7b6df9e97c602f128fa2b3ef",
+      "size": 3002951,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01440.png",
+        "audit/refactor_golden_after/frames/before/f01440.png"
+      ]
+    },
+    {
+      "sha256": "b4e7cb0425c3f2c72e5169e9992ee99bf2ad8f6e905adf9ffe64c36b52f9ebc1",
+      "size": 3001221,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00540.png",
+        "audit/refactor_golden_after/frames/before/f00540.png"
+      ]
+    },
+    {
+      "sha256": "ed6641dc42262941c059a0b1670c42dbc23dd67acfc5b8c79d2e21a63b6e185d",
+      "size": 2998730,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00510.png",
+        "audit/refactor_golden_after/frames/before/f00510.png"
+      ]
+    },
+    {
+      "sha256": "241844580d2a8f9bb90b289023a83eb311d3f4010ac504794619b4571e091581",
+      "size": 2990268,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01530.png",
+        "audit/refactor_golden_after/frames/before/f01530.png"
+      ]
+    },
+    {
+      "sha256": "2b64027784f6a08166ba270efdc549d3fd92068965ad92a496f6a99b827874d7",
+      "size": 2987975,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01470.png",
+        "audit/refactor_golden_after/frames/before/f01470.png"
+      ]
+    },
+    {
+      "sha256": "861f92173c283cee1901b859c26cae46491a6a000baba2a49fb10b584f76bb77",
+      "size": 2986016,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f00900.png",
+        "audit/refactor_golden_after/frames/before/f00900.png"
+      ]
+    },
+    {
+      "sha256": "e72333f45d8d3159207ff9cc4ca3246d6fce887d2735fa367f8ea6ecc5555969",
+      "size": 2958206,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01410.png",
+        "audit/refactor_golden_after/frames/before/f01410.png"
+      ]
+    },
+    {
+      "sha256": "cea13a198cf8197b5dab9e07a2c97673f7ae74bcf88c87b85ebe844de8c454e9",
+      "size": 2944210,
+      "paths": [
+        "audit/refactor_golden_after/frames/after/f01500.png",
+        "audit/refactor_golden_after/frames/before/f01500.png"
+      ]
+    },
+    {
+      "sha256": "f1ed23e54a8d9c44606d642c58b2c7a0522118202dc98cacffe334ed8e45f5c0",
+      "size": 432363,
+      "paths": [
+        "audit/video_qa/ep09_final_candidate/frames/f_32_56.51s.jpg",
+        "audit/video_qa/ep09_final_candidate/frames/f_36_56.51s.jpg"
+      ]
+    },
+    {
+      "sha256": "4693709e794c22155710fe77402adb694f0c66c8e6cdca6d85d6f1bcde98c78e",
+      "size": 431926,
+      "paths": [
+        "audit/video_qa/ep09_final_candidate/frames/f_31_56.00s.jpg",
+        "audit/video_qa/ep09_final_candidate/frames/f_35_56.00s.jpg"
+      ]
+    },
+    {
+      "sha256": "1629352c71a863535fd9af3121887d51e7be824d1f41fab3df0f42464b8cd401",
+      "size": 431560,
+      "paths": [
+        "audit/video_qa/ep08_final_candidate/frames/f_32_57.24s.jpg",
+        "audit/video_qa/ep08_final_candidate/frames/f_40_57.24s.jpg"
+      ]
+    },
+    {
+      "sha256": "ebaf436911c17f582c2eb0437d10f7c979c7ae97fabde4f650eccaf44133025a",
+      "size": 430987,
+      "paths": [
+        "audit/video_qa/ep08_final_candidate/frames/f_31_56.00s.jpg",
+        "audit/video_qa/ep08_final_candidate/frames/f_39_56.00s.jpg"
+      ]
+    },
+    {
+      "sha256": "a3c1b024ad72cecc74a5fb61c376e3cc1987f20221261023f839356f70845730",
+      "size": 428318,
+      "paths": [
+        "audit/video_qa/ep04_final_candidate/frames/f_31_55.68s.jpg",
+        "audit/video_qa/ep04_final_candidate/frames/f_43_63.27s.jpg"
+      ]
+    },
+    {
+      "sha256": "c390917a7c8bbcb489abed13ac433248e5dbbefba0d5922902be4019698036d0",
+      "size": 427957,
+      "paths": [
+        "audit/video_qa/ep06_final_candidate/frames/f_30_53.97s.jpg",
+        "audit/video_qa/ep06_final_candidate/frames/f_41_59.11s.jpg"
+      ]
+    },
+    {
+      "sha256": "cbde40216c5830a78795e03fa157c964427a14a46c5d6a69cffe62ea9252ff11",
+      "size": 416469,
+      "paths": [
+        "audit/video_qa/ep09_final_candidate/frames/f_30_54.00s.jpg",
+        "audit/video_qa/ep09_final_candidate/frames/f_34_54.00s.jpg"
+      ]
+    },
+    {
+      "sha256": "05ccd236661ce63a2f1fb35b5b48fb49312eb02a4f3a5103a763ec92e224d53b",
+      "size": 12936,
+      "paths": [
+        "audit/video_qa/ep10_final_candidate/frames/f_20_24.00s.jpg",
+        "audit/video_qa/ep10_final_candidate/frames/f_21_26.00s.jpg",
+        "audit/video_qa/ep10_final_candidate/frames/f_23_30.00s.jpg",
+        "audit/video_qa/ep10_final_candidate/frames/f_30_41.43s.jpg",
+        "audit/video_qa/ep10_final_candidate/frames/f_31_42.00s.jpg",
+        "audit/video_qa/ep10_final_candidate/frames/f_38_56.00s.jpg"
+      ]
+    },
+    {
+      "sha256": "e1a106f81d56e8ae770e5353202d6239699ec6871aeb4bdef6059adeef594a47",
+      "size": 3567,
+      "paths": [
+        "audit/spatial_qa_ep08.json",
+        "audit/spatial_qa_report.json"
+      ]
+    }
+  ],
+  "scannedFiles": 1179,
+  "skippedLargeFiles": []
+}

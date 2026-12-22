@@ -4,4 +4,7 @@ export * from "./layout";
 export * from "./caption";
 export * from "./entity";
 export * from "./audio";
-
+export * from "./channel";
+export * from "./extensions";
+export * from "./normalize";
+export * from "./render";

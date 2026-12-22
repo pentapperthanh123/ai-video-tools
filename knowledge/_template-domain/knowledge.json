@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "id": "_template-domain",
+  "title": "Mẫu kho tri thức domain (tỉnh / chủ đề mới)",
+  "kind": "template",
+  "region": "[TÊN VÙNG / CHỦ ĐỀ]",
+  "language": "vi",
+  "index": "INDEX.md",
+  "owners": [],
+  "tasks": [
+    "research",
+    "script",
+    "visual",
+    "qa"
+  ],
+  "skills": [],
+  "voice": {
+    "notes": "knowledge/_template-domain/voice-notes.md",
+    "contentPillars": "knowledge/_template-domain/content-pillars.md"
+  },
+  "files": [
+    "INDEX.md",
+    "glossary.md",
+    "content-pillars.md",
+    "voice-notes.md",
+    "entities.json",
+    "pronunciation_dict.json",
+    "facts/README.md",
+    "facts/facts.json"
+  ],
+  "externalRefs": [],
+  "provenance": [],
+  "aliases": []
+}

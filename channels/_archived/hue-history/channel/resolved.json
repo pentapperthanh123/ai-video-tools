@@ -1,0 +1,168 @@
+{
+  "channelId": "hue-history",
+  "title": "Huế Của Tui — Chuyện trên đôi bờ Hương Giang (2D comic)",
+  "status": "archived",
+  "category": "hue-cua-tui",
+  "blueprint": "heritage-reup",
+  "defaultProfile": "tiktok_9x16",
+  "contentRoot": "content",
+  "projectRoot": null,
+  "channelRoot": "channels/_archived/hue-history",
+  "clonedFrom": null,
+  "modes": {
+    "coreSkills": "link",
+    "categorySkills": "link",
+    "visualTheme": "link",
+    "packs": "link",
+    "voice": "link",
+    "audioPalette": "link",
+    "qaRules": "link"
+  },
+  "sources": {
+    "coreSkills": "blueprint:heritage-reup",
+    "categorySkills": "blueprint:heritage-reup",
+    "visualTheme": "blueprint:heritage-reup",
+    "packs": "blueprint:heritage-reup",
+    "voice": "blueprint:heritage-reup",
+    "audioPalette": "blueprint:heritage-reup",
+    "qaRules": "blueprint:heritage-reup"
+  },
+  "parts": {
+    "coreSkills": {
+      "skills": [
+        "video-core-qa",
+        "video-audio-5layer",
+        "video-reference-deconstructor"
+      ]
+    },
+    "categorySkills": {
+      "skills": [
+        "tiktok-hook-deconstructor",
+        "humanizer-vi",
+        "style-guide-vi",
+        "grammar-checker-vi",
+        "translationese-cleaner-vi",
+        "remotion-best-practices",
+        "remotion-markup",
+        "remotion-captions",
+        "remotion-maps",
+        "remotion-render"
+      ],
+      "frameworks": [
+        "blueprints/heritage-reup/skills/reup-adapter.framework.md"
+      ]
+    },
+    "visualTheme": {
+      "theme": "neo-brutalist-paper",
+      "tokens": {}
+    },
+    "packs": {
+      "packs": [
+        "comic-explainer"
+      ]
+    },
+    "voice": {
+      "skills": [
+        "humanizer-vi"
+      ],
+      "framework": "blueprints/heritage-reup/skills/voice-localizer.framework.md",
+      "level": 2,
+      "pronouns": "mình – mọi người",
+      "ttsVoice": "vi-VN-HoaiMyNeural",
+      "dialectSource": "knowledge"
+    },
+    "audioPalette": {
+      "skills": [
+        "video-audio-5layer"
+      ],
+      "buses": [
+        "VO",
+        "Hero SFX",
+        "UI Foley",
+        "Ambience",
+        "BGM"
+      ],
+      "loudnessProfile": "tiktok_9x16",
+      "profilesFile": "config/qa_profiles.json",
+      "paletteDoc": null
+    },
+    "qaRules": {
+      "profile": "tiktok_9x16",
+      "rulesFile": "projects/hue-history/data/qa_rules.json",
+      "factsLock": "projects/hue-history/data/facts_lock.json",
+      "gates": [
+        "boundaries",
+        "schemas",
+        "fonts",
+        "layout",
+        "video",
+        "audio",
+        "facts"
+      ]
+    }
+  },
+  "knowledge": [
+    {
+      "id": "vn-hue-heritage",
+      "access": "ro",
+      "mode": "link",
+      "path": "knowledge/vn-hue-heritage",
+      "kind": "domain",
+      "index": "knowledge/vn-hue-heritage/INDEX.md",
+      "tasks": [
+        "research",
+        "script",
+        "visual",
+        "qa"
+      ],
+      "skills": [
+        "hue-reup-adapter",
+        "hue-voice-localizer",
+        "genre-comic-hue"
+      ],
+      "voice": {
+        "levels": ".agents/skills/hue-voice-localizer/references/voice-levels.md",
+        "lexicon": ".agents/skills/hue-voice-localizer/references/hue-lexicon.md",
+        "contentPillars": ".agents/skills/hue-reup-adapter/references/hue-context-guide.md"
+      },
+      "broken": false
+    },
+    {
+      "id": "shared-production",
+      "access": "ro",
+      "mode": "link",
+      "path": "knowledge/shared-production",
+      "kind": "shared",
+      "index": "knowledge/shared-production/INDEX.md",
+      "tasks": [
+        "research",
+        "script",
+        "visual",
+        "audio",
+        "qa",
+        "3d"
+      ],
+      "skills": [],
+      "voice": {},
+      "broken": false
+    }
+  ],
+  "skills": [
+    "genre-comic-hue",
+    "grammar-checker-vi",
+    "hue-reup-adapter",
+    "hue-voice-localizer",
+    "humanizer-vi",
+    "remotion-best-practices",
+    "remotion-captions",
+    "remotion-maps",
+    "remotion-markup",
+    "remotion-render",
+    "style-guide-vi",
+    "tiktok-hook-deconstructor",
+    "translationese-cleaner-vi",
+    "video-audio-5layer",
+    "video-core-qa",
+    "video-reference-deconstructor"
+  ]
+}

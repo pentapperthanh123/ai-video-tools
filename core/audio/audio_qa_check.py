@@ -1,7 +1,8 @@
 """Automated Audio QA check for LUFS, True Peak, dead air, loud SFX collision, and VO-to-BGM ratio.
 
 Targets come from config/qa_profiles.json (--profile, else project default profile; legacy --platform youtube = youtube_16x9).
-Usage: python scripts/audio_qa_check.py [--project <slug>] --episode ep01
+Usage: python core/audio/audio_qa_check.py [--project <slug>] --episode ep01
+       python core/audio/audio_qa_check.py --file <master.wav> --profile <id> [--stems <dir>]   (any mix, no episode data)
 """
 
 from __future__ import annotations
@@ -166,13 +167,63 @@ def loud_stacks(cue_sheet: dict, window_s: float = 0.06) -> list[dict]:
     return out
 
 
+#: phone speakers sum to mono: more loss than this means parts of the mix cancel out (uncorrelated L/R loses 3 dB)
+MAX_MONO_LOSS_DB = 4.0
+
+
+def mono_compatibility(data: np.ndarray) -> dict:
+    """L/R correlation and level lost when the stereo mix is summed to mono."""
+    if data.shape[1] < 2 or not np.any(data):
+        return {"correlation": None, "mono_loss_db": 0.0, "ok": True}
+    left, right = data[:, 0].astype(np.float64), data[:, 1].astype(np.float64)
+    pl, pr = float(np.mean(left**2)), float(np.mean(right**2))
+    corr = float(np.mean(left * right)) / (np.sqrt(pl * pr) + 1e-20)
+    loss = 10 * np.log10((pl + pr) / 2 + 1e-20) - 10 * np.log10(float(np.mean(((left + right) / 2) ** 2)) + 1e-20)
+    return {"correlation": round(corr, 3), "mono_loss_db": round(float(loss), 2), "ok": bool(loss <= MAX_MONO_LOSS_DB)}
+
+
+def check_file(path: Path, target: dict, stems_dir: Path | None = None, lufs_tolerance: float = 1.0) -> dict:
+    """QA of a finished mix. target: {"lufs", "tp"}. A silent file is BLOCKED: there is nothing to measure."""
+    data, sr = sf.read(str(path), dtype="float32", always_2d=True)
+    base = {"file": Path(path).name, "target": target}
+    if not np.any(np.abs(data) > 1e-4):
+        return {**base, "status": "BLOCKED", "reason": "file câm (TTS mock 'silent' và không có SFX/BGM)", "checks": {}, "measurements": {"duration_s": round(len(data) / sr, 2)}}
+    lufs_i, lra, tp = measure_ebur128(Path(path))
+    mono, dead = mono_compatibility(data), find_dead_air(data, sr)
+    checks = {
+        "sample_rate_48k_stereo": sr == 48000 and data.shape[1] == 2,
+        "lufs_in_target_range": abs(lufs_i - target["lufs"]) <= lufs_tolerance,
+        "true_peak_safe": tp <= target["tp"] + 0.05,  # ebur128 prints one decimal
+        "no_clipping": not np.any(np.abs(data) >= 0.999),
+        "no_unintended_dead_air": not dead,
+        "mono_compatible": mono["ok"],
+    }
+    measurements = {"integrated_lufs": lufs_i, "lra_lu": lra, "true_peak_dbtp": tp, "duration_s": round(len(data) / sr, 2), "dead_air_spans": dead, "mono": mono}
+    stems = {p.stem: sf.read(str(p), dtype="float32", always_2d=True)[0] for p in sorted(Path(stems_dir).glob("*.wav"))} if stems_dir and Path(stems_dir).is_dir() else {}
+    if {"vo", "me_no_vo"} <= set(stems):
+        checks["stems_same_length"] = {len(s) for s in stems.values()} == {len(data)}
+        if checks["stems_same_length"]:
+            residual = data - stems["vo"] - stems["me_no_vo"]
+            measurements["stems_residual_db"] = round(float(20 * np.log10(np.sqrt(np.mean(residual**2)) + 1e-9)), 1)
+    return {**base, "status": "PASS" if all(checks.values()) else "FAIL", "checks": checks, "measurements": measurements}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Chay hau kiem Audio QA tu dong.")
-    parser.add_argument("--episode", required=True)
+    parser.add_argument("--episode", default=None)
+    parser.add_argument("--file", type=Path, default=None, help="check one finished mix instead of an episode")
+    parser.add_argument("--stems", type=Path, default=None, help="with --file: folder with vo.wav and me_no_vo.wav")
     parser.add_argument("--profile", default=None, help="QA profile id/alias from config/qa_profiles.json (default: project default_profile)")
     parser.add_argument("--platform", choices=("tiktok", "youtube"), default=None, help="legacy alias: youtube -> youtube_16x9")
     add_project_arg(parser)
     args = parser.parse_args()
+    if (args.episode is None) == (args.file is None):
+        parser.error("cần đúng một trong hai: --episode hoặc --file")
+    if args.file:
+        a = qa_profile(args.profile)["audio"]
+        report = check_file(args.file, {"lufs": a["integrated_lufs_target"], "tp": a["max_true_peak_dbtp"]}, args.stems, a["lufs_tolerance"])
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return {"PASS": 0, "FAIL": 1}.get(report["status"], 2)
     global ROOT, PROJ
     PROJ = load_project(args.project)
     ROOT = PROJ.root
@@ -225,6 +276,7 @@ def main() -> int:
             "loud_sfx_collisions": collisions,
             "vo_to_bgm_ratio": vo_bgm,
             "clipped_samples": clipped,
+            "mono_compatibility": mono_compatibility(master_data),
             "loud_sfx_stacks_over_2": stacks,
             "duration_s": round(dur_s, 2),
             "expected_duration_s": round(expected, 2),

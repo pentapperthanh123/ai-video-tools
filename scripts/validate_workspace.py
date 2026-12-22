@@ -1,4 +1,4 @@
-"""Validate multi-agent rules, skill frontmatters, and Antigravity/Claude skill parity."""
+"""Validate multi-agent rules, skill frontmatters, Antigravity/Claude skill parity, channel layer and core boundaries."""
 
 from __future__ import annotations
 
@@ -10,10 +10,16 @@ import re
 import shutil
 import sys
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENTS_SKILLS_DIR = ROOT / ".agents" / "skills"
 CLAUDE_SKILLS_DIR = ROOT / ".claude" / "skills"
+# Custom skill bat buoc phai co (kiem tra thieu). Danh sach dong bo thuc te = moi thu muc
+# trong .agents/skills/ KHONG nam trong skills-lock.json (xem custom_skills()), nen skill moi
+# (video-reference-deconstructor, ket qua promote_ref.py to-skill) duoc --sync tu dong.
 CUSTOM_SKILLS = (
     "tiktok-hook-deconstructor",
     "hue-reup-adapter",
@@ -23,6 +29,8 @@ CUSTOM_SKILLS = (
     "video-core-qa",
     "video-audio-5layer",
     "genre-comic-hue",
+    "video-reference-deconstructor",
+    "repo-hygiene",
     "_legacy_redirects",
 )
 REQUIRED_ROOT_FILES = (
@@ -36,15 +44,36 @@ REQUIRED_CLAUDE_RULES = (
     ".claude/rules/reup-fact-safety.md",
     ".claude/rules/tiktok-script-format.md",
     ".claude/rules/remotion-threejs-video.md",
+    ".claude/rules/core-boundaries.md",
+    ".claude/rules/channel-hue-history.md",
+    ".claude/rules/threejs-only.md",
 )
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
+def locked_external_skills() -> set[str]:
+    """Skills installed from outside (npx skills) — never overwritten by --sync."""
+    lock = ROOT / "skills-lock.json"
+    if not lock.is_file():
+        return set()
+    try:
+        return set((json.loads(lock.read_text(encoding="utf-8")).get("skills") or {}).keys())
+    except json.JSONDecodeError:
+        return set()
+
+
+def custom_skills() -> list[str]:
+    """Every .agents/skills/<dir> not locked in skills-lock.json, plus the required list."""
+    external = locked_external_skills()
+    found = {p.name for p in AGENTS_SKILLS_DIR.iterdir() if p.is_dir() and p.name not in external} if AGENTS_SKILLS_DIR.is_dir() else set()
+    return sorted(found | set(CUSTOM_SKILLS))
 
 
 def sync_custom_skills() -> list[str]:
     """Copy project custom skills from .agents/skills/ to .claude/skills/."""
     synced: list[str] = []
     CLAUDE_SKILLS_DIR.mkdir(parents=True, exist_ok=True)
-    for skill in CUSTOM_SKILLS:
+    for skill in custom_skills():
         src = AGENTS_SKILLS_DIR / skill
         dst = CLAUDE_SKILLS_DIR / skill
         if not src.is_dir():
@@ -131,6 +160,74 @@ def validate_skill_dir(base_dir: Path, label: str, errors: list[str]) -> set[str
     return found
 
 
+def check_core_imports(errors: list[str]) -> None:
+    """One-way imports, drive paths and render determinism of core/, themes/, packs/ (core/qa/boundary_check.py)."""
+    sys.path.insert(0, str(ROOT))
+    from core.qa.boundary_check import check_tree
+
+    errors.extend(f"[core-boundary] {v}" for v in check_tree(ROOT))
+
+
+def check_lock_integrity(errors: list[str]) -> None:
+    """skills-lock.json (npx skills) and origin.lock.json (channel_ctl) must stay separate and consistent."""
+    try:
+        skills_lock = json.loads((ROOT / "skills-lock.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return  # reported by validate_workspace()
+    locked = skills_lock.get("skills", {})
+    for key in ("parts", "channelId", "knowledge"):
+        if key in skills_lock:
+            errors.append(f"[locks] skills-lock.json chua key '{key}' cua origin.lock — hai lock phai tach rieng")
+    for name, entry in locked.items():
+        if not entry.get("computedHash") or not entry.get("source"):
+            errors.append(f"[locks] skills-lock.json: '{name}' thieu source/computedHash")
+        if not (AGENTS_SKILLS_DIR / name / "SKILL.md").is_file():
+            errors.append(f"[locks] skills-lock.json khoa '{name}' nhung .agents/skills/{name}/SKILL.md khong ton tai")
+        if name in CUSTOM_SKILLS:  # required custom names must never be shadowed by an external lock
+            errors.append(f"[locks] '{name}' vua la skill ngoai (skills-lock) vua la custom skill — --sync se ghi de ban cai ngoai")
+    lock_paths = sorted((ROOT / "projects").glob("*/origin.lock.json")) + sorted((ROOT / "channels" / "_archived").glob("*/origin.lock.json"))
+    for lock_path in lock_paths:
+        rel = lock_path.relative_to(ROOT).as_posix()
+        try:
+            lock = json.loads(lock_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"[locks] {rel} khong hop le: {exc}")
+            continue
+        if "skills" in lock or "computedHash" in json.dumps(lock):
+            errors.append(f"[locks] {rel} chua du lieu skills-lock (skills/computedHash) — khong duoc tron hai lock")
+        if lock.get("channelId") != lock_path.parent.name:
+            errors.append(f"[locks] {rel}: channelId='{lock.get('channelId')}' khac thu muc")
+        for part, entry in lock.get("parts", {}).items():
+            for key in ("override", "fork"):
+                target = (entry.get(key) or {}).get("path", "")
+                if target and (".." in Path(target).parts or target.startswith((".agents/", ".claude/", "/"))):
+                    errors.append(f"[locks] {rel}: part {part}.{key} ghi ra ngoai thu muc kenh ('{target}')")
+
+
+def check_channels(errors: list[str]) -> list[str]:
+    """Run channel_ctl doctor; returns warnings (errors appended in place)."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        import channel_ctl
+    except Exception as exc:  # pragma: no cover - import failure is itself a workspace error
+        errors.append(f"[channels] khong import duoc scripts/channel_ctl.py: {exc}")
+        return []
+    doc_errors, doc_warnings = channel_ctl.run_doctor()
+    errors.extend(f"[doctor] {e}" for e in doc_errors)
+    return doc_warnings
+
+
+def check_hygiene() -> list[str]:
+    """Artifact hygiene of audit/ (warnings only, never fails the build)."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        import cleanup_workspace
+
+        return cleanup_workspace.check_budget(ROOT)
+    except Exception as exc:  # a broken hygiene config must not block validation
+        return [f"khong kiem tra duoc ve sinh audit/: {exc}"]
+
+
 def validate_workspace() -> tuple[list[str], int]:
     """Run all workspace structural and parity checks."""
     errors: list[str] = []
@@ -167,12 +264,15 @@ def validate_workspace() -> tuple[list[str], int]:
         if hash_tree(AGENTS_SKILLS_DIR / shared) != hash_tree(CLAUDE_SKILLS_DIR / shared):
             errors.append(f"Skill '{shared}' bi lech noi dung giua .agents/skills/ va .claude/skills/")
 
+    check_core_imports(errors)
+    check_lock_integrity(errors)
     return errors, len(agents_skills)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Kiem tra va dong bo cau truc workspace huecuatui.")
     parser.add_argument("--sync", action="store_true", help="Dong bo custom skills tu .agents/skills sang .claude/skills")
+    parser.add_argument("--skip-channels", action="store_true", help="Bo qua channel_ctl doctor (blueprints/knowledge/manifest)")
     args = parser.parse_args()
 
     if args.sync:
@@ -180,13 +280,18 @@ def main() -> int:
         print(f"Da dong bo {len(synced)} custom skills sang .claude/skills/: {', '.join(synced)}")
 
     errors, skill_count = validate_workspace()
+    warnings = [] if args.skip_channels else check_channels(errors)
+    for warn in warnings:
+        print(f"  WARN [doctor] {warn}")
+    for warn in check_hygiene():
+        print(f"  WARN [hygiene] {warn}")
     if errors:
         print("Phat hien loi cau truc:", file=sys.stderr)
         for err in errors:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(f"OK: Workspace huecuatui hop le (Antigravity + Claude Code + {skill_count} skills dong bo).")
+    print(f"OK: Workspace huecuatui hop le (Antigravity + Claude Code + {skill_count} skills dong bo; core boundary, locks, channel doctor PASS).")
     return 0
 
 

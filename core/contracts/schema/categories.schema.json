@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "VideoCategorySpec": {
+      "description": "One category entry in config/categories.json (supports recursive tree via parent_id).",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9_-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "color": {
+          "default": "#64748b",
+          "title": "Color",
+          "type": "string"
+        },
+        "icon": {
+          "default": "folder",
+          "title": "Icon",
+          "type": "string"
+        },
+        "default_profile": {
+          "default": "tiktok_9x16",
+          "title": "Default Profile",
+          "type": "string"
+        },
+        "default_theme": {
+          "default": "editorial-light",
+          "title": "Default Theme",
+          "type": "string"
+        },
+        "default_packs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Default Packs",
+          "type": "array"
+        },
+        "default_tts_voice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Tts Voice"
+        },
+        "default_subtitle": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Subtitle"
+        },
+        "order": {
+          "default": 0,
+          "title": "Order",
+          "type": "integer"
+        },
+        "blueprintPath": {
+          "anyOf": [
+            {
+              "pattern": "^blueprints/[a-z0-9_-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Default blueprint for channels of this category",
+          "title": "Blueprintpath"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "VideoCategorySpec",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "categories": {
+      "items": {
+        "$ref": "#/$defs/VideoCategorySpec"
+      },
+      "title": "Categories",
+      "type": "array"
+    }
+  },
+  "title": "CategoriesFile",
+  "type": "object"
+}

@@ -1,0 +1,404 @@
+{
+  "$id": "channel_manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "1.0",
+      "type": "string"
+    },
+    "channelId": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "default": "active",
+      "type": "string",
+      "enum": [
+        "active",
+        "draft",
+        "archived",
+        "template"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "extendsBlueprint": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "defaultProfile": {
+      "type": "string"
+    },
+    "contentRoot": {
+      "type": "string"
+    },
+    "projectRoot": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "clonedFrom": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "archivedFrom": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parts": {
+      "type": "object",
+      "properties": {
+        "coreSkills": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "default": "link",
+              "type": "string",
+              "enum": [
+                "link",
+                "extend",
+                "fork"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^(blueprint|channel):[a-z0-9_-]+$"
+            },
+            "override": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fork": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "categorySkills": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "default": "link",
+              "type": "string",
+              "enum": [
+                "link",
+                "extend",
+                "fork"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^(blueprint|channel):[a-z0-9_-]+$"
+            },
+            "override": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fork": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "visualTheme": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "default": "link",
+              "type": "string",
+              "enum": [
+                "link",
+                "extend",
+                "fork"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^(blueprint|channel):[a-z0-9_-]+$"
+            },
+            "override": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fork": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "packs": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "default": "link",
+              "type": "string",
+              "enum": [
+                "link",
+                "extend",
+                "fork"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^(blueprint|channel):[a-z0-9_-]+$"
+            },
+            "override": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fork": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "voice": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "default": "link",
+              "type": "string",
+              "enum": [
+                "link",
+                "extend",
+                "fork"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^(blueprint|channel):[a-z0-9_-]+$"
+            },
+            "override": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fork": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "audioPalette": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "default": "link",
+              "type": "string",
+              "enum": [
+                "link",
+                "extend",
+                "fork"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^(blueprint|channel):[a-z0-9_-]+$"
+            },
+            "override": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fork": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "qaRules": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "default": "link",
+              "type": "string",
+              "enum": [
+                "link",
+                "extend",
+                "fork"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^(blueprint|channel):[a-z0-9_-]+$"
+            },
+            "override": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fork": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "knowledge": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$"
+              },
+              "access": {
+                "default": "ro",
+                "type": "string",
+                "enum": [
+                  "ro",
+                  "rw"
+                ]
+              },
+              "mode": {
+                "default": "link",
+                "type": "string",
+                "enum": [
+                  "link",
+                  "fork"
+                ]
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "coreSkills",
+        "categorySkills",
+        "visualTheme",
+        "packs",
+        "voice",
+        "audioPalette",
+        "qaRules"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "channelId",
+    "category",
+    "extendsBlueprint",
+    "defaultProfile",
+    "contentRoot",
+    "parts"
+  ],
+  "additionalProperties": false
+}

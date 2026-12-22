@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "ref-skill",
+  "name": "test-ref-skill",
+  "scope": "shared",
+  "generatedBy": "core/analyzer/promote_ref.py",
+  "generatedOn": "2026-12-22",
+  "refs": [
+    {
+      "refId": "_test-ref-ep01",
+      "refBlueprintSha256": "fb98a2f1a371b1c86502651e5680611765dbf199981204a4723537b75af24280",
+      "sourceSha256": "13a84057c1ffdc69e6102832d01cc84a7a45c5a05d4da6be76b58d0debdc2ece",
+      "usage": "own"
+    }
+  ],
+  "files": {
+    "SKILL.md": "b0be962017d0204064c775dc450c42ea8a00242c55d7bca8c1cf32c8b48d2344",
+    "references/blueprint_pattern.md": "ecde2c001f8e13939099caa8de9d81545712fe9eee374e76a9784bf15f1ccd9c",
+    "references/timing_metrics.json": "82de50632d284fce07b6a7f8bdf2fac349f2a81a2220017eeec390a03c057302",
+    "references/refs/_test-ref-ep01.pattern.json": "1f80467a7356c07c8d49f8cfd5939125a7b0a2dac01bdfa3172ca71db3f0c588"
+  },
+  "_doc": "Nguồn gốc của tài sản sinh từ video tham chiếu (mã băm, không nội dung). Tách biệt với skills-lock.json."
+}

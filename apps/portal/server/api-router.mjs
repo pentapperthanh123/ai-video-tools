@@ -1,0 +1,448 @@
+import {
+  applyAgentPatchToEpisode,
+  getAgentHistory,
+  getAgentStatus,
+  runEpisodeAgentPrompt,
+  syncAntigravityConversation,
+} from "./agent-service.mjs";
+import { API_ROUTES, CATEGORY_LEVEL, EPISODE_FILTER, HTTP_METHOD, HTTP_STATUS, PAGINATION_DEFAULTS } from "./constants.mjs";
+import { getEpisodeFullDetail, patchEpisodeConfig, saveEpisodeFile } from "./episode-service.mjs";
+import { getJobActions, getJobRunner } from "./job-runner.mjs";
+import { applyQueryPagination } from "./query.mjs";
+import { isSafeSlug, readJsonBody, resolveProjectMedia, sendJson, streamFileWithRange } from "./security.mjs";
+import { checkVietTtsHealth } from "./tts-service.mjs";
+import {
+  collectDescendantCategoryIds,
+  getCatalog,
+  getCategories,
+  getContentPipeline,
+  getEnrichedCategories,
+  getProjectSummary,
+  getStudioConfig,
+  listChannels,
+  listReferenceRefs,
+  resolveRefContactSheet,
+  listProjects,
+  patchProjectConfig,
+  saveCategories,
+  wouldCreateCategoryCycle,
+} from "./workspace.mjs";
+
+const matchRoute = (pathname, pattern) => {
+  const rx = new RegExp(`^${pattern}$`);
+  return rx.exec(pathname);
+};
+
+export const createPortalApiHandler = () => {
+  const runner = getJobRunner();
+
+  return async (req, res, next) => {
+    const rawUrl = req.url ?? "/";
+    const urlObj = new URL(rawUrl, "http://127.0.0.1");
+    const pathname = decodeURIComponent(urlObj.pathname);
+    const method = (req.method ?? "GET").toUpperCase();
+
+    if (!pathname.startsWith(API_ROUTES.PREFIX)) {
+      if (typeof next === "function") return next();
+      return false;
+    }
+
+    try {
+      // --- Overview
+      if (method === HTTP_METHOD.GET && pathname === API_ROUTES.OVERVIEW) {
+        const projects = listProjects();
+        const catalog = getCatalog();
+        const content = getContentPipeline();
+        const studioConfig = getStudioConfig();
+        return sendJson(res, HTTP_STATUS.OK, {
+          studio: studioConfig,
+          totals: {
+            categories: catalog.categories.length,
+            projects: projects.length,
+            episodes: projects.reduce((sum, p) => sum + p.stats.totalEpisodes, 0),
+            renderedEpisodes: projects.reduce((sum, p) => sum + p.stats.renderedEpisodes, 0),
+            distVideos: projects.reduce((sum, p) => sum + p.stats.distVideos, 0),
+            activePacks: catalog.packs.filter((p) => p.status === "active").length,
+            totalPacks: catalog.packs.length,
+            contentItems: content.reduce((sum, s) => sum + s.items.length, 0),
+          },
+          jobsSummary: runner.summary(),
+          recentJobs: runner.listJobs().slice(0, 6),
+          categories: getEnrichedCategories(projects),
+          projects,
+        });
+      }
+
+      // --- Catalog
+      if (method === HTTP_METHOD.GET && pathname === API_ROUTES.CATALOG) {
+        return sendJson(res, HTTP_STATUS.OK, getCatalog());
+      }
+
+      // --- Categories CRUD
+      if (method === HTTP_METHOD.GET && pathname === API_ROUTES.CATEGORIES) {
+        const allCategories = getEnrichedCategories();
+        const sp = urlObj.searchParams;
+        const parentId = sp.get("parentId");
+        const profileFilter = sp.get("profile");
+        const themeFilter = sp.get("theme");
+        const levelFilter = sp.get("level");
+
+        const result = applyQueryPagination(allCategories, sp, {
+          pageSize: PAGINATION_DEFAULTS.CATEGORIES_PAGE_SIZE,
+          searchFields: ["id", "label", "description"],
+          predicates: [
+            parentId ? (c) => (parentId === "__root__" ? !c.parent_id : c.parent_id === parentId) : null,
+            profileFilter && profileFilter !== "all" ? (c) => c.default_profile === profileFilter : null,
+            themeFilter && themeFilter !== "all" ? (c) => c.default_theme === themeFilter : null,
+            levelFilter === CATEGORY_LEVEL.ROOT ? (c) => !c.parent_id : levelFilter === CATEGORY_LEVEL.CHILD ? (c) => Boolean(c.parent_id) : null,
+          ],
+        });
+        return sendJson(res, HTTP_STATUS.OK, {
+          categories: result.items,
+          allCategories,
+          pagination: result.pagination,
+        });
+      }
+
+      if (method === HTTP_METHOD.POST && pathname === API_ROUTES.CATEGORIES) {
+        const body = await readJsonBody(req);
+        const id = String(body.id ?? "").trim();
+        const label = String(body.label ?? "").trim();
+        const parentId = body.parent_id ? String(body.parent_id).trim() : null;
+        if (!isSafeSlug(id)) return sendJson(res, HTTP_STATUS.BAD_REQUEST, { error: "ID danh mục chỉ gồm chữ thường, số, gạch ngang hoặc gạch dưới" });
+        if (!label) return sendJson(res, HTTP_STATUS.BAD_REQUEST, { error: "Cần nhập tên danh mục" });
+        const list = getCategories();
+        if (list.some((c) => c.id === id)) return sendJson(res, HTTP_STATUS.CONFLICT, { error: `Danh mục '${id}' đã tồn tại` });
+        if (parentId && !list.some((c) => c.id === parentId)) {
+          return sendJson(res, HTTP_STATUS.BAD_REQUEST, { error: `Danh mục cha '${parentId}' không tồn tại` });
+        }
+        const entry = {
+          id,
+          parent_id: parentId,
+          label,
+          description: String(body.description ?? "").trim(),
+          color: /^#[0-9a-fA-F]{3,8}$/.test(String(body.color ?? "")) ? String(body.color) : "#64748b",
+          icon: String(body.icon ?? "folder").trim() || "folder",
+          default_profile: String(body.default_profile ?? "tiktok_9x16").trim(),
+          default_theme: String(body.default_theme ?? "editorial-light").trim(),
+          default_packs: Array.isArray(body.default_packs) ? body.default_packs.map(String).filter(Boolean) : [],
+          default_tts_voice: body.default_tts_voice ? String(body.default_tts_voice).trim() : null,
+          default_subtitle: body.default_subtitle ?? null,
+          order: Number.isFinite(Number(body.order)) ? Number(body.order) : list.length + 1,
+          ...(/^blueprints\/[a-z0-9_-]+$/.test(String(body.blueprintPath ?? "")) ? { blueprintPath: String(body.blueprintPath) } : {}),
+        };
+        list.push(entry);
+        saveCategories(list);
+        return sendJson(res, HTTP_STATUS.CREATED, { category: entry });
+      }
+
+      let m = matchRoute(pathname, API_ROUTES.CATEGORY_BY_ID);
+      if (m && method === HTTP_METHOD.PUT) {
+        const id = m[1];
+        const body = await readJsonBody(req);
+        const list = getCategories();
+        const idx = list.findIndex((c) => c.id === id);
+        if (idx === -1) return sendJson(res, HTTP_STATUS.NOT_FOUND, { error: `Không tìm thấy danh mục '${id}'` });
+        const cur = list[idx];
+        const nextParentId = body.parent_id !== undefined ? (body.parent_id ? String(body.parent_id).trim() : null) : (cur.parent_id ?? null);
+        if (nextParentId && !list.some((c) => c.id === nextParentId)) {
+          return sendJson(res, HTTP_STATUS.BAD_REQUEST, { error: `Danh mục cha '${nextParentId}' không tồn tại` });
+        }
+        if (wouldCreateCategoryCycle(list, id, nextParentId)) {
+          return sendJson(res, HTTP_STATUS.BAD_REQUEST, { error: "Không thể chọn danh mục con/chính nó làm danh mục cha (tạo vòng lặp)" });
+        }
+        const updated = {
+          ...cur,
+          parent_id: nextParentId,
+          label: body.label !== undefined ? String(body.label).trim() || cur.label : cur.label,
+          description: body.description !== undefined ? String(body.description).trim() : cur.description,
+          color: body.color && /^#[0-9a-fA-F]{3,8}$/.test(String(body.color)) ? String(body.color) : cur.color,
+          icon: body.icon !== undefined ? String(body.icon).trim() || cur.icon : cur.icon,
+          default_profile: body.default_profile !== undefined ? String(body.default_profile).trim() : cur.default_profile,
+          default_theme: body.default_theme !== undefined ? String(body.default_theme).trim() : cur.default_theme,
+          default_packs: Array.isArray(body.default_packs) ? body.default_packs.map(String).filter(Boolean) : cur.default_packs,
+          default_tts_voice: body.default_tts_voice !== undefined ? (body.default_tts_voice ? String(body.default_tts_voice).trim() : null) : cur.default_tts_voice,
+          default_subtitle: body.default_subtitle !== undefined ? body.default_subtitle : cur.default_subtitle,
+          order: body.order !== undefined && Number.isFinite(Number(body.order)) ? Number(body.order) : cur.order,
+          ...(/^blueprints\/[a-z0-9_-]+$/.test(String(body.blueprintPath ?? "")) ? { blueprintPath: String(body.blueprintPath) } : {}),
+        };
+        list[idx] = updated;
+        saveCategories(list);
+        return sendJson(res, HTTP_STATUS.OK, { category: updated });
+      }
+
+      const mCatEps = matchRoute(pathname, API_ROUTES.CATEGORY_EPISODES);
+      if (mCatEps && method === HTTP_METHOD.GET) {
+        const id = mCatEps[1];
+        const categories = getCategories();
+        if (!categories.some((c) => c.id === id)) {
+          return sendJson(res, HTTP_STATUS.NOT_FOUND, { error: `Không tìm thấy danh mục '${id}'` });
+        }
+        const subtreeIds = collectDescendantCategoryIds(categories, id);
+        const memberProjects = listProjects().filter((p) => p.category && subtreeIds.has(p.category));
+        const allEps = [];
+        for (const proj of memberProjects) {
+          const detail = getProjectSummary(proj.slug, true);
+          if (!detail) continue;
+          for (const ep of detail.episodes) {
+            allEps.push({
+              ...ep,
+              projectSlug: detail.slug,
+              projectTitle: detail.title,
+              categoryId: detail.category,
+            });
+          }
+        }
+        const sp = urlObj.searchParams;
+        const epFilter = sp.get("filter") ?? EPISODE_FILTER.ALL;
+        const projFilter = sp.get("project") ?? "all";
+        const result = applyQueryPagination(allEps, sp, {
+          pageSize: PAGINATION_DEFAULTS.EPISODES_PAGE_SIZE,
+          searchFields: ["id", "short", "title", "compName", "projectSlug"],
+          predicates: [
+            projFilter !== "all" ? (ep) => ep.projectSlug === projFilter : null,
+            epFilter === EPISODE_FILTER.READY ? (ep) => !ep.isStub : null,
+            epFilter === EPISODE_FILTER.STUB ? (ep) => ep.isStub : null,
+            epFilter === EPISODE_FILTER.HAS_MP4 ? (ep) => ep.videos.length > 0 : null,
+            epFilter === EPISODE_FILTER.HAS_PREVIEW ? (ep) => Boolean(ep.thumbnailRelPath) : null,
+          ],
+        });
+        return sendJson(res, HTTP_STATUS.OK, { episodes: result.items, pagination: result.pagination });
+      }
+
+      const mApply = matchRoute(pathname, API_ROUTES.CATEGORY_APPLY_DEFAULTS);
+      if (mApply && method === HTTP_METHOD.POST) {
+        const id = mApply[1];
+        const categories = getCategories();
+        const cat = categories.find((c) => c.id === id);
+        if (!cat) return sendJson(res, HTTP_STATUS.NOT_FOUND, { error: `Không tìm thấy danh mục '${id}'` });
+        const subtreeIds = collectDescendantCategoryIds(categories, id);
+        const projects = listProjects().filter((p) => p.category && subtreeIds.has(p.category));
+        const updatedSlugs = [];
+        for (const p of projects) {
+          const patch = {
+            default_profile: cat.default_profile,
+            theme: cat.default_theme,
+            ...(cat.default_tts_voice ? { tts_voice: cat.default_tts_voice } : {}),
+            ...(cat.default_subtitle ? { subtitle: cat.default_subtitle } : {}),
+          };
+          const resPatch = patchProjectConfig(p.slug, patch);
+          if (!resPatch.error) updatedSlugs.push(p.slug);
+        }
+        return sendJson(res, HTTP_STATUS.OK, { appliedTo: updatedSlugs });
+      }
+
+      if (m && method === HTTP_METHOD.DELETE) {
+        const id = m[1];
+        const list = getCategories();
+        const children = list.filter((c) => c.parent_id === id).map((c) => c.label);
+        if (children.length > 0) {
+          return sendJson(res, HTTP_STATUS.CONFLICT, { error: `Không thể xóa vì còn danh mục con: ${children.join(", ")}` });
+        }
+        const projects = listProjects();
+        const usedBy = projects.filter((p) => p.category === id).map((p) => p.slug);
+        if (usedBy.length > 0) {
+          return sendJson(res, HTTP_STATUS.CONFLICT, { error: `Danh mục đang được dùng bởi: ${usedBy.join(", ")}` });
+        }
+        const nextList = list.filter((c) => c.id !== id);
+        if (nextList.length === list.length) return sendJson(res, HTTP_STATUS.NOT_FOUND, { error: `Không tìm thấy danh mục '${id}'` });
+        saveCategories(nextList);
+        return sendJson(res, HTTP_STATUS.OK, { deleted: id });
+      }
+
+      const mEpDetail = matchRoute(pathname, API_ROUTES.PROJECT_EPISODE_DETAIL);
+      if (mEpDetail && method === HTTP_METHOD.GET) {
+        const resEp = getEpisodeFullDetail(mEpDetail[1], mEpDetail[2]);
+        if (resEp.error) return sendJson(res, resEp.status ?? HTTP_STATUS.BAD_REQUEST, { error: resEp.error });
+        const history = getAgentHistory(resEp.data.project.slug, resEp.data.episode.id);
+        return sendJson(res, HTTP_STATUS.OK, { ...resEp.data, agentHistory: history });
+      }
+      if (mEpDetail && method === HTTP_METHOD.PATCH) {
+        const body = await readJsonBody(req);
+        const resEp = patchEpisodeConfig(mEpDetail[1], mEpDetail[2], body);
+        if (resEp.error) return sendJson(res, resEp.status ?? HTTP_STATUS.BAD_REQUEST, { error: resEp.error });
+        return sendJson(res, HTTP_STATUS.OK, resEp.data);
+      }
+
+      const mEpFile = matchRoute(pathname, API_ROUTES.PROJECT_EPISODE_FILE);
+      if (mEpFile && method === HTTP_METHOD.PUT) {
+        const body = await readJsonBody(req, 4 * 1024 * 1024);
+        const resFile = saveEpisodeFile(mEpFile[1], mEpFile[2], String(body.fileType ?? ""), body.content);
+        if (resFile.error) return sendJson(res, resFile.status ?? HTTP_STATUS.BAD_REQUEST, { error: resFile.error });
+        return sendJson(res, HTTP_STATUS.OK, resFile.data);
+      }
+
+      // --- Agent per-video prompt & capabilities
+      if (method === HTTP_METHOD.GET && pathname === API_ROUTES.AGENT_STATUS) {
+        return sendJson(res, HTTP_STATUS.OK, await getAgentStatus());
+      }
+      if (method === HTTP_METHOD.GET && pathname === API_ROUTES.TTS_STATUS) {
+        return sendJson(res, HTTP_STATUS.OK, await checkVietTtsHealth(urlObj.searchParams.get("url")));
+      }
+      if (method === HTTP_METHOD.POST && pathname === API_ROUTES.AGENT_PROMPT) {
+        const body = await readJsonBody(req);
+        const resPrompt = await runEpisodeAgentPrompt({
+          projectSlug: String(body.projectSlug ?? ""),
+          epId: String(body.epId ?? ""),
+          prompt: body.prompt,
+          provider: String(body.provider ?? ""),
+          model: body.model ? String(body.model) : undefined,
+        });
+        if (resPrompt.error) return sendJson(res, resPrompt.status ?? HTTP_STATUS.BAD_REQUEST, { error: resPrompt.error });
+        return sendJson(res, HTTP_STATUS.OK, { entry: resPrompt.data });
+      }
+      if (method === HTTP_METHOD.POST && pathname === API_ROUTES.AGENT_APPLY) {
+        const body = await readJsonBody(req);
+        const resApply = applyAgentPatchToEpisode({
+          projectSlug: String(body.projectSlug ?? ""),
+          epId: String(body.epId ?? ""),
+          patch: body.patch,
+        });
+        if (resApply.error) return sendJson(res, resApply.status ?? HTTP_STATUS.BAD_REQUEST, { error: resApply.error });
+        return sendJson(res, HTTP_STATUS.OK, resApply.data);
+      }
+      const mAgentConv = matchRoute(pathname, API_ROUTES.AGENT_CONVERSATION);
+      if (mAgentConv && method === HTTP_METHOD.GET) {
+        const sp = urlObj.searchParams;
+        const resConv = await syncAntigravityConversation(mAgentConv[1], sp.get("projectSlug"), sp.get("epId"));
+        if (resConv.error) return sendJson(res, resConv.status ?? HTTP_STATUS.BAD_REQUEST, { error: resConv.error });
+        return sendJson(res, HTTP_STATUS.OK, { conversation: resConv.data });
+      }
+
+      // --- Projects (supports filter, recursive category & pagination)
+      if (method === "GET" && pathname === "/api/projects") {
+        const sp = urlObj.searchParams;
+        const catFilter = sp.get("category");
+        const recursive = sp.get("recursive") !== "false";
+        const statusFilter = sp.get("status");
+        const typeFilter = sp.get("videoType");
+
+        let allowedCats = null;
+        if (catFilter && catFilter !== "all") {
+          if (recursive) {
+            allowedCats = collectDescendantCategoryIds(getCategories(), catFilter);
+          } else {
+            allowedCats = new Set([catFilter]);
+          }
+        }
+
+        const result = applyQueryPagination(listProjects(), sp, {
+          pageSize: 12,
+          searchFields: ["slug", "title", "channelTitle", "seriesTitle", "tags"],
+          predicates: [
+            allowedCats ? (p) => Boolean(p.category && allowedCats.has(p.category)) : null,
+            statusFilter && statusFilter !== "all" ? (p) => p.status === statusFilter : null,
+            typeFilter && typeFilter !== "all" ? (p) => (p.videoType ?? "") === typeFilter : null,
+          ],
+        });
+        return sendJson(res, 200, { projects: result.items, pagination: result.pagination });
+      }
+
+      let mEp = matchRoute(pathname, "/api/projects/([a-z0-9_-]+)/episodes");
+      if (mEp && method === "GET") {
+        const detail = getProjectSummary(mEp[1], true);
+        if (!detail) return sendJson(res, 404, { error: `Project '${mEp[1]}' không tồn tại` });
+        const sp = urlObj.searchParams;
+        const epFilter = sp.get("filter") ?? "all";
+        const result = applyQueryPagination(detail.episodes, sp, {
+          pageSize: 12,
+          searchFields: ["id", "short", "title", "compName"],
+          predicates: [
+            epFilter === "ready" ? (ep) => !ep.isStub : null,
+            epFilter === "stub" ? (ep) => ep.isStub : null,
+            epFilter === "has_mp4" ? (ep) => ep.videos.length > 0 : null,
+            epFilter === "has_preview" ? (ep) => Boolean(ep.thumbnailRelPath) : null,
+          ],
+        });
+        return sendJson(res, 200, { episodes: result.items, pagination: result.pagination });
+      }
+
+      m = matchRoute(pathname, "/api/projects/([a-z0-9_-]+)");
+      if (m && method === "GET") {
+        const detail = getProjectSummary(m[1], true);
+        if (!detail) return sendJson(res, 404, { error: `Project '${m[1]}' không tồn tại` });
+        return sendJson(res, 200, { project: detail });
+      }
+      if (m && method === "PATCH") {
+        const body = await readJsonBody(req);
+        const result = patchProjectConfig(m[1], body);
+        if (result.error) return sendJson(res, result.status ?? 400, { error: result.error });
+        return sendJson(res, 200, { project: result.data });
+      }
+
+      // --- Channels (channel.manifest.json, incl. archived under channels/_archived/)
+      if (method === "GET" && pathname === "/api/channels") {
+        return sendJson(res, 200, { channels: listChannels() });
+      }
+
+      // --- Reference Lab (core/analyzer outputs under content/<channel>/02_research/<refId>/)
+      if (method === "GET" && pathname === "/api/refs") {
+        return sendJson(res, 200, { refs: listReferenceRefs() });
+      }
+      m = matchRoute(pathname, "/api/refs/([a-z0-9_-]+)/([a-z0-9_-]+)/contact-sheet");
+      if (m && (method === "GET" || method === "HEAD")) {
+        const filePath = resolveRefContactSheet(m[1], m[2]);
+        if (!filePath) return sendJson(res, 404, { error: "Contact sheet not found" });
+        return streamFileWithRange(req, res, filePath);
+      }
+
+      // --- Content pipeline
+      if (method === "GET" && pathname === "/api/content") {
+        return sendJson(res, 200, { stages: getContentPipeline() });
+      }
+
+      // --- Jobs
+      if (method === "GET" && pathname === "/api/jobs/actions") {
+        return sendJson(res, 200, { actions: getJobActions() });
+      }
+      if (method === "GET" && pathname === "/api/jobs") {
+        const sp = urlObj.searchParams;
+        const statusFilter = sp.get("status");
+        const actionFilter = sp.get("action");
+        const projectFilter = sp.get("project");
+        const result = applyQueryPagination(runner.listJobs(), sp, {
+          pageSize: 15,
+          searchFields: ["id", "action", "label", "project", "ep", "profile"],
+          predicates: [
+            statusFilter && statusFilter !== "all" ? (j) => j.status === statusFilter : null,
+            actionFilter && actionFilter !== "all" ? (j) => j.action === actionFilter : null,
+            projectFilter && projectFilter !== "all" ? (j) => (j.project ?? "") === projectFilter : null,
+          ],
+        });
+        return sendJson(res, 200, { jobs: result.items, summary: runner.summary(), pagination: result.pagination });
+      }
+      if (method === "POST" && pathname === "/api/jobs") {
+        const body = await readJsonBody(req);
+        const result = runner.enqueue(body);
+        if (result.error) return sendJson(res, result.status ?? 400, { error: result.error });
+        return sendJson(res, 202, { job: result.data });
+      }
+
+      m = matchRoute(pathname, "/api/jobs/([a-zA-Z0-9_-]+)/cancel");
+      if (m && method === "POST") {
+        const result = runner.cancel(m[1]);
+        if (result.error) return sendJson(res, result.status ?? 400, { error: result.error });
+        return sendJson(res, 200, { job: result.data });
+      }
+
+      m = matchRoute(pathname, "/api/jobs/([a-zA-Z0-9_-]+)");
+      if (m && method === "GET") {
+        const job = runner.getJob(m[1]);
+        if (!job) return sendJson(res, 404, { error: "Không tìm thấy job" });
+        return sendJson(res, 200, { job });
+      }
+
+      // --- Safe media streaming
+      m = matchRoute(pathname, "/api/media/([a-z0-9_-]+)/(.+)");
+      if (m && (method === "GET" || method === "HEAD")) {
+        const filePath = resolveProjectMedia(m[1], m[2]);
+        if (!filePath) return sendJson(res, 404, { error: "Media file not found" });
+        return streamFileWithRange(req, res, filePath);
+      }
+
+      return sendJson(res, 404, { error: `Unknown API route: ${method} ${pathname}` });
+    } catch (err) {
+      return sendJson(res, 500, { error: err instanceof Error ? err.message : String(err) });
+    }
+  };
+};

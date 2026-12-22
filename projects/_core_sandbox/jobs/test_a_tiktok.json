@@ -1,0 +1,12 @@
+{
+  "extends": "_base.json",
+  "id": "test_a_tiktok",
+  "title": "Test A: dọc 9:16, 30 fps, neo-brutalist",
+  "profile": {
+    "ref": "tiktok_9x16",
+    "fps": 30
+  },
+  "theme": {
+    "ref": "neo-brutalist-paper"
+  }
+}

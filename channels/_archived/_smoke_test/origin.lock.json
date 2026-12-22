@@ -1,0 +1,74 @@
+{
+  "lockVersion": 1,
+  "channelId": "_smoke_test",
+  "note": "Provenance link/extend/fork của kênh (scripts/channel_ctl.py). Tách biệt hoàn toàn với skills-lock.json (npx skills); không chứa hash của skill cài ngoài.",
+  "parts": {
+    "coreSkills": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer",
+      "sha256": "c50010ca6035af64c2588655ba73549ad9c5e02232acedf79257fc7590c6cbd3",
+      "files": {}
+    },
+    "categorySkills": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer",
+      "sha256": "ac1fbdda31d472701e04d87bc7b62888448a031ff6de13525ab8b80cbb9574ae",
+      "files": {
+        "blueprints/generic-explainer/skills/explainer.framework.md": "33076b44e78df4cd5d9e5f332587b0dad10281c81a5902a81795ea2190f9bc34"
+      }
+    },
+    "visualTheme": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer",
+      "sha256": "cbac7238363d15c27dfc3c43fc50f5636f7015bbb30340ad216dfd2726a49bc3",
+      "files": {}
+    },
+    "packs": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer",
+      "sha256": "202cab58c53a1685e5980cffeea5d76eed467cc66fa3856d701772aff3a00ae5",
+      "files": {}
+    },
+    "voice": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer",
+      "sha256": "ea583e614fac7d11bc3417eadf4661ede16003bde4897638dd808b2effc77efe",
+      "files": {
+        "blueprints/generic-explainer/skills/explainer.framework.md": "33076b44e78df4cd5d9e5f332587b0dad10281c81a5902a81795ea2190f9bc34"
+      }
+    },
+    "audioPalette": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer",
+      "sha256": "a2974390a359710c44067a2b15fc2147dc73738c9ab014796218919aa864da50",
+      "files": {
+        "config/qa_profiles.json": "f9a85b5ecc8be0530bd285f1f04afedc952fa368c4277b685580b1ae65548b18"
+      }
+    },
+    "qaRules": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer",
+      "sha256": "d58a2869fa5d43e7dfe0eb720ed9a0868e9c7808476742cf99b38795fdc1cfa3",
+      "files": {}
+    }
+  },
+  "knowledge": {
+    "shared-production": {
+      "access": "ro",
+      "mode": "link",
+      "path": "knowledge/shared-production",
+      "sha256": "225b17dbf8b4ca7ef04b760025f97e132391d732857ad780b55862f5a0edcfeb",
+      "fileCount": 5,
+      "files": {
+        "hook-conventions.md": "4c4441cb34940b3192fe28aa5c3417e8c9c59ab5db472e0ce63099f717ba3f21",
+        "INDEX.md": "cb16a2ce7d536e9c57dfa2ce3524549c932ff7b58689785e16fb553b42e34a76",
+        "knowledge.json": "94419f9360a8af8ae816bf687ed9a1e78779d1cb10b69aa92d564b6e4a8e3538",
+        "open-media-licensing.md": "c3b57aa1b15401f1670e82ac61fc389a88a132e6502ee44c9df5eb62a4a4da88",
+        "reference-channels.md": "7e208aaf1ac2ccddc68cb7636916cddf357c6b9b07f6657e865fb8eaebd858f6"
+      }
+    }
+  },
+  "generated": {
+    "channel/resolved.json": "54157a63257b0f76188255f92699aae72b4303274ba4147843f0cab2d8e09870"
+  }
+}

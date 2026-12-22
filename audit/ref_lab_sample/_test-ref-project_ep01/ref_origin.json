@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "generatedBy": "core/analyzer/promote_ref.py",
+  "generatedOn": "2026-12-22",
+  "refId": "_test-ref-ep01",
+  "refBlueprintSha256": "fb98a2f1a371b1c86502651e5680611765dbf199981204a4723537b75af24280",
+  "sourceSha256": "13a84057c1ffdc69e6102832d01cc84a7a45c5a05d4da6be76b58d0debdc2ece",
+  "usage": "own",
+  "files": {
+    "script.md": "a465624f92f1e0d7410e41616aa65d0be5706a6f92ec8da8b29e7061d376ffc8",
+    "scene_manifest.json": "dd2be473555cbcdb369b926756e3d286a630a09575e3e17495501b2481706967",
+    "beats.json": "0635a7e267117f22fa7aa5eea4d23305522ee2c51895df45bcd674e915763576",
+    "audio_cue_sheet.json": "4578d1b067cd17394f68274d221dc72c57e80b913d8d5feb6558451ef4fc05dd"
+  }
+}

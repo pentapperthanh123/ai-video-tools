@@ -1,0 +1,122 @@
+[
+  {
+    "key": "b01_hook",
+    "scene": "ep01-s01",
+    "t": 0.0,
+    "what": "[VIẾT MỚI] Hook"
+  },
+  {
+    "key": "cut02",
+    "scene": "ep01-s02",
+    "t": 1.5,
+    "what": "Cắt vào shot 2"
+  },
+  {
+    "key": "cut03",
+    "scene": "ep01-s03",
+    "t": 3.9,
+    "what": "Cắt vào shot 3"
+  },
+  {
+    "key": "b02_setup",
+    "scene": "ep01-s04",
+    "t": 5.833,
+    "what": "[VIẾT MỚI] Đặt vấn đề"
+  },
+  {
+    "key": "cut04",
+    "scene": "ep01-s04",
+    "t": 5.833,
+    "what": "Cắt vào shot 4"
+  },
+  {
+    "key": "cut05",
+    "scene": "ep01-s05",
+    "t": 8.433,
+    "what": "Cắt vào shot 5"
+  },
+  {
+    "key": "b03_reveal",
+    "scene": "ep01-s06",
+    "t": 12.933,
+    "what": "[VIẾT MỚI] Hé lộ"
+  },
+  {
+    "key": "cut06",
+    "scene": "ep01-s06",
+    "t": 12.933,
+    "what": "Cắt vào shot 6"
+  },
+  {
+    "key": "cut07",
+    "scene": "ep01-s07",
+    "t": 16.867,
+    "what": "Cắt vào shot 7"
+  },
+  {
+    "key": "cut08",
+    "scene": "ep01-s08",
+    "t": 21.267,
+    "what": "Cắt vào shot 8"
+  },
+  {
+    "key": "cut09",
+    "scene": "ep01-s09",
+    "t": 23.767,
+    "what": "Cắt vào shot 9"
+  },
+  {
+    "key": "b04_proof",
+    "scene": "ep01-s10",
+    "t": 25.167,
+    "what": "[VIẾT MỚI] Chứng minh"
+  },
+  {
+    "key": "cut10",
+    "scene": "ep01-s10",
+    "t": 25.167,
+    "what": "Cắt vào shot 10"
+  },
+  {
+    "key": "cut11",
+    "scene": "ep01-s11",
+    "t": 29.8,
+    "what": "Cắt vào shot 11"
+  },
+  {
+    "key": "b05_turn",
+    "scene": "ep01-s12",
+    "t": 35.833,
+    "what": "[VIẾT MỚI] Xoay chiều"
+  },
+  {
+    "key": "cut12",
+    "scene": "ep01-s12",
+    "t": 35.833,
+    "what": "Cắt vào shot 12"
+  },
+  {
+    "key": "cut13",
+    "scene": "ep01-s13",
+    "t": 39.233,
+    "what": "Cắt vào shot 13"
+  },
+  {
+    "key": "b06_outro",
+    "scene": "ep01-s14",
+    "t": 45.7,
+    "what": "[VIẾT MỚI] Kết / mở tập sau"
+  },
+  {
+    "key": "cut14",
+    "scene": "ep01-s14",
+    "t": 45.7,
+    "what": "Cắt vào shot 14"
+  },
+  {
+    "key": "cut15",
+    "scene": "ep01-s15",
+    "t": 54.067,
+    "what": "Cắt vào shot 15"
+  }
+]

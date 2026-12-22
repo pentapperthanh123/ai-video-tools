@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0",
+  "_doc": "Thực thể có cấu trúc chuyển từ places-glossary.md (chỉ chuẩn chính tả & phân loại; không thêm dữ kiện ngoài glossary).",
+  "source_file": "places-glossary.md",
+  "entities": [
+    {
+      "id": "tp_hue",
+      "type": "place",
+      "kind": "city",
+      "canonical": "TP. Huế",
+      "notes": "Viết tắt TP. hoặc 'Huế'; không viết thường 'huế'.",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "song_huong",
+      "type": "place",
+      "kind": "river",
+      "canonical": "sông Hương",
+      "notes": "Chữ 'sông' viết thường, 'Hương' viết hoa.",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "cau_truong_tien",
+      "type": "place",
+      "kind": "bridge",
+      "canonical": "cầu Trường Tiền",
+      "notes": "Thống nhất Trường Tiền/Tràng Tiền trong một bài, trừ khi trích tên riêng/bài hát.",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "dai_noi_hue",
+      "type": "place",
+      "kind": "heritage_site",
+      "canonical": "Đại Nội Huế",
+      "notes": "Viết hoa tên riêng di tích; cũng dùng 'Kinh thành Huế'.",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "cho_dong_ba",
+      "type": "place",
+      "kind": "market",
+      "canonical": "chợ Đông Ba",
+      "notes": "'chợ' viết thường, 'Đông Ba' viết hoa.",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "kim_long",
+      "type": "place",
+      "kind": "area",
+      "canonical": "Kim Long",
+      "notes": "",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "vy_da",
+      "type": "place",
+      "kind": "area",
+      "canonical": "Vỹ Dạ",
+      "notes": "Nhất quán dấu trong toàn bài.",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "gia_hoi",
+      "type": "place",
+      "kind": "area",
+      "canonical": "Gia Hội",
+      "notes": "",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "ben_ngu",
+      "type": "place",
+      "kind": "area",
+      "canonical": "Bến Ngự",
+      "notes": "",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "an_cuu",
+      "type": "place",
+      "kind": "area",
+      "canonical": "An Cựu",
+      "notes": "",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "thuy_xuan",
+      "type": "place",
+      "kind": "area",
+      "canonical": "Thủy Xuân",
+      "notes": "",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "thuan_an",
+      "type": "place",
+      "kind": "area",
+      "canonical": "Thuận An",
+      "notes": "",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "lang_co",
+      "type": "place",
+      "kind": "area",
+      "canonical": "Lăng Cô",
+      "notes": "",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "pha_tam_giang",
+      "type": "place",
+      "kind": "lagoon",
+      "canonical": "phá Tam Giang",
+      "notes": "Danh từ chung đứng trước tên riêng viết thường.",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "doi_thien_an",
+      "type": "place",
+      "kind": "hill",
+      "canonical": "đồi Thiên An",
+      "notes": "Danh từ chung đứng trước tên riêng viết thường.",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "doi_vong_canh",
+      "type": "place",
+      "kind": "hill",
+      "canonical": "đồi Vọng Cảnh",
+      "notes": "Danh từ chung đứng trước tên riêng viết thường.",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "nui_ngu_binh",
+      "type": "place",
+      "kind": "mountain",
+      "canonical": "núi Ngự Bình",
+      "notes": "Danh từ chung đứng trước tên riêng viết thường.",
+      "source": "places-glossary.md#1"
+    },
+    {
+      "id": "bun_bo_hue",
+      "type": "dish",
+      "canonical": "bún bò Huế",
+      "notes": "Không tự rút gọn thành 'bún bò' nếu cần neo địa danh; nhất quán trong bài.",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "com_hen",
+      "type": "dish",
+      "canonical": "cơm hến",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "bun_hen",
+      "type": "dish",
+      "canonical": "bún hến",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "mi_hen",
+      "type": "dish",
+      "canonical": "mì hến",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "banh_beo",
+      "type": "dish",
+      "canonical": "bánh bèo",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "banh_nam",
+      "type": "dish",
+      "canonical": "bánh nậm",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "banh_loc",
+      "type": "dish",
+      "canonical": "bánh lọc",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "banh_it_ram",
+      "type": "dish",
+      "canonical": "bánh ít ram",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "banh_ep",
+      "type": "dish",
+      "canonical": "bánh ép",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "banh_khoai",
+      "type": "dish",
+      "canonical": "bánh khoái",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "nem_lui",
+      "type": "dish",
+      "canonical": "nem lụi",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "che_hue",
+      "type": "dish",
+      "canonical": "chè Huế",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "che_bot_loc_heo_quay",
+      "type": "dish",
+      "canonical": "chè bột lọc heo quay",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "ca_phe_muoi",
+      "type": "dish",
+      "canonical": "cà phê muối",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "banh_canh_nam_pho",
+      "type": "dish",
+      "canonical": "bánh canh Nam Phổ",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "banh_uot_thit_nuong",
+      "type": "dish",
+      "canonical": "bánh ướt thịt nướng",
+      "notes": "",
+      "source": "places-glossary.md#2"
+    },
+    {
+      "id": "kiet",
+      "type": "term",
+      "canonical": "kiệt",
+      "notes": "Ngõ/hẻm ở Huế; dùng thay 'ngách', giữ nguyên trong câu nói tự nhiên.",
+      "source": "places-glossary.md#3"
+    },
+    {
+      "id": "o_me_di",
+      "type": "term",
+      "canonical": "o / mệ / dì",
+      "notes": "Cách gọi thân mật người bán hàng nữ ở Huế.",
+      "source": "places-glossary.md#3"
+    }
+  ]
+}

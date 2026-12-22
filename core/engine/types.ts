@@ -36,6 +36,9 @@ export type EpisodeDef = {
   readonly durationInFrames?: number;
   readonly voiceoverSrc?: string; // public path of the master mix
   readonly srtPath?: string; // public path of the SRT
+  /** Extension seam (ignored by StudioComposition): capabilities this episode needs + namespaced data. */
+  readonly requires?: readonly string[];
+  readonly extensions?: Readonly<Record<string, unknown>>;
 };
 
 export type IntroProps = { readonly ep: string; readonly title: string };
@@ -97,6 +100,10 @@ export type StudioProject = {
    * same scenes; only projects whose scenes use ratio layout (SceneLayoutShell + packs) should list any.
    */
   readonly variants?: ReadonlyArray<{ readonly profileId: string; readonly width: number; readonly height: number; readonly fps: number }>;
+  /** Extension seam (ignored by the current renderer). */
+  readonly schemaVersion?: string;
+  readonly requires?: readonly string[];
+  readonly extensions?: Readonly<Record<string, unknown>>;
   /** Extra Studio folders (character sheets, kits…). */
   readonly extraFolders?: ReadonlyArray<{ readonly name: string; readonly stills: readonly ExtraStill[] }>;
 };

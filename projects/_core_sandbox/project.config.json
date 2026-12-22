@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "id": "_core_sandbox",
+  "title": "Sandbox kiểm thử lõi (studio-render)",
+  "language": "vi",
+  "category": "explainer-data",
+  "video_type": "explainer",
+  "status": "draft",
+  "tags": [],
+  "theme": "editorial-light",
+  "packs": [
+    "comic-explainer"
+  ],
+  "default_profile": "youtube_16x9",
+  "profiles": [
+    "youtube_16x9",
+    "tiktok_9x16",
+    "square_1x1"
+  ],
+  "font_subsets": [
+    "vietnamese",
+    "latin",
+    "latin-ext"
+  ],
+  "intro_sec": 0,
+  "outro_sec": 0,
+  "episode_ids": [],
+  "episode_aliases": {},
+  "tts_voice": "vi-VN-HoaiMyNeural"
+}

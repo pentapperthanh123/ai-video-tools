@@ -5,6 +5,10 @@ description: >-
   nói local Huế tự nhiên theo 3 mức độ, giữ sự rõ ràng và bảo toàn dữ kiện. Dùng
   sau khi có bản nháp kịch bản và phối hợp trực tiếp với humanizer-vi (đặc biệt
   conversational.md và social-writing.md).
+  Chỉ dùng cho kênh mount kho tri thức vn-hue-heritage. Không dùng cho
+  kênh vùng khác (dùng framework voice-localizer.framework.md + voice của
+  kho domain), không dùng cho văn bản pháp lý/kỹ thuật hay để soát lỗi
+  chính tả thuần (dùng grammar-checker-vi).
 ---
 
 # Hue Voice Localizer

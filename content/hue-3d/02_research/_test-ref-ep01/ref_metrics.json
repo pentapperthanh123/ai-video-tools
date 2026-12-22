@@ -1,0 +1,705 @@
+{
+  "schemaVersion": "1.0",
+  "refId": "_test-ref-ep01",
+  "analyzer": {
+    "tool": "core/analyzer/deconstruct_ref.py",
+    "runOn": "2026-12-22",
+    "sceneDetect": "ffmpeg-scdet(threshold=10.0)",
+    "motion": "numpy-framediff",
+    "onsets": "numpy-energy-flux (librosa chưa cài: không có beat grid)",
+    "transcript": "sidecar-subs",
+    "optional": {
+      "scenedetect": false,
+      "cv2": false,
+      "librosa": false,
+      "faster_whisper": false,
+      "yt_dlp": true
+    }
+  },
+  "source": {
+    "kind": "file",
+    "label": "local-file.mp4",
+    "sha256": "13a84057c1ffdc69e6102832d01cc84a7a45c5a05d4da6be76b58d0debdc2ece",
+    "rawPath": "content/hue-3d/02_research/_test-ref-ep01/raw/source.mp4",
+    "urlMeta": null
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "durationMs": 57067,
+    "videoCodec": "h264",
+    "hasAudio": true,
+    "audioCodec": "aac",
+    "sampleRate": 48000,
+    "aspectRatio": "9:16",
+    "profileGuess": "long_vertical"
+  },
+  "shots": [
+    {
+      "index": 1,
+      "startMs": 0,
+      "endMs": 1500,
+      "durMs": 1500,
+      "motion": 0.0301,
+      "brightness": 0.487,
+      "palette": [
+        {
+          "hex": "#142F76",
+          "share": 0.298
+        },
+        {
+          "hex": "#EBB78A",
+          "share": 0.254
+        },
+        {
+          "hex": "#3C4776",
+          "share": 0.234
+        },
+        {
+          "hex": "#B29183",
+          "share": 0.117
+        },
+        {
+          "hex": "#F7D3AC",
+          "share": 0.097
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "startMs": 1500,
+      "endMs": 3900,
+      "durMs": 2400,
+      "motion": 0.0928,
+      "brightness": 0.342,
+      "palette": [
+        {
+          "hex": "#1D254F",
+          "share": 0.271
+        },
+        {
+          "hex": "#5E4C7C",
+          "share": 0.232
+        },
+        {
+          "hex": "#958F82",
+          "share": 0.199
+        },
+        {
+          "hex": "#131E49",
+          "share": 0.188
+        },
+        {
+          "hex": "#711E6B",
+          "share": 0.111
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "startMs": 3900,
+      "endMs": 5833,
+      "durMs": 1933,
+      "motion": 0.078,
+      "brightness": 0.318,
+      "palette": [
+        {
+          "hex": "#31416B",
+          "share": 0.335
+        },
+        {
+          "hex": "#162654",
+          "share": 0.214
+        },
+        {
+          "hex": "#1E2D5A",
+          "share": 0.201
+        },
+        {
+          "hex": "#829191",
+          "share": 0.166
+        },
+        {
+          "hex": "#313163",
+          "share": 0.085
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "startMs": 5833,
+      "endMs": 8433,
+      "durMs": 2600,
+      "motion": 0.0745,
+      "brightness": 0.569,
+      "palette": [
+        {
+          "hex": "#61ACD2",
+          "share": 0.279
+        },
+        {
+          "hex": "#5A8FB6",
+          "share": 0.251
+        },
+        {
+          "hex": "#365477",
+          "share": 0.18
+        },
+        {
+          "hex": "#B3B7B3",
+          "share": 0.168
+        },
+        {
+          "hex": "#D0D8C6",
+          "share": 0.122
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "startMs": 8433,
+      "endMs": 12933,
+      "durMs": 4500,
+      "motion": 0.0391,
+      "brightness": 0.592,
+      "palette": [
+        {
+          "hex": "#2CBBCE",
+          "share": 0.383
+        },
+        {
+          "hex": "#4E6F7A",
+          "share": 0.193
+        },
+        {
+          "hex": "#A7C4CF",
+          "share": 0.166
+        },
+        {
+          "hex": "#C8DFE2",
+          "share": 0.143
+        },
+        {
+          "hex": "#4DA7C7",
+          "share": 0.115
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "startMs": 12933,
+      "endMs": 16867,
+      "durMs": 3934,
+      "motion": 0.0635,
+      "brightness": 0.524,
+      "palette": [
+        {
+          "hex": "#43A5D2",
+          "share": 0.254
+        },
+        {
+          "hex": "#AABED0",
+          "share": 0.242
+        },
+        {
+          "hex": "#812944",
+          "share": 0.187
+        },
+        {
+          "hex": "#496183",
+          "share": 0.173
+        },
+        {
+          "hex": "#9B6671",
+          "share": 0.145
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "startMs": 16867,
+      "endMs": 21267,
+      "durMs": 4400,
+      "motion": 0.0984,
+      "brightness": 0.534,
+      "palette": [
+        {
+          "hex": "#5EA6DC",
+          "share": 0.335
+        },
+        {
+          "hex": "#B9A147",
+          "share": 0.243
+        },
+        {
+          "hex": "#595B5E",
+          "share": 0.181
+        },
+        {
+          "hex": "#778471",
+          "share": 0.137
+        },
+        {
+          "hex": "#C8D1B7",
+          "share": 0.104
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "startMs": 21267,
+      "endMs": 23767,
+      "durMs": 2500,
+      "motion": 0.0518,
+      "brightness": 0.579,
+      "palette": [
+        {
+          "hex": "#32BCCD",
+          "share": 0.309
+        },
+        {
+          "hex": "#60505C",
+          "share": 0.232
+        },
+        {
+          "hex": "#B1C5CE",
+          "share": 0.165
+        },
+        {
+          "hex": "#5EA1B7",
+          "share": 0.148
+        },
+        {
+          "hex": "#C6DCE4",
+          "share": 0.146
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "startMs": 23767,
+      "endMs": 25167,
+      "durMs": 1400,
+      "motion": 0.0246,
+      "brightness": 0.639,
+      "palette": [
+        {
+          "hex": "#4DC4C6",
+          "share": 0.319
+        },
+        {
+          "hex": "#BDCED9",
+          "share": 0.242
+        },
+        {
+          "hex": "#657C87",
+          "share": 0.185
+        },
+        {
+          "hex": "#CCE1EA",
+          "share": 0.134
+        },
+        {
+          "hex": "#5EB5CA",
+          "share": 0.12
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "startMs": 25167,
+      "endMs": 29800,
+      "durMs": 4633,
+      "motion": 0.0922,
+      "brightness": 0.553,
+      "palette": [
+        {
+          "hex": "#71778B",
+          "share": 0.343
+        },
+        {
+          "hex": "#3F3F53",
+          "share": 0.183
+        },
+        {
+          "hex": "#76ADC5",
+          "share": 0.177
+        },
+        {
+          "hex": "#CCBEA2",
+          "share": 0.157
+        },
+        {
+          "hex": "#E0E4E2",
+          "share": 0.14
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "startMs": 29800,
+      "endMs": 35833,
+      "durMs": 6033,
+      "motion": 0.0306,
+      "brightness": 0.502,
+      "palette": [
+        {
+          "hex": "#644A6E",
+          "share": 0.269
+        },
+        {
+          "hex": "#1A2E75",
+          "share": 0.247
+        },
+        {
+          "hex": "#EEB48E",
+          "share": 0.204
+        },
+        {
+          "hex": "#C19081",
+          "share": 0.163
+        },
+        {
+          "hex": "#FACF9E",
+          "share": 0.116
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "startMs": 35833,
+      "endMs": 39233,
+      "durMs": 3400,
+      "motion": 0.0214,
+      "brightness": 0.54,
+      "palette": [
+        {
+          "hex": "#DEA46A",
+          "share": 0.28
+        },
+        {
+          "hex": "#F9CC93",
+          "share": 0.235
+        },
+        {
+          "hex": "#48649E",
+          "share": 0.196
+        },
+        {
+          "hex": "#34395F",
+          "share": 0.181
+        },
+        {
+          "hex": "#977664",
+          "share": 0.108
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "startMs": 39233,
+      "endMs": 45700,
+      "durMs": 6467,
+      "motion": 0.0211,
+      "brightness": 0.411,
+      "palette": [
+        {
+          "hex": "#585A95",
+          "share": 0.363
+        },
+        {
+          "hex": "#4D4F89",
+          "share": 0.237
+        },
+        {
+          "hex": "#1F295E",
+          "share": 0.22
+        },
+        {
+          "hex": "#E4C19B",
+          "share": 0.129
+        },
+        {
+          "hex": "#70698E",
+          "share": 0.052
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "startMs": 45700,
+      "endMs": 54067,
+      "durMs": 8367,
+      "motion": 0.0463,
+      "brightness": 0.367,
+      "palette": [
+        {
+          "hex": "#111F50",
+          "share": 0.366
+        },
+        {
+          "hex": "#7F5FA2",
+          "share": 0.188
+        },
+        {
+          "hex": "#5D4388",
+          "share": 0.176
+        },
+        {
+          "hex": "#59276E",
+          "share": 0.143
+        },
+        {
+          "hex": "#9994AA",
+          "share": 0.128
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "startMs": 54067,
+      "endMs": 57067,
+      "durMs": 3000,
+      "motion": 0.0119,
+      "brightness": 0.301,
+      "palette": [
+        {
+          "hex": "#2D3B6C",
+          "share": 0.366
+        },
+        {
+          "hex": "#202D5B",
+          "share": 0.229
+        },
+        {
+          "hex": "#182A5A",
+          "share": 0.192
+        },
+        {
+          "hex": "#787C7F",
+          "share": 0.126
+        },
+        {
+          "hex": "#2A2F60",
+          "share": 0.087
+        }
+      ]
+    }
+  ],
+  "pacing": {
+    "cutCount": 14,
+    "cutsPerMin": 14.72,
+    "medianShotMs": 3400,
+    "meanShotMs": 3804,
+    "minShotMs": 1400,
+    "maxShotMs": 8367,
+    "hookWindowCuts": 1,
+    "firstCutMs": 1500,
+    "windows": [
+      {
+        "startMs": 0,
+        "endMs": 8152,
+        "cuts": 3,
+        "cutsPerMin": 22.08
+      },
+      {
+        "startMs": 8152,
+        "endMs": 16304,
+        "cuts": 2,
+        "cutsPerMin": 14.72
+      },
+      {
+        "startMs": 16304,
+        "endMs": 24457,
+        "cuts": 3,
+        "cutsPerMin": 22.08
+      },
+      {
+        "startMs": 24457,
+        "endMs": 32609,
+        "cuts": 2,
+        "cutsPerMin": 14.72
+      },
+      {
+        "startMs": 32609,
+        "endMs": 40762,
+        "cuts": 2,
+        "cutsPerMin": 14.72
+      },
+      {
+        "startMs": 40762,
+        "endMs": 48914,
+        "cuts": 1,
+        "cutsPerMin": 7.36
+      },
+      {
+        "startMs": 48914,
+        "endMs": 57067,
+        "cuts": 1,
+        "cutsPerMin": 7.36
+      }
+    ],
+    "pacingTrend": "decelerating"
+  },
+  "palette": [
+    {
+      "hex": "#1E2E5F",
+      "share": 0.226
+    },
+    {
+      "hex": "#494878",
+      "share": 0.197
+    },
+    {
+      "hex": "#E5CCAD",
+      "share": 0.183
+    },
+    {
+      "hex": "#67BCD0",
+      "share": 0.171
+    },
+    {
+      "hex": "#7C8992",
+      "share": 0.128
+    },
+    {
+      "hex": "#814A7B",
+      "share": 0.096
+    }
+  ],
+  "audio": {
+    "integratedLufs": -16.3,
+    "lraLu": 2.5,
+    "truePeakDbtp": -1.7,
+    "silences": [
+      {
+        "startMs": 0,
+        "endMs": 132
+      },
+      {
+        "startMs": 15872,
+        "endMs": 16161
+      },
+      {
+        "startMs": 28997,
+        "endMs": 29147
+      },
+      {
+        "startMs": 56637,
+        "endMs": 56800
+      },
+      {
+        "startMs": 56806,
+        "endMs": 57066
+      }
+    ],
+    "silenceParams": {
+      "noiseDb": -35.0,
+      "minSec": 0.12
+    },
+    "silencesBeforeCutsMs": [],
+    "onsetsMs": [
+      96,
+      192,
+      544,
+      864,
+      2688,
+      3040,
+      3776,
+      6144,
+      6336,
+      7232,
+      8448,
+      8672,
+      8864,
+      10208,
+      11296,
+      11424,
+      11712,
+      13184,
+      14496,
+      15488,
+      16672,
+      17088,
+      17824,
+      18720,
+      19584,
+      19776,
+      20032,
+      20256,
+      21856,
+      23008,
+      24992,
+      25408,
+      25632,
+      26144,
+      27488,
+      28000,
+      28256,
+      28832,
+      30208,
+      30400,
+      30752,
+      30976,
+      31520,
+      32031,
+      32607,
+      32832,
+      32992,
+      33600,
+      33952,
+      34400,
+      34816,
+      35808,
+      36384,
+      36768,
+      37280,
+      37504,
+      37728,
+      37984,
+      39392,
+      39520,
+      39872,
+      40160,
+      40448,
+      41344,
+      41504,
+      41664,
+      41856,
+      42240,
+      42944,
+      43168,
+      43328,
+      43776,
+      44224,
+      44576,
+      45632,
+      46176,
+      46528,
+      46912,
+      47200,
+      47680,
+      47936,
+      48224,
+      48384,
+      48800,
+      48960,
+      49376,
+      50016,
+      50240,
+      50912,
+      52128,
+      53376,
+      53888,
+      54656,
+      55456
+    ],
+    "beatsMs": [],
+    "bpm": 104.2
+  },
+  "text": {
+    "wordsPerSecond": 3.14,
+    "speechShare": 0.775
+  }
+}

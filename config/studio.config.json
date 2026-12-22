@@ -3,7 +3,7 @@
   "studio_name": "video-studio",
   "render_engine": "remotion",
   "engine_root": "video",
-  "default_project": "hue-history",
+  "default_project": "hue-3d",
   "default_fps": 30,
   "default_concurrency": 4,
   "font_fallbacks": {

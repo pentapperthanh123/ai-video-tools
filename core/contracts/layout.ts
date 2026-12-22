@@ -22,6 +22,12 @@ export type LayerType =
   | "caption"
   | "landmark";
 
+/**
+ * Built-in layer names are a closed list; packs add their own through LayerEnvelope.kind
+ * (core/contracts/extensions.ts) registered in ExtensionRegistry "layers". Use OpenLayerType where either is accepted.
+ */
+export type OpenLayerType = LayerType | (string & {});
+
 export interface LayoutSlot {
   readonly id: string;
   readonly rect: RelativeRect;

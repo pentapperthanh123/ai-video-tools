@@ -1,0 +1,170 @@
+{
+  "$id": "theme_tokens.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "palette": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "displayFont": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bodyFont": {
+          "type": "string",
+          "minLength": 1
+        },
+        "displayWeights": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bodyWeights": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subsets": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "displayFont",
+        "bodyFont",
+        "displayWeights",
+        "bodyWeights",
+        "subsets"
+      ]
+    },
+    "stroke": {
+      "type": "object",
+      "properties": {
+        "main": {
+          "type": "number",
+          "minimum": 0
+        },
+        "thin": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "main",
+        "thin"
+      ]
+    },
+    "shadow": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "hard",
+            "soft",
+            "none"
+          ]
+        },
+        "offsetX": {
+          "type": "number"
+        },
+        "offsetY": {
+          "type": "number"
+        },
+        "blur": {
+          "type": "number",
+          "minimum": 0
+        },
+        "color": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "offsetX",
+        "offsetY",
+        "blur",
+        "color"
+      ]
+    },
+    "radius": {
+      "type": "object",
+      "properties": {
+        "card": {
+          "type": "number",
+          "minimum": 0
+        },
+        "chip": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "card",
+        "chip"
+      ]
+    },
+    "texturePreset": {
+      "default": "none",
+      "type": "string"
+    },
+    "motionPreset": {
+      "type": "object",
+      "properties": {
+        "enterDamping": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "enterStiffness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cameraEaseSec": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "enterDamping",
+        "enterStiffness",
+        "cameraEaseSec"
+      ]
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    }
+  },
+  "required": [
+    "id",
+    "palette",
+    "typography",
+    "stroke",
+    "shadow",
+    "radius",
+    "motionPreset"
+  ]
+}

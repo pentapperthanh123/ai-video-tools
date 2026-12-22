@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "id": "shared-production",
+  "title": "Tri thức sản xuất dùng chung (mọi kênh)",
+  "kind": "shared",
+  "language": "vi",
+  "index": "INDEX.md",
+  "owners": [],
+  "tasks": [
+    "research",
+    "script",
+    "visual",
+    "audio",
+    "qa",
+    "3d"
+  ],
+  "skills": [],
+  "voice": {},
+  "files": [
+    "INDEX.md",
+    "reference-channels.md",
+    "open-media-licensing.md",
+    "hook-conventions.md"
+  ],
+  "externalRefs": [
+    {
+      "path": "references/channels/dao-quanh-da-nang.md",
+      "role": "Hồ sơ kênh tham khảo (khung trống, chờ transcript thật)"
+    },
+    {
+      "path": "references/channels/hoangkubi1.md",
+      "role": "Hồ sơ kênh tham khảo (khung trống, chờ transcript thật)"
+    },
+    {
+      "path": "config/qa_profiles.json",
+      "role": "Đích LUFS/TP, safe zone, thời lượng theo nền tảng"
+    }
+  ],
+  "provenance": [],
+  "aliases": []
+}

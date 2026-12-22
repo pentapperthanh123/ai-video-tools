@@ -1,0 +1,5 @@
+{
+  "schema_version": "1.0",
+  "_doc": "Thực thể có cấu trúc (place / dish / term / person). Mỗi bản ghi cần 'source' trỏ tới glossary hoặc tài liệu người dùng cung cấp.",
+  "entities": []
+}

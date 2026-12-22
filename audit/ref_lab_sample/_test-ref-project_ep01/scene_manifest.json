@@ -1,0 +1,347 @@
+{
+  "ep": "ep01",
+  "name": "ep01",
+  "title": "[CẦN ĐẶT TIÊU ĐỀ] ep01",
+  "profileId": "long_vertical",
+  "fps": 30.0,
+  "durationInFrames": 1712,
+  "timeline": [
+    {
+      "id": "ep01-s01",
+      "from": 0,
+      "dur": 45
+    },
+    {
+      "id": "ep01-s02",
+      "from": 45,
+      "dur": 72
+    },
+    {
+      "id": "ep01-s03",
+      "from": 117,
+      "dur": 58
+    },
+    {
+      "id": "ep01-s04",
+      "from": 175,
+      "dur": 78
+    },
+    {
+      "id": "ep01-s05",
+      "from": 253,
+      "dur": 135
+    },
+    {
+      "id": "ep01-s06",
+      "from": 388,
+      "dur": 118
+    },
+    {
+      "id": "ep01-s07",
+      "from": 506,
+      "dur": 132
+    },
+    {
+      "id": "ep01-s08",
+      "from": 638,
+      "dur": 75
+    },
+    {
+      "id": "ep01-s09",
+      "from": 713,
+      "dur": 42
+    },
+    {
+      "id": "ep01-s10",
+      "from": 755,
+      "dur": 139
+    },
+    {
+      "id": "ep01-s11",
+      "from": 894,
+      "dur": 181
+    },
+    {
+      "id": "ep01-s12",
+      "from": 1075,
+      "dur": 102
+    },
+    {
+      "id": "ep01-s13",
+      "from": 1177,
+      "dur": 194
+    },
+    {
+      "id": "ep01-s14",
+      "from": 1371,
+      "dur": 251
+    },
+    {
+      "id": "ep01-s15",
+      "from": 1622,
+      "dur": 90
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep01-s01",
+      "label": "[CẦN ĐẶT TÊN] wide-establish",
+      "purpose": "hook",
+      "spaceType": "wide-establish",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 1.5,
+      "_slot": {
+        "startMs": 0,
+        "endMs": 1500,
+        "camera": "static",
+        "text": "title",
+        "visual_verb": "set scene",
+        "asset": null
+      }
+    },
+    {
+      "id": "ep01-s02",
+      "label": "[CẦN ĐẶT TÊN] host-point",
+      "purpose": "hook",
+      "spaceType": "host-point",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 2.4,
+      "_slot": {
+        "startMs": 1500,
+        "endMs": 3900,
+        "camera": "push-in",
+        "text": "title",
+        "visual_verb": "point + ask",
+        "asset": null
+      }
+    },
+    {
+      "id": "ep01-s03",
+      "label": "[CẦN ĐẶT TÊN] wide-establish",
+      "purpose": "hook",
+      "spaceType": "wide-establish",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 1.933,
+      "_slot": {
+        "startMs": 3900,
+        "endMs": 5833,
+        "camera": "pan",
+        "text": "number",
+        "visual_verb": "count",
+        "asset": null
+      }
+    },
+    {
+      "id": "ep01-s04",
+      "label": "[CẦN ĐẶT TÊN] host-point",
+      "purpose": "setup",
+      "spaceType": "host-point",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 2.6,
+      "_slot": {
+        "startMs": 5833,
+        "endMs": 8433,
+        "camera": "static",
+        "text": "label",
+        "visual_verb": null,
+        "asset": null
+      }
+    },
+    {
+      "id": "ep01-s05",
+      "label": "[CẦN ĐẶT TÊN] diagram-overlay",
+      "purpose": "setup",
+      "spaceType": "diagram-overlay",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 4.5,
+      "_slot": {
+        "startMs": 8433,
+        "endMs": 12933,
+        "camera": "orbit",
+        "text": "label",
+        "visual_verb": null,
+        "asset": null
+      }
+    },
+    {
+      "id": "ep01-s06",
+      "label": "[CẦN ĐẶT TÊN] structure-closeup",
+      "purpose": "reveal",
+      "spaceType": "structure-closeup",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 3.934,
+      "_slot": {
+        "startMs": 12933,
+        "endMs": 16867,
+        "camera": "orbit",
+        "text": "none",
+        "visual_verb": null,
+        "asset": null
+      }
+    },
+    {
+      "id": "ep01-s07",
+      "label": "[CẦN ĐẶT TÊN] structure-closeup",
+      "purpose": "reveal",
+      "spaceType": "structure-closeup",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 4.4,
+      "_slot": {
+        "startMs": 16867,
+        "endMs": 21267,
+        "camera": "tilt",
+        "text": "label",
+        "visual_verb": null,
+        "asset": null
+      }
+    },
+    {
+      "id": "ep01-s08",
+      "label": "[CẦN ĐẶT TÊN] wide-establish",
+      "purpose": "reveal",
+      "spaceType": "wide-establish",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 2.5,
+      "_slot": {
+        "startMs": 21267,
+        "endMs": 23767,
+        "camera": "pull-out",
+        "text": "label",
+        "visual_verb": null,
+        "asset": null
+      }
+    },
+    {
+      "id": "ep01-s09",
+      "label": "[CẦN ĐẶT TÊN] text-card-over-wide",
+      "purpose": "reveal",
+      "spaceType": "text-card-over-wide",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 1.4,
+      "_slot": {
+        "startMs": 23767,
+        "endMs": 25167,
+        "camera": "static",
+        "text": "number",
+        "visual_verb": "multiply",
+        "asset": null
+      }
+    },
+    {
+      "id": "ep01-s10",
+      "label": "[CẦN ĐẶT TÊN] host-reaction",
+      "purpose": "proof",
+      "spaceType": "host-reaction",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 4.633,
+      "_slot": {
+        "startMs": 25167,
+        "endMs": 29800,
+        "camera": "static",
+        "text": "label",
+        "visual_verb": null,
+        "asset": null
+      }
+    },
+    {
+      "id": "ep01-s11",
+      "label": "[CẦN ĐẶT TÊN] quote-card-over-wide",
+      "purpose": "proof",
+      "spaceType": "quote-card-over-wide",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 6.033,
+      "_slot": {
+        "startMs": 29800,
+        "endMs": 35833,
+        "camera": "static",
+        "text": "quote-card",
+        "visual_verb": "cite",
+        "asset": null
+      }
+    },
+    {
+      "id": "ep01-s12",
+      "label": "[CẦN ĐẶT TÊN] quote-card-over-wide",
+      "purpose": "turn",
+      "spaceType": "quote-card-over-wide",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 3.4,
+      "_slot": {
+        "startMs": 35833,
+        "endMs": 39233,
+        "camera": "static",
+        "text": "quote-card",
+        "visual_verb": null,
+        "asset": null
+      }
+    },
+    {
+      "id": "ep01-s13",
+      "label": "[CẦN ĐẶT TÊN] texture-closeup",
+      "purpose": "turn",
+      "spaceType": "texture-closeup",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 6.467,
+      "_slot": {
+        "startMs": 39233,
+        "endMs": 45700,
+        "camera": "push-in",
+        "text": "label",
+        "visual_verb": null,
+        "asset": null
+      }
+    },
+    {
+      "id": "ep01-s14",
+      "label": "[CẦN ĐẶT TÊN] color-cycle-montage",
+      "purpose": "outro",
+      "spaceType": "color-cycle-montage",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 8.367,
+      "_slot": {
+        "startMs": 45700,
+        "endMs": 54067,
+        "camera": "orbit",
+        "text": "title",
+        "visual_verb": "tease",
+        "asset": null
+      }
+    },
+    {
+      "id": "ep01-s15",
+      "label": "[CẦN ĐẶT TÊN] end-card",
+      "purpose": "outro",
+      "spaceType": "end-card",
+      "eraMode": "neutral",
+      "props": [],
+      "durationSec": 3.0,
+      "_slot": {
+        "startMs": 54067,
+        "endMs": 57067,
+        "camera": "static",
+        "text": "list",
+        "visual_verb": null,
+        "asset": null
+      }
+    }
+  ],
+  "_ref": {
+    "refId": "_test-ref-ep01",
+    "refBlueprintSha256": "fb98a2f1a371b1c86502651e5680611765dbf199981204a4723537b75af24280",
+    "note": "Khung sinh từ promote_ref; asset/VO để trống, viết mới."
+  }
+}

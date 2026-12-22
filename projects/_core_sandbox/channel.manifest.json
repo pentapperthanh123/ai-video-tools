@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "channelId": "_core_sandbox",
+  "title": "Sandbox kiểm thử lõi (studio-render)",
+  "status": "draft",
+  "category": "explainer-data",
+  "extendsBlueprint": "generic-explainer",
+  "defaultProfile": "youtube_16x9",
+  "contentRoot": "content/_core_sandbox",
+  "projectRoot": "projects/_core_sandbox",
+  "clonedFrom": null,
+  "archivedFrom": null,
+  "parts": {
+    "coreSkills": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer"
+    },
+    "categorySkills": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer"
+    },
+    "visualTheme": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer"
+    },
+    "packs": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer"
+    },
+    "voice": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer"
+    },
+    "audioPalette": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer"
+    },
+    "qaRules": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer"
+    },
+    "knowledge": [
+      {
+        "id": "shared-production",
+        "access": "ro",
+        "mode": "link",
+        "path": "knowledge/shared-production"
+      }
+    ]
+  }
+}

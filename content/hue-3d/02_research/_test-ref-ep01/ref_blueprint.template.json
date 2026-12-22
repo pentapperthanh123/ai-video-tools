@@ -1,0 +1,480 @@
+{
+  "schemaVersion": "1.0",
+  "refId": "_test-ref-ep01",
+  "status": "template",
+  "analyzer": {
+    "tool": "core/analyzer/deconstruct_ref.py",
+    "runOn": "2026-12-22",
+    "sceneDetect": "ffmpeg-scdet(threshold=10.0)",
+    "motion": "numpy-framediff",
+    "onsets": "numpy-energy-flux (librosa chưa cài: không có beat grid)",
+    "transcript": "sidecar-subs",
+    "optional": {
+      "scenedetect": false,
+      "cv2": false,
+      "librosa": false,
+      "faster_whisper": false,
+      "yt_dlp": true
+    }
+  },
+  "source": {
+    "kind": "file",
+    "label": "local-file.mp4",
+    "sha256": "13a84057c1ffdc69e6102832d01cc84a7a45c5a05d4da6be76b58d0debdc2ece",
+    "rawPath": "content/hue-3d/02_research/_test-ref-ep01/raw/source.mp4",
+    "usage": "own",
+    "channel": "hue-3d"
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "fps": 30.0,
+    "durationMs": 57067,
+    "profileGuess": "long_vertical"
+  },
+  "timeline": {
+    "shots": [
+      {
+        "index": 1,
+        "startMs": 0,
+        "endMs": 1500,
+        "durMs": 1500
+      },
+      {
+        "index": 2,
+        "startMs": 1500,
+        "endMs": 3900,
+        "durMs": 2400
+      },
+      {
+        "index": 3,
+        "startMs": 3900,
+        "endMs": 5833,
+        "durMs": 1933
+      },
+      {
+        "index": 4,
+        "startMs": 5833,
+        "endMs": 8433,
+        "durMs": 2600
+      },
+      {
+        "index": 5,
+        "startMs": 8433,
+        "endMs": 12933,
+        "durMs": 4500
+      },
+      {
+        "index": 6,
+        "startMs": 12933,
+        "endMs": 16867,
+        "durMs": 3934
+      },
+      {
+        "index": 7,
+        "startMs": 16867,
+        "endMs": 21267,
+        "durMs": 4400
+      },
+      {
+        "index": 8,
+        "startMs": 21267,
+        "endMs": 23767,
+        "durMs": 2500
+      },
+      {
+        "index": 9,
+        "startMs": 23767,
+        "endMs": 25167,
+        "durMs": 1400
+      },
+      {
+        "index": 10,
+        "startMs": 25167,
+        "endMs": 29800,
+        "durMs": 4633
+      },
+      {
+        "index": 11,
+        "startMs": 29800,
+        "endMs": 35833,
+        "durMs": 6033
+      },
+      {
+        "index": 12,
+        "startMs": 35833,
+        "endMs": 39233,
+        "durMs": 3400
+      },
+      {
+        "index": 13,
+        "startMs": 39233,
+        "endMs": 45700,
+        "durMs": 6467
+      },
+      {
+        "index": 14,
+        "startMs": 45700,
+        "endMs": 54067,
+        "durMs": 8367
+      },
+      {
+        "index": 15,
+        "startMs": 54067,
+        "endMs": 57067,
+        "durMs": 3000
+      }
+    ],
+    "cutsPerMin": 14.72,
+    "medianShotMs": 3400,
+    "hookWindowCuts": 1,
+    "pacingTrend": "decelerating"
+  },
+  "audio": {
+    "integratedLufs": -16.3,
+    "truePeakDbtp": -1.7,
+    "lraLu": 2.5,
+    "silencesBeforeCutsMs": [],
+    "onsetsMs": [
+      96,
+      192,
+      544,
+      864,
+      2688,
+      3040,
+      3776,
+      6144,
+      6336,
+      7232,
+      8448,
+      8672,
+      8864,
+      10208,
+      11296,
+      11424,
+      11712,
+      13184,
+      14496,
+      15488,
+      16672,
+      17088,
+      17824,
+      18720,
+      19584,
+      19776,
+      20032,
+      20256,
+      21856,
+      23008,
+      24992,
+      25408,
+      25632,
+      26144,
+      27488,
+      28000,
+      28256,
+      28832,
+      30208,
+      30400,
+      30752,
+      30976,
+      31520,
+      32031,
+      32607,
+      32832,
+      32992,
+      33600,
+      33952,
+      34400,
+      34816,
+      35808,
+      36384,
+      36768,
+      37280,
+      37504,
+      37728,
+      37984,
+      39392,
+      39520,
+      39872,
+      40160,
+      40448,
+      41344,
+      41504,
+      41664,
+      41856,
+      42240,
+      42944,
+      43168,
+      43328,
+      43776,
+      44224,
+      44576,
+      45632,
+      46176,
+      46528,
+      46912,
+      47200,
+      47680,
+      47936,
+      48224,
+      48384,
+      48800,
+      48960,
+      49376,
+      50016,
+      50240,
+      50912,
+      52128,
+      53376,
+      53888,
+      54656,
+      55456
+    ],
+    "beatsMs": [],
+    "bpm": 104.2
+  },
+  "hook_pattern": null,
+  "beat_roles": [],
+  "shot_archetypes": [
+    {
+      "shotIndex": 1,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.0301,
+      "palette": [
+        "#142F76",
+        "#EBB78A",
+        "#3C4776"
+      ]
+    },
+    {
+      "shotIndex": 2,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.0928,
+      "palette": [
+        "#1D254F",
+        "#5E4C7C",
+        "#958F82"
+      ]
+    },
+    {
+      "shotIndex": 3,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.078,
+      "palette": [
+        "#31416B",
+        "#162654",
+        "#1E2D5A"
+      ]
+    },
+    {
+      "shotIndex": 4,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.0745,
+      "palette": [
+        "#61ACD2",
+        "#5A8FB6",
+        "#365477"
+      ]
+    },
+    {
+      "shotIndex": 5,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.0391,
+      "palette": [
+        "#2CBBCE",
+        "#4E6F7A",
+        "#A7C4CF"
+      ]
+    },
+    {
+      "shotIndex": 6,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.0635,
+      "palette": [
+        "#43A5D2",
+        "#AABED0",
+        "#812944"
+      ]
+    },
+    {
+      "shotIndex": 7,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.0984,
+      "palette": [
+        "#5EA6DC",
+        "#B9A147",
+        "#595B5E"
+      ]
+    },
+    {
+      "shotIndex": 8,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.0518,
+      "palette": [
+        "#32BCCD",
+        "#60505C",
+        "#B1C5CE"
+      ]
+    },
+    {
+      "shotIndex": 9,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.0246,
+      "palette": [
+        "#4DC4C6",
+        "#BDCED9",
+        "#657C87"
+      ]
+    },
+    {
+      "shotIndex": 10,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.0922,
+      "palette": [
+        "#71778B",
+        "#3F3F53",
+        "#76ADC5"
+      ]
+    },
+    {
+      "shotIndex": 11,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.0306,
+      "palette": [
+        "#644A6E",
+        "#1A2E75",
+        "#EEB48E"
+      ]
+    },
+    {
+      "shotIndex": 12,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.0214,
+      "palette": [
+        "#DEA46A",
+        "#F9CC93",
+        "#48649E"
+      ]
+    },
+    {
+      "shotIndex": 13,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.0211,
+      "palette": [
+        "#585A95",
+        "#4D4F89",
+        "#1F295E"
+      ]
+    },
+    {
+      "shotIndex": 14,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.0463,
+      "palette": [
+        "#111F50",
+        "#7F5FA2",
+        "#5D4388"
+      ]
+    },
+    {
+      "shotIndex": 15,
+      "archetype": null,
+      "camera": "unknown",
+      "visual_verb": null,
+      "text": "none",
+      "motion": 0.0119,
+      "palette": [
+        "#2D3B6C",
+        "#202D5B",
+        "#182A5A"
+      ]
+    }
+  ],
+  "layout_zones": {
+    "title": null,
+    "caption": null,
+    "subject": null,
+    "safeZoneProfile": "long_vertical"
+  },
+  "text_density": {
+    "wordsPerSecond": 3.14,
+    "onScreenTextShare": null,
+    "notes": ""
+  },
+  "audio_dynamics": {
+    "voDucking": null,
+    "microSilencesBeforeCuts": 0,
+    "musicDropMs": [],
+    "sfxPerMin": null,
+    "notes": ""
+  },
+  "suggested_packs": [],
+  "suggested_theme_tokens": {
+    "palette": [
+      "#1E2E5F",
+      "#494878",
+      "#E5CCAD",
+      "#67BCD0",
+      "#7C8992",
+      "#814A7B"
+    ],
+    "notes": "Bảng màu đo được — chỉ làm gợi ý token, không sao chép nhận diện thương hiệu nguồn."
+  },
+  "suggested_blueprint": null,
+  "derived_rules": [],
+  "retention": {
+    "strong": [],
+    "weak": []
+  },
+  "cleanRoom": {
+    "forbiddenTerms": [],
+    "verbatimRemoved": false,
+    "properNounsRemoved": false,
+    "noSourceMedia": false,
+    "reviewedBy": null
+  }
+}

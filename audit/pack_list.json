@@ -1,8 +1,6 @@
 {
   "projects": [
-    "_smoke_test",
-    "hue-3d",
-    "hue-history"
+    "hue-3d"
   ],
   "packs": [
     {
@@ -32,13 +30,7 @@
     }
   ],
   "project_packs": {
-    "_smoke_test": [
-      "comic-explainer"
-    ],
-    "hue-3d": [],
-    "hue-history": [
-      "comic-explainer"
-    ]
+    "hue-3d": []
   },
   "missing": [],
   "stub_used": []

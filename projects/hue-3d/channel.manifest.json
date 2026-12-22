@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "channelId": "hue-3d",
+  "title": "Huế Của Tui 3D — Chuyện trên đôi bờ Hương Giang (bản hoạt hình 3D)",
+  "status": "active",
+  "category": "hue-cua-tui",
+  "extendsBlueprint": "3d-showcase",
+  "defaultProfile": "tiktok_9x16",
+  "contentRoot": "content/hue-3d",
+  "projectRoot": "projects/hue-3d",
+  "clonedFrom": null,
+  "archivedFrom": null,
+  "parts": {
+    "coreSkills": {
+      "mode": "link",
+      "source": "blueprint:3d-showcase"
+    },
+    "categorySkills": {
+      "mode": "link",
+      "source": "blueprint:3d-showcase"
+    },
+    "visualTheme": {
+      "mode": "link",
+      "source": "blueprint:3d-showcase"
+    },
+    "packs": {
+      "mode": "extend",
+      "source": "blueprint:3d-showcase",
+      "override": "channel/overrides/packs.json"
+    },
+    "voice": {
+      "mode": "link",
+      "source": "blueprint:3d-showcase"
+    },
+    "audioPalette": {
+      "mode": "link",
+      "source": "blueprint:3d-showcase"
+    },
+    "qaRules": {
+      "mode": "link",
+      "source": "blueprint:3d-showcase"
+    },
+    "knowledge": [
+      {
+        "id": "vn-hue-heritage",
+        "access": "rw",
+        "mode": "link",
+        "path": "knowledge/vn-hue-heritage"
+      },
+      {
+        "id": "shared-production",
+        "access": "ro",
+        "mode": "link",
+        "path": "knowledge/shared-production"
+      }
+    ]
+  }
+}

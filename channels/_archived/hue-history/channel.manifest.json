@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "channelId": "hue-history",
+  "title": "Huế Của Tui — Chuyện trên đôi bờ Hương Giang (2D comic)",
+  "status": "archived",
+  "category": "hue-cua-tui",
+  "extendsBlueprint": "heritage-reup",
+  "defaultProfile": "tiktok_9x16",
+  "contentRoot": "content",
+  "projectRoot": null,
+  "clonedFrom": null,
+  "archivedFrom": "git:79ef9ba:projects/hue-history",
+  "parts": {
+    "coreSkills": {
+      "mode": "link",
+      "source": "blueprint:heritage-reup"
+    },
+    "categorySkills": {
+      "mode": "link",
+      "source": "blueprint:heritage-reup"
+    },
+    "visualTheme": {
+      "mode": "link",
+      "source": "blueprint:heritage-reup"
+    },
+    "packs": {
+      "mode": "link",
+      "source": "blueprint:heritage-reup"
+    },
+    "voice": {
+      "mode": "link",
+      "source": "blueprint:heritage-reup"
+    },
+    "audioPalette": {
+      "mode": "link",
+      "source": "blueprint:heritage-reup"
+    },
+    "qaRules": {
+      "mode": "link",
+      "source": "blueprint:heritage-reup"
+    },
+    "knowledge": [
+      {
+        "id": "vn-hue-heritage",
+        "access": "ro",
+        "mode": "link",
+        "path": "knowledge/vn-hue-heritage"
+      },
+      {
+        "id": "shared-production",
+        "access": "ro",
+        "mode": "link",
+        "path": "knowledge/shared-production"
+      }
+    ]
+  }
+}

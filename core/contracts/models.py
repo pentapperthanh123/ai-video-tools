@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Literal, Union
-from pydantic import BaseModel, Field
+from typing import Any, Literal, Union
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class RelativeRect(BaseModel):
@@ -92,9 +92,11 @@ class AudioCueModel(BaseModel):
     bgm_drop_before_ms: int | None = None
     bgm_drop_db: float | None = None
     group: str | None = None
+    extensions: dict[str, Any] | None = Field(default=None, description="Extension seam: provider/pack data, ignored by the mixer")
 
 
 class AudioCueSheetModel(BaseModel):
+    schemaVersion: str | None = None
     episode: str
     title: str
     total_duration_s: Union[float, Literal["auto"]]
@@ -104,6 +106,7 @@ class AudioCueSheetModel(BaseModel):
     bus3_ui_sfx: list[AudioCueModel] = Field(default_factory=list)
     bus4_ambience: list[dict] = Field(default_factory=list)
     bus5_bgm: list[dict] = Field(default_factory=list)
+    extensions: dict[str, Any] | None = None
 
 
 
@@ -132,6 +135,10 @@ class EpisodeOverride(BaseModel):
 
     cue_sheet: str | None = Field(default=None, description="cue sheet filename in the episode folder")
     qa_profile: str | None = Field(default=None, description="QA profile id/alias used for audio/video QA")
+    tts_voice: str | None = Field(default=None, description="Optional TTS voice override for this episode")
+    show_subtitles: bool | None = Field(default=None, description="Optional subtitle toggle override for this episode")
+    audio_enabled: bool | None = Field(default=None, description="Optional audio track toggle override for this episode")
+    subtitle: dict | None = Field(default=None, description="Optional subtitle style override for this episode")
     note: str | None = None
 
 
@@ -144,6 +151,10 @@ class ProjectConfig(BaseModel):
     series_title: str | None = None
     channel_title: str | None = None
     language: str = "vi"
+    category: str | None = Field(default=None, description="Category id from config/categories.json")
+    video_type: str | None = Field(default=None, description="Video generator archetype (e.g. comic-2d, cartoon-3d, data-charts)")
+    status: Literal["active", "draft", "archived", "template"] = "active"
+    tags: list[str] = Field(default_factory=list)
     theme: str
     packs: list[str]
     default_profile: str
@@ -158,6 +169,32 @@ class ProjectConfig(BaseModel):
     # episode data folder name -> exceptions (cue sheet name, QA profile)
     episode_overrides: dict[str, EpisodeOverride] = Field(default_factory=dict)
     paths: ProjectPathsSpec = Field(default_factory=ProjectPathsSpec)
+    # Extension seams (optional, ignored by the current pipeline): capabilities the project needs, namespaced data.
+    requires: list[str] = Field(default_factory=list)
+    extensions: dict[str, Any] = Field(default_factory=dict)
+
+
+class VideoCategorySpec(BaseModel):
+    """One category entry in config/categories.json (supports recursive tree via parent_id)."""
+
+    id: str = Field(pattern=r"^[a-z0-9_-]+$")
+    parent_id: str | None = Field(default=None, pattern=r"^[a-z0-9_-]+$")
+    label: str
+    description: str = ""
+    color: str = "#64748b"
+    icon: str = "folder"
+    default_profile: str = "tiktok_9x16"
+    default_theme: str = "editorial-light"
+    default_packs: list[str] = Field(default_factory=list)
+    default_tts_voice: str | None = None
+    default_subtitle: dict | None = None
+    order: int = 0
+    blueprintPath: str | None = Field(default=None, pattern=r"^blueprints/[a-z0-9_-]+$", description="Default blueprint for channels of this category")
+
+
+class CategoriesFile(BaseModel):
+    schema_version: str = "1.0"
+    categories: list[VideoCategorySpec] = Field(default_factory=list)
 
 
 class QaRuleSet(BaseModel):
@@ -196,3 +233,97 @@ class QaProfilesFile(BaseModel):
     default_profile: str
     aliases: dict[str, str]
     profiles: dict[str, PlatformProfileSpec]
+
+
+# --- Channel layer (blueprints/ + knowledge/ + channel manifest). Generic: no channel or region names here.
+
+PartMode = Literal["link", "extend", "fork"]
+CHANNEL_PART_NAMES = ("coreSkills", "categorySkills", "visualTheme", "packs", "voice", "audioPalette", "qaRules")
+_SLUG = r"^[a-z0-9_-]+$"
+
+
+class ChannelPartSpec(BaseModel):
+    """One clonable part of a channel: where its payload comes from and how it is bound."""
+
+    model_config = ConfigDict(extra="forbid")
+    mode: PartMode = "link"
+    source: str = Field(pattern=r"^(blueprint|channel):[a-z0-9_-]+$", description="blueprint:<id> or channel:<id>")
+    override: str | None = Field(default=None, description="extend: override JSON, relative to the channel root")
+    fork: str | None = Field(default=None, description="fork: forked payload JSON, relative to the channel root")
+    note: str | None = None
+
+
+class KnowledgeMount(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: str = Field(pattern=_SLUG)
+    access: Literal["ro", "rw"] = "ro"
+    mode: Literal["link", "fork"] = "link"
+    path: str = Field(description="knowledge/<id> (shared) or projects/<this-channel>/knowledge/<id> (private)")
+
+
+class ChannelParts(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    coreSkills: ChannelPartSpec
+    categorySkills: ChannelPartSpec
+    visualTheme: ChannelPartSpec
+    packs: ChannelPartSpec
+    voice: ChannelPartSpec
+    audioPalette: ChannelPartSpec
+    qaRules: ChannelPartSpec
+    knowledge: list[KnowledgeMount] = Field(default_factory=list)
+
+
+class ChannelManifest(BaseModel):
+    """projects/<id>/channel.manifest.json (or channels/_archived/<id>/channel.manifest.json)."""
+
+    model_config = ConfigDict(extra="forbid")
+    schemaVersion: str = "1.0"
+    channelId: str = Field(pattern=_SLUG)
+    title: str | None = None
+    status: Literal["active", "draft", "archived", "template"] = "active"
+    category: str = Field(pattern=_SLUG)
+    extendsBlueprint: str = Field(pattern=_SLUG)
+    defaultProfile: str
+    contentRoot: str
+    projectRoot: str | None = Field(default=None, description="projects/<id>; null for archived channels")
+    clonedFrom: str | None = None
+    archivedFrom: str | None = None
+    parts: ChannelParts
+
+
+class LockedFile(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    path: str
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
+class OriginLockPart(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    mode: PartMode
+    source: str
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$", description="canonical JSON hash of the source payload at last sync")
+    files: dict[str, str] = Field(default_factory=dict, description="referenced file -> sha256")
+    override: LockedFile | None = None
+    fork: LockedFile | None = None
+
+
+class OriginLockKnowledge(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    access: Literal["ro", "rw"]
+    mode: Literal["link", "fork"]
+    path: str
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$", description="tree hash of every file in the mount")
+    fileCount: int = Field(ge=0)
+    files: dict[str, str] = Field(default_factory=dict, description="file (relative to mount) -> sha256")
+
+
+class OriginLock(BaseModel):
+    """projects/<id>/origin.lock.json — provenance of clone/link parts. Independent of skills-lock.json."""
+
+    model_config = ConfigDict(extra="forbid")
+    lockVersion: Literal[1] = 1
+    channelId: str = Field(pattern=_SLUG)
+    note: str | None = None
+    parts: dict[str, OriginLockPart] = Field(default_factory=dict)
+    knowledge: dict[str, OriginLockKnowledge] = Field(default_factory=dict)
+    generated: dict[str, str] = Field(default_factory=dict, description="generated file -> sha256 (hand edits are detected)")

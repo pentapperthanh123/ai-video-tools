@@ -1,0 +1,27 @@
+{
+  "$id": "story_beat.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "beatRole": {
+      "type": "string"
+    },
+    "tension": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "visualAction": {
+      "type": "string"
+    },
+    "standalone": {
+      "type": "boolean"
+    },
+    "chapterTitle": {
+      "type": "string"
+    },
+    "extractableHook": {
+      "type": "boolean"
+    }
+  }
+}

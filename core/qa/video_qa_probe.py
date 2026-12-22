@@ -403,6 +403,8 @@ def main() -> int:
     samples = collect_sample_timestamps(duration, profile.get("sampling", {}), args.beats, args.cues)
     extracted: list[tuple[float, Path, str]] = []
     uniform_frames: list[dict[str, Any]] = []
+    for stale in frames_dir.glob("f_*.jpg"):  # frames of a previous probe would mix two cuts in one folder
+        stale.unlink()
     for idx, (ts, tag) in enumerate(samples):
         out_frame = frames_dir / f"f_{idx:02d}_{ts:05.2f}s.jpg"
         run_cmd([ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{ts:.3f}", "-i", str(video_path), "-frames:v", "1", "-q:v", "2", str(out_frame)])

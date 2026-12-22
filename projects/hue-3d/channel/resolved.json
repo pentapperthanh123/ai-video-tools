@@ -1,0 +1,190 @@
+{
+  "channelId": "hue-3d",
+  "title": "Huế Của Tui 3D — Chuyện trên đôi bờ Hương Giang (bản hoạt hình 3D)",
+  "status": "active",
+  "category": "hue-cua-tui",
+  "blueprint": "3d-showcase",
+  "defaultProfile": "tiktok_9x16",
+  "contentRoot": "content/hue-3d",
+  "projectRoot": "projects/hue-3d",
+  "channelRoot": "projects/hue-3d",
+  "clonedFrom": null,
+  "modes": {
+    "coreSkills": "link",
+    "categorySkills": "link",
+    "visualTheme": "link",
+    "packs": "extend",
+    "voice": "link",
+    "audioPalette": "link",
+    "qaRules": "link"
+  },
+  "sources": {
+    "coreSkills": "blueprint:3d-showcase",
+    "categorySkills": "blueprint:3d-showcase",
+    "visualTheme": "blueprint:3d-showcase",
+    "packs": "blueprint:3d-showcase",
+    "voice": "blueprint:3d-showcase",
+    "audioPalette": "blueprint:3d-showcase",
+    "qaRules": "blueprint:3d-showcase"
+  },
+  "parts": {
+    "coreSkills": {
+      "skills": [
+        "video-core-qa",
+        "video-audio-5layer",
+        "video-reference-deconstructor"
+      ]
+    },
+    "categorySkills": {
+      "skills": [
+        "cartoon-3d-short",
+        "remotion-best-practices",
+        "remotion-markup",
+        "remotion-captions",
+        "remotion-render",
+        "threejs-fundamentals",
+        "threejs-react-three-fiber",
+        "threejs-geometry",
+        "threejs-materials",
+        "threejs-lighting",
+        "threejs-animation",
+        "threejs-shaders",
+        "threejs-textures",
+        "threejs-loaders",
+        "threejs-asset-pipeline",
+        "threejs-postprocessing",
+        "threejs-interaction",
+        "threejs-performance",
+        "humanizer-vi",
+        "style-guide-vi",
+        "grammar-checker-vi",
+        "translationese-cleaner-vi"
+      ],
+      "frameworks": [
+        "blueprints/3d-showcase/skills/3d-scene.framework.md"
+      ]
+    },
+    "visualTheme": {
+      "theme": "neo-brutalist-paper",
+      "tokens": {}
+    },
+    "packs": {
+      "packs": []
+    },
+    "voice": {
+      "skills": [
+        "humanizer-vi"
+      ],
+      "framework": "blueprints/heritage-reup/skills/voice-localizer.framework.md",
+      "level": 2,
+      "pronouns": "mình – mọi người",
+      "ttsVoice": "vi-VN-HoaiMyNeural",
+      "dialectSource": "knowledge"
+    },
+    "audioPalette": {
+      "skills": [
+        "video-audio-5layer"
+      ],
+      "buses": [
+        "VO",
+        "Hero SFX",
+        "UI Foley",
+        "Ambience",
+        "BGM"
+      ],
+      "loudnessProfile": "tiktok_9x16",
+      "profilesFile": "config/qa_profiles.json",
+      "paletteDoc": null
+    },
+    "qaRules": {
+      "profile": "tiktok_9x16",
+      "rulesFile": "projects/hue-3d/data/qa_rules.json",
+      "factsLock": "projects/hue-3d/data/facts_lock.json",
+      "gates": [
+        "boundaries",
+        "versions",
+        "schemas",
+        "fonts",
+        "video",
+        "audio",
+        "facts"
+      ]
+    }
+  },
+  "knowledge": [
+    {
+      "id": "vn-hue-heritage",
+      "access": "rw",
+      "mode": "link",
+      "path": "knowledge/vn-hue-heritage",
+      "kind": "domain",
+      "index": "knowledge/vn-hue-heritage/INDEX.md",
+      "tasks": [
+        "research",
+        "script",
+        "visual",
+        "qa"
+      ],
+      "skills": [
+        "hue-reup-adapter",
+        "hue-voice-localizer",
+        "genre-comic-hue"
+      ],
+      "voice": {
+        "levels": ".agents/skills/hue-voice-localizer/references/voice-levels.md",
+        "lexicon": ".agents/skills/hue-voice-localizer/references/hue-lexicon.md",
+        "contentPillars": ".agents/skills/hue-reup-adapter/references/hue-context-guide.md"
+      },
+      "broken": false
+    },
+    {
+      "id": "shared-production",
+      "access": "ro",
+      "mode": "link",
+      "path": "knowledge/shared-production",
+      "kind": "shared",
+      "index": "knowledge/shared-production/INDEX.md",
+      "tasks": [
+        "research",
+        "script",
+        "visual",
+        "audio",
+        "qa",
+        "3d"
+      ],
+      "skills": [],
+      "voice": {},
+      "broken": false
+    }
+  ],
+  "skills": [
+    "cartoon-3d-short",
+    "genre-comic-hue",
+    "grammar-checker-vi",
+    "hue-reup-adapter",
+    "hue-voice-localizer",
+    "humanizer-vi",
+    "remotion-best-practices",
+    "remotion-captions",
+    "remotion-markup",
+    "remotion-render",
+    "style-guide-vi",
+    "threejs-animation",
+    "threejs-asset-pipeline",
+    "threejs-fundamentals",
+    "threejs-geometry",
+    "threejs-interaction",
+    "threejs-lighting",
+    "threejs-loaders",
+    "threejs-materials",
+    "threejs-performance",
+    "threejs-postprocessing",
+    "threejs-react-three-fiber",
+    "threejs-shaders",
+    "threejs-textures",
+    "translationese-cleaner-vi",
+    "video-audio-5layer",
+    "video-core-qa",
+    "video-reference-deconstructor"
+  ]
+}

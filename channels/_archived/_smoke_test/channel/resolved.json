@@ -1,0 +1,135 @@
+{
+  "channelId": "_smoke_test",
+  "title": "Smoke test — studio core (16:9)",
+  "status": "archived",
+  "category": "internal-qa",
+  "blueprint": "generic-explainer",
+  "defaultProfile": "youtube_16x9",
+  "contentRoot": "content/_smoke_test",
+  "projectRoot": null,
+  "channelRoot": "channels/_archived/_smoke_test",
+  "clonedFrom": null,
+  "modes": {
+    "coreSkills": "link",
+    "categorySkills": "link",
+    "visualTheme": "link",
+    "packs": "link",
+    "voice": "link",
+    "audioPalette": "link",
+    "qaRules": "link"
+  },
+  "sources": {
+    "coreSkills": "blueprint:generic-explainer",
+    "categorySkills": "blueprint:generic-explainer",
+    "visualTheme": "blueprint:generic-explainer",
+    "packs": "blueprint:generic-explainer",
+    "voice": "blueprint:generic-explainer",
+    "audioPalette": "blueprint:generic-explainer",
+    "qaRules": "blueprint:generic-explainer"
+  },
+  "parts": {
+    "coreSkills": {
+      "skills": [
+        "video-core-qa",
+        "video-audio-5layer",
+        "video-reference-deconstructor"
+      ]
+    },
+    "categorySkills": {
+      "skills": [
+        "remotion-best-practices",
+        "remotion-markup",
+        "remotion-captions",
+        "remotion-render",
+        "humanizer-vi",
+        "style-guide-vi",
+        "grammar-checker-vi",
+        "translationese-cleaner-vi"
+      ],
+      "frameworks": [
+        "blueprints/generic-explainer/skills/explainer.framework.md"
+      ]
+    },
+    "visualTheme": {
+      "theme": "editorial-light",
+      "tokens": {}
+    },
+    "packs": {
+      "packs": [
+        "comic-explainer"
+      ]
+    },
+    "voice": {
+      "skills": [
+        "humanizer-vi"
+      ],
+      "framework": "blueprints/generic-explainer/skills/explainer.framework.md",
+      "level": 1,
+      "pronouns": "mình – mọi người",
+      "ttsVoice": "vi-VN-HoaiMyNeural",
+      "dialectSource": "none"
+    },
+    "audioPalette": {
+      "skills": [
+        "video-audio-5layer"
+      ],
+      "buses": [
+        "VO",
+        "Hero SFX",
+        "UI Foley",
+        "Ambience",
+        "BGM"
+      ],
+      "loudnessProfile": "youtube_16x9",
+      "profilesFile": "config/qa_profiles.json",
+      "paletteDoc": null
+    },
+    "qaRules": {
+      "profile": "youtube_16x9",
+      "rulesFile": "projects/_smoke_test/data/qa_rules.json",
+      "factsLock": "projects/_smoke_test/data/facts_lock.json",
+      "gates": [
+        "boundaries",
+        "schemas",
+        "fonts",
+        "layout",
+        "video",
+        "audio"
+      ]
+    }
+  },
+  "knowledge": [
+    {
+      "id": "shared-production",
+      "access": "ro",
+      "mode": "link",
+      "path": "knowledge/shared-production",
+      "kind": "shared",
+      "index": "knowledge/shared-production/INDEX.md",
+      "tasks": [
+        "research",
+        "script",
+        "visual",
+        "audio",
+        "qa",
+        "3d"
+      ],
+      "skills": [],
+      "voice": {},
+      "broken": false
+    }
+  ],
+  "skills": [
+    "grammar-checker-vi",
+    "humanizer-vi",
+    "remotion-best-practices",
+    "remotion-captions",
+    "remotion-markup",
+    "remotion-render",
+    "style-guide-vi",
+    "translationese-cleaner-vi",
+    "video-audio-5layer",
+    "video-core-qa",
+    "video-reference-deconstructor"
+  ]
+}

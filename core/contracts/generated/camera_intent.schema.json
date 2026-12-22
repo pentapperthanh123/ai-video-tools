@@ -1,0 +1,25 @@
+{
+  "$id": "camera_intent.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "shotSize": {
+      "type": "string"
+    },
+    "angle": {
+      "type": "string"
+    },
+    "move": {
+      "type": "string"
+    },
+    "targetId": {
+      "type": "string"
+    },
+    "axisGroup": {
+      "type": "string"
+    },
+    "lightingMood": {
+      "type": "string"
+    }
+  }
+}

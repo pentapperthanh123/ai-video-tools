@@ -21,6 +21,8 @@ export interface AudioCue {
   readonly group?: string;
   readonly pitch_jitter?: number;
   readonly gain_jitter_db?: number;
+  /** Extension seam: provider-specific data (e.g. "<sfx-provider>.prompt"); the mixer ignores it. */
+  readonly extensions?: Record<string, unknown>;
 }
 
 export interface AudioBedRegion {
@@ -35,6 +37,7 @@ export interface AudioBedRegion {
 }
 
 export interface AudioCueSheet {
+  readonly schemaVersion?: string;
   readonly episode: string;
   readonly title: string;
   readonly total_duration_s: number | "auto";

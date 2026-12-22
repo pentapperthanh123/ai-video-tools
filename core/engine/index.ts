@@ -4,3 +4,8 @@ export * from "./profiles";
 export * from "./StudioComposition";
 export * from "./StudioRoot";
 export * from "./PackRegistry";
+export * from "./registry";
+export * from "./time";
+export * from "./random";
+export * from "./assets";
+export * from "./render-target";

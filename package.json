@@ -1,0 +1,38 @@
+{
+  "name": "ai-video-tools-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-channel AI Video Studio monorepo (Remotion render engine + management portal + core/themes/packs/projects)",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "^18.18.0 || ^20.9.0 || >=21.1.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "start": "node scripts/start-all.mjs",
+    "dev": "pnpm --filter @studio/portal dev",
+    "portal": "pnpm --filter @studio/portal dev",
+    "portal:build": "pnpm --filter @studio/portal build",
+    "portal:serve": "pnpm --filter @studio/portal start",
+    "portal:typecheck": "pnpm --filter @studio/portal typecheck",
+    "studio": "pnpm --filter video run studio",
+    "studio:hue-3d": "pnpm --filter video run studio:hue-3d",
+    "video:dev": "pnpm --filter video run dev",
+    "video:build": "pnpm --filter video run build",
+    "video:lint": "pnpm --filter video run lint",
+    "video:typecheck": "pnpm --filter video exec tsc --noEmit -p tsconfig.json",
+    "typecheck": "pnpm run video:typecheck && pnpm run portal:typecheck",
+    "build": "pnpm run portal:build && pnpm run video:build",
+    "check:boundaries": "python scripts/check_boundaries.py",
+    "check:versions": "python scripts/check_versions.py",
+    "check:schemas": "python -m core.contracts.export_schemas --check",
+    "check:fonts": "node video/scripts/verify-fonts.mjs",
+    "test:core": "python -m unittest core.tests.test_extensions core.tests.test_io_audio core.tests.test_jobs core.tests.test_boundary scripts.tests.test_cleanup_workspace && node scripts/test_core_seams.mjs && node scripts/export_zod_schemas.mjs --check",
+    "check:workspace": "python scripts/validate_workspace.py",
+    "clean:scan": "python scripts/cleanup_workspace.py scan",
+    "clean:quarantine": "python scripts/cleanup_workspace.py apply --plan audit/reports/cleanup_plan_latest.json --mode quarantine",
+    "clean:check": "python scripts/cleanup_workspace.py check-budget",
+    "build:pack-list": "python scripts/studio.py build-pack-list",
+    "check:all": "pnpm run check:boundaries && pnpm run check:versions && pnpm run check:schemas && pnpm run check:fonts && pnpm run typecheck && pnpm run check:workspace"
+  }
+}

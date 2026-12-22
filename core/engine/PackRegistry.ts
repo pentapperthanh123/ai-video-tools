@@ -1,4 +1,5 @@
 import type React from "react";
+import type { LayerRenderer } from "./registry";
 
 /**
  * Pack registry. A pack (packs/<name>) exports a PackManifest; the engine host registers the packs a
@@ -20,6 +21,12 @@ export type PackManifest = {
   readonly exports?: Record<string, React.ComponentType<never>>;
   /** npm dependencies the pack needs (must be pinned exactly in video/package.json when active). */
   readonly dependencies?: Record<string, string>;
+  /** Capabilities the pack provides (e.g. "three_d", "external_media"); see core/contracts/extensions.ts. */
+  readonly capabilities?: readonly string[];
+  /** LayerEnvelope kinds this pack renders (registered in ExtensionRegistry "layers"). */
+  readonly layerKinds?: readonly string[];
+  /** Renderers of those kinds; the engine host registers them for studio-render (video/src/extensions.ts). */
+  readonly layers?: readonly LayerRenderer[];
 };
 
 export class PackRegistry {
@@ -48,5 +55,11 @@ export class PackRegistry {
 
   list(): PackManifest[] {
     return [...this.packs.values()];
+  }
+
+  /** Union of capabilities declared by the given packs (all registered packs when omitted). */
+  capabilities(ids?: readonly string[]): string[] {
+    const packs = ids ? ids.map((id) => this.get(id)) : this.list();
+    return [...new Set(packs.flatMap((p) => p.capabilities ?? []))].sort();
   }
 }

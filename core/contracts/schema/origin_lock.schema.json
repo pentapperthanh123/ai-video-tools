@@ -1,0 +1,192 @@
+{
+  "$defs": {
+    "LockedFile": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "title": "LockedFile",
+      "type": "object"
+    },
+    "OriginLockKnowledge": {
+      "additionalProperties": false,
+      "properties": {
+        "access": {
+          "enum": [
+            "ro",
+            "rw"
+          ],
+          "title": "Access",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "link",
+            "fork"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "tree hash of every file in the mount",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "fileCount": {
+          "minimum": 0,
+          "title": "Filecount",
+          "type": "integer"
+        },
+        "files": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "file (relative to mount) -> sha256",
+          "title": "Files",
+          "type": "object"
+        }
+      },
+      "required": [
+        "access",
+        "mode",
+        "path",
+        "sha256",
+        "fileCount"
+      ],
+      "title": "OriginLockKnowledge",
+      "type": "object"
+    },
+    "OriginLockPart": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "link",
+            "extend",
+            "fork"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "canonical JSON hash of the source payload at last sync",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "files": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "referenced file -> sha256",
+          "title": "Files",
+          "type": "object"
+        },
+        "override": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LockedFile"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fork": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LockedFile"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "mode",
+        "source",
+        "sha256"
+      ],
+      "title": "OriginLockPart",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "projects/<id>/origin.lock.json — provenance of clone/link parts. Independent of skills-lock.json.",
+  "properties": {
+    "lockVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Lockversion",
+      "type": "integer"
+    },
+    "channelId": {
+      "pattern": "^[a-z0-9_-]+$",
+      "title": "Channelid",
+      "type": "string"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Note"
+    },
+    "parts": {
+      "additionalProperties": {
+        "$ref": "#/$defs/OriginLockPart"
+      },
+      "title": "Parts",
+      "type": "object"
+    },
+    "knowledge": {
+      "additionalProperties": {
+        "$ref": "#/$defs/OriginLockKnowledge"
+      },
+      "title": "Knowledge",
+      "type": "object"
+    },
+    "generated": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "generated file -> sha256 (hand edits are detected)",
+      "title": "Generated",
+      "type": "object"
+    }
+  },
+  "required": [
+    "channelId"
+  ],
+  "title": "OriginLock",
+  "type": "object"
+}

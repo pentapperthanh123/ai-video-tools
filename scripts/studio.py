@@ -11,18 +11,29 @@
   python scripts/studio.py mix            --project <slug> --ep ep01 [--profile <id>]
   python scripts/studio.py benchmark      --project <slug> --composition <id>
 
+RenderJob pipeline (one data-driven composition, projects/<slug>/jobs/*.json; see core/EXTENDING.md):
+  python scripts/studio.py list
+  python scripts/studio.py validate       --project <slug> --job <job.json>
+  python scripts/studio.py audio          --project <slug> --job <job.json> [--mock-tts [tone|silent]] [--stems]
+  python scripts/studio.py stills         --project <slug> --job <job.json> [--frames 0,45]
+  python scripts/studio.py render         --project <slug> --job <job.json>
+  python scripts/studio.py qa             --project <slug> --job <job.json>
+  python scripts/studio.py pipeline       --project <slug> --job <job.json> [--dry-run] [--mock-tts [tone|silent]] [--stems]
+
 Project slug defaults to config/studio.config.json "default_project".
 """
 
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -34,6 +45,7 @@ from core.contracts.models import ProjectConfig, QaRuleSet  # noqa: E402
 from core.paths import ENGINE_ROOT, STUDIO_ROOT, list_projects, load_project, profile as qa_profile  # noqa: E402
 
 NODE = shutil.which("node") or "node"
+PNPM = shutil.which("pnpm") or shutil.which("pnpm.cmd")
 NPX = shutil.which("npx") or shutil.which("npx.cmd") or "npx"
 
 
@@ -108,7 +120,9 @@ STATUS_RE = re.compile(r'status:\s*"(\w+)"')
 
 
 def cmd_build_pack_list(_a) -> int:
-    projects = list_projects()
+    # Only projects with a render entry: draft channels scaffolded by channel_ctl.py (no src/ yet) must not
+    # produce an import of a missing module in projects.generated.ts.
+    projects = [s for s in list_projects() if any((STUDIO_ROOT / "projects" / s / "src" / f"index.{ext}").is_file() for ext in ("tsx", "ts"))]
     packs = []
     for c in sorted((STUDIO_ROOT / "packs").glob("*/pack.contract.ts")):
         txt = c.read_text(encoding="utf-8")
@@ -161,6 +175,8 @@ def cmd_render_stills(a) -> int:
     args = [NODE, "scripts/render-stills.mjs", "--project", proj.slug]
     if a.ep:
         args += ["--ep", a.ep]
+    if getattr(a, "id", None):
+        args += ["--id", a.id]
     if a.out_root:
         args += ["--out-root", str(Path(a.out_root).resolve())]
     if a.props:
@@ -170,6 +186,11 @@ def cmd_render_stills(a) -> int:
 
 
 def cmd_render(a) -> int:
+    if a.job:
+        return job_stages(a, ("render", "lock"))
+    if not a.ep:
+        print("render cần --ep <tập> hoặc --job <file>")
+        return 2
     proj = load_project(a.project)
     prof = a.profile or proj.config["default_profile"]
     if prof not in proj.config.get("profiles", [prof]):
@@ -194,6 +215,9 @@ def video_path(proj, ep: str, prof: str) -> Path:
 
 # ---------------------------------------------------------------- QA
 def cmd_qa_layout(a) -> int:
+    if importlib.util.find_spec("shapely") is None:  # the browser is Remotion's own Chromium; Playwright is not used
+        print("BLOCKED: qa-layout --ep cần shapely (chưa cài): python -m pip install shapely. RenderJob không cần: `studio.py qa --job`.")
+        return 2
     proj = load_project(a.project)
     args = py("core/qa/layout_logic_qa.py", "--project", proj.slug, "--ep", a.ep, "--run-dom")
     if a.profile:
@@ -234,12 +258,117 @@ def cmd_mix(a) -> int:
 
 def cmd_benchmark(a) -> int:
     proj = load_project(a.project)
-    args = [NPX, "remotion", "benchmark", "src/index.ts", "--codec", "h264", "--runs", str(a.runs)]
+    runner = [PNPM, "exec"] if PNPM else [NPX]
+    args = [*runner, "remotion", "benchmark", "src/index.ts", "--codec", "h264", "--runs", str(a.runs)]
+    comp_idx = len(runner) + 2
     if a.composition:
-        args.insert(4, a.composition)  # positional composition id (no --compositions flag)
+        args.insert(comp_idx, a.composition)  # positional composition id (no --compositions flag)
     if a.concurrencies:
         args += ["--concurrencies", a.concurrencies]
+    if a.props:
+        args.append(f"--props={Path(a.props).resolve()}")
     return run(args, ENGINE_ROOT, proj.slug)
+
+
+# ---------------------------------------------------------------- RenderJob pipeline
+def cmd_list(_a) -> int:
+    for slug in list_projects():
+        proj = load_project(slug)
+        jobs = [p.stem for p in sorted((proj.root / "jobs").glob("*.json")) if not p.name.startswith("_")]
+        print(f"{slug:20s} {proj.config.get('status', '?'):9s} {len(proj.episode_ids):2d} tập  theme={proj.config['theme']}  jobs: {', '.join(jobs) or '—'}")
+    return 0
+
+
+def open_job(a):
+    from core.jobs.pipeline import JobRun
+
+    return JobRun(load_project(a.project), Path(a.job), mock=getattr(a, "mock_tts", None), stems=True if getattr(a, "stems", False) else None, concurrency=getattr(a, "concurrency", None))
+
+
+def job_guard(fn) -> int:
+    """Job mistakes are printed as a list and exit 1; missing files or tools exit 2."""
+    from core.jobs.pipeline import JobError
+
+    try:
+        return fn()
+    except JobError as exc:
+        print(f"LỖI: {exc}")
+        for i in exc.issues:
+            print(f"  {i['level']:5s} [{i['code']}] {i['at']}: {i['message']}")
+        return 1
+    except (OSError, ValueError, KeyError, RuntimeError) as exc:
+        print(f"LỖI: {exc}")
+        return 2
+
+
+def print_stage(name: str, r: dict) -> None:
+    detail = {k: v for k, v in r.items() if k not in ("status", "seconds", "warnings", "issues", "manual_review", "measurements", "defects")}
+    print(f"{r['status']:8s} {name:10s} {r['seconds']:6.1f}s  {json.dumps(detail, ensure_ascii=False)}", flush=True)
+    for w in r.get("warnings", []):
+        print(f"           cảnh báo {w}")
+    # the same problem shows up in several frames: print it once
+    lines = [f"{i.get('level') or i['severity']} [{i.get('code') or i['category']}] {i.get('at', '')} {i.get('message') or i['detail']}" for i in [*r.get("issues", []), *r.get("defects", [])]]
+    for line in dict.fromkeys(lines):
+        print(f"           {line}")
+    for m in {(m["code"], m["at"], m["message"]) for m in r.get("manual_review", [])}:
+        print(f"           MANUAL_REVIEW [{m[0]}] {m[1]}: {m[2]}")
+
+
+def job_stages(a, stages: tuple[str, ...]) -> int:
+    def go() -> int:
+        results = open_job(a).run(stages, print_stage)
+        return 0 if all(r["status"] == "PASS" for r in results.values()) else 1
+
+    return job_guard(go)
+
+
+def cmd_job_validate(a) -> int:
+    def go() -> int:
+        run_ = open_job(a)
+        report = run_.check()
+        for i in report["issues"]:
+            print(f"  {i['level']:5s} [{i['code']}] {i['at']}: {i['message']}")
+        print(f"{'OK' if report['ok'] else 'SAI'}: {run_.id}")
+        return 0 if report["ok"] else 1
+
+    return job_guard(go)
+
+
+def cmd_job_stills(a) -> int:
+    if not a.frames:
+        return job_stages(a, ("stills", "qa-layout"))
+
+    def go() -> int:
+        run_ = open_job(a)
+        print(json.dumps(run_.stills([int(x) for x in a.frames.split(",")]), ensure_ascii=False))
+        return 0
+
+    return job_guard(go)
+
+
+def cmd_pipeline(a) -> int:
+    from core.jobs.pipeline import STAGES
+
+    if not a.dry_run:
+        return job_stages(a, STAGES)
+
+    def go() -> int:
+        run_ = open_job(a)
+        with tempfile.TemporaryDirectory() as t:
+            normal = Path(t) / "job.json"
+            report = run_.check(normal)
+            for i in report["issues"]:
+                print(f"  {i['level']:5s} [{i['code']}] {i['at']}: {i['message']}")
+            if not report["ok"]:
+                return 1
+            job = json.loads(normal.read_text(encoding="utf-8"))
+        p = job["profile"]
+        print(f"{run_.id}: {p['id']} {p['width']}x{p['height']}@{p['fps']}, theme {job['theme']['id']}, {len(job['scenes'])} cảnh, {sum(len(s['turns']) for s in job['scenes'])} lượt thoại, TTS {a.mock_tts or job.get('audio', {}).get('ttsProvider', 'silent_mock')}")
+        print(f"sẽ chạy: {' → '.join(STAGES)}")
+        print(f"sẽ ghi: {run_.project.rel(run_.out)}/ (chưa ghi gì)")
+        return 0
+
+    return job_guard(go)
 
 
 def main() -> int:
@@ -260,8 +389,11 @@ def main() -> int:
     sub.add_parser("build-pack-list").set_defaults(fn=cmd_build_pack_list)
     sub.add_parser("check-boundaries").set_defaults(fn=cmd_check_boundaries)
     p = add("render-stills", cmd_render_stills, ep=True, ep_required=False)
+    p.add_argument("--id", default=None, help="specific still composition id (e.g. ep01-3d-cover)")
     p.add_argument("--out-root", default=None)
-    p = add("render", cmd_render, ep=True, profile=True)
+    p.add_argument("--props", default=None)
+    p = add("render", cmd_render, ep=True, ep_required=False, profile=True)
+    p.add_argument("--job", default=None, help="RenderJob JSON (instead of --ep); needs the audio step first")
     p.add_argument("--concurrency", type=int, default=None)
     p.add_argument("--out-root", default=None)
     p.add_argument("--props", default=None, help="JSON string or path to JSON props override (e.g. subtitle effects)")
@@ -274,6 +406,24 @@ def main() -> int:
     p.add_argument("--composition", default=None)
     p.add_argument("--runs", type=int, default=2)
     p.add_argument("--concurrencies", default=None, help='e.g. "2,4,6"')
+    p.add_argument("--props", default=None, help="props FILE, e.g. projects/<slug>/out/<job>/job.final.json with --composition studio-render")
+    sub.add_parser("list", help="projects and their jobs").set_defaults(fn=cmd_list)
+
+    def add_job(name, fn, tts=False):
+        p = add(name, fn)
+        p.add_argument("--job", required=True, help="projects/<slug>/jobs/<job>.json")
+        if tts:
+            p.add_argument("--mock-tts", nargs="?", const="tone", choices=("tone", "silent"), default=None, help="offline voice: hum (default) or silence")
+            p.add_argument("--stems", action="store_true", help="write stems/ (vo, sfx_amb, bgm, me_no_vo)")
+        return p
+
+    add_job("validate", cmd_job_validate, tts=True)
+    add_job("audio", lambda a: job_stages(a, ("validate", "audio", "qa-audio")), tts=True)
+    add_job("stills", cmd_job_stills).add_argument("--frames", default=None, help="e.g. 0,45 (default: middle and end of every scene, with layout QA)")
+    add_job("qa", lambda a: job_stages(a, ("qa-layout", "qa-audio", "qa-video")))
+    p = add_job("pipeline", cmd_pipeline, tts=True)
+    p.add_argument("--dry-run", action="store_true", help="validate and print the plan, write nothing")
+    p.add_argument("--concurrency", type=int, default=None)
     a = ap.parse_args()
     return a.fn(a)
 

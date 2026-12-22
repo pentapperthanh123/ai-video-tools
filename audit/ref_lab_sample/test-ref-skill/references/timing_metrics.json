@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "1.0",
+  "skill": "test-ref-skill",
+  "refs": [
+    {
+      "refId": "_test-ref-ep01",
+      "format": {
+        "aspectRatio": "9:16",
+        "fps": 30.0,
+        "durationMs": 57067,
+        "profileGuess": "long_vertical"
+      },
+      "timeline": {
+        "cutsPerMin": 14.72,
+        "medianShotMs": 3400,
+        "hookWindowCuts": 1,
+        "pacingTrend": "decelerating",
+        "shotCount": 15,
+        "shots": [
+          {
+            "index": 1,
+            "startPct": 0.0,
+            "durMs": 1500,
+            "archetype": "wide-establish",
+            "camera": "static",
+            "text": "title",
+            "visual_verb": "set scene"
+          },
+          {
+            "index": 2,
+            "startPct": 2.6,
+            "durMs": 2400,
+            "archetype": "host-point",
+            "camera": "push-in",
+            "text": "title",
+            "visual_verb": "point + ask"
+          },
+          {
+            "index": 3,
+            "startPct": 6.8,
+            "durMs": 1933,
+            "archetype": "wide-establish",
+            "camera": "pan",
+            "text": "number",
+            "visual_verb": "count"
+          },
+          {
+            "index": 4,
+            "startPct": 10.2,
+            "durMs": 2600,
+            "archetype": "host-point",
+            "camera": "static",
+            "text": "label",
+            "visual_verb": null
+          },
+          {
+            "index": 5,
+            "startPct": 14.8,
+            "durMs": 4500,
+            "archetype": "diagram-overlay",
+            "camera": "orbit",
+            "text": "label",
+            "visual_verb": null
+          },
+          {
+            "index": 6,
+            "startPct": 22.7,
+            "durMs": 3934,
+            "archetype": "structure-closeup",
+            "camera": "orbit",
+            "text": "none",
+            "visual_verb": null
+          },
+          {
+            "index": 7,
+            "startPct": 29.6,
+            "durMs": 4400,
+            "archetype": "structure-closeup",
+            "camera": "tilt",
+            "text": "label",
+            "visual_verb": null
+          },
+          {
+            "index": 8,
+            "startPct": 37.3,
+            "durMs": 2500,
+            "archetype": "wide-establish",
+            "camera": "pull-out",
+            "text": "label",
+            "visual_verb": null
+          },
+          {
+            "index": 9,
+            "startPct": 41.6,
+            "durMs": 1400,
+            "archetype": "text-card-over-wide",
+            "camera": "static",
+            "text": "number",
+            "visual_verb": "multiply"
+          },
+          {
+            "index": 10,
+            "startPct": 44.1,
+            "durMs": 4633,
+            "archetype": "host-reaction",
+            "camera": "static",
+            "text": "label",
+            "visual_verb": null
+          },
+          {
+            "index": 11,
+            "startPct": 52.2,
+            "durMs": 6033,
+            "archetype": "quote-card-over-wide",
+            "camera": "static",
+            "text": "quote-card",
+            "visual_verb": "cite"
+          },
+          {
+            "index": 12,
+            "startPct": 62.8,
+            "durMs": 3400,
+            "archetype": "quote-card-over-wide",
+            "camera": "static",
+            "text": "quote-card",
+            "visual_verb": null
+          },
+          {
+            "index": 13,
+            "startPct": 68.7,
+            "durMs": 6467,
+            "archetype": "texture-closeup",
+            "camera": "push-in",
+            "text": "label",
+            "visual_verb": null
+          },
+          {
+            "index": 14,
+            "startPct": 80.1,
+            "durMs": 8367,
+            "archetype": "color-cycle-montage",
+            "camera": "orbit",
+            "text": "title",
+            "visual_verb": "tease"
+          },
+          {
+            "index": 15,
+            "startPct": 94.7,
+            "durMs": 3000,
+            "archetype": "end-card",
+            "camera": "static",
+            "text": "list",
+            "visual_verb": null
+          }
+        ]
+      },
+      "beat_roles": [
+        {
+          "role": "hook",
+          "startMs": 0,
+          "endMs": 5833,
+          "shotIndexes": [
+            1,
+            2,
+            3
+          ],
+          "note": "",
+          "startPct": 0.0,
+          "endPct": 10.2
+        },
+        {
+          "role": "setup",
+          "startMs": 5833,
+          "endMs": 12933,
+          "shotIndexes": [
+            4,
+            5
+          ],
+          "note": "đếm lại tại chỗ, đánh dấu từng phần bằng nhãn số",
+          "startPct": 10.2,
+          "endPct": 22.7
+        },
+        {
+          "role": "reveal",
+          "startMs": 12933,
+          "endMs": 25167,
+          "shotIndexes": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "note": "đổi góc nhìn, phép nhân hiện trên màn hình",
+          "startPct": 22.7,
+          "endPct": 44.1
+        },
+        {
+          "role": "proof",
+          "startMs": 25167,
+          "endMs": 35833,
+          "shotIndexes": [
+            10,
+            11
+          ],
+          "note": "nhân vật thứ hai + thẻ trích nguồn",
+          "startPct": 44.1,
+          "endPct": 62.8
+        },
+        {
+          "role": "turn",
+          "startMs": 35833,
+          "endMs": 45700,
+          "shotIndexes": [
+            12,
+            13
+          ],
+          "note": "thẻ trích dẫn + giải nghĩa từ",
+          "startPct": 62.8,
+          "endPct": 80.1
+        },
+        {
+          "role": "outro",
+          "startMs": 45700,
+          "endMs": 57067,
+          "shotIndexes": [
+            14,
+            15
+          ],
+          "note": "đổi màu nhanh + thẻ hẹn tập sau",
+          "startPct": 80.1,
+          "endPct": 100.0
+        }
+      ],
+      "audio": {
+        "integratedLufs": -16.3,
+        "truePeakDbtp": -1.7,
+        "bpm": 104.2,
+        "onsetsPerMin": 98.8,
+        "microSilencesBeforeCuts": 0,
+        "voDucking": true,
+        "musicDropMs": [],
+        "sfxPerMin": 20.0,
+        "notes": "VO liên tục, BGM nền nhẹ, whoosh/stamp khớp mỗi lần cắt."
+      },
+      "text_density": {
+        "wordsPerSecond": 3.14,
+        "onScreenTextShare": 0.85,
+        "notes": "Gần như mọi shot có nhãn hoặc thẻ chữ; phụ đề luôn ở đáy."
+      },
+      "layout_zones": {
+        "title": [
+          0.08,
+          0.12,
+          0.92,
+          0.24
+        ],
+        "caption": [
+          0.06,
+          0.84,
+          0.94,
+          0.9
+        ],
+        "subject": [
+          0.1,
+          0.3,
+          0.9,
+          0.8
+        ],
+        "safeZoneProfile": "tiktok_9x16"
+      }
+    }
+  ]
+}

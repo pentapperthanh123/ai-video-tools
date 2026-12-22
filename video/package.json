@@ -40,7 +40,6 @@
     "dev": "remotion studio",
     "studio": "node scripts/studio-project.mjs",
     "studio:hue-3d": "node scripts/studio-project.mjs hue-3d",
-    "studio:hue-history": "node scripts/studio-project.mjs hue-history",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"

@@ -27,6 +27,21 @@
       "title": "Caption Safe Zone Ratio",
       "type": "number"
     },
+    "caption_box_ratio": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Caption Box Ratio"
+    },
     "card_peek_tuck_ratio": {
       "default": 0.025,
       "maximum": 0.2,
@@ -60,6 +75,7 @@
     },
     "excluded_landmark_rules": {
       "items": {
+        "additionalProperties": true,
         "type": "object"
       },
       "title": "Excluded Landmark Rules",

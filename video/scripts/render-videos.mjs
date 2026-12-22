@@ -75,10 +75,18 @@ const main = async () => {
   for (const v of videos) {
     const ep = String(v.defaultProps.ep);
     const dirName = episodeDirName(PROJECT, ep);
+    const epOverride = projectConfig(PROJECT).episode_overrides?.[dirName];
+    const epProps = epOverride
+      ? {
+          ...(epOverride.show_subtitles !== undefined ? { showSubtitles: epOverride.show_subtitles } : {}),
+          ...(epOverride.audio_enabled === false ? { voiceoverSrc: "" } : {}),
+          ...(epOverride.subtitle ? { subtitle: epOverride.subtitle } : {}),
+        }
+      : null;
     const outPath = OUT_ROOT ? path.join(OUT_ROOT, outName(ep)) : path.join(projectPath(PROJECT, "episodes"), dirName, "out", outName(ep));
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     const started = Date.now();
-    const mergedProps = mergeProps(v.defaultProps, EXTRA_PROPS);
+    const mergedProps = mergeProps(mergeProps(v.defaultProps, epProps), EXTRA_PROPS);
     const comp = await selectComposition({ serveUrl, id: v.id, inputProps: mergedProps });
     let lastPct = -10;
     await renderMedia({

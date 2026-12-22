@@ -5,6 +5,10 @@ description: >-
   video, link hoặc transcript TikTok tham khảo (như @dao.quanh.da.nang,
   @hoangkubi1) thành blueprint tái sử dụng không đạo văn. Dùng khi nhận mẫu
   video nguồn để phân tích trước khi chuyển thể sang nội dung Huế.
+  Phạm vi: bước research của kênh blueprint heritage-reup (category
+  history-heritage, hue-cua-tui, map-travel). Không dùng để viết kịch bản
+  hoàn chỉnh, dựng cảnh 3D/Remotion, thiết kế âm thanh, hay cho kênh
+  explainer/code; kiểm tra kênh bằng channel_ctl.py load-context.
 ---
 
 # TikTok Hook Deconstructor

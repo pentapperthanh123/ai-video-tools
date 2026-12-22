@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "_doc": "Chữ hiển thị → chữ đưa cho TTS đọc. Thay nguyên cụm, phân biệt hoa thường, mục dài thay trước. Phụ đề giữ nguyên `display`. Chỉ thêm mục đã nghe thử hoặc là cách đọc đầy đủ của chữ viết tắt.",
+  "entries": [
+    { "display": "TP.", "spoken": "thành phố" },
+    { "display": "TS.", "spoken": "tiến sĩ" }
+  ]
+}

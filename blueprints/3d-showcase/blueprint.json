@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0",
+  "id": "3d-showcase",
+  "title": "Hoạt hình 3D toon / showcase 3D (Remotion + Three.js)",
+  "description": "Preset cho kênh dựng cảnh 3D bằng @remotion/three: nhóm skill threejs-*, cartoon-3d-short, luật ThreeCanvas/useCurrentFrame. Kênh 3D theo vùng (ví dụ hue-3d) mount thêm kho domain để có glossary và giọng.",
+  "primaryCategory": "animation-3d",
+  "categories": [
+    "animation-3d",
+    "hue-cua-tui"
+  ],
+  "defaults": {
+    "profile": "tiktok_9x16",
+    "profiles": [
+      "tiktok_9x16"
+    ],
+    "theme": "neo-brutalist-paper",
+    "packs": [
+      "three-showcase"
+    ],
+    "videoType": "cartoon-3d",
+    "language": "vi"
+  },
+  "parts": {
+    "coreSkills": {
+      "skills": [
+        "video-core-qa",
+        "video-audio-5layer",
+        "video-reference-deconstructor"
+      ]
+    },
+    "categorySkills": {
+      "skills": [
+        "cartoon-3d-short",
+        "remotion-best-practices",
+        "remotion-markup",
+        "remotion-captions",
+        "remotion-render",
+        "threejs-fundamentals",
+        "threejs-react-three-fiber",
+        "threejs-geometry",
+        "threejs-materials",
+        "threejs-lighting",
+        "threejs-animation",
+        "threejs-shaders",
+        "threejs-textures",
+        "threejs-loaders",
+        "threejs-asset-pipeline",
+        "threejs-postprocessing",
+        "threejs-interaction",
+        "threejs-performance",
+        "humanizer-vi",
+        "style-guide-vi",
+        "grammar-checker-vi",
+        "translationese-cleaner-vi"
+      ],
+      "frameworks": [
+        "blueprints/3d-showcase/skills/3d-scene.framework.md"
+      ]
+    },
+    "visualTheme": {
+      "theme": "neo-brutalist-paper",
+      "tokens": {}
+    },
+    "packs": {
+      "packs": [
+        "three-showcase"
+      ]
+    },
+    "voice": {
+      "skills": [
+        "humanizer-vi"
+      ],
+      "framework": "blueprints/heritage-reup/skills/voice-localizer.framework.md",
+      "level": 2,
+      "pronouns": "mình – mọi người",
+      "ttsVoice": "vi-VN-HoaiMyNeural",
+      "dialectSource": "knowledge"
+    },
+    "audioPalette": {
+      "skills": [
+        "video-audio-5layer"
+      ],
+      "buses": [
+        "VO",
+        "Hero SFX",
+        "UI Foley",
+        "Ambience",
+        "BGM"
+      ],
+      "loudnessProfile": "{defaultProfile}",
+      "profilesFile": "config/qa_profiles.json",
+      "paletteDoc": null
+    },
+    "qaRules": {
+      "profile": "{defaultProfile}",
+      "rulesFile": "projects/{channelId}/data/qa_rules.json",
+      "factsLock": "projects/{channelId}/data/facts_lock.json",
+      "gates": [
+        "boundaries",
+        "versions",
+        "schemas",
+        "fonts",
+        "video",
+        "audio",
+        "facts"
+      ]
+    }
+  },
+  "defaultKnowledge": [
+    {
+      "id": "shared-production",
+      "access": "ro"
+    }
+  ],
+  "contentTemplates": "content-templates"
+}

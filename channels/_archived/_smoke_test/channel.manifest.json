@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "channelId": "_smoke_test",
+  "title": "Smoke test — studio core (16:9)",
+  "status": "archived",
+  "category": "internal-qa",
+  "extendsBlueprint": "generic-explainer",
+  "defaultProfile": "youtube_16x9",
+  "contentRoot": "content/_smoke_test",
+  "projectRoot": null,
+  "clonedFrom": null,
+  "archivedFrom": "git:79ef9ba:projects/_smoke_test",
+  "parts": {
+    "coreSkills": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer"
+    },
+    "categorySkills": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer"
+    },
+    "visualTheme": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer"
+    },
+    "packs": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer"
+    },
+    "voice": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer"
+    },
+    "audioPalette": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer"
+    },
+    "qaRules": {
+      "mode": "link",
+      "source": "blueprint:generic-explainer"
+    },
+    "knowledge": [
+      {
+        "id": "shared-production",
+        "access": "ro",
+        "mode": "link",
+        "path": "knowledge/shared-production"
+      }
+    ]
+  }
+}

@@ -1,0 +1,870 @@
+{
+  "$defs": {
+    "AudioDynamics": {
+      "additionalProperties": false,
+      "properties": {
+        "voDucking": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Voducking"
+        },
+        "microSilencesBeforeCuts": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Microsilencesbeforecuts"
+        },
+        "musicDropMs": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Musicdropms",
+          "type": "array"
+        },
+        "sfxPerMin": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sfxpermin"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "title": "AudioDynamics",
+      "type": "object"
+    },
+    "BeatRole": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "hook",
+            "setup",
+            "context",
+            "reveal",
+            "proof",
+            "turn",
+            "escalation",
+            "payoff",
+            "cta",
+            "outro"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "startMs": {
+          "minimum": 0,
+          "title": "Startms",
+          "type": "integer"
+        },
+        "endMs": {
+          "exclusiveMinimum": 0,
+          "title": "Endms",
+          "type": "integer"
+        },
+        "shotIndexes": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Shotindexes",
+          "type": "array"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "startMs",
+        "endMs"
+      ],
+      "title": "BeatRole",
+      "type": "object"
+    },
+    "CleanRoom": {
+      "additionalProperties": false,
+      "properties": {
+        "forbiddenTerms": {
+          "description": "creator/channel names, brands, people, places of the SOURCE",
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbiddenterms",
+          "type": "array"
+        },
+        "verbatimRemoved": {
+          "default": false,
+          "title": "Verbatimremoved",
+          "type": "boolean"
+        },
+        "properNounsRemoved": {
+          "default": false,
+          "title": "Propernounsremoved",
+          "type": "boolean"
+        },
+        "noSourceMedia": {
+          "default": false,
+          "title": "Nosourcemedia",
+          "type": "boolean"
+        },
+        "reviewedBy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewedby"
+        }
+      },
+      "title": "CleanRoom",
+      "type": "object"
+    },
+    "HookPattern": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "e.g. question-paradox, counter-expectation, number-promise, cold-open-action",
+          "title": "Type",
+          "type": "string"
+        },
+        "visual_verb": {
+          "description": "what the image DOES in 0-3 s: reveal, count, zoom-in, compare…",
+          "title": "Visual Verb",
+          "type": "string"
+        },
+        "text_on_screen": {
+          "description": "pattern only, e.g. '[CON SỐ] + dấu hỏi' — never the source wording",
+          "title": "Text On Screen",
+          "type": "string"
+        },
+        "first_cut_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Cut Ms"
+        },
+        "promise": {
+          "description": "what the viewer is promised to learn/see",
+          "title": "Promise",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "visual_verb",
+        "text_on_screen",
+        "promise"
+      ],
+      "title": "HookPattern",
+      "type": "object"
+    },
+    "LayoutZones": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "[x0,y0,x1,y1] ratios",
+          "title": "Title"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject"
+        },
+        "safeZoneProfile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Safezoneprofile"
+        }
+      },
+      "title": "LayoutZones",
+      "type": "object"
+    },
+    "RefAudio": {
+      "additionalProperties": false,
+      "properties": {
+        "integratedLufs": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Integratedlufs"
+        },
+        "truePeakDbtp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Truepeakdbtp"
+        },
+        "lraLu": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lralu"
+        },
+        "silencesBeforeCutsMs": {
+          "description": "cut times (ms) preceded by a micro-silence",
+          "items": {
+            "type": "integer"
+          },
+          "title": "Silencesbeforecutsms",
+          "type": "array"
+        },
+        "onsetsMs": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Onsetsms",
+          "type": "array"
+        },
+        "beatsMs": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Beatsms",
+          "type": "array"
+        },
+        "bpm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bpm"
+        }
+      },
+      "title": "RefAudio",
+      "type": "object"
+    },
+    "RefFormat": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        },
+        "aspectRatio": {
+          "title": "Aspectratio",
+          "type": "string"
+        },
+        "fps": {
+          "exclusiveMinimum": 0,
+          "title": "Fps",
+          "type": "number"
+        },
+        "durationMs": {
+          "exclusiveMinimum": 0,
+          "title": "Durationms",
+          "type": "integer"
+        },
+        "profileGuess": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profileguess"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "aspectRatio",
+        "fps",
+        "durationMs"
+      ],
+      "title": "RefFormat",
+      "type": "object"
+    },
+    "RefShot": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "minimum": 1,
+          "title": "Index",
+          "type": "integer"
+        },
+        "startMs": {
+          "minimum": 0,
+          "title": "Startms",
+          "type": "integer"
+        },
+        "endMs": {
+          "exclusiveMinimum": 0,
+          "title": "Endms",
+          "type": "integer"
+        },
+        "durMs": {
+          "exclusiveMinimum": 0,
+          "title": "Durms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "index",
+        "startMs",
+        "endMs",
+        "durMs"
+      ],
+      "title": "RefShot",
+      "type": "object"
+    },
+    "RefSource": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "file",
+            "url"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "description": "Opaque label; never the creator's handle in reusable outputs",
+          "title": "Label",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "rawPath": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Relative path inside the ref dir (raw/ is gitignored)",
+          "title": "Rawpath"
+        },
+        "usage": {
+          "default": "reference-only",
+          "enum": [
+            "own",
+            "licensed",
+            "reference-only"
+          ],
+          "title": "Usage",
+          "type": "string"
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channel"
+        }
+      },
+      "required": [
+        "kind",
+        "label"
+      ],
+      "title": "RefSource",
+      "type": "object"
+    },
+    "RefTimeline": {
+      "additionalProperties": false,
+      "properties": {
+        "shots": {
+          "items": {
+            "$ref": "#/$defs/RefShot"
+          },
+          "minItems": 1,
+          "title": "Shots",
+          "type": "array"
+        },
+        "cutsPerMin": {
+          "minimum": 0,
+          "title": "Cutspermin",
+          "type": "number"
+        },
+        "medianShotMs": {
+          "minimum": 0,
+          "title": "Medianshotms",
+          "type": "integer"
+        },
+        "hookWindowCuts": {
+          "description": "cuts inside the first 3 s",
+          "minimum": 0,
+          "title": "Hookwindowcuts",
+          "type": "integer"
+        },
+        "pacingTrend": {
+          "default": "unknown",
+          "enum": [
+            "accelerating",
+            "decelerating",
+            "steady",
+            "wave",
+            "unknown"
+          ],
+          "title": "Pacingtrend",
+          "type": "string"
+        }
+      },
+      "required": [
+        "shots",
+        "cutsPerMin",
+        "medianShotMs",
+        "hookWindowCuts"
+      ],
+      "title": "RefTimeline",
+      "type": "object"
+    },
+    "Retention": {
+      "additionalProperties": false,
+      "properties": {
+        "strong": {
+          "items": {
+            "$ref": "#/$defs/RetentionSpan"
+          },
+          "title": "Strong",
+          "type": "array"
+        },
+        "weak": {
+          "items": {
+            "$ref": "#/$defs/RetentionSpan"
+          },
+          "title": "Weak",
+          "type": "array"
+        }
+      },
+      "title": "Retention",
+      "type": "object"
+    },
+    "RetentionSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "startMs": {
+          "minimum": 0,
+          "title": "Startms",
+          "type": "integer"
+        },
+        "endMs": {
+          "exclusiveMinimum": 0,
+          "title": "Endms",
+          "type": "integer"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "startMs",
+        "endMs",
+        "why"
+      ],
+      "title": "RetentionSpan",
+      "type": "object"
+    },
+    "ShotArchetype": {
+      "additionalProperties": false,
+      "properties": {
+        "shotIndex": {
+          "minimum": 1,
+          "title": "Shotindex",
+          "type": "integer"
+        },
+        "archetype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "wide-establish, close-detail, text-card, diagram, reaction, b-roll…",
+          "title": "Archetype"
+        },
+        "camera": {
+          "default": "unknown",
+          "enum": [
+            "static",
+            "push-in",
+            "pull-out",
+            "pan",
+            "tilt",
+            "orbit",
+            "dolly",
+            "handheld",
+            "zoom-cut",
+            "unknown"
+          ],
+          "title": "Camera",
+          "type": "string"
+        },
+        "visual_verb": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visual Verb"
+        },
+        "text": {
+          "default": "none",
+          "enum": [
+            "none",
+            "caption",
+            "title",
+            "label",
+            "list",
+            "number",
+            "quote-card"
+          ],
+          "title": "Text",
+          "type": "string"
+        },
+        "motion": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "measured 0..1 mean motion",
+          "title": "Motion"
+        },
+        "palette": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Palette",
+          "type": "array"
+        }
+      },
+      "required": [
+        "shotIndex"
+      ],
+      "title": "ShotArchetype",
+      "type": "object"
+    },
+    "SuggestedThemeTokens": {
+      "additionalProperties": false,
+      "properties": {
+        "palette": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Palette",
+          "type": "array"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "title": "SuggestedThemeTokens",
+      "type": "object"
+    },
+    "TextDensity": {
+      "additionalProperties": false,
+      "properties": {
+        "wordsPerSecond": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wordspersecond"
+        },
+        "onScreenTextShare": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Onscreentextshare"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "title": "TextDensity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "content/<channel>/02_research/<ref_id>/ref_blueprint(.template).json",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "refId": {
+      "pattern": "^[a-z0-9_-]+$",
+      "title": "Refid",
+      "type": "string"
+    },
+    "status": {
+      "default": "template",
+      "enum": [
+        "template",
+        "complete"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "analyzer": {
+      "additionalProperties": true,
+      "description": "tool versions / fallbacks used",
+      "title": "Analyzer",
+      "type": "object"
+    },
+    "source": {
+      "$ref": "#/$defs/RefSource"
+    },
+    "format": {
+      "$ref": "#/$defs/RefFormat"
+    },
+    "timeline": {
+      "$ref": "#/$defs/RefTimeline"
+    },
+    "audio": {
+      "$ref": "#/$defs/RefAudio"
+    },
+    "hook_pattern": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HookPattern"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "beat_roles": {
+      "items": {
+        "$ref": "#/$defs/BeatRole"
+      },
+      "title": "Beat Roles",
+      "type": "array"
+    },
+    "shot_archetypes": {
+      "items": {
+        "$ref": "#/$defs/ShotArchetype"
+      },
+      "title": "Shot Archetypes",
+      "type": "array"
+    },
+    "layout_zones": {
+      "$ref": "#/$defs/LayoutZones"
+    },
+    "text_density": {
+      "$ref": "#/$defs/TextDensity"
+    },
+    "audio_dynamics": {
+      "$ref": "#/$defs/AudioDynamics"
+    },
+    "suggested_packs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Suggested Packs",
+      "type": "array"
+    },
+    "suggested_theme_tokens": {
+      "$ref": "#/$defs/SuggestedThemeTokens"
+    },
+    "suggested_blueprint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Suggested Blueprint"
+    },
+    "derived_rules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Derived Rules",
+      "type": "array"
+    },
+    "retention": {
+      "$ref": "#/$defs/Retention"
+    },
+    "cleanRoom": {
+      "$ref": "#/$defs/CleanRoom"
+    }
+  },
+  "required": [
+    "refId",
+    "source",
+    "format",
+    "timeline",
+    "audio"
+  ],
+  "title": "RefBlueprint",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "core/analyzer/schemas/ref_blueprint.schema.json"
+}

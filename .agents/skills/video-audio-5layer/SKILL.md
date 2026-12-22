@@ -33,6 +33,8 @@ Skill chung, không gắn kênh nào. Mọi đường dẫn dữ liệu đều *
 
 Chi tiết luật trộn và định dạng cue sheet: [mix_rules.md](references/mix_rules.md).
 
+Trong `channel.manifest.json`, part `audioPalette.buses` dùng tên `VO`, `Hero SFX`, `UI Foley`, `Ambience`, `BGM`, tương ứng bus 1–5. Chuỗi FFmpeg (`aformat` chuẩn hóa 48 kHz stereo → `[vo]asplit=2[sc][vox]` → `sidechaincompress` → `amix` → `loudnorm` 2-pass) nằm ở `core/audio/build_audio_mix.py`. Ngưỡng LUFS/TP đọc từ `config/qa_profiles.json` theo `audioPalette.loudnessProfile` của kênh.
+
 ## Quy trình (mọi project)
 
 1. **VO + phụ đề + mốc từng từ:** `python scripts/make_episode_vo.py --project <slug> --ep <ep>`. Giọng lấy từ `tts_voice` của project.
@@ -51,9 +53,26 @@ Chi tiết luật trộn và định dạng cue sheet: [mix_rules.md](references
 
    Check nào False thì sửa cue sheet rồi trộn lại, tối đa 3 vòng.
 
+## Trộn theo job (`studio-render`)
+
+Job JSON không dùng `audio_cue_sheet.json`: cue nằm trong `audio.cues[]`, lời đọc nằm trong `scenes[].turns[]`.
+
+```bash
+python scripts/studio.py audio --project <slug> --job <job.json> [--mock-tts [tone|silent]] [--stems]
+python core/audio/audio_qa_check.py --file <mix.wav> [--stems <thư mục stems>] --profile tiktok_9x16
+```
+
+- **Giọng:** `audio.ttsProvider`, hoặc riêng từng nhân vật ở `cast[].voice.provider`. Provider ngoài khai báo `plugin:<module>:<Class>`; khóa API đặt ở `projects/<slug>/.env`. `--mock-tts` cho giọng giả để thử nhịp, không dùng để phát hành.
+- **Phát âm:** `displayText` là chữ trên màn hình, `spokenText` là chữ đưa cho TTS. `spokenText` tự sinh từ `pronunciation_dict.json` của các kho tri thức mà kênh mount.
+- **Độ dài cảnh** tự giãn theo lời đọc. Mốc `cues[].atMs` là tuyệt đối trên cả video, nên đổi giọng hoặc đổi ngôn ngữ thì phải canh lại cue.
+- **Cue:** `bus` là một trong `vo`, `hero_sfx`, `ui_sfx`, `ambience`, `bgm`; `asset` là đường dẫn trong project hoặc công thức `dsp:<click|whoosh|hit|pad|air>?dur=0.5&seed=2`; `pan` từ −1 đến 1.
+- **Stem** (`--stems` hoặc `audio.exportStems`): `vo.wav`, `sfx_amb.wav`, `bgm.wav`, `me_no_vo.wav` (nhạc và hiệu ứng, để lồng ngôn ngữ khác). `vo` cộng `me_no_vo` phải bằng master.
+- **Kiểm mono:** QA đo mức mất khi gộp về mono, vì loa điện thoại thường phát mono. Trượt thì giảm độ rộng stereo của ambience hoặc BGM.
+- Loudness của job đo bằng `ebur128`. Bản đo trong pass 1 của `loudnorm` lệch tới 2 LU với clip chỉ vài giây.
+
 ## Bất biến
 
-- API key chỉ đọc từ `.env` ở gốc studio. Không ghi key vào code hay config.
+- API key chỉ đọc từ `.env`: ở gốc studio với các script tập, ở `projects/<slug>/.env` với provider TTS của job. Không ghi key vào code, config hay log.
 - Mỗi tập chỉ ghi vào thư mục của chính nó và file master `<ep>` của nó.
 - Asset nào tải về hoặc sinh ra cũng phải ghi `license`, `author`, `url`, `used_in_scene`, `duration_s` vào `sources_audio.json`.
 - Windows: FFmpeg dùng `-f null -`, không dùng `/dev/null`.

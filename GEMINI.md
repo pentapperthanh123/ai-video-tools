@@ -4,6 +4,8 @@
 
 ## Cách sử dụng Skills trong Antigravity
 
+- **Bước 0 (bắt buộc cho tác vụ kênh):** chạy `python scripts/channel_ctl.py load-context --channel <id> --task <research|script|visual|audio|qa|3d>`, rồi chỉ kích hoạt skill, rules và `INDEX.md` có trong kết quả. Danh sách dưới đây là gợi ý chung; khi hai bên khác nhau thì kết quả `load-context` thắng.
+
 - Skills được tự động phát hiện từ `.agents/skills/`. Chỉ nạp đầy đủ nội dung `SKILL.md` và `references/` khi tác vụ khớp đúng nhu cầu để tiết kiệm ngữ cảnh:
   - Phân tích video/transcript mẫu (`@dao.quanh.da.nang`, `@hoangkubi1`, v.v.) → kích hoạt `tiktok-hook-deconstructor`.
   - Lên ý tưởng hoặc viết kịch bản chuyển thể về Huế → kích hoạt `hue-reup-adapter`.
@@ -17,5 +19,5 @@
 
 ## Môi trường & Công cụ
 
-- OS: Windows (PowerShell 5.1). Chạy script hỗ trợ bằng Python (`python scripts/new_content.py ...`, `python scripts/validate_workspace.py`).
+- OS: Windows (PowerShell 5.1). Chạy script hỗ trợ bằng Python (`python scripts/new_content.py --channel <id> --slug <slug>`, `python scripts/channel_ctl.py doctor`, `python scripts/validate_workspace.py`).
 - Khi xuất kịch bản, luôn dùng bảng hoặc khối thời lượng rõ (`[00-03s]`, `[03-15s]`, ...) tách bạch `[VISUAL]`, `[TEXT]`, và `[VO]` để đội dựng đọc trực tiếp.

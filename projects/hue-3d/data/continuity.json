@@ -1,0 +1,5 @@
+{
+  "schema_version": "1.0",
+  "_doc": "Khóa giá trị payload của một layer/đạo cụ giữa các cảnh; core/qa/job_layout_qa.py kiểm. Ví dụ: \"non-la\": {\"payload\": {\"fill\": \"accent\"}, \"scenes\": [\"s1\", \"s3\"]}. Bỏ \"scenes\" thì áp cho mọi cảnh có layer đó.",
+  "entities": {}
+}

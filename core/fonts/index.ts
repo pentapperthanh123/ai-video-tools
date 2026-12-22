@@ -10,7 +10,7 @@ import type { ThemeTypography } from "../contracts/theme";
  * without params) and fails loudly if a requested subset (e.g. "vietnamese") does not exist.
  * Themes name fonts by registry key; add new families here (core), never in a project.
  */
-type Loader = (style: "normal", opts: { weights: string[]; subsets: string[] }) => { fontFamily: string };
+type Loader = (style: "normal", opts: { weights: string[]; subsets: string[] }) => { fontFamily: string; waitUntilDone?: () => Promise<unknown> };
 type Info = () => { fontFamily: string; subsets: string[]; fonts: Record<string, Record<string, Record<string, string>>> };
 
 const REGISTRY: Record<string, { load: Loader; info: Info }> = {
@@ -24,6 +24,10 @@ const REGISTRY: Record<string, { load: Loader; info: Info }> = {
 export const FONT_KEYS = Object.keys(REGISTRY);
 
 const cache = new Map<string, string>();
+const pending: Promise<unknown>[] = [];
+
+/** Resolves when every font requested so far has finished loading (google-fonts waitUntilDone). */
+export const fontsReady = (): Promise<void> => Promise.all(pending).then(() => undefined);
 
 /** Checks subsets + weights against the font's metadata; returns the list of problems (empty = ok). */
 export const verifyFont = (key: string, weights: readonly string[], subsets: readonly string[]): string[] => {
@@ -44,7 +48,9 @@ export const loadFamily = (key: string, weights: readonly string[], subsets: rea
   if (weights.length === 0 || subsets.length === 0) throw new Error(`core/fonts: ${key} needs explicit weights and subsets`);
   const problems = verifyFont(key, weights, subsets);
   if (problems.length) throw new Error(`core/fonts: ${problems.join("; ")}`);
-  const { fontFamily } = REGISTRY[key].load("normal", { weights: [...weights], subsets: [...subsets] });
+  const loaded = REGISTRY[key].load("normal", { weights: [...weights], subsets: [...subsets] });
+  if (loaded.waitUntilDone) pending.push(loaded.waitUntilDone());
+  const { fontFamily } = loaded;
   cache.set(id, fontFamily);
   return fontFamily;
 };

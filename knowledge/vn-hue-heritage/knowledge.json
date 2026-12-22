@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0",
+  "id": "vn-hue-heritage",
+  "title": "Huế — địa danh, ẩm thực, di sản & giọng địa phương",
+  "kind": "domain",
+  "region": "Thừa Thiên Huế",
+  "language": "vi",
+  "index": "INDEX.md",
+  "owners": [
+    "hue-3d"
+  ],
+  "tasks": [
+    "research",
+    "script",
+    "visual",
+    "qa"
+  ],
+  "skills": [
+    "hue-reup-adapter",
+    "hue-voice-localizer",
+    "genre-comic-hue"
+  ],
+  "voice": {
+    "levels": ".agents/skills/hue-voice-localizer/references/voice-levels.md",
+    "lexicon": ".agents/skills/hue-voice-localizer/references/hue-lexicon.md",
+    "contentPillars": ".agents/skills/hue-reup-adapter/references/hue-context-guide.md"
+  },
+  "files": [
+    "INDEX.md",
+    "places-glossary.md",
+    "entities.json",
+    "pronunciation_dict.json",
+    "facts/README.md",
+    "facts/facts.json"
+  ],
+  "externalRefs": [
+    {
+      "path": ".agents/skills/hue-reup-adapter/references/hue-context-guide.md",
+      "role": "5 trụ cột nội dung Huế, lưu ý văn hóa khi chuyển thể"
+    },
+    {
+      "path": ".agents/skills/hue-voice-localizer/references/voice-levels.md",
+      "role": "3 mức giọng Huế (Level 1/2/3)"
+    },
+    {
+      "path": ".agents/skills/hue-voice-localizer/references/hue-lexicon.md",
+      "role": "Từ vựng & tiểu từ Huế theo sắc thái"
+    },
+    {
+      "path": ".agents/skills/genre-comic-hue/references/cartoon3d_hue.md",
+      "role": "Luật thay thế cho cảnh 3D Huế"
+    }
+  ],
+  "provenance": [
+    {
+      "from": "references/hue-places-glossary.md",
+      "to": "places-glossary.md",
+      "method": "verbatim-copy",
+      "sha256": "5b45905286fd8e84b6b3c95284389b7441378b7d3780a0c3f7aab2ec1f94f6b0",
+      "copiedOn": "2026-12-22"
+    }
+  ],
+  "aliases": [
+    {
+      "path": "references/hue-places-glossary.md",
+      "status": "deprecated_alias",
+      "canonical": "knowledge/vn-hue-heritage/places-glossary.md",
+      "note": "Giữ nguyên bản gốc để tương thích ngược (rules, skill hue-reup-adapter đang trỏ tới). Sửa bản canonical; channel_ctl doctor cảnh báo khi hai bản lệch nhau."
+    }
+  ]
+}

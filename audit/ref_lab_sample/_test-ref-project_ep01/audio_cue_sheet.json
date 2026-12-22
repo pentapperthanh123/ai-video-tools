@@ -1,0 +1,207 @@
+{
+  "episode": "ep01",
+  "title": "[CẦN ĐẶT TIÊU ĐỀ] ep01",
+  "total_duration_s": 57.067,
+  "intro_outro": "none",
+  "bus1_vo": {
+    "asset": null,
+    "start_s": 0.0,
+    "gain_db": 0.0,
+    "_todo": "Thu/tổng hợp VO mới theo script.md"
+  },
+  "bus2_hero_sfx": [
+    {
+      "id": "b02_setup_hit",
+      "asset": null,
+      "beat": "b02_setup",
+      "offset_s": 0.0,
+      "anchor": "vo",
+      "gain_db": -12.0,
+      "group": "b02_setup"
+    },
+    {
+      "id": "b03_reveal_hit",
+      "asset": null,
+      "beat": "b03_reveal",
+      "offset_s": 0.0,
+      "anchor": "vo",
+      "gain_db": -12.0,
+      "group": "b03_reveal"
+    },
+    {
+      "id": "b04_proof_hit",
+      "asset": null,
+      "beat": "b04_proof",
+      "offset_s": 0.0,
+      "anchor": "vo",
+      "gain_db": -12.0,
+      "group": "b04_proof"
+    },
+    {
+      "id": "b05_turn_hit",
+      "asset": null,
+      "beat": "b05_turn",
+      "offset_s": 0.0,
+      "anchor": "vo",
+      "gain_db": -12.0,
+      "group": "b05_turn"
+    },
+    {
+      "id": "b06_outro_hit",
+      "asset": null,
+      "beat": "b06_outro",
+      "offset_s": 0.0,
+      "anchor": "vo",
+      "gain_db": -12.0,
+      "group": "b06_outro"
+    }
+  ],
+  "bus3_ui_sfx": [
+    {
+      "id": "cut02_whoosh",
+      "asset": null,
+      "beat": "cut02",
+      "offset_s": -0.08,
+      "time_s": 1.5,
+      "anchor": "vo",
+      "gain_db": -14.0
+    },
+    {
+      "id": "cut03_whoosh",
+      "asset": null,
+      "beat": "cut03",
+      "offset_s": -0.08,
+      "time_s": 3.9,
+      "anchor": "vo",
+      "gain_db": -14.0
+    },
+    {
+      "id": "cut04_whoosh",
+      "asset": null,
+      "beat": "cut04",
+      "offset_s": -0.08,
+      "time_s": 5.833,
+      "anchor": "vo",
+      "gain_db": -14.0
+    },
+    {
+      "id": "cut05_whoosh",
+      "asset": null,
+      "beat": "cut05",
+      "offset_s": -0.08,
+      "time_s": 8.433,
+      "anchor": "vo",
+      "gain_db": -14.0
+    },
+    {
+      "id": "cut06_whoosh",
+      "asset": null,
+      "beat": "cut06",
+      "offset_s": -0.08,
+      "time_s": 12.933,
+      "anchor": "vo",
+      "gain_db": -14.0
+    },
+    {
+      "id": "cut07_whoosh",
+      "asset": null,
+      "beat": "cut07",
+      "offset_s": -0.08,
+      "time_s": 16.867,
+      "anchor": "vo",
+      "gain_db": -14.0
+    },
+    {
+      "id": "cut08_whoosh",
+      "asset": null,
+      "beat": "cut08",
+      "offset_s": -0.08,
+      "time_s": 21.267,
+      "anchor": "vo",
+      "gain_db": -14.0
+    },
+    {
+      "id": "cut09_whoosh",
+      "asset": null,
+      "beat": "cut09",
+      "offset_s": -0.08,
+      "time_s": 23.767,
+      "anchor": "vo",
+      "gain_db": -14.0
+    },
+    {
+      "id": "cut10_whoosh",
+      "asset": null,
+      "beat": "cut10",
+      "offset_s": -0.08,
+      "time_s": 25.167,
+      "anchor": "vo",
+      "gain_db": -14.0
+    },
+    {
+      "id": "cut11_whoosh",
+      "asset": null,
+      "beat": "cut11",
+      "offset_s": -0.08,
+      "time_s": 29.8,
+      "anchor": "vo",
+      "gain_db": -14.0
+    },
+    {
+      "id": "cut12_whoosh",
+      "asset": null,
+      "beat": "cut12",
+      "offset_s": -0.08,
+      "time_s": 35.833,
+      "anchor": "vo",
+      "gain_db": -14.0
+    },
+    {
+      "id": "cut13_whoosh",
+      "asset": null,
+      "beat": "cut13",
+      "offset_s": -0.08,
+      "time_s": 39.233,
+      "anchor": "vo",
+      "gain_db": -14.0
+    },
+    {
+      "id": "cut14_whoosh",
+      "asset": null,
+      "beat": "cut14",
+      "offset_s": -0.08,
+      "time_s": 45.7,
+      "anchor": "vo",
+      "gain_db": -14.0
+    },
+    {
+      "id": "cut15_whoosh",
+      "asset": null,
+      "beat": "cut15",
+      "offset_s": -0.08,
+      "time_s": 54.067,
+      "anchor": "vo",
+      "gain_db": -14.0
+    }
+  ],
+  "bus4_ambience": [
+    {
+      "id": "amb_bed",
+      "asset": null,
+      "start_s": 0.0,
+      "end_s": 57.067,
+      "gain_db": -28.0
+    }
+  ],
+  "bus5_bgm": [
+    {
+      "id": "bgm_main",
+      "asset": null,
+      "start_s": 0.0,
+      "gain_db": -18.0,
+      "bpm_hint": 104.2,
+      "duck_under_vo": true,
+      "drops_ms": []
+    }
+  ]
+}

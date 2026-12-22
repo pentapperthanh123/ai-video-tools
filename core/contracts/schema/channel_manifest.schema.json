@@ -1,0 +1,257 @@
+{
+  "$defs": {
+    "ChannelPartSpec": {
+      "additionalProperties": false,
+      "description": "One clonable part of a channel: where its payload comes from and how it is bound.",
+      "properties": {
+        "mode": {
+          "default": "link",
+          "enum": [
+            "link",
+            "extend",
+            "fork"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "source": {
+          "description": "blueprint:<id> or channel:<id>",
+          "pattern": "^(blueprint|channel):[a-z0-9_-]+$",
+          "title": "Source",
+          "type": "string"
+        },
+        "override": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "extend: override JSON, relative to the channel root",
+          "title": "Override"
+        },
+        "fork": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "fork: forked payload JSON, relative to the channel root",
+          "title": "Fork"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "ChannelPartSpec",
+      "type": "object"
+    },
+    "ChannelParts": {
+      "additionalProperties": false,
+      "properties": {
+        "coreSkills": {
+          "$ref": "#/$defs/ChannelPartSpec"
+        },
+        "categorySkills": {
+          "$ref": "#/$defs/ChannelPartSpec"
+        },
+        "visualTheme": {
+          "$ref": "#/$defs/ChannelPartSpec"
+        },
+        "packs": {
+          "$ref": "#/$defs/ChannelPartSpec"
+        },
+        "voice": {
+          "$ref": "#/$defs/ChannelPartSpec"
+        },
+        "audioPalette": {
+          "$ref": "#/$defs/ChannelPartSpec"
+        },
+        "qaRules": {
+          "$ref": "#/$defs/ChannelPartSpec"
+        },
+        "knowledge": {
+          "items": {
+            "$ref": "#/$defs/KnowledgeMount"
+          },
+          "title": "Knowledge",
+          "type": "array"
+        }
+      },
+      "required": [
+        "coreSkills",
+        "categorySkills",
+        "visualTheme",
+        "packs",
+        "voice",
+        "audioPalette",
+        "qaRules"
+      ],
+      "title": "ChannelParts",
+      "type": "object"
+    },
+    "KnowledgeMount": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "access": {
+          "default": "ro",
+          "enum": [
+            "ro",
+            "rw"
+          ],
+          "title": "Access",
+          "type": "string"
+        },
+        "mode": {
+          "default": "link",
+          "enum": [
+            "link",
+            "fork"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "path": {
+          "description": "knowledge/<id> (shared) or projects/<this-channel>/knowledge/<id> (private)",
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "path"
+      ],
+      "title": "KnowledgeMount",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "projects/<id>/channel.manifest.json (or channels/_archived/<id>/channel.manifest.json).",
+  "properties": {
+    "schemaVersion": {
+      "default": "1.0",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "channelId": {
+      "pattern": "^[a-z0-9_-]+$",
+      "title": "Channelid",
+      "type": "string"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "status": {
+      "default": "active",
+      "enum": [
+        "active",
+        "draft",
+        "archived",
+        "template"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "category": {
+      "pattern": "^[a-z0-9_-]+$",
+      "title": "Category",
+      "type": "string"
+    },
+    "extendsBlueprint": {
+      "pattern": "^[a-z0-9_-]+$",
+      "title": "Extendsblueprint",
+      "type": "string"
+    },
+    "defaultProfile": {
+      "title": "Defaultprofile",
+      "type": "string"
+    },
+    "contentRoot": {
+      "title": "Contentroot",
+      "type": "string"
+    },
+    "projectRoot": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "projects/<id>; null for archived channels",
+      "title": "Projectroot"
+    },
+    "clonedFrom": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clonedfrom"
+    },
+    "archivedFrom": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Archivedfrom"
+    },
+    "parts": {
+      "$ref": "#/$defs/ChannelParts"
+    }
+  },
+  "required": [
+    "channelId",
+    "category",
+    "extendsBlueprint",
+    "defaultProfile",
+    "contentRoot",
+    "parts"
+  ],
+  "title": "ChannelManifest",
+  "type": "object"
+}

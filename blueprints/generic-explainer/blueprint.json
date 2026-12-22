@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0",
+  "id": "generic-explainer",
+  "title": "Explainer tối thiểu (kiến thức, dữ liệu, code, smoke test)",
+  "description": "Blueprint tối thiểu: chỉ skill lõi + Remotion + biên tập tiếng Việt. Dùng cho kênh kiến thức không gắn địa phương và cho project kiểm thử lõi.",
+  "primaryCategory": "explainer-data",
+  "categories": [
+    "explainer-data",
+    "code-tech",
+    "internal-qa"
+  ],
+  "defaults": {
+    "profile": "youtube_16x9",
+    "profiles": [
+      "youtube_16x9",
+      "tiktok_9x16",
+      "square_1x1"
+    ],
+    "theme": "editorial-light",
+    "packs": [
+      "comic-explainer"
+    ],
+    "videoType": "explainer",
+    "language": "vi"
+  },
+  "parts": {
+    "coreSkills": {
+      "skills": [
+        "video-core-qa",
+        "video-audio-5layer",
+        "video-reference-deconstructor"
+      ]
+    },
+    "categorySkills": {
+      "skills": [
+        "remotion-best-practices",
+        "remotion-markup",
+        "remotion-captions",
+        "remotion-render",
+        "humanizer-vi",
+        "style-guide-vi",
+        "grammar-checker-vi",
+        "translationese-cleaner-vi"
+      ],
+      "frameworks": [
+        "blueprints/generic-explainer/skills/explainer.framework.md"
+      ]
+    },
+    "visualTheme": {
+      "theme": "editorial-light",
+      "tokens": {}
+    },
+    "packs": {
+      "packs": [
+        "comic-explainer"
+      ]
+    },
+    "voice": {
+      "skills": [
+        "humanizer-vi"
+      ],
+      "framework": "blueprints/generic-explainer/skills/explainer.framework.md",
+      "level": 1,
+      "pronouns": "mình – mọi người",
+      "ttsVoice": "vi-VN-HoaiMyNeural",
+      "dialectSource": "none"
+    },
+    "audioPalette": {
+      "skills": [
+        "video-audio-5layer"
+      ],
+      "buses": [
+        "VO",
+        "Hero SFX",
+        "UI Foley",
+        "Ambience",
+        "BGM"
+      ],
+      "loudnessProfile": "{defaultProfile}",
+      "profilesFile": "config/qa_profiles.json",
+      "paletteDoc": null
+    },
+    "qaRules": {
+      "profile": "{defaultProfile}",
+      "rulesFile": "projects/{channelId}/data/qa_rules.json",
+      "factsLock": "projects/{channelId}/data/facts_lock.json",
+      "gates": [
+        "boundaries",
+        "schemas",
+        "fonts",
+        "layout",
+        "video",
+        "audio"
+      ]
+    }
+  },
+  "defaultKnowledge": [
+    {
+      "id": "shared-production",
+      "access": "ro"
+    }
+  ],
+  "contentTemplates": "content-templates"
+}

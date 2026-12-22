@@ -29,6 +29,59 @@
           "description": "QA profile id/alias used for audio/video QA",
           "title": "Qa Profile"
         },
+        "tts_voice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional TTS voice override for this episode",
+          "title": "Tts Voice"
+        },
+        "show_subtitles": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional subtitle toggle override for this episode",
+          "title": "Show Subtitles"
+        },
+        "audio_enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional audio track toggle override for this episode",
+          "title": "Audio Enabled"
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional subtitle style override for this episode",
+          "title": "Subtitle"
+        },
         "note": {
           "anyOf": [
             {
@@ -157,6 +210,50 @@
       "title": "Language",
       "type": "string"
     },
+    "category": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Category id from config/categories.json",
+      "title": "Category"
+    },
+    "video_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Video generator archetype (e.g. comic-2d, cartoon-3d, data-charts)",
+      "title": "Video Type"
+    },
+    "status": {
+      "default": "active",
+      "enum": [
+        "active",
+        "draft",
+        "archived",
+        "template"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
     "theme": {
       "title": "Theme",
       "type": "string"
@@ -233,6 +330,18 @@
     },
     "paths": {
       "$ref": "#/$defs/ProjectPathsSpec"
+    },
+    "requires": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Requires",
+      "type": "array"
+    },
+    "extensions": {
+      "additionalProperties": true,
+      "title": "Extensions",
+      "type": "object"
     }
   },
   "required": [

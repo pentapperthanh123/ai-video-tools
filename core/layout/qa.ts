@@ -1,7 +1,7 @@
 import type { AnchorMode, LayerType } from "../contracts/layout";
 
 /**
- * DOM attributes read by core/qa/layout_logic_qa.py (Playwright/Chromium bbox dump).
+ * DOM attributes read by core/qa/layout_logic_qa.py (bbox dump from Remotion's Chromium).
  * Every pack component spreads qaAttrs(...) on its root element.
  */
 export type QaMeta = {

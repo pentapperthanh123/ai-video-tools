@@ -1,0 +1,53 @@
+{
+  "extends": "_base.json",
+  "id": "test_c_square",
+  "title": "Test C: vuông 1:1, 30 fps, theme tối viết ngay trong job",
+  "profile": {
+    "ref": "square_1x1",
+    "fps": 30
+  },
+  "theme": {
+    "id": "minimal-dark",
+    "palette": {
+      "canvas": "#101418",
+      "surface": "#1B2128",
+      "ink": "#F2F4F5",
+      "accent": "#3FA7A0"
+    },
+    "typography": {
+      "displayFont": "Inter",
+      "bodyFont": "Inter",
+      "displayWeights": [
+        "800"
+      ],
+      "bodyWeights": [
+        "500"
+      ],
+      "subsets": [
+        "vietnamese",
+        "latin"
+      ]
+    },
+    "stroke": {
+      "main": 2,
+      "thin": 1
+    },
+    "shadow": {
+      "mode": "none",
+      "offsetX": 0,
+      "offsetY": 0,
+      "blur": 0,
+      "color": "#000000"
+    },
+    "radius": {
+      "card": 12,
+      "chip": 8
+    },
+    "texturePreset": "none",
+    "motionPreset": {
+      "enterDamping": 20,
+      "enterStiffness": 120,
+      "cameraEaseSec": 0.6
+    }
+  }
+}

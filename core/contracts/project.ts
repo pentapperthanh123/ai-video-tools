@@ -1,3 +1,5 @@
+import type { CameraIntent, Extensions, OrientationVariants, StoryBeat } from "./extensions";
+
 export type EraMode = "historical" | "modern" | "transition" | "neutral";
 
 export interface CaptionTrackRef {
@@ -27,6 +29,12 @@ export interface SceneManifest {
   readonly eraMode?: EraMode;
   readonly props?: readonly string[];
   readonly durationSec?: number;
+  /** Optional story metadata (extension seam; ignored by the current renderer). */
+  readonly beat?: StoryBeat;
+  readonly cameraIntent?: CameraIntent;
+  readonly orientationVariants?: OrientationVariants;
+  readonly schemaVersion?: string;
+  readonly extensions?: Extensions;
 }
 
 export interface EpisodeManifest {
@@ -39,6 +47,8 @@ export interface EpisodeManifest {
   readonly durationInFrames?: number;
   readonly timeline?: readonly EpisodeShot[];
   readonly scenes?: readonly SceneManifest[];
+  readonly schemaVersion?: string;
+  readonly extensions?: Extensions;
 }
 
 export interface FactLockEntry {
@@ -66,5 +76,9 @@ export interface ProjectManifest {
   readonly introOutro: ProjectIntroOutroConfig;
   readonly episodeIds: readonly string[];
   readonly rulesPath?: string;
+  readonly schemaVersion?: string;
+  /** Capabilities the project requires from packs/providers (checked with assertCapabilities). */
+  readonly requires?: readonly string[];
+  readonly extensions?: Extensions;
 }
 

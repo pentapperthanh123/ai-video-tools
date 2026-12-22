@@ -1,0 +1,90 @@
+{
+  "lockVersion": 1,
+  "channelId": "hue-history",
+  "note": "Provenance link/extend/fork của kênh (scripts/channel_ctl.py). Tách biệt hoàn toàn với skills-lock.json (npx skills); không chứa hash của skill cài ngoài.",
+  "parts": {
+    "coreSkills": {
+      "mode": "link",
+      "source": "blueprint:heritage-reup",
+      "sha256": "c50010ca6035af64c2588655ba73549ad9c5e02232acedf79257fc7590c6cbd3",
+      "files": {}
+    },
+    "categorySkills": {
+      "mode": "link",
+      "source": "blueprint:heritage-reup",
+      "sha256": "46dcc21d753f59d730b242ec7cca6ebd8aef7a5383b9c0442114b825b149ac06",
+      "files": {
+        "blueprints/heritage-reup/skills/reup-adapter.framework.md": "529950a6530521395e97282e1d28f19da0d53f1dfbdfd84c909589b2ba4fb1f6"
+      }
+    },
+    "visualTheme": {
+      "mode": "link",
+      "source": "blueprint:heritage-reup",
+      "sha256": "c0063fa4958c07886311212168f144064686549b6afcc1de061671d6aa628d9e",
+      "files": {}
+    },
+    "packs": {
+      "mode": "link",
+      "source": "blueprint:heritage-reup",
+      "sha256": "202cab58c53a1685e5980cffeea5d76eed467cc66fa3856d701772aff3a00ae5",
+      "files": {}
+    },
+    "voice": {
+      "mode": "link",
+      "source": "blueprint:heritage-reup",
+      "sha256": "3b94a65efdb2e62b1e9545ddc0309dacbe833e36384838ef5ab12b33829de831",
+      "files": {
+        "blueprints/heritage-reup/skills/voice-localizer.framework.md": "401341e379de7648710694b677b87dcf4d76d2f1b47a0ee46056225653bbcf97"
+      }
+    },
+    "audioPalette": {
+      "mode": "link",
+      "source": "blueprint:heritage-reup",
+      "sha256": "a2974390a359710c44067a2b15fc2147dc73738c9ab014796218919aa864da50",
+      "files": {
+        "config/qa_profiles.json": "f9a85b5ecc8be0530bd285f1f04afedc952fa368c4277b685580b1ae65548b18"
+      }
+    },
+    "qaRules": {
+      "mode": "link",
+      "source": "blueprint:heritage-reup",
+      "sha256": "dfb720085ba015138d91141efa0e54a23d0cf4ca8bf5d946c3f18abb3d6c3b16",
+      "files": {}
+    }
+  },
+  "knowledge": {
+    "vn-hue-heritage": {
+      "access": "ro",
+      "mode": "link",
+      "path": "knowledge/vn-hue-heritage",
+      "sha256": "f235f7bfd17ce4c0f03348e469d1906a508c58122fe7b981db2af0feb7489871",
+      "fileCount": 7,
+      "files": {
+        "entities.json": "218b6c07a23ef75dfe6d823c19ae4b0e635a684a6de729a455f7c2d387832bab",
+        "facts/facts.json": "bffeea659d668787d4e93ede543657920077a683f7f56deb02ec25de90b1ed65",
+        "facts/README.md": "58c32ece93221a512e68cc0ef458e5bb3c993d00ad50cb1b395b5e8ca5299cc8",
+        "INDEX.md": "de64a57c051ad6861456361f9e5625a4213bdef84eb860a775087a76f3b37b50",
+        "knowledge.json": "38ee6da43b04790c206084389ae37d83b12f9b48161f7a5b564134bf6f2404b5",
+        "places-glossary.md": "5b45905286fd8e84b6b3c95284389b7441378b7d3780a0c3f7aab2ec1f94f6b0",
+        "pronunciation_dict.json": "f1ae05ed64799a7638946462959388c1c26134a9787fff3e84b24c73fa7b6167"
+      }
+    },
+    "shared-production": {
+      "access": "ro",
+      "mode": "link",
+      "path": "knowledge/shared-production",
+      "sha256": "225b17dbf8b4ca7ef04b760025f97e132391d732857ad780b55862f5a0edcfeb",
+      "fileCount": 5,
+      "files": {
+        "hook-conventions.md": "4c4441cb34940b3192fe28aa5c3417e8c9c59ab5db472e0ce63099f717ba3f21",
+        "INDEX.md": "cb16a2ce7d536e9c57dfa2ce3524549c932ff7b58689785e16fb553b42e34a76",
+        "knowledge.json": "94419f9360a8af8ae816bf687ed9a1e78779d1cb10b69aa92d564b6e4a8e3538",
+        "open-media-licensing.md": "c3b57aa1b15401f1670e82ac61fc389a88a132e6502ee44c9df5eb62a4a4da88",
+        "reference-channels.md": "7e208aaf1ac2ccddc68cb7636916cddf357c6b9b07f6657e865fb8eaebd858f6"
+      }
+    }
+  },
+  "generated": {
+    "channel/resolved.json": "f2c6318ea24c11ef918564f45369dc8f492a83023f61089398dbfa21ae8948af"
+  }
+}

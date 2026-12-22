@@ -2,6 +2,8 @@
 paths:
   - "content/03_scripts/**"
   - "content/04_ready/**"
+  - "content/*/03_scripts/**"
+  - "content/*/04_ready/**"
 ---
 
 # Quy chuẩn Format Kịch bản Video Ngắn

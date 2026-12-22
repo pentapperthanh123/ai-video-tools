@@ -1,7 +1,10 @@
 ---
 paths:
-  - "content/**"
+  - "content/0*/**"
+  - "content/hue-*/**"
   - "references/**"
+  - "knowledge/vn-hue-heritage/**"
+  - "projects/hue-*/**"
 ---
 
 # Quy tắc giọng văn Local Huế

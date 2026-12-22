@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "categories": [
+    {
+      "id": "history-heritage",
+      "parent_id": null,
+      "label": "Lịch sử & Di sản",
+      "description": "Series kể chuyện lịch sử, di tích, nhân vật và văn hóa địa phương.",
+      "color": "#c89b3c",
+      "icon": "landmark",
+      "default_profile": "tiktok_9x16",
+      "default_theme": "neo-brutalist-paper",
+      "default_packs": [
+        "comic-explainer"
+      ],
+      "order": 1,
+      "blueprintPath": "blueprints/heritage-reup"
+    },
+    {
+      "id": "hue-cua-tui",
+      "parent_id": "history-heritage",
+      "label": "Huế Của Tui",
+      "description": "Kênh Huế Của Tui — Chuyện trên đôi bờ Hương Giang (2D comic & hoạt hình 3D).",
+      "color": "#f59e0b",
+      "icon": "landmark",
+      "default_profile": "tiktok_9x16",
+      "default_theme": "neo-brutalist-paper",
+      "default_packs": [
+        "three-showcase"
+      ],
+      "default_tts_voice": "vi-VN-HoaiMyNeural",
+      "order": 1,
+      "blueprintPath": "blueprints/heritage-reup"
+    },
+    {
+      "id": "animation-3d",
+      "label": "Hoạt hình 3D",
+      "description": "Video ngắn phong cách 2D characters trong thế giới 3D toon (Remotion + Three.js).",
+      "color": "#3b82f6",
+      "icon": "box",
+      "default_profile": "tiktok_9x16",
+      "default_theme": "neo-brutalist-paper",
+      "default_packs": [
+        "three-showcase"
+      ],
+      "order": 2,
+      "blueprintPath": "blueprints/3d-showcase"
+    },
+    {
+      "id": "explainer-data",
+      "label": "Explainer & Dữ liệu",
+      "description": "Video giải thích trực quan bằng biểu đồ, số liệu và timeline.",
+      "color": "#10b981",
+      "icon": "bar-chart",
+      "default_profile": "youtube_16x9",
+      "default_theme": "editorial-light",
+      "default_packs": [
+        "data-charts"
+      ],
+      "order": 3,
+      "blueprintPath": "blueprints/generic-explainer"
+    },
+    {
+      "id": "map-travel",
+      "label": "Bản đồ & Du lịch",
+      "description": "Kể chuyện theo hành trình địa lý, ẩm thực, quán xá và góc trải nghiệm.",
+      "color": "#f97316",
+      "icon": "map",
+      "default_profile": "tiktok_9x16",
+      "default_theme": "editorial-light",
+      "default_packs": [
+        "map-story"
+      ],
+      "order": 4,
+      "blueprintPath": "blueprints/heritage-reup"
+    },
+    {
+      "id": "code-tech",
+      "label": "Code & Công nghệ",
+      "description": "Video hướng dẫn lập trình, walkthrough kiến trúc và demo sản phẩm.",
+      "color": "#8b5cf6",
+      "icon": "code",
+      "default_profile": "youtube_16x9",
+      "default_theme": "editorial-light",
+      "default_packs": [
+        "code-walkthrough"
+      ],
+      "order": 5,
+      "blueprintPath": "blueprints/generic-explainer"
+    },
+    {
+      "id": "internal-qa",
+      "label": "Nội bộ & Smoke Test",
+      "description": "Project kiểm thử lõi render, layout đa tỉ lệ và audio pipeline.",
+      "color": "#64748b",
+      "icon": "flask",
+      "default_profile": "youtube_16x9",
+      "default_theme": "editorial-light",
+      "default_packs": [
+        "comic-explainer"
+      ],
+      "order": 99,
+      "blueprintPath": "blueprints/generic-explainer"
+    }
+  ]
+}
