@@ -79,3 +79,9 @@ projects/*/episodes/*/out/
 projects/*/episodes/*/dist_final/
 projects/*/audit/video_qa/
 audit/video_qa/
+
+# Tài s?n audio ngu?n c?a hue-3d (d?u vào render, không t? sinh l?i du?c r?): gi? trong git
+!projects/hue-3d/assets/audio/**/*.mp3
+!projects/hue-3d/assets/audio/**/*.wav
+!projects/hue-3d/assets/public/audio/**/*.mp3
+!projects/hue-3d/assets/public/audio/**/*.wav
