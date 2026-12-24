@@ -1,0 +1,20 @@
+{
+ "_doc": "Nhạc nền của tập. SINH TỰ ĐỘNG bởi tools/build_score.py; id khớp assets/audio/sources_audio.json.",
+ "episode": "ep06",
+ "duration_s": 65.995,
+ "lufs": -30.139,
+ "parts": [
+  {
+   "id": "bgm_ville_ponts_suspendus",
+   "path": "assets/audio/library/bgm/bgm_ville_ponts_suspendus.wav",
+   "from_s": 0.0,
+   "to_s": 65.995,
+   "src_from_s": 116.819,
+   "src_to_s": 182.814,
+   "speed": 1.0,
+   "fade_in_s": 0.5,
+   "fade_out_s": 1.257,
+   "lufs": -30.114
+  }
+ ]
+}

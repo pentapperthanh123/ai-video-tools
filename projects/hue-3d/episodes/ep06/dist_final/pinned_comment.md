@@ -1,0 +1,3 @@
+- Cầu sắt Bạch Hổ (1908): đoạn bắc 302,1 m, đoạn nam 102,7 m; tên gốc Dã Viên.
+- Cầu gỗ Bạch Hổ (Lợi Tế) trên sông Kẻ Vạn: sập năm 1990, xây lại thành cầu Kim Long.
+- Cầu đường bộ Dã Viên: thông xe 31/8/2012, chốt tên 12/2012 (>77% phiếu), dài 542,5 m, rộng 24,5 m, 5 nhịp, 6 vọng lâu.

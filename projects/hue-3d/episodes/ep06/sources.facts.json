@@ -1,0 +1,13 @@
+{
+  "_doc": "EP06 v1: dữ kiện khóa theo data/facts_lock.json#ep06_lock.",
+  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep06_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "facts": [
+    { "chapter": "c2", "claim": "Cầu sắt Bạch Hổ (1908): đoạn bắc 302,1 m, đoạn nam 102,7 m; tên gốc là Dã Viên.", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c3", "claim": "Cầu gỗ Bạch Hổ (Lợi Tế) trên sông Kẻ Vạn sập năm 1990, làm lại thành cầu Kim Long.", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c4", "claim": "Cầu đường bộ Dã Viên: thông xe 31/8/2012, chốt tên 12/2012 (>77% phiếu), dài 542,5 m, rộng 24,5 m, 5 nhịp, 6 vọng lâu.", "sources": ["facts_lock"], "status": "verified" }
+  ],
+  "visuals": [
+    { "id": "bach_ho_3d", "what": "Cồn Dã Viên, cầu sắt 2 đoạn, cầu đường bộ 6 vọng lâu, cầu Kẻ Vạn/Kim Long", "origin": "Dựng bằng mã three.js (src/three/sets/bachHo.ts)", "license": "Original" },
+    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" }
+  ]
+}

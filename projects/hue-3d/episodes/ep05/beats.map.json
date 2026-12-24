@@ -1,0 +1,14 @@
+[
+  { "key": "c1_moi", "scene": "ep05-c1-hook", "at": "cầu mới", "what": "Sticker vàng MỚI" },
+  { "key": "c1_phuxuan", "scene": "ep05-c1-hook", "at": "cầu phú xuân", "what": "Chỉ thẳng vào cầu Phú Xuân 3D" },
+  { "key": "c1_1970", "scene": "ep05-c1-hoi", "at": "bảy mươi", "what": "Thẻ 1970 · hơn 50 tuổi" },
+  { "key": "c2_dai", "scene": "ep05-c2-hoso", "at": "ba trăm bảy mươi tư", "what": "Thước đo dài 374,65 m" },
+  { "key": "c2_rong", "scene": "ep05-c2-hoso", "at": "mười bảy mét", "what": "Số đo rộng 17 m" },
+  { "key": "c2_sosanh", "scene": "ep05-c2-sosanh", "at": "hơn ba lần", "what": "Bảng so sánh 17 m vs 5,6 m Trường Tiền" },
+  { "key": "c3_phao", "scene": "ep05-c3-cauphao", "at": "cầu phao tạm", "what": "Cầu phao tạm 1968 nổi trên sông" },
+  { "key": "c3_no", "scene": "ep05-c3-no", "at": "hoàn thành năm", "what": "Cầu bê tông thay thế cầu phao" },
+  { "key": "c4_so", "scene": "ep05-c4-moi", "at": "mới so với", "what": "So sánh cầu phao tạm vs Phú Xuân" },
+  { "key": "c4_tt", "scene": "ep05-c4-moi", "at": "trường tiền", "what": "Nhắc anh cả Trường Tiền" },
+  { "key": "c5_chua", "scene": "ep05-c5-chot", "at": "chưa có tài liệu", "what": "Chưa rõ ai đặt tên đầu tiên" },
+  { "key": "c5_quen", "scene": "ep05-c5-chot", "at": "gọi mãi", "what": "Gọi mãi thành quen" }
+]

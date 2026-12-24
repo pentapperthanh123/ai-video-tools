@@ -1,0 +1,21 @@
+[
+  { "key": "c1_ba", "scene": "ep04-c1-hook", "at": "gãy sập tới ba lần", "what": "Mộc 3 LẦN SẬP" },
+  { "key": "c1_bac", "scene": "ep04-c1-la", "at": "bốn nhịp phía bờ bắc", "what": "Tô sáng 4 nhịp bờ bắc (tả ngạn)" },
+  { "key": "c1_nam", "scene": "ep04-c1-la", "at": "hai nhịp bờ nam", "what": "Đối chiếu 2 nhịp bờ nam còn nguyên" },
+  { "key": "c1_hoi", "scene": "ep04-c1-la", "at": "trùng hợp", "what": "Câu hỏi mở" },
+  { "key": "c2_bao", "scene": "ep04-c2-1904", "at": "bão giáp thìn", "what": "Đổi ánh sáng bão" },
+  { "key": "c2_ngay", "scene": "ep04-c2-1904", "at": "mười một tháng chín", "what": "Thẻ 11/9/1904" },
+  { "key": "c2_cuon", "scene": "ep04-c2-1904", "at": "bốn vài cầu", "what": "Nhịp bờ bắc nghiêng xuống sông (minh họa 4 vài)" },
+  { "key": "c2_minhhoa", "scene": "ep04-c2-ghichu", "at": "không quy thẳng", "what": "Ghi chú không quy thẳng số nhịp" },
+  { "key": "c3_1946", "scene": "ep04-c3-1946", "at": "bốn mươi sáu", "what": "Thẻ 1946" },
+  { "key": "c3_no", "scene": "ep04-c3-1946", "at": "bom mìn bất ngờ phát nổ", "what": "Chớp nổ + sập bờ bắc" },
+  { "key": "c3_bac", "scene": "ep04-c3-bac", "at": "nửa phía bờ bắc", "what": "Đánh dấu lần 2 cùng vùng" },
+  { "key": "c4_1968", "scene": "ep04-c4-1968", "at": "sáu mươi tám", "what": "Thẻ Tết Mậu Thân 1968" },
+  { "key": "c4_vne", "scene": "ep04-c4-1968", "at": "đêm bảy tháng hai", "what": "Nguồn VnExpress 28/10/2017" },
+  { "key": "c4_tuoitre", "scene": "ep04-c4-tuoitre", "at": "tuổi trẻ", "what": "Thẻ nguồn nhân chứng Tuổi Trẻ Kỳ 3" },
+  { "key": "c4_23h", "scene": "ep04-c4-tuoitre", "at": "hai mươi ba giờ", "what": "Đêm 23:00" },
+  { "key": "c4_tru3", "scene": "ep04-c4-tuoitre", "at": "trụ số ba", "what": "Đánh dấu trụ minh họa" },
+  { "key": "c4_nhip4", "scene": "ep04-c4-tuoitre", "at": "nhịp số bốn", "what": "Nhịp sập minh họa" },
+  { "key": "c5_ba", "scene": "ep04-c5-dauhoi", "at": "ba biến cố", "what": "3 thẻ 1904 · 1946 · 1968" },
+  { "key": "c5_chua", "scene": "ep04-c5-dauhoi", "at": "chưa khẳng định", "what": "Mộc CHƯA KHẲNG ĐỊNH" }
+]

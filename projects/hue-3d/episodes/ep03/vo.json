@@ -1,0 +1,222 @@
+{
+  "_doc": [
+    "EP03 v2, 5 chương: mở rộng chiều sâu so sánh 1900 vs 1939 vs 1995 vs 2017, chuẩn từ toàn dân, giọng Hải Đăng (vieneu).",
+    "displayText = chữ chuẩn chính tả; spokenText = chữ cho TTS đọc (không số, không viết tắt). text luôn bằng spokenText."
+  ],
+  "ep": "ep03",
+  "version": 3,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 1.2,
+  "comma_sec": 0.20,
+  "ref_audio": "",
+  "chapters": [
+    { "id": "c1", "title": "Đi ngoài vòm thép" },
+    { "id": "c2", "title": "Bản vẽ 1900" },
+    { "id": "c3", "title": "Đại tu 1937–1939" },
+    { "id": "c4", "title": "10 bao lơn & 1995" },
+    { "id": "c5", "title": "Phục hồi năm 2017" }
+  ],
+  "scenes": [
+    {
+      "id": "ep03-c1-hook",
+      "chapter": "c1",
+      "displayText": "Mỗi lần tản bộ qua cầu Trường Tiền, nếu nhìn kỹ dưới chân, bạn đang đi hẳn ra mép ngoài vòm thép, treo ngay trên mặt sông Hương.",
+      "spokenText": "Mỗi lần tản bộ qua cầu Trường Tiền, nếu nhìn kỹ dưới chân, bạn đang đi hẳn ra mép ngoài vòm thép, treo ngay trên mặt sông Hương.",
+      "text": "Mỗi lần tản bộ qua cầu Trường Tiền, nếu nhìn kỹ dưới chân, bạn đang đi hẳn ra mép ngoài vòm thép, treo ngay trên mặt sông Hương.",
+      "captions": [
+        "Mỗi lần tản bộ qua cầu Trường Tiền,",
+        "nếu nhìn kỹ dưới chân,",
+        "bạn đang đi hẳn ra mép ngoài vòm thép,",
+        "treo ngay trên mặt sông Hương."
+      ],
+      "phrases": [
+        {
+          "say": "Mỗi lần tản bộ qua cầu Trường Tiền, nếu nhìn kỹ dưới chân, bạn đang đi hẳn ra mép ngoài vòm thép, treo ngay trên mặt sông Hương.",
+          "pause": 0.0, "comma": 0.18, "temperature": 0.86, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 0.95, "speed": 1.03, "take": 1,
+          "delivery": { "style": "mo_dau", "energy": 3, "why": "Tạo cảm giác đứng thực tế trên cầu" }
+        }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep03-c1-hoi",
+      "chapter": "c1",
+      "displayText": "Trong khi xe cộ lại chạy gọn ở giữa lòng cầu. Vì sao lối đi bộ không nằm chung bên trong vòm thép?",
+      "spokenText": "Trong khi xe cộ lại chạy gọn ở giữa lòng cầu. Vì sao lối đi bộ không nằm chung bên trong vòm thép?",
+      "text": "Trong khi xe cộ lại chạy gọn ở giữa lòng cầu. Vì sao lối đi bộ không nằm chung bên trong vòm thép?",
+      "captions": [
+        "Trong khi xe cộ lại chạy gọn",
+        "ở giữa lòng cầu.",
+        "Vì sao lối đi bộ không nằm chung",
+        "bên trong vòm thép?"
+      ],
+      "phrases": [
+        {
+          "say": "Trong khi xe cộ lại chạy gọn ở giữa lòng cầu.",
+          "pause": 0.26, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1,
+          "delivery": { "style": "ke", "energy": 2, "why": "Đối chiếu làn xe bên trong" }
+        },
+        {
+          "say": "Vì sao lối đi bộ không nằm chung bên trong vòm thép?",
+          "pause": 0.0, "comma": 0.20, "temperature": 0.86, "top_k": 30, "top_p": 0.95, "repetition_penalty": 1.18, "pause_scale": 1.0, "speed": 1.02, "take": 1,
+          "delivery": { "style": "hoi", "energy": 3, "why": "Câu hỏi trung tâm dẫn vào lịch sử" }
+        }
+      ],
+      "gap_after_sec": 0.40
+    },
+    {
+      "id": "ep03-c2-1900",
+      "chapter": "c2",
+      "displayText": "Lật lại thiết kế năm 1900: cả mặt cầu ban đầu chỉ rộng đúng 6 m, nằm gọn vào giữa hai hàng vòm thép.",
+      "spokenText": "Lật lại thiết kế năm một nghìn chín trăm: cả mặt cầu ban đầu chỉ rộng đúng sáu mét, nằm gọn vào giữa hai hàng vòm thép.",
+      "text": "Lật lại thiết kế năm một nghìn chín trăm: cả mặt cầu ban đầu chỉ rộng đúng sáu mét, nằm gọn vào giữa hai hàng vòm thép.",
+      "captions": [
+        "Lật lại thiết kế năm 1900:",
+        "cả mặt cầu ban đầu chỉ rộng đúng 6 m,",
+        "nằm gọn vào giữa hai hàng vòm thép."
+      ],
+      "phrases": [
+        {
+          "say": "Lật lại thiết kế năm một nghìn chín trăm: cả mặt cầu ban đầu chỉ rộng đúng sáu mét, nằm gọn vào giữa hai hàng vòm thép.",
+          "pause": 0.0, "comma": 0.18, "temperature": 0.80, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
+          "delivery": { "style": "ke", "energy": 2, "why": "Chuyển cầu về cấu trúc 1900 trong vòm" }
+        }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep03-c2-chitiet",
+      "chapter": "c2",
+      "displayText": "Trong khoảng 6 m đó, lòng xe đã chiếm 4,5 m. Hai lề người đi bộ bị ép sát vách thép, mỗi bên chỉ còn đúng 0,75 m, hai người tránh nhau cũng chật.",
+      "spokenText": "Trong khoảng sáu mét đó, lòng xe đã chiếm bốn phẩy năm mét. Hai lề người đi bộ bị ép sát vách thép, mỗi bên chỉ còn đúng không phẩy bảy lăm mét, hai người tránh nhau cũng chật.",
+      "text": "Trong khoảng sáu mét đó, lòng xe đã chiếm bốn phẩy năm mét. Hai lề người đi bộ bị ép sát vách thép, mỗi bên chỉ còn đúng không phẩy bảy lăm mét, hai người tránh nhau cũng chật.",
+      "captions": [
+        "Trong khoảng 6 m đó, lòng xe đã chiếm 4,5 m.",
+        "Hai lề người đi bộ bị ép sát vách thép,",
+        "mỗi bên chỉ còn đúng 0,75 m,",
+        "hai người tránh nhau cũng chật."
+      ],
+      "phrases": [
+        { "say": "Trong khoảng sáu mét đó, lòng xe đã chiếm bốn phẩy năm mét.", "pause": 0.26, "comma": 0.18, "temperature": 0.8, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.0, "take": 1, "delivery": {"style": "giai_thich", "energy": 2, "why": "Chỉ số lòng xe 4,5 m"} },
+        { "say": "Hai lề người đi bộ bị ép sát vách thép, mỗi bên chỉ còn đúng không phẩy bảy lăm mét, hai người tránh nhau cũng chật.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 4, "delivery": {"style": "nhan", "energy": 2, "why": "Nhấn cảm giác chật 0,75 m"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep03-c3-1937",
+      "chapter": "c3",
+      "displayText": "Cầu ngày càng quá tải. Đến đợt đại tu từ năm 1937 đến 1939, kéo dài suốt 29 tháng, hậu duệ hãng Eiffel đã tham gia mở rộng cầu.",
+      "spokenText": "Cầu ngày càng quá tải. Đến đợt đại tu từ năm một nghìn chín trăm ba mươi bảy đến một nghìn chín trăm ba mươi chín, kéo dài suốt hai mươi chín tháng, hậu duệ hãng Ép-phen đã tham gia mở rộng cầu.",
+      "text": "Cầu ngày càng quá tải. Đến đợt đại tu từ năm một nghìn chín trăm ba mươi bảy đến một nghìn chín trăm ba mươi chín, kéo dài suốt hai mươi chín tháng, hậu duệ hãng Ép-phen đã tham gia mở rộng cầu.",
+      "captions": [
+        "Cầu ngày càng quá tải.",
+        "Đến đợt đại tu từ năm 1937 đến 1939,",
+        "kéo dài suốt 29 tháng,",
+        "hậu duệ hãng Eiffel đã tham gia mở rộng cầu."
+      ],
+      "phrases": [
+        { "say": "Cầu ngày càng quá tải.", "pause": 0.22, "comma": 0.16, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Đặt vấn đề cần mở rộng"} },
+        { "say": "Đến đợt đại tu từ năm một nghìn chín trăm ba mươi bảy đến một nghìn chín trăm ba mươi chín, kéo dài suốt hai mươi chín tháng, hậu duệ hãng Ép-phen đã tham gia mở rộng cầu.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 0.95, "speed": 1.03, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Mốc 1937–1939 (29 tháng) + đúng 1 câu Eiffel"} }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep03-c3-ngoai",
+      "chapter": "c3",
+      "displayText": "Hai lối đi bộ được dời hẳn ra ngoài vòm, mỗi lối rộng 1,95 m. Phần giữa mở lên 5,6 m cho xe. Từ đó thành nếp: người đi ngoài, xe chạy trong.",
+      "spokenText": "Hai lối đi bộ được dời hẳn ra ngoài vòm, mỗi lối rộng một phẩy chín lăm mét. Phần giữa mở lên năm phẩy sáu mét cho xe. Từ đó thành nếp: người đi ngoài, xe chạy trong.",
+      "text": "Hai lối đi bộ được dời hẳn ra ngoài vòm, mỗi lối rộng một phẩy chín lăm mét. Phần giữa mở lên năm phẩy sáu mét cho xe. Từ đó thành nếp: người đi ngoài, xe chạy trong.",
+      "captions": [
+        "Hai lối đi bộ được dời hẳn ra ngoài vòm,",
+        "mỗi lối rộng 1,95 m.",
+        "Phần giữa mở lên 5,6 m cho xe.",
+        "Từ đó thành nếp:",
+        "người đi ngoài, xe chạy trong."
+      ],
+      "phrases": [
+        { "say": "Hai lối đi bộ được dời hẳn ra ngoài vòm, mỗi lối rộng một phẩy chín lăm mét.", "pause": 0.24, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "nhan", "energy": 3, "why": "Đẩy 2 lối đi ra ngoài khung vòm 3D"} },
+        { "say": "Phần giữa mở lên năm phẩy sáu mét cho xe.", "pause": 0.24, "comma": 0.18, "temperature": 0.8, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "giai_thich", "energy": 2, "why": "Số đo lòng xe nới lên 5,6 m"} },
+        { "say": "Từ đó thành nếp: người đi ngoài, xe chạy trong.", "pause": 0.0, "comma": 0.18, "temperature": 0.86, "top_k": 28, "top_p": 0.95, "repetition_penalty": 1.18, "pause_scale": 1.0, "speed": 0.99, "take": 1, "delivery": {"style": "chot", "energy": 3, "why": "Câu chốt dễ nhớ"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep03-c4-baolon",
+      "chapter": "c4",
+      "displayText": "Đợt sửa năm 1939 còn gắn thêm 10 bao lơn vươn ra ngay trên đầu 5 trụ cầu, mỗi trụ 2 bên để người đi bộ dừng chân ngắm sông.",
+      "spokenText": "Đợt sửa năm một nghìn chín trăm ba mươi chín còn gắn thêm mười bao lơn vươn ra ngay trên đầu năm trụ cầu, mỗi trụ hai bên để người đi bộ dừng chân ngắm sông.",
+      "text": "Đợt sửa năm một nghìn chín trăm ba mươi chín còn gắn thêm mười bao lơn vươn ra ngay trên đầu năm trụ cầu, mỗi trụ hai bên để người đi bộ dừng chân ngắm sông.",
+      "captions": [
+        "Đợt sửa năm 1939 còn gắn thêm",
+        "10 bao lơn vươn ra ngay trên đầu",
+        "5 trụ cầu, mỗi trụ 2 bên",
+        "để người đi bộ dừng chân ngắm sông."
+      ],
+      "phrases": [
+        {
+          "say": "Đợt sửa năm một nghìn chín trăm ba mươi chín còn gắn thêm mười bao lơn vươn ra ngay trên đầu năm trụ cầu, mỗi trụ hai bên để người đi bộ dừng chân ngắm sông.",
+          "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1,
+          "delivery": { "style": "ke", "energy": 2, "why": "5 trụ nhân 2 bên bằng 10 bao lơn" }
+        }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep03-c4-cat",
+      "chapter": "c4",
+      "displayText": "Nhưng tới năm 1995, toàn bộ 10 bao lơn này đã bị cắt bỏ hết, để lại lối đi chạy thẳng suốt hơn hai mươi năm.",
+      "spokenText": "Nhưng tới năm một nghìn chín trăm chín mươi lăm, toàn bộ mười bao lơn này đã bị cắt bỏ hết, để lại lối đi chạy thẳng suốt hơn hai mươi năm.",
+      "text": "Nhưng tới năm một nghìn chín trăm chín mươi lăm, toàn bộ mười bao lơn này đã bị cắt bỏ hết, để lại lối đi chạy thẳng suốt hơn hai mươi năm.",
+      "captions": [
+        "Nhưng tới năm 1995,",
+        "toàn bộ 10 bao lơn này đã bị cắt bỏ hết,",
+        "để lại lối đi chạy thẳng",
+        "suốt hơn hai mươi năm."
+      ],
+      "phrases": [
+        { "say": "Nhưng tới năm một nghìn chín trăm chín mươi lăm, toàn bộ mười bao lơn này đã bị cắt bỏ hết, để lại lối đi chạy thẳng suốt hơn hai mươi năm.", "pause": 0.0, "comma": 0.2, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 6, "delivery": {"style": "bat_ngo", "energy": 2, "why": "Chuyển sang chuyện bao lơn biến mất năm 1995"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep03-c5-phuchoi",
+      "chapter": "c5",
+      "displayText": "Phải từ tháng 8 năm 2017, bao lơn mới được phục hồi lại dạng nửa lục giác, rộng 1,25 m, theo đúng hoa văn thời Bảo Đại.",
+      "spokenText": "Phải từ tháng tám năm hai nghìn không trăm mười bảy, bao lơn mới được phục hồi lại dạng nửa lục giác, rộng một phẩy hai lăm mét, theo đúng hoa văn thời Bảo Đại.",
+      "text": "Phải từ tháng tám năm hai nghìn không trăm mười bảy, bao lơn mới được phục hồi lại dạng nửa lục giác, rộng một phẩy hai lăm mét, theo đúng hoa văn thời Bảo Đại.",
+      "captions": [
+        "Phải từ tháng 8 năm 2017,",
+        "bao lơn mới được phục hồi lại",
+        "dạng nửa lục giác, rộng 1,25 m,",
+        "theo đúng hoa văn thời Bảo Đại."
+      ],
+      "phrases": [
+        {
+          "say": "Phải từ tháng tám năm hai nghìn không trăm mười bảy, bao lơn mới được phục hồi lại dạng nửa lục giác, rộng một phẩy hai lăm mét, theo đúng hoa văn thời Bảo Đại.",
+          "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
+          "delivery": { "style": "ke", "energy": 2, "why": "Chi tiết phục hồi 8/2017" }
+        }
+      ],
+      "gap_after_sec": 0.25
+    },
+    {
+      "id": "ep03-c5-ket",
+      "chapter": "c5",
+      "displayText": "Còn nếp người đi ngoài, xe chạy trong thì vẫn giữ tới hôm nay.",
+      "spokenText": "Còn nếp người đi ngoài, xe chạy trong thì vẫn giữ tới hôm nay.",
+      "text": "Còn nếp người đi ngoài, xe chạy trong thì vẫn giữ tới hôm nay.",
+      "captions": [
+        "Còn nếp người đi ngoài, xe chạy trong",
+        "thì vẫn giữ tới hôm nay."
+      ],
+      "phrases": [
+        { "say": "Còn nếp người đi ngoài, xe chạy trong thì vẫn giữ tới hôm nay.", "pause": 0.0, "comma": 0.18, "temperature": 0.86, "top_k": 28, "top_p": 0.95, "repetition_penalty": 1.18, "pause_scale": 1.0, "speed": 0.99, "take": 5, "delivery": {"style": "chot", "energy": 2, "why": "Câu chốt của cả tập, nhắc lại nếp đi đã nói ở chương 3"} }
+      ],
+      "gap_after_sec": 0.0
+    }
+  ]
+}

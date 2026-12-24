@@ -1,0 +1,124 @@
+{
+  "_doc": ["EP12 v3, 5 chương (~62s): mở rộng nhịp kể từ toàn dân, giọng Hải Đăng (vieneu). Khóa đúng NNC Hồ Vĩnh, lễ hằng thuận & chuông 1815 (108 tiếng) tách biệt chuông 1710."],
+  "ep": "ep12", "version": 4, "engine": "vieneu", "voice": "hai-dang",
+  "tempo": 1.0, "gap_sec": 0.12, "lead_in_sec": 0.05, "tail_sec": 1.2, "comma_sec": 0.22, "ref_audio": "",
+  "chapters": [
+    { "id": "c1", "title": "Lời nguyền chia tay?" },
+    { "id": "c2", "title": "Chỉ là tin đồn" },
+    { "id": "c3", "title": "Lễ hằng thuận" },
+    { "id": "c4", "title": "Chuông năm 1815" },
+    { "id": "c5", "title": "108 tiếng chuông" }
+  ],
+  "scenes": [
+    {
+      "id": "ep12-c1-hook",
+      "chapter": "c1",
+      "displayText": "Đi Huế mà đang yêu, chắc nhiều bạn từng nghe lời rỉ tai nửa đùa nửa thật: cùng người thương bước qua cổng chùa Thiên Mụ là dễ chia tay. Thậm chí có người còn ngại rủ nhau ghé chùa vì sợ vận xui. Vậy lời nguyền đó có thật hay chỉ là tin đồn?",
+      "spokenText": "Đi Huế mà đang yêu, chắc nhiều bạn từng nghe lời rỉ tai nửa đùa nửa thật: cùng người thương bước qua cổng chùa Thiên Mụ là dễ chia tay. Thậm chí có người còn ngại rủ nhau ghé chùa vì sợ vận xui. Vậy lời nguyền đó có thật hay chỉ là tin đồn?",
+      "text": "Đi Huế mà đang yêu, chắc nhiều bạn từng nghe lời rỉ tai nửa đùa nửa thật: cùng người thương bước qua cổng chùa Thiên Mụ là dễ chia tay. Thậm chí có người còn ngại rủ nhau ghé chùa vì sợ vận xui. Vậy lời nguyền đó có thật hay chỉ là tin đồn?",
+      "captions": [
+        "Đi Huế mà đang yêu, chắc nhiều bạn",
+        "từng nghe lời rỉ tai nửa đùa nửa thật:",
+        "cùng người thương bước qua",
+        "cổng chùa Thiên Mụ là dễ chia tay.",
+        "Thậm chí có người còn ngại",
+        "rủ nhau ghé chùa vì sợ vận xui.",
+        "Vậy lời nguyền đó có thật",
+        "hay chỉ là tin đồn?"
+      ],
+      "phrases": [
+        { "say": "Đi Huế mà đang yêu, chắc nhiều bạn từng nghe lời rỉ tai nửa đùa nửa thật: cùng người thương bước qua cổng chùa Thiên Mụ là dễ chia tay.", "pause": 0.24, "comma": 0.2, "temperature": 0.85, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 4, "delivery": {"style": "mo_dau", "energy": 3, "why": "Câu đùa quen tai của du khách"} },
+        { "say": "Thậm chí có người còn ngại rủ nhau ghé chùa vì sợ vận xui.", "pause": 0.22, "comma": 0.18, "temperature": 0.83, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Tâm lý né đi cùng nhau"} },
+        { "say": "Vậy lời nguyền đó có thật hay chỉ là tin đồn?", "pause": 0.0, "comma": 0.2, "temperature": 0.86, "top_k": 30, "top_p": 0.95, "repetition_penalty": 1.18, "pause_scale": 1.0, "speed": 1.0, "take": 1, "delivery": {"style": "hoi", "energy": 2, "why": "Câu hỏi mở"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep12-c2-tindon",
+      "chapter": "c2",
+      "displayText": "Theo nhà nghiên cứu Hồ Vĩnh, câu chuyện chia tay thực chất chỉ là tin đồn dân gian hoàn toàn không có thật. Lời đồn cứ truyền miệng từ người này sang người khác, qua nhiều năm tháng nghe lâu rồi thành quen tai, chứ không xuất phát từ di tích chùa hay sử sách.",
+      "spokenText": "Theo nhà nghiên cứu Hồ Vĩnh, câu chuyện chia tay thực chất chỉ là tin đồn dân gian hoàn toàn không có thật. Lời đồn cứ truyền miệng từ người này sang người khác, qua nhiều năm tháng nghe lâu rồi thành quen tai, chứ không xuất phát từ di tích chùa hay sử sách.",
+      "text": "Theo nhà nghiên cứu Hồ Vĩnh, câu chuyện chia tay thực chất chỉ là tin đồn dân gian hoàn toàn không có thật. Lời đồn cứ truyền miệng từ người này sang người khác, qua nhiều năm tháng nghe lâu rồi thành quen tai, chứ không xuất phát từ di tích chùa hay sử sách.",
+      "captions": [
+        "Theo nhà nghiên cứu Hồ Vĩnh,",
+        "câu chuyện chia tay thực chất",
+        "chỉ là tin đồn dân gian",
+        "hoàn toàn không có thật.",
+        "Lời đồn cứ truyền miệng",
+        "từ người này sang người khác,",
+        "qua nhiều năm tháng",
+        "nghe lâu rồi thành quen tai,",
+        "chứ không xuất phát",
+        "từ di tích chùa hay sử sách."
+      ],
+      "phrases": [
+        { "say": "Theo nhà nghiên cứu Hồ Vĩnh, câu chuyện chia tay thực chất chỉ là tin đồn dân gian hoàn toàn không có thật.", "pause": 0.24, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.0, "take": 1, "delivery": {"style": "bao_tin", "energy": 2, "why": "Dẫn nguồn NNC Hồ Vĩnh"} },
+        { "say": "Lời đồn cứ truyền miệng từ người này sang người khác, qua nhiều năm tháng nghe lâu rồi thành quen tai, chứ không xuất phát từ di tích chùa hay sử sách.", "pause": 0.0, "comma": 0.2, "temperature": 0.8, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 0.99, "take": 5, "delivery": {"style": "giai_thich", "energy": 2, "why": "Bóc tách tin đồn"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep12-c3-hangthuan",
+      "chapter": "c3",
+      "displayText": "Thậm chí thực tế hoàn toàn ngược lại: chính chùa Thiên Mụ từng tổ chức lễ hằng thuận, tức nghi lễ cưới trang nghiêm theo Phật giáo để chúc phúc cho các đôi lứa gắn bó lâu dài, cùng nhau xây dựng đời sống thuận hòa êm ấm.",
+      "spokenText": "Thậm chí thực tế hoàn toàn ngược lại: chính chùa Thiên Mụ từng tổ chức lễ hằng thuận, tức nghi lễ cưới trang nghiêm theo Phật giáo để chúc phúc cho các đôi lứa gắn bó lâu dài, cùng nhau xây dựng đời sống thuận hòa êm ấm.",
+      "text": "Thậm chí thực tế hoàn toàn ngược lại: chính chùa Thiên Mụ từng tổ chức lễ hằng thuận, tức nghi lễ cưới trang nghiêm theo Phật giáo để chúc phúc cho các đôi lứa gắn bó lâu dài, cùng nhau xây dựng đời sống thuận hòa êm ấm.",
+      "captions": [
+        "Thậm chí thực tế hoàn toàn ngược lại:",
+        "chính chùa Thiên Mụ",
+        "từng tổ chức lễ hằng thuận,",
+        "tức nghi lễ cưới trang nghiêm",
+        "theo Phật giáo để chúc phúc",
+        "cho các đôi lứa gắn bó lâu dài,",
+        "cùng nhau xây dựng",
+        "đời sống thuận hòa êm ấm."
+      ],
+      "phrases": [
+        { "say": "Thậm chí thực tế hoàn toàn ngược lại: chính chùa Thiên Mụ từng tổ chức lễ hằng thuận, tức nghi lễ cưới trang nghiêm theo Phật giáo để chúc phúc cho các đôi lứa gắn bó lâu dài, cùng nhau xây dựng đời sống thuận hòa êm ấm.", "pause": 0.25, "comma": 0.2, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 0.98, "take": 1, "delivery": {"style": "nhan", "energy": 3, "why": "Phản bác gọn gàng bằng lễ hằng thuận"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep12-c4-chuong1815",
+      "chapter": "c4",
+      "displayText": "Điều nên nhớ nhất khi lên Thiên Mụ lại nằm ở tiếng chuông chùa. Ngoài Đại Hồng Chung năm 1710 đã nhắc ở tập trước, chùa còn có riêng quả chuông đúc năm 1815 hoàn toàn tách biệt, để hai di vật không bị nhầm lẫn với nhau.",
+      "spokenText": "Điều nên nhớ nhất khi lên Thiên Mụ lại nằm ở tiếng chuông chùa. Ngoài Đại Hồng Chung năm một nghìn bảy trăm mười đã nhắc ở tập trước, chùa còn có riêng quả chuông đúc năm một nghìn tám trăm mười lăm hoàn toàn tách biệt, để hai di vật không bị nhầm lẫn với nhau.",
+      "text": "Điều nên nhớ nhất khi lên Thiên Mụ lại nằm ở tiếng chuông chùa. Ngoài Đại Hồng Chung năm một nghìn bảy trăm mười đã nhắc ở tập trước, chùa còn có riêng quả chuông đúc năm một nghìn tám trăm mười lăm hoàn toàn tách biệt, để hai di vật không bị nhầm lẫn với nhau.",
+      "captions": [
+        "Điều nên nhớ nhất khi lên Thiên Mụ",
+        "lại nằm ở tiếng chuông chùa.",
+        "Ngoài Đại Hồng Chung năm 1710",
+        "đã nhắc ở tập trước,",
+        "chùa còn có riêng quả chuông",
+        "đúc năm 1815 hoàn toàn tách biệt,",
+        "để hai di vật không bị nhầm lẫn với nhau."
+      ],
+      "phrases": [
+        { "say": "Điều nên nhớ nhất khi lên Thiên Mụ lại nằm ở tiếng chuông chùa.", "pause": 0.24, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 0.99, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Dịu nhịp, nghe chuông"} },
+        { "say": "Ngoài Đại Hồng Chung năm một nghìn bảy trăm mười đã nhắc ở tập trước, chùa còn có riêng quả chuông đúc năm một nghìn tám trăm mười lăm hoàn toàn tách biệt, để hai di vật không bị nhầm lẫn với nhau.", "pause": 0.0, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.0, "take": 1, "delivery": {"style": "giai_thich", "energy": 2, "why": "Tách rõ chuông 1815 vs Đại Hồng Chung 1710"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep12-c5-108",
+      "chapter": "c5",
+      "displayText": "Quả chuông năm 1815 này được thỉnh đủ 108 tiếng ngân vang khắp đồi Hà Khê. Tiếng chuông vốn gợi cảm giác bình an, nên lần sau đến Huế, hai bạn cứ yên tâm nắm tay nhau bước qua cổng Tam Quan nghe tiếng chuông.",
+      "spokenText": "Quả chuông năm một nghìn tám trăm mười lăm này được thỉnh đủ một trăm linh tám tiếng ngân vang khắp đồi Hà Khê. Tiếng chuông vốn gợi cảm giác bình an, nên lần sau đến Huế, hai bạn cứ yên tâm nắm tay nhau bước qua cổng Tam Quan nghe tiếng chuông.",
+      "text": "Quả chuông năm một nghìn tám trăm mười lăm này được thỉnh đủ một trăm linh tám tiếng ngân vang khắp đồi Hà Khê. Tiếng chuông vốn gợi cảm giác bình an, nên lần sau đến Huế, hai bạn cứ yên tâm nắm tay nhau bước qua cổng Tam Quan nghe tiếng chuông.",
+      "captions": [
+        "Quả chuông năm 1815 này",
+        "được thỉnh đủ 108 tiếng",
+        "ngân vang khắp đồi Hà Khê.",
+        "Tiếng chuông vốn gợi cảm giác bình an,",
+        "nên lần sau đến Huế,",
+        "hai bạn cứ yên tâm nắm tay nhau",
+        "bước qua cổng Tam Quan nghe tiếng chuông."
+      ],
+      "phrases": [
+        { "say": "Quả chuông năm một nghìn tám trăm mười lăm này được thỉnh đủ một trăm linh tám tiếng ngân vang khắp đồi Hà Khê.", "pause": 0.3, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 0.98, "take": 1, "delivery": {"style": "nhan", "energy": 2, "why": "108 tiếng chuông"} },
+        { "say": "Tiếng chuông vốn gợi cảm giác bình an, nên lần sau đến Huế, hai bạn cứ yên tâm nắm tay nhau bước qua cổng Tam Quan nghe tiếng chuông.", "pause": 0.0, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 0.99, "take": 1, "delivery": {"style": "chot", "energy": 2, "why": "Kết ấm áp"} }
+      ],
+      "gap_after_sec": 0.0
+    }
+  ]
+}

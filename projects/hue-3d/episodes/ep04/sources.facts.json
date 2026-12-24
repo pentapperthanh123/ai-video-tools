@@ -1,0 +1,19 @@
+{
+  "_doc": "EP04 v1: tuân thủ tuyệt đối data/facts_lock.json#ep04_lock và data/era_rules.json#collapse_north_bank.",
+  "sources": [
+    { "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep04_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null },
+    { "id": "tuoitre_ky3", "author": "Báo Tuổi Trẻ", "title": "Lời kể nhân chứng vụ sập cầu Trường Tiền Tết Mậu Thân 1968 (Kỳ 3)", "publisher": "Tuổi Trẻ", "date": null, "url": null },
+    { "id": "vnexpress_2017", "author": null, "title": "Trường Tiền - cây cầu thế kỷ của xứ Huế (ghi đêm 7/2/1968)", "publisher": "VnExpress", "date": "2017-10-28", "url": "https://vnexpress.net/projects/truong-tien-cay-cau-the-ky-cua-xu-hue-3654463/index.html" }
+  ],
+  "facts": [
+    { "chapter": "c2", "claim": "Bão Giáp Thìn 11/9/1904 cuốn 4 vài cầu phía bờ bắc (không quy ra nhịp).", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c3", "claim": "Năm 1946 bom mìn đánh sập cầu phía bờ bắc.", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c4", "claim": "Tết Mậu Thân 1968, lúc 23h, trụ số 3 bị phá, nhịp số 4 sập — theo lời kể nhân chứng (báo Tuổi Trẻ); VnExpress ghi đêm 7/2/1968.", "sources": ["facts_lock", "tuoitre_ky3", "vnexpress_2017"], "status": "witness" },
+    { "chapter": "c5", "claim": "Chiều đánh số trụ và lý do cả 3 lần cùng trúng nửa bờ bắc chưa khẳng định; hình chỉ minh họa vị trí.", "sources": ["facts_lock"], "status": "[CẦN XÁC MINH]" }
+  ],
+  "visuals": [
+    { "id": "bridge_3d", "what": "Cầu Trường Tiền 3D minh họa 3 lần sập đều ở nửa bờ bắc (+x)", "origin": "Dựng bằng mã three.js của dự án", "license": "Original" },
+    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" },
+    { "id": "graphics_2d", "what": "Nhãn bờ bắc/tả ngạn, dòng chú thích vị trí minh họa, thẻ 3 mốc năm", "origin": "SVG/HTML vẽ bằng mã trong src/episodes/ep04 và src/sheet", "license": "Original" }
+  ]
+}

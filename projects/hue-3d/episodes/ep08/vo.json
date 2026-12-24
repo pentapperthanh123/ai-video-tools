@@ -1,0 +1,149 @@
+{
+  "_doc": [
+    "EP08 v2, 5 chương: mở rộng chiều sâu Cầu Nguyễn Hoàng (26/3/2025, ≈380 m × 43 m, 6 làn, 64 lọng vàng 'Hạc chầu Thiên Mụ') & Cầu vượt cửa biển Thuận An (≈2,36 km, 4 làn, 30/4/2026), chuẩn từ toàn dân, giọng Hải Đăng (vieneu)."
+  ],
+  "ep": "ep08",
+  "version": 3,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 1.2,
+  "comma_sec": 0.20,
+  "ref_audio": "",
+  "chapters": [
+    { "id": "c1", "title": "2 cầu mới 2025–2026" },
+    { "id": "c2", "title": "Cầu Nguyễn Hoàng" },
+    { "id": "c3", "title": "64 cây lọng vàng" },
+    { "id": "c4", "title": "Cửa biển Thuận An" },
+    { "id": "c5", "title": "Huế hôm nay" }
+  ],
+  "scenes": [
+    {
+      "id": "ep08-c1-hook",
+      "chapter": "c1",
+      "displayText": "Trong hai năm 2025 và 2026, sông Hương và vùng cửa biển Huế nối tiếp nhau đón hai cây cầu quy mô lớn, làm thay đổi hẳn bức tranh giao thông cố đô.",
+      "spokenText": "Trong hai năm hai nghìn không trăm hai mươi lăm và hai nghìn không trăm hai mươi sáu, sông Hương và vùng cửa biển Huế nối tiếp nhau đón hai cây cầu quy mô lớn, làm thay đổi hẳn bức tranh giao thông cố đô.",
+      "text": "Trong hai năm hai nghìn không trăm hai mươi lăm và hai nghìn không trăm hai mươi sáu, sông Hương và vùng cửa biển Huế nối tiếp nhau đón hai cây cầu quy mô lớn, làm thay đổi hẳn bức tranh giao thông cố đô.",
+      "captions": [
+        "Trong hai năm 2025 và 2026,",
+        "sông Hương và vùng cửa biển Huế",
+        "nối tiếp nhau đón hai cây cầu quy mô lớn,",
+        "làm thay đổi hẳn bức tranh giao thông cố đô."
+      ],
+      "phrases": [
+        { "say": "Trong hai năm hai nghìn không trăm hai mươi lăm và hai nghìn không trăm hai mươi sáu, sông Hương và vùng cửa biển Huế nối tiếp nhau đón hai cây cầu quy mô lớn,", "pause": 0.22, "comma": 0.18, "temperature": 0.85, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "mo_dau", "energy": 3, "why": "Cặp mốc 2025–2026"} },
+        { "say": "làm thay đổi hẳn bức tranh giao thông cố đô.", "pause": 0.0, "comma": 0.18, "temperature": 0.83, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "nhan", "energy": 3, "why": "Tác động hạ tầng"} }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep08-c1-doi",
+      "chapter": "c1",
+      "displayText": "Một cây bắc qua sông Hương nổi bật với hàng lọng vàng rực rỡ. Cây kia vươn thẳng qua vùng cửa biển Thuận An lộng gió.",
+      "spokenText": "Một cây bắc qua sông Hương nổi bật với hàng lọng vàng rực rỡ. Cây kia vươn thẳng qua vùng cửa biển Thuận An lộng gió.",
+      "text": "Một cây bắc qua sông Hương nổi bật với hàng lọng vàng rực rỡ. Cây kia vươn thẳng qua vùng cửa biển Thuận An lộng gió.",
+      "captions": [
+        "Một cây bắc qua sông Hương nổi bật",
+        "với hàng lọng vàng rực rỡ.",
+        "Cây kia vươn thẳng",
+        "qua vùng cửa biển Thuận An lộng gió."
+      ],
+      "phrases": [
+        { "say": "Một cây bắc qua sông Hương nổi bật với hàng lọng vàng rực rỡ.", "pause": 0.22, "comma": 0.18, "temperature": 0.83, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Điểm nhấn Nguyễn Hoàng"} },
+        { "say": "Cây kia vươn thẳng qua vùng cửa biển Thuận An lộng gió.", "pause": 0.0, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Cắt sang Thuận An"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep08-c2-nh",
+      "chapter": "c2",
+      "displayText": "Đầu tiên là cầu Nguyễn Hoàng bắc qua sông Hương, thông xe ngày 26 tháng 3 năm 2025. Cầu dài khoảng 380 m, nhưng mặt cầu rộng tới 43 m với 6 làn xe.",
+      "spokenText": "Đầu tiên là cầu Nguyễn Hoàng bắc qua sông Hương, thông xe ngày hai mươi sáu tháng ba năm hai nghìn không trăm hai mươi lăm. Cầu dài khoảng ba trăm tám mươi mét, nhưng mặt cầu rộng tới bốn mươi ba mét với sáu làn xe.",
+      "text": "Đầu tiên là cầu Nguyễn Hoàng bắc qua sông Hương, thông xe ngày hai mươi sáu tháng ba năm hai nghìn không trăm hai mươi lăm. Cầu dài khoảng ba trăm tám mươi mét, nhưng mặt cầu rộng tới bốn mươi ba mét với sáu làn xe.",
+      "captions": [
+        "Đầu tiên là cầu Nguyễn Hoàng",
+        "bắc qua sông Hương,",
+        "thông xe ngày 26 tháng 3 năm 2025.",
+        "Cầu dài khoảng 380 m,",
+        "nhưng mặt cầu rộng tới 43 m với 6 làn xe."
+      ],
+      "phrases": [
+        { "say": "Đầu tiên là cầu Nguyễn Hoàng bắc qua sông Hương, thông xe ngày hai mươi sáu tháng ba năm hai nghìn không trăm hai mươi lăm.", "pause": 0.24, "comma": 0.18, "temperature": 0.81, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "bao_tin", "energy": 2, "why": "Mốc 26/3/2025"} },
+        { "say": "Cầu dài khoảng ba trăm tám mươi mét, nhưng mặt cầu rộng tới bốn mươi ba mét với sáu làn xe.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "nhan", "energy": 2, "why": "Số đo ~380 m x 43 m, 6 làn"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep08-c3-long",
+      "chapter": "c3",
+      "displayText": "Điều khiến ai đi qua cầu Nguyễn Hoàng cũng ngoái nhìn là dáng vòm thép vàng tạo hình “Hạc chầu Thiên Mụ”. Dọc hai bên cầu xếp thẳng tắp 64 cây lọng vàng cung đình.",
+      "spokenText": "Điều khiến ai đi qua cầu Nguyễn Hoàng cũng ngoái nhìn là dáng vòm thép vàng tạo hình Hạc chầu Thiên Mụ. Dọc hai bên cầu xếp thẳng tắp sáu mươi tư cây lọng vàng cung đình.",
+      "text": "Điều khiến ai đi qua cầu Nguyễn Hoàng cũng ngoái nhìn là dáng vòm thép vàng tạo hình Hạc chầu Thiên Mụ. Dọc hai bên cầu xếp thẳng tắp sáu mươi tư cây lọng vàng cung đình.",
+      "captions": [
+        "Điều khiến ai đi qua cầu Nguyễn Hoàng",
+        "cũng ngoái nhìn là dáng vòm thép vàng",
+        "tạo hình “Hạc chầu Thiên Mụ”.",
+        "Dọc hai bên cầu xếp thẳng tắp",
+        "64 cây lọng vàng cung đình."
+      ],
+      "phrases": [
+        { "say": "Điều khiến ai đi qua cầu Nguyễn Hoàng cũng ngoái nhìn là dáng vòm thép vàng tạo hình Hạc chầu Thiên Mụ.", "pause": 0.24, "comma": 0.18, "temperature": 0.83, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Biểu tượng Hạc chầu Thiên Mụ"} },
+        { "say": "Dọc hai bên cầu xếp thẳng tắp sáu mươi tư cây lọng vàng cung đình.", "pause": 0.0, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "nhan", "energy": 3, "why": "Nhấn 64 lọng vàng"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep08-c4-thuanan",
+      "chapter": "c4",
+      "displayText": "Còn đi thẳng ra hướng biển là cầu vượt cửa biển Thuận An, với hai trụ tháp dây văng sừng sững giữa đầm phá và biển khơi.",
+      "spokenText": "Còn đi thẳng ra hướng biển là cầu vượt cửa biển Thuận An, với hai trụ tháp dây văng sừng sững giữa đầm phá và biển khơi.",
+      "text": "Còn đi thẳng ra hướng biển là cầu vượt cửa biển Thuận An, với hai trụ tháp dây văng sừng sững giữa đầm phá và biển khơi.",
+      "captions": [
+        "Còn đi thẳng ra hướng biển",
+        "là cầu vượt cửa biển Thuận An,",
+        "với hai trụ tháp dây văng sừng sững",
+        "giữa đầm phá và biển khơi."
+      ],
+      "phrases": [
+        { "say": "Còn đi thẳng ra hướng biển là cầu vượt cửa biển Thuận An, với hai trụ tháp dây văng sừng sững giữa đầm phá và biển khơi.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Chuyển cảnh sang cửa biển"} }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep08-c4-so",
+      "chapter": "c4",
+      "displayText": "Công trình có tổng chiều dài khoảng 2,36 km với 4 làn xe rộng rãi, đạt cột mốc thông xe kỹ thuật vào ngày 30 tháng 4 năm 2026.",
+      "spokenText": "Công trình có tổng chiều dài khoảng hai phẩy ba sáu ki lô mét với bốn làn xe rộng rãi, đạt cột mốc thông xe kỹ thuật vào ngày ba mươi tháng tư năm hai nghìn không trăm hai mươi sáu.",
+      "text": "Công trình có tổng chiều dài khoảng hai phẩy ba sáu ki lô mét với bốn làn xe rộng rãi, đạt cột mốc thông xe kỹ thuật vào ngày ba mươi tháng tư năm hai nghìn không trăm hai mươi sáu.",
+      "captions": [
+        "Công trình có tổng chiều dài khoảng 2,36 km",
+        "với 4 làn xe rộng rãi,",
+        "đạt cột mốc thông xe kỹ thuật",
+        "vào ngày 30 tháng 4 năm 2026."
+      ],
+      "phrases": [
+        { "say": "Công trình có tổng chiều dài khoảng hai phẩy ba sáu ki lô mét với bốn làn xe rộng rãi, đạt cột mốc thông xe kỹ thuật vào ngày ba mươi tháng tư năm hai nghìn không trăm hai mươi sáu.", "pause": 0.0, "comma": 0.18, "temperature": 0.81, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 0, "delivery": {"style": "bao_tin", "energy": 3, "why": "Mốc 2,36 km · 4 làn · 30/4/2026"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep08-c5-chot",
+      "chapter": "c5",
+      "displayText": "Từ cầu 64 lọng vàng giữa lòng thành phố đến cây cầu vươn ra cửa biển, Huế hôm nay mang dáng vẻ hiện đại nhưng vẫn giữ hồn di sản.",
+      "spokenText": "Từ cầu sáu mươi tư lọng vàng giữa lòng thành phố đến cây cầu vươn ra cửa biển, Huế hôm nay mang dáng vẻ hiện đại nhưng vẫn giữ hồn di sản.",
+      "text": "Từ cầu sáu mươi tư lọng vàng giữa lòng thành phố đến cây cầu vươn ra cửa biển, Huế hôm nay mang dáng vẻ hiện đại nhưng vẫn giữ hồn di sản.",
+      "captions": [
+        "Từ cầu 64 lọng vàng giữa lòng thành phố",
+        "đến cây cầu vươn ra cửa biển,",
+        "Huế hôm nay mang dáng vẻ hiện đại",
+        "nhưng vẫn giữ hồn di sản."
+      ],
+      "phrases": [
+        { "say": "Từ cầu sáu mươi tư lọng vàng giữa lòng thành phố đến cây cầu vươn ra cửa biển, Huế hôm nay mang dáng vẻ hiện đại nhưng vẫn giữ hồn di sản.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "chot", "energy": 2, "why": "Kết nối truyền thống & hiện đại"} }
+      ],
+      "gap_after_sec": 0.22
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+  { "key": "c1_sai", "scene": "bonus-c1-hook", "at": "không đúng", "what": "Mộc KHÔNG ĐÚNG!" },
+  { "key": "c2_5hs", "scene": "bonus-c2-1897", "at": "năm hồ sơ", "what": "5 hồ sơ dự thầu trên bàn" },
+  { "key": "c2_win", "scene": "bonus-c2-1897", "at": "trúng thầu", "what": "Sáng hồ sơ Schneider & Letellier" },
+  { "key": "c3_rot", "scene": "bonus-c3-rot", "at": "trượt thầu", "what": "Sáng hồ sơ Levallois-Perret (đỏ)" },
+  { "key": "c3_ts", "scene": "bonus-c3-rot", "at": "trần đình hằng", "what": "Thẻ TS. Trần Đình Hằng" },
+  { "key": "c4_1937", "scene": "bonus-c4-1937", "at": "ba mươi bảy", "what": "Cầu Trường Tiền đại tu 1937–1939" },
+  { "key": "c4_bac", "scene": "bonus-c4-1937", "at": "sơn nhũ bạc", "what": "Cầu sáng nhũ bạc" },
+  { "key": "c5_chot", "scene": "bonus-c5-chot", "at": "khai sinh", "what": "Bảng 3 vai trò rõ ràng" }
+]

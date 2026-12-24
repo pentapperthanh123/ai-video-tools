@@ -1,0 +1,13 @@
+{
+  "_doc": "EP05 v1: dữ kiện khóa theo data/facts_lock.json#ep05_lock.",
+  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep05_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "facts": [
+    { "chapter": "c2", "claim": "Cầu Phú Xuân xây năm 1970, dài 374,65 m, rộng 17 m.", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c3", "claim": "Sau 1968 từng có cầu phao tạm trước khi có cầu Phú Xuân.", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c5", "claim": "Người đặt tên 'Cầu Mới' và năm bắt đầu gọi chưa có tài liệu chắc chắn.", "sources": ["facts_lock"], "status": "[CẦN XÁC MINH]" }
+  ],
+  "visuals": [
+    { "id": "phu_xuan_3d", "what": "Cầu Phú Xuân bê tông 1970 và cầu phao tạm minh họa 1968", "origin": "Dựng bằng mã three.js (src/three/sets/phuXuan.ts)", "license": "Original" },
+    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" }
+  ]
+}

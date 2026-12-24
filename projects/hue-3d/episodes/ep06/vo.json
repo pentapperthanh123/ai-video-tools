@@ -1,0 +1,214 @@
+{
+  "_doc": [
+    "EP06 v2, 5 chương: mở rộng chiều sâu cú tráo tên 3 cây cầu quanh Cồn Dã Viên (1908, Kẻ Vạn/1990, 2012 với 6 vọng lâu & >77% phiếu), chuẩn từ toàn dân, giọng Hải Đăng (vieneu)."
+  ],
+  "ep": "ep06",
+  "version": 3,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 1.2,
+  "comma_sec": 0.20,
+  "ref_audio": "",
+  "chapters": [
+    { "id": "c1", "title": "Cú tráo tên 3 cầu" },
+    { "id": "c2", "title": "Cầu sắt 1908" },
+    { "id": "c3", "title": "Sông Kẻ Vạn 1990" },
+    { "id": "c4", "title": "Dã Viên 2012" },
+    { "id": "c5", "title": "Nhớ gọn ba cái tên" }
+  ],
+  "scenes": [
+    {
+      "id": "ep06-c1-hook",
+      "chapter": "c1",
+      "displayText": "Cầu đường sắt xây từ năm 1908 bắc ngang sông Hương ở Huế, ai đi qua nay cũng gọi là cầu Bạch Hổ.",
+      "spokenText": "Cầu đường sắt xây từ năm một nghìn chín trăm linh tám bắc ngang sông Hương ở Huế, ai đi qua nay cũng gọi là cầu Bạch Hổ.",
+      "text": "Cầu đường sắt xây từ năm một nghìn chín trăm linh tám bắc ngang sông Hương ở Huế, ai đi qua nay cũng gọi là cầu Bạch Hổ.",
+      "captions": [
+        "Cầu đường sắt xây từ năm 1908",
+        "bắc ngang sông Hương ở Huế,",
+        "ai đi qua nay cũng gọi là cầu Bạch Hổ."
+      ],
+      "phrases": [
+        {
+          "say": "Cầu đường sắt xây từ năm một nghìn chín trăm linh tám bắc ngang sông Hương ở Huế, ai đi qua nay cũng gọi là cầu Bạch Hổ.",
+          "pause": 0.0, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1,
+          "delivery": { "style": "mo_dau", "energy": 3, "why": "Nêu tên quen miệng Bạch Hổ" }
+        }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep06-c1-la",
+      "chapter": "c1",
+      "displayText": "Thế nhưng tên gốc thuở ban đầu của cây cầu này lại là Dã Viên! Vậy ba cây cầu quanh vùng này đã đổi tên cho nhau ra sao?",
+      "spokenText": "Thế nhưng tên gốc thuở ban đầu của cây cầu này lại là Dã Viên! Vậy ba cây cầu quanh vùng này đã đổi tên cho nhau ra sao?",
+      "text": "Thế nhưng tên gốc thuở ban đầu của cây cầu này lại là Dã Viên! Vậy ba cây cầu quanh vùng này đã đổi tên cho nhau ra sao?",
+      "captions": [
+        "Thế nhưng tên gốc thuở ban đầu",
+        "của cây cầu này lại là Dã Viên!",
+        "Vậy ba cây cầu quanh vùng này",
+        "đã đổi tên cho nhau ra sao?"
+      ],
+      "phrases": [
+        {
+          "say": "Thế nhưng tên gốc thuở ban đầu của cây cầu này lại là Dã Viên!",
+          "pause": 0.24, "comma": 0.18, "temperature": 0.86, "top_k": 28, "top_p": 0.95, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1,
+          "delivery": { "style": "bat_ngo", "energy": 3, "why": "Cú đảo tên ban đầu" }
+        },
+        {
+          "say": "Vậy ba cây cầu quanh vùng này đã đổi tên cho nhau ra sao?",
+          "pause": 0.0, "comma": 0.20, "temperature": 0.86, "top_k": 30, "top_p": 0.95, "repetition_penalty": 1.18, "pause_scale": 1.0, "speed": 1.01, "take": 1,
+          "delivery": { "style": "hoi", "energy": 3, "why": "Câu hỏi mở bản đồ 3 cầu" }
+        }
+      ],
+      "gap_after_sec": 0.40
+    },
+    {
+      "id": "ep06-c2-sat",
+      "chapter": "c2",
+      "displayText": "Cầu sắt năm 1908 bắc ngang cồn Dã Viên, chia làm hai đoạn lệch nhau rõ rệt: đoạn bờ bắc dài 302,1 m, còn đoạn bờ nam chỉ dài 102,7 m.",
+      "spokenText": "Cầu sắt năm một nghìn chín trăm linh tám bắc ngang cồn Dã Viên, chia làm hai đoạn lệch nhau rõ rệt: đoạn bờ bắc dài ba trăm linh hai phẩy một mét, còn đoạn bờ nam chỉ dài một trăm linh hai phẩy bảy mét.",
+      "text": "Cầu sắt năm một nghìn chín trăm linh tám bắc ngang cồn Dã Viên, chia làm hai đoạn lệch nhau rõ rệt: đoạn bờ bắc dài ba trăm linh hai phẩy một mét, còn đoạn bờ nam chỉ dài một trăm linh hai phẩy bảy mét.",
+      "captions": [
+        "Cầu sắt năm 1908 bắc ngang cồn Dã Viên,",
+        "chia làm hai đoạn lệch nhau rõ rệt:",
+        "đoạn bờ bắc dài 302,1 m,",
+        "còn đoạn bờ nam chỉ dài 102,7 m."
+      ],
+      "phrases": [
+        {
+          "say": "Cầu sắt năm một nghìn chín trăm linh tám bắc ngang cồn Dã Viên, chia làm hai đoạn lệch nhau rõ rệt: đoạn bờ bắc dài ba trăm linh hai phẩy một mét, còn đoạn bờ nam chỉ dài một trăm linh hai phẩy bảy mét.",
+          "pause": 0.0, "comma": 0.18, "temperature": 0.80, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
+          "delivery": { "style": "ke", "energy": 2, "why": "Hai đoạn cầu sắt lệch độ dài qua cồn Dã Viên" }
+        }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep06-c2-ten",
+      "chapter": "c2",
+      "displayText": "Vì bắc qua cồn Dã Viên nên tên gốc của nó chính là cầu Dã Viên. Sau này dân gian gọi riết rồi quen miệng thành cầu Bạch Hổ.",
+      "spokenText": "Vì bắc qua cồn Dã Viên nên tên gốc của nó chính là cầu Dã Viên. Sau này dân gian gọi riết rồi quen miệng thành cầu Bạch Hổ.",
+      "text": "Vì bắc qua cồn Dã Viên nên tên gốc của nó chính là cầu Dã Viên. Sau này dân gian gọi riết rồi quen miệng thành cầu Bạch Hổ.",
+      "captions": [
+        "Vì bắc qua cồn Dã Viên nên tên gốc",
+        "của nó chính là cầu Dã Viên.",
+        "Sau này dân gian gọi riết rồi quen miệng",
+        "thành cầu Bạch Hổ."
+      ],
+      "phrases": [
+        {
+          "say": "Vì bắc qua cồn Dã Viên nên tên gốc của nó chính là cầu Dã Viên.",
+          "pause": 0.24, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
+          "delivery": { "style": "giai_thich", "energy": 2, "why": "Lý do mang tên gốc Dã Viên" }
+        },
+        {
+          "say": "Sau này dân gian gọi riết rồi quen miệng thành cầu Bạch Hổ.",
+          "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
+          "delivery": { "style": "ke", "energy": 2, "why": "Chuyển sang tên gọi quen miệng" }
+        }
+      ],
+      "gap_after_sec": 0.40
+    },
+    {
+      "id": "ep06-c3-kevan",
+      "chapter": "c3",
+      "displayText": "Trong khi đó, cái tên Bạch Hổ ban đầu lại thuộc về một cây cầu gỗ nhỏ bắc qua sông Kẻ Vạn, vốn còn được gọi là cầu Lợi Tế.",
+      "spokenText": "Trong khi đó, cái tên Bạch Hổ ban đầu lại thuộc về một cây cầu gỗ nhỏ bắc qua sông Kẻ Vạn, vốn còn được gọi là cầu Lợi Tế.",
+      "text": "Trong khi đó, cái tên Bạch Hổ ban đầu lại thuộc về một cây cầu gỗ nhỏ bắc qua sông Kẻ Vạn, vốn còn được gọi là cầu Lợi Tế.",
+      "captions": [
+        "Trong khi đó, cái tên Bạch Hổ ban đầu",
+        "lại thuộc về một cây cầu gỗ nhỏ",
+        "bắc qua sông Kẻ Vạn,",
+        "vốn còn được gọi là cầu Lợi Tế."
+      ],
+      "phrases": [
+        {
+          "say": "Trong khi đó, cái tên Bạch Hổ ban đầu lại thuộc về một cây cầu gỗ nhỏ bắc qua sông Kẻ Vạn, vốn còn được gọi là cầu Lợi Tế.",
+          "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
+          "delivery": { "style": "ke", "energy": 2, "why": "Giới thiệu cầu gỗ Lợi Tế trên sông Kẻ Vạn" }
+        }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep06-c3-kimlong",
+      "chapter": "c3",
+      "displayText": "Đến năm 1990, cây cầu gỗ Lợi Tế bị sập. Sau đó, cầu được xây dựng lại kiên cố hơn và chính thức mang tên là cầu Kim Long.",
+      "spokenText": "Đến năm một nghìn chín trăm chín mươi, cây cầu gỗ Lợi Tế bị sập. Sau đó, cầu được xây dựng lại kiên cố hơn và chính thức mang tên là cầu Kim Long.",
+      "text": "Đến năm một nghìn chín trăm chín mươi, cây cầu gỗ Lợi Tế bị sập. Sau đó, cầu được xây dựng lại kiên cố hơn và chính thức mang tên là cầu Kim Long.",
+      "captions": [
+        "Đến năm 1990, cây cầu gỗ Lợi Tế bị sập.",
+        "Sau đó, cầu được xây dựng lại kiên cố hơn",
+        "và chính thức mang tên là cầu Kim Long."
+      ],
+      "phrases": [
+        {
+          "say": "Đến năm một nghìn chín trăm chín mươi, cây cầu gỗ Lợi Tế bị sập.",
+          "pause": 0.24, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
+          "delivery": { "style": "bat_ngo", "energy": 2, "why": "Sập cầu gỗ năm 1990" }
+        },
+        {
+          "say": "Sau đó, cầu được xây dựng lại kiên cố hơn và chính thức mang tên là cầu Kim Long.",
+          "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
+          "delivery": { "style": "chot", "energy": 2, "why": "Thành cầu Kim Long" }
+        }
+      ],
+      "gap_after_sec": 0.40
+    },
+    {
+      "id": "ep06-c4-davien",
+      "chapter": "c4",
+      "displayText": "Còn tên Dã Viên sau này lại dành cho cây cầu đường bộ mới bên cạnh, thông xe ngày 31 tháng 8 năm 2012, chốt tên tháng 12 với hơn 77% phiếu chọn.",
+      "spokenText": "Còn tên Dã Viên sau này lại dành cho cây cầu đường bộ mới bên cạnh, thông xe ngày ba mươi mốt tháng tám năm hai nghìn không trăm mười hai, chốt tên tháng mười hai với hơn bảy mươi bảy phần trăm phiếu chọn.",
+      "text": "Còn tên Dã Viên sau này lại dành cho cây cầu đường bộ mới bên cạnh, thông xe ngày ba mươi mốt tháng tám năm hai nghìn không trăm mười hai, chốt tên tháng mười hai với hơn bảy mươi bảy phần trăm phiếu chọn.",
+      "captions": [
+        "Còn tên Dã Viên sau này lại dành cho",
+        "cây cầu đường bộ mới bên cạnh,",
+        "thông xe ngày 31 tháng 8 năm 2012,",
+        "chốt tên tháng 12 với hơn 77% phiếu chọn."
+      ],
+      "phrases": [
+        { "say": "Còn tên Dã Viên sau này lại dành cho cây cầu đường bộ mới bên cạnh, thông xe ngày ba mươi mốt tháng tám năm hai nghìn không trăm mười hai, chốt tên tháng mười hai với hơn bảy mươi bảy phần trăm phiếu chọn.", "pause": 0.0, "comma": 0.18, "temperature": 0.8, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "bao_tin", "energy": 2, "why": "Thông xe 31/8/2012 & bầu >77% phiếu"} }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep06-c4-vonglau",
+      "chapter": "c4",
+      "displayText": "Cầu đường bộ Dã Viên dài 542,5 m, rộng tới 24,5 m, gồm 5 nhịp chính và nổi bật với 6 vọng lâu mang dáng dấp cung đình vươn ra mặt sông.",
+      "spokenText": "Cầu đường bộ Dã Viên dài năm trăm bốn mươi hai phẩy năm mét, rộng tới hai mươi tư phẩy năm mét, gồm năm nhịp chính và nổi bật với sáu vọng lâu mang dáng dấp cung đình vươn ra mặt sông.",
+      "text": "Cầu đường bộ Dã Viên dài năm trăm bốn mươi hai phẩy năm mét, rộng tới hai mươi tư phẩy năm mét, gồm năm nhịp chính và nổi bật với sáu vọng lâu mang dáng dấp cung đình vươn ra mặt sông.",
+      "captions": [
+        "Cầu đường bộ Dã Viên dài 542,5 m,",
+        "rộng tới 24,5 m, gồm 5 nhịp chính",
+        "và nổi bật với 6 vọng lâu",
+        "mang dáng dấp cung đình vươn ra mặt sông."
+      ],
+      "phrases": [
+        { "say": "Cầu đường bộ Dã Viên dài năm trăm bốn mươi hai phẩy năm mét, rộng tới hai mươi tư phẩy năm mét, gồm năm nhịp chính và nổi bật với sáu vọng lâu mang dáng dấp cung đình vươn ra mặt sông.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "nhan", "energy": 2, "why": "Kích thước 542,5 x 24,5 m, 5 nhịp, 6 vọng lâu"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep06-c5-chot",
+      "chapter": "c5",
+      "displayText": "Nhớ gọn ba cái tên hôm nay: Bạch Hổ là cầu sắt 1908, Dã Viên là cầu đường bộ 2012, còn cầu gỗ Lợi Tế năm xưa là Kim Long.",
+      "spokenText": "Nhớ gọn ba cái tên hôm nay: Bạch Hổ là cầu sắt một nghìn chín trăm linh tám, Dã Viên là cầu đường bộ hai nghìn không trăm mười hai, còn cầu gỗ Lợi Tế năm xưa là Kim Long.",
+      "text": "Nhớ gọn ba cái tên hôm nay: Bạch Hổ là cầu sắt một nghìn chín trăm linh tám, Dã Viên là cầu đường bộ hai nghìn không trăm mười hai, còn cầu gỗ Lợi Tế năm xưa là Kim Long.",
+      "captions": [
+        "Nhớ gọn ba cái tên hôm nay:",
+        "Bạch Hổ là cầu sắt 1908,",
+        "Dã Viên là cầu đường bộ 2012,",
+        "còn cầu gỗ Lợi Tế năm xưa là Kim Long."
+      ],
+      "phrases": [
+        { "say": "Nhớ gọn ba cái tên hôm nay: Bạch Hổ là cầu sắt một nghìn chín trăm linh tám, Dã Viên là cầu đường bộ hai nghìn không trăm mười hai, còn cầu gỗ Lợi Tế năm xưa là Kim Long.", "pause": 0.0, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "chot", "energy": 3, "why": "Tóm tắt chính xác 3 cây cầu"} }
+      ],
+      "gap_after_sec": 0.22
+    }
+  ]
+}

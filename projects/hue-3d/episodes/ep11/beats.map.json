@@ -1,0 +1,12 @@
+[
+  { "key": "c1_sai", "scene": "ep11-c1-hook", "at": "sai mất đơn vị", "what": "Mộc SAI ĐƠN VỊ!" },
+  { "key": "c1_can", "scene": "ep11-c1-hook", "at": "cân xưa", "what": "3.285 cân ≈ 1.985,8 kg" },
+  { "key": "c2_size", "scene": "ep11-c2-chuong", "at": "hai trăm bốn mươi xen ti mét", "what": "Cao 240 cm · Miệng 140 cm" },
+  { "key": "c2_2013", "scene": "ep11-c2-chuong", "at": "bảo vật quốc gia", "what": "QĐ 2599/QĐ-TTg" },
+  { "key": "c3_bia", "scene": "ep11-c3-bia", "at": "ngự kiến thiên mụ tự", "what": "Soi bia đá + rùa 2,24 m" },
+  { "key": "c3_size", "scene": "ep11-c3-bia", "at": "thân bia cao", "what": "Bia 3,89 × 1,68 × 0,25 m · 1.250 chữ Hán" },
+  { "key": "c3_an", "scene": "ep11-c3-bia", "at": "con ấn chín chữ", "what": "Nhấn ấn 9 chữ trên Thiên Mụ" },
+  { "key": "c3_2020", "scene": "ep11-c3-bia", "at": "mười lăm tháng một", "what": "QĐ 88/QĐ-TTg (15/1/2020)" },
+  { "key": "c4_xe", "scene": "ep11-c4-xe", "at": "austin a chín lăm", "what": "Hiện xe Austin A95 xanh nhạt" },
+  { "key": "c4_dba", "scene": "ep11-c4-xe", "at": "đê bê a năm chín chín", "what": "Biển số DBA 599" }
+]

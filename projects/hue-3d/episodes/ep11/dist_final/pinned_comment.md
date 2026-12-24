@@ -1,0 +1,3 @@
+- Đại Hồng Chung (1710, QĐ 2599/QĐ-TTg 30/12/2013): cao 240 cm, miệng 140 cm, 3.285 cân ≈ 1.985,8 kg.
+- Bia Ngự kiến Thiên Mụ tự (1715, QĐ 88/QĐ-TTg 15/01/2020): 3,89 × 1,68 × 0,25 m, rùa 2,24 m, 1.250 chữ Hán, ấn 9 chữ đóng đè chữ Thiên Mụ.
+- Xe Austin A95 Westminster xanh nhạt biển DBA 599 (1963, đưa về Huế 1964).

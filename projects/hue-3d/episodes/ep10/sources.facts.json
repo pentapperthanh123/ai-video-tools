@@ -1,0 +1,12 @@
+{
+  "_doc": "EP10 v2: dữ kiện khóa theo data/facts_lock.json#ep10_lock.",
+  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep10_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "facts": [
+    { "chapter": "c2", "claim": "Tháp Phước Duyên xây 1844 (tên đầu Từ Nhân), 7 tầng bát giác, cao 21 m, có cầu thang xoắn.", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c4", "claim": "Đình Hương Nguyện (có Pháp luân trên mái) sập trong bão năm 1904.", "sources": ["facts_lock"], "status": "verified" }
+  ],
+  "visuals": [
+    { "id": "thien_mu_3d", "what": "Tháp Phước Duyên 7 tầng bát giác và đình Hương Nguyện (có Pháp luân)", "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts)", "license": "Original" },
+    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" }
+  ]
+}

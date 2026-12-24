@@ -1,0 +1,13 @@
+{
+  "_doc": "EP08 v2: dữ kiện khóa theo data/facts_lock.json#ep08_lock.",
+  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep08_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "facts": [
+    { "chapter": "c2", "claim": "Cầu Nguyễn Hoàng thông xe 26/3/2025, dài khoảng 380 m, rộng 43 m, 6 làn, 64 lọng vàng.", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c4", "claim": "Cầu vượt cửa biển Thuận An dài khoảng 2,36 km, 4 làn, thông xe kỹ thuật 30/4/2026.", "sources": ["facts_lock"], "status": "verified" }
+  ],
+  "visuals": [
+    { "id": "nguyen_hoang_3d", "what": "Cầu Nguyễn Hoàng vòm vàng, 64 lọng vàng", "origin": "Dựng bằng mã three.js (src/three/sets/nguyenHoang.ts)", "license": "Original" },
+    { "id": "thuan_an_3d", "what": "Cầu vượt cửa biển Thuận An dây văng 2 trụ A", "origin": "Dựng bằng mã three.js (src/three/sets/thuanAn.ts)", "license": "Original" },
+    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" }
+  ]
+}

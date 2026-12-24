@@ -1,0 +1,32 @@
+{
+ "_doc": "Nhạc nền của tập. SINH TỰ ĐỘNG bởi tools/build_score.py; id khớp assets/audio/sources_audio.json.",
+ "episode": "ep01",
+ "duration_s": 89.1,
+ "lufs": -30.074,
+ "parts": [
+  {
+   "id": "bgm_ville_ponts_suspendus",
+   "path": "assets/audio/library/bgm/bgm_ville_ponts_suspendus.wav",
+   "from_s": 0.0,
+   "to_s": 59.632,
+   "src_from_s": 31.471,
+   "src_to_s": 91.102,
+   "speed": 1.0,
+   "fade_in_s": 0.5,
+   "fade_out_s": 2.4,
+   "lufs": -30.078
+  },
+  {
+   "id": "bgm_la_citadelle",
+   "path": "assets/audio/library/bgm/bgm_la_citadelle.wav",
+   "from_s": 57.232,
+   "to_s": 89.1,
+   "src_from_s": 46.642,
+   "src_to_s": 78.511,
+   "speed": 1.0,
+   "fade_in_s": 2.4,
+   "fade_out_s": 1.234,
+   "lufs": -30.048
+  }
+ ]
+}

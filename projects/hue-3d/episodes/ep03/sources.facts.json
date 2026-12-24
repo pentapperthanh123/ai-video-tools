@@ -1,0 +1,18 @@
+{
+  "_doc": "EP03 v1: nguồn dữ kiện theo data/facts_lock.json#ep03_lock và data/era_rules.json#walkway_1900_vs_1939.",
+  "sources": [
+    { "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep03_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null },
+    { "id": "songhuong_2017", "author": "Phương Anh", "title": "Đã hoàn thành bao lơn ngắm cảnh trên cầu Trường Tiền", "publisher": "Tạp chí Sông Hương", "date": "2017-11-03", "url": "https://tapchisonghuong.com.vn/tin-tuc/p0/c1/n26101/Da-hoan-thanh-bao-lon-ngam-canh-tren-cau-Truong-Tien.html" }
+  ],
+  "facts": [
+    { "chapter": "c2", "claim": "Thiết kế 1900 rộng 6 m (lòng xe 4,5 m + 2 × 0,75 m lối đi bộ nằm trong vòm).", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c3", "claim": "Đại tu 1937–1939 kéo dài 29 tháng: lòng xe 5,6 m, 2 lối đi bộ 1,95 m dời ra ngoài vòm, thêm bao lơn; hậu duệ hãng Eiffel tham gia.", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c4", "claim": "10 bao lơn bị cắt bỏ năm 1995.", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c5", "claim": "Từ 8/2017 phục hồi bao lơn dạng nửa lục giác rộng 1,25 m theo hoa văn thời Bảo Đại.", "sources": ["facts_lock", "songhuong_2017"], "status": "verified" }
+  ],
+  "visuals": [
+    { "id": "bridge_3d", "what": "Cầu Trường Tiền 3D trước 1937 (lối đi trong vòm), sau 1939 (lối đi ngoài vòm), bao lơn 1995/2017", "origin": "Dựng bằng mã three.js của dự án", "license": "Original" },
+    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" },
+    { "id": "graphics_2d", "what": "Mặt cắt kỹ thuật, thước đo, thẻ mốc năm", "origin": "SVG/HTML vẽ bằng mã trong src/episodes/ep03 và src/sheet", "license": "Original" }
+  ]
+}

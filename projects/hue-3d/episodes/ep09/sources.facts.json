@@ -1,0 +1,13 @@
+{
+  "_doc": "EP09 v2: dữ kiện khóa theo data/facts_lock.json#ep09_lock.",
+  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep09_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "facts": [
+    { "chapter": "c2", "claim": "Ô châu cận lục (1555) đã chép chùa, tức chùa có trước năm 1558.", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c3", "claim": "Năm 1601 là dựng lại chùa (thường gắn với chúa Nguyễn Hoàng).", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c4", "claim": "Năm 1862 vua Tự Đức đổi tên thành Linh Mụ; cả 2 tên cùng tồn tại.", "sources": ["facts_lock"], "status": "verified" }
+  ],
+  "visuals": [
+    { "id": "thien_mu_3d", "what": "Chùa Thiên Mụ trên đồi Hà Khê và phòng tư liệu Ô châu cận lục", "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts, archive.ts)", "license": "Original" },
+    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" }
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  { "key": "c1_ngoai", "scene": "ep03-c1-hook", "at": "mép ngoài vòm thép", "what": "Lia ra sát lối đi treo ngoài vòm" },
+  { "key": "c1_xe", "scene": "ep03-c1-hoi", "at": "giữa lòng cầu", "what": "Quay góc nhìn làn xe bên trong" },
+  { "key": "c1_hoi", "scene": "ep03-c1-hoi", "at": "vì sao", "what": "Mộc câu hỏi VÌ SAO TREO NGOÀI?" },
+  { "key": "c2_1900", "scene": "ep03-c2-1900", "at": "một nghìn chín trăm", "what": "Chuyển cầu về thiết kế 1900" },
+  { "key": "c2_sau", "scene": "ep03-c2-1900", "at": "sáu mét", "what": "Thước đo 6 m toàn mặt cầu" },
+  { "key": "c2_long", "scene": "ep03-c2-chitiet", "at": "bốn phẩy năm mét", "what": "Mặt cắt lòng xe 4,5 m" },
+  { "key": "c2_le", "scene": "ep03-c2-chitiet", "at": "không phẩy bảy lăm mét", "what": "Hai lề 0,75 m trong vòm" },
+  { "key": "c3_1937", "scene": "ep03-c3-1937", "at": "ba mươi bảy", "what": "Thẻ 1937–1939 · 29 tháng" },
+  { "key": "c3_eiffel", "scene": "ep03-c3-1937", "at": "ép-phen", "what": "Nhãn hậu duệ Eiffel" },
+  { "key": "c3_doi", "scene": "ep03-c3-ngoai", "at": "dời hẳn ra ngoài", "what": "Lối đi bộ tách ra ngoài vòm" },
+  { "key": "c3_195", "scene": "ep03-c3-ngoai", "at": "một phẩy chín lăm mét", "what": "Số đo 1,95 m mỗi bên" },
+  { "key": "c3_56", "scene": "ep03-c3-ngoai", "at": "năm phẩy sáu mét", "what": "Lòng xe nới 5,6 m" },
+  { "key": "c3_chot", "scene": "ep03-c3-ngoai", "at": "người đi ngoài", "what": "Mộc NGƯỜI NGOÀI · XE TRONG" },
+  { "key": "c4_muoi", "scene": "ep03-c4-baolon", "at": "mười bao lơn", "what": "Sáng 10 bao lơn trên 5 trụ" },
+  { "key": "c4_ngam", "scene": "ep03-c4-baolon", "at": "dừng chân ngắm sông", "what": "Nhấn công năng 10 bao lơn" },
+  { "key": "c4_1995", "scene": "ep03-c4-cat", "at": "chín mươi lăm", "what": "Thẻ 1995" },
+  { "key": "c4_cat", "scene": "ep03-c4-cat", "at": "cắt bỏ hết", "what": "Bao lơn ẩn đi" },
+  { "key": "c5_2017", "scene": "ep03-c5-phuchoi", "at": "mười bảy", "what": "Bao lơn phục hồi từ 8/2017" },
+  { "key": "c5_luc", "scene": "ep03-c5-phuchoi", "at": "nửa lục giác", "what": "Cận nửa lục giác 1,25 m" },
+  { "key": "c5_baodai", "scene": "ep03-c5-phuchoi", "at": "bảo đại", "what": "Hoa văn thời Bảo Đại" },
+  { "key": "c5_nep", "scene": "ep03-c5-ket", "at": "người đi ngoài", "what": "Nhắc lại: người đi ngoài, xe chạy trong" }
+]

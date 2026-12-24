@@ -1,0 +1,13 @@
+[
+  { "key": "c1_hai", "scene": "ep07-c1-hook", "at": "kiêm hai nghề", "what": "Cầu Thảo Long góc chéo" },
+  { "key": "c1_cua", "scene": "ep07-c1-ten", "at": "hàng cửa khổng lồ", "what": "Hạ thấp soi dãy 15 cửa cống" },
+  { "key": "c2_571", "scene": "ep07-c2-khoang", "at": "năm trăm bảy mươi mốt", "what": "Nhãn dài 571 m" },
+  { "key": "c2_15", "scene": "ep07-c2-khoang", "at": "mười lăm khoang", "what": "Đếm 15 khoang · 31,5 m/cửa" },
+  { "key": "c2_315", "scene": "ep07-c2-khoang", "at": "ba mươi mốt phẩy năm", "what": "Thước đo 31,5 m mỗi khoang" },
+  { "key": "c3_man", "scene": "ep07-c3-chanman", "at": "xâm nhập mặn", "what": "Sóng mặn tràn từ cửa biển (+z)" },
+  { "key": "c3_dong", "scene": "ep07-c3-dong", "at": "hạ xuống đóng kín", "what": "15 cửa van hạ xuống chắn sóng" },
+  { "key": "c4_349", "scene": "ep07-c4-daitu", "at": "ba trăm bốn mươi chín", "what": "Thẻ ≈ 349 tỷ đồng" },
+  { "key": "c4_6", "scene": "ep07-c4-chiacua", "at": "sáu cửa", "what": "Sáng 6 cửa thay mới (vàng)" },
+  { "key": "c4_9", "scene": "ep07-c4-chiacua", "at": "chín cửa", "what": "Sáng 9 cửa đại tu (xanh)" },
+  { "key": "c5_2027", "scene": "ep07-c5-chot", "at": "hai mươi bảy", "what": "Mốc hoàn thành 31/12/2027" }
+]

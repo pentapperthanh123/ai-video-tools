@@ -1,0 +1,21 @@
+[
+  {"key": "c1_ba", "scene": "ep04-c1-hook", "t": 4.955, "what": "Mộc 3 LẦN SẬP"},
+  {"key": "c1_bac", "scene": "ep04-c1-la", "t": 8.46, "what": "Tô sáng 4 nhịp bờ bắc (tả ngạn)"},
+  {"key": "c1_nam", "scene": "ep04-c1-la", "t": 10.42, "what": "Đối chiếu 2 nhịp bờ nam còn nguyên"},
+  {"key": "c1_hoi", "scene": "ep04-c1-la", "t": 11.905, "what": "Câu hỏi mở"},
+  {"key": "c2_bao", "scene": "ep04-c2-1904", "t": 15.135, "what": "Đổi ánh sáng bão"},
+  {"key": "c2_ngay", "scene": "ep04-c2-1904", "t": 16.035, "what": "Thẻ 11/9/1904"},
+  {"key": "c2_cuon", "scene": "ep04-c2-1904", "t": 19.455, "what": "Nhịp bờ bắc nghiêng xuống sông (minh họa 4 vài)"},
+  {"key": "c2_minhhoa", "scene": "ep04-c2-ghichu", "t": 23.04, "what": "Ghi chú không quy thẳng số nhịp"},
+  {"key": "c3_1946", "scene": "ep04-c3-1946", "t": 29.41, "what": "Thẻ 1946"},
+  {"key": "c3_no", "scene": "ep04-c3-1946", "t": 31.58, "what": "Chớp nổ + sập bờ bắc"},
+  {"key": "c3_bac", "scene": "ep04-c3-bac", "t": 37.31, "what": "Đánh dấu lần 2 cùng vùng"},
+  {"key": "c4_1968", "scene": "ep04-c4-1968", "t": 43.975, "what": "Thẻ Tết Mậu Thân 1968"},
+  {"key": "c4_vne", "scene": "ep04-c4-1968", "t": 49.1, "what": "Nguồn VnExpress 28/10/2017"},
+  {"key": "c4_tuoitre", "scene": "ep04-c4-tuoitre", "t": 53.45, "what": "Thẻ nguồn nhân chứng Tuổi Trẻ Kỳ 3"},
+  {"key": "c4_23h", "scene": "ep04-c4-tuoitre", "t": 54.57, "what": "Đêm 23:00"},
+  {"key": "c4_tru3", "scene": "ep04-c4-tuoitre", "t": 55.558, "what": "Đánh dấu trụ minh họa"},
+  {"key": "c4_nhip4", "scene": "ep04-c4-tuoitre", "t": 56.83, "what": "Nhịp sập minh họa"},
+  {"key": "c5_ba", "scene": "ep04-c5-dauhoi", "t": 59.584, "what": "3 thẻ 1904 · 1946 · 1968"},
+  {"key": "c5_chua", "scene": "ep04-c5-dauhoi", "t": 66.245, "what": "Mộc CHƯA KHẲNG ĐỊNH"}
+]

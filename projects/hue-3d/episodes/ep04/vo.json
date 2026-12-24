@@ -1,0 +1,219 @@
+{
+  "_doc": [
+    "EP04 v2, 5 chương: mở rộng chiều sâu so sánh Bờ Nam vs Bờ Bắc, nguồn báo Tuổi Trẻ & VnExpress chuẩn ep04_lock, từ toàn dân, giọng Hải Đăng (vieneu)."
+  ],
+  "ep": "ep04",
+  "version": 3,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 1.2,
+  "comma_sec": 0.20,
+  "ref_audio": "",
+  "chapters": [
+    { "id": "c1", "title": "3 lần, 1 nửa cầu" },
+    { "id": "c2", "title": "Bão Giáp Thìn 1904" },
+    { "id": "c3", "title": "Bom mìn 1946" },
+    { "id": "c4", "title": "Mậu Thân 1968" },
+    { "id": "c5", "title": "Dấu hỏi còn mở" }
+  ],
+  "scenes": [
+    {
+      "id": "ep04-c1-hook",
+      "chapter": "c1",
+      "displayText": "Nhìn từ trên cao, cầu Trường Tiền có 6 nhịp vươn qua sông Hương. Thế nhưng qua hơn một thế kỷ, cầu từng gãy sập tới 3 lần lớn.",
+      "spokenText": "Nhìn từ trên cao, cầu Trường Tiền có sáu nhịp vươn qua sông Hương. Thế nhưng qua hơn một thế kỷ, cầu từng gãy sập tới ba lần lớn.",
+      "text": "Nhìn từ trên cao, cầu Trường Tiền có sáu nhịp vươn qua sông Hương. Thế nhưng qua hơn một thế kỷ, cầu từng gãy sập tới ba lần lớn.",
+      "captions": [
+        "Nhìn từ trên cao, cầu Trường Tiền có 6 nhịp",
+        "vươn qua sông Hương.",
+        "Thế nhưng qua hơn một thế kỷ,",
+        "cầu từng gãy sập tới 3 lần lớn."
+      ],
+      "phrases": [
+        { "say": "Nhìn từ trên cao, cầu Trường Tiền có sáu nhịp vươn qua sông Hương.", "pause": 0.24, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 3, "delivery": {"style": "mo_dau", "energy": 3, "why": "Lấy toàn cảnh 6 nhịp cầu"} },
+        { "say": "Thế nhưng qua hơn một thế kỷ, cầu từng gãy sập tới ba lần lớn.", "pause": 0.0, "comma": 0.18, "temperature": 0.86, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "nhan", "energy": 3, "why": "Chốt con số 3 lần sập"} }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep04-c1-la",
+      "chapter": "c1",
+      "displayText": "Điều kỳ lạ là cả 3 lần sập đều rơi vào đúng 4 nhịp phía bờ bắc, tức tả ngạn, trong khi 2 nhịp bờ nam đứng nguyên. Trùng hợp, hay có lý do riêng?",
+      "spokenText": "Điều kỳ lạ là cả ba lần sập đều rơi vào đúng bốn nhịp phía bờ bắc, tức tả ngạn, trong khi hai nhịp bờ nam đứng nguyên. Trùng hợp, hay có lý do riêng?",
+      "text": "Điều kỳ lạ là cả ba lần sập đều rơi vào đúng bốn nhịp phía bờ bắc, tức tả ngạn, trong khi hai nhịp bờ nam đứng nguyên. Trùng hợp, hay có lý do riêng?",
+      "captions": [
+        "Điều kỳ lạ là cả 3 lần sập đều rơi vào",
+        "đúng 4 nhịp phía bờ bắc, tức tả ngạn,",
+        "trong khi 2 nhịp bờ nam đứng nguyên.",
+        "Trùng hợp, hay có lý do riêng?"
+      ],
+      "phrases": [
+        {
+          "say": "Điều kỳ lạ là cả ba lần sập đều rơi vào đúng bốn nhịp phía bờ bắc, tức tả ngạn, trong khi hai nhịp bờ nam đứng nguyên.",
+          "pause": 0.28, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
+          "delivery": { "style": "ke", "energy": 2, "why": "Tách rõ 4 nhịp bờ bắc vs 2 nhịp bờ nam" }
+        },
+        {
+          "say": "Trùng hợp, hay có lý do riêng?",
+          "pause": 0.0, "comma": 0.20, "temperature": 0.86, "top_k": 30, "top_p": 0.95, "repetition_penalty": 1.18, "pause_scale": 1.0, "speed": 1.0, "take": 1,
+          "delivery": { "style": "hoi", "energy": 3, "why": "Câu hỏi mở suốt tập" }
+        }
+      ],
+      "gap_after_sec": 0.40
+    },
+    {
+      "id": "ep04-c2-1904",
+      "chapter": "c2",
+      "displayText": "Lần thứ nhất xảy ra trong trận bão Giáp Thìn, ngày 11 tháng 9 năm 1904. Gió bão và nước lũ cuốn trôi 4 vài cầu phía bờ bắc.",
+      "spokenText": "Lần thứ nhất xảy ra trong trận bão Giáp Thìn, ngày mười một tháng chín năm một nghìn chín trăm linh bốn. Gió bão và nước lũ cuốn trôi bốn vài cầu phía bờ bắc.",
+      "text": "Lần thứ nhất xảy ra trong trận bão Giáp Thìn, ngày mười một tháng chín năm một nghìn chín trăm linh bốn. Gió bão và nước lũ cuốn trôi bốn vài cầu phía bờ bắc.",
+      "captions": [
+        "Lần thứ nhất xảy ra",
+        "trong trận bão Giáp Thìn,",
+        "ngày 11 tháng 9 năm 1904.",
+        "Gió bão và nước lũ",
+        "cuốn trôi 4 vài cầu phía bờ bắc."
+      ],
+      "phrases": [
+        { "say": "Lần thứ nhất xảy ra trong trận bão Giáp Thìn, ngày mười một tháng chín năm một nghìn chín trăm linh bốn.", "pause": 0.26, "comma": 0.18, "temperature": 0.84, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "nhan", "energy": 3, "why": "Mốc 11/9/1904"} },
+        { "say": "Gió bão và nước lũ cuốn trôi bốn vài cầu phía bờ bắc.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Cuốn trôi bốn vài phía bờ bắc"} }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep04-c2-ghichu",
+      "chapter": "c2",
+      "displayText": "Tư liệu ghi rõ là mất 4 vài cầu, không quy thẳng ra số nhịp. Hình 3D chỉ minh họa lại phần bờ bắc gãy sập xuống sông.",
+      "spokenText": "Tư liệu ghi rõ là mất bốn vài cầu, không quy thẳng ra số nhịp. Hình ba đê chỉ minh họa lại phần bờ bắc gãy sập xuống sông.",
+      "text": "Tư liệu ghi rõ là mất bốn vài cầu, không quy thẳng ra số nhịp. Hình ba đê chỉ minh họa lại phần bờ bắc gãy sập xuống sông.",
+      "captions": [
+        "Tư liệu ghi rõ là mất 4 vài cầu,",
+        "không quy thẳng ra số nhịp.",
+        "Hình 3D chỉ minh họa lại",
+        "phần bờ bắc gãy sập xuống sông."
+      ],
+      "phrases": [
+        {
+          "say": "Tư liệu ghi rõ là mất bốn vài cầu, không quy thẳng ra số nhịp.",
+          "pause": 0.24, "comma": 0.18, "temperature": 0.78, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.0, "take": 1,
+          "delivery": { "style": "giai_thich", "energy": 2, "why": "Khóa đúng nguyên văn ep04_lock" }
+        },
+        {
+          "say": "Hình ba đê chỉ minh họa lại phần bờ bắc gãy sập xuống sông.",
+          "pause": 0.0, "comma": 0.18, "temperature": 0.80, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
+          "delivery": { "style": "giai_thich", "energy": 1, "why": "Lưu ý hình minh họa" }
+        }
+      ],
+      "gap_after_sec": 0.40
+    },
+    {
+      "id": "ep04-c3-1946",
+      "chapter": "c3",
+      "displayText": "Lần thứ hai xảy ra năm 1946 trong khói lửa thời chiến. Khi bom mìn bất ngờ phát nổ, dầm thép Trường Tiền lại gãy đổ nặng nề.",
+      "spokenText": "Lần thứ hai xảy ra năm một nghìn chín trăm bốn mươi sáu trong khói lửa thời chiến. Khi bom mìn bất ngờ phát nổ, dầm thép Trường Tiền lại gãy đổ nặng nề.",
+      "text": "Lần thứ hai xảy ra năm một nghìn chín trăm bốn mươi sáu trong khói lửa thời chiến. Khi bom mìn bất ngờ phát nổ, dầm thép Trường Tiền lại gãy đổ nặng nề.",
+      "captions": [
+        "Lần thứ hai xảy ra năm 1946",
+        "trong khói lửa thời chiến.",
+        "Khi bom mìn bất ngờ phát nổ,",
+        "dầm thép Trường Tiền lại gãy đổ nặng nề."
+      ],
+      "phrases": [
+        {
+          "say": "Lần thứ hai xảy ra năm một nghìn chín trăm bốn mươi sáu trong khói lửa thời chiến.",
+          "pause": 0.24, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
+          "delivery": { "style": "ke", "energy": 2, "why": "Mốc 1946" }
+        },
+        {
+          "say": "Khi bom mìn bất ngờ phát nổ, dầm thép Trường Tiền lại gãy đổ nặng nề.",
+          "pause": 0.0, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1,
+          "delivery": { "style": "bat_ngo", "energy": 3, "why": "Hiệu ứng nổ bom mìn 1946" }
+        }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep04-c3-bac",
+      "chapter": "c3",
+      "displayText": "Và điều trùng lặp khó tin: điểm gãy sập vẫn dồn về đúng nửa phía bờ bắc. Hơn bốn mươi năm trôi qua, cùng một nửa cầu lại gánh tai họa.",
+      "spokenText": "Và điều trùng lặp khó tin: điểm gãy sập vẫn dồn về đúng nửa phía bờ bắc. Hơn bốn mươi năm trôi qua, cùng một nửa cầu lại gánh tai họa.",
+      "text": "Và điều trùng lặp khó tin: điểm gãy sập vẫn dồn về đúng nửa phía bờ bắc. Hơn bốn mươi năm trôi qua, cùng một nửa cầu lại gánh tai họa.",
+      "captions": [
+        "Và điều trùng lặp khó tin: điểm gãy sập",
+        "vẫn dồn về đúng nửa phía bờ bắc.",
+        "Hơn bốn mươi năm trôi qua,",
+        "cùng một nửa cầu lại gánh tai họa."
+      ],
+      "phrases": [
+        {
+          "say": "Và điều trùng lặp khó tin: điểm gãy sập vẫn dồn về đúng nửa phía bờ bắc.",
+          "pause": 0.24, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
+          "delivery": { "style": "nhan", "energy": 2, "why": "Đánh dấu lần 2 cùng bờ bắc" }
+        },
+        {
+          "say": "Hơn bốn mươi năm trôi qua, cùng một nửa cầu lại gánh tai họa.",
+          "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.0, "take": 1,
+          "delivery": { "style": "ke", "energy": 2, "why": "So sánh 1904 và 1946" }
+        }
+      ],
+      "gap_after_sec": 0.40
+    },
+    {
+      "id": "ep04-c4-1968",
+      "chapter": "c4",
+      "displayText": "Lần thứ ba là vào Tết Mậu Thân 1968. Theo bài viết trên VnExpress tháng 10 năm 2017, sự kiện diễn ra vào đêm 7 tháng 2 năm 1968.",
+      "spokenText": "Lần thứ ba là vào Tết Mậu Thân năm một nghìn chín trăm sáu mươi tám. Theo bài viết trên VnExpress tháng mười năm hai nghìn không trăm mười bảy, sự kiện diễn ra vào đêm bảy tháng hai năm một nghìn chín trăm sáu mươi tám.",
+      "text": "Lần thứ ba là vào Tết Mậu Thân năm một nghìn chín trăm sáu mươi tám. Theo bài viết trên VnExpress tháng mười năm hai nghìn không trăm mười bảy, sự kiện diễn ra vào đêm bảy tháng hai năm một nghìn chín trăm sáu mươi tám.",
+      "captions": [
+        "Lần thứ ba là vào Tết Mậu Thân 1968.",
+        "Theo bài viết trên VnExpress",
+        "tháng 10 năm 2017,",
+        "sự kiện diễn ra vào đêm 7 tháng 2 năm 1968."
+      ],
+      "phrases": [
+        { "say": "Lần thứ ba là vào Tết Mậu Thân năm một nghìn chín trăm sáu mươi tám.", "pause": 0.24, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Mốc 1968"} },
+        { "say": "Theo bài viết trên VnExpress tháng mười năm hai nghìn không trăm mười bảy, sự kiện diễn ra vào đêm bảy tháng hai năm một nghìn chín trăm sáu mươi tám.", "pause": 0.0, "comma": 0.18, "temperature": 0.8, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 4, "delivery": {"style": "bao_tin", "energy": 2, "why": "Ghi nguồn báo VnExpress 28/10/2017"} }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep04-c4-tuoitre",
+      "chapter": "c4",
+      "displayText": "Còn theo lời kể nhân chứng trên báo Tuổi Trẻ, kỳ 3, lúc 23 giờ, trụ số 3 bị phá, kéo nhịp số 4 sập theo, cắt đôi hai bờ sông.",
+      "spokenText": "Còn theo lời kể nhân chứng trên báo Tuổi Trẻ Kỳ ba, lúc hai mươi ba giờ, trụ số ba bị phá, kéo nhịp số bốn sập theo, cắt đôi hai bờ sông.",
+      "text": "Còn theo lời kể nhân chứng trên báo Tuổi Trẻ Kỳ ba, lúc hai mươi ba giờ, trụ số ba bị phá, kéo nhịp số bốn sập theo, cắt đôi hai bờ sông.",
+      "captions": [
+        "Còn theo lời kể nhân chứng",
+        "trên báo Tuổi Trẻ, kỳ 3, lúc 23 giờ,",
+        "trụ số 3 bị phá, kéo nhịp số 4 sập theo,",
+        "cắt đôi hai bờ sông."
+      ],
+      "phrases": [
+        { "say": "Còn theo lời kể nhân chứng trên báo Tuổi Trẻ Kỳ ba, lúc hai mươi ba giờ, trụ số ba bị phá, kéo nhịp số bốn sập theo, cắt đôi hai bờ sông.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "bao_tin", "energy": 2, "why": "Đúng nhân chứng Tuổi Trẻ Kỳ 3"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep04-c5-dauhoi",
+      "chapter": "c5",
+      "displayText": "Ba biến cố khác hẳn nhau, từ cuồng phong đến chiến tranh, mà đều rơi trúng nửa bờ bắc. Chiều đánh số trụ và lý do thật sự, tài liệu hiện có chưa khẳng định.",
+      "spokenText": "Ba biến cố khác hẳn nhau, từ cuồng phong đến chiến tranh, mà đều rơi trúng nửa bờ bắc. Chiều đánh số trụ và lý do thật sự, tài liệu hiện có chưa khẳng định.",
+      "text": "Ba biến cố khác hẳn nhau, từ cuồng phong đến chiến tranh, mà đều rơi trúng nửa bờ bắc. Chiều đánh số trụ và lý do thật sự, tài liệu hiện có chưa khẳng định.",
+      "captions": [
+        "Ba biến cố khác hẳn nhau,",
+        "từ cuồng phong đến chiến tranh,",
+        "mà đều rơi trúng nửa bờ bắc.",
+        "Chiều đánh số trụ và lý do thật sự,",
+        "tài liệu hiện có chưa khẳng định."
+      ],
+      "phrases": [
+        { "say": "Ba biến cố khác hẳn nhau, từ cuồng phong đến chiến tranh, mà đều rơi trúng nửa bờ bắc.", "pause": 0.28, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 3, "delivery": {"style": "chot", "energy": 2, "why": "Tổng kết 3 lần sập bờ bắc"} },
+        { "say": "Chiều đánh số trụ và lý do thật sự, tài liệu hiện có chưa khẳng định.", "pause": 0.0, "comma": 0.18, "temperature": 0.78, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 0.99, "take": 1, "delivery": {"style": "giai_thich", "energy": 1, "why": "Giữ nguyên dấu hỏi mở"} }
+      ],
+      "gap_after_sec": 0.22
+    }
+  ]
+}

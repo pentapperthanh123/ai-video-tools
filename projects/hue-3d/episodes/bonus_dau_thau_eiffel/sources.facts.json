@@ -1,0 +1,13 @@
+{
+  "_doc": "BONUS v1: cut 55-65 s theo data/facts_lock.json#bonus_lock và tư liệu tập phụ đã lưu trong git history (2e5dc67^).",
+  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (bonus_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "facts": [
+    { "chapter": "c2", "claim": "Tháng 10/1897 xét 5 hồ sơ; Công báo Đông Dương 5/11/1897 ghi liên danh Schneider và Letellier trúng thầu.", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c3", "claim": "Công ty Levallois-Perret (Eiffel) trượt thầu, nhận 2.000 franc tiền thưởng giữ bản vẽ; theo TS. Trần Đình Hằng nhiều bản vẽ cổ lan mạng là bản trượt thầu.", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c4", "claim": "Năm 1937 lấy lại tên Eiffel, cùng thợ Huế đại tu 29 tháng, đưa lối đi bộ ra ngoài vòm và sơn nhũ bạc.", "sources": ["facts_lock"], "status": "verified" }
+  ],
+  "visuals": [
+    { "id": "eiffel_3d", "what": "Văn phòng đấu thầu Paris 1897 (5 hồ sơ) và cầu Trường Tiền 1937–1939", "origin": "Dựng bằng mã three.js (src/three/sets/eiffel.ts, truongTien.ts)", "license": "Original" },
+    { "id": "mascot", "what": "Mèo Mệ", "origin": "assets/public/mascot/*.png", "license": "Original" }
+  ]
+}

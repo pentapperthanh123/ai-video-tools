@@ -1,0 +1,225 @@
+{
+ "schemaVersion": "1.0",
+ "episode": "ep03",
+ "scriptVersion": 1,
+ "sources": [
+  {
+   "id": "facts_lock",
+   "author": "Huế Của Tui",
+   "title": "Bảng khóa dữ kiện series (ep03_lock)",
+   "publisher": "projects/hue-3d/data/facts_lock.json",
+   "date": null,
+   "url": null
+  },
+  {
+   "id": "songhuong_2017",
+   "author": "Phương Anh",
+   "title": "Đã hoàn thành bao lơn ngắm cảnh trên cầu Trường Tiền",
+   "publisher": "Tạp chí Sông Hương",
+   "date": "2017-11-03",
+   "url": "https://tapchisonghuong.com.vn/tin-tuc/p0/c1/n26101/Da-hoan-thanh-bao-lon-ngam-canh-tren-cau-Truong-Tien.html"
+  }
+ ],
+ "facts": [
+  {
+   "chapter": "c2",
+   "claim": "Thiết kế 1900 rộng 6 m (lòng xe 4,5 m + 2 × 0,75 m lối đi bộ nằm trong vòm).",
+   "sources": [
+    "facts_lock"
+   ],
+   "status": "verified"
+  },
+  {
+   "chapter": "c3",
+   "claim": "Đại tu 1937–1939 kéo dài 29 tháng: lòng xe 5,6 m, 2 lối đi bộ 1,95 m dời ra ngoài vòm, thêm bao lơn; hậu duệ hãng Eiffel tham gia.",
+   "sources": [
+    "facts_lock"
+   ],
+   "status": "verified"
+  },
+  {
+   "chapter": "c4",
+   "claim": "10 bao lơn bị cắt bỏ năm 1995.",
+   "sources": [
+    "facts_lock"
+   ],
+   "status": "verified"
+  },
+  {
+   "chapter": "c5",
+   "claim": "Từ 8/2017 phục hồi bao lơn dạng nửa lục giác rộng 1,25 m theo hoa văn thời Bảo Đại.",
+   "sources": [
+    "facts_lock",
+    "songhuong_2017"
+   ],
+   "status": "verified"
+  }
+ ],
+ "visuals": [
+  {
+   "id": "bridge_3d",
+   "what": "Cầu Trường Tiền 3D trước 1937 (lối đi trong vòm), sau 1939 (lối đi ngoài vòm), bao lơn 1995/2017",
+   "origin": "Dựng bằng mã three.js của dự án",
+   "license": "Original"
+  },
+  {
+   "id": "mascot",
+   "what": "Mèo Mệ (6 tư thế)",
+   "origin": "assets/public/mascot/*.png của kênh",
+   "license": "Original"
+  },
+  {
+   "id": "graphics_2d",
+   "what": "Mặt cắt kỹ thuật, thước đo, thẻ mốc năm",
+   "origin": "SVG/HTML vẽ bằng mã trong src/episodes/ep03 và src/sheet",
+   "license": "Original"
+  }
+ ],
+ "voice": {
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "note": "Giọng máy tổng hợp"
+ },
+ "audio": [
+  {
+   "path": "assets/audio/library/ambience/song_huong_soft_loop.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "kyles",
+   "url": "https://freesound.org/people/kyles/sounds/637959/"
+  },
+  {
+   "path": "assets/audio/library/ambience/wind_golden_loop.wav",
+   "license": "series original",
+   "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+  },
+  {
+   "path": "assets/audio/library/bgm/bgm_dragon_dance.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "BiteMe Games",
+   "url": "https://bitemegames.itch.io/chinese-game-music",
+   "source": "Dragon Dance.wav trong gói Chinese Game Music v1.0.zip (tải tay, miễn phí, chép vào path với tên mới)"
+  },
+  {
+   "path": "assets/audio/library/bgm/bgm_lotus_pond.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "BiteMe Games",
+   "url": "https://bitemegames.itch.io/chinese-game-music",
+   "source": "Lotus Pond.wav trong gói Chinese Game Music v1.0.zip (tải tay, miễn phí, chép vào path với tên mới)"
+  },
+  {
+   "path": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "I.fekry",
+   "url": "https://freesound.org/people/I.fekry/sounds/470710/"
+  },
+  {
+   "path": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "brktkrgll",
+   "url": "https://freesound.org/people/brktkrgll/sounds/856174/"
+  },
+  {
+   "path": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "DJT4NN3R",
+   "url": "https://freesound.org/people/DJT4NN3R/sounds/449996/"
+  },
+  {
+   "path": "assets/audio/library/ui/cam_glide_01.wav",
+   "license": "series original",
+   "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+  },
+  {
+   "path": "assets/audio/library/ui/cam_glide_02.wav",
+   "license": "series original",
+   "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+  },
+  {
+   "path": "assets/audio/library/ui/cam_glide_03.wav",
+   "license": "series original",
+   "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/archival_folder_flip.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "davidbain",
+   "url": "https://freesound.org/people/davidbain/sounds/136778/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/blueprint_unroll.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "KaosMakinesi",
+   "url": "https://freesound.org/people/KaosMakinesi/sounds/414555/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/cross_section_whoosh.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "Kinoton",
+   "url": "https://freesound.org/people/Kinoton/sounds/351256/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/dossier_tap_01.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "SignatureSoundsOrg",
+   "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/882367/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/paper_card_slide.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "Qvantor",
+   "url": "https://freesound.org/people/Qvantor/sounds/877976/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/ruler_zip.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "lauracarolina09",
+   "url": "https://freesound.org/people/lauracarolina09/sounds/445909/"
+  },
+  {
+   "path": "episodes/ep03/sfx/girder_lock.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep03/sfx/light_on_1.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep03/sfx/light_on_2.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep03/sfx/light_on_3.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep03/sfx/rivet_cut.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep03/sfx/span_set_1.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep03/sfx/span_set_2.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep03/sfx/span_set_3.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep03/sfx/steel_slide.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  }
+ ]
+}

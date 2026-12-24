@@ -1,0 +1,146 @@
+{
+ "schemaVersion": "1.0",
+ "episode": "ep09",
+ "scriptVersion": 1,
+ "sources": [
+  {
+   "id": "facts_lock",
+   "author": "Huế Của Tui",
+   "title": "Bảng khóa dữ kiện series (ep09_lock)",
+   "publisher": "projects/hue-3d/data/facts_lock.json",
+   "date": null,
+   "url": null
+  }
+ ],
+ "facts": [
+  {
+   "chapter": "c2",
+   "claim": "Ô châu cận lục (1555) đã chép chùa, tức chùa có trước năm 1558.",
+   "sources": [
+    "facts_lock"
+   ],
+   "status": "verified"
+  },
+  {
+   "chapter": "c3",
+   "claim": "Năm 1601 là dựng lại chùa (thường gắn với chúa Nguyễn Hoàng).",
+   "sources": [
+    "facts_lock"
+   ],
+   "status": "verified"
+  },
+  {
+   "chapter": "c4",
+   "claim": "Năm 1862 vua Tự Đức đổi tên thành Linh Mụ; cả 2 tên cùng tồn tại.",
+   "sources": [
+    "facts_lock"
+   ],
+   "status": "verified"
+  }
+ ],
+ "visuals": [
+  {
+   "id": "thien_mu_3d",
+   "what": "Chùa Thiên Mụ trên đồi Hà Khê và phòng tư liệu Ô châu cận lục",
+   "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts, archive.ts)",
+   "license": "Original"
+  },
+  {
+   "id": "mascot",
+   "what": "Mèo Mệ",
+   "origin": "assets/public/mascot/*.png",
+   "license": "Original"
+  }
+ ],
+ "voice": {
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "note": "Giọng máy tổng hợp"
+ },
+ "audio": [
+  {
+   "path": "assets/audio/library/ambience/archive_room_air.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "kyles",
+   "url": "https://freesound.org/people/kyles/sounds/635727/"
+  },
+  {
+   "path": "assets/audio/library/ambience/song_huong_soft_loop.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "kyles",
+   "url": "https://freesound.org/people/kyles/sounds/637959/"
+  },
+  {
+   "path": "assets/audio/library/bgm/bgm_dragon_dance.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "BiteMe Games",
+   "url": "https://bitemegames.itch.io/chinese-game-music",
+   "source": "Dragon Dance.wav trong gói Chinese Game Music v1.0.zip (tải tay, miễn phí, chép vào path với tên mới)"
+  },
+  {
+   "path": "assets/audio/library/bgm/bgm_lotus_pond.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "BiteMe Games",
+   "url": "https://bitemegames.itch.io/chinese-game-music",
+   "source": "Lotus Pond.wav trong gói Chinese Game Music v1.0.zip (tải tay, miễn phí, chép vào path với tên mới)"
+  },
+  {
+   "path": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "I.fekry",
+   "url": "https://freesound.org/people/I.fekry/sounds/470710/"
+  },
+  {
+   "path": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "brktkrgll",
+   "url": "https://freesound.org/people/brktkrgll/sounds/856174/"
+  },
+  {
+   "path": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "DJT4NN3R",
+   "url": "https://freesound.org/people/DJT4NN3R/sounds/449996/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/archival_folder_flip.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "davidbain",
+   "url": "https://freesound.org/people/davidbain/sounds/136778/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/dossier_tap_01.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "SignatureSoundsOrg",
+   "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/882367/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/paper_card_slide.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "Qvantor",
+   "url": "https://freesound.org/people/Qvantor/sounds/877976/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/quill_scroll_open.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "keweldog",
+   "url": "https://freesound.org/people/keweldog/sounds/181774/"
+  },
+  {
+   "path": "episodes/ep09/sfx/concrete_thud.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep09/sfx/light_on_1.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep09/sfx/temple_gong.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  }
+ ]
+}

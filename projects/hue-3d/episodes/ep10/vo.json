@@ -1,0 +1,136 @@
+{
+  "_doc": [
+    "EP10 v2, 5 chương: mở rộng chiều sâu Tháp Phước Duyên 1844 (tên đầu Từ Nhân, 7 tầng bát giác 21 m, cầu thang xoắn) & Đình Hương Nguyện có Pháp luân sập bão Giáp Thìn 1904, chuẩn từ toàn dân, giọng Hải Đăng (vieneu)."
+  ],
+  "ep": "ep10",
+  "version": 3,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 1.2,
+  "comma_sec": 0.20,
+  "ref_audio": "",
+  "chapters": [
+    { "id": "c1", "title": "Tháp 7 tầng & ngôi đình" },
+    { "id": "c2", "title": "Tên gốc Từ Nhân 1844" },
+    { "id": "c3", "title": "Tháp bát giác 21 m" },
+    { "id": "c4", "title": "Đình Hương Nguyện 1904" },
+    { "id": "c5", "title": "Diện mạo ngày nay" }
+  ],
+  "scenes": [
+    {
+      "id": "ep10-c1-hook",
+      "chapter": "c1",
+      "displayText": "Đến chùa Thiên Mụ hôm nay, ai cũng chụp ảnh với ngọn tháp 7 tầng đứng sừng sững bên sông Hương. Nhưng ít người để ý ngay phía sau tháp từng có một ngôi đình gắn bánh xe trên mái, và chính tháp cũng từng đổi tên.",
+      "spokenText": "Đến chùa Thiên Mụ hôm nay, ai cũng chụp ảnh với ngọn tháp bảy tầng đứng sừng sững bên sông Hương. Nhưng ít người để ý ngay phía sau tháp từng có một ngôi đình gắn bánh xe trên mái, và chính tháp cũng từng đổi tên.",
+      "text": "Đến chùa Thiên Mụ hôm nay, ai cũng chụp ảnh với ngọn tháp bảy tầng đứng sừng sững bên sông Hương. Nhưng ít người để ý ngay phía sau tháp từng có một ngôi đình gắn bánh xe trên mái, và chính tháp cũng từng đổi tên.",
+      "captions": [
+        "Đến chùa Thiên Mụ hôm nay,",
+        "ai cũng chụp ảnh với ngọn tháp 7 tầng",
+        "đứng sừng sững bên sông Hương.",
+        "Nhưng ít người để ý ngay phía sau tháp",
+        "từng có một ngôi đình",
+        "gắn bánh xe trên mái,",
+        "và chính tháp cũng từng đổi tên."
+      ],
+      "phrases": [
+        { "say": "Đến chùa Thiên Mụ hôm nay, ai cũng chụp ảnh với ngọn tháp bảy tầng đứng sừng sững bên sông Hương.", "pause": 0.22, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "mo_dau", "energy": 3, "why": "Hình ảnh quen thuộc tháp 7 tầng"} },
+        { "say": "Nhưng ít người để ý ngay phía sau tháp từng có một ngôi đình gắn bánh xe trên mái, và chính tháp cũng từng đổi tên.", "pause": 0.0, "comma": 0.18, "temperature": 0.83, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "nhan", "energy": 3, "why": "Mở bí ẩn ngôi đình biến mất & tên đầu của tháp"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep10-c2-tunhan",
+      "chapter": "c2",
+      "displayText": "Ngọn tháp nổi tiếng này được xây dựng vào năm 1844 dưới triều Nguyễn. Ít ai nhớ khi mới hoàn thành, tháp từng mang tên gọi ban đầu là Từ Nhân.",
+      "spokenText": "Ngọn tháp nổi tiếng này được xây dựng vào năm một nghìn tám trăm bốn mươi tư dưới triều Nguyễn. Ít ai nhớ khi mới hoàn thành, tháp từng mang tên gọi ban đầu là Từ Nhân.",
+      "text": "Ngọn tháp nổi tiếng này được xây dựng vào năm một nghìn tám trăm bốn mươi tư dưới triều Nguyễn. Ít ai nhớ khi mới hoàn thành, tháp từng mang tên gọi ban đầu là Từ Nhân.",
+      "captions": [
+        "Ngọn tháp nổi tiếng này được xây dựng",
+        "vào năm 1844 dưới triều Nguyễn.",
+        "Ít ai nhớ khi mới hoàn thành,",
+        "tháp từng mang tên gọi ban đầu là Từ Nhân."
+      ],
+      "phrases": [
+        { "say": "Ngọn tháp nổi tiếng này được xây dựng vào năm một nghìn tám trăm bốn mươi tư dưới triều Nguyễn.", "pause": 0.22, "comma": 0.18, "temperature": 0.81, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "bao_tin", "energy": 2, "why": "Năm xây 1844"} },
+        { "say": "Ít ai nhớ khi mới hoàn thành, tháp từng mang tên gọi ban đầu là Từ Nhân.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "nhan", "energy": 2, "why": "Tên gốc Từ Nhân"} }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep10-c2-phuocduyen",
+      "chapter": "c2",
+      "displayText": "Sau đó tháp mới được đổi sang tên Phước Duyên như cách gọi phổ biến bây giờ.",
+      "spokenText": "Sau đó tháp mới được đổi sang tên Phước Duyên như cách gọi phổ biến bây giờ.",
+      "text": "Sau đó tháp mới được đổi sang tên Phước Duyên như cách gọi phổ biến bây giờ.",
+      "captions": [
+        "Sau đó tháp mới được đổi",
+        "sang tên Phước Duyên",
+        "như cách gọi phổ biến bây giờ."
+      ],
+      "phrases": [
+        { "say": "Sau đó tháp mới được đổi sang tên Phước Duyên như cách gọi phổ biến bây giờ.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 2, "delivery": {"style": "ke", "energy": 2, "why": "Chuyển tên Phước Duyên"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep10-c3-batgiac",
+      "chapter": "c3",
+      "displayText": "Tháp có cấu trúc hình bát giác gồm 7 tầng thu nhỏ dần từ chân đến đỉnh, đạt tổng chiều cao 21 m. Bên trong lòng tháp bố trí cầu thang xoắn ốc dẫn lên các tầng cao.",
+      "spokenText": "Tháp có cấu trúc hình bát giác gồm bảy tầng thu nhỏ dần từ chân đến đỉnh, đạt tổng chiều cao hai mươi mốt mét. Bên trong lòng tháp bố trí cầu thang xoắn ốc dẫn lên các tầng cao.",
+      "text": "Tháp có cấu trúc hình bát giác gồm bảy tầng thu nhỏ dần từ chân đến đỉnh, đạt tổng chiều cao hai mươi mốt mét. Bên trong lòng tháp bố trí cầu thang xoắn ốc dẫn lên các tầng cao.",
+      "captions": [
+        "Tháp có cấu trúc hình bát giác",
+        "gồm 7 tầng thu nhỏ dần từ chân đến đỉnh,",
+        "đạt tổng chiều cao 21 m.",
+        "Bên trong lòng tháp",
+        "bố trí cầu thang xoắn ốc",
+        "dẫn lên các tầng cao."
+      ],
+      "phrases": [
+        { "say": "Tháp có cấu trúc hình bát giác gồm bảy tầng thu nhỏ dần từ chân đến đỉnh, đạt tổng chiều cao hai mươi mốt mét.", "pause": 0.24, "comma": 0.18, "temperature": 0.8, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 7, "delivery": {"style": "giai_thich", "energy": 2, "why": "Kiến trúc bát giác 7 tầng 21 m"} },
+        { "say": "Bên trong lòng tháp bố trí cầu thang xoắn ốc dẫn lên các tầng cao.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Chi tiết thang xoắn ốc"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep10-c4-huongnguyen",
+      "chapter": "c4",
+      "displayText": "Còn ngôi đình đứng phía sau tháp là đình Hương Nguyện, trên mái đặt biểu tượng bánh xe Pháp luân. Tiếc rằng trận bão lớn năm 1904 đã đánh sập hoàn toàn công trình này, để lại khoảng sân sau lưng tháp.",
+      "spokenText": "Còn ngôi đình đứng phía sau tháp là đình Hương Nguyện, trên mái đặt biểu tượng bánh xe Pháp luân. Tiếc rằng trận bão lớn năm một nghìn chín trăm linh tư đã đánh sập hoàn toàn công trình này, để lại khoảng sân sau lưng tháp.",
+      "text": "Còn ngôi đình đứng phía sau tháp là đình Hương Nguyện, trên mái đặt biểu tượng bánh xe Pháp luân. Tiếc rằng trận bão lớn năm một nghìn chín trăm linh tư đã đánh sập hoàn toàn công trình này, để lại khoảng sân sau lưng tháp.",
+      "captions": [
+        "Còn ngôi đình đứng phía sau tháp",
+        "là đình Hương Nguyện,",
+        "trên mái đặt biểu tượng bánh xe Pháp luân.",
+        "Tiếc rằng trận bão lớn năm 1904",
+        "đã đánh sập hoàn toàn công trình này,",
+        "để lại khoảng sân sau lưng tháp."
+      ],
+      "phrases": [
+        { "say": "Còn ngôi đình đứng phía sau tháp là đình Hương Nguyện, trên mái đặt biểu tượng bánh xe Pháp luân.", "pause": 0.24, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Đình Hương Nguyện & Pháp luân"} },
+        { "say": "Tiếc rằng trận bão lớn năm một nghìn chín trăm linh tư đã đánh sập hoàn toàn công trình này, để lại khoảng sân sau lưng tháp.", "pause": 0.0, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "bat_ngo", "energy": 3, "why": "Bão 1904 (Giáp Thìn) đánh sập đình"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep10-c5-chot",
+      "chapter": "c5",
+      "displayText": "Cũng từ sau cơn bão năm 1904 đó, diện mạo phía trước chùa thiên về hình bóng ngọn tháp 7 tầng đứng riêng lẻ, sừng sững như ta quen thấy ngày nay.",
+      "spokenText": "Cũng từ sau cơn bão năm một nghìn chín trăm linh tư đó, diện mạo phía trước chùa thiên về hình bóng ngọn tháp bảy tầng đứng riêng lẻ, sừng sững như ta quen thấy ngày nay.",
+      "text": "Cũng từ sau cơn bão năm một nghìn chín trăm linh tư đó, diện mạo phía trước chùa thiên về hình bóng ngọn tháp bảy tầng đứng riêng lẻ, sừng sững như ta quen thấy ngày nay.",
+      "captions": [
+        "Cũng từ sau cơn bão năm 1904 đó,",
+        "diện mạo phía trước chùa thiên về",
+        "hình bóng ngọn tháp 7 tầng đứng riêng lẻ,",
+        "sừng sững như ta quen thấy ngày nay."
+      ],
+      "phrases": [
+        { "say": "Cũng từ sau cơn bão năm một nghìn chín trăm linh tư đó, diện mạo phía trước chùa thiên về hình bóng ngọn tháp bảy tầng đứng riêng lẻ, sừng sững như ta quen thấy ngày nay.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 3, "delivery": {"style": "chot", "energy": 2, "why": "Lý giải bố cục sân chùa hiện tại"} }
+      ],
+      "gap_after_sec": 0.22
+    }
+  ]
+}

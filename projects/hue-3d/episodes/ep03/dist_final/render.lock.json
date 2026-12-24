@@ -1,0 +1,435 @@
+{
+ "schemaVersion": "1.0",
+ "createdAt": "2026-12-23T12:49:59Z",
+ "job": {
+  "id": "hue-3d-ep03",
+  "path": "episodes/ep03/vo.json",
+  "sha256": "5809e3c3fae226a64d09f8f7dc9959452f18c41cde90560fb8071f0509d10475"
+ },
+ "core": {
+  "gitCommit": "aea553adb2833ccabc1db0e802631bc56ab4b539",
+  "gitDirty": false,
+  "contractVersion": "1.0"
+ },
+ "engine": {
+  "remotion": "4.0.550",
+  "node": "v24.19.0"
+ },
+ "profile": {
+  "id": "tiktok_9x16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "theme": {
+  "id": "neo-brutalist-paper",
+  "sha256": "99ef85824d4d9cecec6332c1f9bba0afc8240f6d886ca422d3134e1de17cd2b4"
+ },
+ "packs": [],
+ "fonts": [
+  {
+   "family": "Baloo2",
+   "weights": [
+    "600",
+    "700",
+    "800"
+   ],
+   "subsets": [
+    "vietnamese",
+    "latin"
+   ],
+   "source": "core/fonts"
+  },
+  {
+   "family": "BeVietnamPro",
+   "weights": [
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "subsets": [
+    "vietnamese",
+    "latin",
+    "latin-ext"
+   ],
+   "source": "core/fonts"
+  }
+ ],
+ "assets": [
+  {
+   "id": "magnifying_glass",
+   "uri": "public:mascot/magnifying_glass.png",
+   "sha256": "2249996b408747d381aa7f014b6f21f4d2ceec6e1ba2172d68651989316feae2"
+  },
+  {
+   "id": "neutral",
+   "uri": "public:mascot/neutral.png",
+   "sha256": "3fb57c11a126d38a3e185da03c28fe9e1fa92ca092bb6b781c8d086e42b7d891"
+  },
+  {
+   "id": "pointing",
+   "uri": "public:mascot/pointing.png",
+   "sha256": "23a8a380a1624ce92b9d9f12360e97aa643a14c32fe4cd1c05a9e97316644b33"
+  },
+  {
+   "id": "reading_archive",
+   "uri": "public:mascot/reading_archive.png",
+   "sha256": "14213e572f2a802f5a5933beb4320dc7ed250372adea2e104512a64c75c879c6"
+  },
+  {
+   "id": "shrug_question",
+   "uri": "public:mascot/shrug_question.png",
+   "sha256": "9f92a025aca5851b9968030d5cc2a523d6da84faa5333ee2efd0121d75d61a4d"
+  },
+  {
+   "id": "surprised",
+   "uri": "public:mascot/surprised.png",
+   "sha256": "04c0b69ed96d70904bf9b61cae11e928c7823ec39e10f73fadbdf98641d4eb25"
+  },
+  {
+   "id": "ep03",
+   "uri": "public:covers/ep03.png",
+   "sha256": "9e68fd4c54c37354d4ac0b4503f807239e6621884d946cc05b365f06fab8be5e"
+  },
+  {
+   "id": "ep03-master",
+   "uri": "public:audio/ep03-master.mp3",
+   "sha256": "b5c99ebbde8ff1437a716ec3a9e89a60df35b97b6da0f61b2846f5dde070a131"
+  },
+  {
+   "id": "huecuatui-watermark",
+   "uri": "public:brand/huecuatui-watermark.png",
+   "sha256": "6a391efe47fc46e909ace5c2e7705877bd041500ed6bb0b8fac6e7e4a528265e"
+  }
+ ],
+ "audio": [
+  {
+   "path": "episodes/ep03/out/ep03_master.wav",
+   "sha256": "d0b930173e0d9f96d46d39bddf817e3b371ca41f55dcad5f532e652961141c14"
+  },
+  {
+   "path": "episodes/ep03/out/ep03_vo.wav",
+   "sha256": "8aec40daa3cce8472b9e56051ba3886c9409162f3444eb81965b5947b84bd123"
+  },
+  {
+   "path": "episodes/ep03/stems/_ducked_music_amb.wav",
+   "sha256": "071a60bd4df3a8ce0131c5b4abf410e8fbf0116e4daac71fa4a90c2cd270c2f2"
+  },
+  {
+   "path": "episodes/ep03/stems/bus1_vo.wav",
+   "sha256": "b1f8a0ee9bef0ab43c1f826d0c136885e2470c5258e72c9c4d55b3dcbd9e7cfb"
+  },
+  {
+   "path": "episodes/ep03/stems/bus2_hero.wav",
+   "sha256": "24e820bf7f22d1bb3264f32feef575afce9f23d93294171fe3c4e8d58b126f29"
+  },
+  {
+   "path": "episodes/ep03/stems/bus3_ui.wav",
+   "sha256": "3359ae0bfd509aabeafda96cf2797ada35b7cca9a12967a071dad4d33ec7e0ec"
+  },
+  {
+   "path": "episodes/ep03/stems/bus4_amb.wav",
+   "sha256": "1836fbfe62342b82561e8a39a82b5c75f7451b84031d85eaed3d11962115f848"
+  },
+  {
+   "path": "episodes/ep03/stems/bus5_bgm.wav",
+   "sha256": "1bc1eb4bd3cbac2e103e044f1a4ed5e42468e4f726c8e992acc8fe00cafe9110"
+  }
+ ],
+ "seed": "ep03",
+ "outputs": [
+  {
+   "path": "episodes/ep03/dist_final/ep03_final.mp4",
+   "sha256": "3e50862a7c3afc11525441c7cc31c791193d22014fd9f7db953a03466818fb90"
+  },
+  {
+   "path": "episodes/ep03/dist_final/cover.png",
+   "sha256": "9e68fd4c54c37354d4ac0b4503f807239e6621884d946cc05b365f06fab8be5e"
+  },
+  {
+   "path": "episodes/ep03/dist_final/sources.json",
+   "sha256": "ddc106a74ac372de8ab4439a46bc56887f97641e9e71d41c6eb3e544bfc03c5d"
+  },
+  {
+   "path": "episodes/ep03/dist_final/caption.md",
+   "sha256": "fe19c950b83b0e6b44c6f083b192eee7fbf0a98816db966dd99f728c6562988b"
+  },
+  {
+   "path": "episodes/ep03/dist_final/pinned_comment.md",
+   "sha256": "e75bf948493df229ec9420b6db17e8ac9581c53f9be7e543d026314f96a758ea"
+  }
+ ],
+ "extensions": {
+  "hue3d.ep03": {
+   "scriptVersion": 1,
+   "durationSec": 51.84,
+   "episodeDirty": true,
+   "loudnessTarget": {
+    "lufs": -16.0,
+    "maxTruePeakDbtp": -1.5
+   },
+   "watermark": {
+    "enabled": true,
+    "kind": "image",
+    "text": "Huế Của Tui",
+    "x": 0.835,
+    "y": 0.088,
+    "opacity": 1,
+    "image": "brand/huecuatui-watermark.png",
+    "scale": 1.72
+   },
+   "inputs": [
+    {
+     "path": "src/episodes/ep03/beats.ts",
+     "sha256": "1dffa8b4401334d44f950b9b41d1683f0549b320e37d6918268eafbec533b619"
+    },
+    {
+     "path": "src/episodes/ep03/Body.tsx",
+     "sha256": "c97f56f49cc451e5fbedecceae8703e47f96ac2154aa7e1e7a824a3126238df1"
+    },
+    {
+     "path": "src/episodes/ep03/chapters.tsx",
+     "sha256": "40759cbc8616d29cfdab84e70759f3935986dbca8d06d074d41c1233fcf87c98"
+    },
+    {
+     "path": "src/episodes/ep03/counts.ts",
+     "sha256": "edde1cc87e18d2c62aa533569725d6f279241145a9f0d4274ce684aa71f30805"
+    },
+    {
+     "path": "src/episodes/ep03/Cover.tsx",
+     "sha256": "4b053ca0adb45e8936a2f3ebcd984e6028d4f37fd8204de62ec7433478b19008"
+    },
+    {
+     "path": "src/episodes/ep03/index.ts",
+     "sha256": "7ce3b8e27434c2c8f7f7d4849a8a91bb74faf44dd3a17b5de1b25f1f5a59a5c9"
+    },
+    {
+     "path": "src/episodes/ep03/set.ts",
+     "sha256": "c64c0b8f893e82cbe0bf8d8d8675a95839424eaf9ec297f5bb9f765a2011ac9c"
+    },
+    {
+     "path": "src/episodes/ep03/shots.ts",
+     "sha256": "a772f647044fd948aadd771c92afbb811b144d6f542a614f8717618ca051583e"
+    },
+    {
+     "path": "src/episodes/ep03/timing.ts",
+     "sha256": "91b41b4c248d570b77ab3cad3e79ecb77c04befc487755a8814eedbb9f478eec"
+    },
+    {
+     "path": "src/episodes/ep03/ui.tsx",
+     "sha256": "0c1a5ae6ed368cb09ed215da28b4e2122d7689c9567cea9ef27772b533e0d9ac"
+    },
+    {
+     "path": "src/shared/IntroOutro3D.tsx",
+     "sha256": "e56a5807d85af3b07a6e7ca31a00f79c7c6f5e3f8837ea51fedcb74156588f3a"
+    },
+    {
+     "path": "src/shared/outro/config.ts",
+     "sha256": "8bfc5231817fb03ffbedbd615fffe0263782e35ad89a9b60e403db202245f0fa"
+    },
+    {
+     "path": "src/shared/outro/OutroComponents.tsx",
+     "sha256": "6f649a887d9d07a87c7ed97c09d51c3eb8369fd425dc3502fb4ca7e72ff10291"
+    },
+    {
+     "path": "src/shared/outro/OutroScene3D.tsx",
+     "sha256": "4062cd0e245bb94d76c60a96c64de695f1f5d57cbc5480f1b3b8550891722dd9"
+    },
+    {
+     "path": "src/shared/outro/presets.ts",
+     "sha256": "d3a90c7347152c210284c35165783633319218a1e0b67693ac27087e6a224467"
+    },
+    {
+     "path": "src/shared/outro/types.ts",
+     "sha256": "c2cb07286cf52c134574b8149d4f996be5299af57c6344d8c57d473eb527823f"
+    },
+    {
+     "path": "src/sheet/chrome.tsx",
+     "sha256": "5a2d4c1224b9d94ba9b1b2de92a57a09074c16ac23c61dbe9b0aec6ecee61e72"
+    },
+    {
+     "path": "src/sheet/han.ts",
+     "sha256": "1aaf8b1da1be863e6fa2022c167f2892c91ec48fd3a297dd0c9ad65bc5cb67bc"
+    },
+    {
+     "path": "src/sheet/kit.tsx",
+     "sha256": "128e52e16b138493ea0fceade1e8782383af163c43f0858ca7c3c35a1ae677a2"
+    },
+    {
+     "path": "src/sheet/wipes.tsx",
+     "sha256": "8c308ca0f249a9fcf8c094b3b707dd6da3ece564ed77361c74f592983acda2b9"
+    },
+    {
+     "path": "src/sheet/words.ts",
+     "sha256": "e090d9c7c4d6c4c8ab419174a3e1d426a937c756ab811119041460fac16cfc61"
+    },
+    {
+     "path": "src/three/cast.ts",
+     "sha256": "6e67f10b9577dbfaac565902c84f1ca46370a321d1c2f6a2744e0af9e7e1f46b"
+    },
+    {
+     "path": "src/three/engine/cardshade.ts",
+     "sha256": "2688b97d7210aa09d3b5cad6b73ddb4f7b0960c070b7fc08bd48d835ef21fd2e"
+    },
+    {
+     "path": "src/three/engine/grade.ts",
+     "sha256": "756da691d9a416d1594347076069b47f7356b6a0119c0b3b64fab75d5e03d289"
+    },
+    {
+     "path": "src/three/engine/ink.ts",
+     "sha256": "30db3f39d22205201bd60280c18547a1a865184d38690bd0a81954ca76b8342c"
+    },
+    {
+     "path": "src/three/engine/lensblur.ts",
+     "sha256": "c3c8fa52581c7422246778299c6be548568d5a0b8914818837cbc83248471ff7"
+    },
+    {
+     "path": "src/three/engine/lights.ts",
+     "sha256": "abdc947db9c720402248c30b672a56f54cb61c0fd383aeee4f9dc049f42a4e2b"
+    },
+    {
+     "path": "src/three/engine/paint.ts",
+     "sha256": "f2e62caff326d82ec8e2a8101831ac12814ab451d8126c559b9d515b77dc2652"
+    },
+    {
+     "path": "src/three/engine/shade.ts",
+     "sha256": "67b08275d252e1c67dbb50bcf1cb9574186d982ea77f7ffe070a95c354058ba2"
+    },
+    {
+     "path": "src/three/engine/toon.ts",
+     "sha256": "c5bfbe064600ba8ade4a7c1a83de7235c973df7a24a912be4a840c3fd0052a8e"
+    },
+    {
+     "path": "src/three/engine/water.ts",
+     "sha256": "531555260ae13bc11c9ac2d12d5211d6df4fab238f6d5200d1749878949eb63a"
+    },
+    {
+     "path": "src/three/kit.ts",
+     "sha256": "bc6976343eb0f20b40643fc3117983b0c187c348bfdeb56bc546da30f1f89804"
+    },
+    {
+     "path": "src/three/puppet.ts",
+     "sha256": "197869776952063c2c0440ce2b695a4a9587adf6cca074d7cdcf07b929533fa7"
+    },
+    {
+     "path": "src/three/sets/archive.ts",
+     "sha256": "b2279e514a950985e69467e5e651425ee032f85599d6086f7b51ac156ab5e3f4"
+    },
+    {
+     "path": "src/three/sets/bachHo.ts",
+     "sha256": "14c5a58e9671044906a5c7c9cc69ce70f0c0aeaac1b5075aa513d46d744c7c38"
+    },
+    {
+     "path": "src/three/sets/eiffel.ts",
+     "sha256": "469b9cf4cfe525e5edf0d5fadfcb5a0c461065a2042d35cdb2a656aec9152ab7"
+    },
+    {
+     "path": "src/three/sets/hueLandmarks.ts",
+     "sha256": "37e981d03b8fb02f820069192a7388854249b4c7e5b5f20d70a6a825fdf332a9"
+    },
+    {
+     "path": "src/three/sets/index.ts",
+     "sha256": "76f5dca21bc185d796079f1fdcd4bfba1321a60c4d7bc5137eedbae10503fbaf"
+    },
+    {
+     "path": "src/three/sets/nguyenHoang.ts",
+     "sha256": "4132d1f8c540d9eb0ef74517d58220f6a1e47a226464045b81daa992ba056231"
+    },
+    {
+     "path": "src/three/sets/phuXuan.ts",
+     "sha256": "edaad9bdacf9fbcf2697bc5de52bc14b95ac84f1756482da061fc58b3d944fc8"
+    },
+    {
+     "path": "src/three/sets/placeholder.ts",
+     "sha256": "a1a6c725465b868795a916a0e7ee62edf13deb51bb6a2272f0bef0b38766d76d"
+    },
+    {
+     "path": "src/three/sets/thaoLong.ts",
+     "sha256": "2114fff683158c63d0e8e99e9962270e532ab03a81b29efb80be4822a0961cef"
+    },
+    {
+     "path": "src/three/sets/thienMu.ts",
+     "sha256": "83fa0120afb63180773e799b3150f2f878ef12eb52d6de382291b5d88814e0b6"
+    },
+    {
+     "path": "src/three/sets/thuanAn.ts",
+     "sha256": "3464f5e431938516a6d7c93e19ddcc712ead86343a18bbe4d9e2889be6a411a7"
+    },
+    {
+     "path": "src/three/sets/truongTien.ts",
+     "sha256": "4e8f464703c3b47ff35812b22b683d622b21489462290add1bf491c689454c4a"
+    },
+    {
+     "path": "src/three/sets/truongTienHistory.ts",
+     "sha256": "3b6f6eb108ae722e0f6ca513d6bf40101327acd57d782a9e607e2968818ed96d"
+    },
+    {
+     "path": "src/three/sets/types.ts",
+     "sha256": "6437c3e4e01c17db79663c015db5e1fffed305a9bdb8bb74cfe2fd0ad21849f0"
+    },
+    {
+     "path": "src/three/sets/workshop.ts",
+     "sha256": "cfebe555917430e80546ecfc3642e6e8db218aeb4091a93531515387bba965c7"
+    },
+    {
+     "path": "src/three/spec.ts",
+     "sha256": "f53894c144df27746a8b3737e1bf02f3b922d0c17581f35b3b35fb1087079e2d"
+    },
+    {
+     "path": "src/three/Stage3D.tsx",
+     "sha256": "640d6a2a490c13736cfc8998bc0e6a6203c61d61a98a08ce582bbdaf3cead5b1"
+    },
+    {
+     "path": "src/three/world.ts",
+     "sha256": "4a53d7f556a28736518be12d5b66a58b4e289a072d0fa401f1688e21a310f2a0"
+    },
+    {
+     "path": "src/tokens.ts",
+     "sha256": "18c991cbb907c327c6f34eeb2c103d8dea5c2bb4e14218807fd970165a8ab8aa"
+    },
+    {
+     "path": "episodes/ep03/outro.json",
+     "sha256": "d324bca30c75941a04eef2175dfc38f44b93cf02813c49c3e51aa3290c928c18"
+    },
+    {
+     "path": "episodes/ep03/vo.json",
+     "sha256": "5809e3c3fae226a64d09f8f7dc9959452f18c41cde90560fb8071f0509d10475"
+    },
+    {
+     "path": "episodes/ep03/beats.map.json",
+     "sha256": "c60bf1ad95ee958bd51d24c29a2c0153af076d02b85e16215b9ed6f4539a29bb"
+    },
+    {
+     "path": "episodes/ep03/audio_cue_sheet.json",
+     "sha256": "d84d159f92e7e0846b491de7c6e85aac4282eb2ba74880ee42e6129fc986738a"
+    },
+    {
+     "path": "episodes/ep03/sources.facts.json",
+     "sha256": "5a655189a0ec9b3ba29f504ea9659d4b754d24b7a294c702ad7d338c009d51c3"
+    },
+    {
+     "path": "episodes/ep03/out/vo_timing.json",
+     "sha256": "92beba00a77096be2f9fe34b31548a9fd27548fde749a5d38f50bf94d70050e6"
+    },
+    {
+     "path": "episodes/ep03/tools/build_cues.py",
+     "sha256": "7e1300b8ec91b97622086cc099c634402c411f5e55e8a5709d967691ff2c72db"
+    },
+    {
+     "path": "episodes/ep03/tools/build_score.py",
+     "sha256": "1f05f7daa4cef4a7944038fbb0b45bb93ace260083567bf438b283eed17883c5"
+    },
+    {
+     "path": "episodes/ep03/tools/build_vo.py",
+     "sha256": "aea3597e4a8fe90be2028189423cfd7ae2fe67547207cd99fafd988347bf7980"
+    },
+    {
+     "path": "episodes/ep03/tools/synth_sfx.py",
+     "sha256": "546c81305b7e66112cbfee0de0c772436a1b66e04d76a1ae3c8ced6e359bc2e5"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,175 @@
+{
+  "_doc": [
+    "EP05 v2, 5 chương: mở rộng chiều sâu so sánh Cầu Phao 1968 -> Cầu Phú Xuân 1970 (17 m) vs Cầu Trường Tiền, chuẩn từ toàn dân, giọng Hải Đăng (vieneu)."
+  ],
+  "ep": "ep05",
+  "version": 3,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 1.2,
+  "comma_sec": 0.20,
+  "ref_audio": "",
+  "chapters": [
+    { "id": "c1", "title": "Cầu hơn 50 tuổi" },
+    { "id": "c2", "title": "Số đo hồ sơ" },
+    { "id": "c3", "title": "Cầu phao 1968" },
+    { "id": "c4", "title": "Mới so với ai?" },
+    { "id": "c5", "title": "Gọi mãi thành quen" }
+  ],
+  "scenes": [
+    {
+      "id": "ep05-c1-hook",
+      "chapter": "c1",
+      "displayText": "Đến Huế hỏi đường đi qua Cầu Mới, nhiều du khách tưởng là cây cầu vừa khánh thành. Nhưng người Huế lại chỉ thẳng sang cầu Phú Xuân.",
+      "spokenText": "Đến Huế hỏi đường đi qua Cầu Mới, nhiều du khách tưởng là cây cầu vừa khánh thành. Nhưng người Huế lại chỉ thẳng sang cầu Phú Xuân.",
+      "text": "Đến Huế hỏi đường đi qua Cầu Mới, nhiều du khách tưởng là cây cầu vừa khánh thành. Nhưng người Huế lại chỉ thẳng sang cầu Phú Xuân.",
+      "captions": [
+        "Đến Huế hỏi đường đi qua Cầu Mới,",
+        "nhiều du khách tưởng",
+        "là cây cầu vừa khánh thành.",
+        "Nhưng người Huế lại chỉ thẳng",
+        "sang cầu Phú Xuân."
+      ],
+      "phrases": [
+        { "say": "Đến Huế hỏi đường đi qua Cầu Mới, nhiều du khách tưởng là cây cầu vừa khánh thành.", "pause": 0.24, "comma": 0.18, "temperature": 0.85, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "mo_dau", "energy": 3, "why": "Tình huống hỏi đường gần gũi"} },
+        { "say": "Nhưng người Huế lại chỉ thẳng sang cầu Phú Xuân.", "pause": 0.0, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "nhan", "energy": 2, "why": "Chốt đúng cây cầu"} }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep05-c1-hoi",
+      "chapter": "c1",
+      "displayText": "Lạ ở chỗ cầu Phú Xuân được xây từ năm 1970, tới nay đã hơn 50 tuổi rồi. Vì sao qua nửa thế kỷ vẫn gọi là Mới?",
+      "spokenText": "Lạ ở chỗ cầu Phú Xuân được xây từ năm một nghìn chín trăm bảy mươi, tới nay đã hơn năm mươi tuổi rồi. Vì sao qua nửa thế kỷ vẫn gọi là Mới?",
+      "text": "Lạ ở chỗ cầu Phú Xuân được xây từ năm một nghìn chín trăm bảy mươi, tới nay đã hơn năm mươi tuổi rồi. Vì sao qua nửa thế kỷ vẫn gọi là Mới?",
+      "captions": [
+        "Lạ ở chỗ cầu Phú Xuân được xây",
+        "từ năm 1970, tới nay đã hơn 50 tuổi rồi.",
+        "Vì sao qua nửa thế kỷ vẫn gọi là Mới?"
+      ],
+      "phrases": [
+        {
+          "say": "Lạ ở chỗ cầu Phú Xuân được xây từ năm một nghìn chín trăm bảy mươi, tới nay đã hơn năm mươi tuổi rồi.",
+          "pause": 0.24, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1,
+          "delivery": { "style": "ke", "energy": 2, "why": "Mốc tuổi > 50 năm" }
+        },
+        {
+          "say": "Vì sao qua nửa thế kỷ vẫn gọi là Mới?",
+          "pause": 0.0, "comma": 0.20, "temperature": 0.86, "top_k": 30, "top_p": 0.95, "repetition_penalty": 1.18, "pause_scale": 1.0, "speed": 1.01, "take": 1,
+          "delivery": { "style": "hoi", "energy": 3, "why": "Câu hỏi trung tâm" }
+        }
+      ],
+      "gap_after_sec": 0.40
+    },
+    {
+      "id": "ep05-c2-hoso",
+      "chapter": "c2",
+      "displayText": "Mở hồ sơ kỹ thuật ra xem: cầu Phú Xuân dài 374,65 m, mặt cầu rộng tới 17 m bằng bê tông cốt thép vững chãi.",
+      "spokenText": "Mở hồ sơ kỹ thuật ra xem: cầu Phú Xuân dài ba trăm bảy mươi tư phẩy sáu lăm mét, mặt cầu rộng tới mười bảy mét bằng bê tông cốt thép vững chãi.",
+      "text": "Mở hồ sơ kỹ thuật ra xem: cầu Phú Xuân dài ba trăm bảy mươi tư phẩy sáu lăm mét, mặt cầu rộng tới mười bảy mét bằng bê tông cốt thép vững chãi.",
+      "captions": [
+        "Mở hồ sơ kỹ thuật ra xem:",
+        "cầu Phú Xuân dài 374,65 m,",
+        "mặt cầu rộng tới 17 m",
+        "bằng bê tông cốt thép vững chãi."
+      ],
+      "phrases": [
+        { "say": "Mở hồ sơ kỹ thuật ra xem: cầu Phú Xuân dài ba trăm bảy mươi tư phẩy sáu lăm mét, mặt cầu rộng tới mười bảy mét bằng bê tông cốt thép vững chãi.", "pause": 0.0, "comma": 0.18, "temperature": 0.8, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Số đo kỹ thuật 374,65 m x 17 m"} }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep05-c2-sosanh",
+      "chapter": "c2",
+      "displayText": "So với lòng xe 5,6 m của cầu Trường Tiền bên cạnh, mặt cầu Phú Xuân rộng gấp hơn 3 lần, mở ra một tuyến vượt sông rộng thênh thang.",
+      "spokenText": "So với lòng xe năm phẩy sáu mét của cầu Trường Tiền bên cạnh, mặt cầu Phú Xuân rộng gấp hơn ba lần, mở ra một tuyến vượt sông rộng thênh thang.",
+      "text": "So với lòng xe năm phẩy sáu mét của cầu Trường Tiền bên cạnh, mặt cầu Phú Xuân rộng gấp hơn ba lần, mở ra một tuyến vượt sông rộng thênh thang.",
+      "captions": [
+        "So với lòng xe 5,6 m",
+        "của cầu Trường Tiền bên cạnh,",
+        "mặt cầu Phú Xuân rộng gấp hơn 3 lần,",
+        "mở ra một tuyến vượt sông rộng thênh thang."
+      ],
+      "phrases": [
+        { "say": "So với lòng xe năm phẩy sáu mét của cầu Trường Tiền bên cạnh, mặt cầu Phú Xuân rộng gấp hơn ba lần, mở ra một tuyến vượt sông rộng thênh thang.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "giai_thich", "energy": 2, "why": "Tạo trực giác kích thước 17 m vs 5,6 m"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep05-c3-cauphao",
+      "chapter": "c3",
+      "displayText": "Nhưng trước năm 1970, chỗ vượt sông này ra sao? Sau biến cố năm 1968 khiến cầu Trường Tiền gãy nhịp, Huế từng dựng một cây cầu phao tạm.",
+      "spokenText": "Nhưng trước năm một nghìn chín trăm bảy mươi, chỗ vượt sông này ra sao? Sau biến cố năm một nghìn chín trăm sáu mươi tám khiến cầu Trường Tiền gãy nhịp, Huế từng dựng một cây cầu phao tạm.",
+      "text": "Nhưng trước năm một nghìn chín trăm bảy mươi, chỗ vượt sông này ra sao? Sau biến cố năm một nghìn chín trăm sáu mươi tám khiến cầu Trường Tiền gãy nhịp, Huế từng dựng một cây cầu phao tạm.",
+      "captions": [
+        "Nhưng trước năm 1970,",
+        "chỗ vượt sông này ra sao?",
+        "Sau biến cố năm 1968",
+        "khiến cầu Trường Tiền gãy nhịp,",
+        "Huế từng dựng một cây cầu phao tạm."
+      ],
+      "phrases": [
+        { "say": "Nhưng trước năm một nghìn chín trăm bảy mươi, chỗ vượt sông này ra sao?", "pause": 0.24, "comma": 0.18, "temperature": 0.84, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "hoi", "energy": 2, "why": "Nối tiếp mạch Tập 04"} },
+        { "say": "Sau biến cố năm một nghìn chín trăm sáu mươi tám khiến cầu Trường Tiền gãy nhịp, Huế từng dựng một cây cầu phao tạm.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "giai_thich", "energy": 2, "why": "Mạch cầu phao 1968"} }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep05-c3-no",
+      "chapter": "c3",
+      "displayText": "Cây cầu phao nổi bồng bềnh nối tạm đôi bờ trong lúc chờ xây cầu mới bằng bê tông. Khi cầu Phú Xuân hoàn thành năm 1970, cảnh chia cắt chấm dứt.",
+      "spokenText": "Cây cầu phao nổi bồng bềnh nối tạm đôi bờ trong lúc chờ xây cầu mới bằng bê tông. Khi cầu Phú Xuân hoàn thành năm một nghìn chín trăm bảy mươi, cảnh chia cắt chấm dứt.",
+      "text": "Cây cầu phao nổi bồng bềnh nối tạm đôi bờ trong lúc chờ xây cầu mới bằng bê tông. Khi cầu Phú Xuân hoàn thành năm một nghìn chín trăm bảy mươi, cảnh chia cắt chấm dứt.",
+      "captions": [
+        "Cây cầu phao nổi bồng bềnh nối tạm đôi bờ",
+        "trong lúc chờ xây cầu mới bằng bê tông.",
+        "Khi cầu Phú Xuân hoàn thành năm 1970,",
+        "cảnh chia cắt chấm dứt."
+      ],
+      "phrases": [
+        { "say": "Cây cầu phao nổi bồng bềnh nối tạm đôi bờ trong lúc chờ xây cầu mới bằng bê tông.", "pause": 0.24, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Vai trò cầu phao tạm"} },
+        { "say": "Khi cầu Phú Xuân hoàn thành năm một nghìn chín trăm bảy mươi, cảnh chia cắt chấm dứt.", "pause": 0.0, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "chot", "energy": 2, "why": "Khép giai đoạn cầu phao"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep05-c4-moi",
+      "chapter": "c4",
+      "displayText": "Bởi vậy, hai chữ Cầu Mới dễ hiểu nhất là mới so với cây cầu phao tạm năm nào, và mới hơn hẳn so với anh cả Trường Tiền bên cạnh.",
+      "spokenText": "Bởi vậy, hai chữ Cầu Mới dễ hiểu nhất là mới so với cây cầu phao tạm năm nào, và mới hơn hẳn so với anh cả Trường Tiền bên cạnh.",
+      "text": "Bởi vậy, hai chữ Cầu Mới dễ hiểu nhất là mới so với cây cầu phao tạm năm nào, và mới hơn hẳn so với anh cả Trường Tiền bên cạnh.",
+      "captions": [
+        "Bởi vậy, hai chữ Cầu Mới dễ hiểu nhất",
+        "là mới so với cây cầu phao tạm năm nào,",
+        "và mới hơn hẳn",
+        "so với anh cả Trường Tiền bên cạnh."
+      ],
+      "phrases": [
+        { "say": "Bởi vậy, hai chữ Cầu Mới dễ hiểu nhất là mới so với cây cầu phao tạm năm nào, và mới hơn hẳn so với anh cả Trường Tiền bên cạnh.", "pause": 0.0, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "nhan", "energy": 3, "why": "Giải nghĩa trực giác chữ Mới"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep05-c5-chot",
+      "chapter": "c5",
+      "displayText": "Riêng ai đặt tên đầu tiên thì hiện chưa có tài liệu chắc chắn. Dù Huế nay đã có thêm những cây cầu mới khác, người dân gọi mãi thành quen.",
+      "spokenText": "Riêng ai đặt tên đầu tiên thì hiện chưa có tài liệu chắc chắn. Dù Huế nay đã có thêm những cây cầu mới khác, người dân gọi mãi thành quen.",
+      "text": "Riêng ai đặt tên đầu tiên thì hiện chưa có tài liệu chắc chắn. Dù Huế nay đã có thêm những cây cầu mới khác, người dân gọi mãi thành quen.",
+      "captions": [
+        "Riêng ai đặt tên đầu tiên",
+        "thì hiện chưa có tài liệu chắc chắn.",
+        "Dù Huế nay đã có thêm",
+        "những cây cầu mới khác,",
+        "người dân gọi mãi thành quen."
+      ],
+      "phrases": [
+        { "say": "Riêng ai đặt tên đầu tiên thì hiện chưa có tài liệu chắc chắn.", "pause": 0.24, "comma": 0.18, "temperature": 0.78, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 0.99, "take": 1, "delivery": {"style": "giai_thich", "energy": 1, "why": "Giữ nguyên ranh giới ep05_lock"} },
+        { "say": "Dù Huế nay đã có thêm những cây cầu mới khác, người dân gọi mãi thành quen.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "chot", "energy": 2, "why": "Thói quen gọi tên của Huế"} }
+      ],
+      "gap_after_sec": 0.22
+    }
+  ]
+}

@@ -70,3 +70,6 @@ audit/video_qa/*/safe_zone_overlay.png
 projects/*/audit/video_qa/*/frames/
 projects/*/audit/video_qa/*/safe_zone_overlay.png
 
+
+# Output t?p hue-3d: gi? master mp3 (nh?), v?n b? video và wav
+!projects/hue-3d/episodes/*/out/*.mp3

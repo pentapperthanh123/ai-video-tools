@@ -1,0 +1,11 @@
+[
+  { "key": "c1_chia", "scene": "ep12-c1-hook", "at": "chia tay", "what": "Mộc CHIA TAY?" },
+  { "key": "c2_don", "scene": "ep12-c2-tindon", "at": "tin đồn dân gian", "what": "Thẻ NNC Hồ Vĩnh · Tin đồn" },
+  { "key": "c2_truyen", "scene": "ep12-c2-tindon", "at": "truyền miệng", "what": "Truyền miệng qua năm tháng" },
+  { "key": "c3_cuoi", "scene": "ep12-c3-hangthuan", "at": "lễ hằng thuận", "what": "Mộc LỄ HẰNG THUẬN" },
+  { "key": "c3_chuc", "scene": "ep12-c3-hangthuan", "at": "chúc phúc", "what": "Nghi lễ cưới theo Phật giáo" },
+  { "key": "c4_1710", "scene": "ep12-c4-chuong1815", "at": "một nghìn bảy trăm mười", "what": "Phân biệt chuông 1710" },
+  { "key": "c4_1815", "scene": "ep12-c4-chuong1815", "at": "một nghìn tám trăm mười lăm", "what": "Sáng quả chuông 1815" },
+  { "key": "c5_108", "scene": "ep12-c5-108", "at": "một trăm linh tám", "what": "108 tiếng chuông ngân dài" },
+  { "key": "c5_yen", "scene": "ep12-c5-108", "at": "yên tâm", "what": "Yên tâm nghe tiếng chuông ngân" }
+]

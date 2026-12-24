@@ -1,0 +1,11 @@
+[
+  { "key": "c1_thap", "scene": "ep10-c1-hook", "at": "tháp bảy tầng", "what": "Cận tháp Phước Duyên 7 tầng" },
+  { "key": "c1_dinh", "scene": "ep10-c1-hook", "at": "bánh xe trên mái", "what": "Soi Pháp luân trên mái đình" },
+  { "key": "c2_tunhan", "scene": "ep10-c2-tunhan", "at": "từ nhân", "what": "Thẻ tên gốc Từ Nhân (1844)" },
+  { "key": "c2_pd", "scene": "ep10-c2-phuocduyen", "at": "phước duyên", "what": "Đổi sang tên Phước Duyên" },
+  { "key": "c3_7tang", "scene": "ep10-c3-batgiac", "at": "bảy tầng", "what": "Đếm sáng 7 tầng bát giác (21 m)" },
+  { "key": "c3_xoan", "scene": "ep10-c3-batgiac", "at": "cầu thang xoắn ốc", "what": "Nhãn cầu thang xoắn bên trong" },
+  { "key": "c4_hn", "scene": "ep10-c4-huongnguyen", "at": "hương nguyện", "what": "Đình Hương Nguyện & Pháp luân" },
+  { "key": "c4_sap", "scene": "ep10-c4-huongnguyen", "at": "một nghìn chín trăm linh tư", "what": "Bão 1904 đánh sập đình" },
+  { "key": "c5_chot", "scene": "ep10-c5-chot", "at": "hình bóng", "what": "Tháp 7 tầng sừng sững hôm nay" }
+]

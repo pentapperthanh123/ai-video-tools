@@ -1,0 +1,2 @@
+- Cầu Nguyễn Hoàng: thông xe 26/3/2025, dài ~380 m, rộng 43 m, 6 làn, 64 lọng vàng.
+- Cầu vượt cửa biển Thuận An: thông xe kỹ thuật 30/4/2026, dài ~2,36 km, 4 làn.

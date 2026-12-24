@@ -1,0 +1,116 @@
+{
+  "_doc": ["EP11 v2, 5 chương: mở rộng chi tiết kích thước bia/chuông & bối cảnh xe Austin A95, chuẩn từ toàn dân, giọng Hải Đăng (vieneu). Khóa số liệu ep11_lock."],
+  "ep": "ep11", "version": 3, "engine": "vieneu", "voice": "hai-dang",
+  "tempo": 1.0, "gap_sec": 0.12, "lead_in_sec": 0.05, "tail_sec": 1.2, "comma_sec": 0.22, "ref_audio": "",
+  "chapters": [
+    { "id": "c1", "title": "3.285 cân ≠ kg!" },
+    { "id": "c2", "title": "Đại Hồng Chung 1710" },
+    { "id": "c3", "title": "Bia đá 1715" },
+    { "id": "c4", "title": "Xe xanh DBA 599" },
+    { "id": "c5", "title": "Ba di vật, một chùa" }
+  ],
+  "scenes": [
+    {
+      "id": "ep11-c1-hook",
+      "chapter": "c1",
+      "displayText": "Đại Hồng Chung chùa Thiên Mụ nặng 3.285 kg? Nghe rất quen, nhưng sai mất đơn vị rồi! Đơn vị gốc là cân xưa, đổi ra chỉ khoảng 1.985,8 kg thôi, tức nhẹ hơn lời truyền tai hơn một tấn.",
+      "spokenText": "Đại Hồng Chung chùa Thiên Mụ nặng ba nghìn hai trăm tám mươi lăm ki lô gam? Nghe rất quen, nhưng sai mất đơn vị rồi! Đơn vị gốc là cân xưa, đổi ra chỉ khoảng một nghìn chín trăm tám mươi lăm phẩy tám ki lô gam thôi, tức nhẹ hơn lời truyền tai hơn một tấn.",
+      "text": "Đại Hồng Chung chùa Thiên Mụ nặng ba nghìn hai trăm tám mươi lăm ki lô gam? Nghe rất quen, nhưng sai mất đơn vị rồi! Đơn vị gốc là cân xưa, đổi ra chỉ khoảng một nghìn chín trăm tám mươi lăm phẩy tám ki lô gam thôi, tức nhẹ hơn lời truyền tai hơn một tấn.",
+      "captions": [
+        "Đại Hồng Chung chùa Thiên Mụ nặng 3.285 kg?",
+        "Nghe rất quen, nhưng sai mất đơn vị rồi!",
+        "Đơn vị gốc là cân xưa,",
+        "đổi ra chỉ khoảng 1.985,8 kg thôi,",
+        "tức nhẹ hơn lời truyền tai hơn một tấn."
+      ],
+      "phrases": [
+        { "say": "Đại Hồng Chung chùa Thiên Mụ nặng ba nghìn hai trăm tám mươi lăm ki lô gam?", "pause": 0.26, "comma": 0.2, "temperature": 0.85, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "hoi", "energy": 3, "why": "Bẫy hiểu nhầm đơn vị"} },
+        { "say": "Nghe rất quen, nhưng sai mất đơn vị rồi!", "pause": 0.24, "comma": 0.2, "temperature": 0.86, "top_k": 28, "top_p": 0.95, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "bat_ngo", "energy": 3, "why": "Chặt nhầm lẫn"} },
+        { "say": "Đơn vị gốc là cân xưa, đổi ra chỉ khoảng một nghìn chín trăm tám mươi lăm phẩy tám ki lô gam thôi, tức nhẹ hơn lời truyền tai hơn một tấn.", "pause": 0.0, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "giai_thich", "energy": 2, "why": "Quy đổi chính xác ≈ 1.985,8 kg"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep11-c2-chuong",
+      "chapter": "c2",
+      "displayText": "Quả chuông đồng đồ sộ này được đúc năm 1710, thân cao tới 240 cm, đường kính miệng rộng 140 cm. Với giá trị đặc biệt về lịch sử và kỹ thuật đúc, chuông được công nhận Bảo vật Quốc gia ngày 30 tháng 12 năm 2013.",
+      "spokenText": "Quả chuông đồng đồ sộ này được đúc năm một nghìn bảy trăm mười, thân cao tới hai trăm bốn mươi xen ti mét, đường kính miệng rộng một trăm bốn mươi xen ti mét. Với giá trị đặc biệt về lịch sử và kỹ thuật đúc, chuông được công nhận Bảo vật Quốc gia ngày ba mươi tháng mười hai năm hai nghìn không trăm mười ba.",
+      "text": "Quả chuông đồng đồ sộ này được đúc năm một nghìn bảy trăm mười, thân cao tới hai trăm bốn mươi xen ti mét, đường kính miệng rộng một trăm bốn mươi xen ti mét. Với giá trị đặc biệt về lịch sử và kỹ thuật đúc, chuông được công nhận Bảo vật Quốc gia ngày ba mươi tháng mười hai năm hai nghìn không trăm mười ba.",
+      "captions": [
+        "Quả chuông đồng đồ sộ này",
+        "được đúc năm 1710, thân cao tới 240 cm,",
+        "đường kính miệng rộng 140 cm.",
+        "Với giá trị đặc biệt",
+        "về lịch sử và kỹ thuật đúc,",
+        "chuông được công nhận Bảo vật Quốc gia",
+        "ngày 30 tháng 12 năm 2013."
+      ],
+      "phrases": [
+        { "say": "Quả chuông đồng đồ sộ này được đúc năm một nghìn bảy trăm mười, thân cao tới hai trăm bốn mươi xen ti mét, đường kính miệng rộng một trăm bốn mươi xen ti mét.", "pause": 0.24, "comma": 0.2, "temperature": 0.8, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 5, "delivery": {"style": "bao_tin", "energy": 2, "why": "Kích thước 240x140 cm năm 1710"} },
+        { "say": "Với giá trị đặc biệt về lịch sử và kỹ thuật đúc, chuông được công nhận Bảo vật Quốc gia ngày ba mươi tháng mười hai năm hai nghìn không trăm mười ba.", "pause": 0.0, "comma": 0.2, "temperature": 0.81, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "QĐ 2599/QĐ-TTg 30/12/2013"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep11-c3-bia",
+      "chapter": "c3",
+      "displayText": "Bảo vật thứ hai là tấm bia “Ngự kiến Thiên Mụ tự”, dựng năm 1715 trên lưng rùa đá dài 2,24 m. Thân bia cao 3,89 m, rộng 1,68 m, dày 0,25 m, khắc 1.250 chữ Hán kèm con ấn 9 chữ đóng đè lên hai chữ Thiên Mụ, và thành Bảo vật Quốc gia ngày 15 tháng 1 năm 2020.",
+      "spokenText": "Bảo vật thứ hai là tấm bia Ngự kiến Thiên Mụ tự, dựng năm một nghìn bảy trăm mười lăm trên lưng rùa đá dài hai phẩy hai tư mét. Thân bia cao ba phẩy tám chín mét, rộng một phẩy sáu tám mét, dày không phẩy hai lăm mét, khắc một nghìn hai trăm năm mươi chữ Hán kèm con ấn chín chữ đóng đè lên hai chữ Thiên Mụ, và thành Bảo vật Quốc gia ngày mười lăm tháng một năm hai nghìn không trăm hai mươi.",
+      "text": "Bảo vật thứ hai là tấm bia Ngự kiến Thiên Mụ tự, dựng năm một nghìn bảy trăm mười lăm trên lưng rùa đá dài hai phẩy hai tư mét. Thân bia cao ba phẩy tám chín mét, rộng một phẩy sáu tám mét, dày không phẩy hai lăm mét, khắc một nghìn hai trăm năm mươi chữ Hán kèm con ấn chín chữ đóng đè lên hai chữ Thiên Mụ, và thành Bảo vật Quốc gia ngày mười lăm tháng một năm hai nghìn không trăm hai mươi.",
+      "captions": [
+        "Bảo vật thứ hai là tấm bia",
+        "“Ngự kiến Thiên Mụ tự”, dựng năm 1715",
+        "trên lưng rùa đá dài 2,24 m.",
+        "Thân bia cao 3,89 m, rộng 1,68 m,",
+        "dày 0,25 m, khắc 1.250 chữ Hán",
+        "kèm con ấn 9 chữ",
+        "đóng đè lên hai chữ Thiên Mụ,",
+        "và thành Bảo vật Quốc gia",
+        "ngày 15 tháng 1 năm 2020."
+      ],
+      "phrases": [
+        { "say": "Bảo vật thứ hai là tấm bia Ngự kiến Thiên Mụ tự, dựng năm một nghìn bảy trăm mười lăm trên lưng rùa đá dài hai phẩy hai tư mét.", "pause": 0.22, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 4, "delivery": {"style": "ke", "energy": 2, "why": "Bia 1715 & rùa 2,24 m"} },
+        { "say": "Thân bia cao ba phẩy tám chín mét, rộng một phẩy sáu tám mét, dày không phẩy hai lăm mét, khắc một nghìn hai trăm năm mươi chữ Hán kèm con ấn chín chữ đóng đè lên hai chữ Thiên Mụ, và thành Bảo vật Quốc gia ngày mười lăm tháng một năm hai nghìn không trăm hai mươi.", "pause": 0.0, "comma": 0.18, "temperature": 0.81, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "bao_tin", "energy": 2, "why": "Kích thước bia, ấn 9 chữ & QĐ 88"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep11-c4-xe",
+      "chapter": "c4",
+      "displayText": "Đi sâu vào sân trong, nhiều người ngạc nhiên khi thấy một chiếc ô tô cổ màu xanh nhạt đậu giữa khuôn viên chùa. Đó là chiếc Austin A95 Westminster mang biển số DBA 599, gắn với sự kiện năm 1963 và được đưa về Huế năm 1964.",
+      "spokenText": "Đi sâu vào sân trong, nhiều người ngạc nhiên khi thấy một chiếc ô tô cổ màu xanh nhạt đậu giữa khuôn viên chùa. Đó là chiếc Austin A chín lăm Westminster mang biển số đê bê a năm chín chín, gắn với sự kiện năm một nghìn chín trăm sáu mươi ba và được đưa về Huế năm một nghìn chín trăm sáu mươi tư.",
+      "text": "Đi sâu vào sân trong, nhiều người ngạc nhiên khi thấy một chiếc ô tô cổ màu xanh nhạt đậu giữa khuôn viên chùa. Đó là chiếc Austin A chín lăm Westminster mang biển số đê bê a năm chín chín, gắn với sự kiện năm một nghìn chín trăm sáu mươi ba và được đưa về Huế năm một nghìn chín trăm sáu mươi tư.",
+      "captions": [
+        "Đi sâu vào sân trong,",
+        "nhiều người ngạc nhiên khi thấy",
+        "một chiếc ô tô cổ màu xanh nhạt",
+        "đậu giữa khuôn viên chùa.",
+        "Đó là chiếc Austin A95 Westminster",
+        "mang biển số DBA 599,",
+        "gắn với sự kiện năm 1963",
+        "và được đưa về Huế năm 1964."
+      ],
+      "phrases": [
+        { "say": "Đi sâu vào sân trong, nhiều người ngạc nhiên khi thấy một chiếc ô tô cổ màu xanh nhạt đậu giữa khuôn viên chùa.", "pause": 0.22, "comma": 0.18, "temperature": 0.83, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Dẫn vào xe trưng bày ở sân sau"} },
+        { "say": "Đó là chiếc Austin A chín lăm Westminster mang biển số đê bê a năm chín chín, gắn với sự kiện năm một nghìn chín trăm sáu mươi ba và được đưa về Huế năm một nghìn chín trăm sáu mươi tư.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 2, "delivery": {"style": "bao_tin", "energy": 2, "why": "Nêu chuẩn xe & biển DBA 599"} }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep11-c5-t12",
+      "chapter": "c5",
+      "displayText": "Vậy chỉ trong một ngôi chùa đã có đủ chuông cổ, bia đá đến di vật thế kỷ XX.",
+      "spokenText": "Vậy chỉ trong một ngôi chùa đã có đủ chuông cổ, bia đá đến di vật thế kỷ hai mươi.",
+      "text": "Vậy chỉ trong một ngôi chùa đã có đủ chuông cổ, bia đá đến di vật thế kỷ hai mươi.",
+      "captions": [
+        "Vậy chỉ trong một ngôi chùa",
+        "đã có đủ chuông cổ, bia đá",
+        "đến di vật thế kỷ XX."
+      ],
+      "phrases": [
+        { "say": "Vậy chỉ trong một ngôi chùa đã có đủ chuông cổ, bia đá đến di vật thế kỷ hai mươi.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "chot", "energy": 2, "why": "Tổng kết 3 di vật trong khuôn viên"} }
+      ],
+      "gap_after_sec": 0.0
+    }
+  ]
+}

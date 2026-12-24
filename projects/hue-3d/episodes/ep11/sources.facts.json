@@ -1,0 +1,14 @@
+{
+  "_doc": "EP11 v2: dữ kiện khóa theo data/facts_lock.json#ep11_lock.",
+  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep11_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "facts": [
+    { "chapter": "c1", "claim": "Đại Hồng Chung đúc năm 1710 nặng 3.285 cân (đổi ra chỉ khoảng 1.985,8 kg, không phải 3.285 kg).", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c2", "claim": "Chuông cao 240 cm, miệng rộng 140 cm, Bảo vật Quốc gia QĐ 2599/QĐ-TTg ngày 30/12/2013.", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c3", "claim": "Bia Ngự kiến Thiên Mụ tự 1715 (3,89 × 1,68 × 0,25 m) trên rùa đá 2,24 m, khắc 1.250 chữ Hán, ấn 9 chữ đè hai chữ Thiên Mụ, Bảo vật Quốc gia QĐ 88/QĐ-TTg ngày 15/1/2020.", "sources": ["facts_lock"], "status": "verified" },
+    { "chapter": "c4", "claim": "Xe Austin A95 Westminster màu xanh nhạt biển số DBA 599 gắn sự kiện năm 1963 và đưa về Huế năm 1964.", "sources": ["facts_lock"], "status": "verified" }
+  ],
+  "visuals": [
+    { "id": "thien_mu_3d", "what": "Lầu Chuông, Nhà Bia rùa đá và xe Austin A95 DBA 599", "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts)", "license": "Original" },
+    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" }
+  ]
+}
