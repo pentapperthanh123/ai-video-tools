@@ -63,6 +63,7 @@ export type EpisodeInfo = {
   hasSrt: boolean;
   qaProfile: string;
   overrideNote: string | null;
+  hashtags?: string[];
   videos: MediaFile[];
   readinessPct: number;
   projectSlug?: string;
@@ -282,6 +283,7 @@ export type EpisodeOverrideConfig = {
   qa_profile: string;
   cue_sheet: string;
   note: string;
+  hashtags?: string[];
   tts_voice: string;
   show_subtitles: boolean;
   audio_enabled: boolean;

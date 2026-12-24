@@ -37,8 +37,9 @@ export const pj = (shot: ShotSpec, t: number, p: V3) => {
 };
 
 // ---------------------------------------------------------------- layout primitives
+/** the font set here reaches every text of a chapter that names none itself, SVG <text> included */
 export const Sheet: React.FC<{ readonly u: number; readonly children: React.ReactNode }> = ({ u, children }) => (
-  <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transform: `scale(${u})`, transformOrigin: "0 0", overflow: "hidden" }}>{children}</div>
+  <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transform: `scale(${u})`, transformOrigin: "0 0", overflow: "hidden", fontFamily: FONT_BODY }}>{children}</div>
 );
 
 type PutProps = {
@@ -64,21 +65,58 @@ export const Ink: React.FC<{ readonly size: number; readonly color?: string; rea
   return <div style={{ ...display(size, color), lineHeight: 0.98, WebkitTextStroke: `${k}px ${INK}`, paintOrder: "stroke fill", textShadow: `${k * 0.7}px ${k * 0.85}px 0 ${INK}` }}>{children}</div>;
 };
 
-export const Stamp: React.FC<{ readonly x: number; readonly y: number; readonly at: number; readonly until: number; readonly size?: number; readonly color?: string; readonly r?: number; readonly children: React.ReactNode }> = ({ x, y, at, until, size = 96, color = RED, r = -6, children }) => {
+export const Stamp: React.FC<{ readonly x: number; readonly y: number; readonly at: number; readonly until: number; readonly size?: number; readonly color?: string; readonly r?: number; readonly maxW?: number; readonly children: React.ReactNode }> = ({ x, y, at, until, size = 96, color = RED, r = -6, maxW = 940, children }) => {
   const t = useT(), s = pop(t, at, 12, 210);
   if (t < at || t >= until) return null;
   return (
     <Put x={x} y={y} o={win(t, at, until, 0.06)} s={(1.75 - 0.75 * s) * (1 + drift(t, 0.012, 1.3))} r={r + drift(t, 0.7, 2.1)}
-      style={{ ...display(size, color), background: PAPER, border: `9px solid ${color}`, outline: `5px solid ${INK}`, borderRadius: 20, padding: "14px 30px 4px", boxShadow: `9px 10px 0 ${INK}` }}>{children}</Put>
+      style={{ ...display(size, color), background: PAPER, border: `9px solid ${color}`, outline: `5px solid ${INK}`, borderRadius: 20, padding: "14px 30px 10px", boxShadow: `9px 10px 0 ${INK}`, maxWidth: maxW, textAlign: "center", whiteSpace: "normal" }}>{children}</Put>
   );
 };
 
-export const Pill: React.FC<{ readonly x: number; readonly y: number; readonly at: number; readonly until: number; readonly size?: number; readonly bg?: string; readonly fg?: string; readonly r?: number; readonly ax?: number; readonly children: React.ReactNode }> = ({ x, y, at, until, size = 38, bg = INK, fg = PAPER, r = 0, ax = 0.5, children }) => {
+export const Pill: React.FC<{ readonly x: number; readonly y: number; readonly at: number; readonly until: number; readonly size?: number; readonly bg?: string; readonly fg?: string; readonly r?: number; readonly ax?: number; readonly maxW?: number; readonly children: React.ReactNode }> = ({ x, y, at, until, size = 38, bg = INK, fg = PAPER, r = 0, ax = 0.5, maxW = 940, children }) => {
   const t = useT();
   if (t < at || t >= until) return null;
   return (
     <Put x={x} y={y} ax={ax} o={win(t, at, until)} s={0.55 + 0.45 * pop(t, at)} r={r}
-      style={{ ...body(size, fg), background: bg, border: `5px solid ${INK}`, borderRadius: 999, padding: "9px 26px", boxShadow: `6px 7px 0 ${INK}`, whiteSpace: "nowrap" }}>{children}</Put>
+      style={{ ...body(size, fg), background: bg, border: `5px solid ${INK}`, borderRadius: 999, padding: "9px 26px", boxShadow: `6px 7px 0 ${INK}`, whiteSpace: "normal", textAlign: "center", maxWidth: maxW }}>{children}</Put>
+  );
+};
+
+/** 3D-projected dimension line between two world points with arrowheads and optional dashed extension leaders. */
+export const Dim: React.FC<{
+  readonly shot: ShotSpec;
+  readonly a: V3;
+  readonly b: V3;
+  readonly at?: number;
+  readonly until?: number;
+  readonly from?: readonly [V3, V3];
+  readonly k?: number;
+  readonly color?: string;
+  readonly width?: number;
+}> = ({ shot, a, b, at = shot.a, until = shot.b, from, k, color = LINE, width = 6 }) => {
+  const t = useT();
+  if (t < at || t >= until || t < shot.a || t >= shot.b) return null;
+  const o = win(t, at, until, 0.08, 0.14);
+  const kk = k ?? ramp(t, at, 0.55);
+  if (o <= 0 || kk <= 0.01) return null;
+  const A = pj(shot, t, a), E = pj(shot, t, b);
+  if (!A.on || !E.on) return null;
+  const Bx = A.x + (E.x - A.x) * kk, By = A.y + (E.y - A.y) * kk;
+  const len = Math.hypot(E.x - A.x, E.y - A.y) || 1, ux = (E.x - A.x) / len, uy = (E.y - A.y) / len, q = 22;
+  const head = (x: number, y: number, s: number) => `M ${x} ${y} L ${x + s * (ux * q) - uy * q * 0.42} ${y + s * (uy * q) + ux * q * 0.42} L ${x + s * (ux * q) + uy * q * 0.42} ${y + s * (uy * q) - ux * q * 0.42} Z`;
+  const tick = (x: number, y: number) => <line x1={x - uy * 20} y1={y + ux * 20} x2={x + uy * 20} y2={y - ux * 20} stroke={color} strokeWidth={width} />;
+  return (
+    <Svg o={o}>
+      {from ? from.map((p, i) => {
+        const s = pj(shot, t, p), e = i ? E : A;
+        return !s.on || (i && kk < 0.98) ? null : <line key={i} x1={s.x} y1={s.y} x2={e.x} y2={e.y} stroke={color} strokeWidth={3} strokeDasharray="10 9" opacity={0.85} />;
+      }) : null}
+      <line x1={A.x} y1={A.y} x2={Bx} y2={By} stroke={INK} strokeWidth={width + 6} strokeLinecap="round" opacity={0.55} />
+      <line x1={A.x} y1={A.y} x2={Bx} y2={By} stroke={color} strokeWidth={width} strokeLinecap="round" />
+      <path d={head(A.x, A.y, 1)} fill={color} />{tick(A.x, A.y)}
+      <path d={head(Bx, By, -1)} fill={color} />{kk > 0.98 ? tick(E.x, E.y) : null}
+    </Svg>
   );
 };
 
@@ -137,5 +175,25 @@ export const OnBoard: React.FC<{ readonly shot: ShotSpec; readonly face: readonl
 
 /** repeatable 0..1 value from an index: frames render out of order on several threads, so nothing may be random */
 export const h1 = (i: number, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7 + 17.3) * 43758.5453; return s - Math.floor(s); };
+
+/** Aged archival document sheet (double brown frame, ribbon header). */
+export const Paper: React.FC<{ readonly w?: number; readonly label: string; readonly tone?: string; readonly pad?: string; readonly children: React.ReactNode }> = ({ w = 860, label, tone = BROWN, pad = "52px 42px 28px", children }) => (
+  <div style={{ position: "relative", width: w, boxSizing: "border-box", padding: pad, borderRadius: 16, border: `6px solid ${INK}`, boxShadow: `10px 12px 0 ${INK}`, background: `radial-gradient(110% 90% at 46% 36%, #fdf3d9, ${OLD} 58%, #e4c98f)` }}>
+    <div style={{ position: "absolute", inset: 11, border: `4px solid ${BROWN}`, borderRadius: 8, opacity: 0.7 }} />
+    <div style={{ position: "absolute", left: "50%", top: -30, transform: "translateX(-50%)", ...body(32, PAPER), background: tone, border: `5px solid ${INK}`, borderRadius: 10, padding: "5px 24px", whiteSpace: "nowrap", letterSpacing: 1 }}>{label}</div>
+    <div style={{ position: "relative" }}>{children}</div>
+  </div>
+);
+
+/** Newspaper clipping card with double masthead rule & dateline. */
+export const News: React.FC<{ readonly w?: number; readonly head: string; readonly date: string; readonly children: React.ReactNode }> = ({ w = 860, head, date, children }) => (
+  <div style={{ ...box("#fbf7ee", INK, "20px 32px 24px"), width: w, borderRadius: 12 }}>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderBottom: `6px double ${INK}`, paddingBottom: 6, marginBottom: 10 }}>
+      <span style={display(44, INK)}>{head}</span>
+      <span style={{ ...body(28, "#6a5a60"), fontWeight: 700 }}>{date}</span>
+    </div>
+    {children}
+  </div>
+);
 
 export { ramp };

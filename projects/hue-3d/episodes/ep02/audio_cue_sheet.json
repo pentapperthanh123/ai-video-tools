@@ -1,6 +1,12 @@
 {
  "_doc": "hue-3d ep02, 5 lớp âm thanh. SINH TỰ ĐỘNG bởi tools/build_cues.py từ counts.ts, beats.ts và vo_timing.json.",
  "episode_id": "ep02",
+ "ducking": {
+  "threshold": 0.003,
+  "ratio": 1.5,
+  "attack_ms": 150,
+  "release_ms": 600
+ },
  "bus1_vo": {
   "asset": "episodes/ep02/out/ep02_vo.wav",
   "start_s": 0.0,
@@ -17,7 +23,7 @@
   },
   {
    "id": "c1_truong",
-   "time_s": 3.066,
+   "time_s": 3.005,
    "asset": "episodes/ep02/sfx/concrete_thud.wav",
    "x": 760,
    "gain_db": -8,
@@ -25,7 +31,7 @@
   },
   {
    "id": "c1_trang",
-   "time_s": 4.592,
+   "time_s": 4.565,
    "asset": "episodes/ep02/sfx/span_set_2.wav",
    "x": 320,
    "gain_db": -7,
@@ -33,31 +39,26 @@
   },
   {
    "id": "c1_q_whoosh",
-   "time_s": 5.867,
+   "time_s": 5.805,
    "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
    "x": 540,
-   "gain_db": -13.5,
-   "group": "c1_q",
-   "extensions": {
-    "voiceGuardDb": -0.5
-   }
+   "gain_db": -13,
+   "group": "c1_q"
   },
   {
    "id": "c1_q_slam",
-   "time_s": 6.016,
+   "time_s": 5.954,
    "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
    "x": 540,
-   "gain_db": -12.5,
+   "gain_db": -10.5,
    "group": "c1_q",
-   "bgm_drop_before_ms": 180,
-   "bgm_drop_db": -22,
    "extensions": {
-    "voiceGuardDb": -4.5
+    "voiceGuardDb": -2.5
    }
   },
   {
    "id": "c1_q_sub",
-   "time_s": 6.017,
+   "time_s": 5.955,
    "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
    "x": 540,
    "gain_db": -9,
@@ -73,7 +74,7 @@
   },
   {
    "id": "c2_1776",
-   "time_s": 7.898,
+   "time_s": 7.7,
    "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
    "x": 540,
    "gain_db": -11,
@@ -93,9 +94,7 @@
    "asset": "episodes/ep02/sfx/bronze_break.wav",
    "x": 580,
    "gain_db": -4,
-   "group": "c2_break",
-   "bgm_drop_before_ms": 160,
-   "bgm_drop_db": -22
+   "group": "c2_break"
   },
   {
    "id": "c2_break_sub",
@@ -126,7 +125,7 @@
   },
   {
    "id": "c2_name",
-   "time_s": 20.278,
+   "time_s": 20.145,
    "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
    "x": 540,
    "gain_db": -11.5,
@@ -137,8 +136,11 @@
    "time_s": 22.425,
    "asset": "episodes/ep02/sfx/sheds_down.wav",
    "x": 640,
-   "gain_db": -12.5,
-   "group": "c2_down_sheds"
+   "gain_db": -13.0,
+   "group": "c2_down_sheds",
+   "extensions": {
+    "voiceGuardDb": -0.5
+   }
   },
   {
    "id": "c3_page",
@@ -158,7 +160,7 @@
   },
   {
    "id": "c3_ok_whoosh",
-   "time_s": 41.057,
+   "time_s": 41.035,
    "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
    "x": 760,
    "gain_db": -13,
@@ -166,20 +168,15 @@
   },
   {
    "id": "c3_ok_slam",
-   "time_s": 41.206,
+   "time_s": 41.184,
    "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
    "x": 760,
-   "gain_db": -12.5,
-   "group": "c3_ok",
-   "bgm_drop_before_ms": 160,
-   "bgm_drop_db": -20,
-   "extensions": {
-    "voiceGuardDb": -4.5
-   }
+   "gain_db": -8,
+   "group": "c3_ok"
   },
   {
    "id": "c3_ok_sub",
-   "time_s": 41.207,
+   "time_s": 41.185,
    "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
    "x": 760,
    "gain_db": -9,
@@ -198,8 +195,11 @@
    "time_s": 41.97,
    "asset": "episodes/ep02/sfx/brush_big_2.wav",
    "x": 440,
-   "gain_db": -10,
-   "group": "c4_brush"
+   "gain_db": -14.5,
+   "group": "c4_brush",
+   "extensions": {
+    "voiceGuardDb": -4.5
+   }
   },
   {
    "id": "c4_sign",
@@ -211,7 +211,7 @@
   },
   {
    "id": "c4_steel",
-   "time_s": 52.812,
+   "time_s": 52.74,
    "asset": "episodes/ep02/sfx/span_set_1.wav",
    "x": 480,
    "gain_db": -7.5,
@@ -238,33 +238,37 @@
    "time_s": 59.085,
    "asset": "episodes/ep02/sfx/roller.wav",
    "x": 540,
-   "gain_db": -9,
-   "group": "c5_roller"
+   "gain_db": -10.5,
+   "group": "c5_roller",
+   "extensions": {
+    "voiceGuardDb": -1.5
+   }
   },
   {
    "id": "c5_right_whoosh",
-   "time_s": 61.832,
+   "time_s": 61.69,
    "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
    "x": 540,
-   "gain_db": -15.0,
+   "gain_db": -12.5,
    "group": "c5_right",
    "extensions": {
-    "voiceGuardDb": -3.0
+    "voiceGuardDb": -0.5
    }
   },
   {
    "id": "c5_right_slam",
-   "time_s": 61.981,
+   "time_s": 61.839,
    "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
    "x": 540,
-   "gain_db": -7,
+   "gain_db": -11.0,
    "group": "c5_right",
-   "bgm_drop_before_ms": 200,
-   "bgm_drop_db": -24
+   "extensions": {
+    "voiceGuardDb": -4.0
+   }
   },
   {
    "id": "c5_right_sub",
-   "time_s": 61.982,
+   "time_s": 61.84,
    "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
    "x": 540,
    "gain_db": -8,
@@ -272,7 +276,7 @@
   },
   {
    "id": "c5_right_stone",
-   "time_s": 61.992,
+   "time_s": 61.85,
    "asset": "episodes/ep02/sfx/concrete_thud.wav",
    "x": 760,
    "gain_db": -12,
@@ -280,7 +284,7 @@
   },
   {
    "id": "c5_coat",
-   "time_s": 64.184,
+   "time_s": 64.075,
    "asset": "episodes/ep02/sfx/coat_sweep.wav",
    "x": 540,
    "gain_db": -13.5,
@@ -299,7 +303,7 @@
   },
   {
    "id": "c5_no",
-   "time_s": 67.881,
+   "time_s": 67.91,
    "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
    "x": 540,
    "gain_db": -9.5,
@@ -320,16 +324,6 @@
    "x": 320,
    "gain_db": -11,
    "group": "c5_two"
-  },
-  {
-   "id": "c5_next",
-   "time_s": 72.089,
-   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
-   "x": 540,
-   "gain_db": -7.5,
-   "group": "c5_next",
-   "bgm_drop_before_ms": 200,
-   "bgm_drop_db": -22
   }
  ],
  "bus3_ui_sfx": [
@@ -363,7 +357,7 @@
   },
   {
    "id": "c2_years",
-   "time_s": 5.61,
+   "time_s": 5.412,
    "asset": "assets/audio/library/ui_sfx/soft_riser.wav",
    "x": 540,
    "gain_db": -17
@@ -387,43 +381,31 @@
   },
   {
    "id": "c2_char_1",
-   "time_s": 14.839,
+   "time_s": 14.724,
    "asset": "episodes/ep02/sfx/light_on_1.wav",
    "x": 540,
-   "gain_db": -9.5,
-   "extensions": {
-    "voiceGuardDb": -0.5
-   }
+   "gain_db": -9
   },
   {
    "id": "c2_char_2",
-   "time_s": 15.058,
+   "time_s": 15.023,
    "asset": "episodes/ep02/sfx/light_on_2.wav",
    "x": 540,
-   "gain_db": -11.5,
-   "extensions": {
-    "voiceGuardDb": -2.5
-   }
+   "gain_db": -9
   },
   {
    "id": "c2_char_3",
-   "time_s": 15.279,
+   "time_s": 15.204,
    "asset": "episodes/ep02/sfx/light_on_3.wav",
    "x": 720,
-   "gain_db": -9.5,
-   "extensions": {
-    "voiceGuardDb": -0.5
-   }
+   "gain_db": -9
   },
   {
    "id": "c2_char_4",
-   "time_s": 15.523,
+   "time_s": 15.404,
    "asset": "episodes/ep02/sfx/light_on_1.wav",
    "x": 360,
-   "gain_db": -7.5,
-   "extensions": {
-    "voiceGuardDb": -0.5
-   }
+   "gain_db": -7.0
   },
   {
    "id": "c2_string_1",
@@ -438,7 +420,7 @@
   },
   {
    "id": "c2_string_2",
-   "time_s": 16.781,
+   "time_s": 16.753,
    "asset": "episodes/ep02/sfx/coins_drop_2.wav",
    "x": 640,
    "gain_db": -12,
@@ -446,18 +428,15 @@
   },
   {
    "id": "c2_string_3",
-   "time_s": 17.269,
+   "time_s": 17.214,
    "asset": "episodes/ep02/sfx/coins_drop_3.wav",
    "x": 500,
-   "gain_db": -13.0,
-   "pitch_jitter": 0.6,
-   "extensions": {
-    "voiceGuardDb": -1.0
-   }
+   "gain_db": -12,
+   "pitch_jitter": 0.6
   },
   {
    "id": "c2_string_4",
-   "time_s": 17.757,
+   "time_s": 17.675,
    "asset": "episodes/ep02/sfx/coins_drop_1.wav",
    "x": 700,
    "gain_db": -12,
@@ -465,7 +444,7 @@
   },
   {
    "id": "c2_string_5",
-   "time_s": 18.245,
+   "time_s": 18.135,
    "asset": "episodes/ep02/sfx/coins_drop_2.wav",
    "x": 560,
    "gain_db": -12,
@@ -483,64 +462,70 @@
    "time_s": 22.845,
    "asset": "episodes/ep02/sfx/oar_1.wav",
    "x": 420,
-   "gain_db": -12.0,
-   "extensions": {
-    "voiceGuardDb": -1.0
-   }
-  },
-  {
-   "id": "c2_oar_2",
-   "time_s": 23.685,
-   "asset": "episodes/ep02/sfx/oar_2.wav",
-   "x": 450,
    "gain_db": -14.0,
    "extensions": {
     "voiceGuardDb": -3.0
    }
   },
   {
+   "id": "c2_oar_2",
+   "time_s": 23.606,
+   "asset": "episodes/ep02/sfx/oar_2.wav",
+   "x": 450,
+   "gain_db": -16.0,
+   "extensions": {
+    "voiceGuardDb": -5.0
+   }
+  },
+  {
    "id": "c2_oar_3",
-   "time_s": 24.53,
+   "time_s": 24.372,
    "asset": "episodes/ep02/sfx/oar_3.wav",
    "x": 480,
-   "gain_db": -12.0,
+   "gain_db": -16.0,
    "extensions": {
-    "voiceGuardDb": -1.0
+    "voiceGuardDb": -5.0
    }
   },
   {
    "id": "c2_bridge",
-   "time_s": 24.963,
+   "time_s": 24.915,
    "asset": "assets/audio/library/ui/cam_glide_02.wav",
    "x": 540,
-   "gain_db": -18.5,
+   "gain_db": -20.5,
+   "extensions": {
+    "voiceGuardDb": -4.5
+   }
+  },
+  {
+   "id": "c2_span_1",
+   "time_s": 25.763,
+   "asset": "episodes/ep02/sfx/span_set_1.wav",
+   "x": 720,
+   "gain_db": -11.5,
    "extensions": {
     "voiceGuardDb": -2.5
    }
   },
   {
-   "id": "c2_span_1",
-   "time_s": 25.801,
-   "asset": "episodes/ep02/sfx/span_set_1.wav",
-   "x": 720,
-   "gain_db": -11.0,
-   "extensions": {
-    "voiceGuardDb": -2.0
-   }
-  },
-  {
    "id": "c2_span_2",
-   "time_s": 26.038,
+   "time_s": 26.019,
    "asset": "episodes/ep02/sfx/span_set_2.wav",
    "x": 540,
-   "gain_db": -9
+   "gain_db": -9.5,
+   "extensions": {
+    "voiceGuardDb": -0.5
+   }
   },
   {
    "id": "c2_span_3",
    "time_s": 26.275,
    "asset": "episodes/ep02/sfx/span_set_3.wav",
    "x": 360,
-   "gain_db": -6.0
+   "gain_db": -6.5,
+   "extensions": {
+    "voiceGuardDb": -0.5
+   }
   },
   {
    "id": "c3_list",
@@ -610,69 +595,72 @@
    "time_s": 43.949,
    "asset": "episodes/ep02/sfx/brush_dab_1.wav",
    "x": 330,
-   "gain_db": -14.5,
+   "gain_db": -15.0,
    "pitch_jitter": 0.6,
    "extensions": {
-    "voiceGuardDb": -0.5
+    "voiceGuardDb": -1.0
    }
   },
   {
    "id": "c4_write_2",
-   "time_s": 44.239,
+   "time_s": 44.214,
    "asset": "episodes/ep02/sfx/brush_dab_2.wav",
    "x": 380,
-   "gain_db": -14.5,
+   "gain_db": -15.0,
    "pitch_jitter": 0.6,
    "extensions": {
-    "voiceGuardDb": -0.5
+    "voiceGuardDb": -1.0
    }
   },
   {
    "id": "c4_write_3",
-   "time_s": 44.542,
+   "time_s": 44.493,
    "asset": "episodes/ep02/sfx/brush_dab_3.wav",
    "x": 430,
-   "gain_db": -16.5,
+   "gain_db": -15.0,
    "pitch_jitter": 0.6,
    "extensions": {
-    "voiceGuardDb": -2.5
+    "voiceGuardDb": -1.0
    }
   },
   {
    "id": "c4_write_4",
-   "time_s": 44.913,
+   "time_s": 44.84,
    "asset": "episodes/ep02/sfx/brush_dab_1.wav",
    "x": 640,
-   "gain_db": -16.5,
+   "gain_db": -17.0,
    "pitch_jitter": 0.6,
    "extensions": {
-    "voiceGuardDb": -2.5
+    "voiceGuardDb": -3.0
    }
   },
   {
    "id": "c4_write_5",
-   "time_s": 45.203,
+   "time_s": 45.106,
    "asset": "episodes/ep02/sfx/brush_dab_2.wav",
    "x": 720,
-   "gain_db": -14.5,
+   "gain_db": -17.0,
    "pitch_jitter": 0.6,
    "extensions": {
-    "voiceGuardDb": -0.5
+    "voiceGuardDb": -3.0
    }
   },
   {
    "id": "c4_read_1",
-   "time_s": 45.825,
+   "time_s": 45.855,
    "asset": "assets/audio/library/ui_sfx/highlighter_marker_swipe.wav",
    "x": 330,
    "gain_db": -15
   },
   {
    "id": "c4_read_2",
-   "time_s": 46.934,
+   "time_s": 46.955,
    "asset": "assets/audio/library/ui_sfx/highlighter_marker_swipe.wav",
    "x": 760,
-   "gain_db": -15
+   "gain_db": -18.5,
+   "extensions": {
+    "voiceGuardDb": -3.5
+   }
   },
   {
    "id": "c4_hanoi",
@@ -683,7 +671,7 @@
   },
   {
    "id": "c4_lo_card",
-   "time_s": 49.113,
+   "time_s": 48.972,
    "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav",
    "x": 540,
    "gain_db": -15
@@ -714,9 +702,9 @@
    "time_s": 63.095,
    "asset": "episodes/ep02/sfx/spray_1.wav",
    "x": 420,
-   "gain_db": -15.5,
+   "gain_db": -17.0,
    "extensions": {
-    "voiceGuardDb": -0.5
+    "voiceGuardDb": -2.0
    }
   },
   {
@@ -724,9 +712,9 @@
    "time_s": 63.458,
    "asset": "episodes/ep02/sfx/spray_2.wav",
    "x": 640,
-   "gain_db": -15.5,
+   "gain_db": -17.0,
    "extensions": {
-    "voiceGuardDb": -0.5
+    "voiceGuardDb": -2.0
    }
   },
   {
@@ -734,9 +722,9 @@
    "time_s": 63.821,
    "asset": "episodes/ep02/sfx/spray_3.wav",
    "x": 420,
-   "gain_db": -15.5,
+   "gain_db": -19.0,
    "extensions": {
-    "voiceGuardDb": -0.5
+    "voiceGuardDb": -4.0
    }
   },
   {
@@ -744,9 +732,9 @@
    "time_s": 64.175,
    "asset": "episodes/ep02/sfx/spray_1.wav",
    "x": 640,
-   "gain_db": -17.5,
+   "gain_db": -19.0,
    "extensions": {
-    "voiceGuardDb": -2.5
+    "voiceGuardDb": -4.0
    }
   },
   {
@@ -755,41 +743,6 @@
    "asset": "assets/audio/library/ui/cam_glide_03.wav",
    "x": 540,
    "gain_db": -16
-  },
-  {
-   "id": "c5_next_in",
-   "time_s": 71.929,
-   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
-   "x": 540,
-   "gain_db": -13
-  },
-  {
-   "id": "c5_next_card",
-   "time_s": 72.036,
-   "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav",
-   "x": 540,
-   "gain_db": -11
-  },
-  {
-   "id": "c5_walk_1",
-   "time_s": 72.991,
-   "asset": "episodes/ep02/sfx/light_on_1.wav",
-   "x": 300,
-   "gain_db": -12
-  },
-  {
-   "id": "c5_walk_2",
-   "time_s": 73.383,
-   "asset": "episodes/ep02/sfx/light_on_2.wav",
-   "x": 540,
-   "gain_db": -12
-  },
-  {
-   "id": "c5_walk_3",
-   "time_s": 73.827,
-   "asset": "episodes/ep02/sfx/light_on_3.wav",
-   "x": 760,
-   "gain_db": -11.0
   }
  ],
  "bus4_ambience": [
@@ -871,7 +824,7 @@
    "asset": "assets/audio/library/ambience/song_huong_soft_loop.wav",
    "gain_db": -13,
    "fade_in_s": 0.6,
-   "fade_out_s": 1.2
+   "fade_out_s": 1.24
   },
   {
    "id": "amb_wind_4",
@@ -911,7 +864,7 @@
    "asset": "assets/audio/library/ambience/wind_golden_loop.wav",
    "gain_db": -16,
    "fade_in_s": 0.5,
-   "fade_out_s": 1.2
+   "fade_out_s": 1.24
   }
  ],
  "bus5_bgm": [
@@ -922,8 +875,8 @@
    "end_s": "auto",
    "asset": "episodes/ep02/sfx/score.wav",
    "gain_db": 0.0,
-   "fade_in_s": 0.02,
-   "fade_out_s": 0.6
+   "fade_in_s": 0.0,
+   "fade_out_s": 0.0
   }
  ]
 }

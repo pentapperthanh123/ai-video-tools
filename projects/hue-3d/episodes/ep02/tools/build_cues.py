@@ -94,10 +94,6 @@ hero("c5_no", B["c5_khong"] + 0.03, "impact_sfx/stamp_sub_thump", -9.5, group="c
 ui("c5_both", B["c5_ra"] - 0.06, "ui/cam_glide_03", -16, how="peak")
 hero("c5_two", B["c5_hai"], "impact_sfx/stamp_sub_thump", -9.5, group="c5_two")
 hero("c5_two_steel", B["c5_hai"] + 0.02, "own/span_set_3", -11, LEFT, group="c5_two")
-hero("c5_next", B["c5_t3"], "impact_sfx/stamp_sub_thump", -7.5, group="c5_next", bgm_drop_before_ms=200, bgm_drop_db=-22)
-ui("c5_next_in", B["c5_t3"] - 0.06, "impact_sfx/whoosh_in", -13, how="peak")
-ui("c5_next_card", B["c5_t3"], "ui_sfx/paper_card_slide", -11)
-C.count("c5_walk", [B["c5_loi"] + 0.05, (B["c5_loi"] + B["c5_ngoai"]) / 2 + 0.05, B["c5_ngoai"] + 0.1], -12, (300, 540, 760), 1.0, "own/light_on")  # lối đi bộ sáng dần
 
 # ================================================================ quang cảnh
 river, wind, insects = "ambience/song_huong_soft_loop", "ambience/wind_golden_loop", "ambience/night_field_insects_loop"

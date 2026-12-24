@@ -3,17 +3,16 @@
 //   - spans that tip over one by one (typhoon 1904) and can be lifted back (repair 1904–1906) or assembled (1897–1900);
 //   - piers and abutments painted in two different colours, filled from the water up while they are counted;
 //   - each of the 12 vày tinted on its own (2n - 1 = front row, 2n = back row of span n);
-//   - faceted storm sea, timber deck, rebar mat and concrete pour front, and two sign boards without text
-//     (the Vietnamese text of the boards is mapped on them by the HTML layer, see signs.tsx).
+//   - faceted storm sea, timber deck, rebar mat and concrete pour front.
 // Everything is posed from the shot params at body time t: no clocks, no randomness outside the seeded rng.
 import * as THREE from "three";
 import { NOINK } from "../../three/engine/ink";
 import { twoTone, untone } from "../../three/engine/shade";
 import { RIVER_KEY } from "../../three/engine/water";
-import { Batch, box, boxC, flat, glow, metal, rng, rod } from "../../three/kit";
+import { Batch, box, boxC, flat, metal, rng } from "../../three/kit";
 import { TRUONG_TIEN, TT, ttMid, ttX } from "../../three/sets/truongTien";
 import type { SetCtx, SetDef, SetInstance } from "../../three/sets/types";
-import { clamp01, lerp, SetParams, smoother, V3 } from "../../three/spec";
+import { clamp01, lerp, SetParams, smoother } from "../../three/spec";
 
 export const SET_ID = "ep01Bridge";
 /** half distance between the truss planes in the 1900 layout (walkways inside) */
@@ -41,22 +40,6 @@ export type BridgeParams = {
   readonly deck?: "road" | "wood" | "concrete";
   /** x of the concrete pour front (detailed deck of spans 1–3) */
   readonly pour?: number;
-  readonly boards?: boolean;
-};
-
-/** board faces (corner order: top-left, top-right, bottom-right, bottom-left as read), used by signs.tsx */
-const face = (cx: number, cy: number, cz: number, w: number, h: number, yaw: number): readonly V3[] => {
-  const c = Math.cos(yaw), s = Math.sin(yaw);
-  // yaw 0 = the board faces +z; its reading direction is +x
-  const p = (dx: number, dy: number): V3 => [cx + dx * c, cy + dy, cz - dx * s];
-  return [p(-w / 2, h / 2), p(w / 2, h / 2), p(w / 2, -h / 2), p(-w / 2, -h / 2)];
-};
-// board A: a stone block at the south end; board B: a steel frame over the road side at the north end
-export const BOARD_A = { x: -124.5, y: TT.DECK + 1.75, z: 7.4, w: 6.4, h: 2.1, yaw: Math.PI * 0.12 };
-export const BOARD_B = { x: 124.5, y: TT.DECK + 2.6, z: 7.4, w: 6.4, h: 1.9, yaw: -Math.PI * 0.12 };
-export const BOARD_FACE = {
-  a: face(BOARD_A.x + 0.42 * Math.sin(BOARD_A.yaw), BOARD_A.y, BOARD_A.z + 0.42 * Math.cos(BOARD_A.yaw), BOARD_A.w, BOARD_A.h, BOARD_A.yaw),
-  b: face(BOARD_B.x + 0.14 * Math.sin(BOARD_B.yaw), BOARD_B.y, BOARD_B.z + 0.14 * Math.cos(BOARD_B.yaw), BOARD_B.w, BOARD_B.h, BOARD_B.yaw),
 };
 
 /** uncached toon material whose colour is set per frame */
@@ -67,10 +50,15 @@ type SpanPart = {
   /** [front outside, front inside, back outside, back inside] truss materials */
   mats: THREE.MeshPhongMaterial[];
   trusses: THREE.Group[];
-  braces: THREE.Mesh[];
+  /** overhead struts: [outside layout, inside layout] */
+  braces: THREE.Group[];
+  /** the shared set's walkway strips of the 1900 layout: this episode's own slab takes their place */
+  walkIn: THREE.Group;
   slabOut: THREE.Object3D;
   slabIn: THREE.Object3D;
 };
+/** groups of one span in the shared set, in build order: 4 trusses, 2 sets of struts, outside and inside walkways */
+const SPAN_GROUPS = 8;
 
 const isMesh = (o: THREE.Object3D): o is THREE.Mesh => (o as THREE.Mesh).isMesh === true;
 const isGroup = (o: THREE.Object3D): o is THREE.Group => (o as THREE.Group).isGroup === true;
@@ -201,16 +189,16 @@ export const EP01_BRIDGE: SetDef = {
   build: (ctx: SetCtx): SetInstance => {
     const base = TRUONG_TIEN.build(ctx), G = base.group;
     // ---- find the shared parts (fail loudly if the shared set changes) ----
-    const spans = G.children.filter((o): o is THREE.Group => isGroup(o) && o.children.filter(isGroup).length === 4);
+    const spans = G.children.filter((o): o is THREE.Group => isGroup(o) && o.children.filter(isGroup).length === SPAN_GROUPS);
     if (spans.length !== TT.N) throw new Error(`ep01 set: expected ${TT.N} span groups in the shared bridge, found ${spans.length}`);
-    const roadway = flat("#5b5d63"), slabMat = flat("#55575d"), girder = metal(GIRDER, "girder");
-    const fixed = G.children.filter((o): o is THREE.Mesh => isMesh(o) && (o.material === roadway || o.material === girder));
-    if (fixed.length !== 2) throw new Error(`ep01 set: expected the shared roadway and girder meshes, found ${fixed.length}`);
+    const roadway = flat("#5b5d63"), girder = metal(GIRDER, "girder"), brace = metal(BRACE, "brace");
+    const ramps = G.children.filter((o): o is THREE.Mesh => isMesh(o) && o.material === roadway);
+    if (ramps.length !== 1) throw new Error(`ep01 set: expected one shared mesh with the two approach ramps, found ${ramps.length}`);
     const river = G.children.find((o): o is THREE.Mesh => isMesh(o) && (o.material as THREE.Material).customProgramCacheKey?.() === RIVER_KEY);
     if (!river) throw new Error("ep01 set: shared river mesh not found");
     const hull = flat("#5a3b2a");
     const boats = G.children.filter((o) => isGroup(o) && o.children.some((c) => isMesh(c) && c.material === hull));
-    for (const m of fixed) m.visible = false;
+    ramps[0].visible = false;
 
     // ---- own ramps + one deck slab and girder per span ----
     const rampB = new Batch();
@@ -224,8 +212,9 @@ export const EP01_BRIDGE: SetDef = {
     const deckMat = paint("#5b5d63");
     const parts: SpanPart[] = spans.map((group, i) => {
       const x0 = ttX(i) + 0.15, x1 = ttX(i + 1) - 0.15;
-      const trusses = group.children.filter(isGroup);
-      for (const m of group.children) if (isMesh(m) && m.material === slabMat) m.visible = false;
+      const inner = group.children.filter(isGroup), trusses = inner.slice(0, 4), braces = inner.slice(4, 6), walkIn = inner[7];
+      if (braces.some((g) => (g.children[0] as THREE.Mesh).material !== brace)) throw new Error("ep01 set: the shared span groups changed order");
+      for (const m of group.children) if (isMesh(m)) m.visible = false; // the shared slab and girder of this span
       const slab = (half: number, gz: number) => {
         const sg = new THREE.Group(), b = new Batch();
         b.add(box(x0, TT.DECK - 0.16, -half, x1, TT.DECK + 0.3, half), deckMat);
@@ -233,11 +222,11 @@ export const EP01_BRIDGE: SetDef = {
         for (let k = 1; k < 8; k++) { const x = lerp(x0, x1, k / 8); b.add(box(x - 0.12, TT.DECK - 1.2, -gz, x + 0.12, TT.DECK - 0.9, gz), girder); }
         b.build(sg); group.add(sg); return sg;
       };
-      const brace = metal(BRACE, "brace");
       return {
         group,
         trusses,
-        braces: group.children.filter((o): o is THREE.Mesh => isMesh(o) && o.material === brace),
+        braces,
+        walkIn,
         mats: trusses.map((g) => (g.children[0] as THREE.Mesh).material as THREE.MeshPhongMaterial),
         slabOut: slab(TT.TZ - 0.3, TT.TZ + 0.2),
         slabIn: slab(TZ_IN - 0.3, TZ_IN + 0.2),
@@ -255,7 +244,7 @@ export const EP01_BRIDGE: SetDef = {
         b.add(boxC(ttX(i), h / 2, 0, 3.7, h, 12.6), mat);
         for (const e of [-1, 1]) {
           const nose = new THREE.CylinderGeometry(1.95, 1.95, h, 3);
-          nose.rotateY(e > 0 ? Math.PI / 2 : -Math.PI / 2); nose.translate(ttX(i), h / 2, e * 6.8);
+          nose.rotateY(e > 0 ? 0 : Math.PI); nose.translate(ttX(i), h / 2, e * 6.1);
           b.add(nose, mat);
         }
       }
@@ -266,27 +255,6 @@ export const EP01_BRIDGE: SetDef = {
 
     const sea = new StormSea(); G.add(sea.mesh);
     const pour = new PourDeck(); G.add(pour.group);
-
-    // ---- two sign boards at the two bridge ends (blank: text comes from the HTML layer) ----
-    const boardG = new THREE.Group(), bb = new Batch();
-    const local = (o: { x: number; y: number; z: number; yaw: number }) => new THREE.Matrix4().makeRotationY(o.yaw).setPosition(o.x, o.y, o.z);
-    // the two plates are unlit: the lamps above them would light them at night
-    const lit = (c: string) => new THREE.MeshBasicMaterial({ color: untone(c) });
-    const stone = flat("#c9c0b1"), stoneD = flat("#8f8678"), steel = metal("#c3ccd4", "ep01-sign"), plate = lit("#1c55a8"), rim = metal("#e9eef2", "ep01-rim");
-    const A = local(BOARD_A), B = local(BOARD_B);
-    bb.add(boxC(0, 0, 0, BOARD_A.w + 0.7, BOARD_A.h + 0.7, 0.76), stone, A);
-    bb.add(boxC(0, -BOARD_A.h / 2 - 0.6, 0, BOARD_A.w + 1.8, 0.6, 1.5), stoneD, A);
-    bb.add(boxC(0, 0, 0.36, BOARD_A.w + 0.1, BOARD_A.h + 0.1, 0.1), lit("#4d443b"), A);
-    bb.add(boxC(0, 0, 0, BOARD_B.w + 0.2, BOARD_B.h + 0.2, 0.16), plate, B);
-    for (const e of [-1, 1]) {
-      bb.add(rod([(e * (BOARD_B.w + 0.7)) / 2, -4.2, 0], [(e * (BOARD_B.w + 0.7)) / 2, BOARD_B.h / 2 + 0.6, 0], 0.15, 10), steel, B);
-      bb.add(boxC(0, (e * (BOARD_B.h + 0.35)) / 2, 0, BOARD_B.w + 0.7, 0.16, 0.22), rim, B);
-    }
-    bb.build(boardG);
-    const lampB = new Batch();
-    for (const [o, m] of [[BOARD_A, A], [BOARD_B, B]] as const) for (const k of [-0.32, 0.32]) lampB.add(boxC(k * o.w, o.h / 2 + 0.62, 0.5, 0.7, 0.14, 0.2), glow("#ffe2a8", 3), m);
-    lampB.build(boardG, { cast: false, receive: false });
-    boardG.visible = false; G.add(boardG);
 
     const mat4 = new THREE.Matrix4(), R = new THREE.Matrix4(), T0 = new THREE.Matrix4(), T1 = new THREE.Matrix4(), e = new THREE.Euler();
     const poseSpan = (g: THREE.Group, span: number, fall: number, lift: number, t: number) => {
@@ -317,7 +285,7 @@ export const EP01_BRIDGE: SetDef = {
         const built = q.built ?? TT.N;
         parts.forEach((s, i) => {
           const span = i + 1;
-          s.slabOut.visible = !inside; s.slabIn.visible = inside;
+          s.slabOut.visible = !inside; s.slabIn.visible = inside; s.walkIn.visible = false;
           s.group.visible = built > i;
           const ex = q.explode ?? 0, un = q.unfold ?? 0;
           s.trusses.forEach((g, n) => {
@@ -325,7 +293,7 @@ export const EP01_BRIDGE: SetDef = {
             g.rotation.set(a, 0, 0);
             g.position.set(0, cy - (cy * c - cz * sn), cz - (cy * sn + cz * c) + sd * ex);
           });
-          for (const m of s.braces) { m.visible = ex < 0.05 && un < 0.02; m.scale.z = inside ? TZ_IN / TT.TZ : 1; }
+          if (ex >= 0.05 || un >= 0.02) for (const g of s.braces) g.visible = false;
           poseSpan(s.group, span, q.fall?.[span] ?? 0, clamp01(built - i), t);
           const f = q.vay?.[2 * span - 1], b = q.vay?.[2 * span];
           const tint = (m: THREE.MeshPhongMaterial, c: string | undefined) => {
@@ -346,7 +314,6 @@ export const EP01_BRIDGE: SetDef = {
         for (const b of boats) b.visible = swell <= 0.02;
         pour.group.visible = q.pour !== undefined;
         if (q.pour !== undefined) pour.pose(q.pour);
-        boardG.visible = q.boards === true;
       },
     };
   },

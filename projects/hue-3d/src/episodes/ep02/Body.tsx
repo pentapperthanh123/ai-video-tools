@@ -2,7 +2,7 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { sceneEnterScale } from "@core/transitions";
-import { MascotFrame, TopBar } from "../../sheet/chrome";
+import { TopBar } from "../../sheet/chrome";
 import { ClockProvider, Sheet } from "../../sheet/kit";
 import { BrushWipe, CoinWipe, PageWipe, RollerWipe } from "../../sheet/wipes";
 import { WORKSHOP } from "../../three/sets/workshop";
@@ -16,7 +16,7 @@ import { Chapter4 } from "./chapter4";
 import { Chapter5 } from "./chapter5";
 import { EP02_BRIDGE, SET_ID } from "./set";
 import { SHOTS } from "./shots";
-import { ACTS, CH, SPOKEN } from "./ui";
+import { CH } from "./ui";
 
 export const SETS = { [SET_ID]: EP02_BRIDGE, [WORKSHOP.id]: WORKSHOP };
 /** Frame 0 is the cover: players and TikTok take a video's first frame as its thumbnail. Rendered cover, copied by tools/make_cover.py. */
@@ -44,7 +44,6 @@ export const Ep02Body: React.FC = () => {
           <BrushWipe at={CH.c4.start} />
           <RollerWipe at={CH.c5.start} />
           <TopBar tag="TẬP 02" chapters={CHAPTERS} />
-          <MascotFrame acts={ACTS} talk={SPOKEN} />
         </Sheet>
       </ClockProvider>
       {frame === 0 && durationInFrames > 1 ? <Img src={staticFile(COVER)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} /> : null}

@@ -57,6 +57,9 @@ audit/archive/
 !audit/gates/**/*.log
 !audit/refactor_golden_after/**/*.log
 
+# VieNeu local voice server data (models, caches, cloned voices — never commit)
+apps/voice/data/
+
 # RenderJob (core/jobs): kết quả dựng lại được từ job + render.lock.json
 projects/*/out/
 projects/*/assets/public/jobs/

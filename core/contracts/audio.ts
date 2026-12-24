@@ -42,6 +42,8 @@ export interface AudioCueSheet {
   readonly title: string;
   readonly total_duration_s: number | "auto";
   readonly intro_outro?: "series" | "none";
+  /** Sidechain that lowers bus 4 and 5 under the voice; missing keys keep the mixer defaults. */
+  readonly ducking?: { readonly threshold?: number; readonly ratio?: number; readonly attack_ms?: number; readonly release_ms?: number };
   readonly bus1_vo: {
     readonly asset: string;
     readonly start_s: number;

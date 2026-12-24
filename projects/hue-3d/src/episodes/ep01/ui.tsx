@@ -1,16 +1,16 @@
 // EP01: shared pieces of the HTML layer. Everything is laid out in reference pixels (1080-wide sheet) inside <Sheet>,
 // timed in body seconds, and driven by the frame only.
-// Chrome (top bar, framed mascot, captions, source line) sits in fixed places inside the TikTok safe area; camera
-// moves, shakes and flashes only touch the stage underneath it.
-import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type * as THREE from "three";
-import { cancelRender, continueRender, delayRender, spring } from "remotion";
-import { loadMascots } from "../../three/cast";
-import { Puppet } from "../../three/puppet";
-import { clamp01, MascotPose, project, ramp, ShotSpec, V3 } from "../../three/spec";
+// The top bar sits in a fixed place inside the TikTok safe area; camera moves, shakes and flashes only touch the stage
+// underneath it.
+import React, { createContext, useContext } from "react";
+import { spring } from "remotion";
+import { clamp01, project, ramp, ShotSpec, V3 } from "../../three/spec";
 import { FONT_BODY, FONT_DISPLAY, INK, REF_W } from "../../tokens";
 import VO from "@projects/hue-3d/episodes/ep01/out/vo_timing.json";
-import { BEATS as B, CHAPTERS } from "./beats";
+import { CHAPTERS } from "./beats";
+
+/** the words as they are read: Mèo Mệ's lips follow them */
+export const SPOKEN = VO.spoken;
 
 export const W = REF_W;
 export const H = (REF_W * 16) / 9;
@@ -199,126 +199,6 @@ export const Captions: React.FC = () => {
         })}</div>
       </div>
     </Put>
-  );
-};
-
-// ---------------------------------------------------------------- chrome: framed mascot
-type Prop = "ruler" | "rain" | "quill" | "none";
-type Act = { readonly t: number; readonly pose: MascotPose; readonly bg: string; readonly x?: number; readonly prop?: Prop; readonly nod?: boolean };
-const ACTS: readonly Act[] = [
-  { t: 0, pose: "surprised", bg: "#ff8fb8" },
-  { t: B.c1_dem, pose: "pointing", bg: "#8fd3ff" },
-  { t: B.c1_rua, pose: "shrug_question", bg: GOLD },
-  { t: CH.c2.start, pose: "pointing", bg: "#8fd3ff", prop: "ruler" },
-  { t: B.c2_hop_dong, pose: "reading_archive", bg: "#8fd3ff" },
-  { t: B.c2_gac, pose: "pointing", bg: GOLD },
-  { t: B.c2_moi_nhip, pose: "pointing", bg: "#8fd3ff", prop: "ruler" },
-  { t: B.c2_ngo, pose: "magnifying_glass", bg: "#a8e6b0" },
-  { t: B.c2_vay, pose: "neutral", bg: GOLD, nod: true },
-  // this shot counts the frames on both sides: the badge stands on the deck so that no number is hidden
-  { t: B.c2_nhan, pose: "pointing", bg: "#a8e6b0", x: 520 },
-  { t: B.c2_12, pose: "surprised", bg: GOLD, x: 520 },
-  { t: CH.c3.start, pose: "shrug_question", bg: "#ffb08f" },
-  { t: B.c3_khong, pose: "neutral", bg: "#a8e6b0", nod: true },
-  { t: B.c3_ca_dao, pose: "reading_archive", bg: "#f4d9a0" },
-  { t: B.c3_ts, pose: "magnifying_glass", bg: "#f4d9a0" },
-  { t: B.c3_biet, pose: "neutral", bg: "#f4d9a0", nod: true },
-  { t: B.c3_dao, pose: "surprised", bg: GOLD },
-  { t: B.c3_tai, pose: "neutral", bg: GOLD, nod: true },
-  { t: CH.c4.start, pose: "reading_archive", bg: "#9fb4c4" },
-  { t: B.c4_bao, pose: "surprised", bg: "#7f95a8", prop: "rain" },
-  { t: B.c4_sua, pose: "pointing", bg: "#8fd3ff" },
-  { t: B.c4_moi_la, pose: "magnifying_glass", bg: "#d9d5ca" },
-  { t: B.c4_ke, pose: "reading_archive", bg: "#f4d9a0" },
-  { t: B.c4_xi_mang, pose: "pointing", bg: GOLD },
-  { t: CH.c5.start, pose: "neutral", bg: "#b9a4ff" },
-  { t: B.c5_hai_bien, pose: "surprised", bg: "#b9a4ff" },
-  { t: B.c5_ten, pose: "shrug_question", bg: GOLD },
-  { t: B.c5_tap2, pose: "pointing", bg: "#ff8fb8" },
-];
-// bust crop of the 480 x 640 pose picture: centre x, centre y, side
-const CROP: Record<MascotPose, readonly [number, number, number]> = {
-  neutral: [236, 214, 410], surprised: [240, 212, 448], pointing: [226, 214, 420],
-  magnifying_glass: [250, 238, 430], shrug_question: [266, 204, 516], reading_archive: [240, 240, 424],
-};
-const TALK = VO.spoken.map(({ s, e, w }) => ({ s, e, w }));
-
-export const useMascots = () => {
-  const [tex, setTex] = useState<Record<MascotPose, THREE.Texture> | null>(null);
-  const [handle] = useState(() => delayRender("ep01 framed mascot"));
-  useEffect(() => { loadMascots().then(setTex, (err) => cancelRender(err)); }, []);
-  // release the frame only once the pictures are committed: MascotFrame has then drawn its canvas in the same pass
-  useLayoutEffect(() => { if (tex) continueRender(handle); }, [tex, handle]);
-  return tex;
-};
-
-const glideEase = (u: number) => 0.5 - 0.5 * Math.cos(Math.PI * clamp01(u));
-export const PIP = { x: 158, y: 1378, d: 232 };
-const RING = 9; // inner edge of the ring: the picture fills the disc inside it
-/** pointing pose: hand and stick, in pose pixels, reach over the ring. The stick ends at the edge of the picture, so its tip is drawn here. */
-const REACH = { x: 396, y: 178, w: 124, h: 130, stick: [[442, 247], [496, 207]], pivot: [292, 350] } as const;
-const drawReach = (c: HTMLCanvasElement, puppet: Puppet, limbAngle: number) => {
-  const g = c.getContext("2d");
-  if (!g) return;
-  const f = c.width / REACH.w, [px, py] = REACH.pivot, [[ax, ay], [bx, by]] = REACH.stick;
-  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
-  g.setTransform(f, 0, 0, f, -REACH.x * f, -REACH.y * f);
-  g.imageSmoothingQuality = "high"; g.drawImage(puppet.canvas, 0, 0);
-  g.translate(px, py); g.rotate(limbAngle); g.translate(-px, -py);
-  g.lineCap = "round";
-  for (const [color, width] of [["#1d1b22", 17], ["#fff1dc", 8.5]] as const) {
-    g.strokeStyle = color; g.lineWidth = width; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
-  }
-};
-
-/** Mèo Mệ stays in one corner (except where an act says otherwise); only the pose, the colour behind it and the mouth change */
-export const MascotFrame: React.FC<{ readonly act?: Act; readonly x?: number; readonly y?: number; readonly d?: number; readonly talk?: boolean }> = ({ act, x = PIP.x, y = PIP.y, d = PIP.d, talk = true }) => {
-  const t = useT(), tex = useMascots(), ref = useRef<HTMLCanvasElement>(null), reach = useRef<HTMLCanvasElement>(null), puppet = useMemo(() => new Puppet(), []);
-  const a = act ?? ACTS.reduce((cur, x) => (t >= x.t ? x : cur), ACTS[0]);
-  const since = Math.max(0, t - a.t), res = 2;
-  const enter = act ? 1 : glideEase(since / 0.24); // new pose slides in from the left, just enough to be noticed
-  const slide = `translateX(${(1 - enter) * -14}px)`;
-  const [cx, cy, side] = CROP[a.pose], unit = (d - 2 * RING) / side;
-  useLayoutEffect(() => {
-    const c = ref.current;
-    if (!c || !tex) return;
-    const { limbs } = puppet.draw(a.pose, tex[a.pose].image as CanvasImageSource, t, talk ? TALK : undefined);
-    if (reach.current) drawReach(reach.current, puppet, limbs[0] ?? 0);
-    const g = c.getContext("2d");
-    if (!g) return;
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
-    g.imageSmoothingQuality = "high";
-    const f = c.width / side;
-    g.drawImage(puppet.canvas, -(cx - side / 2) * f, -(cy - side / 2) * f, 480 * f, 640 * f);
-  });
-  const rays = Array.from({ length: 12 }, (_, i) => i * 30);
-  return (
-    <div style={{ position: "absolute", left: (a.x ?? x) - d / 2, top: y - d / 2, width: d, height: d, transform: `rotate(${drift(t, 0.9, 3.4)}deg)` }}>
-      <div style={{ position: "absolute", inset: -9, borderRadius: "50%", background: PAPER, border: `6px solid ${INK}`, boxShadow: `9px 11px 0 ${INK}` }} />
-      <div style={{ position: "absolute", inset: 4, borderRadius: "50%", overflow: "hidden", background: a.bg, border: `5px solid ${INK}`, boxSizing: "border-box" }}>
-        <svg viewBox="-100 -100 200 200" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transform: `rotate(${t * 9}deg)` }}>
-          {rays.map((r) => <path key={r} d="M0 0 L-13 -150 L13 -150 Z" fill="#ffffff" opacity={0.28} transform={`rotate(${r})`} />)}
-        </svg>
-        <canvas ref={ref} width={d * res} height={d * res} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transform: slide }} />
-        {a.prop === "ruler" ? (
-          <svg viewBox="0 0 232 232" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transform: `translateX(${(1 - glideEase(since / 0.28)) * -70}px) rotate(${-8 + drift(t, 3, 1.6)}deg)` }}>
-            <rect x={-6} y={168} width={250} height={34} fill={GOLD} stroke={INK} strokeWidth={6} />
-            {Array.from({ length: 15 }, (_, i) => <line key={i} x1={6 + i * 16} y1={168} x2={6 + i * 16} y2={i % 5 === 0 ? 189 : 180} stroke={INK} strokeWidth={4} />)}
-          </svg>
-        ) : null}
-        {a.prop === "rain" ? (
-          <svg viewBox="0 0 232 232" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-            {Array.from({ length: 16 }, (_, i) => {
-              const px = (i * 61) % 260, py = ((i * 97 + t * 760) % 300) - 40;
-              return <line key={i} x1={px} y1={py} x2={px - 14} y2={py + 34} stroke="#e8f4ff" strokeWidth={5} strokeLinecap="round" opacity={0.85} />;
-            })}
-          </svg>
-        ) : null}
-      </div>
-      {a.pose === "pointing" ? (
-        <canvas ref={reach} width={Math.round(REACH.w * unit * res)} height={Math.round(REACH.h * unit * res)} style={{ position: "absolute", left: RING + (REACH.x - cx + side / 2) * unit, top: RING + (REACH.y - cy + side / 2) * unit, width: REACH.w * unit, height: REACH.h * unit, transform: slide }} />
-      ) : null}
-    </div>
   );
 };
 

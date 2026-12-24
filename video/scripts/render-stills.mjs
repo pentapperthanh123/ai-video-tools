@@ -2,7 +2,7 @@
 //
 // Usage (from video/, or via `python scripts/studio.py render-stills --project <slug> ...`):
 //   node scripts/render-stills.mjs --jobs ../audit/jobs_before.json
-//   node scripts/render-stills.mjs [--project hue-history] [--ep ep01] [--id ep01-cover] [--only-status pending,qa_fail] [--state <file>] [--out-root <dir>]
+//   node scripts/render-stills.mjs [--project hue-history] [--ep ep01] [--id ep01-cover[,ep02-cover]] [--only-status pending,qa_fail] [--state <file>] [--out-root <dir>]
 //   (stills go to projects/<slug>/episodes/<epDir>/scenes/cover.png, scene_01.png, …)
 //
 // Jobs file: [{ "id": "<compositionId>", "frame": 0, "out": "../episodes/ep01/out/frames/x.png", "ep": "ep01", "scene": "cover" }]
@@ -70,7 +70,7 @@ const main = async () => {
   const epFilter = arg("ep");
   if (epFilter) jobs = jobs.filter((j) => j.ep === epFilter);
   const idFilter = arg("id");
-  if (idFilter) jobs = jobs.filter((j) => j.id === idFilter);
+  if (idFilter) jobs = jobs.filter((j) => idFilter.split(",").includes(j.id));
 
   const state = readState();
   const onlyStatus = arg("only-status");

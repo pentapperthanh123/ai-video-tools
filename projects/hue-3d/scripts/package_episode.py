@@ -1,4 +1,4 @@
-"""Đóng gói dist_final/ của một tập từ bản render đã qua QA. Dùng từ tập 02 (tập 01 giữ bản riêng vì đã khóa).
+"""Đóng gói dist_final/ của một tập từ bản render đã qua QA. Tập phụ gọi bằng tên thư mục hay mã ngắn đều được.
 
 Chạy từ gốc repo, sau khi render (studio.py render, render-stills) và QA xong:
     python projects/hue-3d/scripts/package_episode.py ep02            # chép video, bìa; dựng sources.json, render.lock.json
@@ -28,12 +28,15 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from core.contracts.extensions import CONTRACT_SCHEMA_VERSION  # noqa: E402
 
-NAME = next((a for a in sys.argv[1:] if re.fullmatch(r"[a-z0-9_]+", a)), "")
+ASKED = next((a for a in sys.argv[1:] if re.fullmatch(r"[a-z0-9_]+", a)), "")
+ALIAS = json.loads((PROJECT / "project.config.json").read_text(encoding="utf-8")).get("episode_aliases", {})
+NAME = next((d for d, short in ALIAS.items() if short == ASKED), ASKED)  # thư mục dữ liệu, tên file trong out/
+CODE = ALIAS.get(NAME, NAME)  # mã ngắn: thư mục mã, bản render, file trong assets/public
 EP = PROJECT / "episodes" / NAME
-SRC, OUT, DIST = PROJECT / "src" / "episodes" / NAME, EP / "out", EP / "dist_final"
-VIDEO, COVER = OUT / f"{NAME}_final_candidate.mp4", EP / "scenes" / "3d-cover.png"
+SRC, OUT, DIST = PROJECT / "src" / "episodes" / CODE, EP / "out", EP / "dist_final"
+VIDEO, COVER = OUT / f"{CODE}_final_candidate.mp4", EP / "scenes" / "3d-cover.png"
 HAND = ("caption.md", "pinned_comment.md")
-KEY = f"hue3d.{NAME}"
+KEY = f"hue3d.{CODE}"
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -72,16 +75,33 @@ def fonts(theme: Path) -> list[dict]:
     return [{"family": one(f"{r}Font"), "weights": many(f"{r}Weights"), "subsets": many(sub), "source": "core/fonts"} for r, sub in (("display", "displaySubsets"), ("body", "subsets"))]
 
 
+IMPORT = re.compile(r"""(?:from|import)\s*\(?\s*["'](\.{1,2}/[^"']+)["']""")
+
+
 def shared_sources() -> list[Path]:
-    """Mã dùng chung và dữ liệu outro: nằm ngoài thư mục tập nhưng vẫn quyết định hình (outro từng đổi mà khóa không báo)."""
+    """Mã ngoài thư mục tập nhưng vẫn quyết định hình của tập: lần theo import, nên sửa cảnh riêng của tập khác không làm tập này cũ."""
     src = PROJECT / "src"
-    outro = [p for p in (EP / "outro.json",) if p.is_file()]
-    return sorted(p for d in ("shared", "sheet", "three") for p in (src / d).rglob("*.ts*")) + [src / "tokens.ts"] + outro
+    frame = [src / "tokens.ts", src / "index.tsx"]  # index.tsx nạp mọi tập: tính nó nhưng không lần tiếp từ nó
+    intro = (src / "shared").rglob("*.ts*") if load(PROJECT / "project.config.json")["intro_sec"] > 0 else ()
+    todo, seen = [*SRC.glob("*.ts*"), *intro, frame[0]], set()
+    while todo:
+        p = todo.pop()
+        if p in seen:
+            continue
+        seen.add(p)
+        for name in IMPORT.findall(p.read_text(encoding="utf-8")):
+            q = (p.parent / name).resolve()
+            hit = next((c for c in (q, Path(f"{q}.ts"), Path(f"{q}.tsx"), q / "index.ts", q / "index.tsx") if c.is_file()), None)
+            if hit is None:
+                raise SystemExit(f"{rel(p)} nạp {name} nhưng không thấy file")
+            if hit.suffix in (".ts", ".tsx"):
+                todo.append(hit)
+    return sorted((seen | set(frame)) - set(SRC.glob("*.ts*")))
 
 
 def inputs() -> list[Path]:
     """Mọi file chữ quyết định hình và tiếng của tập."""
-    data = [EP / n for n in ("vo.json", "beats.map.json", "audio_cue_sheet.json", "sources.facts.json")] + [OUT / "vo_timing.json"]
+    data = [EP / n for n in ("vo.json", "beats.map.json", "audio_cue_sheet.json", "sfx/score.json", "sources.facts.json")] + [OUT / "vo_timing.json"]
     return sorted(SRC.glob("*.ts*")) + shared_sources() + data + sorted((EP / "tools").glob("*.*"))
 
 
@@ -97,7 +117,7 @@ def watermark() -> dict:
     return {k: v for layer in layers for k, v in (layer or {}).items()}
 
 
-SCORE = f"episodes/{NAME}/sfx/score.wav"  # tools/build_score.py
+SCORE = f"episodes/{NAME}/sfx/score.wav"  # tools/build_score.py ghép; bản nhạc nào, đoạn nào nằm ở score.json cạnh nó
 
 
 def used_audio() -> list[dict]:
@@ -107,8 +127,8 @@ def used_audio() -> list[dict]:
     known = {a["path"]: a for a in load(PROJECT / "assets/audio/library/sources_3d_sfx.json")["assets"]}
     known |= {a["path"]: a for a in load(PROJECT / "assets/audio/sources_audio.json")["assets"]}
     rows, lost = [], []
-    if SCORE in used:  # nhạc nền là bản ghép: ghi công đúng hai bản gốc
-        used = (used - {SCORE}) | {f"assets/audio/library/bgm/{n}.wav" for n in ("bgm_lotus_pond", "bgm_dragon_dance")}
+    if SCORE in used:  # nhạc nền là bản ghép: ghi công đúng các bản gốc đã dùng
+        used = (used - {SCORE}) | {p["path"] for p in load(EP / "sfx/score.json")["parts"]}
     for path in sorted(used):
         if path.startswith(f"episodes/{NAME}/sfx/"):
             rows.append({"path": path, "license": "Original", "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"})
@@ -143,7 +163,7 @@ def lock(outputs: list[Path]) -> dict:
     video = next(s for s in probe(VIDEO)["streams"] if s["codec_type"] == "video")
     theme = ROOT / "themes" / f"{cfg['theme']}.ts"
     public = PROJECT / "assets/public"
-    pictures = sorted((public / "mascot").glob("*.png")) + [public / "covers" / f"{NAME}.png", public / "audio" / f"{NAME}-master.mp3"]
+    pictures = [public / "models" / "meo_me.glb", public / "covers" / f"{CODE}.png", public / "audio" / f"{CODE}-master.mp3"]
     if watermark().get("image"):
         pictures.append(public / watermark()["image"])
     audio = [OUT / f"{NAME}_master.wav", OUT / f"{NAME}_vo.wav", *sorted((EP / "stems").glob("*.wav"))]
@@ -201,12 +221,12 @@ def packed_with() -> dict[str, str]:
 def ready() -> list[str]:
     err = [f"thiếu {rel(p)}" for p in (VIDEO, COVER, OUT / f"{NAME}_master.wav") if not p.is_file()]
     err += [f"thiếu {rel(DIST / n)} (viết tay)" for n in HAND if not (DIST / n).is_file()]
-    first = PROJECT / f"assets/public/covers/{NAME}.png"
+    first = PROJECT / f"assets/public/covers/{CODE}.png"
     if not err and (not first.is_file() or sha(first) != sha(COVER)):
         err.append("khung hình đầu của video chưa phải ảnh bìa mới nhất: chạy scripts/make_cover.py rồi render lại")
     if err:
         return err
-    decides_picture = [*SRC.glob("*.ts*"), *shared_sources(), OUT / "vo_timing.json", first, PROJECT / f"assets/public/audio/{NAME}-master.mp3"]
+    decides_picture = [*SRC.glob("*.ts*"), *shared_sources(), OUT / "vo_timing.json", first, PROJECT / f"assets/public/audio/{CODE}-master.mp3"]
     newer = [p for p in decides_picture if p.stat().st_mtime > VIDEO.stat().st_mtime]
     if newer:  # sinh lại ra đúng nội dung cũ thì giờ sửa file mới hơn không có nghĩa là phải render lại
         known = packed_with()

@@ -10,32 +10,45 @@ export type LightId = "day" | "golden" | "storm" | "night";
 export type CamKey = { readonly t: number; readonly pos: V3; readonly look: V3; readonly fov?: number; readonly roll?: number };
 
 export type MascotPose = "neutral" | "surprised" | "magnifying_glass" | "pointing" | "reading_archive" | "shrug_question";
-export type FolkMode = "stand" | "stroll" | "march";
+/** stand: breathes and looks around · work: stirs the furnace, rolls paint · cheer: waves (with walkTo: walks) */
+export type FolkMode = "stand" | "work" | "cheer";
 export type FolkExpr = "neutral" | "grin" | "laugh" | "nervous" | "shock" | "relief" | "stern";
+/** facing: toward the camera (default), the walking direction, or a fixed angle in rad (0 = +z) */
+type Yaw = number | "camera" | "walk";
 
-/** Characters are flat cards in the world (yaw-only billboards). from/to bound their visibility (body seconds). */
+/** Characters are 3D models that stand on a point of the world (feet at `pos`). from/to bound their visibility (body
+ *  seconds); with walkTo they go from pos to walkTo over [from, to] with the easing of the camera. */
 export type ActorSpec =
   | {
-      readonly kind: "mascot";
+      readonly kind: "mascot"; // Mèo Mệ (mascot3d.ts)
       readonly pose: MascotPose | ReadonlyArray<{ readonly t: number; readonly pose: MascotPose }>;
       readonly pos: V3;
       readonly walkTo?: V3;
-      readonly h?: number; // card height (m), default 2.6
-      readonly mirror?: boolean;
-      readonly hopAt?: readonly number[]; // little reaction hops (body seconds)
-      /** VO words (body seconds): the puppet moves its mouth on each word and gestures while it "speaks" */
+      /** feet position as a function of t, in place of pos → walkTo (flyWith) */
+      readonly path?: (t: number) => V3;
+      readonly h?: number; // model height (m), default 2.6
+      readonly yaw?: Yaw;
+      /** rad added to the yaw: turns Mèo Mệ from the lens toward what is being shown (+ = to the screen right) */
+      readonly turn?: number;
+      /** what Mèo Mệ rides when the shot has no ground near the lens: a Huế kite (kite.ts), see flyWith */
+      readonly ride?: "kite";
+      /** extra [height (m), roll (rad), pitch (rad)] of the ride at t (gusts) */
+      readonly heave?: (t: number) => V3;
+      /** the ride carries a lit lantern (night, storm) */
+      readonly lamp?: boolean;
+      /** VO words (body seconds): the mouth moves on each word while the pose is "neutral" */
       readonly talk?: ReadonlyArray<{ readonly s: number; readonly e: number; readonly w: string }>;
       readonly from?: number;
       readonly to?: number;
     }
   | {
-      readonly kind: "folk";
+      readonly kind: "folk"; // people (folk3d.ts)
       readonly v: number; // outfit variant (toon.ts hueFolk; CREW ids from 100 up)
       readonly pos: V3;
-      readonly walkTo?: V3; // stroll from pos to walkTo over [from, to]
+      readonly walkTo?: V3;
+      readonly yaw?: Yaw; // default: toward the camera, or the walking direction with walkTo
       readonly mode?: FolkMode;
       readonly expr?: FolkExpr;
-      readonly facing?: -1 | 0 | 1;
       readonly from?: number;
       readonly to?: number;
       readonly scale?: number;
@@ -107,26 +120,16 @@ const applyKicks = (base: CamPose, kicks: readonly KickSpec[] | undefined, t: nu
   return { ...base, look: [base.look[0], base.look[1] + dy, base.look[2]], roll: base.roll + dr };
 };
 
-export const camAt = (shot: ShotSpec, t: number): CamPose => {
-  const K = shot.cam;
-  if (K.length === 0) return { pos: [0, 10, 60], look: [0, 5, 0], fov: DEFAULT_FOV, roll: 0 };
-  const pose = (k: CamKey): CamPose => ({ pos: k.pos, look: k.look, fov: k.fov ?? DEFAULT_FOV, roll: k.roll ?? 0 });
-  let res: CamPose;
-  if (t <= K[0].t || K.length === 1) res = pose(K[0]);
-  else {
-    res = pose(K[K.length - 1]);
-    for (let i = 0; i < K.length - 1; i++) {
-      const A = K[i], B = K[i + 1];
-      if (t <= B.t) {
-        const k = camEase((t - A.t) / Math.max(1e-3, B.t - A.t));
-        const pa = pose(A), pb = pose(B);
-        res = { pos: lerp3(pa.pos, pb.pos, k), look: lerp3(pa.look, pb.look, k), fov: lerp(pa.fov, pb.fov, k), roll: lerp(pa.roll, pb.roll, k) };
-        break;
-      }
-    }
-  }
-  return applyKicks(res, shot.kicks, t);
+/** steady camera at t (no shakes): the pose, the key i it left and the 0..1 share of its way to key i + 1 */
+const glide = (K: readonly CamKey[], t: number): { readonly c: CamPose; readonly i: number; readonly k: number } => {
+  if (K.length === 0) return { c: { pos: [0, 10, 60], look: [0, 5, 0], fov: DEFAULT_FOV, roll: 0 }, i: 0, k: 0 };
+  let i = 0;
+  while (i < K.length - 2 && t > K[i + 1].t) i++;
+  const A = K[i], B = K[Math.min(i + 1, K.length - 1)], k = camEase((t - A.t) / Math.max(1e-3, B.t - A.t));
+  return { c: { pos: lerp3(A.pos, B.pos, k), look: lerp3(A.look, B.look, k), fov: lerp(A.fov ?? DEFAULT_FOV, B.fov ?? DEFAULT_FOV, k), roll: lerp(A.roll ?? 0, B.roll ?? 0, k) }, i, k };
 };
+
+export const camAt = (shot: ShotSpec, t: number): CamPose => applyKicks(glide(shot.cam, t).c, shot.kicks, t);
 
 export const shotAt = (shots: readonly ShotSpec[], t: number): ShotSpec => {
   for (const s of shots) if (t >= s.a && t < s.b) return s;
@@ -165,7 +168,40 @@ export const poseAt = (pose: Extract<ActorSpec, { kind: "mascot" }>["pose"], t: 
   return cur;
 };
 
-export const MASCOT_POSES: readonly MascotPose[] = ["neutral", "surprised", "magnifying_glass", "pointing", "reading_archive", "shrug_question"];
+/** Where an actor is at t: feet position and the 0..1 share of its way (null = off stage). */
+export const actorAt = (a: ActorSpec, t: number): { readonly p: V3; readonly k: number } | null => {
+  if ((a.from !== undefined && t < a.from) || (a.to !== undefined && t >= a.to)) return null;
+  if (a.kind === "mascot" && a.path) return { p: a.path(t), k: 0 };
+  if (!a.walkTo || a.from === undefined || a.to === undefined) return { p: a.pos, k: 0 };
+  const k = camEase(clamp01((t - a.from) / (a.to - a.from)));
+  return { p: lerp3(a.pos, a.walkTo, k), k };
+};
+
+/** World point that shows at (x, y) on the 1080 × 1920 sheet, `d` metres in front of the lens (along the view axis). */
+export const unproject = (c: CamPose, x: number, y: number, d: number): V3 => {
+  applyCam(projCam, c, 1080 / 1920);
+  pv.set((x / 1080) * 2 - 1, 1 - (y / 1920) * 2, 0.5).unproject(projCam).sub(projCam.position);
+  const f = projCam.getWorldDirection(new THREE.Vector3());
+  pv.multiplyScalar(d / pv.dot(f)).add(projCam.position);
+  return [pv.x, pv.y, pv.z];
+};
+
+type Flight = Omit<Extract<ActorSpec, { kind: "mascot" }>, "kind" | "pos" | "path" | "walkTo" | "from" | "to"> & {
+  /** place of the feet on the 1080 × 1920 sheet, one per camera key (the last one is repeated) */
+  readonly at: ReadonlyArray<readonly [number, number]>;
+  /** height on the sheet in px, one per camera key (the last one is repeated) */
+  readonly px: readonly number[];
+};
+/** Mèo Mệ on a kite that keeps pace with the camera: it holds its place on the sheet whatever the timing of the shot
+ *  becomes, so it never drifts under a card. Shakes and gusts move the lens and the kite, not this path. */
+export const flyWith = (cam: readonly CamKey[], f: Flight): ActorSpec[] => {
+  const { at, px, ...rest } = f, h = rest.h ?? 2.6, nth = <T,>(l: readonly T[], i: number) => l[Math.min(i, l.length - 1)];
+  const path = (t: number): V3 => {
+    const { c, i, k } = glide(cam, t), p = nth(at, i), q = nth(at, i + 1), size = lerp(nth(px, i), nth(px, i + 1), k);
+    return unproject(c, lerp(p[0], q[0], k), lerp(p[1], q[1], k), (h * 960) / (size * Math.tan((c.fov * Math.PI) / 360)));
+  };
+  return [{ kind: "mascot", ride: "kite", ...rest, pos: path(cam[0].t), path }];
+};
 
 /** camera key from a target: az = degrees around the target from +z (toward +x), el = degrees up, d = distance */
 export const orbit = (t: number, target: V3, d: number, az: number, el: number, fov = DEFAULT_FOV, roll = 0): CamKey => {
@@ -177,15 +213,8 @@ export const orbit = (t: number, target: V3, d: number, az: number, el: number, 
 export const focusAt = (shot: ShotSpec, t: number): V3 => {
   if (shot.focus) return typeof shot.focus === "function" ? shot.focus(t) : shot.focus;
   for (const a of shot.cast ?? []) {
-    if ((a.from !== undefined && t < a.from) || (a.to !== undefined && t >= a.to)) continue;
-    if (a.kind === "mascot") {
-      const k = a.walkTo && a.from !== undefined && a.to !== undefined ? clamp01((t - a.from) / (a.to - a.from)) : 0;
-      const p = a.walkTo ? lerp3(a.pos, a.walkTo, k) : a.pos;
-      return [p[0], p[1] + 0.55 * (a.h ?? 2.6), p[2]];
-    }
-    const k = a.walkTo && a.from !== undefined && a.to !== undefined ? clamp01((t - a.from) / (a.to - a.from)) : 0;
-    const p = a.walkTo ? lerp3(a.pos, a.walkTo, k) : a.pos;
-    return [p[0], p[1] + 1.2 * (a.scale ?? 1), p[2]];
+    const w = actorAt(a, t);
+    if (w) return [w.p[0], w.p[1] + (a.kind === "mascot" ? 0.55 * (a.h ?? 2.6) : 1.2 * (a.scale ?? 1)), w.p[2]];
   }
   return camAt(shot, t).look;
 };

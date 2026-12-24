@@ -68,8 +68,5 @@
   {"key": "c5_khong", "scene": "ep02-c5-chot", "at": "không nằm", "what": "Mộc KHÔNG CÓ TRONG DANH MỤC"},
   {"key": "c5_danh", "scene": "ep02-c5-chot", "at": "danh mục", "what": "Chốt danh mục"},
   {"key": "c5_ra", "scene": "ep02-c5-tap-3", "at": "thành ra", "what": "Hai tấm biển cùng khung"},
-  {"key": "c5_hai", "scene": "ep02-c5-tap-3", "at": "vẫn hai tên", "what": "Chữ VẪN 2 TÊN"},
-  {"key": "c5_t3", "scene": "ep02-c5-tap-3", "at": "tập ba", "what": "Thẻ TẬP 03"},
-  {"key": "c5_loi", "scene": "ep02-c5-tap-3", "at": "lối đi bộ", "what": "Sáng lối đi bộ"},
-  {"key": "c5_ngoai", "scene": "ep02-c5-tap-3", "at": "ngoài vòm", "what": "Mũi tên ra ngoài vòm thép"}
+  {"key": "c5_hai", "scene": "ep02-c5-tap-3", "at": "vẫn hai tên", "what": "Chữ VẪN 2 TÊN"}
 ]

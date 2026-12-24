@@ -1,18 +1,24 @@
-// STUB — replace with the real 3D episode (pattern: episodes/ep01/index.ts). Same VO / timing / beats as hue-history ep03.
-import { TIMING } from "./timing";
-import { SETS } from "../../three/sets";
-import { orbit, ShotSpec } from "../../three/spec";
+// Tập 03 (3D): "Vì sao 2 lối đi bộ treo ngoài vòm thép?"
+import type React from "react";
+import type { EpisodeDef } from "@core/engine/types";
 import { makeEpisode3D } from "../make";
+import { Ep03Body, SETS } from "./Body";
+import { Ep03Cover } from "./Cover";
+import { COVER_SHOT, SHOTS } from "./shots";
+import { TIMING } from "./timing";
 
-const shots: ShotSpec[] = [
-  { id: "stub", a: 0, b: TIMING.durationSec + 1, set: "truongTien", light: "day", cam: [orbit(0, [0, 8, 0], 220, 20, 10, 40)] },
-];
-
-export const EP03_3D = makeEpisode3D({
+const base = makeEpisode3D({
   ep: "ep03",
   name: "EP03-Loi-Di-Bo-Ngoai-Vom",
-  title: "Vì sao 2 lối đi bộ treo ngoài vòm thép?", // STUB body; title = released 2D title
+  title: "Vì sao 2 lối đi bộ treo ngoài vòm thép?",
   timing: TIMING,
-  body: { sets: SETS, shots, overlays: [] },
-  cover: { sets: SETS, shots, overlays: [] },
+  body: { sets: SETS, shots: SHOTS, overlays: [] },
+  cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },
 });
+
+const OWN: Readonly<Record<string, React.FC>> = { "ep03-3d-body": Ep03Body, "ep03-3d-cover": Ep03Cover };
+export const EP03_3D: EpisodeDef = {
+  ...base,
+  srtPath: "",
+  stills: base.stills.map((s) => ({ ...s, component: OWN[s.id] ?? s.component })),
+};

@@ -204,7 +204,10 @@ def cmd_render(a) -> int:
     if a.props:
         p = Path(a.props)
         args += ["--props", str(p.resolve()) if p.is_file() else a.props]
-    return run(args, ENGINE_ROOT, proj.slug)
+    code = run(args, ENGINE_ROOT, proj.slug)
+    if code or a.out_root:
+        return code
+    return run(py("core/audio/remux_master.py", "--project", proj.slug, "--ep", a.ep, "--video", str(video_path(proj, a.ep, prof)), "--profile", prof), STUDIO_ROOT)
 
 
 def video_path(proj, ep: str, prof: str) -> Path:

@@ -9,12 +9,13 @@ import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
 import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
+import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { InkPass, noInkFallback } from "./engine/ink";
 import { LensBlur } from "./engine/lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./engine/grade";
 import { HueWorld } from "./world";
-import { loadMascots } from "./cast";
-import { focusAt, MascotPose, shotAt, ShotSpec } from "./spec";
+import { loadMascot3D } from "./mascot3d";
+import { focusAt, shotAt, ShotSpec } from "./spec";
 import type { SetDef } from "./sets/types";
 import { OverlayLayer, OverlaySpec } from "../overlay/Overlays";
 
@@ -36,18 +37,18 @@ const makeBloom = () => {
   return b;
 };
 
-const useMascots = () => {
-  const [tex, setTex] = useState<Record<MascotPose, THREE.Texture> | null>(null);
-  const [handle] = useState(() => delayRender("hue-3d mascot textures"));
-  useEffect(() => { loadMascots().then((m) => { setTex(m); continueRender(handle); }, (err) => cancelRender(err)); }, [handle]);
-  return tex;
+const useMascot3D = () => {
+  const [gltf, setGltf] = useState<GLTF | null>(null);
+  const [handle] = useState(() => delayRender("hue-3d 3D mascot GLB"));
+  useEffect(() => { loadMascot3D().then((m) => { setGltf(m); continueRender(handle); }, (err) => cancelRender(err)); }, [handle]);
+  return gltf;
 };
 
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
-const Inner: React.FC<{ ep: Episode3D; t: number; tex: Record<MascotPose, THREE.Texture>; aspect: number }> = ({ ep, t, tex, aspect }) => {
+const Inner: React.FC<{ ep: Episode3D; t: number; gltf: GLTF; aspect: number }> = ({ ep, t, gltf, aspect }) => {
   const { camera, scene } = useThree();
-  const world = useMemo(() => new HueWorld(ep.sets, tex), [ep.sets, tex]);
+  const world = useMemo(() => new HueWorld(ep.sets, gltf), [ep.sets, gltf]);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
     lens: new LensBlur({ maxCoC: 18, nearScale: 0.75 }),
@@ -89,7 +90,7 @@ const Inner: React.FC<{ ep: Episode3D; t: number; tex: Record<MascotPose, THREE.
 export const Stage3D: React.FC<{ readonly ep: Episode3D; readonly tOffset?: number; readonly stillAt?: number; readonly showChip?: boolean }> = ({ ep, tOffset = 0, stillAt, showChip = true }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  const tex = useMascots();
+  const gltf = useMascot3D();
   const t = stillAt ?? frame / fps + tOffset;
   const shot = shotAt(ep.shots, t);
   const chip = showChip ? (ep.chips?.[shot.id] ?? ep.chip) : undefined;
@@ -110,10 +111,10 @@ export const Stage3D: React.FC<{ readonly ep: Episode3D; readonly tOffset?: numb
   }
   return (
     <AbsoluteFill style={{ background: "#9fc3e8" }}>
-      {tex ? (
+      {gltf ? (
         <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
           camera={{ fov: 40, near: 0.2, far: 2400 }}>
-          <Inner ep={ep} t={t} tex={tex} aspect={width / height} />
+          <Inner ep={ep} t={t} gltf={gltf} aspect={width / height} />
         </ThreeCanvas>
       ) : null}
       <OverlayLayer overlays={ep.overlays} shots={ep.shots} t={t} chip={chip} still={isStill} />

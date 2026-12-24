@@ -77,15 +77,18 @@ const buildTruss = (span: number, side: 1 | -1, inside: boolean): TrussPart => {
 
 const tree = (b: Batch, x: number, y: number, z: number, s: number, r: () => number, flower = false) => {
   const trunk = flat("#6b4a35"), leaf = flat(r() < 0.5 ? "#5f8a4a" : "#6f9a52"), red = flat("#d2492e");
-  b.add(rod([x, y, z], [x, y + 2.6 * s, z], 0.22 * s, 6), trunk);
+  b.add(rod([x, y, z], [x, y + 2.8 * s, z], 0.22 * s, 6), trunk);
   const n = 3;
   for (let k = 0; k < n; k++) {
-    const g = new THREE.IcosahedronGeometry((1.6 + r() * 0.6) * s, 0);
-    g.translate(x + (r() - 0.5) * 1.6 * s, y + (3.2 + r() * 1.2) * s, z + (r() - 0.5) * 1.6 * s);
+    const cx = x + (r() - 0.5) * 1.2 * s;
+    const cy = y + (3.0 + r() * 0.7) * s;
+    const cz = z + (r() - 0.5) * 1.2 * s;
+    const g = new THREE.IcosahedronGeometry((1.8 + r() * 0.4) * s, 0);
+    g.translate(cx, cy, cz);
     b.add(g, leaf);
-    if (flower) { // phượng blossoms: small red clusters on the crown, not a red ball
-      const f = new THREE.IcosahedronGeometry(0.75 * s, 0);
-      f.translate(x + (r() - 0.5) * 2.2 * s, y + (4.2 + r() * 1.2) * s, z + (r() - 0.5) * 2.2 * s);
+    if (flower) { // phượng blossoms anchored into crown surface
+      const f = new THREE.IcosahedronGeometry(0.95 * s, 0);
+      f.translate(cx + (r() - 0.5) * 0.9 * s, cy + (0.65 + r() * 0.45) * s, cz + (r() - 0.5) * 0.9 * s);
       b.add(f, red);
     }
   }
@@ -97,16 +100,35 @@ const house = (b: Batch, x: number, y: number, z: number, w: number, d: number, 
   const roof = lam("roofTile", () => ({ map: roofHD("#b5553a") }));
   const m = at(x, y, z, yaw);
   b.add(box(-w / 2, 0, -d / 2, w / 2, h, d / 2, 4), wall, m);
-  const rg = new THREE.CylinderGeometry(0.01, d * 0.62, w + 0.8, 4, 1);
-  rg.rotateZ(Math.PI / 2); rg.rotateX(Math.PI / 4); rg.scale(1, 0.55, 1); rg.translate(0, h + d * 0.22, 0);
+  // Symmetric pitched gable roof running along w (X axis)
+  const sh = new THREE.Shape()
+    .moveTo(-d / 2 - 0.4, 0)
+    .lineTo(d / 2 + 0.4, 0)
+    .lineTo(0, d * 0.42)
+    .closePath();
+  const rg = new THREE.ExtrudeGeometry(sh, { depth: w + 0.8, bevelEnabled: false });
+  rg.rotateY(Math.PI / 2);
+  rg.translate(-(w + 0.8) / 2, h, 0);
   b.add(rg, roof, m);
 };
 
 const sampan = (b: Batch, x: number, z: number, yaw: number) => {
-  const hull = flat("#5a3b2a"), canopy = flat("#8a6a45"), m = at(x, 0.15, z, yaw);
+  const hull = flat("#5a3b2a");
+  const canopy = lam("sampanCanopy", () => ({ color: "#8a6a45", side: THREE.DoubleSide }));
+  const m = at(x, 0.15, z, yaw);
   b.add(boxC(0, 0.3, 0, 1.8, 0.6, 7), hull, m);
-  for (const s of [-1, 1]) { const tip = new THREE.ConeGeometry(0.9, 2.2, 4); tip.rotateX(s * Math.PI / 2); tip.scale(1, 1, 0.35); tip.translate(0, 0.35, s * 4.4); b.add(tip, hull, m); }
-  const c = new THREE.CylinderGeometry(1.0, 1.0, 3.4, 10, 1, true, 0, Math.PI); c.rotateX(Math.PI / 2); c.rotateZ(Math.PI / 2); c.translate(0, 0.6, -0.3);
+  for (const s of [-1, 1]) {
+    const tip = new THREE.ConeGeometry(0.9 * Math.SQRT2, 1.7, 4);
+    tip.rotateY(Math.PI / 4);
+    tip.scale(1, 1, 0.6 / 1.8);
+    tip.rotateX(s * Math.PI / 2);
+    tip.translate(0, 0.3, s * 4.3); // base at ±3.45 flush into hull ±3.5
+    b.add(tip, hull, m);
+  }
+  const c = new THREE.CylinderGeometry(0.95, 0.95, 3.4, 10, 1, true, 0, Math.PI);
+  c.rotateZ(Math.PI / 2);
+  c.rotateY(Math.PI / 2);
+  c.translate(0, 0.58, -0.2);
   b.add(c, canopy, m);
 };
 
@@ -131,20 +153,17 @@ export const TRUONG_TIEN: SetDef = {
       ramp0.rotateZ(-s * Math.atan2(TT.DECK - TT.BANK, 34)); ramp0.translate(s * (TT.BANK_X + 17), (TT.DECK + TT.BANK) / 2, 0);
       sb.add(ramp0, deckM);
     }
-    // piers (5 in the river) with pointed cutwaters
+    // piers (5 in the river) with pointed cutwaters projecting upstream (-z) and downstream (+z)
     for (let i = 1; i < TT.N; i++) {
       const x = ttX(i);
       sb.add(boxC(x, (TT.DECK - 0.5 - 3) / 2, 0, 3.2, TT.DECK - 0.5 + 3, 12, 3), stone);
       for (const s of [-1, 1]) {
         const nose = new THREE.CylinderGeometry(1.6, 1.6, TT.DECK + 2.5, 3);
-        nose.rotateY(s > 0 ? Math.PI / 2 : -Math.PI / 2); nose.translate(x, (TT.DECK - 0.5 - 3) / 2, s * 6.6);
+        nose.rotateY(s > 0 ? 0 : Math.PI); nose.translate(x, (TT.DECK - 0.5 - 3) / 2, s * 6.0);
         sb.add(nose, stone);
       }
       sb.add(boxC(x, TT.DECK - 0.35, 0, 3.8, 0.5, 13.2, 3), stone);
     }
-    // deck: roadway (lòng xe) between the trusses, walkways outside, railings
-    sb.add(box(TT.X0, TT.DECK - 0.2, -TT.TZ + 0.3, -TT.X0, TT.DECK + 0.25, TT.TZ - 0.3), deckM);
-    sb.add(box(TT.X0, TT.DECK - 0.9, -TT.TZ - 0.2, -TT.X0, TT.DECK - 0.2, TT.TZ + 0.2), metal("#8b939b", "girder"));
     sb.build(G);
     // river piers 0..6 highlight collars (abutments 0 & 6 + 5 river piers 1..5)
     const pierHlG: THREE.Group[] = [];
@@ -170,45 +189,74 @@ export const TRUONG_TIEN: SetDef = {
     sigB.build(signG);
     signG.visible = false;
     G.add(signG);
-    // outside walkways + balconies (own group: hidden for the 1900 layout)
-    const walkG = new THREE.Group(), wb = new Batch();
-    for (const s of [-1, 1]) {
-      wb.add(box(TT.X0, TT.DECK + 0.05, s > 0 ? TT.WALK0 : -TT.WALK1, -TT.X0, TT.DECK + 0.3, s > 0 ? TT.WALK1 : -TT.WALK0), walkM);
-      wb.add(box(TT.X0, TT.DECK + 1.15, s * TT.WALK1 - 0.06, -TT.X0, TT.DECK + 1.28, s * TT.WALK1 + 0.06), railM);
-      for (let x = TT.X0; x <= -TT.X0; x += 2.5) wb.add(rod([x, TT.DECK + 0.3, s * TT.WALK1], [x, TT.DECK + 1.2, s * TT.WALK1], 0.05, 5), railM);
-      // brackets under the walkway
-      for (let x = TT.X0 + 2; x < -TT.X0; x += 5) wb.add(beam([x, TT.DECK - 0.6, s * TT.TZ], [x, TT.DECK + 0.05, s * (TT.WALK1 - 0.2)], 0.18), metal("#8b939b", "girder"));
+    // 10 balconies bulging radially over piers 1..5 in outside mode (hidden when adjacent span collapses)
+    const balNodes: Array<{ group: THREE.Group; pierIdx: number }> = [];
+    for (let i = 1; i < TT.N; i++) {
+      const bg = new THREE.Group(), bb = new Batch();
+      for (const s of [-1, 1]) {
+        const hex = new THREE.CylinderGeometry(2.0, 2.0, 0.3, 6, 1, false, 0, Math.PI);
+        hex.rotateY(s > 0 ? -Math.PI / 2 : Math.PI / 2); hex.translate(ttX(i), TT.DECK + 0.15, s * TT.WALK1);
+        bb.add(hex, walkM);
+        const rail = new THREE.CylinderGeometry(1.96, 1.96, 0.12, 6, 1, true, 0, Math.PI);
+        rail.rotateY(s > 0 ? -Math.PI / 2 : Math.PI / 2); rail.translate(ttX(i), TT.DECK + 1.2, s * TT.WALK1);
+        bb.add(rail, railM);
+        for (let k = 0; k <= 4; k++) {
+          const ang = -Math.PI / 2 + (k * Math.PI) / 4;
+          const px = ttX(i) + Math.sin(ang) * 1.88, pz = s * (TT.WALK1 + Math.cos(ang) * 1.88);
+          bb.add(rod([px, TT.DECK + 0.25, pz], [px, TT.DECK + 1.2, pz], 0.05, 5), railM);
+        }
+      }
+      bb.build(bg);
+      G.add(bg);
+      balNodes.push({ group: bg, pierIdx: i });
     }
-    wb.build(walkG);
-    G.add(walkG);
-    const balG = new THREE.Group(), bb = new Batch();
-    for (let i = 1; i < TT.N; i++) for (const s of [-1, 1]) {
-      // half-hexagon balcony bulging out over each pier (5 piers x 2 sides = 10)
-      const hex = new THREE.CylinderGeometry(2.0, 2.0, 0.3, 6, 1, false, 0, Math.PI);
-      hex.rotateY(s > 0 ? 0 : Math.PI); hex.translate(ttX(i), TT.DECK + 0.15, s * TT.WALK1);
-      bb.add(hex, walkM);
-      const rail = new THREE.CylinderGeometry(2.0, 2.0, 0.12, 6, 1, true, 0, Math.PI);
-      rail.rotateY(s > 0 ? 0 : Math.PI); rail.translate(ttX(i), TT.DECK + 1.2, s * TT.WALK1);
-      bb.add(rail, railM);
-    }
-    bb.build(balG);
-    G.add(balG);
-    // ---- trusses: 6 spans x 2 sides, separate meshes so each vày can be tinted / dropped ----
+    // ---- trusses: 6 spans x 2 sides, separate per-span groups so deck, girders, walkways & braces move on collapse ----
     const parts: TrussPart[] = [], inner: TrussPart[] = [];
-    const spanG: THREE.Group[] = [];
+    const spanG: THREE.Group[] = [], spanWalkOut: THREE.Group[] = [], spanWalkIn: THREE.Group[] = [];
+    const spanBraceOut: THREE.Group[] = [], spanBraceIn: THREE.Group[] = [];
     for (let i = 1; i <= TT.N; i++) {
-      const sg = new THREE.Group();
+      const sg = new THREE.Group(), xa = ttX(i - 1) + 0.15, xb = ttX(i) - 0.15;
       for (const side of [1, -1] as const) {
         const p = buildTruss(i, side, false); parts.push(p); sg.add(p.group);
         const q = buildTruss(i, side, true); q.group.visible = false; inner.push(q); sg.add(q.group);
       }
-      // overhead lateral struts near the crown
-      const ob = new Batch();
-      for (const u of [0.35, 0.5, 0.65]) { const x = ttX(i - 1) + 0.9 + u * (TT.SPAN - 1.8), y = archY(u) - 0.2; ob.add(beam([x, y, -TT.TZ], [x, y, TT.TZ], 0.22), metal("#aeb6bf", "brace")); }
-      ob.build(sg);
-      // the deck slab of this span moves with it when it collapses
+      // overhead lateral struts spanning exact truss plane width (±TT.TZ outside vs ±(TT.TZ+0.9) inside)
+      const obOut = new THREE.Group(), obOutB = new Batch();
+      const obIn = new THREE.Group(), obInB = new Batch();
+      for (const u of [0.35, 0.5, 0.65]) {
+        const x = ttX(i - 1) + 0.9 + u * (TT.SPAN - 1.8), y = archY(u) - 0.2;
+        obOutB.add(beam([x, y, -TT.TZ - 0.22], [x, y, TT.TZ + 0.22], 0.24), metal("#aeb6bf", "brace"));
+        obInB.add(beam([x, y, -(TT.TZ + 0.9) - 0.22], [x, y, TT.TZ + 0.9 + 0.22], 0.24), metal("#aeb6bf", "brace"));
+      }
+      obOutB.build(obOut); obInB.build(obIn);
+      obIn.visible = false;
+      sg.add(obOut, obIn);
+      spanBraceOut.push(obOut); spanBraceIn.push(obIn);
+      // per-span outside walkways + brackets + railings (moves with span on collapse!)
+      const wo = new THREE.Group(), wob = new Batch();
+      for (const s of [-1, 1]) {
+        wob.add(box(xa, TT.DECK + 0.05, s > 0 ? TT.WALK0 - 0.2 : -TT.WALK1, xb, TT.DECK + 0.3, s > 0 ? TT.WALK1 : -(TT.WALK0 - 0.2)), walkM);
+        wob.add(box(xa, TT.DECK + 1.15, s * TT.WALK1 - 0.06, xb, TT.DECK + 1.28, s * TT.WALK1 + 0.06), railM);
+        for (let x = xa + 1; x <= xb - 0.5; x += 2.5) wob.add(rod([x, TT.DECK + 0.25, s * TT.WALK1], [x, TT.DECK + 1.2, s * TT.WALK1], 0.05, 5), railM);
+        for (let x = xa + 2; x < xb; x += 5) wob.add(beam([x, TT.DECK - 0.6, s * TT.TZ], [x, TT.DECK + 0.05, s * (TT.WALK1 - 0.2)], 0.18), metal("#8b939b", "girder"));
+      }
+      wob.build(wo);
+      sg.add(wo);
+      spanWalkOut.push(wo);
+      // per-span 1900 inside walkways (0.75 m strips inside ±4.3 trusses) + full girder base across ±4.5 m
+      const wi = new THREE.Group(), wib = new Batch();
+      wib.add(box(xa, TT.DECK - 0.9, -TT.TZ - 1.1, xb, TT.DECK - 0.2, TT.TZ + 1.1), metal("#8b939b", "girder"));
+      for (const s of [-1, 1]) {
+        wib.add(box(xa, TT.DECK + 0.05, s > 0 ? 2.85 : -4.45, xb, TT.DECK + 0.32, s > 0 ? 4.45 : -2.85), walkM);
+      }
+      wib.build(wi);
+      wi.visible = false;
+      sg.add(wi);
+      spanWalkIn.push(wi);
+      // core roadway slab + girder for outside layout (one clean piece per span, no duplicate static slab Z-fighting!)
       const db = new Batch();
-      db.add(box(ttX(i - 1) + 0.2, TT.DECK - 0.15, -TT.TZ + 0.3, ttX(i) - 0.2, TT.DECK + 0.3, TT.TZ - 0.3), flat("#55575d"));
+      db.add(box(xa, TT.DECK - 0.2, -TT.TZ - 0.25, xb, TT.DECK + 0.3, TT.TZ + 0.25), deckM);
+      db.add(box(xa, TT.DECK - 0.9, -TT.TZ - 0.25, xb, TT.DECK - 0.18, TT.TZ + 0.25), metal("#8b939b", "girder"));
       db.build(sg);
       spanG.push(sg); G.add(sg);
     }
@@ -300,8 +348,16 @@ export const TRUONG_TIEN: SetDef = {
         const hl = (p.hl as Record<number, string> | undefined) ?? {};
         const rows = (p.rows as { front?: string; back?: string } | undefined) ?? {};
         const insideWalk = p.walk === "inside";
-        walkG.visible = !insideWalk && p.walk !== "none";
-        balG.visible = !insideWalk && p.balconies !== false && p.walk !== "none";
+        const showOutWalk = !insideWalk && p.walk !== "none";
+        spanWalkOut.forEach((wo) => { wo.visible = showOutWalk; });
+        spanWalkIn.forEach((wi) => { wi.visible = insideWalk; });
+        spanBraceOut.forEach((bo) => { bo.visible = !insideWalk; });
+        spanBraceIn.forEach((bi) => { bi.visible = insideWalk; });
+        const col = p.collapse as { spans: number[]; k: number } | undefined;
+        balNodes.forEach(({ group, pierIdx }) => {
+          const hit = col && col.k > 0.05 && (col.spans.includes(pierIdx) || col.spans.includes(pierIdx + 1));
+          group.visible = !insideWalk && p.balconies !== false && p.walk !== "none" && !hit;
+        });
         const rainbow = p.lights === "rainbow";
         const lit = typeof p.litSpans === "number" ? (p.litSpans as number) : TT.N; // spans 1..lit glow (counting)
         lampG.visible = p.lights === true;
@@ -341,17 +397,16 @@ export const TRUONG_TIEN: SetDef = {
         }
         for (const part of parts) part.group.visible = !insideWalk;
         for (const part of inner) part.group.visible = insideWalk;
-        // collapse: listed spans tip off the pier on their south end and drop into the river
-        const col = p.collapse as { spans: number[]; k: number } | undefined;
+        // collapse: listed spans tip off the pier on their south end and drop visibly onto river surface
         spanG.forEach((sg, idx) => {
           const span = idx + 1, k = col && col.spans.includes(span) ? col.k : 0;
           const pivotX = ttX(span - 1);
           sg.position.set(0, 0, 0); sg.rotation.set(0, 0, 0);
           if (k > 0) {
-            const drop = -k * (TT.DECK + 4.5), tilt = -k * 0.32;
-            const m = new THREE.Matrix4().makeTranslation(pivotX, TT.DECK, 0)
+            const drop = -k * 2.1, tilt = -k * 0.21;
+            const m = new THREE.Matrix4().makeTranslation(pivotX, TT.DECK + drop, 0)
               .multiply(new THREE.Matrix4().makeRotationZ(tilt))
-              .multiply(new THREE.Matrix4().makeTranslation(-pivotX, -TT.DECK + drop, 0));
+              .multiply(new THREE.Matrix4().makeTranslation(-pivotX, -TT.DECK, 0));
             m.decompose(sg.position, sg.quaternion, sg.scale);
           }
         });

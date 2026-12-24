@@ -1,12 +1,11 @@
-// EP02: data of the fixed chrome (chapters, Mèo Mệ's acts) and the lettering of the two real name boards.
+// EP02: chapter lookup, spoken words and the lettering of the two real name boards.
 import React from "react";
 import VO from "@projects/hue-3d/episodes/ep02/out/vo_timing.json";
-import type { Act } from "../../sheet/chrome";
-import { CORAL, display, GOLD, OnBoard, ramp, useT } from "../../sheet/kit";
+import { display, GOLD, OnBoard, ramp, useT } from "../../sheet/kit";
 import { narration } from "../../sheet/words";
 import type { ShotSpec } from "../../three/spec";
 import { FONT_BODY, INK } from "../../tokens";
-import { BEATS as B, CHAPTERS } from "./beats";
+import { CHAPTERS } from "./beats";
 import { CONCRETE, FACE, STEEL } from "./set";
 
 export const SPOKEN = VO.spoken;
@@ -16,39 +15,6 @@ export const CH = Object.fromEntries(CHAPTERS.map((c) => [c.id, c])) as Record<C
 
 /** colours that stand for the two names in the whole episode */
 export const C_TRUONG = GOLD, C_TRANG = "#ff9cc4";
-
-export const ACTS: readonly Act[] = [
-  { t: 0, pose: "surprised", bg: "#8fd3ff" },
-  { t: B.c1_phai - 0.06, pose: "pointing", bg: C_TRUONG },
-  { t: B.c1_trai - 0.08, pose: "magnifying_glass", bg: C_TRANG },
-  { t: B.c1_hoi - 0.08, pose: "shrug_question", bg: GOLD },
-  { t: CH.c2.start, pose: "reading_archive", bg: "#f4d9a0" },
-  { t: B.c2_sung, pose: "pointing", bg: "#ffb08f" },
-  { t: B.c2_dap, pose: "surprised", bg: CORAL },
-  { t: B.c2_dong, pose: "magnifying_glass", bg: GOLD },
-  { t: B.c2_thang, pose: "reading_archive", bg: "#f4d9a0" },
-  { t: B.c2_quan, pose: "surprised", bg: GOLD },
-  { t: B.c2_xuong, pose: "pointing", bg: "#a8e6b0" },
-  { t: B.c2_nghi, pose: "neutral", bg: "#8fd3ff", nod: true },
-  { t: B.c2_do, pose: "pointing", bg: "#8fd3ff" },
-  { t: CH.c3.start, pose: "reading_archive", bg: "#f4d9a0" },
-  { t: B.c3_day, pose: "surprised", bg: "#9fb4c4" },
-  { t: B.c3_45, pose: "reading_archive", bg: "#f4d9a0" },
-  { t: B.c3_hue, pose: "neutral", bg: GOLD, nod: true },
-  { t: B.c3_goi, pose: "pointing", bg: GOLD },
-  { t: B.c3_75, pose: "neutral", bg: "#a8e6b0", nod: true },
-  { t: CH.c4.start, pose: "shrug_question", bg: C_TRANG },
-  { t: B.c4_hai, pose: "reading_archive", bg: "#f4d9a0" },
-  { t: B.c4_hanoi, pose: "pointing", bg: "#8fd3ff" },
-  { t: B.c4_hue, pose: "magnifying_glass", bg: C_TRANG },
-  { t: B.c4_sao, pose: "shrug_question", bg: GOLD },
-  { t: CH.c5.start, pose: "reading_archive", bg: "#a8e6b0" },
-  { t: B.c5_dung, pose: "pointing", bg: "#a8e6b0" },
-  { t: B.c5_26, pose: "surprised", bg: "#cfd8e0" },
-  { t: B.c5_bao, pose: "reading_archive", bg: "#8fd3ff" },
-  { t: B.c5_ra, pose: "shrug_question", bg: GOLD },
-  { t: B.c5_t3, pose: "pointing", bg: GOLD },
-];
 
 // ---------------------------------------------------------------- lettering of the two boards
 const U = 200; // text pixels per metre of board

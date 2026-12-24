@@ -1,7 +1,7 @@
-"""Phần âm thanh dùng chung cho các tập 3D từ tập 02 (tập 01 giữ bản riêng vì đã khóa trong render.lock.json).
+"""Phần âm thanh dùng chung cho mọi tập 3D.
 
   - tổng hợp tiếng động bằng numpy/scipy: tt, shaped, bump, add, save và vài tiếng quen của cả series;
-  - ghép nhạc nền: build_score(ep, parts) ghim vạch nhịp của bản nhạc vào mốc của hình;
+  - ghép nhạc nền: build_score(); bản nhạc nào, tập nào, chương nào nằm ở series_music.py;
   - bảng tiếng động: CueBoard (hero, ui, stamp, count, bed), tự hạ tiếng nào đè lên lời đọc, rồi ghi audio_cue_sheet.json.
 
 Mỗi tập có tools/synth_sfx.py, tools/build_score.py, tools/build_cues.py ngắn, chỉ khai báo tiếng, nhạc và mốc của tập đó.
@@ -17,19 +17,22 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-from scipy import signal
+from scipy import ndimage, signal
 
 PROJECT = Path(__file__).resolve().parents[1]
+CONFIG = json.loads((PROJECT / "project.config.json").read_text(encoding="utf-8"))
 SR = 48000
 
 
 # ================================================================ mốc của tập
 class Marks:
-    """beats, counts, chapters của tập, đọc từ đúng các file .ts mà hình đang dùng."""
+    """beats, counts, chapters của tập, đọc từ đúng các file .ts mà hình đang dùng. Tập phụ gọi bằng tên thư mục hay mã ngắn đều được."""
 
     def __init__(self, ep: str):
+        alias = CONFIG.get("episode_aliases", {})  # thư mục dữ liệu -> mã ngắn (thư mục mã hình)
+        ep = next((folder for folder, code in alias.items() if code == ep), ep)
         script = Path(__file__).with_name("dump_counts.mjs")
-        run = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", str(script), ep], capture_output=True, encoding="utf-8")
+        run = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", str(script), alias.get(ep, ep)], capture_output=True, encoding="utf-8")
         if run.returncode:
             raise SystemExit(run.stderr.strip())
         d = json.loads(run.stdout)
@@ -137,66 +140,88 @@ def light_on(i: int) -> np.ndarray:
 
 
 # ================================================================ nhạc nền
-LOTUS, DRAGON = ("bgm_lotus_pond.wav", 240 / 120), ("bgm_dragon_dance.wav", 240 / 140)  # file, độ dài một ô nhịp (giây)
-LOW_SHELF = {LOTUS[0]: 0.0, DRAGON[0]: -6.0}
+# bộ lọc K của BS.1770 ở 48 kHz
+_K = np.array([[1.53512485958697, -2.69169618940638, 1.19839281085285, 1.0, -1.69065929318241, 0.73248077421585], [1.0, -2.0, 1.0, 1.0, -1.99004745483398, 0.99007225036621]])
 
 
-def _biquad(kind: str, f0: float, gain: float, q: float) -> np.ndarray:
-    """Bộ lọc EQ một khâu (công thức RBJ)."""
+def _lowshelf(f0: float, gain: float) -> np.ndarray:
+    """Bộ lọc kệ trầm (công thức RBJ, S = 1): dưới f0 thêm `gain` dB."""
     a, w = 10 ** (gain / 40), 2 * np.pi * f0 / SR
-    c, al = np.cos(w), np.sin(w) / (2 * q)
-    if kind == "peak":
-        b, d = [1 + al * a, -2 * c, 1 - al * a], [1 + al / a, -2 * c, 1 - al / a]
-    else:  # lowshelf
-        r = 2 * np.sqrt(a) * al
-        b = [a * ((a + 1) - (a - 1) * c + r), 2 * a * ((a - 1) - (a + 1) * c), a * ((a + 1) - (a - 1) * c - r)]
-        d = [(a + 1) + (a - 1) * c + r, -2 * ((a - 1) + (a + 1) * c), (a + 1) + (a - 1) * c - r]
+    c, r = np.cos(w), np.sqrt(2 * a) * np.sin(w)
+    b = [a * ((a + 1) - (a - 1) * c + r), 2 * a * ((a - 1) - (a + 1) * c), a * ((a + 1) - (a - 1) * c - r)]
+    d = [(a + 1) + (a - 1) * c + r, -2 * ((a - 1) + (a + 1) * c), (a + 1) + (a - 1) * c - r]
     return np.array([[*b, *d]]) / d[0]
+
+
+def _power(x: np.ndarray, sec: float) -> np.ndarray:
+    """Công suất sau lọc K, trung bình trượt `sec` giây, cách nhau 0,1 giây."""
+    n, h = int(sec * SR), int(0.1 * SR)
+    c = np.concatenate([[0], np.cumsum((signal.sosfilt(_K, x, axis=0) ** 2).sum(1))])
+    return (c[n::h] - c[:-n:h][: len(c[n::h])]) / n
 
 
 def lufs(x: np.ndarray) -> float:
     """Độ to tích hợp theo BS.1770 (lọc K, khối 400 ms, hai ngưỡng)."""
-    k = np.array([[1.53512485958697, -2.69169618940638, 1.19839281085285, 1.0, -1.69065929318241, 0.73248077421585], [1.0, -2.0, 1.0, 1.0, -1.99004745483398, 0.99007225036621]])
-    p = (signal.sosfilt(k, x, axis=0) ** 2).sum(1)
-    n, h = int(0.4 * SR), int(0.1 * SR)
-    c = np.concatenate([[0], np.cumsum(p)])
-    z = (c[n::h] - c[:-n:h][: len(c[n::h])]) / n
-    db = -0.691 + 10 * np.log10(np.maximum(z, 1e-12))
-    z = z[db > -70]
-    z = z[-0.691 + 10 * np.log10(z) > -0.691 + 10 * np.log10(z.mean()) - 10]
-    return float(-0.691 + 10 * np.log10(z.mean()))
+    z = _power(x, 0.4)
+    db = lambda p: -0.691 + 10 * np.log10(np.maximum(p, 1e-12))
+    z = z[db(z) > -70]
+    return float(db(z[db(z) > db(z.mean()) - 10].mean()))
 
 
-def build_score(ep_dir: Path, parts: list[tuple], total: float) -> int:
-    """parts: (bản nhạc, vạch nhịp số mấy, rơi vào giây nào của lời đọc, từ giây, đến giây, vào dần, ra dần, độ to LUFS)."""
-    src = {}
-    for name in {p[0][0] for p in parts}:
-        x, sr = sf.read(PROJECT / "assets/audio/library/bgm" / name, dtype="float64", always_2d=True)
-        x = signal.resample_poly(x, SR, sr, axis=0) if sr != SR else x
-        x = x[:, :2] if x.shape[1] > 1 else np.repeat(x, 2, axis=1)
-        # bớt trống trầm (loa điện thoại không phát được mà vẫn ăn hết độ to), chừa chỗ cho giọng đọc quanh 1–3 kHz
-        sos = np.vstack([signal.butter(2, 40, "high", fs=SR, output="sos"), _biquad("shelf", 125, LOW_SHELF[name], 0.7), _biquad("peak", 1900, -3.5, 0.7)])
-        src[name] = signal.sosfilt(sos, x, axis=0)
-    out = np.zeros((int(total * SR), 2))
-    for (name, bar), line, anchor, a, b, fi, fo, level in parts:
-        i, n = round((line * bar + a - anchor) * SR), round((b - a) * SR)
-        if i < 0:
-            raise SystemExit(f"{name}: vạch {line} ghim tại {anchor:.2f} s thì thiếu nhạc ở đầu đoạn ({i / SR:.2f} s)")
-        seg = src[name][i : i + n]
-        seg = np.pad(seg, ((0, n - len(seg)), (0, 0)))
-        gain, u = level - lufs(seg), np.arange(n) / SR
-        env = np.sin(np.pi / 2 * np.clip(u / fi, 0, 1)) * np.sin(np.pi / 2 * np.clip((b - a - u) / fo, 0, 1))  # chéo đều công suất
-        j = round(a * SR)
-        out[j : j + n] += (seg * env[:, None] * 10 ** (gain / 20))[: len(out) - j]
-        print(f"  {a:6.2f}–{b:6.2f} s  {name[4:-4]:13s} ô nhịp {i / SR / bar + 1:5.1f} -> {(i + n) / SR / bar + 1:5.1f}  {level:.1f} LUFS ({gain:+.1f} dB)")
-    (ep_dir / "sfx").mkdir(exist_ok=True)
-    sf.write(ep_dir / "sfx/score.wav", out, SR, subtype="PCM_24")
+def _ride(x: np.ndarray, level: float, most: float = 6.0) -> np.ndarray:
+    """Tay ga chậm: chỗ nào của bản nhạc to hoặc nhỏ hơn mức chung trong dải tiếng nói (cửa sổ 2 giây) thì kéo về, tối đa `most` dB, để giọng lúc nào cũng hơn nhạc chừng ấy. Rồi cân cả đoạn về `level` LUFS."""
+    band = signal.butter(3, [250, 5000], "band", fs=SR, output="sos")
+    st = 10 * np.log10(np.maximum(_power(signal.sosfilt(band, np.pad(x, ((SR, SR), (0, 0)), "reflect"), axis=0), 2.0), 1e-9))
+    st = np.convolve(np.pad(st, 10, "edge"), np.hanning(23)[1:-1] / np.hanning(23).sum(), "valid")
+    gain = np.interp(np.arange(len(x)), np.arange(len(st)) * int(0.1 * SR), np.clip(np.median(st) - st, -most, most))
+    x = x * 10 ** (gain / 20)[:, None]
+    return x * 10 ** ((level - lufs(x)) / 20)
+
+
+def _soften(x: np.ndarray, peak: float) -> np.ndarray:
+    """Cú gảy, cú gõ nào bật quá `peak` dBFS thì nén 4:1 (nhìn trước 5 ms), để nhạc không chọc vào lời đọc."""
+    n = int(0.01 * SR)
+    over = 20 * np.log10(np.maximum(ndimage.maximum_filter1d(np.abs(x).max(1), 2 * n), 1e-6)) - peak
+    return x * 10 ** (-0.75 * ndimage.uniform_filter1d(np.maximum(0, over), n) / 20)[:, None]
+
+
+def build_score(sfx: Path, ep: str, parts: list[dict], total: float, level: float) -> int:
+    """Ghép các đoạn nhạc thành sfx/score.wav và ghi sfx/score.json (bản nào, đoạn nào, giây nào) để ghi công và để kiểm.
+
+    Mỗi đoạn (series_music.py tính sẵn): track, src (giây trong bản gốc lúc đoạn bắt đầu), a và b (giây trong video),
+    fi và fo (vào dần, ra dần), last (đoạn cuối: tắt theo đường cong êm tới im hẳn). level = LUFS của cả bản ghép.
+    """
+    out, rows = np.zeros((round(total * SR), 2)), []
+    for p in parts:
+        tr, i, n = p["track"], round(p["a"] * SR), round(p["b"] * SR) - round(p["a"] * SR)
+        path = f"assets/audio/library/bgm/{tr.id}.wav"
+        x, sr = sf.read(PROJECT / path, dtype="float64", always_2d=True)
+        if sr != SR:
+            raise SystemExit(f"{path}: {sr} Hz, cần {SR} Hz")
+        src = round(p["src"] * SR)
+        if src < 0 or src + n > len(x):
+            raise SystemExit(f"{tr.id}: cần đoạn {src / SR:.2f}–{(src + n) / SR:.2f} s nhưng bản nhạc chỉ dài {len(x) / SR:.2f} s")
+        eq = np.vstack([signal.butter(2, 45, "high", fs=SR, output="sos"), _lowshelf(150, tr.low), _lowshelf(700, tr.dull)])
+        seg = _soften(_ride(signal.sosfilt(eq, x, axis=0)[src : src + n], level), level + 11)
+        u = np.arange(n) / SR
+        rise, fall = (np.sin(np.pi / 2 * np.clip(v, 0, 1)) for v in (u / p["fi"], (n / SR - u) / p["fo"]))  # chéo đều công suất
+        out[i : i + n] += seg * (rise * (fall**3 if p["last"] else fall))[:, None]  # ở cuối, giọng dứt thì nhạc được nhả lên, nên phải hạ dốc hơn
+        # speed: nhạc luôn phát đúng tốc độ gốc; script kiểm thành phẩm cần khóa này để dò đoạn nhạc trong bản trộn
+        rows.append({"id": tr.id, "path": path, "from_s": p["a"], "to_s": p["b"], "src_from_s": p["src"], "src_to_s": p["src"] + n / SR, "speed": 1.0, "fade_in_s": p["fi"], "fade_out_s": p["fo"], "lufs": lufs(seg)})
+        print(f"  {p['a']:6.2f}–{p['b']:6.2f} s  {tr.id:28s} giây {p['src']:6.2f}–{p['src'] + n / SR:6.2f} của bản gốc, {240 / tr.bar:.0f} BPM")
+    sfx.mkdir(parents=True, exist_ok=True)
+    sf.write(sfx / "score.wav", out, SR, subtype="PCM_24")
+    card = {"_doc": "Nhạc nền của tập. SINH TỰ ĐỘNG bởi tools/build_score.py; id khớp assets/audio/sources_audio.json.", "episode": ep, "duration_s": total, "lufs": lufs(out), "parts": rows}
+    card = json.loads(json.dumps(card), parse_float=lambda v: round(float(v), 3))
+    (sfx / "score.json").write_text(json.dumps(card, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"score.wav {total:.2f} s, đỉnh {20 * np.log10(np.abs(out).max()):.1f} dBFS, {lufs(out):.1f} LUFS")
     return 0
 
 
 # ================================================================ bảng tiếng động
 GUARD_DB, GUARD_MAX, CELL = 3.0, {"hero": 4.5, "ui": 6.0}, 0.01  # giọng hơn tổng hiệu ứng chừng này; mỗi tiếng hạ tối đa ngần kia
+# giọng đẩy nhạc và quang cảnh xuống chừng 10 dB, chỗ nghỉ nhích lên 2–3 dB. Ngưỡng thấp, tỉ lệ nhỏ: chữ đọc nhỏ ở cuối câu vẫn đẩy gần bằng chữ đọc to, nền không "bơm"
+DUCKING = {"threshold": 0.003, "ratio": 1.5, "attack_ms": 150, "release_ms": 600}
 
 
 class CueBoard:
@@ -204,6 +229,7 @@ class CueBoard:
 
     Đếm: cùng một chất tiếng, không cao dần; các số cách nhau dưới 0,2 giây thì gộp lại. Không chuông, bíp, tích tắc.
     Tiếng đóng dấu chỉ dành cho vài câu chốt của tập.
+    Nhạc nền nhẹ nên không cắt nhạc trước cú đập nữa (nghe như mất tiếng): bgm_drop_before_ms, bgm_drop_db trong script của tập được bỏ qua.
     """
 
     def __init__(self, marks: Marks):
@@ -212,6 +238,7 @@ class CueBoard:
         self.ui_cues: list[dict] = []
         self.amb: list[dict] = []
         self.voice = f"episodes/{self.ep}/out/{self.ep}_vo.wav"
+        self.tail = round(self.vo["durationSec"] - max(w["e"] for w in self.vo["words"]), 3)  # từ hết chữ cuối tới hết video
 
     def say(self, scene: str, phrase: str) -> float:
         """Giây mà một cụm chữ trên màn hình bắt đầu được đọc."""
@@ -228,6 +255,7 @@ class CueBoard:
 
     def _cue(self, bus: list, cid: str, t: float, name: str, gain: float, x: float, how: str, **kw) -> None:
         at = t - (0 if how == "start" else _lead(self.asset(name), how))
+        kw = {k: v for k, v in kw.items() if not k.startswith("bgm_drop")}
         bus.append({"id": cid, "time_s": round(max(0.0, at), 3), "asset": self.asset(name), "x": round(x), "gain_db": gain, **kw})
 
     def hero(self, cid, t, name, gain, x=540, how="hit", **kw):
@@ -248,8 +276,8 @@ class CueBoard:
             self.ui(f"{cid}_{i + 1}", t, f"{kind}_{i % 3 + 1}", gain + (last if i == len(times) - 1 else 0), x)
 
     def bed(self, cid, a, b, name, gain, fi=0.4, fo=0.5) -> dict:
-        """a, b tính theo lời đọc; None = đầu video / hết video."""
-        row = {"id": cid, "anchor": "abs", "start_s": 0.0 if a is None else round(a, 3), "end_s": "auto" if b is None else round(b, 3), "asset": self.asset(name), "gain_db": gain, "fade_in_s": fi, "fade_out_s": fo}
+        """a, b tính theo lời đọc; None = đầu video / hết video (hết chữ cuối là nhỏ dần cùng nhạc)."""
+        row = {"id": cid, "anchor": "abs", "start_s": 0.0 if a is None else round(a, 3), "end_s": "auto" if b is None else round(b, 3), "asset": self.asset(name), "gain_db": gain, "fade_in_s": fi, "fade_out_s": max(fo, self.tail) if b is None else fo}
         self.amb.append(row)
         return row
 
@@ -290,14 +318,18 @@ class CueBoard:
     def write(self, doc: str) -> int:
         """Hạ các tiếng đè lời đọc, kiểm tra file và id, rồi ghi (hoặc --check) audio_cue_sheet.json."""
         out = self.dir / "audio_cue_sheet.json"
-        bgm = self.bed("bgm_score", None, None, "own/score", 0.0, 0.02, 0.6)  # đã cân độ to và ghim nhịp trong build_score.py
-        self.amb.remove(bgm)
+        # build_score đã cân độ to, đã vào và ra dần nên ở đây không vuốt thêm
+        bgm = {"id": "bgm_score", "anchor": "abs", "start_s": 0.0, "end_s": "auto", "asset": self.asset("own/score"), "gain_db": 0.0, "fade_in_s": 0.0, "fade_out_s": 0.0}
         rows = self.hero_cues + self.ui_cues
         missing = sorted({c["asset"] for c in [*rows, *self.amb, bgm] if not (PROJECT / c["asset"]).is_file()})
         ids = [c["id"] for c in [*rows, *self.amb, bgm]]
         dup = sorted({i for i in ids if ids.count(i) > 1})
         if missing or dup:
             print("Thiếu file:", missing, "| Trùng id:", dup)
+            return 1
+        card = self.dir / "sfx/score.json"
+        if not card.is_file() or abs(json.loads(card.read_text(encoding="utf-8"))["duration_s"] - self.vo["durationSec"] - CONFIG["outro_sec"]) > 0.05:
+            print("Nhạc nền chưa dựng hoặc dựng theo lời đọc cũ: chạy tools/build_score.py trước")
             return 1
         if (PROJECT / self.voice).is_file():
             trims = self._guard()
@@ -310,7 +342,7 @@ class CueBoard:
                 c["extensions"] = {"voiceGuardDb": trims[c["id"]]}
         order = lambda c: c["time_s"]
         sheet = {
-            "_doc": doc, "episode_id": self.ep, "bus1_vo": {"asset": self.voice, "start_s": 0.0, "gain_db": 0.0},
+            "_doc": doc, "episode_id": self.ep, "ducking": DUCKING, "bus1_vo": {"asset": self.voice, "start_s": 0.0, "gain_db": 0.0},
             "bus2_hero_sfx": sorted(self.hero_cues, key=order), "bus3_ui_sfx": sorted(self.ui_cues, key=order), "bus4_ambience": self.amb, "bus5_bgm": [bgm],
         }
         text = json.dumps(sheet, ensure_ascii=False, indent=1) + "\n"

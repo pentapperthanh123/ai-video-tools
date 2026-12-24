@@ -95,12 +95,22 @@ class AudioCueModel(BaseModel):
     extensions: dict[str, Any] | None = Field(default=None, description="Extension seam: provider/pack data, ignored by the mixer")
 
 
+class DuckingSpec(BaseModel):
+    """Sidechain that lowers music and ambience under the voice (bus 4 + 5). Missing keys keep the mixer defaults."""
+
+    threshold: float | None = Field(default=None, gt=0.0, le=1.0)
+    ratio: float | None = Field(default=None, ge=1.0, le=20.0)
+    attack_ms: float | None = Field(default=None, gt=0.0)
+    release_ms: float | None = Field(default=None, gt=0.0)
+
+
 class AudioCueSheetModel(BaseModel):
     schemaVersion: str | None = None
     episode: str
     title: str
     total_duration_s: Union[float, Literal["auto"]]
     intro_outro: Literal["series", "none"] = "series"
+    ducking: DuckingSpec | None = None
     bus1_vo: dict
     bus2_hero_sfx: list[AudioCueModel] = Field(default_factory=list)
     bus3_ui_sfx: list[AudioCueModel] = Field(default_factory=list)
@@ -177,6 +187,7 @@ class ProjectConfig(BaseModel):
     font_subsets: list[str] = Field(default_factory=lambda: ["vietnamese", "latin"])
     intro_sec: float = Field(ge=0.0, default=0.0)
     outro_sec: float = Field(ge=0.0, default=0.0)
+    end_fade_sec: float = Field(ge=0.0, default=0.0, description="Picture fade-out at the end of every video; 0 = none")
     episode_ids: list[str]
     # episode data folder name -> composition/public short name (e.g. long slug -> "bonus")
     episode_aliases: dict[str, str] = Field(default_factory=dict)

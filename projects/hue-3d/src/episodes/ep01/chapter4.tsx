@@ -245,7 +245,7 @@ const Sack: React.FC<{ size: number }> = ({ size }) => (
   </svg>
 );
 const Morph: React.FC = () => {
-  const t = useT(), a = B.c4_xi_mang - 0.04, b = CH.c4.end + 0.03;
+  const t = useT(), a = B.c4_xi_mang - 0.04, b = CH.c4.end + 1; // last picture of the episode: it stays until the video fades out
   if (t < a || t >= b) return null;
   const go = sayAt("ep01-c4-van", "đọc chệch"), big = B.c4_xi_moong - 0.03, k = ramp(t, go - 0.02, big - go + 0.02);
   const rhyme = (x: number, at: number, head: string, tail: string, r: number) => (
@@ -275,7 +275,7 @@ const Morph: React.FC = () => {
 
 export const Chapter4: React.FC = () => {
   const t = useT();
-  if (t < CH.c4.start - 0.1 || t >= CH.c4.end + 0.1) return null;
+  if (t < CH.c4.start - 0.1) return null;
   return (
     <>
       <Storm />

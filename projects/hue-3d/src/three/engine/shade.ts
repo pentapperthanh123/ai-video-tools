@@ -11,6 +11,9 @@ export const TONE = {
   uBounce: { value: new THREE.Vector3() }, // warm bounce on shaded faces turned to the camera (golden only; day = 0)
   uSat: { value: 1 }, // world albedo saturation around its luminance (characters are not twoTone, so unaffected)
 };
+/** the same two tones for Mèo Mệ, the people and the kite: against the sun or after dark their shaded side stays light and
+ *  warm enough to read a face (world.ts sets them from LOOK[light].figure) */
+export const FIGURE = { uLitCol: { value: new THREE.Vector3() }, uShadeCol: { value: new THREE.Vector3() }, uShadeLift: { value: new THREE.Vector3() } };
 /** character-card uniforms (lighting.md 9.2 cardShade); world.ts keeps them in sync with LIGHTS for cardshade.ts */
 export const CHAR = {
   uCharTint: { value: new THREE.Vector3(1, 0.94, 0.92) }, uCharShade: { value: 0.86 }, uGrad: { value: 0.07 },
@@ -44,10 +47,11 @@ const TWO_TONE = /* glsl */ `
 `;
 const DECL = "#include <common>\nuniform vec3 uLitCol; uniform vec3 uShadeCol; uniform vec3 uShadeLift; uniform float uLambert; uniform float uSideK; uniform float uTerm; uniform vec3 uBounce; uniform float uSat;";
 
-/** Lambert (or Phong: its specular term is kept, masked by the shadow) -> two-tone. Call once per material. */
-export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMaterial>(m: T, liftK = 1): T {
+/** Lambert (or Phong: its specular term is kept, masked by the shadow) -> two-tone. Call once per material.
+ *  `figure`: the material belongs to a character and takes the tones of FIGURE */
+export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMaterial>(m: T, liftK = 1, figure = false): T {
   m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, TONE);
+    Object.assign(sh.uniforms, TONE, figure ? FIGURE : {});
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", DECL + `\n#define LIFT_K ${liftK.toFixed(3)}`)
       .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)

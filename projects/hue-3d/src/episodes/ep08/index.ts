@@ -1,18 +1,23 @@
-// STUB — replace with the real 3D episode (pattern: episodes/ep01/index.ts). Same VO / timing / beats as hue-history ep08.
-import { TIMING } from "./timing";
-import { SETS } from "../../three/sets";
-import { orbit, ShotSpec } from "../../three/spec";
+import type React from "react";
+import type { EpisodeDef } from "@core/engine/types";
 import { makeEpisode3D } from "../make";
+import { Ep08Body, SETS } from "./Body";
+import { Ep08Cover } from "./Cover";
+import { COVER_SHOT, SHOTS } from "./shots";
+import { TIMING } from "./timing";
 
-const shots: ShotSpec[] = [
-  { id: "stub", a: 0, b: TIMING.durationSec + 1, set: "nguyenHoang", light: "day", cam: [orbit(0, [0, 8, 0], 220, 20, 10, 40)] },
-];
-
-export const EP08_3D = makeEpisode3D({
+const base = makeEpisode3D({
   ep: "ep08",
   name: "EP08-Nguyen-Hoang-Thuan-An",
-  title: "“Hạc chầu Thiên Mụ” & cầu vượt cửa biển Thuận An (~2,36 km)", // STUB body; title = released 2D title
+  title: "“Hạc chầu Thiên Mụ” & cầu vượt cửa biển Thuận An (~2,36 km)",
   timing: TIMING,
-  body: { sets: SETS, shots, overlays: [] },
-  cover: { sets: SETS, shots, overlays: [] },
+  body: { sets: SETS, shots: SHOTS, overlays: [] },
+  cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },
 });
+
+const OWN: Readonly<Record<string, React.FC>> = { "ep08-3d-body": Ep08Body, "ep08-3d-cover": Ep08Cover };
+export const EP08_3D: EpisodeDef = {
+  ...base,
+  srtPath: "",
+  stills: base.stills.map((s) => ({ ...s, component: OWN[s.id] ?? s.component })),
+};

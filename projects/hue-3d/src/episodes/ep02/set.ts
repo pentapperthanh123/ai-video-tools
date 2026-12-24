@@ -1,17 +1,15 @@
 // EP02 only. Wraps the shared Trường Tiền set (read-only import) and adds what this episode needs:
 //   - the two name boards of the real bridge ends: a concrete board on the right ("Trường Tiền") and a small steel plate
 //     screwed on the riveted end column of the left truss ("Tràng Tiền"). Blank here: the HTML layer maps the text on them;
-//   - spans that are lifted into place one by one, a new coat of paint that runs from span to span, a painters' scaffold,
-//     and a bright strip on the outside walkways (teaser of the next episode).
+//   - spans that are lifted into place one by one, a new coat of paint that runs from span to span, a painters' scaffold.
 // Drawn after photographs of the bridge ends, simplified; nothing is copied. Posed from the shot params at body time t.
 import * as THREE from "three";
 import { stoneHD } from "../../three/engine/paint";
 import { twoTone } from "../../three/engine/shade";
-import { NOINK } from "../../three/engine/ink";
 import { Batch, beam, box, boxC, flat, glow, lam, metal, metalOwn, rod } from "../../three/kit";
 import { archY, PAINT, TRUONG_TIEN, TT, ttX } from "../../three/sets/truongTien";
 import type { SetCtx, SetDef, SetInstance } from "../../three/sets/types";
-import { clamp01, lerp, SetParams, V3 } from "../../three/spec";
+import { clamp01, SetParams, V3 } from "../../three/spec";
 
 export const SET_ID = "ep02Bridge";
 
@@ -25,8 +23,6 @@ export type BridgeParams = {
   /** span 1..6 -> 0..1 share of the new silver coat over the old grey one */
   readonly coat?: readonly number[];
   readonly scaffold?: boolean;
-  /** 0..1 bright strip running along the outside walkways */
-  readonly walkHl?: number;
 };
 
 type Quad = readonly [V3, V3, V3, V3];
@@ -43,8 +39,10 @@ export const FACE = {
 };
 export const SCAFFOLD = { x0: -97, x1: -87.5, y: TT.DECK + 3.4, z: 5.0 } as const;
 
+/** groups of one span in the shared set, in build order: 4 trusses, 2 sets of struts, outside and inside walkways */
+const SPAN_GROUPS = 8;
+
 const paint = (hex: string) => twoTone(new THREE.MeshLambertMaterial({ color: hex }));
-const isMesh = (o: THREE.Object3D): o is THREE.Mesh => (o as THREE.Mesh).isMesh === true;
 const isGroup = (o: THREE.Object3D): o is THREE.Group => (o as THREE.Group).isGroup === true;
 const easeOut = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
 
@@ -52,28 +50,10 @@ export const EP02_BRIDGE: SetDef = {
   id: SET_ID,
   build: (ctx: SetCtx): SetInstance => {
     const base = TRUONG_TIEN.build(ctx), G = base.group;
-    // ---- shared parts (fail loudly if the shared set changes) ----
-    const spans = G.children.filter((o): o is THREE.Group => isGroup(o) && o.children.filter(isGroup).length === 4);
+    // ---- shared parts (fail loudly if the shared set changes): a span group carries its trusses, deck and walkways ----
+    const spans = G.children.filter((o): o is THREE.Group => isGroup(o) && o.children.filter(isGroup).length === SPAN_GROUPS);
     if (spans.length !== TT.N) throw new Error(`ep02 set: expected ${TT.N} span groups in the shared bridge, found ${spans.length}`);
-    const roadway = flat("#5b5d63"), girder = metal("#8b939b", "girder");
-    const fixed = G.children.filter((o): o is THREE.Mesh => isMesh(o) && (o.material === roadway || o.material === girder));
-    if (fixed.length !== 2) throw new Error(`ep02 set: expected the shared roadway and girder meshes, found ${fixed.length}`);
-    const trussMats = spans.map((g) => g.children.filter(isGroup).map((x) => (x.children[0] as THREE.Mesh).material as THREE.MeshPhongMaterial));
-
-    // ---- a deck cut into spans, shown while the bridge is put together ----
-    const ramps = new Batch(), rampG = new THREE.Group();
-    for (const s of [-1, 1]) {
-      const g = new THREE.BoxGeometry(34, 0.6, 7.6);
-      g.rotateZ(-s * Math.atan2(TT.DECK - TT.BANK, 34)); g.translate(s * (TT.BANK_X + 17), (TT.DECK + TT.BANK) / 2, 0);
-      ramps.add(g, roadway);
-    }
-    ramps.build(rampG); G.add(rampG);
-    const slabs = spans.map((sg, i) => {
-      const g = new THREE.Group(), b = new Batch(), x0 = ttX(i) + 0.15, x1 = ttX(i + 1) - 0.15;
-      b.add(box(x0, TT.DECK - 0.16, -TT.TZ - 0.6, x1, TT.DECK + 0.28, TT.TZ + 0.6), roadway);
-      b.add(box(x0, TT.DECK - 0.9, -TT.TZ - 1.1, x1, TT.DECK - 0.2, TT.TZ + 1.1), girder);
-      b.build(g); sg.add(g); return g;
-    });
+    const trussMats = spans.map((g) => g.children.filter(isGroup).slice(0, 4).map((x) => (x.children[0] as THREE.Mesh).material as THREE.MeshPhongMaterial));
 
     // ---- bridge ends: a wing of the abutment under the concrete board, riveted end columns, the two boards ----
     const stone = lam("pierStone", () => ({ map: stoneHD("pierHD", ["#cfc6b4", "#c4baa6", "#d8cfbd", "#bdb29d"], "#9c9282") }));
@@ -121,13 +101,6 @@ export const EP02_BRIDGE: SetDef = {
     sb.build(scaf); lampB.build(scaf, { cast: false, receive: false });
     scaf.visible = false; G.add(scaf);
 
-    // ---- bright strip on the outside walkways ----
-    const strip = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffc93a").multiplyScalar(1.7), transparent: true, opacity: 0.95 });
-    const strips = [-1, 1].map((s) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(1, 0.06, 1.7).translate(0.5, 0, 0), strip);
-      m.position.set(TT.X0, TT.DECK + 0.36, s * 4.8); m.layers.set(NOINK); m.visible = false; G.add(m); return m;
-    });
-
     const old = new THREE.Color(PAINT.grey), fresh = new THREE.Color("#d5dde4"), tmp = new THREE.Color();
     return {
       group: G,
@@ -136,10 +109,9 @@ export const EP02_BRIDGE: SetDef = {
         const q = p as BridgeParams;
         base.update?.(t, p, cam, light);
         const built = q.built ?? TT.N, cut = built < TT.N;
-        fixed[0].visible = fixed[1].visible = !cut; rampG.visible = cut;
         spans.forEach((g, i) => {
           const k = clamp01(built - (TT.N - 1 - i));
-          slabs[i].visible = cut; g.visible = k > 0;
+          g.visible = k > 0;
           if (cut && k < 1) g.position.y = (1 - easeOut(k)) * 16;
         });
         if (q.coat) trussMats.forEach((mats, i) => { tmp.copy(old).lerp(fresh, clamp01(q.coat?.[i] ?? 0)); const k = clamp01(q.coat?.[i] ?? 0), wet = light === "night" ? 1.35 * k + 0.7 * Math.sin(Math.PI * k) : 0; // fresh paint catches the work lamps
@@ -152,8 +124,6 @@ export const EP02_BRIDGE: SetDef = {
         for (const m of [frameM, panelM, concM, plateM]) { m.emissive.copy(m.color); m.emissiveIntensity = 0.55 * e; }
         colM.emissive.copy(colM.color); colM.emissiveIntensity = 0.3 * e;
         scaf.visible = q.scaffold === true;
-        const w = clamp01(q.walkHl ?? 0);
-        for (const m of strips) { m.visible = w > 0.01; m.scale.x = Math.max(0.01, lerp(0, -2 * TT.X0, w)); }
       },
     };
   },

@@ -26,7 +26,8 @@
     "latin-ext"
   ],
   "intro_sec": 0,
-  "outro_sec": 1.8,
+  "outro_sec": 0,
+  "end_fade_sec": 0.6,
   "episode_ids": [
     "ep01",
     "ep02",
@@ -88,6 +89,7 @@
     "ep01": {
       "show_subtitles": false,
       "audio_enabled": true,
+      "hashtags": ["huecuatui", "hue", "cautruongtien", "6vai12nhip", "lichsuhue", "disanhue"],
       "watermark": {
         "enabled": true,
         "kind": "image",
@@ -117,6 +119,7 @@
     "ep02": {
       "show_subtitles": false,
       "audio_enabled": true,
+      "hashtags": ["huecuatui", "hue", "cautruongtien", "cautrangtien", "lichsuhue", "disanhue"],
       "watermark": {
         "enabled": true,
         "kind": "image",
@@ -143,10 +146,22 @@
         "shadowColor": "#F6C445"
       }
     },
+    "ep03": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "cautruongtien", "kientruchue", "lichsuhue", "disanhue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
+    "ep04": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "cautruongtien", "songhuong", "lichsuhue", "disanhue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
+    "ep05": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "cauphuxuan", "caumoi", "songhuong", "lichsuhue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
+    "ep06": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "caubachho", "caudavien", "caukimlong", "lichsuhue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
+    "ep07": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "caudapthaolong", "thaolong", "songhuong", "khamphahue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
+    "ep08": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "caunguyenhoang", "cauthuanan", "hacchauthienmu", "khamphahue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
+    "ep09": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "chuathienmu", "chualinhmu", "lichsuhue", "disanhue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
+    "ep10": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "thapphuocduyen", "chuathienmu", "dinhhuongnguyen", "lichsuhue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
+    "ep11": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "chuathienmu", "daihongchung", "dba599", "disanhue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
+    "ep12": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "chuathienmu", "loinguyenchiatay", "108tiengchuong", "vanhoahue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
     "bonus_dau_thau_eiffel": {
-      "qa_profile": "long_vertical",
       "show_subtitles": false,
-      "note": "Tập phụ dựng 3D theo bản dài đang phát hành (~220 s, cùng VO/master với hue-history)."
+      "audio_enabled": true,
+      "hashtags": ["huecuatui", "hue", "cautruongtien", "eiffel", "lichsuhue", "disanhue"],
+      "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 },
+      "note": "Tập phụ 3D cut 55-65 s theo data/facts_lock.json#bonus_lock."
     }
   }
 }

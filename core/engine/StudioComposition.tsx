@@ -53,6 +53,15 @@ const KeyframeScene: React.FC<{ readonly from: number; readonly dur: number; rea
   );
 };
 
+/** Lies over everything (watermark included) at the end of the video. It stops short of a solid colour, so the last frame is still a picture. */
+const EndFade: React.FC<{ readonly sec: number; readonly color: string }> = ({ sec, color }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const n = Math.max(1, Math.round(sec * fps));
+  const k = (frame + 1 - (durationInFrames - n)) / n;
+  return k <= 0 ? null : <AbsoluteFill style={{ backgroundColor: color, opacity: 0.9 * k * k * (3 - 2 * k) }} />;
+};
+
 /** Builds the episode video component for one project: Intro → Body (scenes + captions) → Outro, master audio from frame 0. */
 export const makeStudioComposition = (project: StudioProject): React.FC<StudioCompositionProps> => {
   const Comp: React.FC<StudioCompositionProps> = ({ ep, voiceoverSrc, srtPath, showSubtitles, subtitle, watermark }) => {
@@ -97,6 +106,7 @@ export const makeStudioComposition = (project: StudioProject): React.FC<StudioCo
           </Sequence>
         ) : null}
         {watermark ? <WatermarkLayer watermark={watermark} fontFamily={project.caption?.fontFamily ?? project.theme.typography.bodyFont} /> : null}
+        {project.endFade ? <EndFade {...project.endFade} /> : null}
         {voiceoverSrc ? (
           getRemotionEnvironment().isStudio ? <Html5Audio src={staticFile(voiceoverSrc)} /> : <Audio src={staticFile(voiceoverSrc)} />
         ) : null}

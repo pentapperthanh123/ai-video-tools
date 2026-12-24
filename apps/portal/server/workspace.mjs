@@ -352,6 +352,7 @@ const inspectEpisode = (projectDir, cfg, epDirName, distVideos) => {
     hasSrt,
     qaProfile: override?.qa_profile ?? cfg.default_profile,
     overrideNote: override?.note ?? null,
+    hashtags: Array.isArray(override?.hashtags) ? override.hashtags.map((t) => String(t).trim().replace(/^#+/, "")).filter(Boolean) : [],
     videos,
     readinessPct: Math.round((readinessScore / 7) * 100),
   };

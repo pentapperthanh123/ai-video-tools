@@ -7,6 +7,7 @@ Cue times:
   - "assets": [a, b, c] instead of "asset" → round-robin per list (organic repeats).
 Series intro/outro cues come from <project>/assets/audio/intro_outro_cues.json (set "intro_outro": "none" to skip).
 Beds (bus 4/5) with "end_s": "auto" run to the end of the outro.
+Optional "ducking": {"threshold", "ratio", "attack_ms", "release_ms"} tunes the sidechain that lowers bus 4/5 under the voice.
 The resolved cue sheet is written to episodes/<ep>/out/<ep>_cues_resolved.json (used by audio_qa_check.py)
 and the master is copied to <project public>/audio/<short>-master.mp3. All asset paths are project-relative.
 Usage: python scripts/build_audio_mix.py [--project <slug>] --episode ep01
@@ -34,6 +35,8 @@ from core.paths import add_project_arg, load_project, profile as qa_profile  # n
 ROOT = STUDIO_ROOT
 PROJ = None
 SR = 48000
+DUCKING = {"threshold": 0.03, "ratio": 6, "attack_ms": 15, "release_ms": 550}
+SFX_TAIL_S = 0.25  # an effect still ringing when the video ends fades out instead of being cut
 
 
 def db_to_linear(db: float) -> float:
@@ -106,6 +109,11 @@ def place_clip(bus: np.ndarray, clip: np.ndarray, time_s: float) -> None:
     bus[start:end] += clip[: end - start]
 
 
+def fade_tail(bus: np.ndarray, sec: float) -> None:
+    n = min(len(bus), int(round(sec * SR)))
+    bus[len(bus) - n :] *= np.cos(np.linspace(0.0, np.pi / 2, n, dtype=np.float32))[:, None]
+
+
 def build_looped_bed(regions: list[dict], total_samples: int, cache: dict[Path, np.ndarray]) -> np.ndarray:
     """Render looped ambience or BGM regions with smooth fade in/out."""
     bus = np.zeros((total_samples, 2), dtype=np.float32)
@@ -169,10 +177,13 @@ def run_ffmpeg_duck_and_master(
     out_mp3: Path,
     target_lufs: float,
     target_tp: float,
+    ducking: dict | None = None,
 ) -> dict:
     """Run FFmpeg 5-bus sidechain ducking + 2-pass loudnorm mastering."""
     pre_master = stems_dir / "_pre_master.wav"
     af_norm = "aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo"
+    d = {**DUCKING, **{k: v for k, v in (ducking or {}).items() if v is not None}}
+    duck = f"sidechaincompress=threshold={d['threshold']}:ratio={d['ratio']}:attack={d['attack_ms']}:release={d['release_ms']}:makeup=1"
     filter_complex = (
         f"[0:a]{af_norm},highpass=f=80,"
         "acompressor=threshold=-20dB:ratio=2.5:attack=10:release=120:makeup=2dB,"
@@ -183,7 +194,7 @@ def run_ffmpeg_duck_and_master(
         f"[4:a]{af_norm}[bgm];"
         "[amb][bgm]amix=inputs=2:duration=first:normalize=0,"
         "equalizer=f=2200:t=q:w=1.2:g=-2.0[music_amb];"
-        "[music_amb][sc]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=550:makeup=1[ducked];"
+        f"[music_amb][sc]{duck}[ducked];"
         "[vox][ducked][hero][ui]amix=inputs=4:duration=first:normalize=0[out]"
     )
     subprocess.run(
@@ -221,7 +232,7 @@ def run_ffmpeg_duck_and_master(
         f"[2:a]{af_norm}[bgm];"
         "[amb][bgm]amix=inputs=2:duration=first:normalize=0,"
         "equalizer=f=2200:t=q:w=1.2:g=-2.0[music_amb];"
-        "[music_amb][sc]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=550:makeup=1[ducked]"
+        f"[music_amb][sc]{duck}[ducked]"
     )
     subprocess.run(
         [
@@ -439,6 +450,9 @@ def main() -> int:
         clip = apply_pan_and_gain(raw_clip, cue.get("x"), gain_db)
         place_clip(bus_ui, clip, float(cue["time_s"]))
 
+    fade_tail(bus_hero, SFX_TAIL_S)
+    fade_tail(bus_ui, SFX_TAIL_S)
+
     # Bus 4: Ambience
     bus_amb = build_looped_bed(cues.get("bus4_ambience", []), total_samples, cache)
 
@@ -460,7 +474,7 @@ def main() -> int:
     target_lufs = float(prof["audio"]["integrated_lufs_target"])
     out_wav = ep_dir / "out" / f"{args.episode}_master.wav"
     out_mp3 = ep_dir / "out" / f"{args.episode}_master.mp3"
-    stats = run_ffmpeg_duck_and_master(stems_dir, out_wav, out_mp3, target_lufs, target_tp)
+    stats = run_ffmpeg_duck_and_master(stems_dir, out_wav, out_mp3, target_lufs, target_tp, cues.get("ducking"))
 
     if args.preview_seconds > 0 and args.preview_out:
         prev_path = ROOT / args.preview_out

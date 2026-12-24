@@ -4,6 +4,7 @@ import {
   ExternalLink,
   Eye,
   Film,
+  Hash,
   Image as ImageIcon,
   LayoutGrid,
   List,
@@ -28,6 +29,7 @@ import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import { usePagedResource } from "../hooks/usePagedResource";
 import { useUrlSearchParam } from "../hooks/usePortalRouter";
 import { useProjectDetail } from "../hooks/useProjectDetail";
+import { copyTextToClipboard, formatHashtags } from "../utils/hashtags";
 import type { CatalogData, EpisodeInfo, MediaFile, ProjectStatus, SubtitlePresetConfig } from "../types/studio";
 
 type ProjectDetailPageProps = {
@@ -415,6 +417,23 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                         </button>
                         <button type="button" className="btn btn-sm" onClick={() => openOutputPreview(ep)}>
                           <Eye size={12} />
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          title={ep.hashtags && ep.hashtags.length > 0 ? `Copy hashtag: ${formatHashtags(ep.hashtags)}` : "Chưa có hashtag — bấm để cấu hình"}
+                          onClick={async () => {
+                            const txt = formatHashtags(ep.hashtags);
+                            if (!txt) {
+                              onToast("Tập này chưa có hashtag — mở Tuỳ chỉnh để thêm.");
+                              onOpenEpisode(ep.id);
+                              return;
+                            }
+                            const ok = await copyTextToClipboard(txt);
+                            onToast(ok ? `Đã copy hashtag ${ep.short.toUpperCase()}: ${txt}` : "Không thể copy clipboard");
+                          }}
+                        >
+                          <Hash size={12} />
                         </button>
                       </div>
                       <div className="row" style={{ gap: 4 }}>

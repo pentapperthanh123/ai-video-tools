@@ -8,14 +8,16 @@ import type { V3 } from "./spec";
 export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
 const MATS = new Map<string, THREE.Material>();
-/** cached two-tone Lambert material */
-export const lam = (key: string, make: () => THREE.MeshLambertMaterialParameters, liftK = 1): THREE.MeshLambertMaterial => {
+/** cached two-tone Lambert material (`figure`: of a character, see shade.ts) */
+export const lam = (key: string, make: () => THREE.MeshLambertMaterialParameters, liftK = 1, figure = false): THREE.MeshLambertMaterial => {
   let m = MATS.get(key) as THREE.MeshLambertMaterial | undefined;
-  if (!m) { m = twoTone(new THREE.MeshLambertMaterial(make()), liftK); MATS.set(key, m); }
+  if (!m) { m = twoTone(new THREE.MeshLambertMaterial(make()), liftK, figure); MATS.set(key, m); }
   return m;
 };
 /** flat colour two-tone material */
 export const flat = (hex: string, liftK = 1) => lam(`flat:${hex}:${liftK}`, () => ({ color: hex }), liftK);
+/** the same for people and what they carry */
+export const figure = (hex: string, liftK = 1) => lam(`figure:${hex}:${liftK}`, () => ({ color: hex }), liftK, true);
 /** painted metal: coloured dark with one soft highlight (never pure black) */
 export const metal = (hex: string, key = hex) => {
   let m = MATS.get("metal:" + key) as THREE.MeshPhongMaterial | undefined;

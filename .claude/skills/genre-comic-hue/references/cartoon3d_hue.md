@@ -11,12 +11,12 @@ Skill ngoài `cartoon-3d-short` (nguồn `mromidev/claude-animated-shorts`, MIT,
 
 | Skill gốc nói | Dự án Huế dùng |
 | :--- | :--- |
-| English only, giọng đều | Tiếng Việt, giọng Huế **Level 2** (`hue-voice-localizer` + `humanizer-vi`). Lời đọc lấy từ `vo.json` của tập |
-| No captions or labels | Có phụ đề theo dự án (`core/captions/CaptionTrack`, style trong `projects/<slug>/src/index.tsx`). Chữ trên hình render ở lớp HTML/SVG, không nướng vào texture 3D |
+| English only, giọng đều | Tiếng Việt, từ toàn dân (chủ kênh chốt 12/2026: không đọc “chi, ni, rứa, mô”), biên tập bằng `humanizer-vi`. Lời đọc lấy từ `vo.json` của tập |
+| No captions or labels | Không gắn phụ đề đáy, nhưng có chữ và thẻ lớn trên hình. Chữ render ở lớp HTML/SVG, không nướng vào texture 3D. File SRT vẫn sinh kèm từ cùng mốc chữ |
 | Jokes are researched real facts | Chỉ dùng dữ kiện trong `data/facts_lock.json` hoặc tài liệu nguồn của người dùng. Thiếu thì ghi `[CẦN XÁC MINH]`. Giữ nguyên từ chỉ độ chắc chắn và cách ghi nguồn ("theo lời kể…") |
 | Mix music +3 dB / SFX −6 dB, −14 LUFS | Pipeline `video-audio-5layer`: `studio.py mix` / `qa-audio`, đích theo profile (`tiktok_9x16` −16 ± 1 LUFS, TP −1,5) |
 | Final 2K 1440×2560 `--scale 1.3333` | Mặc định 1080×1920, 30 fps theo profile. 2K chỉ khi người dùng yêu cầu |
-| Không intro/outro | Giữ intro 1,5 s và outro 3,0 s của project (`project.config.json`) |
+| Không intro/outro | Giống skill gốc: không intro, không outro, không mời xem tập khác. Sau chữ cuối có 1,2 s cho tiếng tắt dần (`tail_sec`), hình tối dần trong 0,6 s cuối (`end_fade_sec`) |
 | `npx remotion render` + mux tay | `python scripts/studio.py render` rồi `qa-video`. QA khung bằng `short_qa.py` của skill chỉ là bổ sung |
 | Opus max verifier mỗi vòng | Tùy chọn. Bắt buộc là gate của `video-core-qa` (layout, video, audio, chữ tiếng Việt) |
 
@@ -30,14 +30,14 @@ Bản 3D của series nằm ở `projects/hue-3d/`. Bản 2D `hue-history` đã 
 | Hợp đồng dữ liệu thuần (camera, shot, chiếu điểm) | `src/three/spec.ts` |
 | Thế giới (trời, nắng, bóng, sương, đồi) | `src/three/world.ts` |
 | Mặt sông (phản chiếu thật + sóng, màu theo ánh sáng trong `LOOK.*.water`; set chỉ gọi `ctx.water(geo)`, không vẽ vệt phản chiếu giả) | `src/three/engine/water.ts` |
-| Nhân vật thẻ phẳng (Mèo Mệ PNG, người Huế áo dài) | `src/three/cast.ts` |
+| Nhân vật 3D: Mèo Mệ (`assets/public/models/meo_me.glb`), người Huế, thợ, lính; diều Huế để Mèo Mệ cưỡi trên sông | `src/three/mascot3d.ts`, `folk3d.ts`, `kite.ts`; `cast.ts` đọc khai báo `cast` của shot |
 | Bối cảnh, mỗi địa danh một module, nạp lười | `src/three/sets/*.ts` + `sets/index.ts` |
 | Canvas + hậu kỳ + lớp chữ | `src/three/Stage3D.tsx`, `src/overlay/Overlays.tsx` |
 | Tập | `src/episodes/<ep>/index.ts` → `makeEpisode3D` (một still thân tập dài bằng VO, nhiều shot cắt bên trong) |
 
 - Composition `H3D-…`, still `<ep>-3d-cover` / `<ep>-3d-body`. Render bằng `python scripts/studio.py render --project hue-3d --ep <ep>`. Xem nhanh từng khung: `video/scripts/golden-frames.mjs --composition H3D-… --frames …` rồi chạy `projects/hue-3d/scripts/contact_sheet.py`.
 - Lõi studio: mọi composition và still mang `defaultProps.project`. `render-videos.mjs` và `render-stills.mjs` lọc theo project, vì hai project dùng chung id tập.
-- Không dùng model Kenney: mọi hình khối và texture đều sinh bằng code. Nguồn gốc ghi ở `assets/sources.json`.
+- Không dùng model Kenney: mọi hình khối và texture đều sinh bằng code, trừ Mèo Mệ dựng bằng Blender (`assets/src/blender/`). Nguồn gốc ghi ở `assets/sources.json`.
 
 ## Bài học từ bản thử ep01 (bắt buộc giữ)
 
@@ -52,9 +52,11 @@ Bản 3D của series nằm ở `projects/hue-3d/`. Bản 2D `hue-history` đã 
 9. **Âm thanh riêng cho bản 3D.** Không dùng lại foley giấy của bản 2D (trượt thẻ, bút dạ, lật hồ sơ, giấy rung). Mỗi tập 3D có `projects/hue-3d/episodes/<ep>/audio_cue_sheet.json` riêng: tiếng bật nhãn mềm cho nhãn/thẻ, tiếng gió nhẹ dưới mỗi cú cắt camera, nền âm theo ánh sáng (đêm: sông + côn trùng; ngày: sông + chim; hoàng hôn: gió). Âm tự tổng hợp nằm ở `projects/hue-3d/assets/audio/library/` (`scripts/synth_3d_sfx.py`). Trộn bằng `studio.py mix --project hue-3d --ep <ep>`.
 10. **Đèn đổi màu ban đêm chỉ là hình ảnh.** Cầu đổi màu từng nhịp (`lights: "rainbow"`, `litSpans`) dùng để minh họa đếm nhịp. Không ghi năm lắp đặt hay thông số hệ thống chiếu sáng khi chưa có nguồn: `[CẦN XÁC MINH]`.
 11. **Trục thế giới và vị trí bờ bắc.** `+x` = bắc, `+y` = lên, nên `+z` = **đông**. Sông Hương chảy về `+z` (tây → đông), thượng nguồn là `-z`. Kỳ Đài và Phu Văn Lâu nằm ở bờ bắc, phía **tây** (thượng nguồn, `-z`) của đầu cầu bắc; khoảng cách đã được thu ngắn để lọt khung. Góc nhìn chuẩn là đứng phía bờ nam nhìn qua sông: cầu ở tiền cảnh, hai công trình nằm phía trên cầu trong khung, lệch về bên trái. Đặt sai phía (ở hạ lưu, hoặc dưới cầu trong khung) là lỗi người dùng đã báo. Lá cờ trên Kỳ Đài là cờ hiện nay, nên chỉ dùng trong cảnh hiện tại (theo `era_rules.json`).
-12. Tập còn stub vẫn phải mang **tựa thật** của bản 2D, vì outro của tập trước in tựa tập sau.
-13. **Linh vật phải nói và cử động, không đứng như tượng.** `src/three/puppet.ts` tách ảnh PNG thành từng lớp. Miệng nhép theo từng chữ của lời đọc (`talk`, lấy từ `vo_timing.json`). Đầu gật nhẹ quanh cằm. Tay chỉ (`pointing`) và hai tay nhún vai (`shrug_question`) xoay quanh vai. Thân nhún và dồn trọng lượng sang hai chân. Mỗi khi nhân vật giải thích, đổi tư thế theo câu và kèm tiếng vải sột soạt. Chỉ xoay những phần thò ra ngoài hình bóng nhân vật, vì phía sau chúng không có hình vẽ.
-14. Không gắn nhãn tên lên công trình (Kỳ Đài, Phu Văn Lâu…) nếu người dùng không yêu cầu; để hình tự nói.
+12. **Kết tập ở câu chốt của chính nó.** Không thẻ, không lời “tập sau”. Cú máy cuối chạy tới `CHAPTERS.<chương cuối>.end + 1` để hình không đứng lại trong lúc tiếng tắt dần.
+13. **Linh vật phải nói và cử động, không đứng như tượng.** `src/three/mascot3d.ts` lái bộ xương và khuôn mặt của Mèo Mệ: miệng nhép theo từng chữ của lời đọc (`talk`, lấy từ `vo_timing.json`), đầu ngoái về ống kính khi máy ở cao hay thấp, tư thế (`pose`) đổi theo câu. Mỗi khi đổi tư thế thì kèm tiếng vải sột soạt. Không dùng lại thẻ ảnh phẳng của bản 2D.
+14. Không gắn nhãn tên lên công trình (Kỳ Đài, Phu Văn Lâu…) nếu người dùng không yêu cầu; để hình tự nói. Cũng không in dòng nguồn lên hình.
+15. **Nhân vật có hai tông màu riêng** (`LOOK.<ánh sáng>.figure` trong `engine/lights.ts`). Nếu dùng chung tông với cảnh, lúc hoàng hôn và ban đêm mèo trắng thành một mảng xanh phẳng, không đọc được mặt.
+16. **Cảnh bay trên sông thì nhân vật cưỡi diều** (`flyWith` trong `spec.ts`): khai báo chỗ và cỡ trên khung, nên thời lượng shot đổi mà nhân vật không trôi xuống dưới thẻ chữ.
 
 ## Đặt code (project mới khác)
 
@@ -65,7 +67,7 @@ Bản 3D của series nằm ở `projects/hue-3d/`. Bản 2D `hue-history` đã 
 
 ## Bối cảnh Huế: đọc kỹ trước khi dựng
 
-- Kiến trúc, cầu, sông phải khớp dữ kiện khóa, ví dụ cầu Trường Tiền **6 nhịp, 12 vày**. Gotcha "readability" của skill gốc (cờ, biển hiệu, lan can) cũng áp dụng: cờ và biểu tượng phải đúng thời kỳ theo `data/era_rules.json`. Không tự thêm cờ hay biểu tượng chính trị khi nguồn không ghi.
+- Kiến trúc, cầu, sông phải khớp dữ kiện khóa, ví dụ cầu Trường Tiền **6 nhịp, 12 vài**. Gotcha "readability" của skill gốc (cờ, biển hiệu, lan can) cũng áp dụng: cờ và biểu tượng phải đúng thời kỳ theo `data/era_rules.json`. Không tự thêm cờ hay biểu tượng chính trị khi nguồn không ghi.
 - Nhân vật lịch sử có thật: không vẽ chân dung "giống thật" khi không có nguồn. Dùng nhân vật vai trò (role) và ghi rõ là minh họa.
 
 ## Tư liệu tham chiếu của skill

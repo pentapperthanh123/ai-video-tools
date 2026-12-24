@@ -1,21 +1,23 @@
-// STUB — replace with the real 3D episode (pattern: episodes/ep01/index.ts). Same VO / timing / beats as hue-history bonus.
-import { TIMING } from "./timing";
-import { SETS } from "../../three/sets";
-import { orbit, ShotSpec } from "../../three/spec";
+import type React from "react";
+import type { EpisodeDef } from "@core/engine/types";
 import { makeEpisode3D } from "../make";
+import { BonusBody, SETS } from "./Body";
+import { BonusCover } from "./Cover";
+import { COVER_SHOT, SHOTS } from "./shots";
+import { TIMING } from "./timing";
 
-const shots: ShotSpec[] = [
-  { id: "stub", a: 0, b: 6481 / 30 + 1, set: "eiffel", light: "day", cam: [orbit(0, [0, 8, 0], 220, 20, 10, 40)] },
-];
-
-export const BONUS_3D = makeEpisode3D({
+const base = makeEpisode3D({
   ep: "bonus",
   name: "BONUS-Dau-Thau-Eiffel",
-  title: "Có chắc cầu Trường Tiền do hãng Eiffel xây từ đầu?", // STUB body; title = released 2D title
+  title: "Có chắc cầu Trường Tiền do hãng Eiffel xây từ đầu?",
   timing: TIMING,
-  // released long cut (220.5 s master = 1.5 s intro + 6481 body frames + 3 s outro), same as hue-history BONUS
-  frames: 6481,
-  srtPath: "",
-  body: { sets: SETS, shots, overlays: [] },
-  cover: { sets: SETS, shots, overlays: [] },
+  body: { sets: SETS, shots: SHOTS, overlays: [] },
+  cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },
 });
+
+const OWN: Readonly<Record<string, React.FC>> = { "bonus-3d-body": BonusBody, "bonus-3d-cover": BonusCover };
+export const BONUS_3D: EpisodeDef = {
+  ...base,
+  srtPath: "",
+  stills: base.stills.map((s) => ({ ...s, component: OWN[s.id] ?? s.component })),
+};

@@ -440,6 +440,13 @@
       "title": "Outro Sec",
       "type": "number"
     },
+    "end_fade_sec": {
+      "default": 0.0,
+      "description": "Picture fade-out at the end of every video; 0 = none",
+      "minimum": 0.0,
+      "title": "End Fade Sec",
+      "type": "number"
+    },
     "episode_ids": {
       "items": {
         "type": "string"

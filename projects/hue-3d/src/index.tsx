@@ -4,7 +4,7 @@ import type { StudioProject } from "@core/engine/types";
 import { watermarkFromConfig } from "@core/watermark/schema";
 import project from "../project.config.json";
 import { EPISODES_3D } from "./episodes/registry";
-import { ChannelIntro3D, ChannelOutro3D, episodeLabel } from "./shared/IntroOutro3D";
+import { ChannelIntro3D, episodeLabel } from "./shared/Intro3D";
 import { FONT_BODY, INK, PROFILE, THEME } from "./tokens";
 
 const W = PROFILE.width;
@@ -22,8 +22,8 @@ export const HUE_3D: StudioProject = {
   episodes: EPISODES_3D,
   introSec: project.intro_sec,
   outroSec: project.outro_sec,
+  endFade: { sec: project.end_fade_sec, color: INK },
   Intro: ChannelIntro3D,
-  Outro: ChannelOutro3D,
   episodeLabel,
   background: "#9fc3e8",
   watermark: watermarkFromConfig(project),

@@ -1,18 +1,23 @@
-// STUB — replace with the real 3D episode (pattern: episodes/ep01/index.ts). Same VO / timing / beats as hue-history ep05.
-import { TIMING } from "./timing";
-import { SETS } from "../../three/sets";
-import { orbit, ShotSpec } from "../../three/spec";
+import type React from "react";
+import type { EpisodeDef } from "@core/engine/types";
 import { makeEpisode3D } from "../make";
+import { Ep05Body, SETS } from "./Body";
+import { Ep05Cover } from "./Cover";
+import { COVER_SHOT, SHOTS } from "./shots";
+import { TIMING } from "./timing";
 
-const shots: ShotSpec[] = [
-  { id: "stub", a: 0, b: TIMING.durationSec + 1, set: "phuXuan", light: "day", cam: [orbit(0, [0, 8, 0], 220, 20, 10, 40)] },
-];
-
-export const EP05_3D = makeEpisode3D({
+const base = makeEpisode3D({
   ep: "ep05",
   name: "EP05-Cau-Moi-50-Tuoi",
-  title: "Vì sao “Cầu Mới” hơn 50 tuổi vẫn gọi là Mới?", // STUB body; title = released 2D title
+  title: "Vì sao “Cầu Mới” hơn 50 tuổi vẫn gọi là Mới?",
   timing: TIMING,
-  body: { sets: SETS, shots, overlays: [] },
-  cover: { sets: SETS, shots, overlays: [] },
+  body: { sets: SETS, shots: SHOTS, overlays: [] },
+  cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },
 });
+
+const OWN: Readonly<Record<string, React.FC>> = { "ep05-3d-body": Ep05Body, "ep05-3d-cover": Ep05Cover };
+export const EP05_3D: EpisodeDef = {
+  ...base,
+  srtPath: "",
+  stills: base.stills.map((s) => ({ ...s, component: OWN[s.id] ?? s.component })),
+};

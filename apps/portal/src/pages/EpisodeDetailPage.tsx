@@ -7,6 +7,7 @@ import {
   Copy,
   ExternalLink,
   Film,
+  Hash,
   Image as ImageIcon,
   Mic,
   Play,
@@ -28,6 +29,7 @@ import { useEpisodeAgent } from "../hooks/useEpisodeAgent";
 import { useEpisodeDetail } from "../hooks/useEpisodeDetail";
 import { useUrlSearchParam } from "../hooks/usePortalRouter";
 import { useTrackedJob } from "../hooks/useTrackedJob";
+import { copyTextToClipboard, formatHashtags, normalizeHashtags } from "../utils/hashtags";
 import type { CatalogData, EpisodeVoConfig, JobRecord, SubtitlePresetConfig } from "../types/studio";
 
 type EpisodeDetailPageProps = {
@@ -81,6 +83,7 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
   const [qaProfile, setQaProfile] = useState("");
   const [cueSheetName, setCueSheetName] = useState("");
   const [note, setNote] = useState("");
+  const [hashtagsText, setHashtagsText] = useState("");
   const [showSubtitles, setShowSubtitles] = useState(true);
   const [audioEnabled, setAudioEnabled] = useState(true);
   const [sub, setSub] = useState({ ...DEFAULT_SUBTITLE_PRESET });
@@ -103,6 +106,7 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
     setQaProfile(detail.override.qa_profile || detail.project.defaultProfile);
     setCueSheetName(detail.override.cue_sheet || detail.episode.cueSheetFile || "audio_cue_sheet.json");
     setNote(detail.override.note || "");
+    setHashtagsText(formatHashtags(detail.override.hashtags));
     setShowSubtitles(detail.override.show_subtitles);
     setAudioEnabled(detail.override.audio_enabled ?? true);
     setSub({
@@ -146,6 +150,7 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
     qa_profile: qaProfile !== project.defaultProfile ? qaProfile : "",
     cue_sheet: cueSheetName !== "audio_cue_sheet.json" ? cueSheetName : "",
     note,
+    hashtags: normalizeHashtags(hashtagsText),
     show_subtitles: showSubtitles,
     audio_enabled: audioEnabled,
     subtitle: sub,
@@ -326,6 +331,42 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
                     <span className="field-label">Ghi chú tập</span>
                     <input className="input" value={note} placeholder="Ghi chú cut / override..." onChange={(e) => setNote(e.target.value)} />
                   </label>
+                </div>
+
+                <div className="field" style={{ borderTop: "1px solid var(--border-color)", paddingTop: 10 }}>
+                  <div className="row-between" style={{ marginBottom: 4 }}>
+                    <span className="field-label" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                      <Hash size={12} /> Hashtag đăng bài (`episode_overrides.hashtags`)
+                    </span>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      disabled={normalizeHashtags(hashtagsText).length === 0}
+                      onClick={async () => {
+                        const txt = formatHashtags(hashtagsText);
+                        if (!txt) return;
+                        const ok = await copyTextToClipboard(txt);
+                        onToast(ok ? `Đã copy hashtag: ${txt}` : "Không thể copy clipboard");
+                      }}
+                    >
+                      <Copy size={11} /> Copy #
+                    </button>
+                  </div>
+                  <input
+                    className="input mono"
+                    value={hashtagsText}
+                    placeholder="#huecuatui #hue #lichsuhue #disanhue"
+                    onChange={(e) => setHashtagsText(e.target.value)}
+                  />
+                  {normalizeHashtags(hashtagsText).length > 0 ? (
+                    <div className="tag-row" style={{ marginTop: 6, flexWrap: "wrap", gap: 4 }}>
+                      {normalizeHashtags(hashtagsText).map((tag) => (
+                        <span key={tag} className="badge badge-neutral mono">
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
 
                 <div style={{ borderTop: "1px solid var(--border-color)", paddingTop: 10 }}>

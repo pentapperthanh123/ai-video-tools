@@ -145,6 +145,67 @@
       ],
       "title": "AudioCueModel",
       "type": "object"
+    },
+    "DuckingSpec": {
+      "description": "Sidechain that lowers music and ambience under the voice (bus 4 + 5). Missing keys keep the mixer defaults.",
+      "properties": {
+        "threshold": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "maximum": 1.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        },
+        "ratio": {
+          "anyOf": [
+            {
+              "maximum": 20.0,
+              "minimum": 1.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ratio"
+        },
+        "attack_ms": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attack Ms"
+        },
+        "release_ms": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Release Ms"
+        }
+      },
+      "title": "DuckingSpec",
+      "type": "object"
     }
   },
   "properties": {
@@ -188,6 +249,17 @@
       ],
       "title": "Intro Outro",
       "type": "string"
+    },
+    "ducking": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DuckingSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "bus1_vo": {
       "additionalProperties": true,

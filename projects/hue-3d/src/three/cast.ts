@@ -1,13 +1,13 @@
-// Characters and effects as lit flat cards in the 3D world.
-// Pool / Actor / Fx are ported from mromidev/claude-animated-shorts templates/bridge/cast.ts (MIT, commit e3b817b);
-// the Huế part (Mèo Mệ cards from the series PNGs, áo dài townsfolk, stage()) is ours.
+// Characters and effects of a shot: Mèo Mệ (mascot3d.ts) on foot or hovering (kite removed), people (folk3d.ts), and effect
+// cards. Pool / Fx are ported from mromidev/claude-animated-shorts templates/bridge/cast.ts (MIT, commit e3b817b).
 import * as THREE from "three";
-import { staticFile } from "remotion";
-import { Pen, bodyFront, hueFolk, fxBurst, fxStars, fxRing, fxPuff, fxSplash, fxContact, Expr } from "./engine/toon";
+import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { Pen, fxBurst, fxStars, fxRing, fxPuff, fxSplash, fxContact } from "./engine/toon";
 import { NOINK } from "./engine/ink";
-import { cardShade, blobMaterial, CARD_K } from "./engine/cardshade";
-import { ActorSpec, camEase, FxSpec, MASCOT_POSES, MascotPose, poseAt, clamp01, lerp3, V3 } from "./spec";
-import { Puppet } from "./puppet";
+import { blobMaterial } from "./engine/cardshade";
+import { Folk3DInstance } from "./folk3d";
+import { Mascot3DInstance } from "./mascot3d";
+import { ActorSpec, actorAt, clamp01, FxSpec, poseAt } from "./spec";
 
 // ---------------- canvas pool ----------------
 type Entry = { cv: HTMLCanvasElement; tex: THREE.CanvasTexture; w: number; h: number };
@@ -51,32 +51,7 @@ export class Pool {
 
 // ---------------- sprite meshes ----------------
 const blank = (() => { const c = document.createElement("canvas"); c.width = c.height = 2; return new THREE.CanvasTexture(c); })();
-export const SU = 0.00216; // metres per design unit: 1000 units = 2.16 m
-export const SU_SWING = 2.3 / 1830; // swing canvas: rope of 1830 units = 2.3 m
-const BODY = (() => { const g = new THREE.PlaneGeometry(600 * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();
 const CARD = new THREE.PlaneGeometry(1, 1);
-/** world roots that hold actors (to find the scene's sun when world.ts does not pass it) */
-const ROOTS = new Set<THREE.Object3D>();
-
-/** lit flat character: cardShade() material, receives shadows (dims to the bright floor only), casts its silhouette
- *  when world.ts says so (golden). Drawn after the contact blobs (renderOrder 1). */
-export class Actor {
-  mesh: THREE.Mesh; mat: THREE.MeshLambertMaterial; dmat: THREE.MeshDepthMaterial; r: Req | null = null;
-  constructor(parent: THREE.Object3D, geo: THREE.BufferGeometry = BODY) {
-    this.mat = cardShade(new THREE.MeshLambertMaterial({ map: blank, alphaTest: 0.5, side: THREE.DoubleSide }));
-    this.mat.alphaToCoverage = false; // A2C + MSAA left 1 px sky-depth seams on blurred far cards (POST)
-    this.dmat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: blank, alphaTest: 0.5, side: THREE.DoubleSide });
-    this.mesh = new THREE.Mesh(geo, this.mat);
-    this.mesh.customDepthMaterial = this.dmat;
-    // rim width is in output pixels: tell the card shader the render height (1920 = 1080 x 1920 frame)
-    this.mesh.onBeforeRender = (r) => { const rt = r.getRenderTarget(); CARD_K.uPx.value = (rt ? rt.height : r.domElement.height) / 1920; };
-    this.mesh.castShadow = false; this.mesh.receiveShadow = true; this.mesh.visible = false;
-    this.mesh.rotation.order = "YXZ"; this.mesh.renderOrder = 1; this.mesh.layers.set(NOINK);
-    parent.add(this.mesh);
-    ROOTS.add(parent);
-  }
-  bind() { const t = this.r?.tex; if (t) { this.mat.map = t; this.dmat.map = t; } }
-}
 /** unlit effect card: hard cut-out (ink drawings), soft see-through (dust, mist) or a multiply ground blob */
 export class Fx {
   mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; soft: THREE.MeshBasicMaterial; blob: THREE.MeshBasicMaterial; r: Req | null = null;
@@ -103,39 +78,9 @@ export class Fx {
 }
 
 
-// ---------------- Huế cast (ours) ----------------
+// ---------------- cast ----------------
 const FPS = 30;
 const q = (x: number, n: number) => Math.round(x * n) / n;
-
-let mascotP: Promise<Record<MascotPose, THREE.Texture>> | null = null;
-/** the six locked Mèo Mệ poses (series PNGs, transparent) copied to projects/hue-3d/assets/public/mascot/ */
-export const loadMascots = () => {
-  if (!mascotP) {
-    const L = new THREE.TextureLoader();
-    mascotP = Promise.all(MASCOT_POSES.map((p) => L.loadAsync(staticFile(`mascot/${p}.png`)).then((t) => {
-      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return [p, t] as const;
-    }, () => {
-      // TextureLoader rejects with a DOM Event (shown by the Studio as "[object Event]"): turn it into a real Error
-      throw new Error(`hue-3d: cannot load mascot/${p}.png from the public dir. The Studio is serving another project's ` +
-        `public folder: start it with \`npm run studio -- hue-3d\` (or STUDIO_PROJECT=hue-3d) from video/.`);
-    }))).then((l) => Object.fromEntries(l) as Record<MascotPose, THREE.Texture>);
-  }
-  return mascotP;
-};
-
-// PNG 480 x 640 with the feet ~4 % above the bottom edge
-const MASCOT_GEO = (() => { const g = new THREE.PlaneGeometry(0.75, 1); g.translate(0, 0.5 - 0.04, 0); return g; })();
-class MascotCard {
-  mesh: THREE.Mesh; mat: THREE.MeshLambertMaterial; puppet = new Puppet();
-  constructor(parent: THREE.Object3D) {
-    this.mat = cardShade(new THREE.MeshLambertMaterial({ map: blank, alphaTest: 0.5, side: THREE.DoubleSide }));
-    this.mesh = new THREE.Mesh(MASCOT_GEO, this.mat);
-    this.mesh.onBeforeRender = (r) => { const rt = r.getRenderTarget(); CARD_K.uPx.value = (rt ? rt.height : r.domElement.height) / 1920; };
-    this.mesh.receiveShadow = true; this.mesh.visible = false; this.mesh.renderOrder = 1; this.mesh.layers.set(NOINK);
-    this.mesh.rotation.order = "YXZ";
-    parent.add(this.mesh);
-  }
-}
 
 const FX_CANVAS: Record<FxSpec["kind"], [number, number, (p: Pen, t: number, col?: string) => void]> = {
   burst: [500, 500, (p, t, col) => fxBurst(p, t, col ?? "#fff3b0")],
@@ -144,68 +89,95 @@ const FX_CANVAS: Record<FxSpec["kind"], [number, number, (p: Pen, t: number, col
   puff: [300, 300, (p, t) => fxPuff(p, t)],
   splash: [800, 800, (p, t) => fxSplash(p, t)],
 };
-const FOLK_EXPR: Record<string, Expr> = { neutral: "neutral", grin: "grin", laugh: "laugh", nervous: "nervous", shock: "shock", relief: "relief", stern: "stern" };
 const CONTACT = "#9a8f9e";
-/** sledgehammer: raised over 0.34 s, down in 0.1 s, lands at each time of `hits`, rests, goes up again */
+/** sledgehammer 0 (raised) … 1 (down): lifted over 0.34 s, down in 0.1 s, lands at each time of `hits`, rests, goes up again */
 const strike = (t: number, hits: readonly number[]) => {
   const next = hits.find((h) => t < h), last = [...hits].reverse().find((h) => t >= h);
   if (next !== undefined && next - t < 0.1) return 1 - (next - t) / 0.1;
-  if (next !== undefined && next - t < 0.44) return last !== undefined && t - last < 0.12 ? 1 : Math.max(0, (next - t - 0.1) / 0.34 - 0.6);
-  return last !== undefined ? 1 : 0.4;
+  if (next !== undefined && next - t < 0.44) return last !== undefined && t - last < 0.12 ? 1 : clamp01((next - t - 0.1) / 0.34);
+  return last !== undefined ? 1 : 0.6;
 };
+/** seen from more than this angle above (rad) the brim of the hat starts to hide the face: Mèo Mệ looks up by the rest, at
+ *  most LOOK_UP, and on the kite the whole kite leans back for what is still missing */
+const FACE_VIEW = 0.17, LOOK_UP = 0.36;
+/** the lens looks down steeply between these angles (rad): the kite then follows the top of the picture, not the zenith */
+const STEEP = [0.5, 0.9] as const;
 
-/** poses every card of the shot at body time t (pure function of t + specs; canvases are cached by drawing key) */
+/** poses every character and effect of the shot at body time t (pure function of t + specs; models and canvases are pooled) */
 export class Cast {
   private pool = new Pool();
-  private actors: Actor[] = [];
-  private mascots: MascotCard[] = [];
+  private mascots: Array<{ m: Mascot3DInstance; lit: boolean }> = [];
+  private folks = new Map<number, Folk3DInstance[]>();
   private fxs: Fx[] = [];
   private v = new THREE.Vector3();
-  constructor(private root: THREE.Object3D, private tex: Record<MascotPose, THREE.Texture>) {}
-  private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
-  private mascot(i: number) { while (this.mascots.length <= i) this.mascots.push(new MascotCard(this.root)); return this.mascots[i]; }
+  private readonly axes = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()] as const;
+  private readonly basis = new THREE.Matrix4();
+  private readonly turnQ = new THREE.Quaternion();
+  private readonly turnE = new THREE.Euler(0, 0, 0, "YXZ");
+  constructor(private root: THREE.Object3D, private mascotGltf: GLTF) {}
+  private mascot(i: number) {
+    while (this.mascots.length <= i) {
+      const m = new Mascot3DInstance(this.mascotGltf);
+      this.root.add(m.group);
+      this.mascots.push({ m, lit: true });
+    }
+    return this.mascots[i];
+  }
+  /** the i-th person of variant v on screen */
+  private folk(v: number, i: number) {
+    const l = this.folks.get(v) ?? [];
+    this.folks.set(v, l);
+    while (l.length <= i) { const f = new Folk3DInstance(v); this.root.add(f.group); l.push(f); }
+    return l[i];
+  }
+  /** turns a rider at p to the lens: `view` = angle of the lens above it, then pitch, yaw and roll of its own */
+  private faceLens(g: THREE.Object3D, p: THREE.Vector3, cam: THREE.Camera, view: number, pitch: number, turn: number, roll: number) {
+    const [X, Y, Z] = this.axes, k = clamp01((view - STEEP[0]) / (STEEP[1] - STEEP[0]));
+    Z.copy(cam.position).sub(p).normalize();
+    Y.set(0, 1, 0).multiplyScalar(1 - k).addScaledVector(this.v.set(0, 1, 0).applyQuaternion(cam.quaternion), k);
+    X.crossVectors(Y, Z).normalize(); Y.crossVectors(Z, X);
+    g.quaternion.setFromRotationMatrix(this.basis.makeBasis(X, Y, Z)).multiply(this.turnQ.setFromEuler(this.turnE.set(Math.min(view, FACE_VIEW + LOOK_UP) + pitch, turn, roll)));
+  }
   private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
 
   update(t: number, actors: readonly ActorSpec[], fx: readonly FxSpec[], cam: THREE.Camera) {
-    let ia = 0, im = 0, ifx = 0;
-    const yawTo = (x: number, z: number) => Math.atan2(cam.position.x - x, cam.position.z - z);
+    let im = 0, ifx = 0;
+    const C = cam.position, used = new Map<number, number>();
     const blob = (x: number, y: number, z: number, w: number) => {
       const e = this.fx(ifx++);
       e.r = this.pool.req("blob|contact", 128, 128, 1, (p) => fxContact(p, CONTACT));
       e.mesh.position.set(x, y + 0.03, z); e.mesh.rotation.set(-Math.PI / 2, 0, 0); e.mesh.scale.set(w, w * 0.6, 1); e.mesh.visible = true;
     };
+    for (const l of this.folks.values()) for (const f of l) f.group.visible = false;
+    for (const { m } of this.mascots) { m.group.visible = false; }
     for (const a of actors) {
-      if ((a.from !== undefined && t < a.from) || (a.to !== undefined && t >= a.to)) continue;
-      if (a.kind === "mascot") {
-        const m = this.mascot(im++), h = a.h ?? 2.6;
-        const wk = a.walkTo && a.from !== undefined && a.to !== undefined ? camEase(clamp01((t - a.from) / (a.to - a.from))) : 0;
-        const wp: V3 = a.walkTo ? lerp3(a.pos, a.walkTo, wk) : a.pos;
-        const walking = Boolean(a.walkTo && wk > 0.01 && wk < 0.99);
-        const walkLean = walking ? Math.sin(t * 7) * 0.035 : 0;
-        const pose = poseAt(a.pose, t);
-        const body = m.puppet.draw(pose, this.tex[pose].image as CanvasImageSource, t, a.talk);
-        m.mat.map = m.puppet.tex;
-        const yaw = yawTo(wp[0], wp[2]), sw = (body.sway + (walking ? Math.sin(t * 7) * 0.015 : 0)) * h;
-        m.mesh.position.set(wp[0] + Math.cos(yaw) * sw, wp[1], wp[2] - Math.sin(yaw) * sw);
-        m.mesh.rotation.set(0, yaw, body.lean + walkLean);
-        m.mesh.scale.set((h * (a.mirror ? -1 : 1)) / (1 + (body.squash - 1) / 2), h * body.squash, 1);
-        m.mesh.visible = true;
-        blob(wp[0], wp[1], wp[2], 0.55 * h);
-      } else {
-        const k = a.walkTo && a.from !== undefined && a.to !== undefined ? camEase(clamp01((t - a.from) / (a.to - a.from))) : 0;
-        const p: V3 = a.walkTo ? lerp3(a.pos, a.walkTo, k) : a.pos;
-        const mode = a.mode ?? (a.walkTo ? "stroll" : "stand");
-        const phase = mode === "stand" ? 0 : q((t * 0.75 + a.v * 0.37) % 1, 40);
-        const expr = FOLK_EXPR[a.expr ?? "neutral"] ?? "neutral";
-        const facing = a.facing ?? 0, o = hueFolk(a.v), s = a.scale ?? 1;
-        const act = this.actor(ia++), k3 = a.hammer ? q(strike(t, a.hammer), 12) : -1;
-        act.r = this.pool.req(`folk|${a.v}|${mode}|${phase}|${expr}|${facing}${k3 < 0 ? "" : `|h${k3}`}`, 360, 600, 0.6, (pen) => bodyFront(pen, o, { mode, phase, expr, facing, seed: a.v + 3, ...(k3 < 0 ? {} : { prop: ["hammer", k3], tilt: 7 * k3 }) }));
-        act.mesh.position.set(p[0], p[1], p[2]);
-        act.mesh.rotation.set(0, yawTo(p[0], p[2]), 0);
-        act.mesh.scale.set(s, s, s);
-        act.mesh.visible = true;
-        blob(p[0], p[1], p[2], 0.9 * s);
+      const at = actorAt(a, t);
+      if (!at) continue;
+      const [x, y, z] = at.p, onWay = Boolean(a.walkTo) && at.k > 0.01 && at.k < 0.99;
+      const ahead = a.walkTo ? Math.atan2(a.walkTo[0] - a.pos[0], a.walkTo[2] - a.pos[2]) : 0;
+      const face = typeof a.yaw === "number" ? a.yaw : a.walkTo && (a.yaw === "walk" || (a.kind === "folk" && a.yaw === undefined)) ? ahead : Math.atan2(C.x - x, C.z - z);
+      if (a.kind === "folk") {
+        const i = used.get(a.v) ?? 0, f = this.folk(a.v, i), s = a.scale ?? 1;
+        used.set(a.v, i + 1);
+        f.group.position.set(x, y, z); f.group.rotation.set(0, face, 0); f.group.scale.setScalar(s);
+        f.pose({ t, mode: a.mode ?? "stand", expr: a.expr ?? "neutral", walking: onWay, ...(a.hammer ? { strike: strike(t, a.hammer) } : {}) });
+        f.group.visible = true;
+        blob(x, y, z, 0.9 * s);
+        continue;
       }
+      const c = this.mascot(im++), h = a.h ?? 2.6, G = c.m.group, riding = a.ride === "kite";
+      const [dy, droll, dpitch] = riding && a.heave ? a.heave(t) : [0, 0, 0];
+      G.position.set(x, y + dy + (riding ? 0.03 * h * Math.sin(2.1 * t) : 0), z);
+      const yaw = face + (a.turn ?? 0), view = Math.atan2(C.y - (y + 0.7 * h), Math.hypot(C.x - x, C.z - z));
+      const lookUp = clamp01((view - FACE_VIEW) / LOOK_UP) * LOOK_UP * (riding ? 1 : Math.max(0, Math.cos(yaw - Math.atan2(C.x - x, C.z - z))));
+      if (riding) this.faceLens(G, G.position, cam, view, dpitch + 0.035 * Math.sin(1.7 * t), a.turn ?? 0, droll + 0.05 * Math.sin(1.45 * t + 1));
+      else G.rotation.set(0, yaw, 0);
+      G.scale.setScalar(h);
+      c.m.pose({ t, pose: poseAt(a.pose, t), walking: onWay && !riding, talk: a.talk, lookUp });
+      G.visible = true;
+      // up in the air the shadow map of the scene is far too coarse for one small figure: there it keeps its form shadow only
+      if (c.lit === riding) { c.lit = !riding; G.traverse((q) => { q.receiveShadow = c.lit && !q.name.endsWith("_Outline"); }); }
+      if (!riding) blob(x, y, z, 0.58 * h);
     }
     for (const f of fx) {
       const dur = f.dur ?? 0.6;
@@ -215,18 +187,13 @@ export class Cast {
       e.r = this.pool.req(`fx|${f.kind}|${f.color ?? ""}|${tau}`, cw, ch, 1, (p) => draw(p, tau, f.color));
       e.mesh.position.set(f.pos[0], f.pos[1], f.pos[2]);
       if (f.kind === "ring") e.mesh.rotation.set(-Math.PI / 2, 0, 0);
-      else { e.mesh.rotation.set(0, 0, 0); e.mesh.lookAt(this.v.copy(cam.position)); }
+      else { e.mesh.rotation.set(0, 0, 0); e.mesh.lookAt(this.v.copy(C)); }
       e.mesh.scale.set(size, (size * ch) / cw, 1);
       e.use(f.kind === "puff");
       e.mesh.visible = true;
     }
-    for (let i = ia; i < this.actors.length; i++) this.actors[i].mesh.visible = false;
-    for (let i = im; i < this.mascots.length; i++) this.mascots[i].mesh.visible = false;
     for (let i = ifx; i < this.fxs.length; i++) this.fxs[i].mesh.visible = false;
     this.pool.flush();
-    for (let i = 0; i < ia; i++) this.actors[i].bind();
     for (let i = 0; i < ifx; i++) this.fxs[i].bind();
   }
 }
-
-

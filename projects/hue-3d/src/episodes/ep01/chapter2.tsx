@@ -1,4 +1,4 @@
-// EP01 · chương 2: lớp bản vẽ (blueprint) phủ lên cảnh 3D, kích thước bám theo máy quay, phép đếm trụ/mố/nhịp và 12 vày.
+// EP01 · chương 2: lớp bản vẽ (blueprint) phủ lên cảnh 3D, kích thước bám theo máy quay, phép đếm trụ/mố/nhịp và 12 vài.
 import React from "react";
 import { TT, TT_ANCHOR, archY, ttMid, ttX } from "../../three/sets/truongTien";
 import { clamp01, ShotSpec, V3 } from "../../three/spec";
@@ -19,22 +19,29 @@ const lensAt = (t: number): Lens | null => {
   if (t >= b0 && t < b1 + 0.5) return { l: ramp(t, b1, 0.5), r: 1, top: 1 - ramp(t, b0, 0.5), edge: t < b0 + 0.5 ? "y" : t > b1 ? "x" : null };
   return null;
 };
+/** Round window in the drawing around Mèo Mệ on the kite: inside it the 3D picture keeps its own colours. */
+const HOLE = { x: 290, y: 1394, r: 198 };
 /** Lives outside <Sheet>: the sheet is scaled, which isolates it, and a blend inside it could not reach the 3D picture. */
 export const BlueprintLens: React.FC<{ readonly u: number }> = ({ u }) => {
   const t = useT(), l = lensAt(t);
   if (!l || l.r - l.l < 0.002) return null;
   const x = l.l * W, w = (l.r - l.l) * W, y = l.top * H, h = H - y, gx = -((t * 14) % 60);
-  const edgeX = l.l > 0.001 ? x : x + w, rect = { position: "absolute", left: x * u, top: y * u, width: w * u, height: h * u } as const;
+  const edgeX = l.l > 0.001 ? x : x + w;
+  const mask = (k: number) => `radial-gradient(circle at ${(HOLE.x - x) * k}px ${(HOLE.y - y) * k}px, transparent ${(HOLE.r - 1) * k}px, #000 ${HOLE.r * k}px)`;
+  const rect = { position: "absolute", left: x * u, top: y * u, width: w * u, height: h * u, maskImage: mask(u) } as const;
   return (
     <>
       <div style={{ ...rect, backdropFilter: "grayscale(1) invert(1) contrast(1.6) brightness(0.8)" }} />
       <div style={{ ...rect, background: BLUE, mixBlendMode: "color" }} />
       <Sheet u={u}>
-      <div style={{ position: "absolute", left: x, top: y, width: w, height: h, overflow: "hidden", background: "linear-gradient(180deg, rgba(12,44,104,0.5), rgba(16,60,132,0.16) 38%, rgba(10,38,92,0.42))" }}>
+      <div style={{ position: "absolute", left: x, top: y, width: w, height: h, overflow: "hidden", background: "linear-gradient(180deg, rgba(12,44,104,0.5), rgba(16,60,132,0.16) 38%, rgba(10,38,92,0.42))", maskImage: mask(1) }}>
         <svg width={W} height={H} style={{ position: "absolute", left: -x, top: -y }}>
           {Array.from({ length: 21 }, (_, i) => <line key={`v${i}`} x1={i * 60 + gx} y1={0} x2={i * 60 + gx} y2={H} stroke={LINE} strokeWidth={(i + Math.floor((t * 14) / 60)) % 5 === 0 ? 2.4 : 1} opacity={0.2} />)}
           {Array.from({ length: 33 }, (_, i) => <line key={`h${i}`} x1={0} y1={i * 60} x2={W} y2={i * 60} stroke={LINE} strokeWidth={i % 5 === 0 ? 2.4 : 1} opacity={0.2} />)}
         </svg>
+      </div>
+      <div style={{ position: "absolute", left: x, top: y, width: w, height: h, overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: HOLE.x - x - HOLE.r - 8, top: HOLE.y - y - HOLE.r - 8, width: 2 * HOLE.r + 16, height: 2 * HOLE.r + 16, boxSizing: "border-box", borderRadius: "50%", border: `10px solid ${PAPER}`, outline: `5px solid ${INK}`, boxShadow: `inset 0 0 0 4px ${INK}` }} />
       </div>
       {l.edge === "x" ? <div style={{ position: "absolute", left: edgeX - 7, top: 0, width: 14, height: H, background: "#9fe3ff", boxShadow: "0 0 34px 12px rgba(140,220,255,0.85)" }} /> : null}
       {l.edge === "y" ? <div style={{ position: "absolute", left: 0, top: y - 7, width: W, height: 14, background: "#9fe3ff", boxShadow: "0 0 34px 12px rgba(140,220,255,0.85)" }} /> : null}
@@ -209,33 +216,29 @@ const TwoRows: React.FC = () => {
   );
 };
 
-// ---------------------------------------------------------------- 2g vày, vài ← vì
+// ---------------------------------------------------------------- 2g vài ← vì
 const Words: React.FC = () => {
   const t = useT(), a = B.c2_vay - 0.05, b = B.c2_nhan;
   if (t < a || t >= b) return null;
-  const tile = (x: number, y: number, at: number, word: string, bg: string, size: number, r: number) => (
-    <Put x={x} y={y} s={pop(t, at, 11, 220)} r={r + drift(t, 0.8, 2.4, x)} style={{ ...box(bg), padding: "22px 40px 4px" }}><span style={display(size)}>{word}</span></Put>
+  const tile = (y: number, at: number, word: string, bg: string, size: number, r: number) => (
+    <Put x={W / 2} y={y} s={pop(t, at, 11, 220)} r={r + drift(t, 0.8, 2.4, y)} style={{ ...box(bg), padding: "22px 48px 4px" }}><span style={display(size)}>{word}</span></Put>
   );
-  const k = ramp(t, B.c2_vi + 0.12, 0.45);
-  const arrow = (x: number, dir: number) => {
-    const x0 = W / 2 + dir * 118, y0 = 372, xe = x - dir * 6, ye = 492, mx = x0 + dir * 96, my = 392;
-    const q = (v: number) => { const u = 1 - v; return [u * u * x0 + 2 * u * v * mx + v * v * xe, u * u * y0 + 2 * u * v * my + v * v * ye] as const; };
-    const [px, py] = q(k);
-    return <g key={dir}><path d={`M ${x0} ${y0} Q ${mx} ${my} ${xe} ${ye}`} pathLength={1} strokeDasharray={`${k} 2`} fill="none" stroke={INK} strokeWidth={17} strokeLinecap="round" /><path d={`M ${x0} ${y0} Q ${mx} ${my} ${xe} ${ye}`} pathLength={1} strokeDasharray={`${k} 2`} fill="none" stroke={GOLD} strokeWidth={8} strokeLinecap="round" />{k > 0.05 ? <circle cx={px} cy={py} r={13} fill={GOLD} stroke={INK} strokeWidth={5} /> : null}</g>;
-  };
+  const k = ramp(t, B.c2_vi + 0.12, 0.3), y0 = 436, y1 = y0 + 74 * k;
   return (
     <div style={{ position: "absolute", inset: 0, opacity: win(t, a, b) }}>
-      <Svg o={k > 0 ? 1 : 0}>{arrow(250, -1)}{arrow(830, 1)}</Svg>
-      {tile(292, 580, B.c2_vay - 0.03, "VÀY", GOLD, 158, -4)}
-      <Put x={W / 2} y={592} s={pop(t, B.c2_vai - 0.08)}><Ink size={96}>=</Ink></Put>
-      {tile(788, 580, B.c2_vai - 0.03, "VÀI", PAPER, 158, 4)}
-      {tile(W / 2, 344, B.c2_vi - 0.03, "VÌ", "#a9d6ff", 128, -2)}
-      <Pill x={W / 2} y={722} at={B.c2_vai + 0.3} until={b} size={36} bg={INK}>như bánh chì → bánh giầy</Pill>
+      <Pill x={W / 2} y={344} at={a} until={B.c2_vi - 0.03} size={46} bg={INK}>người Huế gọi là</Pill>
+      {tile(344, B.c2_vi - 0.03, "VÌ", "#a9d6ff", 128, -2)}
+      {tile(626, B.c2_vai - 0.03, "VÀI", GOLD, 196, 3)}
+      <Svg o={k > 0 ? 1 : 0}>
+        <path d={`M ${W / 2} ${y0} V ${y1} M ${W / 2 - 24} ${y1 - 22} L ${W / 2} ${y1} L ${W / 2 + 24} ${y1 - 22}`} fill="none" stroke={INK} strokeWidth={24} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={`M ${W / 2} ${y0} V ${y1} M ${W / 2 - 24} ${y1 - 22} L ${W / 2} ${y1} L ${W / 2 + 24} ${y1 - 22}`} fill="none" stroke={GOLD} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
+      </Svg>
+      <Pill x={726} y={470} at={B.c2_vi + 0.2} until={b} size={36} bg={INK}>biến âm</Pill>
     </div>
   );
 };
 
-// ---------------------------------------------------------------- 2h đếm 12 vày
+// ---------------------------------------------------------------- 2h đếm 12 vài
 const Twelve: React.FC = () => {
   const t = useT(), shot = shotOf("c2h"), end = CH.c2.end, hero = B.c2_12 - 0.04;
   if (t < shot.a || t >= end) return null;
@@ -257,7 +260,7 @@ const Twelve: React.FC = () => {
       {t >= hero ? (
         <>
           <Put x={W / 2} y={404} s={big * (1 + drift(t, 0.012, 1.1))} r={-3}><Ink size={146} color={PAPER}>6 × 2 =</Ink></Put>
-          <Put x={W / 2} y={602} s={pop(t, hero + 0.08, 10, 220, 0.8) * (1 + drift(t, 0.015, 1.1))} r={-3}><Ink size={236} color={GOLD}>12 VÀY</Ink></Put>
+          <Put x={W / 2} y={602} s={pop(t, hero + 0.08, 10, 220, 0.8) * (1 + drift(t, 0.015, 1.1))} r={-3}><Ink size={236} color={GOLD}>12 VÀI</Ink></Put>
         </>
       ) : null}
     </>

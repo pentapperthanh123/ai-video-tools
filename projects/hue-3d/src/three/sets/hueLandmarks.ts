@@ -18,8 +18,8 @@ export const NB = {
 };
 export const NB_ANCHOR = {
   phuVanLau: [NB.PVL[0], NB.PVL[1] + 13, NB.PVL[2]] as V3,
-  kyDai: [NB.KD[0], NB.KD_TOP + NB.POLE + 2, NB.KD[2]] as V3,
-  kyDaiBase: [NB.KD[0], NB.KD_TOP + 2, NB.KD[2]] as V3,
+  kyDai: [NB.KD[0] - 2, NB.KD_TOP + NB.POLE + 2, NB.KD[2]] as V3,
+  kyDaiBase: [NB.KD[0] - 2, NB.KD_TOP + 2, NB.KD[2]] as V3,
 };
 
 const flagTex = () => ctex("vnFlag", 300, 200, (g) => {
@@ -68,9 +68,12 @@ export const buildNorthBank = (G: THREE.Group) => {
   b.add(hipRoof(16.5, 16.5, 2.6, 5.6), gold, m);
   b.add(box(-3.4, 7.6, -3.4, 3.4, 10.4, 3.4), red, m);
   b.add(hipRoof(11, 11, 3.4, 10.2), gold, m);
-  b.add(boxC(0, 13.7, 0, 0.6, 0.6, 5), gold, m); // ridge
-  // lanterns (glow at night) under the eaves
-  for (const [lx, lz] of [[-6.6, -6.6], [6.6, -6.6], [-6.6, 6.6], [6.6, 6.6]] as const) night.add(new THREE.SphereGeometry(0.45, 8, 6).translate(lx, 4.6, lz), glow("#ffcf7a", 3), m);
+  b.add(boxC(0, 13.7, 0, 0.6, 0.55, 2.2), gold, m); // compact ridge matching roof crest
+  // lanterns (glow at night) suspended by iron rods under the eaves
+  for (const [lx, lz] of [[-6.6, -6.6], [6.6, -6.6], [-6.6, 6.6], [6.6, 6.6]] as const) {
+    b.add(rod([lx, 4.6, lz], [lx, 6.2, lz], 0.06, 5), metal("#3d414c", "pvlHook"), m);
+    night.add(new THREE.SphereGeometry(0.45, 8, 6).translate(lx, 4.6, lz), glow("#ffcf7a", 3), m);
+  }
   b.build(G);
   const nightG = new THREE.Group();
   night.build(nightG, { cast: false, receive: false });

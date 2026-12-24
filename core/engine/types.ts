@@ -91,6 +91,8 @@ export type StudioProject = {
   readonly episodes: readonly EpisodeDef[];
   readonly introSec: number;
   readonly outroSec: number;
+  /** The picture sinks into `color` over the last `sec` seconds; absent = the video stops on a live frame. */
+  readonly endFade?: { readonly sec: number; readonly color: string };
   readonly Intro?: React.FC<IntroProps>;
   readonly Outro?: React.FC<OutroProps>;
   readonly episodeLabel?: (ep: string) => string;

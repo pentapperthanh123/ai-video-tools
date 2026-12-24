@@ -5,13 +5,13 @@
     "text luôn bằng spokenText."
   ],
   "ep": "ep02",
-  "version": 1,
+  "version": 2,
   "engine": "vieneu",
   "voice": "hai-dang",
   "tempo": 1.0,
   "gap_sec": 0.12,
   "lead_in_sec": 0.05,
-  "tail_sec": 0.25,
+  "tail_sec": 1.2,
   "comma_sec": 0.24,
   "ref_audio": "",
   "chapters": [
@@ -689,55 +689,14 @@
     {
       "id": "ep02-c5-tap-3",
       "chapter": "c5",
-      "displayText": "Thành ra một cây cầu, vẫn hai tên. Tập 3: sao lối đi bộ lại nằm ngoài vòm thép?",
-      "spokenText": "Thành ra một cây cầu, vẫn hai tên. Tập ba: sao lối đi bộ lại nằm ngoài vòm thép?",
-      "text": "Thành ra một cây cầu, vẫn hai tên. Tập ba: sao lối đi bộ lại nằm ngoài vòm thép?",
+      "displayText": "Thành ra một cây cầu, vẫn hai tên.",
+      "spokenText": "Thành ra một cây cầu, vẫn hai tên.",
+      "text": "Thành ra một cây cầu, vẫn hai tên.",
       "captions": [
-        "Thành ra một cây cầu, vẫn hai tên.",
-        "Tập 3: sao lối đi bộ",
-        "lại nằm ngoài vòm thép?"
+        "Thành ra một cây cầu, vẫn hai tên."
       ],
       "phrases": [
-        {
-          "say": "Thành ra một cây cầu, vẫn hai tên.",
-          "rate": 0,
-          "pitch": 12,
-          "volume": 5,
-          "pause": 0.42,
-          "comma": 0.24,
-          "temperature": 0.84,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.18,
-          "pause_scale": 0.95,
-          "speed": 1.02,
-          "take": 11,
-          "delivery": {
-            "style": "ket",
-            "energy": 2,
-            "why": "Chốt, hơi cười"
-          }
-        },
-        {
-          "say": "Tập ba: sao lối đi bộ lại nằm ngoài vòm thép?",
-          "rate": 0,
-          "pitch": 14,
-          "volume": 2,
-          "pause": 0.0,
-          "comma": 0.28,
-          "temperature": 0.91,
-          "top_k": 30,
-          "top_p": 0.95,
-          "repetition_penalty": 1.18,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 4,
-          "delivery": {
-            "style": "hoi",
-            "energy": 3,
-            "why": "Hẹn tập sau"
-          }
-        }
+        { "say": "Thành ra một cây cầu, vẫn hai tên.", "rate": 0, "pitch": 12, "volume": 5, "pause": 0.0, "comma": 0.24, "temperature": 0.84, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.18, "pause_scale": 0.95, "speed": 1.02, "take": 11, "delivery": {"style": "ket", "energy": 2, "why": "Chốt, hơi cười"} }
       ],
       "gap_after_sec": 0.0
     }

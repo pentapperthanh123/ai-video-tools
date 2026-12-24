@@ -1,6 +1,6 @@
 """Sinh giọng cho một tập 3D: đọc vo.json, căn phụ đề theo displayText, xuất VO + timing + beats + SRT.
 
-Dùng chung từ tập 02 (tập 01 giữ bản riêng vì đã khóa trong render.lock.json). Mỗi tập có tools/build_vo.py gọi run():
+Dùng chung cho mọi tập. Mỗi tập có tools/build_vo.py gọi run():
     python projects/hue-3d/episodes/ep02/tools/build_vo.py             # đọc phần còn thiếu trong cache rồi ghép
     python projects/hue-3d/episodes/ep02/tools/build_vo.py --check     # chỉ kiểm chữ và mốc, không gọi máy đọc
     python projects/hue-3d/episodes/ep02/tools/build_vo.py --voice hai-dang --tempo 1.02
@@ -347,7 +347,8 @@ async def build(args: argparse.Namespace) -> int:
     sf.write(str(vo_wav), vo, SR, subtype="PCM_24")
 
     srt = "\n".join(f"{i + 1}\n{mv.fmt(c['start'])} --> {mv.fmt(c['end'])}\n{c['text']}\n" for i, c in enumerate(cues))
-    for p in (out_dir / f"{ep}.srt", proj.public / "subtitles" / f"{ep}.srt", proj.public / "subtitles" / f"{ep}.3d.srt"):
+    code = proj.short_name(ep)  # tập phụ: thư mục tên dài, file trong assets/public theo mã ngắn
+    for p in (out_dir / f"{ep}.srt", proj.public / "subtitles" / f"{code}.srt", proj.public / "subtitles" / f"{code}.3d.srt"):
         put(p, srt)
 
     def dump(p: Path, obj: object, indent: int | None = 1) -> None:

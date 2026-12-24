@@ -6,7 +6,7 @@ import { pj } from "../../sheet/kit";
 import { BEATS as B } from "./beats";
 import { Bubble, Paper } from "./cards";
 import { T_CALL, T_LINE, T_STRIKE } from "./counts";
-import { shotOf } from "./shots";
+import { CROWD, shotOf } from "./shots";
 import { C_TRUONG, CH } from "./ui";
 
 const ROWS = [
@@ -21,9 +21,9 @@ const Row: React.FC<{ i: number }> = ({ i }) => {
   return (
     <div style={{ position: "relative", height: 100, display: "flex", alignItems: "center", gap: 26, borderBottom: i < 3 ? "3px dashed rgba(122,74,40,0.45)" : undefined }}>
       <div style={{ ...body(38, t >= at ? "#7a4a28" : "rgba(122,74,40,0.35)"), width: 168, textAlign: "right", whiteSpace: "nowrap" }}>{year}</div>
-      <div style={{ opacity: Math.min(1, k * 2), transform: `translateX(${(1 - k) * 60}px)`, display: "flex", alignItems: "baseline", gap: 18 }}>
-        <span style={{ ...display(72, last ? GREEN : "#3b2413"), opacity: 1 - 0.45 * x, paddingTop: 12 }}>{name}</span>
-        {note ? <span style={{ ...body(29, "#8a6a4a"), fontWeight: 700, opacity: 1 - 0.45 * x, whiteSpace: "nowrap" }}>{note}</span> : null}
+      <div style={{ opacity: Math.min(1, k * 2), transform: `translateX(${(1 - k) * 60}px)`, display: "flex", alignItems: "baseline", gap: 14 }}>
+        <span style={{ ...display(70, last ? GREEN : "#3b2413"), opacity: 1 - 0.45 * x, paddingTop: 12 }}>{name}</span>
+        {note ? <span style={{ ...body(27, "#8a6a4a"), fontWeight: 700, opacity: 1 - 0.45 * x, whiteSpace: "nowrap" }}>{note}</span> : null}
       </div>
       {x > 0 ? <svg width={600} height={40} viewBox="0 0 600 40" style={{ position: "absolute", left: 186, top: 32, overflow: "visible" }}><path d="M4 24C120 8 220 34 330 18S520 10 588 22" fill="none" stroke={RED} strokeWidth={11} strokeLinecap="round" pathLength={1} strokeDasharray={`${x} 2`} /></svg> : null}
     </div>
@@ -44,7 +44,7 @@ const List: React.FC = () => {
   );
 };
 
-const CALLERS = [{ x: -126.2, z: -0.9, dy: -36, s: 58, tail: 0.72 }, { x: -127.2, z: 0.5, dy: -160, s: 74, tail: 0.5 }, { x: -126.0, z: 3.0, dy: -30, s: 58, tail: 0.7 }] as const;
+const CALLERS = [{ who: 0, dy: -36, s: 58, tail: 0.72 }, { who: 1, dy: -160, s: 74, tail: 0.5 }, { who: 3, dy: -30, s: 58, tail: 0.7 }] as const;
 const Calls: React.FC = () => {
   const t = useT(), s = shotOf("c3e"), end = s.b;
   if (t < s.a || t >= end) return null;
@@ -53,7 +53,7 @@ const Calls: React.FC = () => {
       <Put x={W / 2} y={734} o={win(t, B.c3_hue - 0.04, B.c3_goi - 0.12)} s={0.6 + 0.4 * pop(t, B.c3_hue - 0.04)} r={-2 + drift(t, 0.7, 2)}><Ink size={104}>CÒN NGƯỜI HUẾ?</Ink></Put>
       {CALLERS.map((c, i) => {
         if (t < T_CALL[i]) return null;
-        const p = pj(s, t, [c.x, 10.4, c.z]);
+        const [, x, z] = CROWD[c.who], p = pj(s, t, [x, 10.4, z]);
         return <Put key={i} x={Math.max(196, Math.min(W - 196, p.x))} y={p.y + c.dy - 44} ay={1} s={0.4 + 0.6 * pop(t, T_CALL[i], 10, 240)} o={win(t, T_CALL[i], end, 0.05)}><Bubble size={c.s} tail={c.tail} bg={i === 1 ? C_TRUONG : undefined}>Trường Tiền!</Bubble></Put>;
       })}
     </>

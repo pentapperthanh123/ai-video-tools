@@ -90,6 +90,20 @@ const resolveEpisodeContext = (projectSlug, epIdOrShort) => {
 };
 
 const num = (value, fallback) => (Number.isFinite(Number(value)) ? Number(value) : fallback);
+const normalizeHashtags = (input) => {
+  const parts = Array.isArray(input) ? input : String(input ?? "").split(/[\s,;]+/);
+  const seen = new Set();
+  const out = [];
+  for (const raw of parts) {
+    const clean = String(raw ?? "").trim().replace(/^#+/, "");
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(clean);
+  }
+  return out;
+};
 const clamp = (value, min, max, fallback) => (value !== undefined && value !== null && value !== "" && Number.isFinite(Number(value)) ? Math.max(min, Math.min(max, Number(value))) : fallback);
 const seedOf = (value) => Math.max(0, Math.min(2 ** 31 - 1, Math.trunc(num(value, 0))));
 const VIENEU_DEFAULTS = { temperature: 0.8, top_k: 25, top_p: 0.95, repetition_penalty: 1.2, use_ref_codes: true, audio_profile: "raw", pause_scale: 1.0 };
@@ -338,6 +352,7 @@ export const getEpisodeFullDetail = (projectSlug, epIdOrShort) => {
         qa_profile: override.qa_profile ?? "",
         cue_sheet: override.cue_sheet ?? "",
         note: override.note ?? "",
+        hashtags: normalizeHashtags(override.hashtags),
         tts_voice: override.tts_voice ?? "",
         show_subtitles: override.show_subtitles ?? epInfo.hasSrt,
         audio_enabled: override.audio_enabled ?? true,
@@ -381,6 +396,11 @@ export const patchEpisodeConfig = (projectSlug, epIdOrShort, body) => {
   if (body?.note !== undefined) {
     if (body.note) cur.note = String(body.note).trim();
     else delete cur.note;
+  }
+  if (body?.hashtags !== undefined) {
+    const tags = normalizeHashtags(body.hashtags);
+    if (tags.length > 0) cur.hashtags = tags;
+    else delete cur.hashtags;
   }
   if (body?.tts_voice !== undefined) {
     if (body.tts_voice) cur.tts_voice = String(body.tts_voice).trim();

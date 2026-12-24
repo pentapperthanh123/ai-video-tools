@@ -1,9 +1,9 @@
 // EP01: weather and chapter transitions of the HTML layer. All of it lies between the 3D stage and the fixed chrome,
-// so the top bar, the captions and the framed mascot never move with it.
+// so the top bar never moves with it.
 import React from "react";
 import { INK } from "../../tokens";
 import { clamp01, camEase } from "../../three/spec";
-import { BROWN, GOLD, H, OLD, Svg, useT, W } from "./ui";
+import { BROWN, H, OLD, Svg, useT, W } from "./ui";
 
 /** repeatable 0..1 value from an index: frames render out of order on several threads, so nothing may be random */
 export const h1 = (i: number, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7 + 17.3) * 43758.5453; return s - Math.floor(s); };
@@ -122,17 +122,4 @@ const CloudWipe: React.FC<{ readonly at: number }> = ({ at }) => {
   return <Svg>{bank(21, 1.06, INK, 0)}{bank(21, 1, "#39434f", 0)}{rows}</Svg>;
 };
 
-/** chapter 4 → 5: the picture closes to a point and opens again at night */
-const Iris: React.FC<{ readonly at: number }> = ({ at }) => {
-  const t = useT(), a = 0.3, b = 0.42, cx = W / 2, cy = 760, R = 1300;
-  if (t < at - a || t >= at + b) return null;
-  const r = Math.max(1, R * (t < at ? 1 - camEase((t - at + a) / a) : camEase((t - at) / b)));
-  return (
-    <Svg>
-      <path fillRule="evenodd" fill={INK} d={`M-10 -10H${W + 10}V${H + 10}H-10Z M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`} />
-      <circle cx={cx} cy={cy} r={r + 7} fill="none" stroke={GOLD} strokeWidth={14} />
-    </Svg>
-  );
-};
-
-export const Transitions: React.FC<{ readonly page: number; readonly cloud: number; readonly iris: number }> = ({ page, cloud, iris }) => <><PageTurn at={page} /><CloudWipe at={cloud} /><Iris at={iris} /></>;
+export const Transitions: React.FC<{ readonly page: number; readonly cloud: number }> = ({ page, cloud }) => <><PageTurn at={page} /><CloudWipe at={cloud} /></>;

@@ -57,7 +57,7 @@ const Coin: React.FC = () => {
   return (
     <>
       <Put x={W / 2} y={334} o={win(t, a + 0.1, end)} style={{ ...body(44, PAPER), background: INK, borderRadius: 99, padding: "8px 34px" }}>Đồng tiền đúc ở đây</Put>
-      <Put x={W / 2} y={446} r={drift(t, 0.4, 2.6)} style={{ display: "flex", gap: 18 }}>
+      <Put x={W / 2} y={446} r={drift(t, 0.4, 2.6)} style={{ display: "flex", gap: 30 }}>
         {NAMES.map(([id, w], i) => { const k = pop(t, T_CHAR[i], 11, 240); return <div key={id} style={{ transform: `scale(${0.4 + 0.6 * k})`, opacity: Math.min(1, k * 2) }}><Ink size={82} color={GOLD}>{w}</Ink></div>; })}
       </Put>
       {NAMES.map(([id, w], i) => {

@@ -1,7 +1,7 @@
 // EP02 · chương 5: tên đúng theo nhà nghiên cứu, cầu sơn lại năm 2026, và hai tấm biển vẫn còn.
 import React from "react";
 import { INK } from "../../tokens";
-import { body, box, display, drift, GOLD, GREEN, Ink, PAPER, Pill, Pin, pop, Put, ramp, RED, Stamp, useT, W, win } from "../../sheet/kit";
+import { body, display, drift, GOLD, GREEN, Ink, PAPER, Pill, Pin, pop, Put, ramp, RED, Stamp, useT, W, win } from "../../sheet/kit";
 import { BEATS as B } from "./beats";
 import { Mark, News, Paper } from "./cards";
 import { T_COAT } from "./counts";
@@ -60,7 +60,7 @@ const Clipping: React.FC = () => {
 };
 
 const Still: React.FC = () => {
-  const t = useT(), a = B.c5_ra - 0.02, end = B.c5_t3 - 0.1, s = shotOf("c5d");
+  const t = useT(), a = B.c5_ra - 0.02, end = CH.c5.end + 1.2, s = shotOf("c5d"); // last picture: it stays until the video fades out
   if (t < a || t >= end) return null;
   return (
     <>
@@ -68,22 +68,6 @@ const Still: React.FC = () => {
       <Put x={W / 2} y={508} o={win(t, B.c5_hai - 0.3, end)} s={0.55 + 0.45 * pop(t, B.c5_hai - 0.3, 11, 220)} r={2 + drift(t, 0.6, 2.1)}><Ink size={168} color={GOLD}>VẪN 2 TÊN</Ink></Put>
       <Pin shot={s} at={B.c5_hai - 0.1} until={end} world={[-123.4, 12.4, 5.4]} size={46} bg={C_TRUONG} lift={64} dx={-70}>TRƯỜNG TIỀN</Pin>
       <Pin shot={s} at={B.c5_hai + 0.06} until={end} world={[-121.2, 13.1, -3.75]} size={46} bg={C_TRANG} lift={64} dx={64}>TRÀNG TIỀN</Pin>
-    </>
-  );
-};
-
-const Next: React.FC = () => {
-  const t = useT(), a = B.c5_t3 - 0.06, end = CH.c5.end + 1.2, s = shotOf("c5e");
-  if (t < a || t >= end) return null;
-  return (
-    <>
-      <Put x={W / 2} y={322} ay={0} s={(1.4 - 0.4 * pop(t, a, 12, 200)) * (1 + drift(t, 0.01, 1.4))} o={win(t, a, end, 0.06)} r={-2 + drift(t, 0.5, 2.3)}>
-        <div style={{ ...box(PAPER, INK, "24px 50px 22px"), borderWidth: 9, textAlign: "center", boxShadow: `14px 16px 0 ${INK}` }}>
-          <Ink size={176} color={RED}>TẬP 03</Ink>
-          <div style={{ ...display(60, INK), marginTop: 18, lineHeight: 1.14 }}>Sao lối đi bộ<br />nằm ngoài vòm thép?</div>
-        </div>
-      </Put>
-      <Pin shot={s} at={B.c5_loi - 0.05} until={end} world={[-86, 8.5, 4.9]} size={52} bg={GOLD} lift={150} down dx={40}>LỐI ĐI BỘ</Pin>
     </>
   );
 };
@@ -101,7 +85,6 @@ export const Chapter5: React.FC = () => {
       <Clipping />
       <Boards shot={shotOf("c5d")} />
       <Still />
-      <Next />
     </>
   );
 };

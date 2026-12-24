@@ -6,27 +6,27 @@
   "master_file": "episodes\\ep01\\out\\ep01_master.wav",
   "measurements": {
     "integrated_lufs": -16.0,
-    "lra_lu": 2.0,
+    "lra_lu": 1.9,
     "true_peak_dbtp": -1.5,
     "dead_air_spans": [],
     "loud_sfx_collisions": [],
     "vo_to_bgm_ratio": {
-      "active_vo_windows": 812,
-      "avg_vo_rms_dbfs": -23.38,
-      "avg_ducked_bed_rms_dbfs": -35.7,
-      "avg_vo_to_bed_db": 12.32,
-      "min_vo_to_bed_db": -5.69
+      "active_vo_windows": 702,
+      "avg_vo_rms_dbfs": -23.21,
+      "avg_ducked_bed_rms_dbfs": -41.1,
+      "avg_vo_to_bed_db": 17.89,
+      "min_vo_to_bed_db": -0.26
     },
     "clipped_samples": 0,
     "mono_compatibility": {
-      "correlation": 0.936,
-      "mono_loss_db": 0.14,
+      "correlation": 0.988,
+      "mono_loss_db": 0.03,
       "ok": true
     },
     "loud_sfx_stacks_over_2": [],
-    "duration_s": 104.53,
-    "expected_duration_s": 104.53,
-    "sfx_cue_count": 100
+    "duration_s": 89.1,
+    "expected_duration_s": 89.1,
+    "sfx_cue_count": 90
   },
   "checks": {
     "lufs_in_target_range": true,
@@ -37,7 +37,7 @@
     "no_clipping": true,
     "max_2_loud_sfx_stacked": true,
     "duration_matches_video": true,
-    "micro_length_ok": false
+    "micro_length_ok": true
   },
-  "passed": false
+  "passed": true
 }

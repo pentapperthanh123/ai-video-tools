@@ -1,5 +1,5 @@
 ﻿import React, { useEffect, useState } from "react";
-import { Check, ChevronRight, Film, FolderKanban, FolderPlus, Image as ImageIcon, Play, Save, Sliders, Tags } from "lucide-react";
+import { Check, ChevronRight, Film, FolderKanban, FolderPlus, Hash, Image as ImageIcon, Play, Save, Sliders, Tags } from "lucide-react";
 import { api, formatBytes } from "../api/client";
 import { FilterBar } from "../components/FilterBar";
 import { Modal } from "../components/Modal";
@@ -20,6 +20,7 @@ import { usePagedResource } from "../hooks/usePagedResource";
 import { useUrlSearchParam } from "../hooks/usePortalRouter";
 import { useClipPlayer } from "../hooks/useClipPlayer";
 import { useVoiceLibrary } from "../hooks/useVoiceLibrary";
+import { copyTextToClipboard, formatHashtags } from "../utils/hashtags";
 import type { CatalogData, EpisodeInfo, ProjectSummary, SubtitlePresetConfig, VideoCategory } from "../types/studio";
 
 type CategoryTab = "episodes" | "projects" | "subcategories" | "config";
@@ -417,6 +418,23 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
                         </button>
                         <button type="button" className="btn btn-sm" onClick={() => openEpPreview(ep)}>
                           Output
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          title={ep.hashtags && ep.hashtags.length > 0 ? `Copy hashtag: ${formatHashtags(ep.hashtags)}` : "Chưa có hashtag — bấm để cấu hình"}
+                          onClick={async () => {
+                            const txt = formatHashtags(ep.hashtags);
+                            if (!txt) {
+                              onToast("Tập này chưa có hashtag — mở Tuỳ chỉnh để thêm.");
+                              onOpenEpisode(pSlug, ep.id);
+                              return;
+                            }
+                            const ok = await copyTextToClipboard(txt);
+                            onToast(ok ? `Đã copy hashtag ${ep.short.toUpperCase()}: ${txt}` : "Không thể copy clipboard");
+                          }}
+                        >
+                          <Hash size={12} />
                         </button>
                       </div>
                       <div className="row" style={{ gap: 4 }}>

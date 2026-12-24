@@ -43,6 +43,13 @@
       "kind": "mascot",
       "license": "series original",
       "source": "projects/hue-history/assets/mascot (Mèo Mệ, locked design)"
+    },
+    {
+      "id": "mascot_3d_meo_me",
+      "path": "assets/public/models/meo_me.glb",
+      "kind": "3d_character",
+      "license": "series original",
+      "source": "Blender 5.3.1 procedural bmesh build via assets/src/blender/build_meo_me.py -> meo_me.blend"
     }
   ]
 }

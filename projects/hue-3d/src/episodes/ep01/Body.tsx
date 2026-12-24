@@ -8,11 +8,10 @@ import { Chapter1 } from "./chapter1";
 import { BlueprintLens, Chapter2 } from "./chapter2";
 import { Chapter3 } from "./chapter3";
 import { Chapter4 } from "./chapter4";
-import { Chapter5 } from "./chapter5";
 import { Transitions } from "./fx";
 import { EP01_BRIDGE, SET_ID } from "./set";
 import { SHOTS } from "./shots";
-import { CH, ClockProvider, MascotFrame, Sheet, TopBar } from "./ui";
+import { CH, ClockProvider, Sheet, TopBar } from "./ui";
 
 const SETS = { [SET_ID]: EP01_BRIDGE };
 /** Frame 0 is the cover: players and TikTok take a video's first frame as its thumbnail. Rendered cover, copied by tools/make_cover.py. */
@@ -35,10 +34,8 @@ export const Ep01Body: React.FC = () => {
           <Chapter2 />
           <Chapter3 />
           <Chapter4 />
-          <Chapter5 />
-          <Transitions page={CH.c3.start} cloud={CH.c4.start} iris={CH.c5.start} />
+          <Transitions page={CH.c3.start} cloud={CH.c4.start} />
           <TopBar />
-          <MascotFrame />
         </Sheet>
       </ClockProvider>
       {frame === 0 && durationInFrames > 1 ? <Img src={staticFile(COVER)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} /> : null}

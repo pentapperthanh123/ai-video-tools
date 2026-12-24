@@ -2,13 +2,14 @@
 // (src/three/sets) built lazily the first time a shot uses them. update(shot, t, cam, scene) poses everything as a
 // pure function of (shot, t). Sky / water / light handling follows the cartoon-3d-short template world.ts (MIT).
 import * as THREE from "three";
+import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { ctex, cloudHD } from "./engine/paint";
 import { LIGHTS, LOOK, LightPreset } from "./engine/lights";
-import { TONE, CHAR, untone } from "./engine/shade";
+import { TONE, CHAR, FIGURE, untone } from "./engine/shade";
 import { NOINK } from "./engine/ink";
 import { River } from "./engine/water";
 import { Cast } from "./cast";
-import { applyCam, camAt, MascotPose, ShotSpec, V3 } from "./spec";
+import { applyCam, camAt, ShotSpec, V3 } from "./spec";
 import type { SetCtx, SetDef, SetInstance } from "./sets/types";
 import { Batch, flat, rng } from "./kit";
 
@@ -44,7 +45,7 @@ export class HueWorld {
   private cast: Cast;
   private ctx: SetCtx;
 
-  constructor(private defs: Readonly<Record<string, SetDef>>, mascots: Record<MascotPose, THREE.Texture>) {
+  constructor(private defs: Readonly<Record<string, SetDef>>, mascotGltf: GLTF) {
     const R = this.root;
     this.skyMat = new THREE.ShaderMaterial({
       uniforms: { c0: { value: new THREE.Color() }, c1: { value: new THREE.Color() }, c2: { value: new THREE.Color() },
@@ -85,7 +86,7 @@ export class HueWorld {
       water: (g) => this.river.mesh(g),
       hills: (parent, o) => hills(parent, o),
     };
-    this.cast = new Cast(R, mascots);
+    this.cast = new Cast(R, mascotGltf);
   }
 
   dispose() { this.river.dispose(); }
@@ -152,6 +153,7 @@ export class HueWorld {
     this.sun.shadow.bias = L.bias; this.sun.shadow.normalBias = L.normalBias * (Rr / 12);
     TONE.uLitCol.value.set(...L.lit); TONE.uShadeCol.value.set(...L.shade); TONE.uShadeLift.value.set(...L.lift);
     TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...K.bounce); TONE.uSat.value = K.sat;
+    FIGURE.uLitCol.value.set(...K.figure.lit); FIGURE.uShadeCol.value.set(...K.figure.shade); FIGURE.uShadeLift.value.set(...K.figure.lift);
     CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
     // ---- sky, fog, sun disc, clouds ----

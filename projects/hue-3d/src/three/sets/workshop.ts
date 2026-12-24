@@ -70,7 +70,7 @@ const shed = (b: Batch, x: number, z: number, w: number, d: number, h: number, y
     const g = new THREE.BoxGeometry(w + 1.4, 0.34, len, 1, 1, 1);
     const uv = g.getAttribute("uv") as THREE.BufferAttribute;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * (w + 1.4)) / 3.2, (uv.getY(i) * len) / 3.2);
-    g.translate(0, 0, (s * len) / 2); g.rotateX(s * a); g.translate(0, h + rise + 0.25, 0);
+    g.translate(0, 0, (s * len) / 2); g.rotateX(s * a); g.translate(0, h + rise + 0.25 + (s > 0 ? 0.006 : 0), 0);
     b.add(g, straw, m);
   }
   b.add(rod([-w / 2 - 0.8, h + rise + 0.45, 0], [w / 2 + 0.8, h + rise + 0.45, 0], 0.2, 7), dark, m);
@@ -98,10 +98,10 @@ const bamboo = (b: Batch, x: number, y: number, z: number, s: number, r: () => n
   }
 };
 const crown = (b: Batch, x: number, y: number, z: number, s: number, r: () => number) => {
-  b.add(rod([x, y, z], [x, y + 2.8 * s, z], 0.24 * s, 6), flat("#6b4a35"));
+  b.add(rod([x, y, z], [x, y + 3.0 * s, z], 0.24 * s, 6), flat("#6b4a35"));
   for (let k = 0; k < 4; k++) {
-    const g = new THREE.IcosahedronGeometry((1.5 + r() * 0.7) * s, 0);
-    g.translate(x + (r() - 0.5) * 2 * s, y + (3.2 + r() * 1.5) * s, z + (r() - 0.5) * 2 * s); b.add(g, flat(r() < 0.5 ? "#5f8a4a" : "#6f9a52"));
+    const g = new THREE.IcosahedronGeometry((1.65 + r() * 0.5) * s, 0);
+    g.translate(x + (r() - 0.5) * 1.4 * s, y + (3.0 + r() * 0.9) * s, z + (r() - 0.5) * 1.4 * s); b.add(g, flat(r() < 0.5 ? "#5f8a4a" : "#6f9a52"));
   }
 };
 
@@ -181,9 +181,10 @@ export const WORKSHOP: SetDef = {
     }
     land.build(G, { cast: false });
 
-    // ---- landing: a few planks on posts, left when the mint is gone ----
+    // ---- landing: inclined stringers connecting all 9 planks down to posts ----
     const jetty = new Batch(), plank = lam("planksHD", () => ({ map: planksHD() })), wood = flat(WOOD);
     for (let i = 0; i < 9; i++) jetty.add(box(116.5 + i * 1.2, 1.55 + i * 0.36, -1.9, 117.6 + i * 1.2, 1.7 + i * 0.36, 1.9, 4), plank);
+    for (const z of [-1.45, 1.45]) jetty.add(beam([116.5, 1.52, z], [127.6, 4.78, z], 0.24, 0.28), wood);
     for (const x of [117.2, 120.6, 124]) for (const z of [-1.8, 1.8]) jetty.add(rod([x, -1, z], [x, 3.4 + (x - 117) * 0.3, z], 0.14, 6), wood);
     jetty.build(G);
 
@@ -236,10 +237,13 @@ export const WORKSHOP: SetDef = {
     // chopping blocks
     const [cx, cy, cz] = MINT.CANNON;
     for (const z of [0.55, 3.0]) works.add(boxC(cx, cy + 0.3, cz + z - L / 2, 1.5, 0.6, 0.55), wood);
-    // mould: two rows of coins along a runner, laid open so that the metal can be seen running in
+    // mould: two rows of coins along a runner + wrought-iron pivoting cradle stand supporting the pouring ladle
     const [mx, my, mz] = MINT.MOULD;
     works.add(boxC(mx, my + 0.35, mz, 3.3, 0.7, 6.4), flat("#6d4a34"));
     works.add(boxC(mx, my + 0.72, mz, 2.9, 0.08, 6.0), flat("#3f2e2a"));
+    works.add(rod([mx - 0.8, my, mz - 3.45], [mx - 0.8, my + 2.15, mz - 3.45], 0.09, 6), flat("#3f3538"));
+    works.add(rod([mx + 0.8, my, mz - 3.45], [mx + 0.8, my + 2.15, mz - 3.45], 0.09, 6), flat("#3f3538"));
+    works.add(rod([mx - 0.85, my + 2.15, mz - 3.45], [mx + 0.85, my + 2.15, mz - 3.45], 0.09, 6), flat("#3f3538"));
     // mats under the strings of coins
     const [sx, sy, sz] = MINT.STRINGS;
     for (const k of [0, 1, 2]) works.add(boxC(sx + 0.2 * k, sy + 0.12, sz + k * 5.2, 5.6, 0.06, 4.4), flat(k % 2 ? "#cdb377" : "#d8c088"));
@@ -296,7 +300,7 @@ export const WORKSHOP: SetDef = {
       const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: haze(), color: new THREE.Color("#ff8a30"), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false }));
       m.position.set(x, y, z); m.scale.setScalar(s); m.layers.set(NOINK); M.add(m); return m;
     });
-    const mouldHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haze(), color: new THREE.Color("#ffa040"), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false }));
+    const mouldHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haze(), color: new THREE.Color("#ffa040"), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false, fog: false }));
     mouldHalo.position.set(mx, my + 1.3, mz); mouldHalo.scale.setScalar(6.5); mouldHalo.layers.set(NOINK); M.add(mouldHalo);
     const smokeM = flat("#cfc3b6"), smoke = Array.from({ length: 13 }, (_, k) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), smokeM); m.castShadow = false; m.receiveShadow = false; M.add(m); return { m, k }; });
 
@@ -304,11 +308,20 @@ export const WORKSHOP: SetDef = {
     const coinG = new THREE.Group(); coinG.position.set(...MINT.COIN); G.add(coinG);
     const chars = buildCoin(coinG);
 
-    // ferry
+    // ferry: pointed ends flush against ±4.2 hull & upright arched canopy over +y deck
     const boat = new THREE.Group(), bb = new Batch(), hull = flat("#5a3b2a");
     bb.add(boxC(0, 0.35, 0, 8.4, 0.7, 2), hull);
-    for (const s of [-1, 1]) { const tip = new THREE.ConeGeometry(1, 2.8, 4); tip.rotateZ(-s * Math.PI / 2); tip.scale(1, 0.38, 1); tip.translate(s * 5.4, 0.45, 0); bb.add(tip, hull); }
-    const cab = new THREE.CylinderGeometry(1.15, 1.15, 3.2, 12, 1, true, 0, Math.PI); cab.rotateZ(Math.PI / 2); cab.rotateX(-Math.PI / 2); cab.translate(-1.2, 0.75, 0);
+    for (const s of [-1, 1]) {
+      const tip = new THREE.ConeGeometry(1.0 * Math.SQRT2, 2.2, 4);
+      tip.rotateY(Math.PI / 4);
+      tip.scale(1, 1, 0.7 / 2.0);
+      tip.rotateZ(-s * Math.PI / 2);
+      tip.translate(s * 5.28, 0.35, 0);
+      bb.add(tip, hull);
+    }
+    const cab = new THREE.CylinderGeometry(1.1, 1.1, 3.2, 12, 1, true, 0, Math.PI);
+    cab.rotateZ(Math.PI / 2);
+    cab.translate(-1.2, 0.7, 0);
     bb.add(cab, lam("boatMat", () => ({ color: "#a7834f", side: THREE.DoubleSide })));
     bb.add(beam([3.2, 1.2, -0.9], [5.2, -0.6, -3.1], 0.12), flat(BAMBOO)); bb.build(boat); G.add(boat);
     const boat2 = boat.clone(); boat2.rotation.y = 0.5; G.add(boat2);
@@ -344,7 +357,7 @@ export const WORKSHOP: SetDef = {
         const tone = (m: THREE.MeshBasicMaterial, k: number) => m.color.copy(hot.set("#ffb040").multiplyScalar(2.7)).lerp(cold, k);
         tone(runner.material as THREE.MeshBasicMaterial, cool);
         tree.discs.forEach((m, k) => { const s = clamp01((front - (Math.floor(k / 2) + 0.5) / 6.4) * 9); m.visible = s > 0.02; m.scale.set(s, 1, s); tone(tree.mats[k], clamp01(cool * 1.5 - 0.04 * k)); });
-        mouldHalo.visible = pour > 0.05; (mouldHalo.material as THREE.SpriteMaterial).opacity = 0.7 * Math.min(1, front * 2) * (1 - 0.92 * cool);
+        mouldHalo.visible = pour > 0.05; (mouldHalo.material as THREE.SpriteMaterial).opacity = 0.45 * Math.min(1, front * 2) * (1 - 0.92 * cool);
         // strings of coins
         strMesh.visible = (q.coins ?? 0) > 0; strMesh.geometry.setDrawRange(0, Math.round(strings * clamp01(q.coins ?? 0)) * perString);
         // big coin

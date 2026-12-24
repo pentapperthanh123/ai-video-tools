@@ -1,22 +1,5 @@
 {
- "_doc": "hue-3d outro sound using verified CC0 Freesound studio assets (cold-open at 0.0s, intro_sec=0).",
+ "_doc": "hue-3d không có intro và outro riêng (intro_sec = outro_sec = 0): video mở thẳng vào câu đầu, kết ở câu chốt.",
  "bus2_hero_sfx": [],
- "bus3_ui_sfx": [
-  {
-   "id": "outro_card_pop",
-   "anchor": "outro",
-   "time_s": 0.1,
-   "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav",
-   "x": 300,
-   "gain_db": -12.0
-  },
-  {
-   "id": "outro_follow_pop",
-   "anchor": "outro",
-   "time_s": 0.65,
-   "asset": "assets/audio/library/ui_sfx/dossier_tap_01.wav",
-   "x": 300,
-   "gain_db": -13.0
-  }
- ]
+ "bus3_ui_sfx": []
 }
