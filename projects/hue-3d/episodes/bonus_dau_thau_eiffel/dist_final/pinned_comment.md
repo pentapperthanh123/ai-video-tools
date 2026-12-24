@@ -1,3 +1,0 @@
-- Tháng 10/1897 xét 5 hồ sơ; 5/11/1897 (Công báo Đông Dương) Schneider & Letellier trúng thầu.
-- Levallois-Perret (Eiffel) trượt thầu, nhận 2.000 franc tiền thưởng giữ bản vẽ (theo TS. Trần Đình Hằng).
-- Năm 1937 lấy lại tên Eiffel, cùng thợ Huế đại trùng tu 29 tháng.

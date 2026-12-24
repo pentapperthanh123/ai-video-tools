@@ -73,3 +73,9 @@ projects/*/audit/video_qa/*/safe_zone_overlay.png
 
 # Output t?p hue-3d: gi? master mp3 (nh?), v?n b? video và wav
 !projects/hue-3d/episodes/*/out/*.mp3
+
+# File t? sinh khi render (d?ng l?i du?c t? script/job): không commit
+projects/*/episodes/*/out/
+projects/*/episodes/*/dist_final/
+projects/*/audit/video_qa/
+audit/video_qa/
