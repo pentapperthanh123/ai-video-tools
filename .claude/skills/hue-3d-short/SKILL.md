@@ -33,6 +33,9 @@ Skill điều phối riêng cho kênh `hue-3d` (Remotion + `@remotion/three`, `1
 
 - Không tái sử dụng bộ tiếng trượt giấy/bút dạ của series comic 2D.
 - Dùng `episodes/<ep>/tools/build_cues.py` và thư viện `assets/audio/library/` (tiếng bật nhãn mềm `label_pop_soft`, gió lướt cắt cảnh `cam_glide`/`whoosh`, tiếng búa tán đinh, sông/chim/côn trùng theo ánh sáng ngày–đêm–hoàng hôn).
+- **Chọn tiếng theo vật trong hình:** đèn bật dùng tiếng "phụp" êm (`light_on`), thép đặt xuống dùng `span_set`, đá và bê tông dùng `concrete_thud`. Chữ hiện ra thì không kèm tiếng. Không dùng chuông, bíp, tíc tắc khi đếm. Con dấu chỉ dành cho 2–3 câu chốt của tập.
+- **Nhạc nền một mạch:** dùng một bản nhạc hoặc các bản cùng tác giả, cùng giọng; ghép bằng `tools/build_score.py` (ghim vạch nhịp vào mốc chương), không nối nhiều bản không liên quan. Nguồn CC0 phải có trong `assets/audio/sources_audio.json`.
+- **Từ tập 02, dùng phần chung trong `projects/hue-3d/scripts/`:** `episode_vo.py` (đọc lời, mốc, phụ đề), `episode_sound.py` (tổng hợp tiếng, ghép nhạc, bảng cue tự hạ tiếng đè lời đọc), `make_cover.py <ep>`, `package_episode.py <ep> [--check]`. `tools/` của tập chỉ khai báo tiếng, nhạc và mốc riêng; lấy `episodes/ep02/tools/` làm mẫu. Tập 01 giữ bản riêng vì đã khóa.
 - Trộn chuẩn 5-bus bằng `python scripts/studio.py mix --project hue-3d --ep <ep>` (sidechain ducking + 2-pass loudnorm đạt `-16 ± 1 LUFS`, `TP <= -1.5 dBTP` cho `tiktok_9x16`).
 
 ## 4. Pipeline đồng bộ tránh lệch bản render

@@ -5,6 +5,7 @@ import { FilterBar } from "../components/FilterBar";
 import { Modal } from "../components/Modal";
 import { PaginationBar } from "../components/PaginationBar";
 import { ProjectStatusBadge } from "../components/StatusBadge";
+import { VoiceSelect } from "../components/VoiceSelect";
 import { PAGE_SIZE_OPTIONS } from "../constants/api";
 import {
   CAPTION_BOX_MODE_OPTIONS,
@@ -13,11 +14,12 @@ import {
   NO_BOX_SUBTITLE_EFFECTS,
   PROJECT_STATUS_OPTIONS,
   SUBTITLE_EFFECT_OPTIONS,
-  TTS_VOICE_OPTIONS,
 } from "../constants/studio";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import { usePagedResource } from "../hooks/usePagedResource";
 import { useUrlSearchParam } from "../hooks/usePortalRouter";
+import { useClipPlayer } from "../hooks/useClipPlayer";
+import { useVoiceLibrary } from "../hooks/useVoiceLibrary";
 import type { CatalogData, EpisodeInfo, ProjectSummary, SubtitlePresetConfig, VideoCategory } from "../types/studio";
 
 type CategoryTab = "episodes" | "projects" | "subcategories" | "config";
@@ -55,6 +57,8 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
   const [defaultProfile, setDefaultProfile] = useState(category.default_profile);
   const [defaultTheme, setDefaultTheme] = useState(category.default_theme);
   const [defaultPacks, setDefaultPacks] = useState<string[]>(category.default_packs);
+  const { voices } = useVoiceLibrary();
+  const player = useClipPlayer(onToast);
   const [defaultVoice, setDefaultVoice] = useState(category.default_tts_voice ?? "vi-VN-HoaiMyNeural");
   const [sub, setSub] = useState({ ...DEFAULT_SUBTITLE_PRESET, ...(category.default_subtitle ?? {}) });
   const [saving, setSaving] = useState(false);
@@ -657,16 +661,10 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
                 ))}
               </select>
             </label>
-            <label className="field">
+            <div className="field">
               <span className="field-label">Giọng đọc TTS mặc định</span>
-              <select className="select" value={defaultVoice} onChange={(e) => setDefaultVoice(e.target.value)}>
-                {TTS_VOICE_OPTIONS.map((v) => (
-                  <option key={v.value} value={v.value}>
-                    {v.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+              <VoiceSelect value={defaultVoice} voices={voices} player={player} onChange={setDefaultVoice} />
+            </div>
           </div>
 
           <div className="field">

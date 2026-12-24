@@ -1,12 +1,25 @@
 import React, { useEffect, useState } from "react";
-import { Mic, RefreshCw, Save, Volume2 } from "lucide-react";
-import { TTS_ENGINE, TTS_ENGINE_OPTIONS, TTS_VOICE_OPTIONS, VIET_TTS_DEFAULT_URL } from "../constants/studio";
-import { useTrackedJob, useTtsStatus } from "../hooks/useTtsStatus";
-import type { EpisodeVoConfig, EpisodeVoScene } from "../types/studio";
+import { Mic, RefreshCw, Save, Sliders } from "lucide-react";
+import { api } from "../api/client";
+import { DEFAULT_VIENEU_TUNING, ONLINE_VOICE_OPTIONS, TTS_ENGINE, TTS_ENGINE_OPTIONS } from "../constants/studio";
+import { STORAGE_KEYS } from "../constants/routes";
+import { useClipPlayer } from "../hooks/useClipPlayer";
+import { useTrackedJob } from "../hooks/useTrackedJob";
+import { useVoiceLibrary } from "../hooks/useVoiceLibrary";
+import type { EpisodeVoConfig, EpisodeVoLine, EpisodeVoScene, VieneuTuning } from "../types/studio";
+import { applyDelivery, clearDelivery, fillForEngine, hasOwnDelivery, lineTuning, supportsDelivery } from "../utils/voiceDelivery";
+import { VoiceDirector } from "./VoiceDirector";
+import { VoiceLineRow } from "./VoiceLineRow";
+import { VoiceSelect } from "./VoiceSelect";
+import { VoiceServerBar } from "./VoiceServerBar";
+import { isTuningCustomized, VoiceTuningControls } from "./VoiceTuningControls";
 
 type EpisodeVoiceoverPanelProps = {
+  projectSlug: string;
+  epId: string;
   epShort: string;
   voExists: boolean;
+  voTool: string | null;
   voConfig: EpisodeVoConfig;
   voFilePath: string;
   audioRelPath: string | null;
@@ -15,11 +28,15 @@ type EpisodeVoiceoverPanelProps = {
   onSaveVo: (vo: EpisodeVoConfig) => Promise<unknown>;
   onRegenerateVo: (vo: EpisodeVoConfig) => Promise<void>;
   onJobSucceeded: () => void;
+  onToast: (msg: string) => void;
 };
 
 export const EpisodeVoiceoverPanel: React.FC<EpisodeVoiceoverPanelProps> = ({
+  projectSlug,
+  epId,
   epShort,
   voExists,
+  voTool,
   voConfig,
   voFilePath,
   audioRelPath,
@@ -28,25 +45,87 @@ export const EpisodeVoiceoverPanel: React.FC<EpisodeVoiceoverPanelProps> = ({
   onSaveVo,
   onRegenerateVo,
   onJobSucceeded,
+  onToast,
 }) => {
   const [vo, setVo] = useState<EpisodeVoConfig>(voConfig);
-  const { status: ttsStatus, checking, checkHealth } = useTtsStatus(voConfig.viet_tts_url || VIET_TTS_DEFAULT_URL);
+  const [showTuning, setShowTuning] = useState(false);
+  const [directing, setDirecting] = useState(false);
+  const [directError, setDirectError] = useState<string | null>(null);
+  const [directNote, setDirectNote] = useState<{ text: string; skipped: string[] } | null>(null);
+  const [undo, setUndo] = useState<EpisodeVoConfig | null>(null);
+  const [autoDirect, setAutoDirect] = useState(() => window.localStorage.getItem(STORAGE_KEYS.VOICE_AUTO_DIRECT) !== "0");
+  const lib = useVoiceLibrary();
+  const player = useClipPlayer(onToast);
   const trackedJob = useTrackedJob(trackedJobId, onJobSucceeded);
 
   useEffect(() => {
     setVo(voConfig);
+    setUndo(null);
   }, [voConfig]);
 
-  const matchingVoices = TTS_VOICE_OPTIONS.filter((v) =>
-    vo.engine === TTS_ENGINE.VIET_TTS ? v.engine === TTS_ENGINE.VIET_TTS : vo.engine === TTS_ENGINE.EDGE_TTS ? v.engine === TTS_ENGINE.EDGE_TTS : true,
-  );
-  const isCustomVoice = !matchingVoices.some((v) => v.value === vo.voice) && !TTS_VOICE_OPTIONS.some((v) => v.value === vo.voice);
+  const isVieneu = vo.engine === TTS_ENGINE.VIENEU;
+  const knownVoice = !isVieneu || lib.voices.some((v) => v.id === vo.voice);
+  const tuning: VieneuTuning = {
+    temperature: vo.temperature ?? DEFAULT_VIENEU_TUNING.temperature,
+    top_k: vo.top_k ?? DEFAULT_VIENEU_TUNING.top_k,
+    top_p: vo.top_p ?? DEFAULT_VIENEU_TUNING.top_p,
+    repetition_penalty: vo.repetition_penalty ?? DEFAULT_VIENEU_TUNING.repetition_penalty,
+    use_ref_codes: vo.use_ref_codes ?? DEFAULT_VIENEU_TUNING.use_ref_codes,
+    audio_profile: vo.audio_profile ?? DEFAULT_VIENEU_TUNING.audio_profile,
+    pause_scale: vo.pause_scale ?? DEFAULT_VIENEU_TUNING.pause_scale,
+  };
+  const tuningActive = isTuningCustomized(tuning);
 
-  const updateSceneText = (idx: number, text: string) => {
+  const updateScene = (idx: number, patch: Partial<EpisodeVoScene>) => {
     setVo((prev) => {
-      const nextScenes: EpisodeVoScene[] = prev.scenes.map((sc, i) => (i === idx ? { ...sc, text } : sc));
+      const nextScenes: EpisodeVoScene[] = prev.scenes.map((sc, i) => (i === idx ? { ...sc, ...patch } : sc));
       return { ...prev, scenes: nextScenes };
     });
+  };
+
+  const allLines = vo.scenes.flatMap((s) => (s.lines ?? []).map((line) => ({ scene: s.id, line })));
+  const canDirect = supportsDelivery(vo.engine);
+  const linesDone = allLines.filter(({ line }) => hasOwnDelivery(line, vo.engine)).length;
+
+  const updateLine = (sceneIdx: number, lineIdx: number, next: EpisodeVoLine) =>
+    updateScene(sceneIdx, { lines: vo.scenes[sceneIdx].lines?.map((l, i) => (i === lineIdx ? next : l)) });
+
+  /** Gửi cả lời thoại cho agent để nó hiểu ngữ cảnh; `onlyMissing` thì chỉ nhận kết quả cho câu chưa có ngữ điệu riêng. */
+  const direct = async (onlyMissing: boolean): Promise<EpisodeVoConfig | null> => {
+    setDirecting(true);
+    setDirectError(null);
+    setDirectNote(null);
+    const startedAt = Date.now();
+    try {
+      const res = await api.directVoice({ project: projectSlug, ep: epId, lines: allLines.map(({ scene, line }) => ({ scene, text: line.text })) });
+      let n = 0;
+      const scenes = vo.scenes.map((s) => ({
+        ...s,
+        lines: s.lines?.map((l) => {
+          const d = res.lines[n++];
+          return onlyMissing && hasOwnDelivery(l, vo.engine) ? l : applyDelivery(l, d, vo.engine);
+        }),
+      }));
+      const next = { ...vo, scenes };
+      setUndo(vo);
+      setVo(next);
+      setDirectNote({ text: `${res.by.name} (${res.by.model}) đã đọc ${res.lines.length} câu trong ${Math.round((Date.now() - startedAt) / 1000)} giây.`, skipped: res.skipped });
+      return next;
+    } catch (err) {
+      setDirectError(err instanceof Error ? err.message : String(err));
+      return null;
+    } finally {
+      setDirecting(false);
+    }
+  };
+
+  const regenerate = async () => {
+    let next: EpisodeVoConfig | null = vo;
+    if (autoDirect && canDirect && linesDone < allLines.length) {
+      next = await direct(true);
+      if (!next) return; // lỗi đã hiện ở thanh ngữ điệu; không lặng lẽ sinh giọng thiếu ngữ điệu
+    }
+    await onRegenerateVo(next);
   };
 
   const totalWords = vo.scenes.reduce((acc, s) => acc + (s.text.trim() ? s.text.trim().split(/\s+/).length : 0), 0);
@@ -54,55 +133,18 @@ export const EpisodeVoiceoverPanel: React.FC<EpisodeVoiceoverPanelProps> = ({
 
   return (
     <div className="stack" style={{ gap: 12 }}>
-      {/* VietTTS / Engine Status Strip */}
-      <div
-        className="row-between"
-        style={{
-          padding: "8px 10px",
-          background: "var(--bg-layout)",
-          border: "1px solid var(--border-color)",
-          flexWrap: "wrap",
-          gap: 8,
-        }}
-      >
-        <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-          <Volume2 size={15} style={{ color: "var(--color-primary)" }} />
-          <span style={{ fontWeight: 600, fontSize: 12.5 }}>VietTTS Local Server:</span>
-          {ttsStatus?.online ? (
-            <span className="badge badge-success">
-              Online · {ttsStatus.url}
-              {ttsStatus.models.length > 0 ? ` (${ttsStatus.models.join(", ")})` : ""}
-            </span>
-          ) : (
-            <span className="badge badge-warning" title={ttsStatus?.error ?? undefined}>
-              Offline ({ttsStatus?.url || vo.viet_tts_url || VIET_TTS_DEFAULT_URL})
-            </span>
-          )}
-          {audioRelPath ? <span className="mono small subtle">Audio hiện tại: {audioRelPath}</span> : null}
-        </div>
-        <button type="button" className="btn btn-sm" disabled={checking} onClick={() => checkHealth(vo.viet_tts_url)}>
-          <RefreshCw size={12} /> {checking ? "Đang kiểm tra..." : "Kiểm tra kết nối"}
-        </button>
-      </div>
+      {isVieneu ? <VoiceServerBar lib={lib} /> : null}
 
-      {/* Engine + Voice + Tempo Controls */}
-      <div className="grid-3" style={{ gridTemplateColumns: "1fr 1.1fr 0.6fr" }}>
+      <div className="grid-3" style={{ gridTemplateColumns: "1fr 1.4fr 0.6fr" }}>
         <label className="field">
-          <span className="field-label">TTS Engine</span>
+          <span className="field-label">Bộ đọc</span>
           <select
             className="select"
             value={vo.engine}
             onChange={(e) => {
-              const nextEngine = e.target.value;
-              const defaultForEngine =
-                nextEngine === TTS_ENGINE.VIET_TTS
-                  ? "cdteam"
-                  : nextEngine === TTS_ENGINE.EDGE_TTS
-                    ? "vi-VN-HoaiMyNeural"
-                    : "vi-adam-cam-xuc";
-              const curMatch = TTS_VOICE_OPTIONS.find((v) => v.value === vo.voice);
-              const keepCurrent = curMatch ? curMatch.engine === nextEngine : nextEngine === TTS_ENGINE.VIET_TTS;
-              setVo({ ...vo, engine: nextEngine, voice: keepCurrent ? vo.voice : defaultForEngine });
+              const engine = e.target.value;
+              const voice = engine === TTS_ENGINE.VIENEU ? (lib.library?.defaultVoice ?? "") : (ONLINE_VOICE_OPTIONS.find((v) => v.engine === engine)?.value ?? "");
+              setVo({ ...vo, scenes: fillForEngine(vo, engine), engine, voice: engine === voConfig.engine ? voConfig.voice : voice });
             }}
           >
             {TTS_ENGINE_OPTIONS.map((opt) => (
@@ -113,25 +155,10 @@ export const EpisodeVoiceoverPanel: React.FC<EpisodeVoiceoverPanelProps> = ({
           </select>
         </label>
 
-        <label className="field">
-          <span className="field-label">Giọng đọc mẫu (Preset)</span>
-          <select
-            className="select"
-            value={isCustomVoice ? "__custom__" : vo.voice}
-            onChange={(e) => {
-              if (e.target.value !== "__custom__") {
-                setVo({ ...vo, voice: e.target.value });
-              }
-            }}
-          >
-            {TTS_VOICE_OPTIONS.map((v) => (
-              <option key={v.value} value={v.value}>
-                {v.label}
-              </option>
-            ))}
-            {isCustomVoice ? <option value="__custom__">Tuỳ chỉnh ({vo.voice})</option> : null}
-          </select>
-        </label>
+        <div className="field">
+          <span className="field-label">Giọng</span>
+          <VoiceSelect value={vo.voice} voices={lib.voices} player={player} engine={vo.engine} onChange={(voice) => setVo({ ...vo, voice })} />
+        </div>
 
         <label className="field">
           <span className="field-label">Tốc độ (tempo)</span>
@@ -146,37 +173,12 @@ export const EpisodeVoiceoverPanel: React.FC<EpisodeVoiceoverPanelProps> = ({
           />
         </label>
       </div>
-
-      {/* Custom Voice ID + VietTTS Endpoint + Voice Clone Ref Audio */}
-      <div className="grid-3" style={{ gridTemplateColumns: "0.9fr 1.1fr 1fr" }}>
-        <label className="field">
-          <span className="field-label">Voice ID thực thi</span>
-          <input
-            className="input mono"
-            value={vo.voice}
-            placeholder="vd: cdteam, nsnd-le-chuc, vi-VN-HoaiMyNeural..."
-            onChange={(e) => setVo({ ...vo, voice: e.target.value })}
-          />
-        </label>
-        <label className="field">
-          <span className="field-label">VietTTS URL (OpenAI speech API)</span>
-          <input
-            className="input mono"
-            value={vo.viet_tts_url}
-            placeholder={VIET_TTS_DEFAULT_URL}
-            onChange={(e) => setVo({ ...vo, viet_tts_url: e.target.value })}
-          />
-        </label>
-        <label className="field">
-          <span className="field-label">Reference Audio (Voice Clone · tuỳ chọn)</span>
-          <input
-            className="input mono"
-            value={vo.ref_audio}
-            placeholder="vd: assets/audio/ref_voice.wav"
-            onChange={(e) => setVo({ ...vo, ref_audio: e.target.value })}
-          />
-        </label>
-      </div>
+      {isVieneu && lib.library && !knownVoice ? <div className="alert alert-danger">Giọng “{vo.voice}” không có trong thư viện. Chọn giọng khác trước khi sinh lại.</div> : null}
+      {voTool ? (
+        <div className="alert alert-info">
+          Tập này sinh giọng bằng <span className="mono">{voTool}</span>: tốc độ và khoảng nghỉ của từng cảnh lấy trong vo.json, mốc hình cũng tính lại theo giọng mới. Sinh xong cần trộn âm thanh và render lại.
+        </div>
+      ) : null}
 
       {/* Silence Padding Controls */}
       <div className="grid-3" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
@@ -218,12 +220,57 @@ export const EpisodeVoiceoverPanel: React.FC<EpisodeVoiceoverPanelProps> = ({
         </label>
       </div>
 
+      {isVieneu ? (
+        <div className="stack" style={{ gap: 6 }}>
+          <div className="row-between" style={{ flexWrap: "wrap", gap: 8 }}>
+            <button
+              type="button"
+              className={`btn btn-sm ${showTuning || tuningActive ? "btn-primary" : ""}`}
+              onClick={() => setShowTuning((v) => !v)}
+            >
+              <Sliders size={12} /> Tinh chỉnh độ tự nhiên (VieNeu){tuningActive ? ` · ${tuning.audio_profile !== "raw" ? tuning.audio_profile : `temp ${tuning.temperature.toFixed(2)}`}` : ""}
+            </button>
+            <span className="small subtle">Hỗ trợ [cười], [thở dài], [hắng giọng] và xuống dòng để ngắt đoạn.</span>
+          </div>
+          {showTuning ? (
+            <span className="small subtle">Thông số chung của tập. Câu có ngữ điệu riêng ở dưới chỉ lấy phần chất âm và bám đoạn mẫu từ đây.</span>
+          ) : null}
+          {showTuning ? (
+            <VoiceTuningControls value={tuning} onChange={(next) => setVo({ ...vo, ...next })} />
+          ) : null}
+        </div>
+      ) : null}
+
       {!voExists ? (
         <div className="alert alert-info">
           Chưa có file <span className="mono">{voFilePath}</span> — hệ thống đã tự tách lời đọc theo cảnh từ timing/captions. Bấm{" "}
           <strong>Lưu cấu hình VO</strong> hoặc <strong>Sinh lại giọng đọc</strong> để ghi file.
         </div>
       ) : null}
+
+      <VoiceDirector
+        total={allLines.length}
+        done={linesDone}
+        supported={canDirect}
+        running={directing}
+        note={directNote}
+        error={directError}
+        auto={autoDirect}
+        onAutoChange={(on) => {
+          setAutoDirect(on);
+          window.localStorage.setItem(STORAGE_KEYS.VOICE_AUTO_DIRECT, on ? "1" : "0");
+        }}
+        onRun={() => void direct(false)}
+        onUndo={
+          undo
+            ? () => {
+                setVo(undo);
+                setUndo(null);
+                setDirectNote(null);
+              }
+            : undefined
+        }
+      />
 
       {/* Per-scene VO Script */}
       <div className="stack" style={{ gap: 8 }}>
@@ -245,16 +292,60 @@ export const EpisodeVoiceoverPanel: React.FC<EpisodeVoiceoverPanelProps> = ({
                   <div className="row-between" style={{ marginBottom: 4 }}>
                     <span className="mono small" style={{ fontWeight: 600 }}>
                       {sc.id}
+                      {sc.chapter ? <span className="subtle"> · {sc.chapter}</span> : null}
                     </span>
-                    <span className="mono small subtle">{words} tiếng</span>
+                    <div className="row" style={{ gap: 6 }}>
+                      <span className="mono small subtle">{words} tiếng</span>
+                      {isVieneu ? (
+                          <button
+                            type="button"
+                            className="btn btn-sm"
+                            title="Cùng giọng, cùng lời nhưng ngắt nghỉ và nhấn nhá khác đi. Bấm rồi nghe thử lại."
+                            onClick={() => updateScene(idx, { seed: (sc.seed ?? vo.seed) + 1 })}
+                          >
+                            <RefreshCw size={12} /> Cách đọc khác{sc.seed ? ` (${sc.seed})` : ""}
+                          </button>
+                      ) : null}
+                    </div>
                   </div>
                   <textarea
                     className="textarea"
                     rows={2}
                     value={sc.text}
+                    readOnly={sc.locked}
+                    title={sc.locked ? "Cảnh có phụ đề và cách đọc tách riêng: sửa lời trong vo.json (tab Code & Audio Cue)" : undefined}
                     placeholder={`Nhập lời đọc cho ${sc.id}...`}
-                    onChange={(e) => updateSceneText(idx, e.target.value)}
+                    onChange={(e) =>
+                      updateScene(idx, {
+                        text: e.target.value,
+                        // Lời đổi thì ngữ điệu agent chọn cho câu cũ không còn đúng.
+                        lines: sc.lines?.map((l) => ({ ...(l.delivery ? clearDelivery(l, vo.engine) : l), text: e.target.value })),
+                      })
+                    }
                   />
+                  {canDirect
+                    ? sc.lines?.map((line, k) => (
+                        <VoiceLineRow
+                          key={k}
+                          line={line}
+                          index={k + 1}
+                          engine={vo.engine}
+                          showText={(sc.lines?.length ?? 0) > 1}
+                          onChange={(next) => updateLine(idx, k, next)}
+                          preview={
+                            isVieneu
+                              ? {
+                                  player,
+                                  clipKey: `line:${sc.id}:${k}`,
+                                  rate: vo.tempo * (line.speed ?? 1),
+                                  disabled: !lib.ready || !knownVoice || !line.text.trim(),
+                                  load: () => api.speak({ text: line.text, voice: vo.voice, seed: (sc.seed ?? vo.seed) + (line.take ?? 0), ...lineTuning(line, tuning) }),
+                                }
+                              : undefined
+                          }
+                        />
+                      ))
+                    : null}
                 </div>
               );
             })}
@@ -279,6 +370,7 @@ export const EpisodeVoiceoverPanel: React.FC<EpisodeVoiceoverPanelProps> = ({
       {/* Actions */}
       <div className="row-between" style={{ borderTop: "1px solid var(--border-color)", paddingTop: 10, flexWrap: "wrap", gap: 8 }}>
         <span className="small subtle">
+          {audioRelPath ? <>Đang dùng <span className="mono">{audioRelPath}</span>. </> : null}
           Xuất ra <span className="mono">out/{epShort}_vo.wav</span>, cập nhật <span className="mono">vo_timing.json</span> &amp;{" "}
           <span className="mono">timing.ts</span>
         </span>
@@ -289,10 +381,10 @@ export const EpisodeVoiceoverPanel: React.FC<EpisodeVoiceoverPanelProps> = ({
           <button
             type="button"
             className="btn btn-sm btn-primary"
-            disabled={saving || isGenerating || vo.scenes.length === 0}
-            onClick={() => onRegenerateVo(vo)}
+            disabled={saving || directing || isGenerating || vo.scenes.length === 0 || !knownVoice || (isVieneu && !lib.status?.online)}
+            onClick={() => void regenerate()}
           >
-            <Mic size={12} /> {isGenerating ? "Đang sinh giọng đọc..." : "Sinh lại giọng đọc (VO)"}
+            <Mic size={12} /> {directing ? "Đang phân tích ngữ điệu…" : isGenerating ? "Đang sinh giọng đọc..." : "Sinh lại giọng đọc (VO)"}
           </button>
         </div>
       </div>

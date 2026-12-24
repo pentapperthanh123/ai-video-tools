@@ -1,6 +1,7 @@
 import type React from "react";
 import type { CaptionBoxMode, CaptionEffectId } from "../contracts/caption";
 import type { ThemeTokens } from "../contracts/theme";
+import type { WatermarkConfig } from "../contracts/watermark";
 
 /**
  * Engine-level episode & project contracts. Projects (projects/<slug>/src) build a StudioProject;
@@ -94,6 +95,8 @@ export type StudioProject = {
   readonly Outro?: React.FC<OutroProps>;
   readonly episodeLabel?: (ep: string) => string;
   readonly caption?: CaptionStyle;
+  /** Channel mark of an episode, usually `watermarkFromConfig(project)`; absent = no mark. */
+  readonly watermark?: (ep: string) => WatermarkConfig;
   readonly background: string;
   /**
    * Extra output aspects (multi-aspect via profiles). Each registers "<videoId>-<profile-id>" with the

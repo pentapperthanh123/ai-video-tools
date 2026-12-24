@@ -7,7 +7,9 @@ Chạy từ gốc repo:
 
 Khác core/audio/make_episode_vo.py (dùng lại synth/align của nó, không sửa nó):
   - máy đọc spokenText, phụ đề hiện displayText (402,6 m <-> bốn trăm linh hai phẩy sáu mét);
-  - khoảng nghỉ riêng từng đoạn (gap_after_sec), cắt lặng đầu/cuối và ghìm quãng nghỉ dài bên trong đoạn;
+  - mỗi câu trong đoạn (phrases) có ngữ điệu riêng: rate/pitch/volume cho edge-tts, temperature/top_k/top_p/
+    repetition_penalty/pause_scale/speed/take cho vieneu (Portal ghi khi agent phân tích lời thoại); khoảng nghỉ đặt theo dấu câu: comma ở dấu phẩy,
+    pause sau câu, gap_after_sec sau đoạn;
   - mốc hình/tiếng (beats.json, beats.ts) lấy từ beats.map.json theo đúng tiếng được đọc.
 """
 
@@ -20,6 +22,7 @@ import hashlib
 import json
 import re
 import sys
+import time
 import unicodedata
 from pathlib import Path
 
@@ -47,13 +50,30 @@ def rel(p: Path) -> str:
     return p.relative_to(STUDIO_ROOT).as_posix()
 
 
+def put(p: Path, text: str) -> None:
+    """Ghi file chữ; trên Windows file có thể đang bị Portal mở, đợi rồi ghi lại."""
+    for wait in (0.1, 0.2, 0.4, 0.8, 1.6, 0):
+        try:
+            p.write_text(text, encoding="utf-8", newline="\n")
+            return
+        except OSError:
+            if not wait:
+                raise
+            time.sleep(wait)
+
+
+def phrases_of(sc: dict) -> list[dict]:
+    """Các câu của một đoạn; đoạn không khai báo thì đọc liền một hơi."""
+    return sc.get("phrases") or [{"say": sc["spokenText"]}]
+
+
 # ---------------------------------------------------------------- kiểm chữ
 def check_script(cfg: dict) -> list[str]:
     err: list[str] = []
     chapters = [c["id"] for c in cfg["chapters"]]
     scenes = cfg["scenes"]
-    if not 1.0 <= float(cfg["tempo"]) <= 1.10:
-        err.append(f"tempo {cfg['tempo']} nằm ngoài 1.00-1.10")
+    if not 0.80 <= float(cfg["tempo"]) <= 1.20:
+        err.append(f"tempo {cfg['tempo']} nằm ngoài 0.80-1.20")
     for i, sc in enumerate(scenes):
         sid = sc["id"]
         for key in ("displayText", "spokenText", "text"):
@@ -71,11 +91,14 @@ def check_script(cfg: dict) -> list[str]:
         err += [f"{sid}: phụ đề dài {len(c)} ký tự: {c}" for c in sc["captions"] if len(c) > MAX_CAPTION]
         if sc["chapter"] not in chapters:
             err.append(f"{sid}: chương {sc['chapter']} chưa khai báo")
-        if not 1.0 <= float(sc.get("tempo", cfg["tempo"])) <= 1.10:
-            err.append(f"{sid}: tempo ngoài 1.00-1.10")
+        if not 0.80 <= float(sc.get("tempo", cfg["tempo"])) <= 1.20:
+            err.append(f"{sid}: tempo ngoài 0.80-1.20")
         last_of_chapter = i + 1 < len(scenes) and scenes[i + 1]["chapter"] != sc["chapter"]
-        if last_of_chapter and not 0.25 <= float(sc["gap_after_sec"]) <= 0.45:
-            err.append(f"{sid}: nghỉ giữa chương {sc['gap_after_sec']} ngoài 0.25-0.45")
+        if last_of_chapter and not 0.25 <= float(sc["gap_after_sec"]) <= 0.70:
+            err.append(f"{sid}: nghỉ giữa chương {sc['gap_after_sec']} ngoài 0.25-0.70")
+        if " ".join(p["say"] for p in phrases_of(sc)) != sc["spokenText"]:
+            err.append(f"{sid}: phrases ghép lại không ra spokenText")
+        err += [f"{sid}: speed {p['speed']} ngoài 0.85-1.15" for p in phrases_of(sc) if not 0.85 <= float(p.get("speed") or 1.0) <= 1.15]
     ids = {s["id"]: s for s in scenes}
     seen: set[str] = set()
     for b in BEAT_MAP:
@@ -98,7 +121,7 @@ def find_phrase(tokens: list[str], phrase: str) -> tuple[int, int] | None:
 
 
 # ---------------------------------------------------------------- đọc máy
-async def edge_words(text: str, voice: str, mp3: Path) -> list[dict]:
+async def edge_words(text: str, voice: str, mp3: Path, prosody: dict[str, str]) -> list[dict]:
     """edge-tts với mốc thật từng tiếng. Dịch vụ hay ngắt giữa chừng nên thử lại nhiều lần, không nhận mốc ước lượng."""
     import edge_tts
 
@@ -108,7 +131,7 @@ async def edge_words(text: str, voice: str, mp3: Path) -> list[dict]:
         words: list[dict] = []
         try:
             with tmp.open("wb") as f:
-                async for ch in edge_tts.Communicate(text, voice, boundary="WordBoundary").stream():
+                async for ch in edge_tts.Communicate(text, voice, **prosody, boundary="WordBoundary").stream():
                     if ch["type"] == "audio":
                         f.write(ch["data"])
                     elif ch["type"] == "WordBoundary":
@@ -124,24 +147,32 @@ async def edge_words(text: str, voice: str, mp3: Path) -> list[dict]:
     raise RuntimeError(f"edge-tts không đọc được: {text[:50]}")
 
 
-async def raw_audio(sc: dict, cfg: dict, cache: Path, gate: asyncio.Semaphore) -> tuple[Path, list[dict]]:
-    engine, voice, text = cfg["engine"], cfg["voice"], sc["spokenText"]
-    src = f"{voice}|{text}" if engine == "edge-tts" else f"{engine}|{voice}||{text}"  # cùng khóa cache với core
+async def raw_audio(sc: dict, ph: dict, cfg: dict, cache: Path, gate: asyncio.Semaphore) -> tuple[Path, list[dict]]:
+    engine, voice, text = cfg["engine"], cfg["voice"], ph["say"]
+    prosody = mv.edge_prosody(ph)
+    tuning = mv.line_tuning(ph, sc, cfg)  # chỉ vieneu: thông số riêng của câu, rồi tới đoạn, rồi tới cả tập
+    # chỉ vieneu: `take` là lượt đọc đã chọn cho riêng câu này; đổi seed của đoạn thì mọi câu trong đoạn vẫn đổi theo
+    seed = int(sc.get("seed", cfg.get("seed", 0))) + int(ph.get("take") or 0)
+    if engine == "vieneu":
+        src = mv.cache_source(voice, await asyncio.to_thread(mv.voice_sig, voice, cache), seed, text, **tuning)
+    else:
+        src = mv.edge_cache_source(voice, text, prosody) if engine == "edge-tts" else f"{engine}|{voice}||{text}"  # cùng khóa cache với core
     h = hashlib.sha256(src.encode()).hexdigest()[:16]
     audio, meta = cache / f"{h}{'.mp3' if engine == 'edge-tts' else '.wav'}", cache / f"{h}.json"
     if not (audio.is_file() and audio.stat().st_size > 0 and meta.is_file()):
         async with gate:
-            print(f"  đọc [{engine}:{voice}] {sc['id']}", flush=True)
+            print(f"  đọc [{engine}:{voice}] {sc['id']}: {text[:32]}", flush=True)
             if engine == "edge-tts":
-                words = await edge_words(text, voice, audio)
+                words = await edge_words(text, voice, audio, prosody)
             elif engine == "saydi":
                 words = mv.synth_saydi(text, voice, audio)
-            elif engine == "viet-tts":
-                words = mv.synth_viet_tts(text, voice, audio, cfg["viet_tts_url"], None)
+            elif engine == "vieneu":
+                words = await asyncio.to_thread(mv.synth_vieneu, text, voice, audio, seed, **tuning)
             else:
                 raise SystemExit(f"engine lạ: {engine}")
             meta.write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
-            await asyncio.sleep(0.6)
+            if engine == "edge-tts":
+                await asyncio.sleep(0.6)
     return audio, json.loads(meta.read_text(encoding="utf-8"))
 
 
@@ -179,6 +210,39 @@ def tighten(x: np.ndarray, words: list[dict], max_pause: float) -> tuple[np.ndar
         return max(0.0, (s - sum(min(b, s) - a for a, b in cuts if a < s)) / SR)
 
     return out, [{"t": shift(w["t"]), "d": max(0.02, shift(w["t"] + w["d"]) - shift(w["t"])), "w": w["w"]} for w in words]
+
+
+def breathe(x: np.ndarray, toks: list[dict], comma: float) -> tuple[np.ndarray, list[dict]]:
+    """Đặt quãng lặng sau mỗi dấu phẩy, hai chấm bên trong câu đúng bằng `comma` giây (thêm hoặc bớt ngay giữa chỗ lặng)."""
+    hop = int(0.005 * SR)
+    out, toks = x, [dict(t) for t in toks]
+    for i in range(len(toks) - 2, -1, -1):
+        if toks[i]["tok"][-1] not in ",:;.!?":
+            continue
+        mono = np.abs(out).mean(axis=1)
+        lo, hi = int(max(toks[i]["s"], toks[i]["e"] - 0.12) * SR), int((toks[i + 1]["s"] + 0.10) * SR)
+        n = (hi - lo) // hop
+        env = 20 * np.log10(np.sqrt((mono[lo : lo + n * hop].reshape(n, hop) ** 2).mean(axis=1) + 1e-12))
+        c = int(env.argmin())
+        a = b = c
+        while a > 0 and env[a - 1] < SILENCE_DB:
+            a -= 1
+        while b < n - 1 and env[b + 1] < SILENCE_DB:
+            b += 1
+        have, at = (b - a + 1) * hop, lo + c * hop + hop // 2
+        delta = int(comma * SR) - (have if env[c] < SILENCE_DB else 0)
+        if delta > 0:
+            f = int(0.004 * SR)
+            left, right = out[:at].copy(), out[at:].copy()
+            left[-f:] *= np.linspace(1, 0, f)[:, None]
+            right[:f] *= np.linspace(0, 1, f)[:, None]
+            out = np.concatenate([left, np.zeros((delta, 2), np.float32), right])
+        elif delta < 0:
+            at = lo + (a + b + 1) * hop // 2 + delta // 2
+            out = np.concatenate([out[:at], out[at - delta :]])
+        for t in toks[i + 1 :]:
+            t["s"], t["e"] = t["s"] + delta / SR, t["e"] + delta / SR
+    return out, toks
 
 
 def to_display(spoken: list[dict], display: str) -> list[dict]:
@@ -233,24 +297,26 @@ async def build(args: argparse.Namespace) -> int:
     cache = out_dir / "vo_cache"
     cache.mkdir(parents=True, exist_ok=True)
     gate = asyncio.Semaphore(1)
-    raw = await asyncio.gather(*(raw_audio(sc, cfg, cache, gate) for sc in cfg["scenes"]))
+    raw = [await asyncio.gather(*(raw_audio(sc, ph, cfg, cache, gate) for ph in phrases_of(sc))) for sc in cfg["scenes"]]
 
     cursor = float(cfg["lead_in_sec"])
     parts: list[tuple[int, np.ndarray]] = []
     scenes, words, spoken_words, cues, beats = [], [], [], [], []
-    for sc, (audio, meta) in zip(cfg["scenes"], raw):
-        tempo = float(sc.get("tempo", cfg["tempo"]))
-        wav = cache / f"{audio.stem}_t{tempo:.3f}.wav"
-        mv.to_wav(audio, wav, tempo)
-        x, _ = sf.read(str(wav), dtype="float32", always_2d=True)
-        x, meta = tighten(x, [{"t": w["t"] / tempo, "d": w["d"] / tempo, "w": w["w"]} for w in meta], float(sc.get("max_pause_sec", cfg["max_pause_sec"])))
-        toks = mv.align(sc["spokenText"], meta)
-        for t in toks:
-            t["s"], t["e"] = t["s"] + cursor, max(t["e"], t["s"] + 0.05) + cursor
+    for sc, takes in zip(cfg["scenes"], raw):
+        begin, toks = cursor, []
+        for k, (ph, (audio, meta)) in enumerate(zip(phrases_of(sc), takes)):
+            tempo = float(sc.get("tempo", cfg["tempo"])) * (float(ph.get("speed") or 1.0) if cfg["engine"] == "vieneu" else 1.0)
+            wav = cache / f"{audio.stem}_t{tempo:.3f}.wav"
+            mv.to_wav(audio, wav, tempo)
+            x, _ = sf.read(str(wav), dtype="float32", always_2d=True)
+            x, meta = tighten(x, [{"t": w["t"] / tempo, "d": w["d"] / tempo, "w": w["w"]} for w in meta], 1.0)
+            x, said = breathe(x, mv.align(ph["say"], meta), float(ph.get("comma", cfg["comma_sec"])))
+            parts.append((int(round(cursor * SR)), x))
+            toks += [{**t, "s": t["s"] + cursor, "e": max(t["e"], t["s"] + 0.05) + cursor} for t in said]
+            cursor += len(x) / SR + (float(ph.get("pause", 0)) if k + 1 < len(takes) else 0)
         shown = to_display(toks, sc["displayText"])
-        parts.append((int(round(cursor * SR)), x))
-        dur = len(x) / SR
-        scenes.append({"id": sc["id"], "chapter": sc["chapter"], "audio_start": round(cursor, 3), "audio_end": round(cursor + dur, 3), "speech_end": round(toks[-1]["e"], 3), "tempo": tempo})
+        dur, cursor = cursor - begin, begin
+        scenes.append({"id": sc["id"], "chapter": sc["chapter"], "audio_start": round(cursor, 3), "audio_end": round(cursor + dur, 3), "speech_end": round(toks[-1]["e"], 3), "tempo": float(sc.get("tempo", cfg["tempo"]))})
         words += [{"scene": sc["id"], "w": t["tok"], "s": round(t["s"], 3), "e": round(t["e"], 3)} for t in shown]
         spoken_words += [{"w": t["tok"], "s": round(t["s"], 3), "e": round(t["e"], 3)} for t in toks]
         cues += caption_cues(shown, sc["captions"])
@@ -281,10 +347,10 @@ async def build(args: argparse.Namespace) -> int:
 
     srt = "\n".join(f"{i + 1}\n{mv.fmt(c['start'])} --> {mv.fmt(c['end'])}\n{c['text']}\n" for i, c in enumerate(cues))
     for p in (out_dir / f"{ep}.srt", proj.public / "subtitles" / f"{ep}.srt", proj.public / "subtitles" / f"{ep}.3d.srt"):
-        p.write_text(srt, encoding="utf-8", newline="\n")
+        put(p, srt)
 
     def dump(p: Path, obj: object, indent: int | None = 1) -> None:
-        p.write_text(json.dumps(obj, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8", newline="\n")
+        put(p, json.dumps(obj, ensure_ascii=False, indent=indent) + "\n")
 
     dump(out_dir / "vo_timing.json", {
         "ep": ep, "engine": cfg["engine"], "voice": cfg["voice"], "tempo": cfg["tempo"], "fps": 30, "durationSec": total, "syllables": n_syl,
@@ -292,19 +358,19 @@ async def build(args: argparse.Namespace) -> int:
     })
     dump(EP_DIR / "captions.json", {"_doc": "Tự sinh từ vo.json (trường captions) bằng tools/build_vo.py.", "phrases": [c["text"] for c in cues]}, 2)
     lines = ",\n".join("  " + json.dumps(b, ensure_ascii=False) for b in beats)
-    (EP_DIR / "beats.json").write_text(f"[\n{lines}\n]\n", encoding="utf-8", newline="\n")
+    put(EP_DIR / "beats.json", f"[\n{lines}\n]\n")
 
     src = proj.src_episode_dir(ep)
     head = "// Tự sinh từ episodes/ep01/vo.json bằng episodes/ep01/tools/build_vo.py. Không sửa tay.\n"
     rows = "\n".join(f'    {{ id: "{s["id"]}", start: {s["start"]}, end: {s["end"]} }},' for s in scenes)
-    (src / "timing.ts").write_text(
+    put(src / "timing.ts",
         head + 'import type { Timing } from "@core/engine/types";\n\n'
-        f"export const TIMING: Timing = {{\n  fps: 30,\n  durationSec: {total},\n  scenes: [\n{rows}\n  ],\n}};\n", encoding="utf-8", newline="\n")
+        f"export const TIMING: Timing = {{\n  fps: 30,\n  durationSec: {total},\n  scenes: [\n{rows}\n  ],\n}};\n")
     beat_rows = "\n".join(f"  {b['key']}: {b['t']}, // {b['what']}" for b in beats)
     ch_rows = "\n".join(f'  {{ id: "{c["id"]}", title: {json.dumps(c["title"], ensure_ascii=False)}, start: {c["start"]}, end: {c["end"]} }},' for c in chapters)
-    (src / "beats.ts").write_text(
+    put(src / "beats.ts",
         head + "/** Giây tính từ đầu thân tập, khớp đúng tiếng được đọc (episodes/ep01/beats.map.json). */\n"
-        f"export const BEATS = {{\n{beat_rows}\n}} as const;\n\nexport const CHAPTERS = [\n{ch_rows}\n] as const;\n", encoding="utf-8", newline="\n")
+        f"export const BEATS = {{\n{beat_rows}\n}} as const;\n\nexport const CHAPTERS = [\n{ch_rows}\n] as const;\n")
 
     voiced = sum(s["audio_end"] - s["audio_start"] for s in scenes)
     print(f"{ep}: {total:.2f} s thân tập ({n_syl / voiced:.2f} tiếng/giây), {len(cues)} câu phụ đề -> {rel(vo_wav)}")
@@ -321,7 +387,7 @@ BEAT_MAP: list[dict] = json.loads((EP_DIR / "beats.map.json").read_text(encoding
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="chỉ kiểm vo.json và beats.map.json")
-    ap.add_argument("--engine", choices=("edge-tts", "saydi", "viet-tts"))
+    ap.add_argument("--engine", choices=mv.ENGINES)
     ap.add_argument("--voice")
     ap.add_argument("--tempo", type=float)
     return asyncio.run(build(ap.parse_args()))

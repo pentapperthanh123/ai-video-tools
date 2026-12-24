@@ -2,6 +2,22 @@
   "schema_version": "1.0",
   "categories": [
     {
+      "id": "hue-cua-tui",
+      "parent_id": "history-heritage",
+      "label": "Huế Của Tui",
+      "description": "Kênh Huế Của Tui — Chuyện trên đôi bờ Hương Giang (2D comic & hoạt hình 3D).",
+      "color": "#f59e0b",
+      "icon": "landmark",
+      "default_profile": "tiktok_9x16",
+      "default_theme": "neo-brutalist-paper",
+      "default_packs": [
+        "three-showcase"
+      ],
+      "default_tts_voice": "hai-dang",
+      "order": 1,
+      "blueprintPath": "blueprints/heritage-reup"
+    },
+    {
       "id": "history-heritage",
       "parent_id": null,
       "label": "Lịch sử & Di sản",
@@ -14,23 +30,24 @@
         "comic-explainer"
       ],
       "order": 1,
-      "blueprintPath": "blueprints/heritage-reup"
-    },
-    {
-      "id": "hue-cua-tui",
-      "parent_id": "history-heritage",
-      "label": "Huế Của Tui",
-      "description": "Kênh Huế Của Tui — Chuyện trên đôi bờ Hương Giang (2D comic & hoạt hình 3D).",
-      "color": "#f59e0b",
-      "icon": "landmark",
-      "default_profile": "tiktok_9x16",
-      "default_theme": "neo-brutalist-paper",
-      "default_packs": [
-        "three-showcase"
-      ],
+      "blueprintPath": "blueprints/heritage-reup",
       "default_tts_voice": "vi-VN-HoaiMyNeural",
-      "order": 1,
-      "blueprintPath": "blueprints/heritage-reup"
+      "default_subtitle": {
+        "effect": "pill_classic",
+        "boxMode": "auto",
+        "fontSizeScale": 1,
+        "bottomRatio": 0.05,
+        "maxWordsPerLine": 5,
+        "combineTokensMs": 1400,
+        "uppercase": false,
+        "fontWeight": 700,
+        "textColor": "#FFFFFF",
+        "highlightColor": "#FFD166",
+        "boxColor": "#1F2233",
+        "strokeColor": "#111111",
+        "strokeWidthScale": 1,
+        "shadowColor": "#000000"
+      }
     },
     {
       "id": "animation-3d",
@@ -44,7 +61,8 @@
         "three-showcase"
       ],
       "order": 2,
-      "blueprintPath": "blueprints/3d-showcase"
+      "blueprintPath": "blueprints/3d-showcase",
+      "parent_id": null
     },
     {
       "id": "explainer-data",
@@ -58,7 +76,8 @@
         "data-charts"
       ],
       "order": 3,
-      "blueprintPath": "blueprints/generic-explainer"
+      "blueprintPath": "blueprints/generic-explainer",
+      "parent_id": null
     },
     {
       "id": "map-travel",
@@ -72,7 +91,8 @@
         "map-story"
       ],
       "order": 4,
-      "blueprintPath": "blueprints/heritage-reup"
+      "blueprintPath": "blueprints/heritage-reup",
+      "parent_id": null
     },
     {
       "id": "code-tech",
@@ -86,7 +106,8 @@
         "code-walkthrough"
       ],
       "order": 5,
-      "blueprintPath": "blueprints/generic-explainer"
+      "blueprintPath": "blueprints/generic-explainer",
+      "parent_id": null
     },
     {
       "id": "internal-qa",
@@ -100,7 +121,8 @@
         "comic-explainer"
       ],
       "order": 99,
-      "blueprintPath": "blueprints/generic-explainer"
+      "blueprintPath": "blueprints/generic-explainer",
+      "parent_id": null
     }
   ]
 }

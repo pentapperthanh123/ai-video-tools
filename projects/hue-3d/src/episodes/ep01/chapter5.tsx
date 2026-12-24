@@ -51,7 +51,7 @@ const Versus: React.FC = () => {
       <Put x={360 - 420 * (1 - s1)} y={372 - 26 * up} r={-3 + drift(t, 0.7, 2.9)} s={1 - 0.14 * up}><Plate name="TRƯỜNG TIỀN" kind="stone" /></Put>
       <Put x={712 + 460 * (1 - s2)} y={604 - 84 * up} r={3 + drift(t, 0.7, 2.9, 2)} s={1 - 0.14 * up}><Plate name="TRÀNG TIỀN" kind="road" /></Put>
       <Put x={W / 2} y={488 - 56 * up} s={pop(t, a + 0.3, 9, 230) * (1 + drift(t, 0.05, 0.9))} style={{ width: 118, height: 118, borderRadius: 99, background: GOLD, border: `7px solid ${INK}`, boxShadow: `6px 7px 0 ${INK}`, ...display(104, INK), textAlign: "center", lineHeight: "112px", boxSizing: "border-box" }}>≠</Put>
-      <Stamp x={W / 2} y={842} at={sayAt("ep01-c5-tap-2", "tên mô")} until={card + 0.05} size={84} r={-4}>TÊN NÀO LÀ TÊN GỐC?</Stamp>
+      <Stamp x={W / 2} y={842} at={sayAt("ep01-c5-tap-2", "tên nào")} until={card + 0.05} size={84} r={-4}>TÊN NÀO LÀ TÊN GỐC?</Stamp>
       {t >= card ? (
         <Put x={W / 2} y={846} s={(1.5 - 0.5 * pop(t, card, 12, 200)) * (1 + drift(t, 0.012, 1.4))} o={win(t, card, end, 0.06)} r={-2 + drift(t, 0.6, 2.3)}>
           <div style={{ ...box(PAPER, INK, "26px 60px 20px"), borderWidth: 9, textAlign: "center", boxShadow: `14px 16px 0 ${INK}` }}>

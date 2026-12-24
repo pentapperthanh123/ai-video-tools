@@ -14,7 +14,7 @@
     "categorySkills": "link",
     "visualTheme": "link",
     "packs": "extend",
-    "voice": "link",
+    "voice": "extend",
     "audioPalette": "link",
     "qaRules": "link"
   },
@@ -73,7 +73,7 @@
       "framework": "blueprints/heritage-reup/skills/voice-localizer.framework.md",
       "level": 2,
       "pronouns": "mình – mọi người",
-      "ttsVoice": "vi-VN-HoaiMyNeural",
+      "ttsVoice": "hai-dang",
       "dialectSource": "knowledge"
     },
     "audioPalette": {

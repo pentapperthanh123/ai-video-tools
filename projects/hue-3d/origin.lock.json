@@ -34,11 +34,15 @@
       }
     },
     "voice": {
-      "mode": "link",
+      "mode": "extend",
       "source": "blueprint:3d-showcase",
       "sha256": "3b94a65efdb2e62b1e9545ddc0309dacbe833e36384838ef5ab12b33829de831",
       "files": {
         "blueprints/heritage-reup/skills/voice-localizer.framework.md": "401341e379de7648710694b677b87dcf4d76d2f1b47a0ee46056225653bbcf97"
+      },
+      "override": {
+        "path": "channel/overrides/voice.json",
+        "sha256": "f54b26f6f77aebac2532fc755d4eae62a8e24a406352ffb1cd207b5e93d5b118"
       }
     },
     "audioPalette": {
@@ -46,7 +50,7 @@
       "source": "blueprint:3d-showcase",
       "sha256": "a2974390a359710c44067a2b15fc2147dc73738c9ab014796218919aa864da50",
       "files": {
-        "config/qa_profiles.json": "f9a85b5ecc8be0530bd285f1f04afedc952fa368c4277b685580b1ae65548b18"
+        "config/qa_profiles.json": "a7e1d2db2995e8527b3fca28819b2872c8974c50e08a304e9c840efb8abc0751"
       }
     },
     "qaRules": {
@@ -89,6 +93,6 @@
     }
   },
   "generated": {
-    "channel/resolved.json": "f954529c184b329eafae12a6153e48e70998073eedcfb4e3894a6b077182f24f"
+    "channel/resolved.json": "5195d62a6165b66159ccd3a957eb7f4be16e22cd9e806337e8dc36c6a589489d"
   }
 }

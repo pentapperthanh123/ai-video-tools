@@ -3,6 +3,8 @@
 // az = degrees from the shot camera's forward axis (0 = sun straight ahead = backlight, +90 = screen right,
 // 180 = behind camera), el = elevation. lit/shade/lift are LINEAR RGB multipliers for shade.ts (may exceed 1).
 // Field names follow lighting.md 9.1 exactly (the CHAR and POST agents read them); values are tuned on renders.
+import type { WaterLook } from "./water";
+
 type C3 = [number, number, number];
 export type LightPreset = {
   az: number; el: number;
@@ -58,7 +60,7 @@ export const LIGHTS: Record<LightKey, LightPreset> = {
  *  ON-SCREEN targets under the current PBR-Neutral tone map; world.ts pre-inverts the tone map (shade.ts untone). */
 export type WorldLook = {
   sky: { c: string[]; e: number[] };                         // 5 stops: c[i] at elevation e[i] (deg), smoothstep between
-  water: { near: string; mid: string; far: string; crest: string; trough: string; glint: string; shade: C3 };
+  water: WaterLook;                                          // engine/water.ts
   bounce: C3;                                                 // shade.ts uBounce: albedo x bounce on shaded faces turned to the lens
   sat: number;                                                // shade.ts uSat: world albedo saturation (1 = as painted)
   cloud: { lit: string; mid: string; shade: string };
@@ -67,7 +69,7 @@ export const LOOK: Record<LightKey, WorldLook> = {
   day: {
     // depth.md 2.2: horizon #9fb6e6 just above the skyline, upper sky #5e93d9 at ~20 deg (grade: frame top #5997e2)
     sky: { c: ["#b8d0ec", "#9cbfea", "#6a9fe0", "#4f8cdb", "#3373cc"], e: [0, 3, 8, 16, 40] },
-    water: { near: "#22a7b6", mid: "#167fb2", far: "#1a5596", crest: "#7ddfe8", trough: "#0e4a80", glint: "#ffffff", shade: [0.5, 0.56, 0.72] },
+    water: { near: "#2f8c7f", mid: "#4f9fa2", crest: "#86c9b8", trough: "#22756f", glint: "#ffffff", swell: 0.3, sparkle: 0.5, shade: [0.72, 0.78, 0.86], refl: [0.1, 0.72], tint: [0.88, 0.97, 0.98], lamps: 0, wave: 0.03, rough: 0.012 },
     cloud: { lit: "#fbf8f1", mid: "#e1e5f3", shade: "#c3cbe9" },
     bounce: [0, 0, 0],
     sat: 1.08,
@@ -76,21 +78,21 @@ export const LOOK: Record<LightKey, WorldLook> = {
     // sunset, not dusk: #ffd08a horizon, peach/orange through ~10 deg, warm rose at 20, muted warm mauve only near the top
     // (the golden grade adds ~+11/255 blue to shadows/mids, so these lean warm)
     sky: { c: ["#ffc47c", "#f7ae78", "#e8967c", "#c4848e", "#8a6f8a"], e: [0, 4, 10, 20, 40] },
-    water: { near: "#1e3a6e", mid: "#355f96", far: "#d4a48e", crest: "#d9a088", trough: "#16294f", glint: "#ffe2b0", shade: [0.42, 0.46, 0.72] },
+    water: { near: "#3d5670", mid: "#7f7487", crest: "#c98f7c", trough: "#2c4260", glint: "#ffe2b0", swell: 0.35, sparkle: 0.6, shade: [0.7, 0.72, 0.86], refl: [0.22, 0.88], tint: [1.0, 0.96, 0.95], lamps: 0, wave: 0.034, rough: 0.018 },
     cloud: { lit: "#ffd2a8", mid: "#f2a08f", shade: "#a98fc4" },
     bounce: [0.04, 0.02, 0.0],
     sat: 1.1,
   },
   storm: {
     sky: { c: ["#9aa3b0", "#8b95a4", "#78839a", "#677289", "#566078"], e: [0, 3, 8, 16, 40] },
-    water: { near: "#4f6a72", mid: "#466170", far: "#5d6f7c", crest: "#a9bcc2", trough: "#2c3f48", glint: "#d6dde2", shade: [0.6, 0.62, 0.7] },
+    water: { near: "#4b625f", mid: "#5a6e74", crest: "#8fa3a6", trough: "#34474b", glint: "#d6dde2", swell: 0.6, sparkle: 0, shade: [0.8, 0.82, 0.86], refl: [0.06, 0.5], tint: [0.9, 0.95, 0.96], lamps: 0, wave: 0.07, rough: 0.035 },
     cloud: { lit: "#c9ced8", mid: "#a8afbd", shade: "#7f8798" },
     bounce: [0, 0, 0],
     sat: 0.8,
   },
   night: {
     sky: { c: ["#3a4775", "#2e3a66", "#222d55", "#18224a", "#0d1433"], e: [0, 3, 8, 16, 40] },
-    water: { near: "#16264f", mid: "#1b2e5c", far: "#2d3d6e", crest: "#5d73b0", trough: "#0b1430", glint: "#ffd98a", shade: [0.5, 0.52, 0.7] },
+    water: { near: "#101c3c", mid: "#17264d", crest: "#2a3d70", trough: "#0a122b", glint: "#b9c8ff", swell: 0.45, sparkle: 0, shade: [0.85, 0.86, 0.92], refl: [0.5, 0.95], tint: [0.95, 0.97, 1.0], lamps: 2.2, wave: 0.035, rough: 0.026 },
     cloud: { lit: "#56628f", mid: "#414c78", shade: "#2b3460" },
     bounce: [0, 0, 0],
     sat: 1.0,

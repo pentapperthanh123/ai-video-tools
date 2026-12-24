@@ -259,7 +259,7 @@ def main() -> int:
         "no_clipping": clipped == 0,
         "max_2_loud_sfx_stacked": len(stacks) == 0,
         "duration_matches_video": abs(dur_s - expected) <= 0.15,
-        "micro_length_ok": (dur_s <= 75.0) if args.episode.startswith("ep") else True,
+        "micro_length_ok": (dur_s <= float(prof["duration_sec"]["max"])) if args.episode.startswith("ep") else True,
     }
 
     report = {

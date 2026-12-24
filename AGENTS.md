@@ -56,6 +56,8 @@ Khi dựng video motion graphics / bản đồ / cảnh 3D (ví dụ diễn họ
   - Mọi `<Sequence>` đặt bên trong `<ThreeCanvas>` phải truyền `layout="none"`.
 - `video/` là engine host (Remotion pin cứng, `node_modules`, entry `video/src/index.ts`). Mã dùng chung nằm ở `core/`, `themes/`, `packs/`; mã và dữ liệu từng kênh nằm ở `projects/<slug>/` (tài sản tĩnh của project ở `projects/<slug>/assets/public/`, nạp bằng `staticFile()`).
 - Quản lý đa loại/danh mục video dùng **pnpm workspace** (`pnpm-workspace.yaml`): cài tại root bằng `pnpm install`. UI quản trị đặt ở `apps/portal/` (`pnpm portal` / `pnpm portal:build`), danh mục video khai báo tại `config/categories.json`.
+- **Watermark:** khai báo ở `watermark` trong `project.config.json` (cả kênh) và `episode_overrides.<tập>.watermark` (riêng tập, `{"enabled": false}` là tắt); chỉnh bằng Portal (trang kênh, tab **Watermark** của tập). `core/watermark/` vẽ dấu lúc render, không đóng lại bằng FFmpeg. Kênh mới bật bằng `watermark: watermarkFromConfig(project)` trong `src/index.tsx`.
+- **Giọng đọc:** engine chạy trên máy là `vieneu` (`apps/voice/`, chạy bằng `pnpm voice`, trang **Giọng đọc** của Portal), thay cho `viet-tts` đã gỡ. Chỉ clone giọng khi chủ giọng đồng ý; không commit `apps/voice/data/`. Tập có `tools/build_vo.py` riêng phải sinh giọng bằng script đó.
 
 ## 5. Quy ước File & Thư mục
 

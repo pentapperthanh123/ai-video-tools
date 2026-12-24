@@ -1,5 +1,5 @@
 import React from "react";
-import { Clapperboard, FileText, FolderKanban, Layers, LayoutDashboard, ListVideo, Tags } from "lucide-react";
+import { Clapperboard, FileText, FolderKanban, Layers, LayoutDashboard, ListVideo, Mic, Tags } from "lucide-react";
 import { ROUTES } from "../constants/routes";
 import type { RouteKey } from "../types/studio";
 
@@ -29,6 +29,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ active, onNavigate, counts, st
     { key: ROUTES.CATEGORIES, label: "Danh mục video", icon: <Tags size={16} />, count: counts.categories },
     { key: ROUTES.PROJECTS, label: "Dự án & Tập", icon: <FolderKanban size={16} />, count: counts.projects },
     { key: ROUTES.VIDEO_TYPES, label: "Loại video & Preset", icon: <Layers size={16} />, count: counts.packs },
+    { key: ROUTES.VOICES, label: "Giọng đọc", icon: <Mic size={16} /> },
     { key: ROUTES.JOBS, label: "Hàng đợi Render", icon: <ListVideo size={16} />, count: counts.activeJobs || undefined },
     { key: ROUTES.CONTENT, label: "Content Pipeline", icon: <FileText size={16} />, count: counts.contentItems || undefined },
   ];

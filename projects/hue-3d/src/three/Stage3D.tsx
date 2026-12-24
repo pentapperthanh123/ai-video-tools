@@ -56,6 +56,7 @@ const Inner: React.FC<{ ep: Episode3D; t: number; tex: Record<MascotPose, THREE.
     grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
   }), [camera, scene]);
   useEffect(() => () => fx.ink.dispose(), [fx]);
+  useEffect(() => () => world.dispose(), [world]);
   const post = useMemo(() => (
     <EffectComposer multisampling={4}>
       <primitive object={fx.ink} dispose={null} />

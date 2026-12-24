@@ -10,6 +10,8 @@ venv/
 *.mkv
 *.avi
 *.mp3
+# Mẫu nghe của giọng có sẵn (mỗi file vài chục KB), Portal cần để chọn giọng khi máy chủ tắt
+!apps/portal/src/assets/voices/*.mp3
 *.wav
 *.m4a
 *.aac
@@ -31,6 +33,8 @@ _archive_*/
 Thumbs.db
 .env
 .env.local
+# API key của các nhà cung cấp AI (Portal ghi vào đây)
+config/*.local.json
 
 # cartoon-3d-short: khung hình tham chiếu của kênh khác — chỉ học phong cách, không commit/đăng
 .agents/skills/cartoon-3d-short/references/frames/
@@ -62,3 +66,4 @@ audit/video_qa/*/frames/
 audit/video_qa/*/safe_zone_overlay.png
 projects/*/audit/video_qa/*/frames/
 projects/*/audit/video_qa/*/safe_zone_overlay.png
+

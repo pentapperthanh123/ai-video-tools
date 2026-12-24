@@ -1,4 +1,4 @@
-"""EP01: tự tổng hợp những tiếng mà kho âm thanh chung chưa có (gió bão, sấm, vài cầu đổ, bê tông, tiếng gảy cho vần).
+"""EP01: tự tổng hợp những tiếng mà kho âm thanh chung chưa có (gió bão, sấm, vài cầu đổ, bê tông, nhịp thép đặt xuống gối, đèn cầu bật, tiếng gảy cho vần).
 
 Chỉ dùng numpy/scipy, có hạt giống cố định nên chạy lại ra đúng file cũ. Không lấy mẫu từ bên ngoài.
 Chạy:  python projects/hue-3d/episodes/ep01/tools/synth_sfx.py      -> episodes/ep01/sfx/*.wav (48 kHz, 24-bit, stereo)
@@ -151,12 +151,39 @@ def concrete_thud() -> np.ndarray:
     return y
 
 
+def span_set(i: int) -> np.ndarray:
+    """Một nhịp thép đặt xuống gối: "cộp" trầm và khô. Dùng cho mọi chỗ đếm, nên không ngân và không cao dần theo số đếm."""
+    dur, rng = 0.32, np.random.default_rng(1899 + i)
+    t, k = tt(dur), (1.0, 0.96, 1.03)[i]
+    body = np.sin(2 * np.pi * np.cumsum(k * (128 + 70 * np.exp(-t / 0.012))) / SR) * np.exp(-t / 0.055)
+    for f, a, d in ((287, 0.6, 0.034), (431, 0.6, 0.026), (668, 0.42, 0.017)):  # hông thép dày, tắt rất nhanh
+        body += a * np.sin(2 * np.pi * f * k * t + rng.random() * 6) * np.exp(-t / d)
+    grit = signal.sosfilt(signal.butter(2, [350, 1900], "band", fs=SR, output="sos"), rng.standard_normal(len(t)))
+    y = body + 1.3 * grit / np.abs(grit).max() * np.exp(-t / 0.011)
+    y = signal.sosfilt(signal.butter(2, 2600, fs=SR, output="sos"), y) * np.clip(t / 0.0015, 0, 1)
+    out = np.zeros((len(t), 2))
+    add(out, y, 0)
+    add(out, y, 0.013, 0.16, -0.6)
+    add(out, y, 0.021, 0.12, 0.6)
+    return out
+
+
+def light_on(i: int) -> np.ndarray:
+    """Một nhịp cầu bật đèn: "phụp" êm và trầm như đèn sân khấu, chỉ có hơi gió, không có nốt nên không thành tiếng bíp."""
+    dur = 0.34
+    y = shaped(dur, lambda f, u: (bump(f, 210 + 500 * np.exp(-u / 0.03), 0.75) + 0.12 * bump(f, 1500, 0.8)) * np.minimum(1, u / 0.012) * np.exp(-u / 0.075), 520 + i, 0.35)
+    y /= np.abs(y).max()
+    t = tt(dur)
+    add(y, np.sin(2 * np.pi * np.cumsum(72 + 45 * np.exp(-t / 0.02)) / SR) * np.exp(-t / 0.07) * np.clip(t / 0.004, 0, 1), 0, 0.55)
+    return y
+
+
 def pluck(freq: float) -> np.ndarray:
     """Tiếng gảy kiểu dây tranh, có nhấn nhẹ lúc đầu: ba tiếng bắt vần cùng một chất tiếng."""
     t = tt(1.9)
     cents = -45 * np.exp(-t / 0.05) + 7 * np.sin(2 * np.pi * 5.4 * t) * np.clip((t - 0.25) / 0.3, 0, 1)
     ph = 2 * np.pi * np.cumsum(freq * 2 ** (cents / 1200)) / SR
-    y = sum(np.sin(n * np.sqrt(1 + 0.00022 * n * n) * ph) * np.exp(-0.16 * (n - 1)) / n**0.55 * np.exp(-t * (1.5 + 0.75 * n)) * abs(np.sin(n * np.pi * 0.17)) for n in range(1, 17))
+    y = sum(np.sin(n * np.sqrt(1 + 0.00022 * n * n) * ph) * np.exp(-0.16 * (n - 1)) / n**0.95 * np.exp(-t * (1.5 + 0.75 * n)) * abs(np.sin(n * np.pi * 0.17)) for n in range(1, 17))
     pick = np.random.default_rng(3).standard_normal(len(t)) * np.exp(-t / 0.004)
     y = y + 0.12 * signal.sosfilt(signal.butter(2, 1800, "high", fs=SR, output="sos"), pick)
     d = np.zeros((len(t), 2))
@@ -175,8 +202,11 @@ def main() -> int:
         save(f"span_fall_{i + 1}.wav", span_fall(i))
     save("concrete_pour.wav", concrete_pour())
     save("concrete_thud.wav", concrete_thud())
-    # rê, fa thăng, la: nằm trong giọng của bản nhạc nền đàn dây (rê trưởng)
-    for i, f in enumerate((587.33, 739.99, 880.0)):
+    for i in range(3):
+        save(f"span_set_{i + 1}.wav", span_set(i))
+        save(f"light_on_{i + 1}.wav", light_on(i))
+    # rê, mi, sol quãng giữa: đều nằm trong thang La thứ ngũ cung của nhạc nền (score.wav)
+    for i, f in enumerate((293.66, 329.63, 392.0)):
         save(f"rhyme_{i + 1}.wav", pluck(f))
     return 0
 

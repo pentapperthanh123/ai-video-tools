@@ -1,0 +1,43 @@
+{
+  "episode": "ep02",
+  "platform": null,
+  "project": "hue-3d",
+  "profile": "tiktok_9x16",
+  "master_file": "episodes\\ep02\\out\\ep02_master.wav",
+  "measurements": {
+    "integrated_lufs": -16.0,
+    "lra_lu": 1.5,
+    "true_peak_dbtp": -1.5,
+    "dead_air_spans": [],
+    "loud_sfx_collisions": [],
+    "vo_to_bgm_ratio": {
+      "active_vo_windows": 549,
+      "avg_vo_rms_dbfs": -23.39,
+      "avg_ducked_bed_rms_dbfs": -36.03,
+      "avg_vo_to_bed_db": 12.64,
+      "min_vo_to_bed_db": -9.46
+    },
+    "clipped_samples": 0,
+    "mono_compatibility": {
+      "correlation": 0.93,
+      "mono_loss_db": 0.15,
+      "ok": true
+    },
+    "loud_sfx_stacks_over_2": [],
+    "duration_s": 76.39,
+    "expected_duration_s": 76.39,
+    "sfx_cue_count": 94
+  },
+  "checks": {
+    "lufs_in_target_range": true,
+    "true_peak_safe": true,
+    "no_unintended_dead_air": true,
+    "no_loud_sfx_collisions": true,
+    "vo_to_bgm_ducking_ok": true,
+    "no_clipping": true,
+    "max_2_loud_sfx_stacked": true,
+    "duration_matches_video": true,
+    "micro_length_ok": true
+  },
+  "passed": true
+}

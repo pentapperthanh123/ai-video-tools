@@ -194,7 +194,7 @@ def apply_pronunciation(text: str, dictionary: dict | None) -> str:
 
 # ----------------------------------------------------------------------------- normalizers (pure, no I/O)
 
-VO_LEGACY_KEYS = ("engine", "voice", "tempo", "gap_sec", "lead_in_sec", "tail_sec", "ref_audio", "viet_tts_url")
+VO_LEGACY_KEYS = ("engine", "voice", "tempo", "gap_sec", "lead_in_sec", "tail_sec", "seed", "temperature", "top_k", "top_p", "repetition_penalty", "use_ref_codes", "audio_profile", "pause_scale", "ref_audio", "viet_tts_url")
 
 
 @dataclass(frozen=True)

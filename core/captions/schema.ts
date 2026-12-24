@@ -2,6 +2,7 @@ import { zColor } from "@remotion/zod-types";
 import { z } from "zod";
 import { CAPTION_BOX_MODES, CAPTION_EFFECT_IDS, type CaptionBoxMode, type CaptionEffectId, type SubtitleOverride } from "../contracts/caption";
 import type { CaptionStyle } from "../engine/types";
+import { WatermarkSchema } from "../watermark/schema";
 
 export const SubtitleSettingsSchema = z.object({
   effect: z.enum(CAPTION_EFFECT_IDS).default("pill_classic"),
@@ -30,6 +31,7 @@ export const StudioCompositionSchema = z.object({
   srtPath: z.string(),
   showSubtitles: z.boolean().default(true),
   subtitle: SubtitleSettingsSchema.optional(),
+  watermark: WatermarkSchema.optional(),
 });
 
 export type StudioCompositionInput = z.infer<typeof StudioCompositionSchema>;

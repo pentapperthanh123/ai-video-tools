@@ -2,10 +2,10 @@
   { "key": "c1_verse", "scene": "ep01-c1-hook", "at": "cầu trường tiền", "what": "Câu ca dao hiện từng chữ theo giọng đọc" },
   { "key": "c1_vai", "scene": "ep01-c1-hook", "at": "sáu vài", "what": "Chữ SÁU VÀI" },
   { "key": "c1_nhip", "scene": "ep01-c1-hook", "at": "mười hai nhịp", "what": "Chữ MƯỜI HAI NHỊP" },
-  { "key": "c1_dem", "scene": "ep01-c1-hook", "at": "đếm hoài", "what": "Máy quay lùi rộng, bắt đầu đếm vòm" },
+  { "key": "c1_dem", "scene": "ep01-c1-hook", "at": "đếm mãi", "what": "Máy quay lùi rộng, bắt đầu đếm vòm" },
   { "key": "c1_sau_vom", "scene": "ep01-c1-hook", "at": "sáu vòm thép", "what": "Đủ 6 vòm sáng, số 1-6" },
-  { "key": "c1_rua", "scene": "ep01-c1-hook", "at": "rứa mười hai", "what": "Mộc 12 Ở ĐÂU?" },
-  { "key": "c1_mo", "scene": "ep01-c1-hook", "at": "ở mô", "what": "Mèo Mệ nhún vai" },
+  { "key": "c1_rua", "scene": "ep01-c1-hook", "at": "vậy thì mười hai", "what": "Mộc 12 Ở ĐÂU?" },
+  { "key": "c1_mo", "scene": "ep01-c1-hook", "at": "ở đâu", "what": "Mèo Mệ nhún vai" },
 
   { "key": "c2_cau_ni", "scene": "ep01-c2-ly-lich", "at": "cầu thép", "what": "Tấm bản vẽ quét ngang, cầu 3D hóa nét trắng" },
   { "key": "c2_thep", "scene": "ep01-c2-ly-lich", "at": "cầu thép", "what": "Khung tên: vật liệu thép" },
@@ -15,7 +15,7 @@
   { "key": "c2_dai_xong", "scene": "ep01-c2-ly-lich", "at": "sáu mét", "edge": "end", "what": "Chốt số 402,6 m" },
   { "key": "c2_hop_dong", "scene": "ep01-c2-ly-lich", "at": "ký cuối", "what": "Trục năm mở ra" },
   { "key": "c2_1897", "scene": "ep01-c2-ly-lich", "at": "một tám chín bảy", "what": "Mốc 1897" },
-  { "key": "c2_1900", "scene": "ep01-c2-ly-lich", "at": "một ngàn chín trăm", "what": "Mốc 1900" },
+  { "key": "c2_1900", "scene": "ep01-c2-ly-lich", "at": "một nghìn chín trăm", "what": "Mốc 1900" },
   { "key": "c2_vua", "scene": "ep01-c2-ly-lich", "at": "thành thái", "what": "Nhãn đời Thành Thái" },
 
   { "key": "c2_gac", "scene": "ep01-c2-tru-mo-nhip", "at": "năm trụ", "what": "Sang cảnh đếm trụ" },
@@ -28,7 +28,7 @@
   { "key": "c2_6m", "scene": "ep01-c2-tru-mo-nhip", "at": "rộng sáu mét", "what": "Kích thước 6 m" },
 
   { "key": "c2_ngo", "scene": "ep01-c2-vay", "at": "tách hai", "what": "Bay từ chính diện sang góc chéo bên hông" },
-  { "key": "c2_nhip_nao", "scene": "ep01-c2-vay", "at": "nhịp mô", "what": "Tách hai mặt vày: trước đỏ, sau tím" },
+  { "key": "c2_nhip_nao", "scene": "ep01-c2-vay", "at": "nhịp nào", "what": "Tách hai mặt vày: trước đỏ, sau tím" },
   { "key": "c2_hai_vong", "scene": "ep01-c2-vay", "at": "hai vòng thép", "what": "Nhãn VÒNG 1, VÒNG 2" },
   { "key": "c2_vay", "scene": "ep01-c2-vay", "at": "vày hay", "what": "Thẻ VÀY" },
   { "key": "c2_vai", "scene": "ep01-c2-vay", "at": "hay vài", "what": "Thẻ = VÀI" },
@@ -66,7 +66,7 @@
   { "key": "c4_duc", "scene": "ep01-c4-duc-lai", "at": "được đúc", "what": "Bê tông quét dọc mặt cầu" },
   { "key": "c4_cot_thep", "scene": "ep01-c4-duc-lai", "at": "cốt thép", "what": "Nhãn lưới thép" },
   { "key": "c4_moi_la", "scene": "ep01-c4-duc-lai", "at": "mới tinh", "what": "Mặt cầu mới, nhìn dọc" },
-  { "key": "c4_ke", "scene": "ep01-c4-duc-lai", "at": "đặt liền", "what": "Tờ thơ mở ra" },
+  { "key": "c4_ke", "scene": "ep01-c4-duc-lai", "at": "đặt ngay", "what": "Tờ thơ mở ra" },
   { "key": "c4_l1", "scene": "ep01-c4-ca-dao", "at": "chợ đông ba", "what": "Câu 1" },
   { "key": "c4_l2", "scene": "ep01-c4-ca-dao", "at": "cầu trường tiền", "what": "Câu 2" },
   { "key": "c4_moong", "scene": "ep01-c4-ca-dao", "at": "moong", "what": "Sáng chữ xi-moong" },
@@ -76,14 +76,14 @@
   { "key": "c4_tron", "scene": "ep01-c4-ca-dao", "at": "tròn", "what": "Đường sáng nối tới chữ tròn" },
   { "key": "c4_xi_mang", "scene": "ep01-c4-van", "at": "xi măng", "what": "Chữ xi măng" },
   { "key": "c4_xi_moong", "scene": "ep01-c4-van", "at": "xi moong", "what": "măng đổi thành moong" },
-  { "key": "c4_chu_con", "scene": "ep01-c4-van", "at": "chữ con", "what": "Chữ con nảy sáng" },
+  { "key": "c4_chu_con", "scene": "ep01-c4-van", "at": "con", "what": "Chữ con nảy sáng" },
   { "key": "c4_chu_tron", "scene": "ep01-c4-van", "at": "tròn", "what": "Chữ tròn nảy sáng" },
 
   { "key": "c5_chuyen", "scene": "ep01-c5-tap-2", "at": "chưa hết", "what": "Lướt dọc mặt cầu đêm lên đèn" },
   { "key": "c5_mot_cau", "scene": "ep01-c5-tap-2", "at": "một cây", "what": "Ra tới đầu cầu" },
-  { "key": "c5_hai_bien", "scene": "ep01-c5-tap-2", "at": "hai tên", "what": "Hai tấm biển lộ ra" },
+  { "key": "c5_hai_bien", "scene": "ep01-c5-tap-2", "at": "hai tấm biển", "what": "Hai tấm biển lộ ra" },
   { "key": "c5_truong", "scene": "ep01-c5-tap-2", "at": "trường tiền", "what": "Biển TRƯỜNG TIỀN" },
   { "key": "c5_trang", "scene": "ep01-c5-tap-2", "at": "tràng tiền", "what": "Biển TRÀNG TIỀN" },
-  { "key": "c5_ten", "scene": "ep01-c5-tap-2", "at": "tên mô", "what": "Dấu hỏi giữa hai biển" },
+  { "key": "c5_ten", "scene": "ep01-c5-tap-2", "at": "tên nào", "what": "Dấu hỏi giữa hai biển" },
   { "key": "c5_tap2", "scene": "ep01-c5-tap-2", "at": "tập hai", "what": "Thẻ TẬP 02" }
 ]

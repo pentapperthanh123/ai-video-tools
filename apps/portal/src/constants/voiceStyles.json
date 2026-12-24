@@ -1,0 +1,19 @@
+{
+  "_doc": "Cách đọc từng câu. Agent chỉ chọn style và energy; số cho từng bộ đọc lấy ở đây nên kết quả luôn nằm trong khoảng an toàn. hint là phần mô tả gửi cho agent.",
+  "styles": [
+    { "id": "mo_dau", "label": "Mở đầu", "hint": "câu mở màn kéo người xem ở lại", "vieneu": { "temperature": 0.85, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 0.9, "speed": 1.03 }, "edge": { "rate": -2, "pitch": 6, "volume": 4 } },
+    { "id": "ke", "label": "Kể chuyện", "hint": "kể, dẫn dắt bình thường, câu giới thiệu câu kế tiếp", "vieneu": { "temperature": 0.78, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.0 }, "edge": { "rate": 0, "pitch": 2, "volume": 0 } },
+    { "id": "thong_tin", "label": "Thông tin", "hint": "số liệu, năm tháng, tên riêng, định nghĩa, cần rõ và chính xác", "vieneu": { "temperature": 0.6, "top_k": 18, "top_p": 0.9, "repetition_penalty": 1.22, "pause_scale": 1.0, "speed": 0.98 }, "edge": { "rate": -2, "pitch": 0, "volume": 0 } },
+    { "id": "hoi", "label": "Câu hỏi", "hint": "câu hỏi hoặc câu gợi tò mò", "vieneu": { "temperature": 0.85, "top_k": 30, "top_p": 0.95, "repetition_penalty": 1.18, "pause_scale": 1.0, "speed": 1.0 }, "edge": { "rate": 0, "pitch": 14, "volume": 2 } },
+    { "id": "nhan", "label": "Nhấn mạnh", "hint": "kết luận, điều bất ngờ, câu đáp dứt khoát, cảnh kịch tính", "vieneu": { "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.05, "speed": 0.98 }, "edge": { "rate": -3, "pitch": 10, "volume": 8 } },
+    { "id": "vui", "label": "Dí dỏm", "hint": "đùa, tươi, tinh nghịch", "vieneu": { "temperature": 0.92, "top_k": 32, "top_p": 0.95, "repetition_penalty": 1.18, "pause_scale": 0.9, "speed": 1.03 }, "edge": { "rate": 2, "pitch": 10, "volume": 4 } },
+    { "id": "tho", "label": "Ca dao, thơ", "hint": "chính câu ca dao, câu thơ, câu hát được trích; không dùng cho câu giới thiệu nó", "vieneu": { "temperature": 0.75, "top_k": 24, "top_p": 0.93, "repetition_penalty": 1.15, "pause_scale": 1.2, "speed": 0.93 }, "edge": { "rate": -8, "pitch": -6, "volume": 0 } },
+    { "id": "tram", "label": "Trầm lắng", "hint": "mất mát, tiếc nuối, xúc động", "vieneu": { "temperature": 0.72, "top_k": 22, "top_p": 0.92, "repetition_penalty": 1.15, "pause_scale": 1.25, "speed": 0.94 }, "edge": { "rate": -6, "pitch": -10, "volume": -2 } },
+    { "id": "ket", "label": "Lời hẹn", "hint": "lời hẹn, mời gọi, chào ở cuối video", "vieneu": { "temperature": 0.84, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.18, "pause_scale": 0.95, "speed": 1.02 }, "edge": { "rate": 0, "pitch": 12, "volume": 5 } }
+  ],
+  "energy": [
+    { "value": 1, "label": "Nhẹ", "edgeScale": 0.6, "temperature": -0.06, "speed": -0.01 },
+    { "value": 2, "label": "Vừa", "edgeScale": 1, "temperature": 0, "speed": 0 },
+    { "value": 3, "label": "Mạnh", "edgeScale": 1.35, "temperature": 0.06, "speed": 0.01 }
+  ]
+}

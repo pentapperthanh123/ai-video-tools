@@ -714,6 +714,49 @@
       "channels": 2,
       "duration_s": 160.0,
       "used_in_scene": "Upbeat percussive BGM for bridge rebuild & reveal (CC0)"
+    },
+    {
+      "id": "night_field_insects_loop",
+      "path": "assets/audio/library/ambience/night_field_insects_loop.wav",
+      "category": "ambience",
+      "source_type": "freesound_cc0_public",
+      "author": "kvgarlic",
+      "license": "Creative Commons 0 (CC0 1.0)",
+      "url": "https://freesound.org/people/kvgarlic/sounds/244508/",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 20.0,
+      "used_in_scene": "Real night field insects, steady bed (CC0)"
+    },
+    {
+      "id": "bgm_lotus_pond",
+      "path": "assets/audio/library/bgm/bgm_lotus_pond.wav",
+      "category": "bgm",
+      "source_type": "itch_cc0",
+      "author": "BiteMe Games",
+      "license": "Creative Commons 0 (CC0 1.0)",
+      "url": "https://bitemegames.itch.io/chinese-game-music",
+      "source": "Lotus Pond.wav trong gói Chinese Game Music v1.0.zip (tải tay, miễn phí, chép vào path với tên mới)",
+      "sha256": "4658a1a4ace23175997fca603870e978c49f413a351b7683425bba43147d8704",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 64.0,
+      "used_in_scene": "Đàn tranh và sáo, 120 BPM: nhạc nền đoạn ca dao và câu hát xi-moong của ep01"
+    },
+    {
+      "id": "bgm_dragon_dance",
+      "path": "assets/audio/library/bgm/bgm_dragon_dance.wav",
+      "category": "bgm",
+      "source_type": "itch_cc0",
+      "author": "BiteMe Games",
+      "license": "Creative Commons 0 (CC0 1.0)",
+      "url": "https://bitemegames.itch.io/chinese-game-music",
+      "source": "Dragon Dance.wav trong gói Chinese Game Music v1.0.zip (tải tay, miễn phí, chép vào path với tên mới)",
+      "sha256": "cd298e6606ac7227d211fee46b822e736b70000356903a830f6ec5729bba664b",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 70.286,
+      "used_in_scene": "Đàn tranh, sáo và trống, 140 BPM: mở bài, đếm nhịp, bão, sửa cầu và kết của ep01"
     }
   ]
 }

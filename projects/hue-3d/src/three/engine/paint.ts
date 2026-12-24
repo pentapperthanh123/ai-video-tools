@@ -620,44 +620,6 @@ export const facadeHD = (key: string, wm: number, hm: number, o: { wall: string;
   });
 };
 
-/** River marks as a DATA texture for the water shader (world.ts): R = crest, G = trough, B = glint; 1024 px = 8 m.
- *  Two instances: a sparse one for the near band and a dense one sampled at 40 m tiles for the far band, because the
- *  ref thins the marks out towards the camera (area far 1.5-5 %, mid 0-1.6 %, near 0-0.9 %; ours 4-12 % everywhere).
- *  Ref marks: 12-30 px wide at 1080p (p90 36-97), 3-6 px tall, aspect 3-6, crest +8..+13 L* with a trough
- *  -8..-9 L* right under it, thin glint lines 1-3 x 30-100 px. The marks are short, deep, randomly turned arcs
- *  (isotropic on average): foreshortening alone then makes horizontal dashes on screen from ANY heading (aspect
- *  1 / sin(grazing) = 3.4 at 17 deg, 5.8 at 10 deg); ours drew 30-100 px strokes along u, which turn into dots /
- *  vertical streaks when the camera looks along the river. In reel-kit set colorSpace = THREE.NoColorSpace. */
-export const waterMarks = (key: string, nCrest: number, nGlint: number) => ctex("waterMarks" + key, 1024, 1024, (g, r) => {
-  const S = 1024;
-  g.fillStyle = "#000"; g.fillRect(0, 0, S, S);
-  g.globalCompositeOperation = "lighter"; // channels add independently
-  g.lineCap = "round";
-  for (let i = 0; i < nCrest; i++) {
-    const x = U(r, 0, S), y = U(r, 0, S), w = U(r, 18, 44), sag = w * U(r, 0.3, 0.45), lw = U(r, 3, 5), a = U(r, 0, Math.PI);
-    wrap2(S, S, x, y, w, (xx, yy) => {
-      g.save(); g.translate(xx, yy); g.rotate(a);
-      const arc = (dy: number, col: string, k: number) => {
-        g.strokeStyle = col; g.lineWidth = lw * k;
-        g.beginPath(); g.moveTo(-w / 2, dy); g.quadraticCurveTo(0, dy - sag * 2, w / 2, dy); g.stroke();
-      };
-      arc(0, "rgb(255,0,0)", 1);          // crest
-      arc(lw * 1.5, "rgb(0,255,0)", 0.9); // trough right under it
-      g.restore();
-    });
-  }
-  for (let i = 0; i < nGlint; i++) { // glints: long thin straight lines
-    const x = U(r, 0, S), y = U(r, 0, S), len = U(r, 40, 140), lw = U(r, 1.2, 2.4), a = U(r, 0, Math.PI);
-    wrap2(S, S, x, y, len, (xx, yy) => {
-      g.save(); g.translate(xx, yy); g.rotate(a); g.strokeStyle = "rgb(0,0,255)"; g.lineWidth = lw;
-      g.beginPath(); g.moveTo(-len / 2, 0); g.lineTo(len / 2, 0); g.stroke(); g.restore();
-    });
-  }
-  g.globalCompositeOperation = "source-over";
-});
-export const waterNear = () => waterMarks("near", 28, 5);  // ~0.3 % crest area
-export const waterFar = () => waterMarks("far", 220, 30);  // ~2.5 % crest + glints, at 40 m tiles
-
 /** Cloud sprite, 1024 x 512, three painted tones and a flat soft bottom, no outline.
  *  Ref cumulus: lit crown #f1f6fc-#fbfafd (L* 96-98, warm in haze #faedd7), mid #dadae9-#e5edf9, lavender-blue
  *  underside #b6c1f2 / #c7cedf / #d1d4e1 (L* 79-86) mostly in the bottom third, edge ramp 8-20 px at 1080p

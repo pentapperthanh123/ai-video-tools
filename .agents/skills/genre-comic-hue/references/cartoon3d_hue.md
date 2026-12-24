@@ -28,7 +28,8 @@ Bản 3D của series nằm ở `projects/hue-3d/`. Bản 2D `hue-history` đã 
 |---|---|
 | Engine port từ template (MIT) | `src/three/engine/` (ink, lensblur, grade, shade, cardshade, paint, lights + preset `storm`/`night`, toon + nón lá/`hueFolk`) |
 | Hợp đồng dữ liệu thuần (camera, shot, chiếu điểm) | `src/three/spec.ts` |
-| Thế giới (trời, nắng, bóng, sương, nước, đồi) | `src/three/world.ts` |
+| Thế giới (trời, nắng, bóng, sương, đồi) | `src/three/world.ts` |
+| Mặt sông (phản chiếu thật + sóng, màu theo ánh sáng trong `LOOK.*.water`; set chỉ gọi `ctx.water(geo)`, không vẽ vệt phản chiếu giả) | `src/three/engine/water.ts` |
 | Nhân vật thẻ phẳng (Mèo Mệ PNG, người Huế áo dài) | `src/three/cast.ts` |
 | Bối cảnh, mỗi địa danh một module, nạp lười | `src/three/sets/*.ts` + `sets/index.ts` |
 | Canvas + hậu kỳ + lớp chữ | `src/three/Stage3D.tsx`, `src/overlay/Overlays.tsx` |

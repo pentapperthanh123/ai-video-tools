@@ -174,6 +174,7 @@ export class Puppet {
       this.tex.needsUpdate = true;
     }
     return {
+      limbs: limbA, // rotation of each free arm (rad) around its pivot
       lean: (1.4 * Math.sin(2 * Math.PI * 0.32 * t) * s.env + 0.4 * idle) * deg, // whole-body lean around the feet
       squash: 1 + 0.018 * s.open + 0.006 * idle,                                  // y scale (x gets the inverse half)
       sway: 0.012 * Math.sin(2 * Math.PI * 0.3 * t) * (0.4 + s.env),               // weight shift, × card height

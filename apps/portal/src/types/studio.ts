@@ -110,6 +110,7 @@ export type ProjectSummary = {
   outroSec: number;
   ttsVoice: string | null;
   subtitle: Record<string, unknown> | null;
+  watermark: WatermarkOverride | null;
   channel?: ChannelInfo | null;
   stats: {
     totalEpisodes: number;
@@ -270,6 +271,7 @@ export type RouteKey =
   | "project-detail"
   | "episode-detail"
   | "video-types"
+  | "voices"
   | "jobs"
   | "content";
 
@@ -284,7 +286,22 @@ export type EpisodeOverrideConfig = {
   show_subtitles: boolean;
   audio_enabled: boolean;
   subtitle: SubtitlePresetConfig | null;
+  watermark: WatermarkOverride | null;
 };
+
+/** Cùng hình dạng với core/contracts/watermark.ts. x, y là tâm, tính theo tỉ lệ khung hình. */
+export type WatermarkConfig = {
+  enabled: boolean;
+  kind: "text" | "image";
+  text: string;
+  image: string;
+  x: number;
+  y: number;
+  scale: number;
+  opacity: number;
+  color: string;
+};
+export type WatermarkOverride = Partial<WatermarkConfig>;
 
 export type EpisodeFileInfo = {
   path: string;
@@ -335,30 +352,121 @@ export type AgentPromptEntry = {
   error: string | null;
 };
 
+/** Kiểu đọc agent (hoặc bạn) chọn cho một câu; xem constants/voiceStyles.json. */
+export type VoiceDelivery = { style: string; energy: number; why?: string };
+
+/** Một câu trong lời đọc. Thông số để trống thì theo thông số chung của tập; null = bỏ. */
+export type EpisodeVoLine = {
+  text: string;
+  delivery?: VoiceDelivery | null;
+  temperature?: number | null;
+  top_k?: number | null;
+  top_p?: number | null;
+  repetition_penalty?: number | null;
+  pause_scale?: number | null;
+  speed?: number | null;
+  /** Lượt đọc đã chọn cho riêng câu này, cộng vào seed của cảnh (chỉ VieNeu). */
+  take?: number | null;
+  rate?: number | null;
+  pitch?: number | null;
+  volume?: number | null;
+};
+
+export type VoiceDirection = { lines: VoiceDelivery[]; by: { id: string; name: string; model: string }; skipped: string[] };
+
+export type LlmProvider = {
+  id: string;
+  name: string;
+  type: string;
+  base_url: string;
+  model: string;
+  enabled: boolean;
+  priority: number;
+  usable: boolean;
+  keys: Array<{ masked: string; coolingSec: number }>;
+};
+export type LlmProvidersData = {
+  types: Array<{ type: string; label: string; needsKey: boolean; preset: { base_url: string; model: string } }>;
+  providers: LlmProvider[];
+};
+/** `keep`: vị trí các key cũ giữ lại; `add`: key mới. */
+export type LlmProviderInput = Omit<LlmProvider, "usable" | "keys"> & { keep: number[]; add: string[] };
+export type LlmKeyCheck = { masked: string; ok: boolean; message: string };
+
 export type EpisodeVoScene = {
   id: string;
   text: string;
+  /** Cách đọc riêng của cảnh (chỉ VieNeu); null = bỏ, dùng seed chung. */
+  seed?: number | null;
+  /** Cảnh có phụ đề/cách đọc tách riêng: lời chỉ sửa được trong vo.json. */
+  locked?: boolean;
+  chapter?: string;
+  /** Các câu của cảnh, mỗi câu một ngữ điệu. */
+  lines?: EpisodeVoLine[];
+};
+
+export type VieneuAudioProfile = "raw" | "studio" | "warm" | "intimate" | "crisp";
+
+export type VieneuTuning = {
+  temperature: number;
+  top_k: number;
+  top_p: number;
+  repetition_penalty: number;
+  use_ref_codes: boolean;
+  audio_profile: VieneuAudioProfile;
+  pause_scale: number;
 };
 
 export type EpisodeVoConfig = {
   ep: string;
-  engine: "viet-tts" | "edge-tts" | "saydi" | string;
+  engine: "vieneu" | "edge-tts" | "saydi" | string;
   voice: string;
+  seed: number;
   tempo: number;
   gap_sec: number;
   lead_in_sec: number;
   tail_sec: number;
-  ref_audio: string;
-  viet_tts_url: string;
+  temperature?: number;
+  top_k?: number;
+  top_p?: number;
+  repetition_penalty?: number;
+  use_ref_codes?: boolean;
+  audio_profile?: VieneuAudioProfile;
+  pause_scale?: number;
   scenes: EpisodeVoScene[];
 };
 
-export type VietTtsStatusInfo = {
-  online: boolean;
+export type VoiceServerStatus = {
   url: string;
-  models: string[];
+  installed: boolean;
+  online: boolean;
+  state: "off" | "starting" | "loading" | "ready" | "error" | "conflict";
+  engine: string | null;
+  precision: string | null;
+  voices: number;
   error: string | null;
 };
+
+export type VoiceUsage = { project: string; ep: string | null; label: string };
+
+export type VoiceInfo = {
+  id: string;
+  name: string;
+  kind: "preset" | "clone";
+  description: string;
+  gender: "nam" | "nu" | "";
+  region: "bac" | "trung" | "nam" | "";
+  style: string;
+  featured: number | null;
+  createdAt: string | null;
+  usedBy: VoiceUsage[];
+  /** Chỉ có ở giọng clone. */
+  similarity?: number;
+  quality?: { durationSec: number; voicedSec: number; snrDb: number; warnings: string[] };
+  consent?: { type: "self" | "granted"; note: string; at: string };
+};
+
+export type VoiceLibraryData = { live: boolean; defaultVoice: string | null; demoText: string | null; voices: VoiceInfo[] };
 
 export type EpisodeFullDetail = {
   project: {
@@ -370,12 +478,15 @@ export type EpisodeFullDetail = {
     profiles: string[];
     ttsVoice: string | null;
     subtitle: SubtitlePresetConfig | null;
+    watermark: WatermarkOverride | null;
   };
   episode: EpisodeInfo;
   audioRelPath: string | null;
   override: EpisodeOverrideConfig;
   vo: EpisodeVoConfig;
   voExists: boolean;
+  /** Script sinh giọng riêng của tập (tools/build_vo.py) nếu có. */
+  voTool: string | null;
   scenes: EpisodeSceneTiming[];
   beats: EpisodeBeat[];
   captions: { phrases?: string[] } | null;

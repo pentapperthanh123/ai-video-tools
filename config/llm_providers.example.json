@@ -1,0 +1,24 @@
+{
+  "providers": [
+    {
+      "id": "gemini-main",
+      "name": "Google Gemini",
+      "type": "gemini",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "model": "gemini-3.1-flash-lite",
+      "api_keys": [],
+      "enabled": true,
+      "priority": 1
+    },
+    {
+      "id": "ollama-local",
+      "name": "Ollama trên máy",
+      "type": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen3.5:4b",
+      "api_keys": [],
+      "enabled": true,
+      "priority": 9
+    }
+  ]
+}

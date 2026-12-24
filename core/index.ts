@@ -4,5 +4,6 @@ export * from "./contracts";
 export * from "./engine";
 export * from "./layout";
 export * from "./captions";
+export * from "./watermark";
 export * from "./transitions";
 export * from "./fonts";

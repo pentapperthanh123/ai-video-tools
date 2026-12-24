@@ -13,7 +13,13 @@ import type {
   ProjectSummary,
   ReferenceRef,
   VideoCategory,
-  VietTtsStatusInfo,
+  LlmKeyCheck,
+  LlmProviderInput,
+  LlmProvidersData,
+  VoiceDirection,
+  VoiceInfo,
+  VoiceLibraryData,
+  VoiceServerStatus,
 } from "../types/studio";
 
 export type EnqueueJobPayload = {
@@ -26,8 +32,6 @@ export type EnqueueJobPayload = {
   engine?: string;
   voice?: string;
   tempo?: number;
-  vietTtsUrl?: string;
-  refAudio?: string;
   props?: unknown;
   refArgs?: {
     channel: string;
@@ -67,6 +71,15 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
   return data as T;
 }
 
+async function requestAudio(url: string, init?: RequestInit): Promise<Blob> {
+  const res = await fetch(url, init);
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error((data as { error?: string }).error || `HTTP ${res.status}`);
+  }
+  return res.blob();
+}
+
 export const api = {
   getOverview: () => request<OverviewData>(API_ENDPOINTS.OVERVIEW),
   getCatalog: () => request<CatalogData>(API_ENDPOINTS.CATALOG),
@@ -103,6 +116,8 @@ export const api = {
       method: "PUT",
       body: JSON.stringify({ fileType, content }),
     }),
+  uploadWatermarkImage: (slug: string, file: File) =>
+    request<{ image: string }>(API_ENDPOINTS.PROJECT_WATERMARK_IMAGE(slug), { method: "POST", headers: { "Content-Type": file.type || "application/octet-stream" }, body: file }),
   patchProject: (slug: string, body: Record<string, unknown>) =>
     request<{ project: ProjectDetail }>(API_ENDPOINTS.PROJECT_BY_ID(slug), { method: "PATCH", body: JSON.stringify(body) }),
 
@@ -122,8 +137,40 @@ export const api = {
     }>(`${API_ENDPOINTS.AGENT_CONVERSATION(id)}${buildQueryString({ projectSlug, epId })}`),
   applyAgentPatch: (body: { projectSlug: string; epId: string; patch: Record<string, unknown> }) =>
     request<EpisodeFullDetail>(API_ENDPOINTS.AGENT_APPLY, { method: "POST", body: JSON.stringify(body) }),
-  getTtsStatus: (url?: string) =>
-    request<VietTtsStatusInfo>(`${API_ENDPOINTS.TTS_STATUS}${buildQueryString({ url })}`),
+
+  getVoiceStatus: () => request<VoiceServerStatus>(API_ENDPOINTS.VOICE_STATUS),
+  startVoiceServer: () => request<VoiceServerStatus>(API_ENDPOINTS.VOICE_START, { method: "POST" }),
+  stopVoiceServer: () => request<{ stopping: boolean }>(API_ENDPOINTS.VOICE_STOP, { method: "POST" }),
+  getVoices: () => request<VoiceLibraryData>(API_ENDPOINTS.VOICES),
+  voiceClip: (id: string, kind: "demo" | "reference") => requestAudio(API_ENDPOINTS.VOICE_CLIP(id, kind)),
+  speak: (body: {
+    text: string;
+    voice: string;
+    seed?: number;
+    temperature?: number;
+    top_k?: number;
+    top_p?: number;
+    repetition_penalty?: number;
+    use_ref_codes?: boolean;
+    audio_profile?: string;
+    pause_scale?: number;
+  }) => requestAudio(API_ENDPOINTS.VOICE_SPEECH, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
+  directVoice: (body: { project?: string; ep?: string; lines: Array<{ scene?: string; text: string }> }) =>
+    request<VoiceDirection>(API_ENDPOINTS.VOICE_DIRECT, { method: "POST", body: JSON.stringify(body) }),
+  getLlmProviders: () => request<LlmProvidersData>(API_ENDPOINTS.LLM_PROVIDERS),
+  saveLlmProviders: (providers: LlmProviderInput[]) => request<LlmProvidersData>(API_ENDPOINTS.LLM_PROVIDERS, { method: "PUT", body: JSON.stringify({ providers }) }),
+  checkLlmProvider: (id: string) => request<{ results: LlmKeyCheck[] }>(API_ENDPOINTS.LLM_PROVIDER_CHECK(id), { method: "POST" }),
+  cloneVoice: async (form: FormData): Promise<VoiceInfo> => {
+    const res = await fetch(API_ENDPOINTS.VOICES, { method: "POST", body: form }); // trình duyệt tự đặt boundary
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error((data as { error?: string }).error || `HTTP ${res.status}`);
+    return data as VoiceInfo;
+  },
+  updateVoice: (id: string, body: Partial<Pick<VoiceInfo, "name" | "gender" | "region" | "style">>) =>
+    request<VoiceInfo>(API_ENDPOINTS.VOICE_BY_ID(id), { method: "PATCH", body: JSON.stringify(body) }),
+  deleteVoice: (id: string) => request<{ deleted: string }>(API_ENDPOINTS.VOICE_BY_ID(id), { method: "DELETE" }),
+  applyVoice: (body: { voice: string; project: string; ep?: string; vo?: Record<string, unknown> }) =>
+    request<{ target: "project" | "episode"; project: string; ep?: string; voice: string }>(API_ENDPOINTS.VOICE_APPLY, { method: "POST", body: JSON.stringify(body) }),
 
   getContent: () => request<{ stages: ContentStage[] }>(API_ENDPOINTS.CONTENT),
   getRefs: () => request<{ refs: ReferenceRef[] }>(API_ENDPOINTS.REFS),

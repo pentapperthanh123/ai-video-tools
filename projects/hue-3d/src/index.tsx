@@ -1,6 +1,7 @@
 import { applySubtitleConfig } from "@core/captions/schema";
 import type { SubtitleOverride } from "@core/contracts/caption";
 import type { StudioProject } from "@core/engine/types";
+import { watermarkFromConfig } from "@core/watermark/schema";
 import project from "../project.config.json";
 import { EPISODES_3D } from "./episodes/registry";
 import { ChannelIntro3D, ChannelOutro3D, episodeLabel } from "./shared/IntroOutro3D";
@@ -25,6 +26,7 @@ export const HUE_3D: StudioProject = {
   Outro: ChannelOutro3D,
   episodeLabel,
   background: "#9fc3e8",
+  watermark: watermarkFromConfig(project),
   caption: applySubtitleConfig(
     {
       // symmetric: centred pill (the TikTok right rail is y 0.46–0.83, above the subtitle band)

@@ -4,7 +4,7 @@
   "rules": [
     {
       "id": "signboard_concrete_vs_steel",
-      "rule": "Biển 'concrete' (khối bê tông/đá đầu cầu) = TRƯỜNG TIỀN; biển 'steel_frame' (cổng khung sắt) = TRÀNG TIỀN, gắn trong đợt sửa 1991–1995.",
+      "rule": "Ở cả hai đầu cầu, nhìn từ bờ vào: biển 'concrete' (bảng bê tông lớn, bên phải) = TRƯỜNG TIỀN; biển 'steel' (bảng sắt nhỏ gắn ở đầu vòm thép bên trái) = TRÀNG TIỀN, gắn trong đợt sửa 1991–1995. Không vẽ thành cổng khung sắt.",
       "source": "projects/hue-history/src/shared/components/BridgeSignboard.tsx (chú thích) + facts_lock ep02"
     },
     {

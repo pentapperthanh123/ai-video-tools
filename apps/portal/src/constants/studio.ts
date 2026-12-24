@@ -1,4 +1,4 @@
-import type { JobStatus, ProjectStatus, SubtitlePresetConfig } from "../types/studio";
+import type { JobStatus, ProjectStatus, SubtitlePresetConfig, VieneuAudioProfile, VieneuTuning, WatermarkConfig } from "../types/studio";
 
 export const THEME_MODE_STORAGE_KEY = "app_theme_mode";
 
@@ -79,31 +79,113 @@ export const NO_BOX_SUBTITLE_EFFECTS = new Set<string>([
 ]);
 
 export const TTS_ENGINE = {
-  VIET_TTS: "viet-tts",
+  VIENEU: "vieneu",
   EDGE_TTS: "edge-tts",
   SAYDI: "saydi",
 } as const;
 export type TtsEngine = (typeof TTS_ENGINE)[keyof typeof TTS_ENGINE];
 
-export const VIET_TTS_DEFAULT_URL = "http://127.0.0.1:8298";
-
 export const TTS_ENGINE_OPTIONS: Array<{ value: TtsEngine; label: string }> = [
-  { value: TTS_ENGINE.VIET_TTS, label: "VietTTS Local (Voice Clone · 127.0.0.1:8298)" },
-  { value: TTS_ENGINE.EDGE_TTS, label: "Edge-TTS (Microsoft Neural · Online)" },
-  { value: TTS_ENGINE.SAYDI, label: "SaydiVoice API" },
+  { value: TTS_ENGINE.VIENEU, label: "VieNeu (trên máy, có clone giọng)" },
+  { value: TTS_ENGINE.EDGE_TTS, label: "Edge-TTS (Microsoft, cần mạng)" },
+  { value: TTS_ENGINE.SAYDI, label: "SaydiVoice (cần khóa API)" },
 ];
 
-export const TTS_VOICE_OPTIONS = [
-  { value: "nsnd-le-chuc", label: "NSND Lê Chức (VietTTS · Trầm ấm)", engine: TTS_ENGINE.VIET_TTS },
-  { value: "cdteam", label: "CDTeam (VietTTS · Hào hùng)", engine: TTS_ENGINE.VIET_TTS },
-  { value: "diep-chi", label: "Điệp Chi (VietTTS · Ấm áp)", engine: TTS_ENGINE.VIET_TTS },
-  { value: "quynh", label: "Quỳnh (VietTTS · Tự nhiên)", engine: TTS_ENGINE.VIET_TTS },
-  { value: "nu-nhe-nhang", label: "Nữ nhẹ nhàng (VietTTS)", engine: TTS_ENGINE.VIET_TTS },
-  { value: "vi-VN-HoaiMyNeural", label: "Hoài My (Edge-TTS · Nữ Việt)", engine: TTS_ENGINE.EDGE_TTS },
-  { value: "vi-VN-NamMinhNeural", label: "Nam Minh (Edge-TTS · Nam Việt)", engine: TTS_ENGINE.EDGE_TTS },
-  { value: "en-US-JennyNeural", label: "Jenny (Edge-TTS · English)", engine: TTS_ENGINE.EDGE_TTS },
-  { value: "en-US-GuyNeural", label: "Guy (Edge-TTS · English)", engine: TTS_ENGINE.EDGE_TTS },
+/** Giọng của các engine trực tuyến. Giọng VieNeu lấy trực tiếp từ thư viện (useVoiceLibrary). */
+export const ONLINE_VOICE_OPTIONS: Array<{ value: string; label: string; engine: TtsEngine }> = [
+  { value: "vi-VN-HoaiMyNeural", label: "Hoài My (nữ)", engine: TTS_ENGINE.EDGE_TTS },
+  { value: "vi-VN-NamMinhNeural", label: "Nam Minh (nam)", engine: TTS_ENGINE.EDGE_TTS },
+  { value: "en-US-JennyNeural", label: "Jenny (tiếng Anh)", engine: TTS_ENGINE.EDGE_TTS },
+  { value: "en-US-GuyNeural", label: "Guy (tiếng Anh)", engine: TTS_ENGINE.EDGE_TTS },
+  { value: "vi-adam-cam-xuc", label: "Adam cảm xúc", engine: TTS_ENGINE.SAYDI },
+  { value: "vi-adam", label: "Adam", engine: TTS_ENGINE.SAYDI },
 ];
+
+export const VOICE_GENDER_LABEL = { nam: "Nam", nu: "Nữ", "": "—" } as const;
+export const VOICE_REGION_LABEL = { bac: "Bắc", trung: "Trung", nam: "Nam", "": "—" } as const;
+
+export const DEFAULT_VIENEU_TUNING: VieneuTuning = {
+  temperature: 0.8,
+  top_k: 25,
+  top_p: 0.95,
+  repetition_penalty: 1.2,
+  use_ref_codes: true,
+  audio_profile: "raw",
+  pause_scale: 1.0,
+};
+
+export const VIENEU_AUDIO_PROFILE_OPTIONS: Array<{ value: VieneuAudioProfile; label: string; hint: string }> = [
+  { value: "raw", label: "Nguyên bản VieNeu", hint: "Âm thanh thô trực tiếp từ mô hình" },
+  { value: "studio", label: "Phòng thu chuẩn (ấm, mượt)", hint: "Cắt ù trầm, giảm vang hộp, nén nhẹ đều tiếng như mic condenser" },
+  { value: "warm", label: "Trầm ấm · Kể chuyện", hint: "Tăng độ dày giọng ngực, dịu âm gió, êm tai kiểu podcast" },
+  { value: "intimate", label: "Gần micro · Tâm sự", hint: "Âm trầm sát tai (proximity), tự sự nhẹ nhàng" },
+  { value: "crisp", label: "Sáng rõ · Tin tức / Hook", hint: "Nổi bật phụ âm, rõ chữ trên loa điện thoại và khi có nhạc nền" },
+];
+
+export const VIENEU_TUNING_PRESETS: Array<{ id: string; label: string; hint: string; recommendedRate: number; values: VieneuTuning }> = [
+  {
+    id: "studio",
+    label: "Phòng thu ấm",
+    hint: "Sạch, ấm áp, tròn chữ như thu micro thật (khuyên dùng)",
+    recommendedRate: 1.02,
+    values: { temperature: 0.68, top_k: 22, top_p: 0.91, repetition_penalty: 1.22, use_ref_codes: true, audio_profile: "studio", pause_scale: 0.9 },
+  },
+  {
+    id: "story_warm",
+    label: "Kể chuyện trầm ấm",
+    hint: "Chậm rãi, tự sự có khoảng thở tự nhiên kiểu radio/podcast",
+    recommendedRate: 0.98,
+    values: { temperature: 0.72, top_k: 24, top_p: 0.92, repetition_penalty: 1.18, use_ref_codes: true, audio_profile: "warm", pause_scale: 1.1 },
+  },
+  {
+    id: "expressive_deep",
+    label: "Truyền cảm sâu",
+    hint: "Nhấn nhá, lên xuống giàu cảm xúc cho đoạn chiêm nghiệm/cao trào",
+    recommendedRate: 0.98,
+    values: { temperature: 0.88, top_k: 32, top_p: 0.95, repetition_penalty: 1.15, use_ref_codes: true, audio_profile: "warm", pause_scale: 1.05 },
+  },
+  {
+    id: "intimate",
+    label: "Tâm sự gần mic",
+    hint: "Gần gũi, ấm sát tai, nhẹ nhàng cho lời thoại tâm tình",
+    recommendedRate: 0.99,
+    values: { temperature: 0.78, top_k: 26, top_p: 0.93, repetition_penalty: 1.16, use_ref_codes: true, audio_profile: "intimate", pause_scale: 1.0 },
+  },
+  {
+    id: "vlog_natural",
+    label: "Đời thường · Vlog",
+    hint: "Tự nhiên, linh hoạt như người thật nói chuyện/review",
+    recommendedRate: 1.04,
+    values: { temperature: 0.8, top_k: 28, top_p: 0.94, repetition_penalty: 1.18, use_ref_codes: true, audio_profile: "studio", pause_scale: 0.82 },
+  },
+  {
+    id: "hook_punchy",
+    label: "Hook ngắn · Bắt tai",
+    hint: "Gọn, sáng, dứt khoát cho 3 giây đầu TikTok/Reels",
+    recommendedRate: 1.08,
+    values: { temperature: 0.74, top_k: 22, top_p: 0.92, repetition_penalty: 1.22, use_ref_codes: true, audio_profile: "crisp", pause_scale: 0.72 },
+  },
+  {
+    id: "news_accurate",
+    label: "Chính xác · Rõ từng chữ",
+    hint: "Phát âm chuẩn, ổn định, ít sai dấu với tên riêng & số liệu",
+    recommendedRate: 1.02,
+    values: { temperature: 0.5, top_k: 14, top_p: 0.86, repetition_penalty: 1.26, use_ref_codes: false, audio_profile: "crisp", pause_scale: 0.92 },
+  },
+  {
+    id: "default",
+    label: "Nguyên bản",
+    hint: "Giữ nguyên tham số và âm thô mặc định của VieNeu",
+    recommendedRate: 1.0,
+    values: DEFAULT_VIENEU_TUNING,
+  },
+];
+
+export const VIENEU_EMOTION_TAGS = [
+  { tag: "[cười]", label: "Cười nhẹ" },
+  { tag: "[thở dài]", label: "Thở dài" },
+  { tag: "[hắng giọng]", label: "Hắng giọng" },
+] as const;
 
 export const EPISODE_FILE_TYPE = {
   INDEX: "index",
@@ -155,3 +237,6 @@ export const DEFAULT_SUBTITLE_PRESET: Required<
   strokeWidthScale: 1.0,
   shadowColor: "#000000",
 };
+
+/** Trùng với giá trị mặc định trong core/watermark/schema.ts. */
+export const DEFAULT_WATERMARK: WatermarkConfig = { enabled: false, kind: "text", text: "", image: "", x: 0.86, y: 0.09, scale: 1, opacity: 0.6, color: "#FFFFFF" };

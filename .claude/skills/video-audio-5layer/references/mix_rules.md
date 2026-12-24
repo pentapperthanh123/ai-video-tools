@@ -67,6 +67,6 @@ Dùng `projects/hue-history/episodes/<ep>/audio_cue_sheet.json`. Mẫu: `project
 | `max_2_loud_sfx_stacked` / `no_loud_sfx_collisions` | tối đa 2 tiếng > −12 dBFS chồng trong 0,3 s |
 | `vo_to_bgm_ducking_ok` | VO cao hơn bed ≥ 12 dB (mục tiêu 12–16 dB) |
 | `duration_matches_video` | lệch ≤ 0,15 s so với intro + VO + outro |
-| `micro_length_ok` | ep* ≤ 75 s |
+| `micro_length_ok` | ep* ≤ `duration_sec.max` của profile trong `config/qa_profiles.json` (`tiktok_9x16`: 90 s) |
 
 Báo cáo từng tập nằm ở `projects/hue-history/episodes/<ep>/out/audio_qa_report.json`. Báo cáo gộp nằm ở `audit/audio_qa_report.json` (kèm bảng BEFORE/AFTER: số cue, LUFS, peak).

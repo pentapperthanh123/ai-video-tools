@@ -13,10 +13,10 @@
     {
       "id": "ep02_lock",
       "episode": "ep02",
-      "claim": "Tên Trường Tiền theo xưởng đúc tiền lập cuối 1775 – đầu 1776 ở bờ bắc. Đợt sửa 1991–1995 (xong 19/5/1995) gắn biển “Tràng Tiền”. Đợt sửa 2026 khởi công 1/6/2026 (150 ngày, cấm xe 21h–5h), trả màu nhũ bạc gốc. Theo Tuổi Trẻ 18/7/2026, việc bỏ tên “Tràng Tiền” không nằm trong hạng mục đợt này",
+      "claim": "Tên Trường Tiền theo xưởng đúc tiền năm 1776 ở bờ bắc (quân Trịnh phá súng đồng của chúa Nguyễn, đúc Cảnh Hưng Thuận Bảo, 22/2–30/6 âm lịch, chừng 3 vạn quan; Phủ biên tạp lục). 場錢 đọc Trường Tiền hay Tràng Tiền đều được. Hiện có biển bê tông bên phải ghi “Trường Tiền” và bảng sắt nhỏ bên trái ghi “Tràng Tiền” (gắn trong đợt sửa 1991–1995, xong 19/5/1995); vì sao chọn chữ “Tràng” thì chưa có tài liệu [CẦN XÁC MINH]. Đợt sửa 2026 khởi công 1/6/2026 (150 ngày, cấm xe 21h–5h), trả màu nhũ bạc gốc. Theo Tuổi Trẻ 18/7/2026, việc bỏ tên “Tràng Tiền” không nằm trong hạng mục đợt này",
       "source": ".agents/skills/genre-comic-hue/references/qa_checklist.md#fact-lock-micro",
       "verified": true,
-      "notes": "Khóa nguyên văn từ bảng fact lock của brief micro-episode."
+      "notes": "Cập nhật 23/12/2026 theo nguồn trong episodes/ep02/sources.facts.json (bản cũ ghi cuối 1775 – đầu 1776)."
     },
     {
       "id": "ep03_lock",

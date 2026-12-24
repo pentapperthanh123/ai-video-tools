@@ -33,7 +33,8 @@ huecuatui/
 │   ├── qa_profiles.json              # Profile đa nền tảng (9:16, 16:9, 1:1, LUFS, safe zone)
 │   └── categories.json               # Danh mục video (+ blueprintPath) cho Portal
 ├── apps/
-│   └── portal/                       # Studio Management Portal (React + Vite + API + Render Queue)
+│   ├── portal/                       # Studio Management Portal (React + Vite + API + Render Queue)
+│   └── voice/                        # Máy chủ giọng đọc VieNeu-TTS: nghe thử, clone giọng (Python riêng, xem README trong đó)
 ├── core/                             # Lõi dùng chung (contracts, engine, layout, fonts, captions, audio, qa)
 ├── themes/                           # Token giao diện (màu, font, bo góc)
 ├── packs/                            # Archetype / loại template video (comic-explainer, map-story, data-charts...)
@@ -56,6 +57,7 @@ pnpm start -- hue-3d        # hoặc chỉ định project khác
 # Hoặc chạy riêng Portal / Remotion Studio
 pnpm portal                 # chỉ mở Portal (http://127.0.0.1:4173)
 pnpm studio -- hue-3d       # chỉ mở Remotion Studio cho hue-3d
+pnpm voice                  # chỉ mở máy chủ giọng đọc (hoặc bật ở trang Giọng đọc trong Portal)
 
 # Build & kiểm tra
 pnpm portal:build

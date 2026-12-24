@@ -5,7 +5,7 @@
 // Era switches come from the shot params: paint (silver 2026 / lamxam 1995 / grey), walkways outside (after the
 // 1937–1939 overhaul) or inside (1900 design), 10 half-hexagon balconies, collapse of chosen spans, night lamps.
 import * as THREE from "three";
-import { grassHD, stoneHD, cobbleHD, roofHD, facadeHD, ctex } from "../engine/paint";
+import { grassHD, stoneHD, cobbleHD, roofHD, facadeHD } from "../engine/paint";
 import { NOINK } from "../engine/ink";
 import { buildNorthBank, NB_ANCHOR } from "./hueLandmarks";
 import { Batch, at, beam, box, boxC, flat, glow, lam, metal, metalOwn, quadUp, rng, rod } from "../kit";
@@ -48,13 +48,6 @@ export const spanColour = (span: number, t: number, out = new THREE.Color()) => 
   const e = k * k * (3 - 2 * k);
   return out.copy(RAINBOW[i]).lerp(RAINBOW[(i + 1) % RAINBOW.length], e);
 };
-const reflTex = () => ctex("bridgeRefl", 64, 256, (g) => {
-  const gr = g.createLinearGradient(0, 0, 0, 256);
-  gr.addColorStop(0, "rgba(255,255,255,0.95)"); gr.addColorStop(0.35, "rgba(255,255,255,0.45)"); gr.addColorStop(1, "rgba(255,255,255,0)");
-  g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
-  for (let y = 0; y < 256; y += 9) { g.clearRect(0, y, 64, 2 + (y % 4)); } // broken ripple lines
-});
-
 export const PAINT: Record<string, string> = { silver: "#c7cfd6", lamxam: "#6f8194", grey: "#8d9196", rust: "#8e5b3e" };
 const PANELS = 10;
 
@@ -291,22 +284,11 @@ export const TRUONG_TIEN: SetDef = {
     lampNightB.build(lampNightG, { cast: false, receive: false });
     lampNightG.visible = false; G.add(lampNightG);
     const north = buildNorthBank(G);
-    // ---- night colour show: LED strip on both deck edges + coloured reflections on the river under each span ----
+    // ---- night colour show: LED strip on both deck edges (the river mirrors it, engine/water.ts) ----
     const ledG = new THREE.Group(), lgb = new Batch();
     for (const s of [-1, 1]) lgb.add(box(TT.X0, TT.DECK - 0.05, s * TT.WALK1 - 0.12, -TT.X0, TT.DECK + 0.12, s * TT.WALK1 + 0.12), glow("#8fd0ff", 2.6));
     lgb.build(ledG, { cast: false, receive: false });
     ledG.visible = false; G.add(ledG);
-    const refl: THREE.MeshBasicMaterial[] = [];
-    const reflG = new THREE.Group();
-    for (let i = 1; i <= TT.N; i++) for (const s of [-1, 1]) {
-      const m = new THREE.MeshBasicMaterial({ map: reflTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: "#000000", fog: false });
-      const g = new THREE.PlaneGeometry(TT.SPAN - 16, 56); g.rotateX(-Math.PI / 2);
-      if (s < 0) g.rotateY(Math.PI);
-      g.translate(ttMid(i), 0.06, s * (TT.WALK1 + 28));
-      const mesh = new THREE.Mesh(g, m); mesh.layers.set(NOINK); mesh.renderOrder = 2;
-      reflG.add(mesh); refl.push(m);
-    }
-    reflG.visible = false; G.add(reflG);
     const tmpC = new THREE.Color();
     ctx.hills(G, { r: 950, color: "#6e9a78", seed: 5 });
 
@@ -324,7 +306,6 @@ export const TRUONG_TIEN: SetDef = {
         const lit = typeof p.litSpans === "number" ? (p.litSpans as number) : TT.N; // spans 1..lit glow (counting)
         lampG.visible = p.lights === true;
         ledG.visible = rainbow;
-        reflG.visible = rainbow;
         lampNightG.visible = light === "night";
         lanternG.visible = light === "night";
         signG.visible = p.signs === true;
@@ -357,7 +338,6 @@ export const TRUONG_TIEN: SetDef = {
             part.mat.emissive.copy(on ? tmpC : new THREE.Color("#000000"));
             part.mat.emissiveIntensity = on ? 1.35 : 0;
           }
-          refl.forEach((m, k) => { const span = Math.floor(k / 2) + 1; m.color.copy(span <= lit ? spanColour(span, t, tmpC).multiplyScalar(0.36) : new THREE.Color("#000000")); });
         }
         for (const part of parts) part.group.visible = !insideWalk;
         for (const part of inner) part.group.visible = insideWalk;

@@ -1,6 +1,6 @@
 // EP01 body and cover: camera stage (3D) below, chapter graphics above it, fixed chrome on top.
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { sceneEnterScale } from "@core/transitions";
 import { Episode3D, Stage3D } from "../../three/Stage3D";
 import { REF_W } from "../../tokens";
@@ -12,9 +12,11 @@ import { Chapter5 } from "./chapter5";
 import { Transitions } from "./fx";
 import { EP01_BRIDGE, SET_ID } from "./set";
 import { SHOTS } from "./shots";
-import { CH, ClockProvider, MascotFrame, Sheet, SourceLine, TopBar } from "./ui";
+import { CH, ClockProvider, MascotFrame, Sheet, TopBar } from "./ui";
 
 const SETS = { [SET_ID]: EP01_BRIDGE };
+/** Frame 0 is the cover: players and TikTok take a video's first frame as its thumbnail. Rendered cover, copied by tools/make_cover.py. */
+const COVER = "covers/ep01.png";
 const STAGE: Episode3D = { sets: SETS, shots: SHOTS, overlays: [] };
 
 export const Ep01Body: React.FC = () => {
@@ -37,9 +39,9 @@ export const Ep01Body: React.FC = () => {
           <Transitions page={CH.c3.start} cloud={CH.c4.start} iris={CH.c5.start} />
           <TopBar />
           <MascotFrame />
-          <SourceLine />
         </Sheet>
       </ClockProvider>
+      {frame === 0 && durationInFrames > 1 ? <Img src={staticFile(COVER)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} /> : null}
     </AbsoluteFill>
   );
 };

@@ -9,6 +9,7 @@
 import * as THREE from "three";
 import { NOINK } from "../../three/engine/ink";
 import { twoTone, untone } from "../../three/engine/shade";
+import { RIVER_KEY } from "../../three/engine/water";
 import { Batch, box, boxC, flat, glow, metal, rng, rod } from "../../three/kit";
 import { TRUONG_TIEN, TT, ttMid, ttX } from "../../three/sets/truongTien";
 import type { SetCtx, SetDef, SetInstance } from "../../three/sets/types";
@@ -205,7 +206,7 @@ export const EP01_BRIDGE: SetDef = {
     const roadway = flat("#5b5d63"), slabMat = flat("#55575d"), girder = metal(GIRDER, "girder");
     const fixed = G.children.filter((o): o is THREE.Mesh => isMesh(o) && (o.material === roadway || o.material === girder));
     if (fixed.length !== 2) throw new Error(`ep01 set: expected the shared roadway and girder meshes, found ${fixed.length}`);
-    const river = G.children.find((o): o is THREE.Mesh => isMesh(o) && (o.material as THREE.Material).customProgramCacheKey?.() === "hueRiver1");
+    const river = G.children.find((o): o is THREE.Mesh => isMesh(o) && (o.material as THREE.Material).customProgramCacheKey?.() === RIVER_KEY);
     if (!river) throw new Error("ep01 set: shared river mesh not found");
     const hull = flat("#5a3b2a");
     const boats = G.children.filter((o) => isGroup(o) && o.children.some((c) => isMesh(c) && c.material === hull));

@@ -146,7 +146,7 @@ const Section: React.FC = () => {
           return <g key={word} opacity={Math.min(1, p * 2)}><line x1={x} y1={y0 + dy} x2={x} y2={296} stroke={INK} strokeWidth={6} /><circle cx={x} cy={y0 + dy} r={10} fill={GOLD} stroke={INK} strokeWidth={5} /><text x={x} y={338} textAnchor="middle" fontFamily={FONT_DISPLAY} fontWeight={800} fontSize={50} fill={c}>{word}</text></g>;
         })}
       </svg>
-      <div style={{ position: "absolute", right: 24, bottom: -118, transform: `rotate(${-7 + drift(t, 0.8, 1.9)}deg) scale(${1.6 - 0.6 * neu})`, opacity: Math.min(1, neu * 2), ...display(82, RED), background: PAPER, border: `8px solid ${RED}`, outline: `5px solid ${INK}`, borderRadius: 16, padding: "10px 24px 0", boxShadow: `7px 8px 0 ${INK}` }}>MỚI LẠ!</div>
+      <div style={{ position: "absolute", right: 24, bottom: -118, transform: `rotate(${-7 + drift(t, 0.8, 1.9)}deg) scale(${1.6 - 0.6 * neu})`, opacity: Math.min(1, neu * 2), ...display(82, RED), background: PAPER, border: `8px solid ${RED}`, outline: `5px solid ${INK}`, borderRadius: 16, padding: "10px 24px 0", boxShadow: `7px 8px 0 ${INK}` }}>MỚI TINH!</div>
     </Put>
   );
 };
@@ -155,13 +155,21 @@ const Section: React.FC = () => {
 const POEM = VO.words.filter((w) => w.scene === "ep01-c4-ca-dao");
 const LINES = [7, 6, 6, 8].reduce<(typeof POEM)[]>((out, n) => { const k = out.flat().length; return [...out, POEM.slice(k, k + n)]; }, []);
 if (LINES.flat().length !== POEM.length) throw new Error("ep01: the verse of chapter 4 no longer has 27 words (vo.json changed?)");
-/** rhyme syllables: [line, word, text before the syllable, syllable, text after it] */
-const RHYMES = [[1, 5, "xi-", "moong", ","], [2, 5, "", "con", ","], [3, 5, "", "tròn", ""]] as const;
+/** rhyming words: [line, word, the word itself, text after it] */
+const RHYMES = [[1, 5, "xi-moong", ","], [2, 5, "con", ","], [3, 5, "tròn", ""]] as const;
 
-type Spot = { x: number; y: number; h: number };
-const Thread: React.FC<{ a: readonly [number, number]; b: readonly [number, number]; k: number; bow?: number; id: string }> = ({ a, b, k, bow = 0, id }) => {
+type Spot = { x: number; y: number; w: number; h: number };
+/** centre of `e` inside `root`; every line of the verse is transformed, so it is an offset parent of its own */
+const spotIn = (e: HTMLElement, root: HTMLElement): Spot => {
+  let x = e.offsetWidth / 2, y = e.offsetHeight / 2;
+  for (let n: HTMLElement | null = e; n && n !== root; n = n.offsetParent as HTMLElement | null) { x += n.offsetLeft; y += n.offsetTop; }
+  return { x, y, w: e.offsetWidth, h: e.offsetHeight };
+};
+type P2 = readonly [number, number];
+/** glowing thread from a to b; without control points it falls in a soft S */
+const Thread: React.FC<{ a: P2; b: P2; k: number; via?: readonly [P2, P2]; id: string }> = ({ a, b, k, via, id }) => {
   if (k <= 0) return null;
-  const c1 = [a[0] + bow, a[1] + (b[1] - a[1]) * 0.62], c2 = [b[0] + bow, a[1] + (b[1] - a[1]) * 0.38], u = 1 - k;
+  const [c1, c2] = via ?? [[a[0], a[1] + (b[1] - a[1]) * 0.62], [b[0], a[1] + (b[1] - a[1]) * 0.38]], u = 1 - k;
   const at = [0, 1].map((i) => u * u * u * a[i] + 3 * u * u * k * c1[i] + 3 * u * k * k * c2[i] + k * k * k * b[i]);
   const d = `M${a[0]} ${a[1]}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${b[0]} ${b[1]}`;
   return (
@@ -176,33 +184,36 @@ const Thread: React.FC<{ a: readonly [number, number]; b: readonly [number, numb
 
 const Poem: React.FC = () => {
   const t = useT(), a = B.c4_ke + 0.12, b = B.c4_xi_mang - 0.02;
-  const refs = [useRef<HTMLSpanElement>(null), useRef<HTMLSpanElement>(null), useRef<HTMLSpanElement>(null)];
+  const refs = [useRef<HTMLSpanElement>(null), useRef<HTMLSpanElement>(null), useRef<HTMLSpanElement>(null)], sheet = useRef<HTMLDivElement>(null);
   const [spots, setSpots] = useState<readonly Spot[]>([]);
   // the thread follows the real position of the three syllables, whatever the font or the wording
   useLayoutEffect(() => {
-    const now = refs.map((r) => r.current).filter((e): e is HTMLSpanElement => !!e).map((e) => ({ x: e.offsetLeft + e.offsetWidth / 2, y: e.offsetTop + e.offsetHeight / 2, h: e.offsetHeight }));
+    const root = sheet.current;
+    if (!root) return;
+    const now = refs.map((r) => r.current).filter((e): e is HTMLSpanElement => !!e).map((e) => spotIn(e, root));
     if (now.length === 3 && now.some((s, i) => !spots[i] || Math.abs(s.x - spots[i].x) + Math.abs(s.y - spots[i].y) > 0.5)) setSpots(now);
   });
   if (t < a || t >= b) return null;
+  const [p1, p2, p3] = spots;
   const open = ramp(t, a, 0.75), go = [ramp(t, T_RHYME[0] + 0.22, T_RHYME[1] - T_RHYME[0] - 0.2), ramp(t, T_RHYME[1] + 0.22, T_RHYME[2] - T_RHYME[1] - 0.2)];
   return (
     <Put x={W / 2} y={310} ay={0} o={win(t, a, b, 0.1, 0.12)} r={drift(t, 0.5, 3.6)}>
       <div style={{ clipPath: `inset(-60px -40px ${(1 - open) * 100}% -40px)` }}>
         <OldCard w={1004} label="CÂU HÁT SAU TRẬN BÃO" tone="#c8372d" pad="58px 20px 26px">
-          <div style={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: 54, color: "#3b2413", textAlign: "center", lineHeight: "116px", whiteSpace: "nowrap" }}>
+          <div ref={sheet} style={{ position: "relative", fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: 54, color: "#3b2413", textAlign: "center", lineHeight: "111px", whiteSpace: "nowrap" }}>
             {LINES.map((ln, i) => (
-              <div key={i} style={{ opacity: ramp(t, a + 0.35 + i * 0.3, 0.35), transform: `translateX(${(1 - ramp(t, a + 0.35 + i * 0.3, 0.45)) * (i % 2 ? 70 : -70)}px)` }}>
+              <div key={i} style={{ marginTop: i === 3 ? 20 : 0, opacity: ramp(t, a + 0.35 + i * 0.3, 0.35), transform: `translateX(${(1 - ramp(t, a + 0.35 + i * 0.3, 0.45)) * (i % 2 ? 70 : -70)}px)` }}>
                 {ln.map((w, j) => {
                   const q = RHYMES.findIndex((r) => r[0] === i && r[1] === j), lit = 0.42 + 0.58 * ramp(t, w.s - 0.05, 0.14);
                   const gap = j < ln.length - 1 ? " " : "";
                   if (q < 0) return <React.Fragment key={j}><span style={{ opacity: lit }}>{w.w}</span>{gap}</React.Fragment>;
-                  const [, , pre, syl, post] = RHYMES[q], at = T_RHYME[q], p = pop(t, at - 0.03, 9, 240), hot = t >= at - 0.03 ? Math.exp(-(t - at) / 0.5) : 0;
+                  const [, , word, post] = RHYMES[q], at = T_RHYME[q], p = pop(t, at - 0.03, 9, 240), hot = t >= at - 0.03 ? Math.exp(-(t - at) / 0.5) : 0;
+                  const room = -9 + 17 * Math.min(1, p), last = !!post || j === ln.length - 1; // the neighbours step aside when the chip lights
                   return (
                     <React.Fragment key={j}>
-                      {pre ? <span style={{ opacity: lit }}>{pre}</span> : null}
-                      <span ref={refs[q]} style={{ display: "inline-block", lineHeight: "64px", padding: "5px 6px 0", margin: pre ? "0 -11px 0 0" : "0 -11px", borderRadius: 14, position: "relative", zIndex: 1, transform: `scale(${1 + 0.05 * p + 0.16 * hot + 0.025 * Math.sin(t * 5 + q) * p})`,
-                        background: p > 0 ? GOLD : "transparent", border: `5px solid ${p > 0 ? INK : "transparent"}`, boxShadow: p > 0 ? `0 0 ${16 + 40 * hot}px ${4 + 12 * hot}px rgba(255,190,60,${0.55 + 0.4 * hot})` : undefined, opacity: p > 0 ? 1 : lit }}>{syl}</span>
-                      <span style={{ opacity: lit }}>{post}</span>{gap}
+                      <span ref={refs[q]} style={{ display: "inline-block", lineHeight: "64px", padding: "5px 6px 0", margin: `0 ${last ? -11 : room}px 0 ${room}px`, borderRadius: 14, position: "relative", zIndex: 1, transformOrigin: last ? "25% 50%" : "50% 50%", transform: `scale(${1 + 0.04 * p + 0.12 * hot + 0.02 * Math.sin(t * 5 + q) * p})`,
+                        background: p > 0 ? GOLD : "transparent", border: `5px solid ${p > 0 ? INK : "transparent"}`, boxShadow: p > 0 ? `0 0 ${16 + 40 * hot}px ${4 + 12 * hot}px rgba(255,190,60,${0.55 + 0.4 * hot})` : undefined, opacity: p > 0 ? 1 : lit }}>{word}</span>
+                      <span style={{ opacity: lit * (1 - Math.min(1, p)) }}>{post}</span>{gap}
                     </React.Fragment>
                   );
                 })}
@@ -211,7 +222,9 @@ const Poem: React.FC = () => {
           </div>
           {spots.length === 3 ? (
             <svg width={10} height={10} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-              {[0, 1].map((i) => <Thread key={i} id={`p${i}`} a={[spots[i].x, spots[i].y + spots[i].h * 0.56]} b={[spots[i + 1].x, spots[i + 1].y - spots[i + 1].h * 0.6]} k={go[i]} bow={i ? 0 : 26} />)}
+              {/* both loops use the empty right end of the third line, so no word of the verse is crossed */}
+              <Thread id="p0" a={[p1.x + p1.w / 2 + 10, p1.y + 4]} b={[p2.x + p2.w / 2 + 16, p2.y - 14]} via={[[p1.x + p1.w / 2 + 70, p1.y + 14], [p2.x + p2.w / 2 + 130, p2.y - 14]]} k={go[0]} />
+              <Thread id="p1" a={[p2.x + p2.w / 2 + 14, p2.y + 16]} b={[p3.x + p3.w / 2 - 6, p3.y - p3.h / 2 - 4]} via={[[p2.x + p2.w / 2 + 124, p2.y + 16], [p2.x + p2.w / 2 + 84, p3.y - p3.h / 2 - 10]]} k={go[1]} />
             </svg>
           ) : null}
         </OldCard>

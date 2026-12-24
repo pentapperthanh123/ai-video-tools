@@ -82,6 +82,18 @@
           "description": "Optional subtitle style override for this episode",
           "title": "Subtitle"
         },
+        "watermark": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WatermarkSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional watermark override for this episode; {\"enabled\": false} hides it"
+        },
         "note": {
           "anyOf": [
             {
@@ -162,6 +174,139 @@
         }
       },
       "title": "ProjectPathsSpec",
+      "type": "object"
+    },
+    "WatermarkSpec": {
+      "description": "Channel mark over the whole video. Every key is optional: default -> channel -> episode (core/watermark/schema.ts).",
+      "properties": {
+        "enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enabled"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "text",
+                "image"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "image": {
+          "anyOf": [
+            {
+              "pattern": "^(brand/[A-Za-z0-9_-]+\\.(png|jpg|webp))?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Logo under the project public dir",
+          "title": "Image"
+        },
+        "x": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Centre, ratio of the frame width",
+          "title": "X"
+        },
+        "y": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Centre, ratio of the frame height",
+          "title": "Y"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "maximum": 4,
+              "minimum": 0.5,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0.1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        }
+      },
+      "title": "WatermarkSpec",
       "type": "object"
     }
   },
@@ -320,6 +465,18 @@
       ],
       "default": null,
       "title": "Tts Voice"
+    },
+    "watermark": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/WatermarkSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Channel watermark, applied to every episode"
     },
     "episode_overrides": {
       "additionalProperties": {

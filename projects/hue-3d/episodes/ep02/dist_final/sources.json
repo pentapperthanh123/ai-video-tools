@@ -1,0 +1,596 @@
+{
+ "schemaVersion": "1.0",
+ "episode": "ep02",
+ "scriptVersion": 1,
+ "sources": [
+  {
+   "id": "tt_2016",
+   "author": "Thái Lộc",
+   "title": "Trả lại tên Trường Tiền cho cầu đang mang biển Tràng Tiền",
+   "publisher": "Tuổi Trẻ",
+   "date": "2016-11-03",
+   "url": "https://tuoitre.vn/tra-lai-ten-truong-tien-cho-cau-dang-mang-bien-trang-tien-1212580.htm"
+  },
+  {
+   "id": "tt_2026",
+   "author": "Nhật Linh, Nguyễn Do",
+   "title": "Kỹ sư và công nhân thức xuyên đêm ‘làm đẹp’ cầu Trường Tiền biểu tượng xứ Huế",
+   "publisher": "Tuổi Trẻ",
+   "date": "2026-07-18",
+   "url": "https://tuoitre.vn/ky-su-va-cong-nhan-thuc-xuyen-dem-lam-dep-cau-truong-tien-bieu-tuong-xu-hue-100260717172726554.htm"
+  },
+  {
+   "id": "phubien",
+   "author": "Lê Quý Đôn",
+   "title": "Phủ biên tạp lục (đoạn đúc tiền năm Bính Thân 1776), dẫn trong bài về đạo quân Lê - Trịnh ở Phú Xuân 1774–1786",
+   "publisher": "nghiencuulichsu.com",
+   "date": "2016-11-17",
+   "url": "https://nghiencuulichsu.com/2016/11/17/ve-dao-quan-le-trinh-o-phu-xuan-tu-giap-ngo-1774-den-binh-ngo-1786/"
+  },
+  {
+   "id": "vnsl",
+   "author": "Trần Trọng Kim",
+   "title": "Việt Nam sử lược, quyển 2 (1928), trang 61",
+   "publisher": "Wikisource tiếng Việt",
+   "date": "1928",
+   "url": "https://vi.wikisource.org/wiki/Trang:Viet_Nam_Su_Luoc,_Quyen_2,_1928.pdf/61"
+  },
+  {
+   "id": "thucluc",
+   "author": "Quốc sử quán triều Nguyễn",
+   "title": "Đại Nam thực lục tiền biên, Thực lục về Duệ Tông Hiếu Định hoàng đế",
+   "publisher": "wiki.nguoianphu.com (bản chép)",
+   "date": null,
+   "url": "https://wiki.nguoianphu.com/dainamthucluc/2024/08/11/thuc-luc-ve-due-tong-hieu-dinh-hoang-de-nguyen-phuc-thuan-ha/"
+  },
+  {
+   "id": "dantri_2013",
+   "author": "Trần Tử Quang, Hoàng Lam",
+   "title": "Cầu Trường Tiền và lịch sử về một xưởng đúc tiền danh tiếng",
+   "publisher": "Dân trí",
+   "date": "2013-03-14",
+   "url": "https://dantri.com.vn/van-hoa/cau-truong-tien-va-lich-su-ve-mot-xuong-duc-tien-danh-tieng-1363595177.htm"
+  },
+  {
+   "id": "numista",
+   "author": null,
+   "title": "Cảnh Hưng Thuận Bảo (景興順寶)",
+   "publisher": "Numista",
+   "date": null,
+   "url": "https://en.numista.com/99291"
+  },
+  {
+   "id": "wiki",
+   "author": null,
+   "title": "Cầu Trường Tiền",
+   "publisher": "Wikipedia tiếng Việt",
+   "date": null,
+   "url": "https://vi.wikipedia.org/wiki/C%E1%BA%A7u_Tr%C6%B0%E1%BB%9Dng_Ti%E1%BB%81n"
+  },
+  {
+   "id": "vnexpress_2017",
+   "author": null,
+   "title": "Trường Tiền - cây cầu thế kỷ của xứ Huế",
+   "publisher": "VnExpress",
+   "date": "2017-10-28",
+   "url": "https://vnexpress.net/projects/truong-tien-cay-cau-the-ky-cua-xu-hue-3654463/index.html"
+  },
+  {
+   "id": "wiki_hanoi",
+   "author": null,
+   "title": "Phố Tràng Tiền",
+   "publisher": "Wikipedia tiếng Việt",
+   "date": null,
+   "url": "https://vi.wikipedia.org/wiki/Ph%E1%BB%91_Tr%C3%A0ng_Ti%E1%BB%81n"
+  },
+  {
+   "id": "hvdic",
+   "author": null,
+   "title": "Chữ 場 (tràng, trường)",
+   "publisher": "Từ điển Hán Nôm, thivien.net",
+   "date": null,
+   "url": "https://hvdic.thivien.net/whv/%E5%A0%B4"
+  },
+  {
+   "id": "tienphong_ten",
+   "author": "Phan Thuận An",
+   "title": "Trái khoáy việc đặt tên cầu ở Huế",
+   "publisher": "Tiền Phong",
+   "date": "2012-09-09",
+   "url": "https://tienphong.vn/van-nghe/590999/Trai-khoay-viec-dat-ten-cau-o-Hue-tpp.html"
+  },
+  {
+   "id": "songhuong_2017",
+   "author": "Phương Anh",
+   "title": "Đã hoàn thành bao lơn ngắm cảnh trên cầu Trường Tiền",
+   "publisher": "Tạp chí Sông Hương",
+   "date": "2017-11-03",
+   "url": "https://tapchisonghuong.com.vn/tin-tuc/p0/c1/n26101/Da-hoan-thanh-bao-lon-ngam-canh-tren-cau-Truong-Tien.html"
+  },
+  {
+   "id": "nhandan_2026",
+   "author": "Ngọc Minh",
+   "title": "Cầu Trường Tiền sẽ về màu cũ",
+   "publisher": "Nhân Dân",
+   "date": "2026-06-02",
+   "url": "https://nhandan.vn/cau-truong-tien-se-ve-mau-cu-post966174.html"
+  },
+  {
+   "id": "dantri_2026",
+   "author": "Vi Thảo",
+   "title": "Diện mạo mới của cầu dầm thép 126 năm tuổi bắc qua sông Hương",
+   "publisher": "Dân trí",
+   "date": "2026-08-06",
+   "url": "https://dantri.com.vn/thoi-su/dien-mao-moi-cua-cau-dam-thep-126-nam-tuoi-bac-qua-song-huong-20260806165315552.htm"
+  },
+  {
+   "id": "tienphong_2026",
+   "author": "Ngọc Văn",
+   "title": "Điều thay đổi trên cây cầu biểu tượng của Huế",
+   "publisher": "Tiền Phong",
+   "date": "2026-08-19",
+   "url": "https://tienphong.vn/dieu-thay-doi-tren-cay-cau-bieu-tuong-cua-hue-post1869240.tpo"
+  }
+ ],
+ "facts": [
+  {
+   "chapter": "c1",
+   "claim": "Ở đầu cầu có hai tấm biển: biển bê tông bên phải ghi TRƯỜNG TIỀN, bảng sắt gắn đầu vòm thép bên trái ghi TRÀNG TIỀN.",
+   "sources": [
+    "tt_2016",
+    "songhuong_2017"
+   ],
+   "status": "verified",
+   "note": "Tạp chí Sông Hương 2017: bảng sắt nhỏ bên trái ở cả hai đầu cầu vẫn ghi Tràng Tiền. Chữ và vị trí hai tấm biển đối chiếu với ảnh báo chí, chỉ để tham khảo, không dùng ảnh trong video. Hiện trạng tính tới bài Tuổi Trẻ 18/7/2026; sau khi sơn xong chưa kiểm lại tại chỗ."
+  },
+  {
+   "chapter": "c2",
+   "claim": "Năm 1776, quân Trịnh đang giữ Phú Xuân cho phá súng đồng, đồ đồng hỏng của chúa Nguyễn để đúc tiền Cảnh Hưng Thuận Bảo.",
+   "sources": [
+    "phubien",
+    "vnsl",
+    "thucluc"
+   ],
+   "status": "verified",
+   "note": "Mùa xuân Bính Thân 1776 theo Phủ biên tạp lục. Có bài ghi “cuối 1775 – đầu 1776” (trithucvn2.net), yếu hơn, nên không dùng."
+  },
+  {
+   "chapter": "c2",
+   "claim": "Làm từ 22/2 tới 30/6 âm lịch, hơn 4 tháng.",
+   "sources": [
+    "phubien",
+    "dantri_2013"
+   ],
+   "status": "verified"
+  },
+  {
+   "chapter": "c2",
+   "claim": "Đúc được chừng 3 vạn quan.",
+   "sources": [
+    "vnsl",
+    "thucluc"
+   ],
+   "status": "verified",
+   "note": "Việt Nam sử lược ghi 3 vạn quan, Đại Nam thực lục ghi hơn 30.000 quan, nên lời đọc nói “chừng”, trên hình dùng dấu ≈."
+  },
+  {
+   "chapter": "c2",
+   "claim": "Mặt đồng tiền có bốn chữ 景興順寶: trên Cảnh, dưới Hưng, phải Thuận, trái Bảo; lỗ vuông.",
+   "sources": [
+    "numista"
+   ],
+   "status": "verified"
+  },
+  {
+   "chapter": "c2",
+   "claim": "Xưởng đúc tiền gọi là “trường”, nằm ở bờ bắc sông Hương; tên Trường Tiền ở lại với bến đò rồi sang cây cầu.",
+   "sources": [
+    "tt_2016",
+    "dantri_2013",
+    "wiki"
+   ],
+   "status": "verified"
+  },
+  {
+   "chapter": "c2",
+   "claim": "Dáng xưởng, lò, lán tranh, trang phục thợ, đống súng, cách rót khuôn.",
+   "sources": [],
+   "status": "illustration",
+   "note": "Hình minh họa: không có tranh hay mô tả chi tiết về xưởng này. Trên hình có dòng “Hình minh họa”."
+  },
+  {
+   "chapter": "c3",
+   "claim": "Tên chính thức: Thành Thái (khánh thành 1900), Clémenceau (sau khi vua bị đày năm 1907), Nguyễn Hoàng (1945).",
+   "sources": [
+    "wiki",
+    "vnexpress_2017",
+    "nhandan_2026"
+   ],
+   "status": "verified",
+   "note": "Năm đổi sang Clémenceau lệch nhau: Wikipedia ghi 1907, VnExpress ghi 1919. Trên hình ghi “sau 1907”, lời đọc không nêu năm."
+  },
+  {
+   "chapter": "c3",
+   "claim": "Dân vẫn gọi Trường Tiền; sau 1975 tên dân gọi mới thành tên chính thức.",
+   "sources": [
+    "wiki",
+    "vnexpress_2017"
+   ],
+   "status": "verified",
+   "note": "Wikipedia dẫn Từ điển lịch sử Thừa Thiên - Huế (Đỗ Bang chủ biên), tr. 839."
+  },
+  {
+   "chapter": "c4",
+   "claim": "Hai tên viết cùng một chữ Hán 場 (場錢); đọc trường hay tràng đều đúng.",
+   "sources": [
+    "wiki",
+    "hvdic"
+   ],
+   "status": "verified",
+   "note": "Từ điển lịch sử Thừa Thiên - Huế, tr. 839, dẫn qua Wikipedia. Từ điển Hán Nôm ghi âm Hán Việt “tràng, trường”."
+  },
+  {
+   "chapter": "c4",
+   "claim": "Phố Tràng Tiền ở Hà Nội cũng đặt theo một xưởng đúc tiền, lập khoảng năm 1808.",
+   "sources": [
+    "wiki_hanoi"
+   ],
+   "status": "verified"
+  },
+  {
+   "chapter": "c4",
+   "claim": "Chữ “Tràng” ở Huế nằm trên bảng sắt của đơn vị sửa cầu (Công ty Cầu 1 Thăng Long), khôi phục 1991–1995.",
+   "sources": [
+    "tt_2016",
+    "songhuong_2017"
+   ],
+   "status": "verified"
+  },
+  {
+   "chapter": "c4",
+   "claim": "Vì sao đơn vị sửa cầu chọn chữ “Tràng”.",
+   "sources": [],
+   "status": "[CẦN XÁC MINH]",
+   "note": "Không tìm thấy tài liệu nào giải thích. Lời đọc nói thẳng “Mình chưa tìm thấy tài liệu nào ghi”."
+  },
+  {
+   "chapter": "c5",
+   "claim": "Nhà nghiên cứu Phan Thuận An: tên đúng là Trường Tiền.",
+   "sources": [
+    "tt_2016",
+    "tt_2026",
+    "tienphong_ten"
+   ],
+   "status": "opinion",
+   "note": "Ý kiến của nhà nghiên cứu, lời đọc có nêu tên. Từ điển lịch sử Thừa Thiên - Huế thì xem cả hai cách đọc đều đúng; chương 4 đã nói."
+  },
+  {
+   "chapter": "c5",
+   "claim": "Năm 2026 cầu được sơn lại màu nhũ bạc; thợ làm đêm từ 21 giờ tới 5 giờ.",
+   "sources": [
+    "nhandan_2026",
+    "dantri_2026",
+    "tienphong_2026"
+   ],
+   "status": "verified",
+   "note": "Khởi công 1/6/2026, dự kiến 150 ngày; 12/12 vài sơn xong vào 19/8/2026 theo Tiền Phong. Chưa có nguồn xác nhận hoàn thành toàn bộ, nên video không nói “đã xong”."
+  },
+  {
+   "chapter": "c5",
+   "claim": "Xóa tên Tràng Tiền không nằm trong danh mục sửa chữa lần này.",
+   "sources": [
+    "tt_2026"
+   ],
+   "status": "verified",
+   "note": "Lời đại diện Ban Quản lý dự án đường bộ miền Trung trên Tuổi Trẻ 18/7/2026. Lời đọc có nói rõ “theo báo Tuổi Trẻ”."
+  }
+ ],
+ "visuals": [
+  {
+   "id": "bridge_3d",
+   "what": "Cầu Trường Tiền, hai tấm biển, sông Hương, giàn giáo sơn cầu",
+   "origin": "Dựng bằng mã three.js của dự án, không dùng mô hình hay ảnh bên ngoài",
+   "license": "Original"
+  },
+  {
+   "id": "workshop_3d",
+   "what": "Xưởng đúc tiền năm 1776, đồng tiền, đò, thợ (hình minh họa)",
+   "origin": "Dựng bằng mã three.js của dự án",
+   "license": "Original"
+  },
+  {
+   "id": "han_glyphs",
+   "what": "Nét chữ Hán 場 錢 景 興 順 寶",
+   "origin": "GlyphWiki, dùng tự do theo giấy phép của GlyphWiki (đọc qua bản dịch 2008 lưu trong kho mã WebKit)",
+   "license": "GlyphWiki license (free use)",
+   "url": "https://webkit.googlesource.com/WebKit/+/84c082c1adc8c505a644dc9092e891f52c30e8c0/LayoutTests/fast/text/resources/gw432047-license.txt"
+  },
+  {
+   "id": "mascot",
+   "what": "Mèo Mệ (6 tư thế)",
+   "origin": "assets/public/mascot/*.png của kênh",
+   "license": "Original"
+  },
+  {
+   "id": "graphics_2d",
+   "what": "Tờ giấy tên cầu, thẻ chữ Hán, biển phố, mẩu báo, các đoạn chuyển cảnh",
+   "origin": "SVG/HTML vẽ bằng mã trong src/episodes/ep02 và src/sheet; mẩu báo là thẻ tự vẽ ghi lại ý chính, không chụp lại trang báo",
+   "license": "Original"
+  }
+ ],
+ "voice": {
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "note": "Giọng máy tổng hợp"
+ },
+ "audio": [
+  {
+   "path": "assets/audio/library/ambience/night_field_insects_loop.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "kvgarlic",
+   "url": "https://freesound.org/people/kvgarlic/sounds/244508/"
+  },
+  {
+   "path": "assets/audio/library/ambience/song_huong_soft_loop.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "kyles",
+   "url": "https://freesound.org/people/kyles/sounds/637959/"
+  },
+  {
+   "path": "assets/audio/library/ambience/wind_golden_loop.wav",
+   "license": "series original",
+   "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+  },
+  {
+   "path": "assets/audio/library/bgm/bgm_dragon_dance.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "BiteMe Games",
+   "url": "https://bitemegames.itch.io/chinese-game-music",
+   "source": "Dragon Dance.wav trong gói Chinese Game Music v1.0.zip (tải tay, miễn phí, chép vào path với tên mới)"
+  },
+  {
+   "path": "assets/audio/library/bgm/bgm_lotus_pond.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "BiteMe Games",
+   "url": "https://bitemegames.itch.io/chinese-game-music",
+   "source": "Lotus Pond.wav trong gói Chinese Game Music v1.0.zip (tải tay, miễn phí, chép vào path với tên mới)"
+  },
+  {
+   "path": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "I.fekry",
+   "url": "https://freesound.org/people/I.fekry/sounds/470710/"
+  },
+  {
+   "path": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "brktkrgll",
+   "url": "https://freesound.org/people/brktkrgll/sounds/856174/"
+  },
+  {
+   "path": "assets/audio/library/impact_sfx/storm_1904_rumble.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "ROHHSADOTCOM",
+   "url": "https://freesound.org/people/ROHHSADOTCOM/sounds/826216/"
+  },
+  {
+   "path": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "DJT4NN3R",
+   "url": "https://freesound.org/people/DJT4NN3R/sounds/449996/"
+  },
+  {
+   "path": "assets/audio/library/ui/cam_glide_01.wav",
+   "license": "series original",
+   "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+  },
+  {
+   "path": "assets/audio/library/ui/cam_glide_02.wav",
+   "license": "series original",
+   "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+  },
+  {
+   "path": "assets/audio/library/ui/cam_glide_03.wav",
+   "license": "series original",
+   "source": "synthesized offline by projects/hue-3d/scripts/synth_3d_sfx.py (no samples)"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/archival_folder_flip.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "davidbain",
+   "url": "https://freesound.org/people/davidbain/sounds/136778/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/cross_section_whoosh.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "Kinoton",
+   "url": "https://freesound.org/people/Kinoton/sounds/351256/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/dossier_tap_01.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "SignatureSoundsOrg",
+   "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/882367/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/highlighter_marker_swipe.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "Joao_Janz",
+   "url": "https://freesound.org/people/Joao_Janz/sounds/553028/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/paper_card_slide.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "Qvantor",
+   "url": "https://freesound.org/people/Qvantor/sounds/877976/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/quill_scroll_open.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "keweldog",
+   "url": "https://freesound.org/people/keweldog/sounds/181774/"
+  },
+  {
+   "path": "assets/audio/library/ui_sfx/soft_riser.wav",
+   "license": "Creative Commons 0 (CC0 1.0)",
+   "author": "BeaconStudio",
+   "url": "https://freesound.org/people/BeaconStudio/sounds/859482/"
+  },
+  {
+   "path": "episodes/ep02/sfx/bronze_break.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/bronze_hit.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/brush_big_1.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/brush_big_2.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/brush_dab_1.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/brush_dab_2.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/brush_dab_3.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/coat_sweep.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/coin_fly.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/coins_drop_1.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/coins_drop_2.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/coins_drop_3.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/concrete_thud.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/furnace_flare.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/furnace_loop.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/light_on_1.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/light_on_2.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/light_on_3.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/molten_pour.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/oar_1.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/oar_2.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/oar_3.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/roller.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/sheds_down.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/span_set_1.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/span_set_2.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/span_set_3.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/spray_1.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/spray_2.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/spray_3.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  },
+  {
+   "path": "episodes/ep02/sfx/tin_plate.wav",
+   "license": "Original",
+   "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"
+  }
+ ]
+}

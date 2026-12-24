@@ -8,6 +8,8 @@ const [, , , C4] = CHAPTERS;
 export const spread = (a: number, b: number, n: number) => Array.from({ length: n }, (_, i) => a + ((b - a) * i) / Math.max(1, n - 1));
 
 export const T_ARCH = spread(B.c1_dem + 0.12, B.c1_sau_vom + 0.42, 6); // chapter 1: six arches
+/** the 402,6 m counter runs between these two instants, then the full number stays on screen until the cut */
+export const T_LEN = [B.c2_dai - 0.04, B.c2_dai + 0.56];
 export const T_BUILT = spread(B.c2_1897 + 0.35, B.c2_1900 + 0.35, 6); // spans lifted into place 1897 → 1900
 export const T_PIER = spread(B.c2_tru, B.c2_mo - 0.32, 5); // 5 river piers
 export const T_ABUT = spread(B.c2_mo + 0.05, B.c2_mo + 0.75, 2); // 2 abutments

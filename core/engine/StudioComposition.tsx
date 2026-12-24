@@ -3,8 +3,10 @@ import React from "react";
 import { AbsoluteFill, getRemotionEnvironment, Html5Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { CaptionTrack } from "../captions/CaptionTrack";
 import type { SubtitleOverride } from "../contracts/caption";
+import type { WatermarkConfig } from "../contracts/watermark";
 import { RevealProvider } from "../layout/Reveal";
 import { sceneEnterScale } from "../transitions";
+import { WatermarkLayer } from "../watermark/WatermarkLayer";
 import { cameraAt } from "./camera";
 import type { CameraKey, StudioProject } from "./types";
 
@@ -14,6 +16,7 @@ export type StudioCompositionProps = {
   readonly srtPath: string; // "" = no captions yet
   readonly showSubtitles: boolean;
   readonly subtitle?: SubtitleOverride;
+  readonly watermark?: WatermarkConfig;
 };
 
 const introFrames = (p: StudioProject) => Math.round(p.introSec * p.fps);
@@ -52,7 +55,7 @@ const KeyframeScene: React.FC<{ readonly from: number; readonly dur: number; rea
 
 /** Builds the episode video component for one project: Intro → Body (scenes + captions) → Outro, master audio from frame 0. */
 export const makeStudioComposition = (project: StudioProject): React.FC<StudioCompositionProps> => {
-  const Comp: React.FC<StudioCompositionProps> = ({ ep, voiceoverSrc, srtPath, showSubtitles, subtitle }) => {
+  const Comp: React.FC<StudioCompositionProps> = ({ ep, voiceoverSrc, srtPath, showSubtitles, subtitle, watermark }) => {
     const eps = project.episodes;
     const def = eps.find((e) => e.ep === ep);
     const stills = new Map((def?.stills ?? []).map((s) => [s.id, s]));
@@ -93,6 +96,7 @@ export const makeStudioComposition = (project: StudioProject): React.FC<StudioCo
             <Outro nextLabel={project.episodeLabel ? project.episodeLabel(next.ep) : next.ep} nextTitle={next.title} />
           </Sequence>
         ) : null}
+        {watermark ? <WatermarkLayer watermark={watermark} fontFamily={project.caption?.fontFamily ?? project.theme.typography.bodyFont} /> : null}
         {voiceoverSrc ? (
           getRemotionEnvironment().isStudio ? <Html5Audio src={staticFile(voiceoverSrc)} /> : <Audio src={staticFile(voiceoverSrc)} />
         ) : null}

@@ -12,4 +12,4 @@ Cầu Trường Tiền: 6 vài 12 nhịp, đếm đâu ra?
 
 ## Chữ thay ảnh bìa (alt text)
 
-Cầu Trường Tiền dựng 3D nhìn từ đầu cầu, hai hàng vòng thép tô đỏ và tím, chữ lớn “6 vài 12 nhịp? Đếm đâu ra?”.
+Cầu Trường Tiền dựng 3D nhìn chéo từ bờ sông, hai hàng vòng thép tô đỏ và tím. Chữ lớn: “6 vài 12 nhịp? Đếm đâu ra?”. Bên phải là chú mèo đội nón lá đang nhún vai.

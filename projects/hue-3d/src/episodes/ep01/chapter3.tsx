@@ -59,8 +59,8 @@ const Compare: React.FC = () => {
           </svg>
         </OldCard>
       </Put>
-      <Pill x={742} y={350} at={wrong} until={B.c3_khong - 0.02} size={50} bg={GOLD} fg={INK} r={7}>Đếm nhầm?</Pill>
-      <Stamp x={W / 2} y={770} at={B.c3_khong} until={B.c3_ca_dao + 0.12} size={138} color={GREEN} r={-7}>DẠ KHÔNG!</Stamp>
+      <Pill x={846} y={338} at={wrong} until={B.c3_khong - 0.02} size={50} bg={GOLD} fg={INK} r={7}>Đếm nhầm?</Pill>
+      <Stamp x={W / 2} y={770} at={B.c3_khong} until={B.c3_ca_dao + 0.12} size={132} color={GREEN} r={-7}>KHÔNG ĐÂU!</Stamp>
       {f1 > 0.01 ? (
         <Put x={W / 2} y={318} ay={0} r={0.8 + drift(t, 0.5, 3.1)}>
           <Flip k={f1}>

@@ -10,7 +10,21 @@ import { getEpisodeFullDetail, patchEpisodeConfig, saveEpisodeFile } from "./epi
 import { getJobActions, getJobRunner } from "./job-runner.mjs";
 import { applyQueryPagination } from "./query.mjs";
 import { isSafeSlug, readJsonBody, resolveProjectMedia, sendJson, streamFileWithRange } from "./security.mjs";
-import { checkVietTtsHealth } from "./tts-service.mjs";
+import {
+  applyVoice,
+  cloneVoice,
+  deleteVoice,
+  getVoiceStatus,
+  listVoices,
+  speakPreview,
+  startVoiceServer,
+  stopVoiceServer,
+  streamVoiceClip,
+  updateVoice,
+} from "./voice-service.mjs";
+import { checkProvider, publicProviders, saveProviders } from "./llm/index.mjs";
+import { directVoice } from "./voice-direction.mjs";
+import { saveWatermarkImage } from "./watermark-service.mjs";
 import {
   collectDescendantCategoryIds,
   getCatalog,
@@ -31,6 +45,47 @@ import {
 const matchRoute = (pathname, pattern) => {
   const rx = new RegExp(`^${pattern}$`);
   return rx.exec(pathname);
+};
+
+/** Trang web khác không được dùng trình duyệt của người dùng để ra lệnh cho nhóm API này. */
+const isCrossSite = (req) => {
+  const origin = req.headers.origin;
+  if (!origin) return false;
+  try {
+    return new URL(origin).host !== req.headers.host;
+  } catch {
+    return true;
+  }
+};
+
+/** /api/voice/*: trả false nếu không khớp route nào. Lỗi có `status` được router đổi thành mã HTTP tương ứng. */
+const handleVoiceRoute = async (req, res, method, pathname) => {
+  if (method !== HTTP_METHOD.GET && method !== HTTP_METHOD.HEAD && isCrossSite(req)) {
+    return sendJson(res, 403, { error: "Yêu cầu đến từ trang khác, đã chặn." });
+  }
+  const ok = (data, status = HTTP_STATUS.OK) => sendJson(res, status, data);
+  const result = (r) => (r.error ? sendJson(res, r.status ?? HTTP_STATUS.BAD_REQUEST, { error: r.error }) : ok(r.data));
+  const post = method === HTTP_METHOD.POST;
+  if (method === HTTP_METHOD.GET && pathname === API_ROUTES.VOICE_STATUS) return ok(await getVoiceStatus());
+  if (post && pathname === API_ROUTES.VOICE_START) return result(await startVoiceServer());
+  if (post && pathname === API_ROUTES.VOICE_STOP) return ok(await stopVoiceServer());
+  if (post && pathname === API_ROUTES.VOICE_APPLY) return result(await applyVoice(await readJsonBody(req)));
+  if (post && pathname === API_ROUTES.VOICE_SPEECH) {
+    await speakPreview(req, res, await readJsonBody(req));
+    return true;
+  }
+  if (post && pathname === API_ROUTES.VOICE_DIRECT) return result(await directVoice(await readJsonBody(req)));
+  if (method === HTTP_METHOD.GET && pathname === API_ROUTES.VOICES) return ok(await listVoices());
+  if (post && pathname === API_ROUTES.VOICES) return ok(await cloneVoice(req), HTTP_STATUS.CREATED);
+  let m = matchRoute(pathname, API_ROUTES.VOICE_CLIP);
+  if (m && (method === HTTP_METHOD.GET || method === HTTP_METHOD.HEAD)) {
+    await streamVoiceClip(req, res, m[1], m[2]);
+    return true;
+  }
+  m = matchRoute(pathname, API_ROUTES.VOICE_BY_ID);
+  if (m && method === HTTP_METHOD.PATCH) return ok(await updateVoice(m[1], await readJsonBody(req)));
+  if (m && method === HTTP_METHOD.DELETE) return ok(await deleteVoice(m[1]));
+  return false;
 };
 
 export const createPortalApiHandler = () => {
@@ -272,12 +327,30 @@ export const createPortalApiHandler = () => {
         return sendJson(res, HTTP_STATUS.OK, resFile.data);
       }
 
+      // --- Giọng đọc (apps/voice)
+      if (pathname.startsWith("/api/voice/")) {
+        const handled = await handleVoiceRoute(req, res, method, pathname);
+        if (handled !== false) return handled;
+      }
+
+      const mWatermark = matchRoute(pathname, API_ROUTES.PROJECT_WATERMARK_IMAGE);
+      if (mWatermark && method === HTTP_METHOD.POST) {
+        if (isCrossSite(req)) return sendJson(res, 403, { error: "Yêu cầu đến từ trang khác, đã chặn." });
+        return sendJson(res, HTTP_STATUS.CREATED, await saveWatermarkImage(mWatermark[1], req));
+      }
+
+      // --- Nhà cung cấp AI và API key (server/llm)
+      if (pathname.startsWith("/api/llm/")) {
+        if (isCrossSite(req)) return sendJson(res, 403, { error: "Yêu cầu đến từ trang khác, đã chặn." });
+        if (method === HTTP_METHOD.GET && pathname === API_ROUTES.LLM_PROVIDERS) return sendJson(res, HTTP_STATUS.OK, publicProviders());
+        if (method === HTTP_METHOD.PUT && pathname === API_ROUTES.LLM_PROVIDERS) return sendJson(res, HTTP_STATUS.OK, saveProviders((await readJsonBody(req)).providers));
+        const mCheck = matchRoute(pathname, API_ROUTES.LLM_PROVIDER_CHECK);
+        if (mCheck && method === HTTP_METHOD.POST) return sendJson(res, HTTP_STATUS.OK, await checkProvider(mCheck[1]));
+      }
+
       // --- Agent per-video prompt & capabilities
       if (method === HTTP_METHOD.GET && pathname === API_ROUTES.AGENT_STATUS) {
         return sendJson(res, HTTP_STATUS.OK, await getAgentStatus());
-      }
-      if (method === HTTP_METHOD.GET && pathname === API_ROUTES.TTS_STATUS) {
-        return sendJson(res, HTTP_STATUS.OK, await checkVietTtsHealth(urlObj.searchParams.get("url")));
       }
       if (method === HTTP_METHOD.POST && pathname === API_ROUTES.AGENT_PROMPT) {
         const body = await readJsonBody(req);
@@ -442,7 +515,8 @@ export const createPortalApiHandler = () => {
 
       return sendJson(res, 404, { error: `Unknown API route: ${method} ${pathname}` });
     } catch (err) {
-      return sendJson(res, 500, { error: err instanceof Error ? err.message : String(err) });
+      if (res.headersSent) return res.destroy();
+      return sendJson(res, Number.isInteger(err?.status) ? err.status : 500, { error: err instanceof Error ? err.message : String(err) });
     }
   };
 };

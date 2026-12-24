@@ -4,7 +4,7 @@ import { TT, TT_ANCHOR, archY, ttMid, ttX } from "../../three/sets/truongTien";
 import { clamp01, ShotSpec, V3 } from "../../three/spec";
 import { INK } from "../../tokens";
 import { BEATS as B } from "./beats";
-import { T_ABUT, T_PIER, T_SPAN, T_VAY } from "./counts";
+import { T_ABUT, T_LEN, T_PIER, T_SPAN, T_VAY } from "./counts";
 import { TZ_IN } from "./set";
 import { EX12, shotOf } from "./shots";
 import { BLUE, body, box, CH, CORAL, display, drift, GOLD, H, Ink, LINE, PAPER, Pill, Pin, pj, pop, Put, ramp, Sheet, Svg, useT, W, win } from "./ui";
@@ -99,11 +99,11 @@ const metres = (v: number) => v.toFixed(1).replace(".", ",");
 
 const Length: React.FC = () => {
   const t = useT(), shot = shotOf("c2a"), at = B.c2_dai - 0.18;
-  const roll = clamp01((t - B.c2_dai) / (B.c2_dai_xong - B.c2_dai - 0.25)), v = 402.6 * (1 - Math.pow(1 - roll, 2.2));
+  const roll = clamp01((t - T_LEN[0]) / (T_LEN[1] - T_LEN[0])), v = 402.6 * (1 - Math.pow(1 - roll, 2.2));
   const o = win(t, at, shot.b + 0.02);
   return (
     <>
-      <Dim shot={shot} a={[ttX(0), 0.4, -20]} b={[ttX(6), 0.4, -20]} from={[[ttX(0), TT.DECK, -5], [ttX(6), TT.DECK, -5]]} k={ramp(t, at, 1.25)} o={o} color={GOLD} width={8} />
+      <Dim shot={shot} a={[ttX(0), 0.4, -20]} b={[ttX(6), 0.4, -20]} from={[[ttX(0), TT.DECK, -5], [ttX(6), TT.DECK, -5]]} k={ramp(t, at, 0.8)} o={o} color={GOLD} width={8} />
       <Figure x={318} y={1090} at={B.c2_dai} until={shot.b + 0.02} size={138}><span style={{ color: roll >= 1 ? GOLD : PAPER }}>{metres(v)} m</span></Figure>
     </>
   );
@@ -176,19 +176,19 @@ const CountLabels: React.FC = () => {
 
 // ---------------------------------------------------------------- 2d, 2e kích thước 67 m và 6 m
 const SpanWidth: React.FC = () => {
-  const t = useT(), shot = shotOf("c2d"), at = B.c2_moi_nhip + 0.25, o = win(t, at, shot.b + 0.02);
+  const t = useT(), shot = shotOf("c2d"), at = B.c2_moi_nhip + 0.12, o = win(t, at, shot.b + 0.02);
   return (
     <>
-      <Dim shot={shot} a={[ttX(2), 22, 4]} b={[ttX(3), 22, 4]} from={[[ttX(2), TT.DECK, 4], [ttX(3), TT.DECK, 4]]} k={ramp(t, at, 0.7)} o={o} color={GOLD} width={8} />
+      <Dim shot={shot} a={[ttX(2), 22, 4]} b={[ttX(3), 22, 4]} from={[[ttX(2), TT.DECK, 4], [ttX(3), TT.DECK, 4]]} k={ramp(t, at, 0.5)} o={o} color={GOLD} width={8} />
       <Figure x={W / 2} y={505} at={B.c2_67 - 0.05} until={shot.b + 0.02} size={138} sub="một nhịp"><span style={{ color: "#a9d6ff", fontSize: 92 }}>≈</span> 67 m</Figure>
     </>
   );
 };
 const DeckWidth: React.FC = () => {
-  const t = useT(), shot = shotOf("c2e"), at = B.c2_mat_cau + 0.2, o = win(t, at, shot.b + 0.02), x = -28;
+  const t = useT(), shot = shotOf("c2e"), at = B.c2_mat_cau + 0.02, o = win(t, at, shot.b + 0.02), x = -19;
   return (
     <>
-      <Dim shot={shot} a={[x, TT.DECK + 1.2, -TZ_IN + 0.4]} b={[x, TT.DECK + 1.2, TZ_IN - 0.4]} k={ramp(t, at, 0.55)} o={o} color={GOLD} width={9} />
+      <Dim shot={shot} a={[x, TT.DECK + 1.2, -TZ_IN + 0.4]} b={[x, TT.DECK + 1.2, TZ_IN - 0.4]} k={ramp(t, at, 0.32)} o={o} color={GOLD} width={9} />
       <Figure x={W / 2} y={452} at={B.c2_6m - 0.05} until={shot.b + 0.02} size={138} sub="mặt cầu hồi đó">6 m</Figure>
     </>
   );
@@ -230,7 +230,7 @@ const Words: React.FC = () => {
       <Put x={W / 2} y={592} s={pop(t, B.c2_vai - 0.08)}><Ink size={96}>=</Ink></Put>
       {tile(788, 580, B.c2_vai - 0.03, "VÀI", PAPER, 158, 4)}
       {tile(W / 2, 344, B.c2_vi - 0.03, "VÌ", "#a9d6ff", 128, -2)}
-      <Pill x={W / 2} y={722} at={B.c2_vi + 0.55} until={b} size={36} bg={INK}>như bánh chì → bánh giầy</Pill>
+      <Pill x={W / 2} y={722} at={B.c2_vai + 0.3} until={b} size={36} bg={INK}>như bánh chì → bánh giầy</Pill>
     </div>
   );
 };
@@ -239,7 +239,7 @@ const Words: React.FC = () => {
 const Twelve: React.FC = () => {
   const t = useT(), shot = shotOf("c2h"), end = CH.c2.end, hero = B.c2_12 - 0.04;
   if (t < shot.a || t >= end) return null;
-  const ex = EX12, un = 1.2 * ramp(t, B.c2_nhan - 0.1, 0.55);
+  const ex = EX12, un = 1.25 * ramp(t, B.c2_nhan - 0.1, 0.5); // same unfold as the c2h shot
   const cap = (n: number): V3 => {
     const side = n % 2 ? 1 : -1, h = 5.2; // middle of the unfolded arch
     return [ttMid(Math.ceil(n / 2)), TT.DECK + 0.4 + h * Math.cos(un), side * (TZ_IN + ex + h * Math.sin(un))];

@@ -1,18 +1,25 @@
-// STUB — replace with the real 3D episode (pattern: episodes/ep01/index.ts). Same VO / timing / beats as hue-history ep02.
-import { TIMING } from "./timing";
-import { SETS } from "../../three/sets";
-import { orbit, ShotSpec } from "../../three/spec";
+// Tập 02 (3D): "Trường Tiền hay Tràng Tiền — sao vẫn treo cả 2 tên?" Năm chương, thời lượng theo lời đọc.
+import type React from "react";
+import type { EpisodeDef } from "@core/engine/types";
 import { makeEpisode3D } from "../make";
+import { Ep02Body, SETS } from "./Body";
+import { Ep02Cover } from "./Cover";
+import { COVER_SHOT, SHOTS } from "./shots";
+import { TIMING } from "./timing";
 
-const shots: ShotSpec[] = [
-  { id: "stub", a: 0, b: TIMING.durationSec + 1, set: "truongTien", light: "day", cam: [orbit(0, [0, 8, 0], 220, 20, 10, 40)] },
-];
-
-export const EP02_3D = makeEpisode3D({
+const base = makeEpisode3D({
   ep: "ep02",
   name: "EP02-Truong-Tien-Trang-Tien",
-  title: "Trường Tiền hay Tràng Tiền — sao vẫn treo cả 2 tên?", // STUB body; title = released 2D title
+  title: "Trường Tiền hay Tràng Tiền — sao vẫn treo cả 2 tên?",
   timing: TIMING,
-  body: { sets: SETS, shots, overlays: [] },
-  cover: { sets: SETS, shots, overlays: [] },
+  body: { sets: SETS, shots: SHOTS, overlays: [] },
+  cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },
 });
+
+/** own body and cover; no bottom subtitles (the key words are on screen, the SRT ships with the video) */
+const OWN: Readonly<Record<string, React.FC>> = { "ep02-3d-body": Ep02Body, "ep02-3d-cover": Ep02Cover };
+export const EP02_3D: EpisodeDef = {
+  ...base,
+  srtPath: "",
+  stills: base.stills.map((s) => ({ ...s, component: OWN[s.id] ?? s.component })),
+};

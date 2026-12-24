@@ -1,0 +1,745 @@
+{
+  "_doc": [
+    "EP02 v1, 5 chương: từ toàn dân, giọng Hải Đăng, ngắt nghỉ và ngữ điệu đặt theo từng câu trong \"phrases\" (delivery = kiểu đọc, take = lượt đọc đã chọn; rate/pitch/volume chỉ dùng khi đổi về edge-tts).",
+    "displayText = chữ chuẩn chính tả; spokenText = chữ cho TTS đọc (không số, không viết tắt).",
+    "text luôn bằng spokenText."
+  ],
+  "ep": "ep02",
+  "version": 1,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.25,
+  "comma_sec": 0.24,
+  "ref_audio": "",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Một cầu, hai biển"
+    },
+    {
+      "id": "c2",
+      "title": "Lò đúc tiền 1776"
+    },
+    {
+      "id": "c3",
+      "title": "Tên trên giấy tờ"
+    },
+    {
+      "id": "c4",
+      "title": "Trường hay Tràng?"
+    },
+    {
+      "id": "c5",
+      "title": "Tên nào đúng?"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep02-c1-hook",
+      "chapter": "c1",
+      "displayText": "Một đầu cầu, hai tấm biển, hai cái tên. Bên phải ghi Trường Tiền, bên trái lại ghi Tràng Tiền. Vậy tên nào mới là gốc?",
+      "spokenText": "Một đầu cầu, hai tấm biển, hai cái tên. Bên phải ghi Trường Tiền, bên trái lại ghi Tràng Tiền. Vậy tên nào mới là gốc?",
+      "text": "Một đầu cầu, hai tấm biển, hai cái tên. Bên phải ghi Trường Tiền, bên trái lại ghi Tràng Tiền. Vậy tên nào mới là gốc?",
+      "captions": [
+        "Một đầu cầu,",
+        "hai tấm biển, hai cái tên.",
+        "Bên phải ghi Trường Tiền,",
+        "bên trái lại ghi Tràng Tiền.",
+        "Vậy tên nào mới là gốc?"
+      ],
+      "phrases": [
+        {
+          "say": "Một đầu cầu, hai tấm biển, hai cái tên.",
+          "rate": -2,
+          "pitch": 6,
+          "volume": 4,
+          "pause": 0.36,
+          "comma": 0.16,
+          "temperature": 0.91,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 0.9,
+          "speed": 1.04,
+          "take": 5,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "Mở màn bằng điều trái tai, kéo người xem ở lại"
+          }
+        },
+        {
+          "say": "Bên phải ghi Trường Tiền, bên trái lại ghi Tràng Tiền.",
+          "rate": 0,
+          "pitch": 2,
+          "volume": 0,
+          "pause": 0.36,
+          "comma": 0.26,
+          "temperature": 0.78,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 2,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Đọc rõ hai tên để nghe ra khác nhau"
+          }
+        },
+        {
+          "say": "Vậy tên nào mới là gốc?",
+          "rate": 0,
+          "pitch": 14,
+          "volume": 2,
+          "pause": 0.0,
+          "comma": 0.22,
+          "temperature": 0.85,
+          "top_k": 30,
+          "top_p": 0.95,
+          "repetition_penalty": 1.18,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "Câu hỏi của cả tập"
+          }
+        }
+      ],
+      "gap_after_sec": 0.42
+    },
+    {
+      "id": "ep02-c2-lo-duc",
+      "chapter": "c2",
+      "displayText": "Quay về năm 1776. Quân Trịnh đang giữ Phú Xuân, gom súng đồng hỏng của chúa Nguyễn, đập ra, nấu chảy, đúc thành tiền.",
+      "spokenText": "Quay về năm một bảy bảy sáu. Quân Trịnh đang giữ Phú Xuân, gom súng đồng hỏng của chúa Nguyễn, đập ra, nấu chảy, đúc thành tiền.",
+      "text": "Quay về năm một bảy bảy sáu. Quân Trịnh đang giữ Phú Xuân, gom súng đồng hỏng của chúa Nguyễn, đập ra, nấu chảy, đúc thành tiền.",
+      "captions": [
+        "Quay về năm 1776.",
+        "Quân Trịnh đang giữ Phú Xuân,",
+        "gom súng đồng hỏng của chúa Nguyễn,",
+        "đập ra, nấu chảy, đúc thành tiền."
+      ],
+      "phrases": [
+        {
+          "say": "Quay về năm một bảy bảy sáu.",
+          "rate": 0,
+          "pitch": 2,
+          "volume": 0,
+          "pause": 0.36,
+          "comma": 0.22,
+          "temperature": 0.78,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 5,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Mở cảnh xưa"
+          }
+        },
+        {
+          "say": "Quân Trịnh đang giữ Phú Xuân, gom súng đồng hỏng của chúa Nguyễn, đập ra, nấu chảy, đúc thành tiền.",
+          "rate": 0,
+          "pitch": 2,
+          "volume": 0,
+          "pause": 0.0,
+          "comma": 0.2,
+          "temperature": 0.84,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 0,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "Chuỗi việc làm liên tiếp, nhịp dồn"
+          }
+        }
+      ],
+      "gap_after_sec": 0.36
+    },
+    {
+      "id": "ep02-c2-dong-tien",
+      "chapter": "c2",
+      "displayText": "Đó là đồng Cảnh Hưng Thuận Bảo. Hơn 4 tháng, lò đúc được chừng 3 vạn quan.",
+      "spokenText": "Đó là đồng Cảnh Hưng Thuận Bảo. Hơn bốn tháng, lò đúc được chừng ba vạn quan.",
+      "text": "Đó là đồng Cảnh Hưng Thuận Bảo. Hơn bốn tháng, lò đúc được chừng ba vạn quan.",
+      "captions": [
+        "Đó là đồng Cảnh Hưng Thuận Bảo.",
+        "Hơn 4 tháng, lò đúc được",
+        "chừng 3 vạn quan."
+      ],
+      "phrases": [
+        {
+          "say": "Đó là đồng Cảnh Hưng Thuận Bảo.",
+          "rate": -3,
+          "pitch": 10,
+          "volume": 8,
+          "pause": 0.34,
+          "comma": 0.22,
+          "temperature": 0.82,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.05,
+          "speed": 0.98,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 2,
+            "why": "Tên đồng tiền, cần rõ từng chữ"
+          }
+        },
+        {
+          "say": "Hơn bốn tháng, lò đúc được chừng ba vạn quan.",
+          "rate": -2,
+          "pitch": 0,
+          "volume": 0,
+          "pause": 0.0,
+          "comma": 0.22,
+          "temperature": 0.6,
+          "top_k": 18,
+          "top_p": 0.9,
+          "repetition_penalty": 1.22,
+          "pause_scale": 1.0,
+          "speed": 0.98,
+          "take": 7,
+          "delivery": {
+            "style": "thong_tin",
+            "energy": 2,
+            "why": "Số liệu"
+          }
+        }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep02-c2-truong",
+      "chapter": "c2",
+      "displayText": "Xưởng đúc tiền hồi đó gọi là “trường”, nằm bên bờ bắc sông Hương. Xưởng nghỉ, nhưng cái tên Trường Tiền ở lại với bến đò, rồi sang cả cây cầu.",
+      "spokenText": "Xưởng đúc tiền hồi đó gọi là trường, nằm bên bờ bắc sông Hương. Xưởng nghỉ, nhưng cái tên Trường Tiền ở lại với bến đò, rồi sang cả cây cầu.",
+      "text": "Xưởng đúc tiền hồi đó gọi là trường, nằm bên bờ bắc sông Hương. Xưởng nghỉ, nhưng cái tên Trường Tiền ở lại với bến đò, rồi sang cả cây cầu.",
+      "captions": [
+        "Xưởng đúc tiền hồi đó gọi là “trường”,",
+        "nằm bên bờ bắc sông Hương.",
+        "Xưởng nghỉ, nhưng cái tên Trường Tiền",
+        "ở lại với bến đò, rồi sang cả cây cầu."
+      ],
+      "phrases": [
+        {
+          "say": "Xưởng đúc tiền hồi đó gọi là trường, nằm bên bờ bắc sông Hương.",
+          "rate": -2,
+          "pitch": 0,
+          "volume": 0,
+          "pause": 0.4,
+          "comma": 0.26,
+          "temperature": 0.6,
+          "top_k": 18,
+          "top_p": 0.9,
+          "repetition_penalty": 1.22,
+          "pause_scale": 1.0,
+          "speed": 0.98,
+          "take": 3,
+          "delivery": {
+            "style": "thong_tin",
+            "energy": 2,
+            "why": "Định nghĩa, mấu chốt của tập"
+          }
+        },
+        {
+          "say": "Xưởng nghỉ, nhưng cái tên Trường Tiền ở lại với bến đò, rồi sang cả cây cầu.",
+          "rate": 0,
+          "pitch": 2,
+          "volume": 0,
+          "pause": 0.0,
+          "comma": 0.24,
+          "temperature": 0.78,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 3,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Cái tên đi tiếp"
+          }
+        }
+      ],
+      "gap_after_sec": 0.45
+    },
+    {
+      "id": "ep02-c3-giay-to",
+      "chapter": "c3",
+      "displayText": "Trên giấy tờ thì cầu đổi tên liên tục. Khánh thành, mang tên vua: cầu Thành Thái. Vua bị đày, Pháp đổi thành Clémenceau. Năm 1945, lại thành Nguyễn Hoàng.",
+      "spokenText": "Trên giấy tờ thì cầu đổi tên liên tục. Khánh thành, mang tên vua: cầu Thành Thái. Vua bị đày, Pháp đổi thành Cờ lê măng xô. Năm một chín bốn lăm, lại thành Nguyễn Hoàng.",
+      "text": "Trên giấy tờ thì cầu đổi tên liên tục. Khánh thành, mang tên vua: cầu Thành Thái. Vua bị đày, Pháp đổi thành Cờ lê măng xô. Năm một chín bốn lăm, lại thành Nguyễn Hoàng.",
+      "captions": [
+        "Trên giấy tờ thì cầu đổi tên liên tục.",
+        "Khánh thành, mang tên vua:",
+        "cầu Thành Thái.",
+        "Vua bị đày, Pháp đổi thành Clémenceau.",
+        "Năm 1945, lại thành Nguyễn Hoàng."
+      ],
+      "phrases": [
+        {
+          "say": "Trên giấy tờ thì cầu đổi tên liên tục.",
+          "rate": 0,
+          "pitch": 2,
+          "volume": 0,
+          "pause": 0.32,
+          "comma": 0.22,
+          "temperature": 0.78,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 2,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Chuyển ý"
+          }
+        },
+        {
+          "say": "Khánh thành, mang tên vua: cầu Thành Thái.",
+          "rate": -2,
+          "pitch": 0,
+          "volume": 0,
+          "pause": 0.28,
+          "comma": 0.2,
+          "temperature": 0.6,
+          "top_k": 18,
+          "top_p": 0.9,
+          "repetition_penalty": 1.22,
+          "pause_scale": 1.0,
+          "speed": 0.98,
+          "take": 5,
+          "delivery": {
+            "style": "thong_tin",
+            "energy": 2,
+            "why": "Tên thứ nhất"
+          }
+        },
+        {
+          "say": "Vua bị đày, Pháp đổi thành Cờ lê măng xô.",
+          "rate": 0,
+          "pitch": 2,
+          "volume": 0,
+          "pause": 0.28,
+          "comma": 0.2,
+          "temperature": 0.78,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 2,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Tên thứ hai"
+          }
+        },
+        {
+          "say": "Năm một chín bốn lăm, lại thành Nguyễn Hoàng.",
+          "rate": 0,
+          "pitch": 2,
+          "volume": 0,
+          "pause": 0.0,
+          "comma": 0.2,
+          "temperature": 0.78,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Tên thứ ba"
+          }
+        }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep02-c3-dan-goi",
+      "chapter": "c3",
+      "displayText": "Còn người Huế? Vẫn cứ gọi Trường Tiền. Mãi sau 1975, tên dân gọi mới thành tên chính thức.",
+      "spokenText": "Còn người Huế? Vẫn cứ gọi Trường Tiền. Mãi sau một chín bảy lăm, tên dân gọi mới thành tên chính thức.",
+      "text": "Còn người Huế? Vẫn cứ gọi Trường Tiền. Mãi sau một chín bảy lăm, tên dân gọi mới thành tên chính thức.",
+      "captions": [
+        "Còn người Huế?",
+        "Vẫn cứ gọi Trường Tiền.",
+        "Mãi sau 1975, tên dân gọi",
+        "mới thành tên chính thức."
+      ],
+      "phrases": [
+        {
+          "say": "Còn người Huế?",
+          "rate": 0,
+          "pitch": 14,
+          "volume": 2,
+          "pause": 0.32,
+          "comma": 0.22,
+          "temperature": 0.85,
+          "top_k": 30,
+          "top_p": 0.95,
+          "repetition_penalty": 1.18,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 3,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "Hỏi nhanh để nhử câu đáp"
+          }
+        },
+        {
+          "say": "Vẫn cứ gọi Trường Tiền.",
+          "rate": 2,
+          "pitch": 10,
+          "volume": 4,
+          "pause": 0.36,
+          "comma": 0.22,
+          "temperature": 0.92,
+          "top_k": 32,
+          "top_p": 0.95,
+          "repetition_penalty": 1.18,
+          "pause_scale": 0.9,
+          "speed": 1.03,
+          "take": 3,
+          "delivery": {
+            "style": "vui",
+            "energy": 2,
+            "why": "Câu đáp tỉnh bơ, hơi cười"
+          }
+        },
+        {
+          "say": "Mãi sau một chín bảy lăm, tên dân gọi mới thành tên chính thức.",
+          "rate": -2,
+          "pitch": 0,
+          "volume": 0,
+          "pause": 0.0,
+          "comma": 0.22,
+          "temperature": 0.6,
+          "top_k": 18,
+          "top_p": 0.9,
+          "repetition_penalty": 1.22,
+          "pause_scale": 1.0,
+          "speed": 0.98,
+          "take": 5,
+          "delivery": {
+            "style": "thong_tin",
+            "energy": 2,
+            "why": "Mốc chốt"
+          }
+        }
+      ],
+      "gap_after_sec": 0.45
+    },
+    {
+      "id": "ep02-c4-chu-han",
+      "chapter": "c4",
+      "displayText": "Thế Tràng Tiền ở đâu ra? Hai tên vốn viết cùng một chữ Hán, đọc trường cũng đúng, đọc tràng cũng đúng. Phố Tràng Tiền ở Hà Nội cũng đặt theo một xưởng đúc tiền.",
+      "spokenText": "Thế Tràng Tiền ở đâu ra? Hai tên vốn viết cùng một chữ Hán, đọc trường cũng đúng, đọc tràng cũng đúng. Phố Tràng Tiền ở Hà Nội cũng đặt theo một xưởng đúc tiền.",
+      "text": "Thế Tràng Tiền ở đâu ra? Hai tên vốn viết cùng một chữ Hán, đọc trường cũng đúng, đọc tràng cũng đúng. Phố Tràng Tiền ở Hà Nội cũng đặt theo một xưởng đúc tiền.",
+      "captions": [
+        "Thế Tràng Tiền ở đâu ra?",
+        "Hai tên vốn viết cùng một chữ Hán,",
+        "đọc trường cũng đúng,",
+        "đọc tràng cũng đúng.",
+        "Phố Tràng Tiền ở Hà Nội cũng đặt theo",
+        "một xưởng đúc tiền."
+      ],
+      "phrases": [
+        {
+          "say": "Thế Tràng Tiền ở đâu ra?",
+          "rate": 0,
+          "pitch": 14,
+          "volume": 2,
+          "pause": 0.36,
+          "comma": 0.22,
+          "temperature": 0.85,
+          "top_k": 30,
+          "top_p": 0.95,
+          "repetition_penalty": 1.18,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 0,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "Câu hỏi thứ hai"
+          }
+        },
+        {
+          "say": "Hai tên vốn viết cùng một chữ Hán, đọc trường cũng đúng, đọc tràng cũng đúng.",
+          "rate": -2,
+          "pitch": 0,
+          "volume": 0,
+          "pause": 0.38,
+          "comma": 0.28,
+          "temperature": 0.6,
+          "top_k": 18,
+          "top_p": 0.9,
+          "repetition_penalty": 1.22,
+          "pause_scale": 1.0,
+          "speed": 0.98,
+          "take": 3,
+          "delivery": {
+            "style": "thong_tin",
+            "energy": 2,
+            "why": "Mấu chốt chữ nghĩa"
+          }
+        },
+        {
+          "say": "Phố Tràng Tiền ở Hà Nội cũng đặt theo một xưởng đúc tiền.",
+          "rate": 0,
+          "pitch": 2,
+          "volume": 0,
+          "pause": 0.0,
+          "comma": 0.22,
+          "temperature": 0.78,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 4,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Ví dụ dễ nhớ"
+          }
+        }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep02-c4-bang-sat",
+      "chapter": "c4",
+      "displayText": "Còn ở Huế, chữ “Tràng” nằm trên bảng sắt của đơn vị sửa cầu, hồi 1991 đến 1995. Vì sao chọn chữ đó? Mình chưa tìm thấy tài liệu nào ghi.",
+      "spokenText": "Còn ở Huế, chữ Tràng nằm trên bảng sắt của đơn vị sửa cầu, hồi chín mốt đến chín lăm. Vì sao chọn chữ đó? Mình chưa tìm thấy tài liệu nào ghi.",
+      "text": "Còn ở Huế, chữ Tràng nằm trên bảng sắt của đơn vị sửa cầu, hồi chín mốt đến chín lăm. Vì sao chọn chữ đó? Mình chưa tìm thấy tài liệu nào ghi.",
+      "captions": [
+        "Còn ở Huế, chữ “Tràng” nằm trên bảng sắt",
+        "của đơn vị sửa cầu, hồi 1991 đến 1995.",
+        "Vì sao chọn chữ đó?",
+        "Mình chưa tìm thấy tài liệu nào ghi."
+      ],
+      "phrases": [
+        {
+          "say": "Còn ở Huế, chữ Tràng nằm trên bảng sắt của đơn vị sửa cầu, hồi chín mốt đến chín lăm.",
+          "rate": 0,
+          "pitch": 2,
+          "volume": 0,
+          "pause": 0.4,
+          "comma": 0.22,
+          "temperature": 0.78,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 4,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Quay lại tấm biển thứ hai"
+          }
+        },
+        {
+          "say": "Vì sao chọn chữ đó?",
+          "rate": 0,
+          "pitch": 14,
+          "volume": 2,
+          "pause": 0.34,
+          "comma": 0.22,
+          "temperature": 0.85,
+          "top_k": 30,
+          "top_p": 0.95,
+          "repetition_penalty": 1.18,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 5,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "Câu hỏi còn bỏ ngỏ"
+          }
+        },
+        {
+          "say": "Mình chưa tìm thấy tài liệu nào ghi.",
+          "rate": 0,
+          "pitch": 2,
+          "volume": 0,
+          "pause": 0.0,
+          "comma": 0.22,
+          "temperature": 0.72,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 0.99,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 1,
+            "why": "Nói thật chỗ chưa biết"
+          }
+        }
+      ],
+      "gap_after_sec": 0.45
+    },
+    {
+      "id": "ep02-c5-chot",
+      "chapter": "c5",
+      "displayText": "Nhà nghiên cứu Phan Thuận An khẳng định: tên đúng là Trường Tiền. Năm 2026, cầu được sơn lại màu nhũ bạc. Nhưng theo báo Tuổi Trẻ, việc xóa tên Tràng Tiền không nằm trong danh mục sửa chữa.",
+      "spokenText": "Nhà nghiên cứu Phan Thuận An khẳng định: tên đúng là Trường Tiền. Năm hai không hai sáu, cầu được sơn lại màu nhũ bạc. Nhưng theo báo Tuổi Trẻ, việc xóa tên Tràng Tiền không nằm trong danh mục sửa chữa.",
+      "text": "Nhà nghiên cứu Phan Thuận An khẳng định: tên đúng là Trường Tiền. Năm hai không hai sáu, cầu được sơn lại màu nhũ bạc. Nhưng theo báo Tuổi Trẻ, việc xóa tên Tràng Tiền không nằm trong danh mục sửa chữa.",
+      "captions": [
+        "Nhà nghiên cứu Phan Thuận An khẳng định:",
+        "tên đúng là Trường Tiền.",
+        "Năm 2026, cầu được sơn lại màu nhũ bạc.",
+        "Nhưng theo báo Tuổi Trẻ,",
+        "việc xóa tên Tràng Tiền",
+        "không nằm trong danh mục sửa chữa."
+      ],
+      "phrases": [
+        {
+          "say": "Nhà nghiên cứu Phan Thuận An khẳng định: tên đúng là Trường Tiền.",
+          "rate": -3,
+          "pitch": 10,
+          "volume": 8,
+          "pause": 0.42,
+          "comma": 0.28,
+          "temperature": 0.82,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.05,
+          "speed": 0.98,
+          "take": 0,
+          "delivery": {
+            "style": "nhan",
+            "energy": 2,
+            "why": "Câu trả lời của cả tập"
+          }
+        },
+        {
+          "say": "Năm hai không hai sáu, cầu được sơn lại màu nhũ bạc.",
+          "rate": 0,
+          "pitch": 2,
+          "volume": 0,
+          "pause": 0.34,
+          "comma": 0.2,
+          "temperature": 0.78,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 0,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Chuyện hôm nay"
+          }
+        },
+        {
+          "say": "Nhưng theo báo Tuổi Trẻ, việc xóa tên Tràng Tiền không nằm trong danh mục sửa chữa.",
+          "rate": -2,
+          "pitch": 0,
+          "volume": 0,
+          "pause": 0.0,
+          "comma": 0.24,
+          "temperature": 0.6,
+          "top_k": 18,
+          "top_p": 0.9,
+          "repetition_penalty": 1.22,
+          "pause_scale": 1.0,
+          "speed": 0.98,
+          "take": 2,
+          "delivery": {
+            "style": "thong_tin",
+            "energy": 2,
+            "why": "Lý do hai tên vẫn còn"
+          }
+        }
+      ],
+      "gap_after_sec": 0.42
+    },
+    {
+      "id": "ep02-c5-tap-3",
+      "chapter": "c5",
+      "displayText": "Thành ra một cây cầu, vẫn hai tên. Tập 3: sao lối đi bộ lại nằm ngoài vòm thép?",
+      "spokenText": "Thành ra một cây cầu, vẫn hai tên. Tập ba: sao lối đi bộ lại nằm ngoài vòm thép?",
+      "text": "Thành ra một cây cầu, vẫn hai tên. Tập ba: sao lối đi bộ lại nằm ngoài vòm thép?",
+      "captions": [
+        "Thành ra một cây cầu, vẫn hai tên.",
+        "Tập 3: sao lối đi bộ",
+        "lại nằm ngoài vòm thép?"
+      ],
+      "phrases": [
+        {
+          "say": "Thành ra một cây cầu, vẫn hai tên.",
+          "rate": 0,
+          "pitch": 12,
+          "volume": 5,
+          "pause": 0.42,
+          "comma": 0.24,
+          "temperature": 0.84,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.18,
+          "pause_scale": 0.95,
+          "speed": 1.02,
+          "take": 11,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "Chốt, hơi cười"
+          }
+        },
+        {
+          "say": "Tập ba: sao lối đi bộ lại nằm ngoài vòm thép?",
+          "rate": 0,
+          "pitch": 14,
+          "volume": 2,
+          "pause": 0.0,
+          "comma": 0.28,
+          "temperature": 0.91,
+          "top_k": 30,
+          "top_p": 0.95,
+          "repetition_penalty": 1.18,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 4,
+          "delivery": {
+            "style": "hoi",
+            "energy": 3,
+            "why": "Hẹn tập sau"
+          }
+        }
+      ],
+      "gap_after_sec": 0.0
+    }
+  ]
+}

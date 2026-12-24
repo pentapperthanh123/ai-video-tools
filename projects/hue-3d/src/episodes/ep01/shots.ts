@@ -56,8 +56,9 @@ export const SHOTS: readonly ShotSpec[] = [
     params: () => P(OLD_LAYOUT),
     cam: [
       { t: C2.start, pos: [-112, 9.5, -45], look: [-72, 13, 0], fov: 48, roll: -0.04 },
-      { t: B.c2_song, pos: [-168, 28, -68], look: [-64, 10, 0], fov: 46 },
-      { t: B.c2_hop_dong, pos: [-224, 62, -56], look: [-48, 2, 0], fov: 45, roll: 0 },
+      { t: B.c2_song - 0.1, pos: [-168, 28, -68], look: [-64, 10, 0], fov: 46 },
+      { t: B.c2_dai + 0.8, pos: [-224, 62, -56], look: [-48, 2, 0], fov: 45, roll: 0 },
+      { t: B.c2_hop_dong, pos: [-233, 70, -54], look: [-48, 0, 0], fov: 45, roll: 0 },
     ],
   },
   // lắp từng nhịp giữa hai mốc 1897 và 1900, nhìn từ bờ bắc
@@ -96,13 +97,13 @@ export const SHOTS: readonly ShotSpec[] = [
       { t: B.c2_mat_cau, pos: [-13, 12.6, 112], look: [-19, 9.4, 0], fov: 41.5 },
     ],
   },
-  // mặt cầu nhìn từ trên xuống
+  // mặt cầu nhìn từ trên xuống, giữa hai trụ để không có mũi trụ nào lọt vào khung
   {
     id: "c2e", a: B.c2_mat_cau, b: B.c2_ngo, set: SET_ID, light: "day", blur: 0,
     params: () => P({ ...OLD_LAYOUT, deck: "wood", pour: -200 }),
     cam: [
-      { t: B.c2_mat_cau, pos: [-62, 52, 3], look: [-40, 8, 0], fov: 43, roll: 0.05 },
-      { t: B.c2_ngo, pos: [-44, 47, 0], look: [-26, 8, 0], fov: 42, roll: 0 },
+      { t: B.c2_mat_cau, pos: [-40, 44, 3], look: [-23, 8, 0], fov: 40, roll: 0.06 },
+      { t: B.c2_ngo, pos: [-32, 37, 0], look: [-21, 8, 0], fov: 40, roll: 0 },
     ],
   },
   // bay từ chính diện sang góc chéo rồi lên đầu cầu; hai mặt vày tách ra hai bên hông
@@ -135,9 +136,9 @@ export const SHOTS: readonly ShotSpec[] = [
       return P({ ...OLD_LAYOUT, vay, vayGlow: 1.0, explode: EX12, unfold: 1.25 * ramp(t, B.c2_nhan - 0.1, 0.5) });
     },
     cam: [
-      { t: B.c2_nhan, pos: [-176, 66, 26], look: [-48, 8, 0], fov: 50 },
-      { t: B.c2_12, pos: [-180, 82, 4], look: [-42, 8, 0], fov: 52 },
-      { t: C2.end, pos: [-172, 88, -6], look: [-40, 8, 0], fov: 51 },
+      { t: B.c2_nhan, pos: [-196, 74, 14], look: [-56, 6, 0], fov: 50 },
+      { t: B.c2_12, pos: [-198, 90, 2], look: [-50, 6, 0], fov: 51 },
+      { t: C2.end, pos: [-190, 94, -4], look: [-48, 6, 0], fov: 51 },
     ],
   },
 
@@ -209,9 +210,9 @@ export const SHOTS: readonly ShotSpec[] = [
       return P({ ...OLD_LAYOUT, deck: "wood", swell: 1, fall });
     },
     cam: [
-      { t: B.c4_cuon - 0.35, pos: [-96, 32, 78], look: [16, 9, 2], fov: 51, roll: 0.05 },
-      { t: B.c4_xuong, pos: [-86, 28, 84], look: [20, 8, 4], fov: 51, roll: -0.04 },
-      { t: B.c4_sua, pos: [-82, 30, 88], look: [24, 8, 4], fov: 50, roll: 0.02 },
+      { t: B.c4_cuon - 0.35, pos: [-112, 34, 80], look: [26, 9, 2], fov: 51, roll: 0.05 },
+      { t: B.c4_xuong, pos: [-106, 31, 86], look: [34, 8, 4], fov: 51.5, roll: -0.04 },
+      { t: B.c4_sua, pos: [-102, 33, 92], look: [38, 8, 4], fov: 51, roll: 0.02 },
     ],
     fx: FALL_ORDER.map((s, i) => ({ kind: "splash" as const, at: T_FALL[i] + FALL_DUR * 0.7, pos: [ttMid(s), 5.5, 13] as const, size: 36, dur: 0.75 })),
   },
@@ -333,5 +334,5 @@ export const shotOf = (id: string): ShotSpec => {
 export const COVER_SHOT: ShotSpec = {
   id: "cover", a: 0, b: 1, set: SET_ID, light: "day", blur: 0,
   params: () => P({ ...OLD_LAYOUT, rows: { front: RED, back: VIOLET } }),
-  cam: [{ t: 0, pos: [-214, 58, 88], look: [-34, 3, 0], fov: 43, roll: -0.02 }],
+  cam: [{ t: 0, pos: [-206, 46, 92], look: [-34, 13, 0], fov: 46, roll: -0.02 }],
 };

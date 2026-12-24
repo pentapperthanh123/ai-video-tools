@@ -217,6 +217,7 @@ export const EpisodePreviewPlayer: React.FC<EpisodePreviewPlayerProps> = ({
           <video
             ref={videoRef}
             src={api.mediaUrl(projectSlug, videoRelPath)}
+            poster={thumbnailRelPath ? api.mediaUrl(projectSlug, thumbnailRelPath) : undefined}
             muted={!audioEnabled}
             playsInline
             onClick={togglePlay}

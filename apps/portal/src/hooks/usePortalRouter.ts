@@ -41,6 +41,9 @@ export const parsePathname = (pathname: string): PortalLocation => {
   if (clean === ROUTE_PATHS.VIDEO_TYPES) {
     return { route: ROUTES.VIDEO_TYPES, categoryId: null, projectSlug: null, episodeId: null };
   }
+  if (clean === ROUTE_PATHS.VOICES) {
+    return { route: ROUTES.VOICES, categoryId: null, projectSlug: null, episodeId: null };
+  }
   if (clean === ROUTE_PATHS.JOBS) {
     return { route: ROUTES.JOBS, categoryId: null, projectSlug: null, episodeId: null };
   }
@@ -67,6 +70,8 @@ export const buildPathForLocation = (loc: PortalLocation): string => {
         : ROUTE_PATHS.PROJECTS;
     case ROUTES.VIDEO_TYPES:
       return ROUTE_PATHS.VIDEO_TYPES;
+    case ROUTES.VOICES:
+      return ROUTE_PATHS.VOICES;
     case ROUTES.JOBS:
       return ROUTE_PATHS.JOBS;
     case ROUTES.CONTENT:

@@ -55,6 +55,7 @@ export const createStudioRoot = (projects: readonly StudioProject[]): React.FC =
                     srtPath: v.srtPath ?? "",
                     showSubtitles: Boolean(v.srtPath),
                     subtitle: defaultSubtitle,
+                    watermark: p.watermark?.(v.ep),
                   }}
                 />
               ))}
@@ -76,6 +77,7 @@ export const createStudioRoot = (projects: readonly StudioProject[]): React.FC =
                       srtPath: v.srtPath ?? "",
                       showSubtitles: Boolean(v.srtPath),
                       subtitle: defaultSubtitle,
+                      watermark: p.watermark?.(v.ep),
                     }}
                   />
                 )),

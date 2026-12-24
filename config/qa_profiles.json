@@ -28,7 +28,7 @@
       "allow_vfr": false,
       "duration_sec": {
         "min": 25.0,
-        "max": 70.0
+        "max": 90.0
       },
       "video_bitrate_kbps": {
         "min": 1500,

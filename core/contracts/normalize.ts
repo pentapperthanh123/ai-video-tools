@@ -140,7 +140,7 @@ export const normalizeScene = (raw: unknown, opts: NormalizeOptions = {}): Norma
 };
 
 /** Keys of a legacy vo.json that belong to the voice step, kept verbatim under `legacy`. */
-const VO_LEGACY_KEYS = ["engine", "voice", "tempo", "gap_sec", "lead_in_sec", "tail_sec", "ref_audio", "viet_tts_url"] as const;
+const VO_LEGACY_KEYS = ["engine", "voice", "tempo", "gap_sec", "lead_in_sec", "tail_sec", "seed", "temperature", "top_k", "top_p", "repetition_penalty", "use_ref_codes", "audio_profile", "pause_scale", "ref_audio", "viet_tts_url"] as const;
 
 /** Builds the cast: explicit `cast`, else one narrator from the legacy global voice/engine/tempo. */
 const castFrom = (raw: Obj): { cast: CastMember[]; upgraded: boolean } => {

@@ -3,7 +3,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { writeJsonAtomic } from "./atomic-write.mjs";
-import { HTTP_STATUS, JOB_STATUS } from "./constants.mjs";
+import { JOB_STATUS, TTS_ENGINE } from "./constants.mjs";
+import { episodeVoTool } from "./episode-service.mjs";
 import { STUDIO_ROOT, isSafeEp, isSafeSlug } from "./security.mjs";
 
 const JOBS_FILE = path.join(STUDIO_ROOT, "audit", "portal_jobs.json");
@@ -48,6 +49,8 @@ const ACTION_DEFS = {
   "ref-to-project": { label: "Reference Lab → Project/Episode", needsProject: false, needsEp: false, heavy: false, needsRefArgs: true },
 };
 
+/** Không bắt đầu bằng "-" để không bị hiểu thành cờ dòng lệnh. */
+const VOICE_ARG_RE = /^[\p{L}\p{N}][\p{L}\p{N}_ .-]{0,63}$/u;
 const PARTS_ARG_RE = /^(?:(?:coreSkills|categorySkills|visualTheme|packs|voice|audioPalette|qaRules):(?:link|extend|fork)(?:@(?:blueprint|channel):[a-z0-9_-]+)?)(?:,(?:coreSkills|categorySkills|visualTheme|packs|voice|audioPalette|qaRules):(?:link|extend|fork)(?:@(?:blueprint|channel):[a-z0-9_-]+)?)*$/;
 const KNOWLEDGE_ARG_RE = /^[a-z0-9_-]+(?::(?:ro|rw))?(?:,[a-z0-9_-]+(?::(?:ro|rw))?)*$/;
 
@@ -151,12 +154,13 @@ const buildCommand = (job) => {
       return { cmd: PYTHON, args, cwd: STUDIO_ROOT };
     }
     case "make-vo": {
+      // Tập có script riêng (chương, phụ đề tách, beat) phải sinh bằng script đó: bản chung ghi timing khác định dạng.
+      const tool = episodeVoTool(project, ep);
+      if (tool) return { cmd: PYTHON, args: [tool], cwd: STUDIO_ROOT }; // giọng, tốc độ đọc từ vo.json đã lưu
       const args = ["core/audio/make_episode_vo.py", "--project", project, "--ep", ep];
       if (job.engine) args.push("--engine", job.engine);
       if (job.voice) args.push("--voice", job.voice);
       if (Number.isFinite(job.tempo)) args.push("--tempo", String(job.tempo));
-      if (job.vietTtsUrl) args.push("--viet-tts-url", job.vietTtsUrl);
-      if (job.refAudio) args.push("--ref-audio", job.refAudio);
       return { cmd: PYTHON, args, cwd: STUDIO_ROOT };
     }
     case "channel-doctor":
@@ -259,8 +263,12 @@ class PortalJobRunner {
     const voice = input?.voice ? String(input.voice).trim() : null;
     const tempoNum = input?.tempo !== undefined && input?.tempo !== null && input?.tempo !== "" ? Number(input.tempo) : null;
     const tempo = tempoNum !== null && Number.isFinite(tempoNum) ? Math.max(0.5, Math.min(2.0, tempoNum)) : null;
-    const vietTtsUrl = input?.vietTtsUrl ? String(input.vietTtsUrl).trim() : null;
-    const refAudio = input?.refAudio ? String(input.refAudio).trim() : null;
+    if (engine && !Object.values(TTS_ENGINE).includes(engine)) {
+      return { error: `Engine '${engine}' không hỗ trợ`, status: 400 };
+    }
+    if (voice && !VOICE_ARG_RE.test(voice)) {
+      return { error: "Mã giọng đọc không hợp lệ", status: 400 };
+    }
 
     if (def.needsProject && !isSafeSlug(project)) {
       return { error: "Cần chọn project hợp lệ", status: 400 };
@@ -305,8 +313,6 @@ class PortalJobRunner {
       engine,
       voice,
       tempo,
-      vietTtsUrl,
-      refAudio,
       props: input?.props ?? null,
       status: "queued",
       createdAt: new Date().toISOString(),
@@ -361,6 +367,7 @@ class PortalJobRunner {
       ...process.env,
       PYTHONIOENCODING: "utf-8",
       FORCE_COLOR: "0",
+      VIENEU_WAIT_SEC: "45", // máy chủ giọng đọc có thể vừa được bật
       ...(next.project ? { STUDIO_PROJECT: next.project } : {}),
     };
 

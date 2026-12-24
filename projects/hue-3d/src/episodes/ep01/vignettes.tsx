@@ -9,7 +9,7 @@ import { CORAL, drift, GOLD, PAPER, pop, Put, ramp, RED, TEAL, useT, W } from ".
 const PW = 780, PH = 286;
 const ink = { stroke: INK, strokeWidth: 6, strokeLinejoin: "round", strokeLinecap: "round" } as const;
 const Gloss: React.FC<{ x: number; y: number; k: number; word: string; means: string }> = ({ x, y, k, word, means }) => (
-  <g transform={`translate(${x} ${y}) scale(${0.5 + 0.5 * k})`} opacity={Math.min(1, k * 2)} fontFamily={FONT_DISPLAY} fontWeight={800} fontSize={36}>
+  <g transform={`translate(${x} ${y}) scale(${0.5 + 0.5 * k})`} opacity={Math.min(1, k * 2)} fontFamily={FONT_DISPLAY} fontWeight={800} fontSize={42}>
     <text textAnchor="middle" fill={INK} stroke={PAPER} strokeWidth={11} paintOrder="stroke" strokeLinejoin="round"><tspan fill={RED}>{word}</tspan> = {means}</text>
   </g>
 );
@@ -75,16 +75,16 @@ const Boat: React.FC<{ t: number; a: number }> = ({ t, a }) => {
   );
 };
 
-/** câu 4: "vuông tròn": hình vuông và hình tròn tìm về nhau, khớp lại đúng tiếng "tròn" */
+/** câu 4: "vuông tròn": hình tròn lăn về đúng lỗ tròn của hình vuông, khớp lại đúng tiếng "tròn" */
 const SquareCircle: React.FC<{ t: number; a: number }> = ({ t, a }) => {
-  const k = ramp(t, a + 0.05, B.c4_tron - a - 0.05), hit = t >= B.c4_tron ? Math.exp(-(t - B.c4_tron) / 0.22) : 0, cx = PW / 2 - 6, cy = 160, gone = 270 * (1 - k), s = 1 + 0.14 * hit + drift(t, 0.012, 1.1);
+  const k = ramp(t, a + 0.05, B.c4_tron - a - 0.05), hit = t >= B.c4_tron ? Math.exp(-(t - B.c4_tron) / 0.22) : 0, cx = PW / 2 - 6, cy = 176, gone = 270 * (1 - k), s = 0.9 + 0.13 * hit + drift(t, 0.012, 1.1);
   return (
     <>
       <rect width={PW} height={PH} fill="#ffcf9e" />
       {Array.from({ length: 14 }, (_, i) => <path key={i} d={`M${cx} ${cy} L${cx + 620 * Math.cos((i / 14) * 2 * Math.PI + t * 0.3)} ${cy + 620 * Math.sin((i / 14) * 2 * Math.PI + t * 0.3)} L${cx + 620 * Math.cos(((i + 0.5) / 14) * 2 * Math.PI + t * 0.3)} ${cy + 620 * Math.sin(((i + 0.5) / 14) * 2 * Math.PI + t * 0.3)} Z`} fill="#ffe3bd" />)}
       <g transform={`translate(${cx} ${cy}) scale(${s})`} {...ink} strokeWidth={8}>
-        <rect x={-92} y={-92} width={184} height={184} rx={10} fill={TEAL} transform={`translate(${-gone} 0) rotate(${-90 * (1 - k)})`} />
-        <g transform={`translate(${gone} 0) rotate(${200 * (1 - k)})`}><circle r={70} fill={CORAL} /><path d="M-40 0 H40 M0 -40 V40" stroke={PAPER} strokeWidth={9} /></g>
+        <g transform={`translate(${-gone} 0) rotate(${-90 * (1 - k)})`}><rect x={-92} y={-92} width={184} height={184} rx={10} fill={TEAL} /><circle r={74} fill="#0c5f63" /></g>
+        <g transform={`translate(${gone} 0) rotate(${200 * (1 - k)})`}><circle r={70} fill={CORAL} /><path d="M0 42 C-58 4 -46 -38 -20 -38 C-7 -38 0 -27 0 -20 C0 -27 7 -38 20 -38 C46 -38 58 4 0 42 Z" fill={PAPER} strokeWidth={6} /></g>
       </g>
       {hit > 0.03 ? Array.from({ length: 10 }, (_, i) => { const q = (i / 10) * 2 * Math.PI, d = 124 + 60 * (1 - hit); return <path key={i} d={`M${cx + d * Math.cos(q)} ${cy + d * Math.sin(q)} l${26 * Math.cos(q)} ${26 * Math.sin(q)}`} stroke={RED} strokeWidth={9} strokeLinecap="round" opacity={hit} />; }) : null}
       <Gloss x={PW / 2} y={48} k={pop(t, B.c4_l4 + 0.42)} word="gá nghĩa" means="kết nghĩa" />

@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { api, formatBytes, formatTime } from "../api/client";
 import { CollapsibleSection } from "../components/CollapsibleSection";
+import { ProjectWatermarkPanel } from "../components/ProjectWatermarkPanel";
 import { FilterBar } from "../components/FilterBar";
 import { Modal } from "../components/Modal";
 import { PaginationBar } from "../components/PaginationBar";
@@ -546,6 +547,10 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           pageSizeOptions={[...PAGE_SIZE_OPTIONS.EPISODES]}
           itemLabel="tập"
         />
+      </CollapsibleSection>
+
+      <CollapsibleSection sectionKey={`proj:${project.slug}:watermark`} title="Watermark" subtitle="Dấu tên kênh hoặc logo trên mọi video; từng tập có thể đặt riêng hoặc tắt">
+        <ProjectWatermarkPanel project={project} profile={catalog.profiles.find((p) => p.id === project.defaultProfile)} onPatch={updateProject} onToast={onToast} />
       </CollapsibleSection>
 
       {project.distVideos.length > 0 ? (

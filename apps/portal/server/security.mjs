@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { pipeline } from "node:stream";
 import { fileURLToPath } from "node:url";
 import { ALLOWED_MEDIA_EXTS, ALLOWED_MEDIA_PREFIXES, HTTP_STATUS, MIME_TYPES } from "./constants.mjs";
 
@@ -76,6 +77,9 @@ export const sendJson = (res, status, data) => {
   res.end(payload);
 };
 
+/** `pipe` không đóng file khi trình duyệt ngắt giữa chừng; trên Windows file còn mở thì lần render sau không ghi đè được. */
+const sendFile = (res, filePath, options) => pipeline(fs.createReadStream(filePath, options), res, () => {});
+
 export const streamFileWithRange = (req, res, filePath) => {
   const stat = fs.statSync(filePath);
   const ext = path.extname(filePath).toLowerCase();
@@ -104,11 +108,11 @@ export const streamFileWithRange = (req, res, filePath) => {
     res.statusCode = HTTP_STATUS.PARTIAL_CONTENT;
     res.setHeader("Content-Range", `bytes ${start}-${end}/${stat.size}`);
     res.setHeader("Content-Length", end - start + 1);
-    fs.createReadStream(filePath, { start, end }).pipe(res);
+    sendFile(res, filePath, { start, end });
     return;
   }
 
   res.statusCode = HTTP_STATUS.OK;
   res.setHeader("Content-Length", stat.size);
-  fs.createReadStream(filePath).pipe(res);
+  sendFile(res, filePath);
 };

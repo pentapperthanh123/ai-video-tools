@@ -30,7 +30,7 @@ export type ActorSpec =
     }
   | {
       readonly kind: "folk";
-      readonly v: number; // outfit variant (toon.ts hueFolk)
+      readonly v: number; // outfit variant (toon.ts hueFolk; CREW ids from 100 up)
       readonly pos: V3;
       readonly walkTo?: V3; // stroll from pos to walkTo over [from, to]
       readonly mode?: FolkMode;
@@ -39,6 +39,8 @@ export type ActorSpec =
       readonly from?: number;
       readonly to?: number;
       readonly scale?: number;
+      /** body seconds at which a sledgehammer comes down (the character holds one) */
+      readonly hammer?: readonly number[];
     };
 
 export type FxKind = "burst" | "stars" | "ring" | "puff" | "splash";

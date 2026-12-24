@@ -34,6 +34,7 @@ export const API_ROUTES = Object.freeze({
   CATEGORY_APPLY_DEFAULTS: "/api/categories/([a-z0-9_-]+)/apply-defaults",
   PROJECTS: "/api/projects",
   PROJECT_BY_ID: "/api/projects/([a-z0-9_-]+)",
+  PROJECT_WATERMARK_IMAGE: "/api/projects/([a-z0-9_-]+)/watermark-image",
   PROJECT_EPISODES: "/api/projects/([a-z0-9_-]+)/episodes",
   PROJECT_EPISODE_DETAIL: "/api/projects/([a-z0-9_-]+)/episodes/([a-zA-Z0-9_-]+)",
   PROJECT_EPISODE_FILE: "/api/projects/([a-z0-9_-]+)/episodes/([a-zA-Z0-9_-]+)/file",
@@ -41,7 +42,17 @@ export const API_ROUTES = Object.freeze({
   AGENT_PROMPT: "/api/agent/prompt",
   AGENT_CONVERSATION: "/api/agent/conversations/([a-zA-Z0-9_-]+)",
   AGENT_APPLY: "/api/agent/apply",
-  TTS_STATUS: "/api/tts/status",
+  LLM_PROVIDERS: "/api/llm/providers",
+  LLM_PROVIDER_CHECK: "/api/llm/providers/([a-z0-9-]+)/check",
+  VOICE_STATUS: "/api/voice/status",
+  VOICE_START: "/api/voice/start",
+  VOICE_STOP: "/api/voice/stop",
+  VOICE_APPLY: "/api/voice/apply",
+  VOICE_SPEECH: "/api/voice/speech",
+  VOICE_DIRECT: "/api/voice/direct",
+  VOICES: "/api/voice/voices",
+  VOICE_BY_ID: "/api/voice/voices/([a-z0-9-]+)",
+  VOICE_CLIP: "/api/voice/voices/([a-z0-9-]+)/(demo|reference)",
   CONTENT: "/api/content",
   JOBS: "/api/jobs",
   JOB_ACTIONS: "/api/jobs/actions",
@@ -93,20 +104,12 @@ export const EPISODE_FILE_TYPE = Object.freeze({
 });
 
 export const TTS_ENGINE = Object.freeze({
-  VIET_TTS: "viet-tts",
+  VIENEU: "vieneu",
   EDGE_TTS: "edge-tts",
   SAYDI: "saydi",
 });
 
-export const VIET_TTS_DEFAULT_URL = "http://127.0.0.1:8298";
-
-export const VIET_TTS_VOICE_IDS = new Set([
-  "nsnd-le-chuc",
-  "cdteam",
-  "diep-chi",
-  "quynh",
-  "nu-nhe-nhang",
-]);
+export const VIENEU_DEFAULT_URL = "http://127.0.0.1:8310";
 
 export const OLLAMA_DEFAULT_URL = "http://127.0.0.1:11434";
 

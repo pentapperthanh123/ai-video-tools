@@ -25,7 +25,7 @@
     "latin",
     "latin-ext"
   ],
-  "intro_sec": 0.0,
+  "intro_sec": 0,
   "outro_sec": 1.8,
   "episode_ids": [
     "ep01",
@@ -45,22 +45,30 @@
   "episode_aliases": {
     "bonus_dau_thau_eiffel": "bonus"
   },
-  "tts_voice": "vi-VN-HoaiMyNeural",
+  "tts_voice": "hai-dang",
   "subtitle": {
     "effect": "pill_classic",
     "boxMode": "auto",
     "fontSizeScale": 1,
-    "bottomRatio": 0.0438,
+    "bottomRatio": 0.05,
     "maxWordsPerLine": 5,
     "combineTokensMs": 1400,
     "uppercase": false,
     "fontWeight": 700,
-    "textColor": "#FFF6E6",
-    "highlightColor": "#F6C445",
-    "boxColor": "#241726",
-    "strokeColor": "#241726",
+    "textColor": "#FFFFFF",
+    "highlightColor": "#FFD166",
+    "boxColor": "#1F2233",
+    "strokeColor": "#111111",
     "strokeWidthScale": 1,
-    "shadowColor": "#F6C445"
+    "shadowColor": "#000000"
+  },
+  "watermark": {
+    "enabled": true,
+    "kind": "text",
+    "text": "Huế Của Tui",
+    "x": 0.87,
+    "y": 0.09,
+    "opacity": 0.7
   },
   "paths": {
     "src": "src",
@@ -80,6 +88,44 @@
     "ep01": {
       "show_subtitles": false,
       "audio_enabled": true,
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "subtitle": {
+        "effect": "capcut_pop_word",
+        "boxMode": "auto",
+        "fontSizeScale": 1,
+        "bottomRatio": 0.0438,
+        "maxWordsPerLine": 5,
+        "combineTokensMs": 1400,
+        "uppercase": false,
+        "fontWeight": 700,
+        "textColor": "#FFF6E6",
+        "highlightColor": "#F6C445",
+        "boxColor": "#241726",
+        "strokeColor": "#241726",
+        "strokeWidthScale": 1,
+        "shadowColor": "#F6C445"
+      }
+    },
+    "ep02": {
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
       "subtitle": {
         "effect": "capcut_pop_word",
         "boxMode": "auto",

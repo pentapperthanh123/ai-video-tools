@@ -146,6 +146,13 @@ const FX_CANVAS: Record<FxSpec["kind"], [number, number, (p: Pen, t: number, col
 };
 const FOLK_EXPR: Record<string, Expr> = { neutral: "neutral", grin: "grin", laugh: "laugh", nervous: "nervous", shock: "shock", relief: "relief", stern: "stern" };
 const CONTACT = "#9a8f9e";
+/** sledgehammer: raised over 0.34 s, down in 0.1 s, lands at each time of `hits`, rests, goes up again */
+const strike = (t: number, hits: readonly number[]) => {
+  const next = hits.find((h) => t < h), last = [...hits].reverse().find((h) => t >= h);
+  if (next !== undefined && next - t < 0.1) return 1 - (next - t) / 0.1;
+  if (next !== undefined && next - t < 0.44) return last !== undefined && t - last < 0.12 ? 1 : Math.max(0, (next - t - 0.1) / 0.34 - 0.6);
+  return last !== undefined ? 1 : 0.4;
+};
 
 /** poses every card of the shot at body time t (pure function of t + specs; canvases are cached by drawing key) */
 export class Cast {
@@ -191,8 +198,8 @@ export class Cast {
         const phase = mode === "stand" ? 0 : q((t * 0.75 + a.v * 0.37) % 1, 40);
         const expr = FOLK_EXPR[a.expr ?? "neutral"] ?? "neutral";
         const facing = a.facing ?? 0, o = hueFolk(a.v), s = a.scale ?? 1;
-        const act = this.actor(ia++);
-        act.r = this.pool.req(`folk|${a.v}|${mode}|${phase}|${expr}|${facing}`, 360, 600, 0.6, (pen) => bodyFront(pen, o, { mode, phase, expr, facing, seed: a.v + 3 }));
+        const act = this.actor(ia++), k3 = a.hammer ? q(strike(t, a.hammer), 12) : -1;
+        act.r = this.pool.req(`folk|${a.v}|${mode}|${phase}|${expr}|${facing}${k3 < 0 ? "" : `|h${k3}`}`, 360, 600, 0.6, (pen) => bodyFront(pen, o, { mode, phase, expr, facing, seed: a.v + 3, ...(k3 < 0 ? {} : { prop: ["hammer", k3], tilt: 7 * k3 }) }));
         act.mesh.position.set(p[0], p[1], p[2]);
         act.mesh.rotation.set(0, yawTo(p[0], p[2]), 0);
         act.mesh.scale.set(s, s, s);

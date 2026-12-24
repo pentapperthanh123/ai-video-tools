@@ -1,0 +1,26 @@
+[project]
+name = "studio-voice"
+version = "1.0.0"
+description = "Máy chủ giọng đọc của studio: VieNeu-TTS (đọc, nghe thử, clone giọng), chạy trên máy"
+# VieNeu hỗ trợ tới Python 3.13; môi trường này tách khỏi Python của phần còn lại trong repo.
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "vieneu",
+    # tokenizers 1.0 bỏ Tokenizer.encode mà VieNeu 3.8 đang gọi; bản này nằm trong uv.lock của VieNeu.
+    "tokenizers==0.22.2",
+    # Bộ chuyển chữ sang âm vị: giữ đúng bản VieNeu đã thử, đổi bản là đổi cách phát âm.
+    "sea-g2p==0.9.1",
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "python-multipart>=0.0.18",
+]
+
+[tool.uv]
+package = false
+# Giao diện mẫu Gradio của VieNeu không dùng tới: studio có trang "Giọng đọc" riêng trong Portal.
+override-dependencies = ["gradio ; python_version < '3'"]
+required-environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
+
+# Ghim đúng commit đã đọc và thử. Đổi rev thì chạy lại `uv lock` và tests/.
+[tool.uv.sources]
+vieneu = { git = "https://github.com/nghimestudio/vieneu-tts", rev = "cf5d254b990044e08f515f9a897f10069aa32e07" }

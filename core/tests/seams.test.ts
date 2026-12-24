@@ -6,6 +6,7 @@ import { applyPronunciation, deepMerge, DEFAULT_NARRATOR_ID, migrateJob, normali
 import { captionChunks, createCoreRegistry, jobFrames, makeCalculateMetadata, sceneWindows, timedTurns, validateJob } from "../engine/universal";
 import { fitTextWith } from "../layout/AutoFitText";
 import { applyOrientation } from "../layout/OrientationLayout";
+import { watermarkFromConfig } from "../watermark/schema";
 import { CapabilityError, ExtensionRegistry, StageRunner, assertCapabilities, loggingStageHooks, type LayerRenderer } from "../engine/registry";
 
 export type TestCase = { readonly name: string; readonly run: () => void | Promise<void> };
@@ -70,6 +71,21 @@ const job = (): Record<string, unknown> => ({
 });
 
 export const TESTS: readonly TestCase[] = [
+  {
+    name: "watermark: default → channel → episode, aliases, bad values rejected",
+    run: () => {
+      const at = watermarkFromConfig({
+        watermark: { enabled: true, text: "Kênh mẫu", x: 0.8 },
+        episode_aliases: { long_cut_name: "bonus" },
+        episode_overrides: { long_cut_name: { watermark: { enabled: false } }, ep02: { watermark: { x: 0.2 } }, ep03: {} },
+      });
+      eq([at("ep01").enabled, at("ep01").text, at("ep01").x, at("ep01").opacity], [true, "Kênh mẫu", 0.8, 0.6], "channel layer");
+      eq([at("ep02").text, at("ep02").x], ["Kênh mẫu", 0.2], "episode layer keeps the rest");
+      eq([at("bonus").enabled, at("ep03").enabled], [false, true], "alias and empty override");
+      eq(watermarkFromConfig({})("ep01").enabled, false, "off unless configured");
+      throws(() => watermarkFromConfig({ watermark: { image: "../secret.png" } })("ep01"), () => true, "path outside brand/");
+    },
+  },
   {
     name: "normalize: legacy scene with single `text` → exactly one narrator turn",
     run: () => {

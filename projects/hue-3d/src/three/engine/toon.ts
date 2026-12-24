@@ -70,8 +70,19 @@ export const townsfolk = (v = 0): Outfit => {
   return v % 2 ? { ...o, hat: "bonnet", dress: ["#d9a441", "#c25a7a", "#5a8fc2"][v % 3] } : { ...o, hat: "tophat" };
 };
 
+/** working people, v = 100 + index: 0–3 bronze casters of the 1700s (short brown and indigo cloth), 4–5 bridge painters of today */
+const CREW: readonly Outfit[] = [
+  { jacket: "#7a4e2e", pants: "#3a2f2c", boots: "#8a5a3a", skin: "#d9a878", hat: "nonla" },
+  { jacket: "#3b4a63", pants: "#2e2b30", boots: "#8a5a3a", skin: "#c99067", hat: "hair", hair: "#1f1816" },
+  { jacket: "#8a6238", pants: "#4a3a30", boots: "#8a5a3a", skin: "#e0b48a", hat: "hair", hair: "#1f1816", sash: "#5a3a2a" },
+  { jacket: "#5a4636", pants: "#2e2b30", boots: "#8a5a3a", skin: "#d9a878", hat: "nonla", sash: "#8c3b2a" },
+  { jacket: "#f0762a", pants: "#2f3a55", boots: "#2a2430", skin: "#e8bf96", hat: "cap", cap: "#f6c62e", belt: "#e9f27a" },
+  { jacket: "#e8a020", pants: "#3a3f4a", boots: "#2a2430", skin: "#d9a878", hat: "cap", cap: "#f07a2a", belt: "#f4f1ea" },
+];
+
 /** Huế townsfolk: áo dài in muted Huế colours over light trousers; every other one wears a nón lá. */
 export const hueFolk = (v = 0): Outfit => {
+  if (v >= 100) return CREW[(v - 100) % CREW.length];
   const ao = ["#5b3f8c", "#f1ece2", "#3f6fb5", "#8c3b4a", "#2f5f6a", "#c9a24a"];
   const c = ao[v % 6];
   const o: Outfit = { jacket: c, pants: v % 3 === 2 ? "#2e2f3a" : "#f4f1ea", boots: "#4a3426", skin: SKINS[v % 4] };

@@ -793,6 +793,23 @@
       "fade_in_s": 0.25,
       "fade_out_s": 0.4,
       "used_in_scene": "ep07 (Thao Long sluice gates) (CC0)"
+    },
+    {
+      "id": "night_field_insects_loop",
+      "category": "ambience",
+      "query": "night insects field",
+      "sound_url": "https://freesound.org/people/kvgarlic/sounds/244508/",
+      "preview_mp3": "https://cdn.freesound.org/previews/244/244508_1050391-hq.mp3",
+      "author": "kvgarlic",
+      "target_path": "assets/audio/library/ambience/night_field_insects_loop.wav",
+      "trim_start_s": 40.5,
+      "max_duration_s": 20.0,
+      "highpass_hz": 250,
+      "lowpass_hz": 7000,
+      "target_lufs": -24.0,
+      "fade_in_s": 0.4,
+      "fade_out_s": 0.6,
+      "used_in_scene": "Real night field insects, steady bed (CC0)"
     }
   ]
 }

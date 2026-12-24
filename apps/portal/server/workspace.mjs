@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { writeJsonAtomic as writeJson } from "./atomic-write.mjs";
 import { STUDIO_ROOT, isSafeSlug } from "./security.mjs";
+import { cleanWatermark } from "./watermark-service.mjs";
 
 const readJson = (p, fallback = null) => {
   try {
@@ -394,6 +395,7 @@ export const getProjectSummary = (slug, includeEpisodes = false) => {
     outroSec: cfg.outro_sec ?? 0,
     ttsVoice: cfg.tts_voice ?? null,
     subtitle: cfg.subtitle ?? null,
+    watermark: cfg.watermark ?? null,
     channel: readChannelInfo(slug),
     stats: {
       totalEpisodes: episodes.length,
@@ -422,6 +424,7 @@ const ALLOWED_PATCH_FIELDS = new Set([
   "profiles",
   "tts_voice",
   "subtitle",
+  "watermark",
 ]);
 
 export const patchProjectConfig = (slug, patch) => {
@@ -439,6 +442,12 @@ export const patchProjectConfig = (slug, patch) => {
     if (!ALLOWED_PATCH_FIELDS.has(key)) continue;
     if (key === "status" && !validStatuses.has(value)) {
       return { error: `Invalid status '${value}'`, status: 400 };
+    }
+    if (key === "watermark") {
+      const watermark = cleanWatermark(value);
+      if (watermark) next.watermark = watermark;
+      else delete next.watermark;
+      continue;
     }
     if (key === "tags") {
       if (!Array.isArray(value)) return { error: "tags must be an array", status: 400 };

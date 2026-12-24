@@ -130,6 +130,20 @@ class ProjectPathsSpec(BaseModel):
     audit: str = "audit"
 
 
+class WatermarkSpec(BaseModel):
+    """Channel mark over the whole video. Every key is optional: default -> channel -> episode (core/watermark/schema.ts)."""
+
+    enabled: bool | None = None
+    kind: Literal["text", "image"] | None = None
+    text: str | None = Field(default=None, max_length=60)
+    image: str | None = Field(default=None, pattern=r"^(brand/[A-Za-z0-9_-]+\.(png|jpg|webp))?$", description="Logo under the project public dir")
+    x: float | None = Field(default=None, ge=0, le=1, description="Centre, ratio of the frame width")
+    y: float | None = Field(default=None, ge=0, le=1, description="Centre, ratio of the frame height")
+    scale: float | None = Field(default=None, ge=0.5, le=4)
+    opacity: float | None = Field(default=None, ge=0.1, le=1)
+    color: str | None = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")
+
+
 class EpisodeOverride(BaseModel):
     """Per-episode exception, e.g. a long cut living inside a micro series."""
 
@@ -139,6 +153,7 @@ class EpisodeOverride(BaseModel):
     show_subtitles: bool | None = Field(default=None, description="Optional subtitle toggle override for this episode")
     audio_enabled: bool | None = Field(default=None, description="Optional audio track toggle override for this episode")
     subtitle: dict | None = Field(default=None, description="Optional subtitle style override for this episode")
+    watermark: WatermarkSpec | None = Field(default=None, description="Optional watermark override for this episode; {\"enabled\": false} hides it")
     note: str | None = None
 
 
@@ -166,6 +181,7 @@ class ProjectConfig(BaseModel):
     # episode data folder name -> composition/public short name (e.g. long slug -> "bonus")
     episode_aliases: dict[str, str] = Field(default_factory=dict)
     tts_voice: str | None = None
+    watermark: WatermarkSpec | None = Field(default=None, description="Channel watermark, applied to every episode")
     # episode data folder name -> exceptions (cue sheet name, QA profile)
     episode_overrides: dict[str, EpisodeOverride] = Field(default_factory=dict)
     paths: ProjectPathsSpec = Field(default_factory=ProjectPathsSpec)

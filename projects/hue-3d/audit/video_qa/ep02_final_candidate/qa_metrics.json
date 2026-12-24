@@ -1,0 +1,44 @@
+{
+  "video_path": "D:/ai-video-tools/projects/hue-3d/episodes/ep02/out/ep02_final_candidate.mp4",
+  "video_mtime": 1798020373.8043256,
+  "profile": "tiktok_9x16",
+  "format": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": 76.385,
+    "size_mb": 114.94,
+    "overall_bitrate_kbps": 12623.0
+  },
+  "video_stream": {
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_fps": 30.0,
+    "avg_fps": 30.0,
+    "is_vfr": false,
+    "bitrate_kbps": 12351.6
+  },
+  "audio_stream": {
+    "codec": "aac",
+    "channels": 2,
+    "sample_rate_hz": 48000,
+    "bitrate_kbps": 265.4,
+    "integrated_lufs": -16.0,
+    "lra_lu": 1.5,
+    "true_peak_dbtp": -1.8
+  },
+  "detectors": {
+    "decode_errors": [],
+    "black_segments": [],
+    "freeze_segments": [],
+    "silence_segments": [],
+    "uniform_blank_frames": []
+  },
+  "sources_audio_records": 58,
+  "extracted_frames_count": 63,
+  "artifacts": {
+    "contact_sheet": "D:/ai-video-tools/projects/hue-3d/audit/video_qa/ep02_final_candidate/contact_sheet_frames.png",
+    "safe_zone_overlay": "D:/ai-video-tools/projects/hue-3d/audit/video_qa/ep02_final_candidate/safe_zone_overlay.png",
+    "frames_dir": "D:/ai-video-tools/projects/hue-3d/audit/video_qa/ep02_final_candidate/frames"
+  },
+  "technical_defects": []
+}

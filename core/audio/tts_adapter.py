@@ -4,12 +4,13 @@ Built-in providers
   silent_mock  offline; silent WAV as long as the sentence would take to read (pipeline / timing tests)
   tone_mock    offline; non-speech hum of the same length (ducking and loudness tests need a signal)
   edge_draft   edge-tts, free online voice for drafts (needs network; commercial terms not verified here)
+  vieneu       VieNeu-TTS voices and clones from the local voice server (`pnpm voice`); settings: {"seed": 0}
 
 Add a provider without editing core: subclass TtsProvider and call register_provider("my_tts", MyTts), or name it in
 the job as "plugin:<python.module>:<Class>". The provider receives ChannelSecrets (projects/<slug>/.env, then the
 process environment). Keys are never logged, cached or hashed.
 
-The episode pipeline (core/audio/make_episode_vo.py) is separate and unchanged.
+The episode pipeline (core/audio/make_episode_vo.py) is separate and shares the vieneu client.
 """
 
 from __future__ import annotations
@@ -91,6 +92,10 @@ class TtsProvider(ABC):
     def synthesize(self, req: TtsRequest, out_dir: Path) -> tuple[Path, list[dict] | None]:
         """words: [{"t": sec, "d": sec, "w": str}] or None (then timing is estimated from text length)."""
 
+    def fingerprint(self, req: TtsRequest, cache_dir: Path) -> str:
+        """Changes when the voice behind the same id changes (a clone recorded again); part of the cache key."""
+        return ""
+
 
 def estimate_seconds(text: str) -> float:
     return max(0.4, len(text.split()) / MOCK_WORDS_PER_SEC + sum(_PAUSES.get(c, 0.0) for c in text))
@@ -134,7 +139,36 @@ class EdgeDraft(TtsProvider):
         return out, asyncio.run(synth(req.spoken_text, req.voice or "vi-VN-HoaiMyNeural", out))
 
 
-_PROVIDERS: dict[str, Callable[[ChannelSecrets], TtsProvider]] = {c.id: c for c in (SilentMock, ToneMock, EdgeDraft)}
+class VieNeu(TtsProvider):
+    id = "vieneu"
+    capabilities = ("single_voice", "multi_voice", "voice_clone")
+
+    def synthesize(self, req: TtsRequest, out_dir: Path) -> tuple[Path, list[dict]]:
+        from core.audio.vieneu_client import synth_vieneu
+
+        out = out_dir / "raw.wav"
+        s = req.settings
+        return out, synth_vieneu(
+            req.spoken_text,
+            req.voice,
+            out,
+            int(s.get("seed", 0)),
+            temperature=float(s.get("temperature", 0.8)),
+            top_k=int(s.get("top_k", 25)),
+            top_p=float(s.get("top_p", 0.95)),
+            repetition_penalty=float(s.get("repetition_penalty", 1.2)),
+            use_ref_codes=bool(s.get("use_ref_codes", True)),
+            audio_profile=str(s.get("audio_profile", "raw")),
+            pause_scale=float(s.get("pause_scale", 1.0)),
+        )
+
+    def fingerprint(self, req: TtsRequest, cache_dir: Path) -> str:
+        from core.audio.vieneu_client import voice_sig
+
+        return voice_sig(req.voice, cache_dir)
+
+
+_PROVIDERS: dict[str, Callable[[ChannelSecrets], TtsProvider]] = {c.id: c for c in (SilentMock, ToneMock, EdgeDraft, VieNeu)}
 
 
 def register_provider(provider_id: str, factory: Callable[[ChannelSecrets], TtsProvider]) -> None:
@@ -156,8 +190,9 @@ def get_provider(provider_id: str, secrets: ChannelSecrets | None = None) -> Tts
     return _PROVIDERS[provider_id](secrets)
 
 
-def cache_key(provider_id: str, req: TtsRequest) -> str:
-    raw = json.dumps([CACHE_VERSION, provider_id, req.voice, req.spoken_text, req.tempo, req.settings], ensure_ascii=False, sort_keys=True)
+def cache_key(provider_id: str, req: TtsRequest, fingerprint: str = "") -> str:
+    parts = [CACHE_VERSION, provider_id, req.voice, req.spoken_text, req.tempo, req.settings, *([fingerprint] if fingerprint else [])]
+    raw = json.dumps(parts, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
@@ -173,7 +208,7 @@ def synthesize(provider: TtsProvider, req: TtsRequest, cache_dir: Path) -> TtsRe
         raise ValueError("tts: spokenText rỗng")
     req = TtsRequest(text, req.voice, req.tempo, req.settings)
     cache_dir = Path(cache_dir)
-    key = cache_key(provider.id, req)
+    key = cache_key(provider.id, req, provider.fingerprint(req, cache_dir))
     wav, meta = cache_dir / f"{key}.wav", cache_dir / f"{key}.json"
     if wav.is_file() and meta.is_file():
         m = json.loads(meta.read_text(encoding="utf-8"))

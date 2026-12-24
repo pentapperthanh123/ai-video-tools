@@ -37,7 +37,7 @@ Trong `channel.manifest.json`, part `audioPalette.buses` dùng tên `VO`, `Hero 
 
 ## Quy trình (mọi project)
 
-1. **VO + phụ đề + mốc từng từ:** `python scripts/make_episode_vo.py --project <slug> --ep <ep>`. Giọng lấy từ `tts_voice` của project.
+1. **VO + phụ đề + mốc từng từ:** `python scripts/make_episode_vo.py --project <slug> --ep <ep>`. Giọng lấy từ `vo.json` của tập, không có thì `tts_voice` của project. Engine: `vieneu` (chạy trên máy, có clone; bật bằng `pnpm voice`), `edge-tts`, `saydi`; chi tiết ở `apps/voice/README.md`.
 2. **Thư viện âm:**
    - DSP offline: `python -m core.audio.dsp …` (primitive chung) hoặc script synth riêng trong `projects/<slug>/scripts/`.
    - CC0: `python scripts/fetch_cc_sfx.py --project <slug>`, cần `FREESOUND_API_KEY` trong `.env`. Query mặc định: `projects/<slug>/assets/audio/cc0_queries.json`.

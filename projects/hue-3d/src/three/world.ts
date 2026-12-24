@@ -2,10 +2,11 @@
 // (src/three/sets) built lazily the first time a shot uses them. update(shot, t, cam, scene) poses everything as a
 // pure function of (shot, t). Sky / water / light handling follows the cartoon-3d-short template world.ts (MIT).
 import * as THREE from "three";
-import { ctex, waterNear, waterFar, cloudHD } from "./engine/paint";
+import { ctex, cloudHD } from "./engine/paint";
 import { LIGHTS, LOOK, LightPreset } from "./engine/lights";
-import { TONE, CHAR, LFB, untone } from "./engine/shade";
+import { TONE, CHAR, untone } from "./engine/shade";
 import { NOINK } from "./engine/ink";
+import { River } from "./engine/water";
 import { Cast } from "./cast";
 import { applyCam, camAt, MascotPose, ShotSpec, V3 } from "./spec";
 import type { SetCtx, SetDef, SetInstance } from "./sets/types";
@@ -25,26 +26,6 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
   g.putImageData(im, 0, 0);
 });
 
-const WATER_DECL = `#include <common>
-varying vec3 vWP;
-uniform vec3 wNearC, wMidC, wFarC, wCrest, wTrough, wGlint, wShade;
-uniform sampler2D wNearTex, wFarTex;
-uniform float wTime;`;
-// axes: +x = north, +y = up, +z = east. The Hương flows toward +z (west → east): the uv offset below scrolls the
-// pattern toward +z. Upstream = -z.
-const WATER_COL = `
-  vec3 wV = vWP - cameraPosition;
-  float wd = length(wV);
-  float wDep = asin(clamp(-wV.y / wd, 0.0, 1.0));
-  float wf = 1.0 - smoothstep(0.0, 0.42, wDep);
-  vec3 wc = mix(mix(wNearC, wMidC, smoothstep(0.0, 0.55, wf)), wFarC, smoothstep(0.55, 1.0, wf));
-  vec2 wp = vWP.xz + vec2(0.0, -0.35 * wTime);
-  vec4 mk = mix(texture2D(wNearTex, wp / 8.0), texture2D(wFarTex, wp / 40.0 + 0.37), smoothstep(25.0, 90.0, wd));
-  wc = mix(wc, wTrough, mk.g * 0.6);
-  wc = mix(wc, wCrest, mk.r * 0.7);
-  wc = mix(wc, wGlint, mk.b * (0.3 + 0.5 * wf));
-  diffuseColor.rgb = wc;`;
-
 export class HueWorld {
   root = new THREE.Group();
   private hemi: THREE.HemisphereLight;
@@ -56,8 +37,7 @@ export class HueWorld {
   private sunHalo: THREE.Sprite;
   private clouds: THREE.Mesh[] = [];
   private cloudMaps: Record<string, THREE.Texture[]> = {};
-  private WU: Record<string, THREE.IUniform>;
-  private waterMat: THREE.MeshLambertMaterial;
+  private river = new River();
   private sunCache = new Map<string, THREE.Vector3>();
   private shadowCache = new Map<string, { c: THREE.Vector3; r: number }>();
   private sets = new Map<string, SetInstance>();
@@ -101,33 +81,14 @@ export class HueWorld {
       this.clouds.push(m); R.add(m);
     }
     // river water (one material for every set; the set gives the geometry)
-    const wNear = waterNear(), wFar = waterFar();
-    for (const tx of [wNear, wFar]) { tx.colorSpace = THREE.NoColorSpace; tx.anisotropy = 16; tx.needsUpdate = true; }
-    this.WU = {
-      wNearC: { value: new THREE.Color() }, wMidC: { value: new THREE.Color() }, wFarC: { value: new THREE.Color() },
-      wCrest: { value: new THREE.Color() }, wTrough: { value: new THREE.Color() }, wGlint: { value: new THREE.Color() },
-      wShade: { value: new THREE.Vector3(0.5, 0.56, 0.72) }, wNearTex: { value: wNear }, wFarTex: { value: wFar }, wTime: { value: 0 },
-    };
-    const wm = new THREE.MeshLambertMaterial({ color: 0xffffff });
-    wm.onBeforeCompile = (sh) => {
-      Object.assign(sh.uniforms, this.WU);
-      sh.vertexShader = sh.vertexShader
-        .replace("#include <common>", "#include <common>\nvarying vec3 vWP;")
-        .replace("#include <project_vertex>", "#include <project_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
-      sh.fragmentShader = sh.fragmentShader
-        .replace("#include <common>", WATER_DECL)
-        .replace("#include <map_fragment>", WATER_COL)
-        .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
-        .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n  reflectedLight.directDiffuse = diffuseColor.rgb * mix(wShade, vec3(1.0), sunVis);\n  reflectedLight.indirectDiffuse = vec3(0.0);");
-    };
-    wm.customProgramCacheKey = () => "hueRiver1";
-    this.waterMat = wm;
     this.ctx = {
-      water: (g) => { const m = new THREE.Mesh(g, this.waterMat); m.receiveShadow = true; return m; },
+      water: (g) => this.river.mesh(g),
       hills: (parent, o) => hills(parent, o),
     };
     this.cast = new Cast(R, mascots);
   }
+
+  dispose() { this.river.dispose(); }
 
   private set(id: string): SetInstance {
     let s = this.sets.get(id);
@@ -218,10 +179,7 @@ export class HueWorld {
       m.visible = shot.light !== "night";
     }
     // ---- water ----
-    const W = this.WU, wc = K.water;
-    untone(wc.near, W.wNearC.value); untone(wc.mid, W.wMidC.value); untone(wc.far, W.wFarC.value);
-    untone(wc.crest, W.wCrest.value); untone(wc.trough, W.wTrough.value); untone(wc.glint, W.wGlint.value);
-    W.wShade.value.set(...wc.shade); W.wTime.value = t;
+    this.river.update(K.water, t, sunDir, cam);
     // ---- sets ----
     for (const [id, s] of this.sets) s.group.visible = id === shot.set;
     set.update?.(t, shot.params ? shot.params(t) : {}, cam, shot.light);

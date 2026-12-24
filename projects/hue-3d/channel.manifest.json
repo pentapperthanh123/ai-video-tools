@@ -29,8 +29,9 @@
       "override": "channel/overrides/packs.json"
     },
     "voice": {
-      "mode": "link",
-      "source": "blueprint:3d-showcase"
+      "mode": "extend",
+      "source": "blueprint:3d-showcase",
+      "override": "channel/overrides/voice.json"
     },
     "audioPalette": {
       "mode": "link",

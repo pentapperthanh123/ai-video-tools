@@ -14,6 +14,7 @@ import {
   Save,
   Send,
   Sliders,
+  Stamp,
   Volume2,
 } from "lucide-react";
 import { api, formatBytes, formatTime } from "../api/client";
@@ -21,11 +22,12 @@ import type { EnqueueJobPayload } from "../api/client";
 import { CollapsibleSection } from "../components/CollapsibleSection";
 import { EpisodePreviewPlayer } from "../components/EpisodePreviewPlayer";
 import { EpisodeVoiceoverPanel } from "../components/EpisodeVoiceoverPanel";
-import { JOB_STATUS, CAPTION_BOX_MODE_OPTIONS, DEFAULT_SUBTITLE_PRESET, EPISODE_FILE_TYPE, EPISODE_QUICK_PROMPTS, SUBTITLE_EFFECT_OPTIONS, TTS_VOICE_OPTIONS } from "../constants/studio";
+import { EpisodeWatermarkPanel } from "../components/EpisodeWatermarkPanel";
+import { JOB_STATUS, CAPTION_BOX_MODE_OPTIONS, DEFAULT_SUBTITLE_PRESET, EPISODE_FILE_TYPE, EPISODE_QUICK_PROMPTS, SUBTITLE_EFFECT_OPTIONS } from "../constants/studio";
 import { useEpisodeAgent } from "../hooks/useEpisodeAgent";
 import { useEpisodeDetail } from "../hooks/useEpisodeDetail";
 import { useUrlSearchParam } from "../hooks/usePortalRouter";
-import { useTrackedJob } from "../hooks/useTtsStatus";
+import { useTrackedJob } from "../hooks/useTrackedJob";
 import type { CatalogData, EpisodeVoConfig, JobRecord, SubtitlePresetConfig } from "../types/studio";
 
 type EpisodeDetailPageProps = {
@@ -38,7 +40,7 @@ type EpisodeDetailPageProps = {
   onToast: (msg: string) => void;
 };
 
-type StudioTab = "output" | "customize" | "voiceover" | "subtitles" | "code";
+type StudioTab = "output" | "customize" | "voiceover" | "watermark" | "subtitles" | "code";
 
 export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
   projectSlug,
@@ -60,7 +62,7 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
   );
 
   const [tabRaw, setTabRaw] = useUrlSearchParam("tab", "customize");
-  const tab: StudioTab = tabRaw === "output" || tabRaw === "voiceover" || tabRaw === "subtitles" || tabRaw === "code" ? tabRaw : "customize";
+  const tab: StudioTab = tabRaw === "output" || tabRaw === "voiceover" || tabRaw === "watermark" || tabRaw === "subtitles" || tabRaw === "code" ? tabRaw : "customize";
   const setTab = (next: StudioTab) => setTabRaw(next);
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const [trackedVoJobId, setTrackedVoJobId] = useState<string | null>(null);
@@ -77,7 +79,6 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
   // Per-episode custom config state
   const [epTitle, setEpTitle] = useState("");
   const [qaProfile, setQaProfile] = useState("");
-  const [ttsVoice, setTtsVoice] = useState("");
   const [cueSheetName, setCueSheetName] = useState("");
   const [note, setNote] = useState("");
   const [showSubtitles, setShowSubtitles] = useState(true);
@@ -100,7 +101,6 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
     if (!detail) return;
     setEpTitle(detail.episode.title);
     setQaProfile(detail.override.qa_profile || detail.project.defaultProfile);
-    setTtsVoice(detail.override.tts_voice || detail.project.ttsVoice || "vi-VN-HoaiMyNeural");
     setCueSheetName(detail.override.cue_sheet || detail.episode.cueSheetFile || "audio_cue_sheet.json");
     setNote(detail.override.note || "");
     setShowSubtitles(detail.override.show_subtitles);
@@ -144,7 +144,6 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
   const buildEpisodePatch = () => ({
     title: epTitle,
     qa_profile: qaProfile !== project.defaultProfile ? qaProfile : "",
-    tts_voice: ttsVoice !== (project.ttsVoice ?? "") ? ttsVoice : "",
     cue_sheet: cueSheetName !== "audio_cue_sheet.json" ? cueSheetName : "",
     note,
     show_subtitles: showSubtitles,
@@ -275,7 +274,11 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
             </button>
             <button type="button" className={`tab-btn ${tab === "voiceover" ? "active" : ""}`} onClick={() => setTab("voiceover")}>
               <Mic size={12} style={{ verticalAlign: "middle", marginRight: 4 }} />
-              Giọng đọc & VietTTS
+              Giọng đọc
+            </button>
+            <button type="button" className={`tab-btn ${tab === "watermark" ? "active" : ""}`} onClick={() => setTab("watermark")}>
+              <Stamp size={12} style={{ verticalAlign: "middle", marginRight: 4 }} />
+              Watermark
             </button>
             <button type="button" className={`tab-btn ${tab === "subtitles" ? "active" : ""}`} onClick={() => setTab("subtitles")}>
               Phụ đề SRT & Captions
@@ -305,16 +308,13 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
                       ))}
                     </select>
                   </label>
-                  <label className="field">
-                    <span className="field-label">Giọng đọc TTS riêng</span>
-                    <select className="select" value={ttsVoice} onChange={(e) => setTtsVoice(e.target.value)}>
-                      {TTS_VOICE_OPTIONS.map((v) => (
-                        <option key={v.value} value={v.value}>
-                          {v.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  <div className="field">
+                    <span className="field-label">Giọng đọc</span>
+                    <button type="button" className="btn" style={{ justifyContent: "space-between" }} onClick={() => setTab("voiceover")}>
+                      <span className="mono">{detail.vo.voice || "Chưa chọn"}</span>
+                      <span className="subtle">Đổi giọng</span>
+                    </button>
+                  </div>
                 </div>
 
                 <div className="grid-2">
@@ -522,7 +522,7 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
             <div className="stack" style={{ gap: 12 }}>
               {episode.videos.length > 0 ? (
                 <div className="stack">
-                  <video className="video-player" controls src={api.mediaUrl(project.slug, episode.videos[0].relPath)} />
+                  <video className="video-player" controls poster={episode.thumbnailRelPath ? api.mediaUrl(project.slug, episode.thumbnailRelPath) : undefined} src={api.mediaUrl(project.slug, episode.videos[0].relPath)} />
                   <div className="row-between small mono muted">
                     <span>{episode.videos[0].relPath}</span>
                     <span>
@@ -630,10 +630,25 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
             </div>
           ) : null}
 
+          {tab === "watermark" ? (
+            <EpisodeWatermarkPanel
+              detail={detail}
+              profile={profileObj}
+              busy={saving || isRenderingMp4}
+              onSave={async (watermark) => Boolean(await saveConfig({ watermark }))}
+              onRender={enqueueRenderMp4}
+              onToast={onToast}
+            />
+          ) : null}
+
           {tab === "voiceover" ? (
             <EpisodeVoiceoverPanel
+              projectSlug={project.slug}
+              epId={episode.id}
               epShort={episode.short}
               voExists={detail.voExists}
+              voTool={detail.voTool}
+              onToast={onToast}
               voConfig={detail.vo}
               voFilePath={detail.files.vo.path}
               audioRelPath={audioRelPath}
@@ -652,8 +667,6 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
                   engine: nextVo.engine,
                   voice: nextVo.voice,
                   tempo: nextVo.tempo,
-                  vietTtsUrl: nextVo.viet_tts_url,
-                  refAudio: nextVo.ref_audio || undefined,
                 });
                 if (job && typeof job === "object" && "id" in job) {
                   setTrackedVoJobId(job.id);

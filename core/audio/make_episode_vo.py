@@ -1,11 +1,11 @@
-"""Generate a micro-episode voiceover with word timing (edge-tts WordBoundary or local VietTTS/voice-clone).
+"""Generate a micro-episode voiceover with word timing (VieNeu-TTS voices and clones, edge-tts, or SaydiVoice).
 
 Input  episodes/<ep>/vo.json
   {
     "ep": "ep01",
-    "engine": "edge-tts",              # "edge-tts" | "saydi" | "viet-tts"
-    "voice": "vi-VN-HoaiMyNeural",    # edge-tts voice, SaydiVoice id ("vi-adam-cam-xuc" / "vi-adam"), or vc_...
-    "ref_audio": "",                  # optional path to reference WAV/MP3 for local VietTTS voice cloning
+    "engine": "vieneu",               # "vieneu" (local server, `pnpm voice`) | "edge-tts" | "saydi"
+    "voice": "quang-son",             # vieneu library id (preset or "clone-…"), edge-tts voice, or SaydiVoice id
+    "seed": 0,                        # vieneu: same seed → same reading; a scene may carry its own "seed"; "take" is added to it
     "tempo": 1.06,                    # ffmpeg atempo applied after synthesis
     "gap_sec": 0.35,                  # silence between scenes
     "lead_in_sec": 0.25,              # silence before the first word
@@ -13,7 +13,7 @@ Input  episodes/<ep>/vo.json
     "scenes": [ {"id": "ep01-s01-hook", "text": "Lời đọc cảnh 1 …"}, … ]
   }
 
-    python scripts/make_episode_vo.py --ep ep01 [--engine edge-tts|saydi|viet-tts] [--voice vi-adam-cam-xuc]
+    python scripts/make_episode_vo.py --ep ep01 [--engine vieneu|edge-tts|saydi] [--voice quang-son]
 """
 
 from __future__ import annotations
@@ -26,10 +26,7 @@ import os
 import re
 import subprocess
 import sys
-import time
 import unicodedata
-import urllib.error
-import urllib.request
 import wave
 from pathlib import Path
 
@@ -42,7 +39,9 @@ from core.paths import add_project_arg, load_project  # noqa: E402
 ROOT = STUDIO_ROOT
 PROJ = None
 from core.audio.tts_common import list_saydi_voices, load_dotenv, speak_saydi  # noqa: E402
+from core.audio.vieneu_client import cache_source, line_tuning, synth_vieneu, voice_sig  # noqa: E402
 SR = 48000
+ENGINES = ("vieneu", "edge-tts", "saydi")
 PUNCT_BREAK = set(".,!?;:—…")
 MAX_CUE_CHARS = 38
 
@@ -84,31 +83,11 @@ def probe_duration(path: Path) -> float:
     return float(res.stdout.strip())
 
 
-def synth_viet_tts(text: str, voice: str, out_wav: Path, base_url: str, ref_audio: Path | None) -> list[dict]:
-    """Call local VietTTS OpenAI-compatible HTTP server (/v1/audio/speech) and return proportional word timings."""
-    endpoint = base_url.rstrip("/") + "/v1/audio/speech"
-    payload: dict[str, object] = {
-        "model": "tts-1",
-        "input": text,
-        "voice": voice,
-        "response_format": "wav",
-    }
-    if ref_audio is not None:
-        if not ref_audio.is_file():
-            raise FileNotFoundError(f"Missing reference audio for voice clone: {ref_audio}")
-        payload["reference_audio"] = str(ref_audio.resolve())
-    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    req = urllib.request.Request(endpoint, data=data, headers={"Content-Type": "application/json"}, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=180) as resp:
-            out_wav.write_bytes(resp.read())
-    except urllib.error.URLError as exc:
-        raise RuntimeError(
-            f"Cannot reach local VietTTS server at {endpoint} ({exc}). "
-            "Start VietTTS server or pass --viet-tts-url <URL>."
-        ) from exc
-    dur = probe_duration(out_wav)
-    return proportional_words(text, dur)
+def infer_engine(voice: str) -> str:
+    """Engine a voice id belongs to, for configs that name only the voice (project default). Portal twin: tts-engine.mjs."""
+    if voice.endswith("Neural"):
+        return "edge-tts"
+    return "saydi" if voice.startswith(("vi-", "vc_")) else "vieneu"
 
 
 def synth_saydi(text: str, voice: str, out_wav: Path, model: str = "tts-1") -> list[dict]:
@@ -119,14 +98,24 @@ def synth_saydi(text: str, voice: str, out_wav: Path, model: str = "tts-1") -> l
     return proportional_words(text, dur)
 
 
-async def synth(text: str, voice: str, mp3: Path) -> list[dict]:
+def edge_prosody(line: dict) -> dict[str, str]:
+    """A line's `rate`/`volume` (percent) and `pitch` (Hz) as edge-tts arguments."""
+    return {"rate": f"{int(line.get('rate') or 0):+d}%", "pitch": f"{int(line.get('pitch') or 0):+d}Hz", "volume": f"{int(line.get('volume') or 0):+d}%"}
+
+
+def edge_cache_source(voice: str, text: str, prosody: dict[str, str]) -> str:
+    plain = set(prosody.values()) == {"+0%", "+0Hz"}
+    return f"{voice}|{text}" + ("" if plain else "|" + "|".join(prosody.values()))
+
+
+async def synth(text: str, voice: str, mp3: Path, prosody: dict[str, str] | None = None) -> list[dict]:
     """edge-tts → mp3 + word boundaries [{t, d, w}] in seconds (before tempo)."""
     try:
         import edge_tts
     except ImportError as exc:
         raise RuntimeError(
             "edge-tts package chưa được cài đặt trong môi trường Python này. "
-            "Hãy cài 'pip install edge-tts' hoặc chọn engine 'viet-tts' / 'saydi'."
+            "Hãy cài 'pip install edge-tts' hoặc chọn engine 'vieneu' / 'saydi'."
         ) from exc
     words: list[dict] = []
     tmp_mp3 = mp3.with_suffix(".tmp.mp3")
@@ -134,7 +123,7 @@ async def synth(text: str, voice: str, mp3: Path) -> list[dict]:
         use_wb = attempt < 4
         try:
             words.clear()
-            com = edge_tts.Communicate(text, voice, boundary="WordBoundary" if use_wb else "SentenceBoundary")
+            com = edge_tts.Communicate(text, voice, **(prosody or {}), boundary="WordBoundary" if use_wb else "SentenceBoundary")
             with tmp_mp3.open("wb") as f:
                 async for ch in com.stream():
                     if ch["type"] == "audio":
@@ -243,58 +232,60 @@ async def run(
     engine_override: str | None = None,
     voice_override: str | None = None,
     tempo_override: float | None = None,
-    viet_tts_url: str | None = None,
-    ref_audio_override: str | None = None,
     saydi_model: str = "tts-1",
 ) -> int:
     load_dotenv(STUDIO_ROOT)  # .env lives at the studio root, never in a project
     ep_dir = PROJ.ep_dir(ep)
     cfg = json.loads((ep_dir / "vo.json").read_text(encoding="utf-8"))
-    engine = engine_override or cfg.get("engine", "edge-tts")
-    default_voice = os.environ.get("SAYDI_VOICE", "vi-adam-cam-xuc") if engine == "saydi" else PROJ.config.get("tts_voice", "vi-VN-HoaiMyNeural")
+    project_voice = PROJ.config.get("tts_voice", "vi-VN-HoaiMyNeural")
+    engine = engine_override or cfg.get("engine") or infer_engine(voice_override or cfg.get("voice") or project_voice)
+    if engine not in ENGINES:
+        hint = " Engine này đã được thay bằng 'vieneu': chọn lại giọng ở trang Giọng đọc." if engine == "viet-tts" else ""
+        raise SystemExit(f"Engine '{engine}' không hỗ trợ (có: {', '.join(ENGINES)}).{hint}")
+    default_voice = os.environ.get("SAYDI_VOICE", "vi-adam-cam-xuc") if engine == "saydi" else project_voice
     voice = voice_override or cfg.get("voice", default_voice)
     tempo = float(tempo_override if tempo_override is not None else cfg.get("tempo", 1.0))
-    ref_str = ref_audio_override if ref_audio_override is not None else cfg.get("ref_audio", "")
-    ref_audio = Path(ref_str) if ref_str else None
-    if ref_audio is not None and not ref_audio.is_absolute():
-        ref_audio = ROOT / ref_audio
-    tts_url = viet_tts_url or cfg.get("viet_tts_url") or os.environ.get("VIET_TTS_URL", "http://127.0.0.1:8298")
     gap, lead, tail = float(cfg.get("gap_sec", 0.35)), float(cfg.get("lead_in_sec", 0.25)), float(cfg.get("tail_sec", 0.7))
     out_dir = ep_dir / "out"
     cache = out_dir / "vo_cache"
     cache.mkdir(parents=True, exist_ok=True)
 
-    ref_sig = ""
-    if ref_audio is not None and ref_audio.is_file():
-        ref_sig = hashlib.sha256(ref_audio.read_bytes()).hexdigest()[:12]
+    sig = voice_sig(voice, cache) if engine == "vieneu" else ""
 
     pieces: list[tuple[Path, float]] = []
     scenes, all_words, cues = [], [], []
     cursor = lead
     did_net_synth = False
     for sc in cfg["scenes"]:
-        text = " ".join(sc["text"].split())
-        key_src = f"{voice}|{text}" if engine == "edge-tts" and not ref_sig else f"{engine}|{voice}|{ref_sig}|{text}"
+        raw_text = sc["text"]
+        text = "\n".join(" ".join(line.split()) for line in raw_text.splitlines() if line.strip()) if engine == "vieneu" else " ".join(raw_text.split())
+        seed = int(sc.get("seed", cfg.get("seed", 0))) + int(sc.get("take") or 0)
+        vieneu_opts = line_tuning(sc, cfg)
+        prosody = edge_prosody(sc)
+        sc_tempo = tempo
+        if engine == "vieneu":
+            key_src = cache_source(voice, sig, seed, text, **vieneu_opts)
+            sc_tempo = tempo * float(sc.get("speed") or 1.0)  # VieNeu has no rate control of its own
+        else:
+            key_src = edge_cache_source(voice, text, prosody) if engine == "edge-tts" else f"{engine}|{voice}||{text}"
         h = hashlib.sha256(key_src.encode()).hexdigest()[:16]
         ext = ".mp3" if engine == "edge-tts" else ".wav"
-        raw_audio, meta, wav = cache / f"{h}{ext}", cache / f"{h}.json", cache / f"{h}_t{tempo:.3f}.wav"
+        raw_audio, meta, wav = cache / f"{h}{ext}", cache / f"{h}.json", cache / f"{h}_t{sc_tempo:.3f}.wav"
         if not (raw_audio.exists() and raw_audio.stat().st_size > 0 and meta.exists()):
             if did_net_synth and engine == "edge-tts":
                 await asyncio.sleep(2.2)
             print(f"  synth [{engine}:{voice}] {sc['id']} ({len(text.split())} tiếng)", flush=True)
             if engine == "edge-tts":
-                words = await synth(text, voice, raw_audio)
+                words = await synth(text, voice, raw_audio, prosody)
             elif engine == "saydi":
                 words = synth_saydi(text, voice, raw_audio, model=saydi_model)
-            elif engine == "viet-tts":
-                words = synth_viet_tts(text, voice, raw_audio, tts_url, ref_audio)
             else:
-                raise SystemExit(f"Unsupported --engine '{engine}'. Use 'edge-tts', 'saydi', or 'viet-tts'.")
+                words = synth_vieneu(text, voice, raw_audio, seed, **vieneu_opts)
             meta.write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
             did_net_synth = True
         words = json.loads(meta.read_text(encoding="utf-8"))
-        dur = to_wav(raw_audio, wav, tempo)
-        words = [{"t": w["t"] / tempo, "d": w["d"] / tempo, "w": w["w"]} for w in words]
+        dur = to_wav(raw_audio, wav, sc_tempo)
+        words = [{"t": w["t"] / sc_tempo, "d": w["d"] / sc_tempo, "w": w["w"]} for w in words]
         toks = align(text, words)
         for t in toks:
             t["s"] += cursor
@@ -362,12 +353,10 @@ async def run(
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--ep", required=False)
-    ap.add_argument("--engine", choices=("edge-tts", "saydi", "viet-tts"), default=None)
+    ap.add_argument("--engine", choices=ENGINES, default=None)
     ap.add_argument("--voice", default=None)
     ap.add_argument("--model", default="tts-1", help="SaydiVoice model: tts-1 | tts-1-hd")
     ap.add_argument("--tempo", type=float, default=None)
-    ap.add_argument("--viet-tts-url", default=None)
-    ap.add_argument("--ref-audio", default=None)
     ap.add_argument("--list-saydi-voices", action="store_true", help="List Vietnamese voices on SaydiVoice (GET /samples)")
     add_project_arg(ap)
     a = ap.parse_args()
@@ -387,8 +376,6 @@ def main() -> int:
             engine_override=a.engine,
             voice_override=a.voice,
             tempo_override=a.tempo,
-            viet_tts_url=a.viet_tts_url,
-            ref_audio_override=a.ref_audio,
             saydi_model=a.model,
         )
     )

@@ -18,6 +18,7 @@ import { ProjectDetailPage } from "./pages/ProjectDetailPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { RenderQueuePage } from "./pages/RenderQueuePage";
 import { VideoTypesPage } from "./pages/VideoTypesPage";
+import { VoicesPage } from "./pages/VoicesPage";
 
 export const App: React.FC = () => {
   const { location, navigateRoute, openCategory, openProject, openEpisode } = usePortalRouter();
@@ -160,6 +161,8 @@ export const App: React.FC = () => {
               ) : null}
 
               {route === ROUTES.VIDEO_TYPES ? <VideoTypesPage catalog={catalog} /> : null}
+
+              {route === ROUTES.VOICES ? <VoicesPage projects={overview.projects} onOpenEpisode={openEpisode} onToast={showToast} /> : null}
 
               {route === ROUTES.JOBS ? (
                 <RenderQueuePage jobs={jobs} projects={overview.projects} onRefresh={refreshAll} onCancel={cancelJob} onRerun={rerunJob} />

@@ -1,20 +1,19 @@
 {
   "_doc": [
-    "EP01 v3.1, 5 chương — văn nói Huế Level 2 siêu gọn (<65s tổng video, đạt micro_length_ok <= 70s).",
+    "EP01 v3.2, 5 chương — văn nói tự nhiên, gần gũi, nối mạch mượt (các bạn, nha, nhé, nhỉ, hả, vậy thì, đấy...); giữ nguyên dữ kiện nguồn và ca dao trích; giọng Hải Đăng.",
     "displayText = chữ chuẩn chính tả; spokenText = chữ cho TTS đọc (không số, không viết tắt).",
     "text luôn bằng spokenText."
   ],
   "ep": "ep01",
   "version": 3,
-  "engine": "edge-tts",
-  "voice": "vi-VN-HoaiMyNeural",
-  "tempo": 1.09,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
   "gap_sec": 0.12,
   "lead_in_sec": 0.05,
   "tail_sec": 0.2,
-  "max_pause_sec": 0.16,
+  "comma_sec": 0.22,
   "ref_audio": "",
-  "viet_tts_url": "http://127.0.0.1:8298",
   "chapters": [
     { "id": "c1", "title": "12 ở đâu?" },
     { "id": "c2", "title": "Giải phẫu cây cầu" },
@@ -26,75 +25,169 @@
     {
       "id": "ep01-c1-hook",
       "chapter": "c1",
-      "displayText": "“Cầu Trường Tiền sáu vài, mười hai nhịp.” Đếm hoài chỉ thấy sáu vòm thép à, rứa mười hai nằm ở mô?",
-      "spokenText": "Cầu Trường Tiền sáu vài, mười hai nhịp. Đếm hoài chỉ thấy sáu vòm thép à, rứa mười hai nằm ở mô?",
-      "text": "Cầu Trường Tiền sáu vài, mười hai nhịp. Đếm hoài chỉ thấy sáu vòm thép à, rứa mười hai nằm ở mô?",
-      "captions": ["“Cầu Trường Tiền sáu vài,", "mười hai nhịp.”", "Đếm hoài chỉ thấy sáu vòm thép à,", "rứa mười hai nằm ở mô?"],
-      "max_pause_sec": 0.14,
-      "gap_after_sec": 0.28
+      "displayText": "“Cầu Trường Tiền sáu vài, mười hai nhịp.” Câu ca này các bạn chắc nghe quen rồi nhỉ? Thế nhưng nhìn ra cầu, mình đếm mãi chỉ thấy có sáu vòm thép thôi, vậy thì mười hai nằm ở đâu hả các bạn?",
+      "spokenText": "Cầu Trường Tiền sáu vài, mười hai nhịp. Câu ca này các bạn chắc nghe quen rồi nhỉ? Thế nhưng nhìn ra cầu, mình đếm mãi chỉ thấy có sáu vòm thép thôi, vậy thì mười hai nằm ở đâu hả các bạn?",
+      "text": "Cầu Trường Tiền sáu vài, mười hai nhịp. Câu ca này các bạn chắc nghe quen rồi nhỉ? Thế nhưng nhìn ra cầu, mình đếm mãi chỉ thấy có sáu vòm thép thôi, vậy thì mười hai nằm ở đâu hả các bạn?",
+      "captions": [
+        "“Cầu Trường Tiền sáu vài,",
+        "mười hai nhịp.”",
+        "Câu ca này các bạn chắc nghe quen rồi nhỉ?",
+        "Thế nhưng nhìn ra cầu, mình đếm mãi",
+        "chỉ thấy có sáu vòm thép thôi,",
+        "vậy thì mười hai nằm ở đâu hả các bạn?"
+      ],
+      "phrases": [
+        {"say": "Cầu Trường Tiền sáu vài, mười hai nhịp.", "rate": -6, "pitch": 0, "volume": 0, "pause": 0.34, "comma": 0.22, "temperature": 0.82, "top_k": 26, "top_p": 0.93, "repetition_penalty": 1.18, "pause_scale": 0.92, "speed": 1.03, "take": 1, "delivery": {"style": "mo_dau", "energy": 3, "why": "Câu ca dao mở màn, kéo người xem ở lại"}},
+        {"say": "Câu ca này các bạn chắc nghe quen rồi nhỉ?", "rate": 0, "pitch": 6, "volume": 2, "pause": 0.28, "comma": 0.2, "temperature": 0.78, "top_k": 26, "top_p": 0.93, "repetition_penalty": 1.18, "pause_scale": 0.92, "speed": 1.04, "take": 0, "delivery": {"style": "ke", "energy": 2, "why": "Hỏi thân mật kết nối với người xem"}},
+        {"say": "Thế nhưng nhìn ra cầu, mình đếm mãi chỉ thấy có sáu vòm thép thôi, vậy thì mười hai nằm ở đâu hả các bạn?", "rate": 0, "pitch": 10, "volume": 4, "pause": 0.0, "comma": 0.22, "temperature": 0.84, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.18, "pause_scale": 0.95, "speed": 1.03, "take": 2, "delivery": {"style": "hoi", "energy": 2, "why": "Câu đố mở của cả tập"}}
+      ],
+      "gap_after_sec": 0.38
     },
     {
       "id": "ep01-c2-ly-lich",
       "chapter": "c2",
-      "displayText": "Cầu thép vành lược ni dài 402,6 m, ký cuối 1897, năm 1900 khánh thành đời Thành Thái.",
-      "spokenText": "Cầu thép vành lược ni dài bốn trăm linh hai phẩy sáu mét, ký cuối một tám chín bảy, năm một ngàn chín trăm khánh thành đời Thành Thái.",
-      "text": "Cầu thép vành lược ni dài bốn trăm linh hai phẩy sáu mét, ký cuối một tám chín bảy, năm một ngàn chín trăm khánh thành đời Thành Thái.",
-      "captions": ["Cầu thép vành lược ni dài 402,6 m,", "ký cuối 1897,", "năm 1900 khánh thành đời Thành Thái."],
-      "gap_after_sec": 0.10
+      "displayText": "Thật ra cây cầu thép dáng vành lược này dài tới 402,6 m lận nha. Hợp đồng được ký cuối năm 1897, rồi đến năm 1900 mới khánh thành dưới đời vua Thành Thái đấy.",
+      "spokenText": "Thật ra cây cầu thép dáng vành lược này dài tới bốn trăm linh hai phẩy sáu mét lận nha. Hợp đồng được ký cuối năm một tám chín bảy, rồi đến năm một nghìn chín trăm mới khánh thành dưới đời vua Thành Thái đấy.",
+      "text": "Thật ra cây cầu thép dáng vành lược này dài tới bốn trăm linh hai phẩy sáu mét lận nha. Hợp đồng được ký cuối năm một tám chín bảy, rồi đến năm một nghìn chín trăm mới khánh thành dưới đời vua Thành Thái đấy.",
+      "captions": [
+        "Thật ra cây cầu thép dáng vành lược này",
+        "dài tới 402,6 m lận nha.",
+        "Hợp đồng được ký cuối năm 1897,",
+        "rồi đến năm 1900 mới khánh thành",
+        "dưới đời vua Thành Thái đấy."
+      ],
+      "phrases": [
+        {"say": "Thật ra cây cầu thép dáng vành lược này dài tới bốn trăm linh hai phẩy sáu mét lận nha.", "rate": 0, "pitch": 0, "volume": 0, "pause": 0.26, "comma": 0.2, "temperature": 0.68, "top_k": 22, "top_p": 0.91, "repetition_penalty": 1.2, "pause_scale": 0.92, "speed": 1.03, "take": 1, "delivery": {"style": "thong_tin", "energy": 2, "why": "Giới thiệu thông số cầu bằng giọng kể tự nhiên"}},
+        {"say": "Hợp đồng được ký cuối năm một tám chín bảy, rồi đến năm một nghìn chín trăm mới khánh thành dưới đời vua Thành Thái đấy.", "rate": 0, "pitch": 0, "volume": 0, "pause": 0.0, "comma": 0.22, "temperature": 0.68, "top_k": 22, "top_p": 0.91, "repetition_penalty": 1.2, "pause_scale": 0.95, "speed": 1.02, "take": 2, "delivery": {"style": "thong_tin", "energy": 2, "why": "Mốc năm tháng rõ ràng nhưng nối mạch mềm"}}
+      ],
+      "gap_after_sec": 0.32
     },
     {
       "id": "ep01-c2-tru-mo-nhip",
       "chapter": "c2",
-      "displayText": "Năm trụ giữa sông, hai mố hai bờ là đúng sáu nhịp, mỗi nhịp chừng 67 m, rộng 6 m.",
-      "spokenText": "Năm trụ giữa sông, hai mố hai bờ là đúng sáu nhịp, mỗi nhịp chừng sáu mươi bảy mét, rộng sáu mét.",
-      "text": "Năm trụ giữa sông, hai mố hai bờ là đúng sáu nhịp, mỗi nhịp chừng sáu mươi bảy mét, rộng sáu mét.",
-      "captions": ["Năm trụ giữa sông, hai mố hai bờ", "là đúng sáu nhịp,", "mỗi nhịp chừng 67 m, rộng 6 m."],
-      "gap_after_sec": 0.10
+      "displayText": "Các bạn thử đếm cùng mình nhé: năm trụ giữa sông cộng với hai mố ở hai bờ là vừa đúng sáu nhịp. Mỗi nhịp dài chừng 67 m, còn mặt cầu hồi đó rộng 6 m nha.",
+      "spokenText": "Các bạn thử đếm cùng mình nhé: năm trụ giữa sông cộng với hai mố ở hai bờ là vừa đúng sáu nhịp. Mỗi nhịp dài chừng sáu mươi bảy mét, còn mặt cầu hồi đó rộng sáu mét nha.",
+      "text": "Các bạn thử đếm cùng mình nhé: năm trụ giữa sông cộng với hai mố ở hai bờ là vừa đúng sáu nhịp. Mỗi nhịp dài chừng sáu mươi bảy mét, còn mặt cầu hồi đó rộng sáu mét nha.",
+      "captions": [
+        "Các bạn thử đếm cùng mình nhé:",
+        "năm trụ giữa sông cộng với hai mố ở hai bờ",
+        "là vừa đúng sáu nhịp.",
+        "Mỗi nhịp dài chừng 67 m,",
+        "còn mặt cầu hồi đó rộng 6 m nha."
+      ],
+      "phrases": [
+        {"say": "Các bạn thử đếm cùng mình nhé: năm trụ giữa sông cộng với hai mố ở hai bờ là vừa đúng sáu nhịp.", "rate": 0, "pitch": 4, "volume": 0, "pause": 0.26, "comma": 0.2, "temperature": 0.72, "top_k": 24, "top_p": 0.92, "repetition_penalty": 1.18, "pause_scale": 0.92, "speed": 1.03, "take": 0, "delivery": {"style": "thong_tin", "energy": 2, "why": "Rủ người xem cùng đếm trụ, mố, nhịp"}},
+        {"say": "Mỗi nhịp dài chừng sáu mươi bảy mét, còn mặt cầu hồi đó rộng sáu mét nha.", "rate": 0, "pitch": -2, "volume": 0, "pause": 0.0, "comma": 0.2, "temperature": 0.68, "top_k": 22, "top_p": 0.91, "repetition_penalty": 1.2, "pause_scale": 0.92, "speed": 1.02, "take": 1, "delivery": {"style": "thong_tin", "energy": 2, "why": "Nêu kích thước từng nhịp gọn gàng"}}
+      ],
+      "gap_after_sec": 0.32
     },
     {
       "id": "ep01-c2-vay",
       "chapter": "c2",
-      "displayText": "Tách hai hông ra coi: nhịp mô cũng có hai vòng thép, Huế kêu là vày hay vài, từ chữ vì. Sáu nhịp nhân hai, vừa tròn mười hai vày!",
-      "spokenText": "Tách hai hông ra coi: nhịp mô cũng có hai vòng thép, Huế kêu là vày hay vài, từ chữ vì. Sáu nhịp nhân hai, vừa tròn mười hai vày!",
-      "text": "Tách hai hông ra coi: nhịp mô cũng có hai vòng thép, Huế kêu là vày hay vài, từ chữ vì. Sáu nhịp nhân hai, vừa tròn mười hai vày!",
-      "captions": ["Tách hai hông ra coi:", "nhịp mô cũng có hai vòng thép,", "Huế kêu là vày hay vài, từ chữ vì.", "Sáu nhịp nhân hai, vừa tròn mười hai vày!"],
-      "gap_after_sec": 0.28
+      "displayText": "Bây giờ mình tách hai hông cầu ra xem thử nha: nhịp nào cũng có hai vòng thép ở hai bên, người Huế hay gọi là vày hay vài, biến âm từ chữ vì đấy. Thế là sáu nhịp nhân hai, vừa tròn mười hai vày luôn các bạn ơi!",
+      "spokenText": "Bây giờ mình tách hai hông cầu ra xem thử nha: nhịp nào cũng có hai vòng thép ở hai bên, người Huế hay gọi là vày hay vài, biến âm từ chữ vì đấy. Thế là sáu nhịp nhân hai, vừa tròn mười hai vày luôn các bạn ơi!",
+      "text": "Bây giờ mình tách hai hông cầu ra xem thử nha: nhịp nào cũng có hai vòng thép ở hai bên, người Huế hay gọi là vày hay vài, biến âm từ chữ vì đấy. Thế là sáu nhịp nhân hai, vừa tròn mười hai vày luôn các bạn ơi!",
+      "captions": [
+        "Bây giờ mình tách hai hông cầu",
+        "ra xem thử nha:",
+        "nhịp nào cũng có hai vòng thép ở hai bên,",
+        "người Huế hay gọi là vày hay vài,",
+        "biến âm từ chữ vì đấy.",
+        "Thế là sáu nhịp nhân hai,",
+        "vừa tròn mười hai vày luôn các bạn ơi!"
+      ],
+      "phrases": [
+        {"say": "Bây giờ mình tách hai hông cầu ra xem thử nha:", "rate": 0, "pitch": 8, "volume": 4, "pause": 0.26, "comma": 0.2, "temperature": 0.78, "top_k": 26, "top_p": 0.93, "repetition_penalty": 1.18, "pause_scale": 0.92, "speed": 1.04, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Dẫn vào cảnh tách hai hông cầu"}},
+        {"say": "nhịp nào cũng có hai vòng thép ở hai bên, người Huế hay gọi là vày hay vài, biến âm từ chữ vì đấy.", "rate": 0, "pitch": 0, "volume": 0, "pause": 0.3, "comma": 0.22, "temperature": 0.72, "top_k": 24, "top_p": 0.92, "repetition_penalty": 1.18, "pause_scale": 0.94, "speed": 1.02, "take": 2, "delivery": {"style": "thong_tin", "energy": 2, "why": "Giải nghĩa từ vày, vài một cách gần gũi"}},
+        {"say": "Thế là sáu nhịp nhân hai, vừa tròn mười hai vày luôn các bạn ơi!", "rate": -3, "pitch": 12, "volume": 8, "pause": 0.0, "comma": 0.24, "temperature": 0.85, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.18, "pause_scale": 0.98, "speed": 1.02, "take": 0, "delivery": {"style": "nhan", "energy": 3, "why": "Chốt lời giải thật phấn khởi"}}
+      ],
+      "gap_after_sec": 0.42
     },
     {
       "id": "ep01-c3-di-ban",
       "chapter": "c3",
-      "displayText": "Hồi xưa đếm nhầm hả? Không đâu! Ca dao vẫn còn câu: “Cầu Trường Tiền mười hai vài, sáu nhịp. Anh qua không kịp, tội lắm em ơi.” Lại có câu: “Cầu Trường Tiền sáu nhịp, bến đò Ghềnh bắc ngang.”",
-      "spokenText": "Hồi xưa đếm nhầm hả? Không đâu! Ca dao vẫn còn câu: Cầu Trường Tiền mười hai vài, sáu nhịp. Anh qua không kịp, tội lắm em ơi. Lại có câu: Cầu Trường Tiền sáu nhịp, bến đò Ghềnh bắc ngang.",
-      "text": "Hồi xưa đếm nhầm hả? Không đâu! Ca dao vẫn còn câu: Cầu Trường Tiền mười hai vài, sáu nhịp. Anh qua không kịp, tội lắm em ơi. Lại có câu: Cầu Trường Tiền sáu nhịp, bến đò Ghềnh bắc ngang.",
-      "captions": ["Hồi xưa đếm nhầm hả? Không đâu!", "Ca dao vẫn còn câu:", "“Cầu Trường Tiền mười hai vài, sáu nhịp.", "Anh qua không kịp, tội lắm em ơi.”", "Lại có câu:", "“Cầu Trường Tiền sáu nhịp,", "bến đò Ghềnh bắc ngang.”"],
-      "gap_after_sec": 0.10
+      "displayText": "Ủa, vậy là hồi xưa người ta đếm nhầm hả? Không đâu các bạn! Trong ca dao vẫn còn lưu rõ câu: “Cầu Trường Tiền mười hai vài, sáu nhịp. Anh qua không kịp, tội lắm em ơi.” Mà chưa hết nha, lại có câu hát khác: “Cầu Trường Tiền sáu nhịp, bến đò Ghềnh bắc ngang.”",
+      "spokenText": "Ủa, vậy là hồi xưa người ta đếm nhầm hả? Không đâu các bạn! Trong ca dao vẫn còn lưu rõ câu: Cầu Trường Tiền mười hai vài, sáu nhịp. Anh qua không kịp, tội lắm em ơi. Mà chưa hết nha, lại có câu hát khác: Cầu Trường Tiền sáu nhịp, bến đò Ghềnh bắc ngang.",
+      "text": "Ủa, vậy là hồi xưa người ta đếm nhầm hả? Không đâu các bạn! Trong ca dao vẫn còn lưu rõ câu: Cầu Trường Tiền mười hai vài, sáu nhịp. Anh qua không kịp, tội lắm em ơi. Mà chưa hết nha, lại có câu hát khác: Cầu Trường Tiền sáu nhịp, bến đò Ghềnh bắc ngang.",
+      "captions": [
+        "Ủa, vậy là hồi xưa người ta đếm nhầm hả?",
+        "Không đâu các bạn!",
+        "Trong ca dao vẫn còn lưu rõ câu:",
+        "“Cầu Trường Tiền mười hai vài, sáu nhịp.",
+        "Anh qua không kịp, tội lắm em ơi.”",
+        "Mà chưa hết nha, lại có câu hát khác:",
+        "“Cầu Trường Tiền sáu nhịp,",
+        "bến đò Ghềnh bắc ngang.”"
+      ],
+      "phrases": [
+        {"say": "Ủa, vậy là hồi xưa người ta đếm nhầm hả?", "rate": 0, "pitch": 14, "volume": 0, "pause": 0.3, "comma": 0.18, "temperature": 0.85, "top_k": 30, "top_p": 0.94, "repetition_penalty": 1.18, "pause_scale": 0.94, "speed": 1.03, "take": 1, "delivery": {"style": "hoi", "energy": 2, "why": "Hỏi bất ngờ, tự nhiên như trò chuyện"}},
+        {"say": "Không đâu các bạn!", "rate": 0, "pitch": 10, "volume": 10, "pause": 0.3, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.93, "repetition_penalty": 1.18, "pause_scale": 0.95, "speed": 1.03, "take": 2, "delivery": {"style": "nhan", "energy": 3, "why": "Đáp dứt khoát nhưng thân thiện"}},
+        {"say": "Trong ca dao vẫn còn lưu rõ câu:", "rate": 0, "pitch": 0, "volume": 0, "pause": 0.26, "comma": 0.2, "temperature": 0.74, "top_k": 24, "top_p": 0.92, "repetition_penalty": 1.18, "pause_scale": 0.95, "speed": 1.02, "take": 0, "delivery": {"style": "ke", "energy": 2, "why": "Dẫn vào câu ca dao thứ nhất"}},
+        {"say": "Cầu Trường Tiền mười hai vài, sáu nhịp.", "rate": -7, "pitch": -4, "volume": 0, "pause": 0.28, "comma": 0.24, "temperature": 0.75, "top_k": 24, "top_p": 0.93, "repetition_penalty": 1.15, "pause_scale": 1.1, "speed": 0.95, "take": 3, "delivery": {"style": "tho", "energy": 2, "why": "Câu ca dao thứ nhất"}},
+        {"say": "Anh qua không kịp, tội lắm em ơi.", "rate": -9, "pitch": -8, "volume": -4, "pause": 0.34, "comma": 0.26, "temperature": 0.72, "top_k": 22, "top_p": 0.92, "repetition_penalty": 1.15, "pause_scale": 1.15, "speed": 0.95, "take": 4, "delivery": {"style": "tram", "energy": 2, "why": "Nỗi tiếc trong câu ca dao"}},
+        {"say": "Mà chưa hết nha, lại có câu hát khác:", "rate": 0, "pitch": 6, "volume": 0, "pause": 0.26, "comma": 0.18, "temperature": 0.8, "top_k": 26, "top_p": 0.93, "repetition_penalty": 1.18, "pause_scale": 0.92, "speed": 1.04, "take": 0, "delivery": {"style": "ke", "energy": 2, "why": "Chuyển sang dị bản thứ hai mượt mà"}},
+        {"say": "Cầu Trường Tiền sáu nhịp, bến đò Ghềnh bắc ngang.", "rate": -7, "pitch": -4, "volume": 0, "pause": 0.0, "comma": 0.24, "temperature": 0.75, "top_k": 24, "top_p": 0.93, "repetition_penalty": 1.15, "pause_scale": 1.1, "speed": 0.95, "take": 4, "delivery": {"style": "tho", "energy": 2, "why": "Câu ca dao thứ hai"}}
+      ],
+      "gap_after_sec": 0.34
     },
     {
       "id": "ep01-c3-dao-chu",
       "chapter": "c3",
-      "displayText": "TS. Trần Đức Anh Sơn chỉ ra: người xưa cố tình đảo thành sáu vài, mười hai nhịp cho thuận tai, dễ bắt vần thôi!",
-      "spokenText": "Tiến sĩ Trần Đức Anh Sơn chỉ ra: người xưa cố tình đảo thành sáu vài, mười hai nhịp cho thuận tai, dễ bắt vần thôi!",
-      "text": "Tiến sĩ Trần Đức Anh Sơn chỉ ra: người xưa cố tình đảo thành sáu vài, mười hai nhịp cho thuận tai, dễ bắt vần thôi!",
-      "captions": ["TS. Trần Đức Anh Sơn chỉ ra:", "người xưa cố tình đảo thành", "sáu vài, mười hai nhịp", "cho thuận tai, dễ bắt vần thôi!"],
-      "gap_after_sec": 0.28
+      "displayText": "Vậy thì vì sao lại ngược lại nhỉ? TS. Trần Đức Anh Sơn có chỉ ra rằng: người xưa đã cố tình đảo thành sáu vài, mười hai nhịp để đọc lên cho thuận tai và dễ bắt vần thôi nha!",
+      "spokenText": "Vậy thì vì sao lại ngược lại nhỉ? Tiến sĩ Trần Đức Anh Sơn có chỉ ra rằng: người xưa đã cố tình đảo thành sáu vài, mười hai nhịp để đọc lên cho thuận tai và dễ bắt vần thôi nha!",
+      "text": "Vậy thì vì sao lại ngược lại nhỉ? Tiến sĩ Trần Đức Anh Sơn có chỉ ra rằng: người xưa đã cố tình đảo thành sáu vài, mười hai nhịp để đọc lên cho thuận tai và dễ bắt vần thôi nha!",
+      "captions": [
+        "Vậy thì vì sao lại ngược lại nhỉ?",
+        "TS. Trần Đức Anh Sơn có chỉ ra rằng:",
+        "người xưa đã cố tình đảo thành",
+        "sáu vài, mười hai nhịp",
+        "để đọc lên cho thuận tai",
+        "và dễ bắt vần thôi nha!"
+      ],
+      "phrases": [
+        {"say": "Vậy thì vì sao lại ngược lại nhỉ?", "rate": 0, "pitch": 10, "volume": 2, "pause": 0.26, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.93, "repetition_penalty": 1.18, "pause_scale": 0.92, "speed": 1.03, "take": 0, "delivery": {"style": "hoi", "energy": 2, "why": "Câu hỏi nối mạch tự nhiên"}},
+        {"say": "Tiến sĩ Trần Đức Anh Sơn có chỉ ra rằng:", "rate": 0, "pitch": 0, "volume": 0, "pause": 0.24, "comma": 0.2, "temperature": 0.72, "top_k": 24, "top_p": 0.92, "repetition_penalty": 1.18, "pause_scale": 0.95, "speed": 1.02, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Dẫn ý kiến người nghiên cứu"}},
+        {"say": "người xưa đã cố tình đảo thành sáu vài, mười hai nhịp để đọc lên cho thuận tai và dễ bắt vần thôi nha!", "rate": 0, "pitch": 6, "volume": 4, "pause": 0.0, "comma": 0.2, "temperature": 0.82, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.18, "pause_scale": 0.9, "speed": 1.03, "take": 2, "delivery": {"style": "vui", "energy": 2, "why": "Giải thích nhẹ nhàng, dễ thương"}}
+      ],
+      "gap_after_sec": 0.42
     },
     {
       "id": "ep01-c4-bao-1904",
       "chapter": "c4",
-      "displayText": "Ca dao còn lưu trận bão năm Thìn 11/9/1904: gió quật bay bốn vài cầu xuống sông Hương!",
-      "spokenText": "Ca dao còn lưu trận bão năm Thìn ngày mười một tháng chín năm một chín linh bốn: gió quật bay bốn vài cầu xuống sông Hương!",
-      "text": "Ca dao còn lưu trận bão năm Thìn ngày mười một tháng chín năm một chín linh bốn: gió quật bay bốn vài cầu xuống sông Hương!",
-      "captions": ["Ca dao còn lưu trận bão", "năm Thìn 11/9/1904:", "gió quật bay bốn vài cầu xuống sông Hương!"],
-      "gap_after_sec": 0.10
+      "displayText": "Mà các bạn biết không, ca dao còn lưu lại cả trận bão lớn năm Thìn, ngày 11/9/1904 nữa đấy. Đêm đó gió mạnh đến mức quật bay bốn vài cầu rơi xuống sông Hương luôn!",
+      "spokenText": "Mà các bạn biết không, ca dao còn lưu lại cả trận bão lớn năm Thìn, ngày mười một tháng chín năm một chín linh bốn nữa đấy. Đêm đó gió mạnh đến mức quật bay bốn vài cầu rơi xuống sông Hương luôn!",
+      "text": "Mà các bạn biết không, ca dao còn lưu lại cả trận bão lớn năm Thìn, ngày mười một tháng chín năm một chín linh bốn nữa đấy. Đêm đó gió mạnh đến mức quật bay bốn vài cầu rơi xuống sông Hương luôn!",
+      "captions": [
+        "Mà các bạn biết không,",
+        "ca dao còn lưu lại cả trận bão lớn",
+        "năm Thìn, ngày 11/9/1904 nữa đấy.",
+        "Đêm đó gió mạnh đến mức quật bay",
+        "bốn vài cầu rơi xuống sông Hương luôn!"
+      ],
+      "phrases": [
+        {"say": "Mà các bạn biết không, ca dao còn lưu lại cả trận bão lớn năm Thìn, ngày mười một tháng chín năm một chín linh bốn nữa đấy.", "rate": -4, "pitch": -8, "volume": 0, "pause": 0.3, "comma": 0.22, "temperature": 0.72, "top_k": 22, "top_p": 0.92, "repetition_penalty": 1.18, "pause_scale": 1.05, "speed": 1.0, "take": 1, "delivery": {"style": "tram", "energy": 2, "why": "Chuyển sang câu chuyện trận bão lịch sử"}},
+        {"say": "Đêm đó gió mạnh đến mức quật bay bốn vài cầu rơi xuống sông Hương luôn!", "rate": 0, "pitch": -2, "volume": 10, "pause": 0.0, "comma": 0.2, "temperature": 0.86, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.18, "pause_scale": 1.0, "speed": 1.01, "take": 0, "delivery": {"style": "nhan", "energy": 3, "why": "Cao trào của trận bão"}}
+      ],
+      "gap_after_sec": 0.38
     },
     {
       "id": "ep01-c4-duc-lai",
       "chapter": "c4",
-      "displayText": "Sửa tới 1906, mặt cầu lót ván được đúc bê tông cốt thép, mới tinh luôn. Dân Huế đặt liền câu hát:",
-      "spokenText": "Sửa tới một chín linh sáu, mặt cầu lót ván được đúc bê tông cốt thép, mới tinh luôn. Dân Huế đặt liền câu hát:",
-      "text": "Sửa tới một chín linh sáu, mặt cầu lót ván được đúc bê tông cốt thép, mới tinh luôn. Dân Huế đặt liền câu hát:",
-      "captions": ["Sửa tới 1906, mặt cầu lót ván", "được đúc bê tông cốt thép,", "mới tinh luôn.", "Dân Huế đặt liền câu hát:"],
-      "gap_after_sec": 0.10
+      "displayText": "Sau đó người ta sửa tới tận năm 1906, mặt cầu lót ván cũ được đúc bê tông cốt thép chắc chắn, nhìn mới tinh luôn nhé. Thế là dân Huế đặt ngay một câu hát rất tình:",
+      "spokenText": "Sau đó người ta sửa tới tận năm một chín linh sáu, mặt cầu lót ván cũ được đúc bê tông cốt thép chắc chắn, nhìn mới tinh luôn nhé. Thế là dân Huế đặt ngay một câu hát rất tình:",
+      "text": "Sau đó người ta sửa tới tận năm một chín linh sáu, mặt cầu lót ván cũ được đúc bê tông cốt thép chắc chắn, nhìn mới tinh luôn nhé. Thế là dân Huế đặt ngay một câu hát rất tình:",
+      "captions": [
+        "Sau đó người ta sửa tới tận năm 1906,",
+        "mặt cầu lót ván cũ được đúc bê tông",
+        "cốt thép chắc chắn, nhìn mới tinh luôn nhé.",
+        "Thế là dân Huế đặt ngay một câu hát",
+        "rất tình:"
+      ],
+      "phrases": [
+        {"say": "Sau đó người ta sửa tới tận năm một chín linh sáu, mặt cầu lót ván cũ được đúc bê tông cốt thép chắc chắn, nhìn mới tinh luôn nhé.", "rate": 0, "pitch": 4, "volume": 0, "pause": 0.3, "comma": 0.2, "temperature": 0.74, "top_k": 24, "top_p": 0.92, "repetition_penalty": 1.18, "pause_scale": 0.95, "speed": 1.02, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Cầu sửa lại sáng sủa hơn"}},
+        {"say": "Thế là dân Huế đặt ngay một câu hát rất tình:", "rate": 0, "pitch": 6, "volume": 2, "pause": 0.0, "comma": 0.2, "temperature": 0.78, "top_k": 26, "top_p": 0.93, "repetition_penalty": 1.18, "pause_scale": 0.95, "speed": 1.02, "take": 2, "delivery": {"style": "ke", "energy": 2, "why": "Giới thiệu câu ca dao xi-moong"}}
+      ],
+      "gap_after_sec": 0.32
     },
     {
       "id": "ep01-c4-ca-dao",
@@ -102,28 +195,58 @@
       "displayText": "“Chợ Đông Ba đem ra ngoài giại, Cầu Trường Tiền đúc lại xi-moong, Ơi người lỡ hội chồng con, Về đây gá nghĩa vuông tròn với ta.”",
       "spokenText": "Chợ Đông Ba đem ra ngoài giại, cầu Trường Tiền đúc lại xi moong, ơi người lỡ hội chồng con, về đây gá nghĩa vuông tròn với ta.",
       "text": "Chợ Đông Ba đem ra ngoài giại, cầu Trường Tiền đúc lại xi moong, ơi người lỡ hội chồng con, về đây gá nghĩa vuông tròn với ta.",
-      "captions": ["“Chợ Đông Ba đem ra ngoài giại,", "Cầu Trường Tiền đúc lại xi-moong,", "Ơi người lỡ hội chồng con,", "Về đây gá nghĩa vuông tròn với ta.”"],
-      "tempo": 1.08,
-      "max_pause_sec": 0.22,
-      "gap_after_sec": 0.10
+      "captions": [
+        "“Chợ Đông Ba đem ra ngoài giại,",
+        "Cầu Trường Tiền đúc lại xi-moong,",
+        "Ơi người lỡ hội chồng con,",
+        "Về đây gá nghĩa vuông tròn với ta.”"
+      ],
+      "phrases": [
+        {"say": "Chợ Đông Ba đem ra ngoài giại, cầu Trường Tiền đúc lại xi moong,", "rate": -9, "pitch": -4, "volume": 0, "pause": 0.3, "comma": 0.28, "temperature": 0.75, "top_k": 24, "top_p": 0.93, "repetition_penalty": 1.15, "pause_scale": 1.15, "speed": 0.94, "take": 4, "delivery": {"style": "tho", "energy": 2, "why": "Hai câu đầu bài ca dao"}},
+        {"say": "ơi người lỡ hội chồng con, về đây gá nghĩa vuông tròn với ta.", "rate": -10, "pitch": -8, "volume": 0, "pause": 0.0, "comma": 0.3, "temperature": 0.75, "top_k": 24, "top_p": 0.93, "repetition_penalty": 1.15, "pause_scale": 1.15, "speed": 0.94, "take": 2, "delivery": {"style": "tho", "energy": 2, "why": "Hai câu cuối bài ca dao"}}
+      ],
+      "gap_after_sec": 0.42
     },
     {
       "id": "ep01-c4-van",
       "chapter": "c4",
-      "displayText": "Xi măng đọc chệch thành xi-moong, cho vần với chữ con, chữ tròn đó!",
-      "spokenText": "Xi măng đọc chệch thành xi moong, cho vần với chữ con, chữ tròn đó!",
-      "text": "Xi măng đọc chệch thành xi moong, cho vần với chữ con, chữ tròn đó!",
-      "captions": ["Xi măng đọc chệch thành xi-moong,", "cho vần với chữ con, chữ tròn đó!"],
-      "gap_after_sec": 0.28
+      "displayText": "Nghe thú vị nhỉ các bạn! Thì ra chữ xi măng được đọc chệch thành xi-moong, nghe cho vần với chữ con, chữ tròn đó nha!",
+      "spokenText": "Nghe thú vị nhỉ các bạn! Thì ra chữ xi măng được đọc chệch thành xi moong, nghe cho vần với chữ con, chữ tròn đó nha!",
+      "text": "Nghe thú vị nhỉ các bạn! Thì ra chữ xi măng được đọc chệch thành xi moong, nghe cho vần với chữ con, chữ tròn đó nha!",
+      "captions": [
+        "Nghe thú vị nhỉ các bạn!",
+        "Thì ra chữ xi măng được đọc chệch",
+        "thành xi-moong, nghe cho vần với",
+        "chữ con, chữ tròn đó nha!"
+      ],
+      "phrases": [
+        {"say": "Nghe thú vị nhỉ các bạn!", "rate": 0, "pitch": 10, "volume": 2, "pause": 0.24, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.93, "repetition_penalty": 1.18, "pause_scale": 0.92, "speed": 1.04, "take": 0, "delivery": {"style": "vui", "energy": 2, "why": "Phản ứng dí dỏm, thân mật"}},
+        {"say": "Thì ra chữ xi măng được đọc chệch thành xi moong, nghe cho vần với chữ con, chữ tròn đó nha!", "rate": 0, "pitch": 8, "volume": 4, "pause": 0.0, "comma": 0.2, "temperature": 0.86, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.18, "pause_scale": 0.92, "speed": 1.03, "take": 2, "delivery": {"style": "vui", "energy": 3, "why": "Chốt lại cái duyên của cách gieo vần"}}
+      ],
+      "gap_after_sec": 0.42
     },
     {
       "id": "ep01-c5-tap-2",
       "chapter": "c5",
-      "displayText": "Chưa hết đâu: một cây cầu lại treo hai tên, Trường Tiền và Tràng Tiền. Tên mô gốc? Tập 2 bóc tiếp nghen!",
-      "spokenText": "Chưa hết đâu: một cây cầu lại treo hai tên, Trường Tiền và Tràng Tiền. Tên mô gốc? Tập hai bóc tiếp nghen!",
-      "text": "Chưa hết đâu: một cây cầu lại treo hai tên, Trường Tiền và Tràng Tiền. Tên mô gốc? Tập hai bóc tiếp nghen!",
-      "captions": ["Chưa hết đâu:", "một cây cầu lại treo hai tên,", "Trường Tiền và Tràng Tiền.", "Tên mô gốc? Tập 2 bóc tiếp nghen!"],
-      "gap_after_sec": 0
+      "displayText": "À mà chưa hết đâu nha các bạn! Cùng một cây cầu mà lại treo tới hai tấm biển tên khác nhau, Trường Tiền và Tràng Tiền. Vậy thì tên nào mới là gốc nhỉ? Hẹn các bạn sang tập 2 mình cùng bóc tiếp nhé!",
+      "spokenText": "À mà chưa hết đâu nha các bạn! Cùng một cây cầu mà lại treo tới hai tấm biển tên khác nhau, Trường Tiền và Tràng Tiền. Vậy thì tên nào mới là gốc nhỉ? Hẹn các bạn sang tập hai mình cùng bóc tiếp nhé!",
+      "text": "À mà chưa hết đâu nha các bạn! Cùng một cây cầu mà lại treo tới hai tấm biển tên khác nhau, Trường Tiền và Tràng Tiền. Vậy thì tên nào mới là gốc nhỉ? Hẹn các bạn sang tập hai mình cùng bóc tiếp nhé!",
+      "captions": [
+        "À mà chưa hết đâu nha các bạn!",
+        "Cùng một cây cầu mà lại treo tới",
+        "hai tấm biển tên khác nhau,",
+        "Trường Tiền và Tràng Tiền.",
+        "Vậy thì tên nào mới là gốc nhỉ?",
+        "Hẹn các bạn sang tập 2",
+        "mình cùng bóc tiếp nhé!"
+      ],
+      "phrases": [
+        {"say": "À mà chưa hết đâu nha các bạn!", "rate": 0, "pitch": 12, "volume": 4, "pause": 0.28, "comma": 0.2, "temperature": 0.84, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.18, "pause_scale": 0.92, "speed": 1.04, "take": 1, "delivery": {"style": "ket", "energy": 2, "why": "Giữ chân người xem ở đoạn kết"}},
+        {"say": "Cùng một cây cầu mà lại treo tới hai tấm biển tên khác nhau, Trường Tiền và Tràng Tiền.", "rate": 0, "pitch": 0, "volume": 0, "pause": 0.3, "comma": 0.22, "temperature": 0.76, "top_k": 25, "top_p": 0.93, "repetition_penalty": 1.18, "pause_scale": 0.95, "speed": 1.02, "take": 2, "delivery": {"style": "ke", "energy": 2, "why": "Hé lộ bí ẩn cho tập sau"}},
+        {"say": "Vậy thì tên nào mới là gốc nhỉ?", "rate": -2, "pitch": 14, "volume": 4, "pause": 0.32, "comma": 0.2, "temperature": 0.84, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.18, "pause_scale": 0.95, "speed": 1.02, "take": 1, "delivery": {"style": "hoi", "energy": 2, "why": "Câu hỏi bỏ lửng kéo tập 2"}},
+        {"say": "Hẹn các bạn sang tập hai mình cùng bóc tiếp nhé!", "rate": 0, "pitch": 10, "volume": 6, "pause": 0.0, "comma": 0.2, "temperature": 0.86, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.18, "pause_scale": 0.95, "speed": 1.03, "take": 2, "delivery": {"style": "ket", "energy": 3, "why": "Lời chào hẹn gặp lại thân thiện"}}
+      ],
+      "gap_after_sec": 0.0
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "nextEpisodeLabel": "TẬP 03",
+  "teaserQuestion": "Vì sao 2 lối đi bộ treo ngoài vòm thép?",
+  "cameraPreset": "outro_outer_walkways",
+  "mascotPose": "pointing",
+  "highlights": [
+    {
+      "id": "walkway-north",
+      "label": "LỐI ĐI BỘ NGOÀI · BÊN KIA",
+      "tone": "gold",
+      "targetId": "walkway_north",
+      "offsetPx": [75, -108]
+    },
+    {
+      "id": "walkway-south",
+      "label": "LỐI ĐI BỘ NGOÀI · BÊN NÀY",
+      "tone": "gold",
+      "targetId": "walkway_south",
+      "offsetPx": [-35, 114]
+    }
+  ]
+}
