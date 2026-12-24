@@ -106,7 +106,7 @@ export const makeStudioComposition = (project: StudioProject): React.FC<StudioCo
           </Sequence>
         ) : null}
         {watermark ? <WatermarkLayer watermark={watermark} fontFamily={project.caption?.fontFamily ?? project.theme.typography.bodyFont} /> : null}
-        {project.endFade ? <EndFade {...project.endFade} /> : null}
+        {project.endFade && def?.endFade !== false ? <EndFade {...project.endFade} /> : null}
         {voiceoverSrc ? (
           getRemotionEnvironment().isStudio ? <Html5Audio src={staticFile(voiceoverSrc)} /> : <Audio src={staticFile(voiceoverSrc)} />
         ) : null}

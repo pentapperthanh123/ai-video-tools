@@ -4,7 +4,7 @@
  "voice": "hai-dang",
  "tempo": 1.0,
  "fps": 30,
- "durationSec": 68.095,
+ "durationSec": 67.595,
  "syllables": 308,
  "chapters": [
   {
@@ -35,7 +35,7 @@
    "id": "c5",
    "title": "Dấu hỏi còn mở",
    "start": 59.36,
-   "end": 68.095
+   "end": 67.595
   }
  ],
  "scenes": [
@@ -127,7 +127,7 @@
    "speech_end": 66.845,
    "tempo": 1.0,
    "start": 59.36,
-   "end": 68.095
+   "end": 67.595
   }
  ],
  "words": [

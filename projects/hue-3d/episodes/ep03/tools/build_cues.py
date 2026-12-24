@@ -38,7 +38,8 @@ ui("c4_ngam", B["c4_ngam"], "ui/label_pop_soft_02", -13, 440)
 hero("c4_cut", B["c4_cat"], "own/rivet_cut", -6.5, how="start", group="c4_cut", bgm_drop_before_ms=160, bgm_drop_db=-22)
 
 # Chương 5: phục hồi 2017 & chốt nếp đi ngoài xe trong
-hero("c5_in", C5, "own/girder_lock", -8, how="start", group="c5_in")
+ui("c5_in", C5, "ui/cam_glide_02", -13, how="peak")
+hero("c5_hoi", B["c5_hoi"], "own/girder_lock", -8, how="start", group="c5_hoi")
 C.count("c5_hex", T["T_HEX"], -10.5, (360, 540, 720), 2.0, "own/span_set")
 
 # Quang cảnh

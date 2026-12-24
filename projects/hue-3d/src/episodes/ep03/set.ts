@@ -65,7 +65,7 @@ export const EP03_BRIDGE: SetDef = {
         const q = p as Ep03BridgeParams;
         const walkOut = q.walkOut ?? 1;
         const walk = walkOut < 0.5 ? "inside" : "outside";
-        base.update?.(t, { ...p, walk, balconies: q.balconies ?? walkOut >= 0.5 }, cam, light);
+        base.update?.(t, { ...p, walk, kerb: true, balconies: q.balconies ?? walkOut >= 0.5 }, cam, light);
 
         const rh = clamp01(q.roadHl ?? 0);
         roadStrip.m.visible = rh > 0.02;

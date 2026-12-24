@@ -9,7 +9,7 @@
   "tempo": 1.0,
   "gap_sec": 0.12,
   "lead_in_sec": 0.05,
-  "tail_sec": 1.2,
+  "tail_sec": 0.7,
   "comma_sec": 0.20,
   "ref_audio": "",
   "chapters": [

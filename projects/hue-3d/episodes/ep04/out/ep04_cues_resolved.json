@@ -241,21 +241,21 @@
   },
   {
    "id": "c5_yrs_1",
-   "time_s": 59.534,
+   "time_s": 60.92,
    "asset": "episodes/ep04/sfx/span_set_1.wav",
    "x": 320,
    "gain_db": -11.5
   },
   {
    "id": "c5_yrs_2",
-   "time_s": 59.984,
+   "time_s": 61.455,
    "asset": "episodes/ep04/sfx/span_set_2.wav",
    "x": 540,
    "gain_db": -11.5
   },
   {
    "id": "c5_yrs_3",
-   "time_s": 60.434,
+   "time_s": 61.855,
    "asset": "episodes/ep04/sfx/span_set_3.wav",
    "x": 760,
    "gain_db": -9.5
@@ -266,11 +266,11 @@
    "id": "amb_river",
    "anchor": "abs",
    "start_s": 0.0,
-   "end_s": 68.095,
+   "end_s": 67.595,
    "asset": "assets/audio/library/ambience/song_huong_soft_loop.wav",
    "gain_db": -13.0,
    "fade_in_s": 0.4,
-   "fade_out_s": 1.25
+   "fade_out_s": 1.2
   },
   {
    "id": "amb_rain_1904",
@@ -296,11 +296,11 @@
    "id": "amb_wind_end",
    "anchor": "abs",
    "start_s": 59.36,
-   "end_s": 68.095,
+   "end_s": 67.595,
    "asset": "assets/audio/library/ambience/wind_golden_loop.wav",
    "gain_db": -15.5,
    "fade_in_s": 0.4,
-   "fade_out_s": 1.25
+   "fade_out_s": 1.2
   }
  ],
  "bus5_bgm": [
@@ -308,15 +308,15 @@
    "id": "bgm_score",
    "anchor": "abs",
    "start_s": 0.0,
-   "end_s": 68.095,
+   "end_s": 67.595,
    "asset": "episodes/ep04/sfx/score.wav",
    "gain_db": 0.0,
    "fade_in_s": 0.0,
    "fade_out_s": 0.0
   }
  ],
- "vo_duration_s": 68.095,
- "total_duration_s": 68.095,
+ "vo_duration_s": 67.595,
+ "total_duration_s": 67.595,
  "layout": {
   "intro_sec": 0.0,
   "outro_sec": 0.0

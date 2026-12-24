@@ -13,9 +13,9 @@
     "vo_to_bgm_ratio": {
       "active_vo_windows": 545,
       "avg_vo_rms_dbfs": -23.36,
-      "avg_ducked_bed_rms_dbfs": -41.89,
+      "avg_ducked_bed_rms_dbfs": -41.88,
       "avg_vo_to_bed_db": 18.53,
-      "min_vo_to_bed_db": 3.17
+      "min_vo_to_bed_db": 3.16
     },
     "clipped_samples": 0,
     "mono_compatibility": {
@@ -24,8 +24,8 @@
       "ok": true
     },
     "loud_sfx_stacks_over_2": [],
-    "duration_s": 68.09,
-    "expected_duration_s": 68.09,
+    "duration_s": 67.59,
+    "expected_duration_s": 67.59,
     "sfx_cue_count": 29
   },
   "checks": {

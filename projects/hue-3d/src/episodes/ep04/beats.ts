@@ -19,6 +19,10 @@ export const BEATS = {
   c4_tru3: 55.558, // Đánh dấu trụ minh họa
   c4_nhip4: 56.83, // Nhịp sập minh họa
   c5_ba: 59.584, // 3 thẻ 1904 · 1946 · 1968
+  c5_phong: 60.92, // Dòng 1904
+  c5_tranh: 61.455, // Dòng 1946 rồi 1968
+  c5_bac: 62.211, // Kết luận: 4 nhịp phía bắc
+  c5_chieu: 63.636, // Hai điều còn bỏ ngỏ
   c5_chua: 66.245, // Mộc CHƯA KHẲNG ĐỊNH
 } as const;
 
@@ -27,5 +31,5 @@ export const CHAPTERS = [
   { id: "c2", title: "Bão Giáp Thìn 1904", start: 13.54, end: 27.655 },
   { id: "c3", title: "Bom mìn 1946", start: 27.655, end: 41.34 },
   { id: "c4", title: "Mậu Thân 1968", start: 41.34, end: 59.36 },
-  { id: "c5", title: "Dấu hỏi còn mở", start: 59.36, end: 68.095 },
+  { id: "c5", title: "Dấu hỏi còn mở", start: 59.36, end: 67.595 },
 ] as const;

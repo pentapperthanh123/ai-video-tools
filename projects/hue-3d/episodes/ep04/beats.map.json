@@ -17,5 +17,9 @@
   { "key": "c4_tru3", "scene": "ep04-c4-tuoitre", "at": "trụ số ba", "what": "Đánh dấu trụ minh họa" },
   { "key": "c4_nhip4", "scene": "ep04-c4-tuoitre", "at": "nhịp số bốn", "what": "Nhịp sập minh họa" },
   { "key": "c5_ba", "scene": "ep04-c5-dauhoi", "at": "ba biến cố", "what": "3 thẻ 1904 · 1946 · 1968" },
+  { "key": "c5_phong", "scene": "ep04-c5-dauhoi", "at": "cuồng phong", "what": "Dòng 1904" },
+  { "key": "c5_tranh", "scene": "ep04-c5-dauhoi", "at": "chiến tranh", "what": "Dòng 1946 rồi 1968" },
+  { "key": "c5_bac", "scene": "ep04-c5-dauhoi", "at": "đều rơi trúng", "what": "Kết luận: 4 nhịp phía bắc" },
+  { "key": "c5_chieu", "scene": "ep04-c5-dauhoi", "at": "chiều đánh số", "what": "Hai điều còn bỏ ngỏ" },
   { "key": "c5_chua", "scene": "ep04-c5-dauhoi", "at": "chưa khẳng định", "what": "Mộc CHƯA KHẲNG ĐỊNH" }
 ]

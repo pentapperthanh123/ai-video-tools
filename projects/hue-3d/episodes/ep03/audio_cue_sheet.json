@@ -122,12 +122,12 @@
    "group": "c4_cut"
   },
   {
-   "id": "c5_in",
-   "time_s": 56.32,
+   "id": "c5_hoi",
+   "time_s": 59.395,
    "asset": "episodes/ep03/sfx/girder_lock.wav",
    "x": 540,
    "gain_db": -8,
-   "group": "c5_in"
+   "group": "c5_hoi"
   }
  ],
  "bus3_ui_sfx": [
@@ -140,7 +140,7 @@
   },
   {
    "id": "c1_xe",
-   "time_s": 7.784,
+   "time_s": 6.504,
    "asset": "assets/audio/library/ui/label_pop_soft.wav",
    "x": 540,
    "gain_db": -14
@@ -154,7 +154,7 @@
   },
   {
    "id": "c2_road",
-   "time_s": 19.169,
+   "time_s": 18.409,
    "asset": "episodes/ep03/sfx/light_on_1.wav",
    "x": 540,
    "gain_db": -12
@@ -236,6 +236,16 @@
    }
   },
   {
+   "id": "c5_in",
+   "time_s": 55.84,
+   "asset": "assets/audio/library/ui/cam_glide_02.wav",
+   "x": 540,
+   "gain_db": -14.5,
+   "extensions": {
+    "voiceGuardDb": -1.5
+   }
+  },
+  {
    "id": "c5_hex_1",
    "time_s": 60.225,
    "asset": "episodes/ep03/sfx/span_set_1.wav",
@@ -266,7 +276,7 @@
    "asset": "assets/audio/library/ambience/song_huong_soft_loop.wav",
    "gain_db": -13.0,
    "fade_in_s": 0.4,
-   "fade_out_s": 1.24
+   "fade_out_s": 1.2
   },
   {
    "id": "amb_wind_1",
@@ -286,7 +296,7 @@
    "asset": "assets/audio/library/ambience/wind_golden_loop.wav",
    "gain_db": -16.0,
    "fade_in_s": 0.4,
-   "fade_out_s": 1.24
+   "fade_out_s": 1.2
   }
  ],
  "bus5_bgm": [

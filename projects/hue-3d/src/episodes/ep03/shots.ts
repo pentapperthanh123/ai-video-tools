@@ -7,6 +7,8 @@ import { Ep03BridgeParams, SET_ID } from "./set";
 import { SPOKEN } from "./ui";
 
 const [C1, C2, C3, C4, C5] = CHAPTERS;
+/** top of the 1900 inside walkways (set truongTien, walk "inside", kerb) */
+const KERB = TT.DECK + 0.32 + TT.KERB;
 const P = (p: Ep03BridgeParams & SetParams): SetParams => p;
 
 export const SHOTS: readonly ShotSpec[] = [
@@ -38,7 +40,7 @@ export const SHOTS: readonly ShotSpec[] = [
   {
     id: "c1b", a: B.c1_xe - 0.1, b: C1.end, set: SET_ID, light: "golden", blur: 2, sunAz: 122, sunEl: 36,
     kicks: [{ at: B.c1_hoi, amp: 0.9, frames: 7 }],
-    params: () => P({ walkOut: 1, balconies: true, walkHl: 0.5, roadHl: 0.65 }),
+    params: (t) => P({ walkOut: 1, balconies: true, walkHl: 0.5, roadHl: 0.65 * ramp(t, B.c1_long, 0.35) }),
     cast: [
       {
         kind: "mascot",
@@ -59,11 +61,11 @@ export const SHOTS: readonly ShotSpec[] = [
   // 3. Ch2 1900 blueprint reveal (6 m total inside trusses): Mèo Mệ reading archival plan
   {
     id: "c2a", a: C2.start, b: B.c2_long - 0.15, set: SET_ID, light: "day", blur: 0, sunAz: 112, sunEl: 42,
-    params: () => P({ walkOut: 0, balconies: false, flag: "none", paint: "grey", roadHl: 0.4 }),
+    params: () => P({ walkOut: 0, balconies: false, flag: "none", paint: "grey" }),
     cast: [
       {
         kind: "mascot",
-        pos: [-108, TT.DECK + 0.32, 3.2],
+        pos: [-108, KERB, 3.45],
         yaw: -1.35,
         h: 2.8,
         pose: [{ t: C2.start, pose: "reading_archive" }],
@@ -81,12 +83,12 @@ export const SHOTS: readonly ShotSpec[] = [
   {
     id: "c2b", a: B.c2_long - 0.15, b: C2.end, set: SET_ID, light: "day", blur: 2, sunAz: 118, sunEl: 40,
     kicks: [{ at: B.c2_le, amp: 0.6, frames: 6 }],
-    params: (t) => P({ walkOut: 0, balconies: false, flag: "none", paint: "grey", roadHl: ramp(t, B.c2_long, 0.35) }),
+    params: (t) => P({ walkOut: 0, balconies: false, flag: "none", paint: "grey", roadHl: ramp(t, B.c2_long - 0.1, 0.35) }),
     cast: [
       {
         kind: "mascot",
-        pos: [-100, TT.DECK + 0.32, 3.55],
-        walkTo: [-94, TT.DECK + 0.32, 3.55],
+        pos: [-100, KERB, 3.55],
+        walkTo: [-94, KERB, 3.55],
         yaw: -1.15,
         h: 2.8,
         pose: [{ t: B.c2_long - 0.15, pose: "magnifying_glass" }],
@@ -107,7 +109,7 @@ export const SHOTS: readonly ShotSpec[] = [
     cast: [
       {
         kind: "mascot",
-        pos: [-94, TT.DECK + 0.32, 4.9],
+        pos: [-80, TT.DECK - 0.1, 5.4], // on the pier cap, in front of the truss
         yaw: -0.35,
         h: 3.3,
         pose: [{ t: C3.start, pose: "reading_archive" }],
@@ -139,7 +141,7 @@ export const SHOTS: readonly ShotSpec[] = [
     ],
     params: (t) => P({
       walkOut: t >= T_SLIDE[0] ? 1 : 0,
-      balconies: true,
+      balconies: false,
       flag: "none",
       paint: "silver",
       walkHl: clamp01((t - B.c3_doi) / 0.5),
@@ -166,7 +168,7 @@ export const SHOTS: readonly ShotSpec[] = [
         to: C3.end,
       },
     ],
-    params: () => P({ walkOut: 1, balconies: true, flag: "none", paint: "silver", walkHl: 0.85, roadHl: 0.75 }),
+    params: (t) => P({ walkOut: 1, balconies: false, flag: "none", paint: "silver", walkHl: 0.85, roadHl: 0.75 * ramp(t, B.c3_xe, 0.3) }),
     cam: [
       { t: B.c3_chot - 0.15, pos: [-146, 13.8, 10.5], look: [-48, 10.8, 1.5], fov: 45, roll: 0.01 },
       { t: C3.end, pos: [-156, 18.0, 22.0], look: [-40, 11.4, 1.0], fov: 46, roll: 0 },
@@ -189,9 +191,9 @@ export const SHOTS: readonly ShotSpec[] = [
     ],
     params: (t) => P({
       walkOut: 1,
-      balconies: true,
+      balconies: t >= B.c4_muoi,
       paint: "silver",
-      balHl: ramp(t, B.c4_muoi - 0.1, 1.1),
+      balHl: ramp(t, B.c4_muoi, 1.1),
     }),
     cam: [
       { t: C4.start, pos: [-122, 24, 56], look: [-24, TT.DECK + 2, 4.5], fov: 46, roll: -0.02 },
@@ -229,6 +231,7 @@ export const SHOTS: readonly ShotSpec[] = [
   // 10. Ch5 August 2017 restoration close-up on half-hexagonal balcony (1.25 m)
   {
     id: "c5a", a: C5.start, b: C5.end + 1, set: SET_ID, light: "golden", blur: 0, sunAz: 42, sunEl: 18,
+    kicks: [{ at: B.c5_hoi, amp: 0.7, frames: 7 }],
     cast: [
       {
         kind: "mascot",
@@ -243,7 +246,7 @@ export const SHOTS: readonly ShotSpec[] = [
     ],
     params: (t) => P({
       walkOut: 1,
-      balconies: true,
+      balconies: t >= B.c5_hoi,
       paint: "silver",
       balHl: ramp(t, B.c5_luc - 0.1, 0.7),
     }),

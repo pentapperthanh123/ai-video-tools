@@ -15,6 +15,8 @@ export type Ep04BridgeParams = {
   readonly pierRing?: number;
   /** collapse progress for selected north-bank spans (never south bank 1..2!) */
   readonly collapse?: { readonly spans: readonly number[]; readonly k: number };
+  /** "vn" = today's national flag on Kỳ Đài. Default none: the 1904, 1946 and 1968 scenes must not show it. */
+  readonly flag?: "vn" | "none";
   /** 0..1 rain streak visibility for the 1904 storm */
   readonly rain?: number;
 };
@@ -71,7 +73,7 @@ export const EP04_BRIDGE: SetDef = {
         const safeCollapse = q.collapse
           ? { spans: q.collapse.spans.filter((s) => s >= 3 && s <= 6), k: q.collapse.k }
           : undefined;
-        base.update?.(t, { ...p, collapse: safeCollapse, flag: "none" }, cam, light);
+        base.update?.(t, { ...p, collapse: safeCollapse, flag: q.flag ?? "none" }, cam, light);
 
         const nb = clamp01(q.northBand ?? 0);
         band.visible = nb > 0.02;

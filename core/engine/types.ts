@@ -37,6 +37,8 @@ export type EpisodeDef = {
   readonly durationInFrames?: number;
   readonly voiceoverSrc?: string; // public path of the master mix
   readonly srtPath?: string; // public path of the SRT
+  /** false = this episode stops on a live frame even when the project has an endFade. */
+  readonly endFade?: false;
   /** Extension seam (ignored by StudioComposition): capabilities this episode needs + namespaced data. */
   readonly requires?: readonly string[];
   readonly extensions?: Readonly<Record<string, unknown>>;

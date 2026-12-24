@@ -4,6 +4,7 @@ import { INK } from "../../tokens";
 import { body, box, drift, GOLD, Ink, News, PAPER, Pill, Pin, pop, Put, RED, Stamp, useT, W, win } from "../../sheet/kit";
 import { TT, ttMid, ttX } from "../../three/sets/truongTien";
 import { BEATS as B } from "./beats";
+import { T_YEARS } from "./counts";
 import { shotOf } from "./shots";
 import { CH } from "./ui";
 
@@ -106,16 +107,33 @@ export const Chapter4: React.FC = () => {
   );
 };
 
+/** What each source year adds. Wording follows Tuổi Trẻ 6/8/2021 (sources.facts.json); the number of spans lost in 1946 is
+ *  left out because the sources disagree. */
+const PROOF = [
+  { year: "1904", cause: "Bão Giáp Thìn", what: "Xô đổ 4 vài cầu" },
+  { year: "1946", cause: "Thời chiến", what: "Thủy lôi đặt phía bờ bắc" },
+  { year: "1968", cause: "Tết Mậu Thân", what: "Phá trụ số 3 · Sập nhịp số 4" },
+] as const;
+
 export const Chapter5: React.FC = () => {
-  const t = useT(), { start, end } = CH.c5;
-  if (t < start - 0.1 || t >= end + 0.5) return null;
+  const t = useT(), { start, end } = CH.c5, stay = end + 0.5; // stays up to the last frame: the video stops here, with no outro
+  if (t < start - 0.1 || t >= stay) return null;
   return (
     <>
-      <Put x={W / 2} y={385} o={win(t, start + 0.1, end + 0.5, 0.1, 0.14)} s={0.74 + 0.26 * pop(t, start + 0.1)} style={{ ...box(PAPER, INK, "18px 26px"), width: 840, textAlign: "center" }}>
-        <div style={{ ...body(40, RED) }}>1904 · 1946 · 1968</div>
-        <div style={{ ...body(32, INK), marginTop: 6 }}>Cùng rơi trúng 4 nhịp phía bờ bắc</div>
+      <Put x={W / 2 - 28} y={285} ay={0} o={win(t, start + 0.1, stay, 0.1, 0.14)} s={0.74 + 0.26 * pop(t, start + 0.1)} style={{ ...box(PAPER, INK, "16px 22px 14px"), width: 816 }}>
+        <div style={{ ...body(38, RED), textAlign: "center" }}>3 LẦN SẬP</div>
+        {PROOF.map((p, i) => (
+          <div key={p.year} style={{ display: "flex", alignItems: "center", gap: 18, height: 58, borderTop: `3px solid ${INK}22`, opacity: win(t, B.c5_ba + 0.15 * i, stay + 1, 0.16) }}>
+            <span style={{ ...body(38, RED), width: 92 }}>{p.year}</span>
+            <span style={{ ...body(28, "#5a636e"), width: 206 }}>{p.cause}</span>
+            <span style={{ ...body(30, INK), whiteSpace: "nowrap", opacity: win(t, T_YEARS[i], stay + 1, 0.16) }}>{p.what}</span>
+          </div>
+        ))}
+        <div style={{ ...body(34, INK), background: GOLD, border: `4px solid ${INK}`, borderRadius: 12, textAlign: "center", padding: "5px 0", marginTop: 6, opacity: win(t, B.c5_bac, stay + 1, 0.16) }}>Đều nằm ở 4 nhịp phía bắc (tả ngạn)</div>
+        <div style={{ ...body(22, "#5a636e"), textAlign: "center", marginTop: 6 }}>Theo báo Tuổi Trẻ, 6/8/2021</div>
       </Put>
-      <Stamp x={W / 2} y={590} at={B.c5_chua} until={end + 0.5} size={72} color={RED} r={-3}>CHƯA KHẲNG ĐỊNH</Stamp>
+      <Pill x={W / 2} y={722} at={B.c5_chieu} until={stay} size={34} bg={INK} fg={PAPER}>Chiều đánh số trụ? · Lý do thật sự?</Pill>
+      <Stamp x={W / 2} y={846} at={B.c5_chua} until={stay} size={66} color={RED} r={-3}>CHƯA KHẲNG ĐỊNH</Stamp>
     </>
   );
 };

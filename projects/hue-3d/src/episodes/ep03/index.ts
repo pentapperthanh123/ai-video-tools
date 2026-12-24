@@ -20,5 +20,6 @@ const OWN: Readonly<Record<string, React.FC>> = { "ep03-3d-body": Ep03Body, "ep0
 export const EP03_3D: EpisodeDef = {
   ...base,
   srtPath: "",
+  endFade: false,
   stills: base.stills.map((s) => ({ ...s, component: OWN[s.id] ?? s.component })),
 };

@@ -3,7 +3,7 @@ import type { Timing } from "@core/engine/types";
 
 export const TIMING: Timing = {
   fps: 30,
-  durationSec: 68.095,
+  durationSec: 67.595,
   scenes: [
     { id: "ep04-c1-hook", start: 0.0, end: 6.355 },
     { id: "ep04-c1-la", start: 6.355, end: 13.54 },
@@ -13,6 +13,6 @@ export const TIMING: Timing = {
     { id: "ep04-c3-bac", start: 34.585, end: 41.34 },
     { id: "ep04-c4-1968", start: 41.34, end: 52.045 },
     { id: "ep04-c4-tuoitre", start: 52.045, end: 59.36 },
-    { id: "ep04-c5-dauhoi", start: 59.36, end: 68.095 },
+    { id: "ep04-c5-dauhoi", start: 59.36, end: 67.595 },
   ],
 };

@@ -207,7 +207,7 @@ export const SHOTS: readonly ShotSpec[] = [
   {
     id: "c5a", a: C5.start, b: C5.end + 1, set: SET_ID, light: "golden", blur: 0, sunAz: 95, sunEl: 32,
     kicks: [{ at: B.c5_chua, amp: 0.8, frames: 6 }],
-    params: () => P({ northBand: 0.6, paint: "silver" }),
+    params: () => P({ northBand: 0.6, paint: "silver", flag: "vn" }),
     cast: [
       {
         kind: "mascot",

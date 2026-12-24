@@ -21,6 +21,7 @@ export const TT = {
   TZ: 3.4, // truss planes at z = ±TZ
   WALK0: 3.8, // outside walkways from |z| 3.8 to 5.8
   WALK1: 5.8,
+  KERB: 0.18, // lift of the 1900 inside walkways with params.kerb
   BANK: 5, // bank ground height
   BANK_X: 128, // river edges at x = ±BANK_X
 } as const;
@@ -50,6 +51,8 @@ export const spanColour = (span: number, t: number, out = new THREE.Color()) => 
 };
 export const PAINT: Record<string, string> = { silver: "#c7cfd6", lamxam: "#6f8194", grey: "#8d9196", rust: "#8e5b3e" };
 const PANELS = 10;
+/** half width of the core roadway slab and its girder; walkways and side girders start here */
+const SLAB_Z = TT.TZ + 0.25;
 
 type TrussPart = { group: THREE.Group; mat: THREE.MeshPhongMaterial; span: number; side: 1 | -1 };
 
@@ -213,7 +216,7 @@ export const TRUONG_TIEN: SetDef = {
     // ---- trusses: 6 spans x 2 sides, separate per-span groups so deck, girders, walkways & braces move on collapse ----
     const parts: TrussPart[] = [], inner: TrussPart[] = [];
     const spanG: THREE.Group[] = [], spanWalkOut: THREE.Group[] = [], spanWalkIn: THREE.Group[] = [];
-    const spanBraceOut: THREE.Group[] = [], spanBraceIn: THREE.Group[] = [];
+    const spanBraceOut: THREE.Group[] = [], spanBraceIn: THREE.Group[] = [], kerbs: THREE.Group[] = [];
     for (let i = 1; i <= TT.N; i++) {
       const sg = new THREE.Group(), xa = ttX(i - 1) + 0.15, xb = ttX(i) - 0.15;
       for (const side of [1, -1] as const) {
@@ -235,7 +238,7 @@ export const TRUONG_TIEN: SetDef = {
       // per-span outside walkways + brackets + railings (moves with span on collapse!)
       const wo = new THREE.Group(), wob = new Batch();
       for (const s of [-1, 1]) {
-        wob.add(box(xa, TT.DECK + 0.05, s > 0 ? TT.WALK0 - 0.2 : -TT.WALK1, xb, TT.DECK + 0.3, s > 0 ? TT.WALK1 : -(TT.WALK0 - 0.2)), walkM);
+        wob.add(box(xa, TT.DECK + 0.05, s > 0 ? SLAB_Z : -TT.WALK1, xb, TT.DECK + 0.3, s > 0 ? TT.WALK1 : -SLAB_Z), walkM);
         wob.add(box(xa, TT.DECK + 1.15, s * TT.WALK1 - 0.06, xb, TT.DECK + 1.28, s * TT.WALK1 + 0.06), railM);
         for (let x = xa + 1; x <= xb - 0.5; x += 2.5) wob.add(rod([x, TT.DECK + 0.25, s * TT.WALK1], [x, TT.DECK + 1.2, s * TT.WALK1], 0.05, 5), railM);
         for (let x = xa + 2; x < xb; x += 5) wob.add(beam([x, TT.DECK - 0.6, s * TT.TZ], [x, TT.DECK + 0.05, s * (TT.WALK1 - 0.2)], 0.18), metal("#8b939b", "girder"));
@@ -244,19 +247,22 @@ export const TRUONG_TIEN: SetDef = {
       sg.add(wo);
       spanWalkOut.push(wo);
       // per-span 1900 inside walkways (0.75 m strips inside ±4.3 trusses) + full girder base across ±4.5 m
-      const wi = new THREE.Group(), wib = new Batch();
-      wib.add(box(xa, TT.DECK - 0.9, -TT.TZ - 1.1, xb, TT.DECK - 0.2, TT.TZ + 1.1), metal("#8b939b", "girder"));
+      const wi = new THREE.Group(), wib = new Batch(), kerb = new THREE.Group(), kb = new Batch();
+      // side girders start where the core girder ends, and the strips reach 4 cm past the slab at both ends: two faces in
+      // one plane would flicker (z-fighting) at the bridge ends
       for (const s of [-1, 1]) {
-        wib.add(box(xa, TT.DECK + 0.05, s > 0 ? 2.85 : -4.45, xb, TT.DECK + 0.32, s > 0 ? 4.45 : -2.85), walkM);
+        wib.add(box(xa, TT.DECK - 0.9, s > 0 ? SLAB_Z : -TT.TZ - 1.1, xb, TT.DECK - 0.2, s > 0 ? TT.TZ + 1.1 : -SLAB_Z), metal("#8b939b", "girder"));
+        kb.add(box(xa - 0.04, TT.DECK - 0.13, s > 0 ? 2.85 : -4.45, xb + 0.04, TT.DECK + 0.32, s > 0 ? 4.45 : -2.85), walkM);
       }
-      wib.build(wi);
+      wib.build(wi); kb.build(kerb);
+      wi.add(kerb); kerbs.push(kerb);
       wi.visible = false;
       sg.add(wi);
       spanWalkIn.push(wi);
       // core roadway slab + girder for outside layout (one clean piece per span, no duplicate static slab Z-fighting!)
       const db = new Batch();
-      db.add(box(xa, TT.DECK - 0.2, -TT.TZ - 0.25, xb, TT.DECK + 0.3, TT.TZ + 0.25), deckM);
-      db.add(box(xa, TT.DECK - 0.9, -TT.TZ - 0.25, xb, TT.DECK - 0.18, TT.TZ + 0.25), metal("#8b939b", "girder"));
+      db.add(box(xa, TT.DECK - 0.2, -SLAB_Z, xb, TT.DECK + 0.3, SLAB_Z), deckM);
+      db.add(box(xa, TT.DECK - 0.9, -SLAB_Z, xb, TT.DECK - 0.18, SLAB_Z), metal("#8b939b", "girder"));
       db.build(sg);
       spanG.push(sg); G.add(sg);
     }
@@ -351,6 +357,8 @@ export const TRUONG_TIEN: SetDef = {
         const showOutWalk = !insideWalk && p.walk !== "none";
         spanWalkOut.forEach((wo) => { wo.visible = showOutWalk; });
         spanWalkIn.forEach((wi) => { wi.visible = insideWalk; });
+        // kerb: 18 cm higher for shots close to the deck, where the 2 cm step draws a dotted, shimmering ink line
+        kerbs.forEach((k) => { k.position.y = p.kerb === true ? TT.KERB : 0; });
         spanBraceOut.forEach((bo) => { bo.visible = !insideWalk; });
         spanBraceIn.forEach((bi) => { bi.visible = insideWalk; });
         const col = p.collapse as { spans: number[]; k: number } | undefined;

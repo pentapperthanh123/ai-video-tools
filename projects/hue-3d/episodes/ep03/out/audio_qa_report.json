@@ -11,11 +11,11 @@
     "dead_air_spans": [],
     "loud_sfx_collisions": [],
     "vo_to_bgm_ratio": {
-      "active_vo_windows": 552,
-      "avg_vo_rms_dbfs": -23.44,
-      "avg_ducked_bed_rms_dbfs": -41.13,
-      "avg_vo_to_bed_db": 17.69,
-      "min_vo_to_bed_db": 4.6
+      "active_vo_windows": 526,
+      "avg_vo_rms_dbfs": -23.43,
+      "avg_ducked_bed_rms_dbfs": -41.21,
+      "avg_vo_to_bed_db": 17.78,
+      "min_vo_to_bed_db": 6.18
     },
     "clipped_samples": 0,
     "mono_compatibility": {
@@ -24,9 +24,9 @@
       "ok": true
     },
     "loud_sfx_stacks_over_2": [],
-    "duration_s": 67.96,
-    "expected_duration_s": 67.96,
-    "sfx_cue_count": 30
+    "duration_s": 64.28,
+    "expected_duration_s": 64.28,
+    "sfx_cue_count": 31
   },
   "checks": {
     "lufs_in_target_range": true,

@@ -139,13 +139,5 @@ bao lơn mới được phục hồi lại
 dạng nửa lục giác, rộng 1,25 m,
 
 36
-00:01:02,306 --> 00:01:03,846
+00:01:02,306 --> 00:01:03,843
 theo đúng hoa văn thời Bảo Đại.
-
-37
-00:01:03,846 --> 00:01:05,614
-Còn nếp người đi ngoài, xe chạy trong
-
-38
-00:01:05,614 --> 00:01:07,020
-thì vẫn giữ tới hôm nay.

@@ -10,7 +10,7 @@
   "tempo": 1.0,
   "gap_sec": 0.12,
   "lead_in_sec": 0.05,
-  "tail_sec": 1.2,
+  "tail_sec": 0.7,
   "comma_sec": 0.20,
   "ref_audio": "",
   "chapters": [
@@ -200,21 +200,6 @@
           "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
           "delivery": { "style": "ke", "energy": 2, "why": "Chi tiết phục hồi 8/2017" }
         }
-      ],
-      "gap_after_sec": 0.25
-    },
-    {
-      "id": "ep03-c5-ket",
-      "chapter": "c5",
-      "displayText": "Còn nếp người đi ngoài, xe chạy trong thì vẫn giữ tới hôm nay.",
-      "spokenText": "Còn nếp người đi ngoài, xe chạy trong thì vẫn giữ tới hôm nay.",
-      "text": "Còn nếp người đi ngoài, xe chạy trong thì vẫn giữ tới hôm nay.",
-      "captions": [
-        "Còn nếp người đi ngoài, xe chạy trong",
-        "thì vẫn giữ tới hôm nay."
-      ],
-      "phrases": [
-        { "say": "Còn nếp người đi ngoài, xe chạy trong thì vẫn giữ tới hôm nay.", "pause": 0.0, "comma": 0.18, "temperature": 0.86, "top_k": 28, "top_p": 0.95, "repetition_penalty": 1.18, "pause_scale": 1.0, "speed": 0.99, "take": 5, "delivery": {"style": "chot", "energy": 2, "why": "Câu chốt của cả tập, nhắc lại nếp đi đã nói ở chương 3"} }
       ],
       "gap_after_sec": 0.0
     }
