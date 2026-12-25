@@ -21,9 +21,9 @@ const up = () => 1;
 const guard = (i: number) => (i === 5 ? 0 : 1);
 
 /** the scooter of shot c5b; the camera keeps its pace, so it gets one key per frame (no easing between them) */
-export const bikeX = (t: number) => -4 + 9 * (t - 51.9);
+export const bikeX = (t: number) => -1.5 + 9 * (t - 51.9);
 const RIDE = Array.from({ length: 117 }, (_, n) => {
-  const t = 51.9 + n / 30, x = bikeX(t), K = [[51.9, -6.2, 7.9, 5.3, 1, 6.8, 3], [54.3, -5.0, 7.0, 5.1, 0.4, 6.7, 3.2], [54.9, -5.6, 8.8, 9.6, 0.6, 5.4, 4], [55.6, -9, 1.6, 20, 3, 3.4, 5]] as const;
+  const t = 51.9 + n / 30, x = bikeX(t), K = [[51.9, -6.2, 7.9, 5.6, 1, 6.8, 3], [54.3, -5.0, 7.0, 5.4, 0.4, 6.7, 3.2], [54.9, -5.6, 8.8, 9.6, 0.6, 5.4, 4], [55.6, -9, 1.6, 20, 3, 3.4, 5]] as const;
   let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
   const a = K[i], b = K[i + 1], u = ramp(t, a[0], b[0] - a[0]), v = [1, 2, 3, 4, 5, 6].map((q) => lerp(a[q], b[q], u));
   return { t, pos: [x + v[0], v[1], v[2]] as V3, look: [x + v[3], v[4], v[5]] as V3, fov: 46 };
@@ -65,7 +65,7 @@ export const SHOTS: readonly ShotSpec[] = [
   { // from the pavement up into the sky: 571 m, two lanes
     id: "c2a", a: C2.start, b: 13.75, set: SET_ID, light: "day", sunAz: 116, sunEl: 44, blur: 0,
     params: () => P({}),
-    cast: [meo(C2.start, 13.75, [-262, TL.WALK, 5], { turn: 0.2 })],
+    cast: [meo(C2.start, 10.5, [-262, TL.WALK, 5], { turn: 0.2 })],
     cam: [{ t: C2.start, pos: [-276, 9.6, 8.4], look: [-236, 6.4, 1], fov: 46 }, { t: 10.0, pos: [-277, 10.6, 9], look: [-236, 6.4, 1], fov: 46 }, { t: 11.5, pos: [-372, 92, 66], look: [-96, 0, 0], fov: 46 }, { t: 13.75, pos: [-368, 98, 58], look: [-100, 0, 0], fov: 46 }],
   },
   { // down to the bays, then up again to count them
@@ -112,7 +112,7 @@ export const SHOTS: readonly ShotSpec[] = [
   { // salt stays out, fresh water stays in for fields and houses
     id: "c3c", a: 29.75, b: C3.end - 3.245, set: SET_ID, light: "day", sunAz: -125, sunEl: 44, blur: 0,
     params: () => P({ gate: up, tint: { on: 1, front: TL.HINGE, rag: 0 } }),
-    cast: [meo(29.75, C3.end - 3.245, [pierX(2), TL.PLAT, 11.8], { turn: -0.35 })],
+    cast: [meo(29.75, 30.8, [pierX(2), TL.PLAT, 11.8], { turn: -0.35 })],
     cam: [{ t: 29.75, pos: [-177.6, 8.2, 21], look: [-204, 3.6, 0], fov: 46 }, { t: 30.5, pos: [-177.2, 9, 21.6], look: [-206, 3.6, -2], fov: 46 }, { t: 32.4, pos: [-186, 56, 58], look: [-318, 0, -96], fov: 46 }, { t: 32.95, pos: [-188, 57, 56], look: [-319, 0, -98], fov: 46 }],
   },
   { // the rains: brown water, every flap goes down

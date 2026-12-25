@@ -38,6 +38,12 @@ Skill điều phối riêng cho kênh `hue-3d` (Remotion + `@remotion/three`, `1
 9. **Chữ đi theo lời:** nhãn, con số, dấu nhấn chỉ hiện đúng lúc đọc tới từ gọi tên nó, không sớm hơn. Mốc chỉ hình cần thì lấy bằng `say("cụm chữ được đọc")` (`sheet/plus.tsx`), mốc cả tiếng cũng cần thì đặt trong `beats.map.json` hoặc xuất `T_*` ở `counts.ts`.
 10. **Nắng và góc máy (soi ảnh thử nhiều lần mới rút ra):** Mèo Mệ đội nón nên để `|sunAz|` 130–150 và `sunEl` 20–28, nắng cao hơn thì mặt chìm trong bóng nón. `golden` nhuộm cam mọi thứ: cảnh cần thấy đúng màu (sách, xe, mặt tiền) thì dùng `day`. Tư thế `pointing` duỗi tay về bên phải khung, nên Mèo Mệ đứng trái, vật được chỉ ở bên phải. Nửa bề ngang khung ≈ khoảng cách × tan(fov/2) × 0,5625: tính trước để không ai bị cắt nửa người.
 11. **Đồ dùng chung từ ep05:** `sheet/plus.tsx` (`Big`, `Tag`, `Card`, `NameBoard`, `Bars`, `Bubble`, `Way`…), `three/props.ts` (cây, ghe, tàu, xe chạy, đèn lồng), `three/actors.ts` (`meoWith`, `nguoi`). `Stamp` dài quá khoảng 13 ký tự thì cỡ chữ không quá 92, nếu không sẽ xuống dòng.
+12. **Bài học dựng cận cảnh & nhãn phối cảnh (từ EP07):**
+    - **Không dùng model traffic tầm xa (`bikeGeo`, `carGeo`) cho shot cận cảnh:** phải dựng hero model riêng (khớp cổ–vai–khuỷu–gối nối liền, không để đầu/tay rời hay khối hộp thô). Sọc/viền trên mũ hoặc thân xe dùng `TorusGeometry` hoặc tách bán kính rõ để không z-fighting. Canh góc máy tránh cột đèn/cột biển báo cắt dọc đỉnh đầu nhân vật vào thẻ chữ.
+    - **Tách lớp tránh z-fighting trên mô hình mặt cắt:** các lớp `ExtrudeGeometry`/`box` chồng nhau (đất, cát, bê tông, mặt nước) **phải** lệch `x0`/`y`/`z` tối thiểu `0.01–0.02 m` thay vì cùng nằm tại `x = 0`.
+    - **Nhãn đếm theo phối cảnh 3D (như `BayNumbers`):** chiếu vị trí trực tiếp từ tọa độ 3D của từng khoang/mốc (không trộn tọa độ chiếu với độ lệch pixel cố định); cỡ nút và độ dày viền co giãn mượt theo bề rộng khoang chiếu trên màn hình, căn giữa bằng flex; pop-in ngắn với `s` bắt đầu từ `~0.7` để số mới bật ra không bị nhỏ bất thường cạnh số trước.
+    - **Thứ tự chiều sâu / che khuất (occlusion):** vật ở phía trước (gần camera hơn) **phải** hiển thị trước, không được để vật phía sau đè lên (kiểm tra `depthWrite`, `renderOrder`, thứ tự vẽ transparent/2D overlay và độ lệch `x`/`y`/`z` giữa các lớp).
+    - **Giữ Mèo Mệ & chữ trong khung:** rút ngắn `to` của Mèo Mệ trước khi camera lia/kéo xa (tránh `MASCOT_OFFSCREEN`), giữ `<Big>` gọn trong vùng an toàn `1004 px` ngang.
 
 ## 3. Lời đọc và âm thanh 5 lớp riêng cho 3D (không dùng foley giấy 2D)
 
@@ -56,7 +62,7 @@ Bất kỳ lúc nào sửa lời đọc `episodes/<ep>/vo.json` hoặc thời l�
 
 1. **VO + Timing + Beats:** `python projects/hue-3d/episodes/<ep>/tools/build_vo.py` (kiểm trước bằng `--check`; cần `pnpm voice` đang chạy) để đồng bộ `out/vo_timing.json`, `assets/public/subtitles/<ep>.srt`, `src/episodes/<ep>/timing.ts`, `src/episodes/<ep>/beats.ts`.
 2. **Âm thanh:** `tools/synth_sfx.py` (khi đổi tiếng) → `tools/build_score.py` → `tools/build_cues.py` → `python scripts/studio.py mix --project hue-3d --ep <ep>` → `python scripts/studio.py qa-audio --project hue-3d --ep <ep>`. Bỏ bước này thì MP4 phát tiếng cũ, lệch thời lượng.
-3. **Soi khung trước render:** `node video/scripts/golden-frames.mjs` + `python projects/hue-3d/scripts/contact_sheet.py` kiểm tra vị trí camera, chữ, nhân vật; `python projects/hue-3d/scripts/qa_ui_chapters.py` kiểm thẻ chữ.
+3. **Soi khung trước render:** `node video/scripts/golden-frames.mjs` + `python projects/hue-3d/scripts/contact_sheet.py` kiểm tra vị trí camera, chữ, nhân vật; `python projects/hue-3d/scripts/qa_ui_chapters.py --ep <ep>` kiểm tràn chữ/safe-zone và `node --experimental-strip-types projects/hue-3d/scripts/qa_shots_proj.mjs --ep <ep>` kiểm `MASCOT_OFFSCREEN`. Khi sửa cảnh 3D hoặc nhãn động, render still ngay đúng giây có hiệu ứng/cận cảnh để soi z-fighting và phối cảnh.
 4. **Bìa:** `python projects/hue-3d/scripts/make_cover.py <ep>` (bìa cũng là khung hình đầu của video, nên làm trước khi render).
 5. **Render & QA khép kín:**
    - `python scripts/studio.py render --project hue-3d --ep <ep>` (tự ghép tiếng từ `out/<ep>_master.wav` bằng `core/audio/remux_master.py`, đỉnh không vượt trần sau khi nén AAC)

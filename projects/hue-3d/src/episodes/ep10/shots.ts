@@ -70,7 +70,7 @@ export const SHOTS: readonly ShotSpec[] = [
   { // 9. the storm of 1904
     id: "c4c", a: say1904(), b: B.c4_tt - 0.62, set: S, light: "storm", sunAz: 50, sunEl: 24,
     params: (t) => { const lean = 0.38 * ramp(t, T_LEAN[0], 0.95) + 0.02 * Math.sin(t * 9) * ramp(t, T_LEAN[0], 0.6) * (t < B.c4_sap ? 1 : 0); return P({ era: "1844", rain: 1, wheel: 7.5 * t, dinhFall: t < B.c4_sap - 0.04 ? lean : lerp(lean, 1, clamp01((t - B.c4_sap + 0.04) / (T_FALL[0] - B.c4_sap + 0.04))) }); },
-    cast: [meo(say1904(), B.c4_tt, [-7.4, GY, 14.6], "surprised", { turn: 0.4, h: 2.6 })],
+    cast: [meo(say1904(), B.c4_tt, [-6.0, GY, 14.6], "surprised", { turn: 0.4, h: 2.6 })],
     fx: [{ kind: "puff", at: T_FALL[0], pos: [-3.5, 9.8, 12.6], size: 5 }, { kind: "puff", at: T_FALL[0] + 0.06, pos: [4.5, 9.8, 11.8], size: 5.5 }, { kind: "puff", at: T_FALL[0] + 0.12, pos: [1, 10.4, 13.6], size: 4 }],
     kicks: [{ at: B.c4_1904, amp: 0.8, frames: 7 }, { at: T_FALL[0], amp: 1.6, frames: 10 }], flashAt: [B.c4_1904, T_FALL[0] - 0.3],
     cam: [{ t: say1904(), pos: [-12, 11.8, 28], look: [0.4, 16.2, 5], fov: 57, roll: 0.02 }, { t: T_FALL[0], pos: [-10.6, 11.6, 26.4], look: [0.4, 15.4, 6], fov: 56, roll: -0.02 }, { t: B.c4_tt - 0.62, pos: [-9.8, 11.6, 25], look: [0.6, 14.0, 6.5], fov: 55, roll: 0 }],

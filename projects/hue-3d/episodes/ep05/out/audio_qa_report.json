@@ -6,27 +6,27 @@
   "master_file": "episodes\\ep05\\out\\ep05_master.wav",
   "measurements": {
     "integrated_lufs": -16.0,
-    "lra_lu": 1.4,
-    "true_peak_dbtp": -1.5,
+    "lra_lu": 1.6,
+    "true_peak_dbtp": -1.7,
     "dead_air_spans": [],
     "loud_sfx_collisions": [],
     "vo_to_bgm_ratio": {
-      "active_vo_windows": 475,
-      "avg_vo_rms_dbfs": -23.44,
-      "avg_ducked_bed_rms_dbfs": -41.28,
-      "avg_vo_to_bed_db": 17.84,
-      "min_vo_to_bed_db": 2.4
+      "active_vo_windows": 477,
+      "avg_vo_rms_dbfs": -23.5,
+      "avg_ducked_bed_rms_dbfs": -41.01,
+      "avg_vo_to_bed_db": 17.51,
+      "min_vo_to_bed_db": 4.46
     },
     "clipped_samples": 0,
     "mono_compatibility": {
-      "correlation": 0.996,
-      "mono_loss_db": 0.01,
+      "correlation": 0.993,
+      "mono_loss_db": 0.02,
       "ok": true
     },
     "loud_sfx_stacks_over_2": [],
-    "duration_s": 57.87,
-    "expected_duration_s": 57.87,
-    "sfx_cue_count": 20
+    "duration_s": 58.76,
+    "expected_duration_s": 58.76,
+    "sfx_cue_count": 38
   },
   "checks": {
     "lufs_in_target_range": true,

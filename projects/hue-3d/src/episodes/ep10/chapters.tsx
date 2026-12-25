@@ -148,7 +148,7 @@ const Chapter5: React.FC = () => {
       <Tag shot={b} at={B.c5_suon} until={T_FRAME[1] - 0.1} world={(q) => { const p = framePos(clamp01((q - T_FRAME[0]) / (T_FRAME[1] - T_FRAME[0]))); return [p[0], p[1] + 8.6, p[2]]; }} size={52} far={90}>BỘ SƯỜN GỖ</Tag>
       <Tag shot={b} at={B.c5_diatang} until={b.b} world={[0, 19.6, TM.DIATANG[2]]} size={60} far={120} bg={RED} fg={PAPER}>NƠI THỜ ĐỊA TẠNG</Tag>
       {k > 0 && k < 1 ? null : <Pill x={W / 2} y={318} at={T_FRAME[1]} until={b.b} size={42} bg={INK}>Dựng lại ở phía trong</Pill>}
-      <Big at={B.c5_ditiep - 0.05} until={c.b} y={350} size={86} r={-2}>ĐI TIẾP QUA NGỌN THÁP</Big>
+      <Big at={B.c5_ditiep - 0.05} until={c.b} y={350} size={74} r={-2}>ĐI TIẾP QUA NGỌN THÁP</Big>
       <Way shot={c} at={B.c5_ditiep - 0.05} until={c.b} pts={[[-7.2, 9.1, 3.5], [-7.7, 9.1, -8], [-7.2, 9.1, -17], [-3.8, 9.1, -27], [0, 9.1, -36.5]]} />
       <Tag shot={d} at={B.c5_trongdo - 0.15} until={end} world={[1.3, 13.4, -107.4]} size={58} far={170} dx={-40} bg={GOLD}>NGÔI ĐÌNH NĂM XƯA</Tag>
       <Pill x={W / 2} y={318} at={d.a + 0.1} until={end} size={42} bg={GREEN}>Điện thờ Địa Tạng, ở phía trong</Pill>

@@ -37,8 +37,18 @@ const BayNumbers: React.FC = () => {
   const t = useT(), s = shotOf("c2b");
   if (t < T_BAY[0] || t >= s.b) return null;
   return <>{T_BAY.map((_, k) => 14 - k).map((i) => {
-    const p = pj(s, t, [bayX(i), 1, 9]), q = pj(s, t, [bayX(i) + 34.5, 1, 9]), size = Math.max(30, Math.min(64, Math.hypot(q.x - p.x, q.y - p.y) * 0.72));
-    return t < T_BAY[i] || !p.on ? null : <Put key={i} x={p.x + size * 1.15} y={p.y + size * 0.2} s={0.3 + 0.7 * pop(t, T_BAY[i], 11, 240)} style={{ ...display(size * 0.86, PAPER), background: BLUE, border: `5px solid ${INK}`, borderRadius: 999, minWidth: size * 1.35, height: size * 1.35, textAlign: "center", boxSizing: "border-box", paddingTop: size * 0.2 }}>{i + 1}</Put>;
+    const p = pj(s, t, [bayX(i), 1, 28]), q = pj(s, t, [bayX(i) + 34.5, 1, 28]);
+    const bayW = Math.hypot(q.x - p.x, q.y - p.y);
+    const size = Math.max(20, Math.min(54, bayW * 0.44));
+    const d = size * 1.28, bw = Math.max(2.5, size * 0.085);
+    return t < T_BAY[i] || !p.on ? null : (
+      <Put key={i} x={p.x} y={p.y} s={0.72 + 0.28 * pop(t, T_BAY[i], 14, 340)} style={{
+        ...display(size * 0.78, PAPER),
+        background: BLUE, border: `${bw.toFixed(1)}px solid ${INK}`, borderRadius: 999,
+        width: d, height: d, display: "flex", alignItems: "center", justifyContent: "center",
+        boxSizing: "border-box", lineHeight: 1,
+      }}>{i + 1}</Put>
+    );
   })}</>;
 };
 
@@ -54,7 +64,7 @@ export const Chapter2: React.FC = () => {
       <Big at={B.c2_571} until={a.b} y={330} size={168} r={-2}>571 m</Big>
       <Stamp x={W / 2} y={498} at={B.c2_lan} until={a.b} size={72} color={BLUE} r={-3}>2 LÀN XE</Stamp>
       {t >= B.c2_lan && t < a.b ? [L1, L2].map(({ p, q }, i) => <Arrow key={i} at={B.c2_lan + 0.1 + 0.12 * i} until={a.b} x0={p.x} y0={p.y} x1={q.x} y1={q.y} bend={0} color={i ? GOLD : PAPER} th={12} />) : null}
-      <Big at={14.99} until={b.b} y={330} size={122} r={-2}>15 KHOANG CỐNG</Big>
+      <Big at={14.99} until={b.b} y={330} size={108} r={-2}>15 KHOANG CỐNG</Big>
       <BayNumbers />
       <Big at={15.95} until={b2.b} y={330} size={96} r={-2}>1 KHOANG = 1 CỬA</Big>
       <Pill x={W / 2} y={300} at={17.47} until={f.b} size={46} bg={GOLD} fg={INK}>Đề xuất xây đập sau</Pill>
@@ -139,7 +149,7 @@ export const Chapter5: React.FC = () => {
       <Pill x={W / 2} y={300} at={B.c5_2027 - 0.3} until={a.b} size={52} bg={INK} fg={PAPER}>Dự kiến xong</Pill>
       <Big at={B.c5_2027} until={a.b} y={430} size={122} r={-2}>CUỐI NĂM 2027</Big>
       <Pill x={W / 2} y={300} at={53.59} until={54.5} size={54} bg={INK} fg={PAPER}>Qua đập Thảo Long</Pill>
-      <Big at={B.c5_banhxe} until={b.b} y={330} size={96} r={-2}>NGAY DƯỚI BÁNH XE</Big>
+      <Big at={B.c5_banhxe} until={b.b} y={330} size={88} r={-2}>NGAY DƯỚI BÁNH XE</Big>
       <Below />
       <Big at={b.b + 0.02} until={stay} y={330} size={118} r={-2}>15 CÁNH CỬA</Big>
       <Big at={B.c5_canh} until={stay} y={486} size={118} r={-2}>CANH NƯỚC</Big>

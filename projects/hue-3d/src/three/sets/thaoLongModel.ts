@@ -36,11 +36,11 @@ const fish = (c: string) => {
 
 export const cutaway = () => {
   const G = new THREE.Group(), b = new Batch(), conc = concM(), hand = metal("#e6ebef", "bhRailHand");
-  // river bed: two layers of soil and the concrete sill, cut clean on the near face
-  const layer = (ys: readonly (readonly [number, number])[], base: number, x1: number, m: THREE.Material) => { const sh = new THREE.Shape(); sh.moveTo(ys[0][0], base); ys.forEach(([z, y]) => sh.lineTo(z, y)); sh.lineTo(ys[ys.length - 1][0], base); sh.closePath(); b.add(perTile(new THREE.ExtrudeGeometry(sh, { depth: x1, bevelEnabled: false }), 4).rotateY(-Math.PI / 2).translate(x1, 0, 0), m); };
-  layer([[Z0, -3.75], [Z1, -4.1]], -5.4, XB, flat("#8a6a48")); layer([[Z0, -3.05], [H - 6, -3.05], [H - 6, -4], [H + 5.4, -4], [H + 5.4, -3.4], [Z1, -3.3]], -4.25, XB, flat("#c9a878"));
-  layer([[H - 6, TL.SILL], [H - 0.35, TL.SILL], [H - 0.35, TL.SILL - 0.62], [H + 4.7, TL.SILL - 0.62], [H + 4.7, TL.SILL - 0.35], [H + 5.6, TL.SILL - 0.35]], -4.3, XB + 0.02, conc);
-  for (const [z, y, r] of [[-0.4, -4.6, 0.22], [3, -4.75, 0.3], [9.4, -4.8, 0.26], [13.6, -4.65, 0.3], [6.2, -5.0, 0.2]] as const) b.add(new THREE.SphereGeometry(r, 9, 7).scale(0.5, 0.7, 1.2).translate(0, y, z), flat("#a98a63"));
+  // river bed: two layers of soil and the concrete sill, cut clean on the near face (staggered in x so coplanar faces never z-fight)
+  const layer = (ys: readonly (readonly [number, number])[], base: number, x0: number, x1: number, m: THREE.Material) => { const sh = new THREE.Shape(); sh.moveTo(ys[0][0], base); ys.forEach(([z, y]) => sh.lineTo(z, y)); sh.lineTo(ys[ys.length - 1][0], base); sh.closePath(); b.add(perTile(new THREE.ExtrudeGeometry(sh, { depth: x1 - x0, bevelEnabled: false }), 4).rotateY(-Math.PI / 2).translate(x1, 0, 0), m); };
+  layer([[Z0, -3.75], [Z1, -4.1]], -5.4, 0.02, XB, flat("#8a6a48")); layer([[Z0, -3.05], [H - 6, -3.05], [H - 6, -4], [H + 5.4, -4], [H + 5.4, -3.4], [Z1, -3.3]], -4.25, 0.01, XB, flat("#c9a878"));
+  layer([[H - 6, TL.SILL], [H - 0.35, TL.SILL], [H - 0.35, TL.SILL - 0.62], [H + 4.7, TL.SILL - 0.62], [H + 4.7, TL.SILL - 0.35], [H + 5.6, TL.SILL - 0.35]], -4.3, 0, XB + 0.02, conc);
+  for (const [z, y, r] of [[-0.4, -4.6, 0.22], [3, -4.75, 0.3], [9.4, -4.8, 0.26], [13.6, -4.65, 0.3], [6.2, -5.0, 0.2]] as const) b.add(new THREE.SphereGeometry(r, 9, 7).scale(0.5, 0.7, 1.2).translate(0.015, y, z), flat("#a98a63"));
   // pier wall at the far side
   b.add(box(XB, -5.4, Z0, XB + 1.4, TL.UNDER, 6.2, 3), conc).add(box(XB, -5.4, 6.2, XB + 1.4, TL.PLAT, 13.9, 3), conc).add(box(XB, -5.4, 13.9, XB + 1.4, -3.4, Z1), flat("#c9a878"));
   // half of the road

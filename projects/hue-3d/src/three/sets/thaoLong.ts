@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { RIVER_KEY } from "../engine/water";
 import { untone } from "../engine/shade";
 import { Batch, at, beam, box, boxC, figure, flat, glow, metal, quadUp, rng, rod } from "../kit";
-import { grove, sampan, traffic, tree } from "../props";
+import { grove, sampan, tree } from "../props";
 import { SetParams, V3 } from "../spec";
 import { house, shore, street } from "./bachHoKit";
 import { buildDam, deckY, GATE, looseFlap, rustM, TL } from "./thaoLongDam";
@@ -147,7 +147,77 @@ export const THAO_LONG: SetDef = {
     const boats = [sampan({ L: 7.6 }), sampan({ L: 7, roof: false }), sampan({ L: 7.4 })]; boats.forEach((s) => G.add(s));
     const far = [[-120, 120, 0.7, 0.4], [96, 150, -0.6, 2.2], [-210, 190, 0.5, 1.2], [150, -140, 0.8, -0.3], [-60, -210, 0.6, 3.0]].map(([x, z, v, yaw], i) => { const s = sampan({ L: 8 + (i % 3) * 0.5, roof: i % 2 === 0 }); G.add(s); return { s, x, z, v, yaw }; });
 
-    const hero = traffic({ x0: 0, x1: 10, y: 0, gap: 40, seed: 5, lanes: [{ z: 3.25, dir: 1, speed: 0, kind: "bike" }] }); hero.update(0, 1); const hx = hero.group.children[0].position.x; G.add(hero.group);
+    const heroBike = () => {
+      const g = new THREE.Group(), b = new Batch();
+      const cream = flat("#f2ece0"), coral = flat("#c84b36"), dark = flat("#262a33"), tyre = flat("#1e2128");
+      const alloy = metal("#cfd6dc", "heroRim"), jacket = flat("#f2bd3d"), pants = flat("#303d59"), skin = flat("#e8bc96");
+      const sph = (r: number, x: number, y: number, z: number, sx = 1, sy = 1, sz = 1, seg = 14) =>
+        new THREE.SphereGeometry(r, seg, Math.max(8, Math.round(seg * 0.75))).scale(sx, sy, sz).translate(x, y, z);
+      // wheels: real tyres + alloy rims + hubs
+      for (const x of [-0.62, 0.62]) {
+        b.add(new THREE.TorusGeometry(0.215, 0.068, 10, 20).translate(x, 0.28, 0), tyre);
+        b.add(new THREE.CylinderGeometry(0.155, 0.155, 0.085, 16).rotateX(Math.PI / 2).translate(x, 0.28, 0), alloy);
+        b.add(new THREE.CylinderGeometry(0.055, 0.055, 0.15, 12).rotateX(Math.PI / 2).translate(x, 0.28, 0), dark);
+      }
+      // floorboard, rear fairing & sculpted side panels
+      b.add(box(-0.18, 0.24, -0.17, 0.42, 0.34, 0.17), dark);
+      b.add(box(-0.64, 0.38, -0.14, -0.10, 0.68, 0.14), cream);
+      for (const s of [-1, 1]) {
+        b.add(sph(0.24, -0.40, 0.56, s * 0.11, 1.66, 0.80, 0.58, 16), cream);
+        b.add(sph(0.14, -0.42, 0.57, s * 0.22, 1.56, 0.32, 0.16, 12), coral);
+      }
+      // cushion seat + chrome grab rail
+      b.add(sph(0.25, -0.34, 0.76, 0, 1.56, 0.38, 0.86, 14), dark);
+      b.add(rod([-0.74, 0.78, -0.15], [-0.74, 0.78, 0.15], 0.024, 8), alloy);
+      for (const s of [-1, 1]) b.add(rod([-0.74, 0.78, s * 0.15], [-0.56, 0.74, s * 0.17], 0.024, 8), alloy);
+      // rear fender, plate, taillight & blinkers
+      b.add(box(-0.81, 0.47, -0.11, -0.66, 0.64, 0.11), dark);
+      b.add(box(-0.84, 0.41, -0.09, -0.81, 0.54, 0.09), flat("#f7f4ec"));
+      b.add(box(-0.81, 0.65, -0.10, -0.76, 0.73, 0.10), glow("#e33b2e", 1.1));
+      for (const s of [-1, 1]) b.add(boxC(-0.79, 0.66, s * 0.16, 0.05, 0.05, 0.06), glow("#f5a623", 0.9));
+      // exhaust pipe + heat shield on right side
+      b.add(rod([-0.14, 0.28, 0.19], [-0.70, 0.38, 0.22], 0.042, 8), dark);
+      b.add(rod([-0.26, 0.31, 0.23], [-0.60, 0.37, 0.25], 0.032, 8), alloy);
+      // front apron, fender, fork, headlight & handlebars
+      b.add(beam([0.48, 0.30, 0], [0.36, 0.98, 0], 0.24, 0.20), cream);
+      b.add(sph(0.24, 0.48, 0.66, 0, 0.54, 1.32, 1.02, 14), cream);
+      b.add(sph(0.11, 0.56, 0.68, 0, 0.32, 1.05, 0.85, 10), coral);
+      b.add(sph(0.30, 0.62, 0.46, 0, 0.92, 0.44, 0.50, 12), cream);
+      for (const s of [-1, 1]) b.add(rod([0.62, 0.28, s * 0.10], [0.44, 0.70, s * 0.10], 0.03, 8), alloy);
+      b.add(boxC(0.36, 1.02, 0, 0.16, 0.12, 0.26), cream);
+      b.add(sph(0.08, 0.46, 1.02, 0, 0.6, 0.85, 1.1, 10), glow("#fff2c0", 1.2));
+      b.add(rod([0.36, 1.03, -0.34], [0.36, 1.03, 0.34], 0.028, 8), dark);
+      for (const s of [-1, 1]) {
+        b.add(rod([0.36, 1.03, s * 0.25], [0.36, 1.03, s * 0.39], 0.038, 8), dark);
+        b.add(rod([0.36, 1.06, s * 0.21], [0.39, 1.24, s * 0.33], 0.015, 6), alloy);
+        b.add(sph(0.055, 0.39, 1.25, s * 0.36, 0.45, 0.82, 1.15, 10), dark);
+      }
+      // stylized rider: connected neck, jacket collar, joints & helmet
+      b.add(sph(0.18, -0.30, 0.87, 0, 1.08, 0.78, 1.18, 12), pants);
+      b.add(sph(0.22, -0.23, 1.12, 0, 0.92, 1.12, 1.08, 14), jacket);
+      b.add(rod([-0.26, 0.94, 0], [-0.18, 1.29, 0], 0.17, 12), jacket);
+      b.add(sph(0.115, -0.17, 1.32, 0, 1.0, 0.48, 1.05, 10), dark); // collar
+      b.add(rod([-0.17, 1.31, 0], [-0.14, 1.48, 0], 0.072, 10), skin); // neck
+      b.add(sph(0.155, -0.13, 1.56, 0, 1, 1, 0.96, 14), skin); // head
+      b.add(sph(0.188, -0.145, 1.60, 0, 1.04, 0.94, 1.0, 16), cream); // helmet shell
+      b.add(new THREE.TorusGeometry(0.182, 0.018, 8, 22).rotateX(Math.PI / 2).translate(-0.145, 1.565, 0), coral); // helmet rim
+      b.add(rod([-0.03, 1.56, -0.13], [-0.03, 1.56, 0.13], 0.030, 8), dark); // visor lip
+      for (const s of [-1, 1]) {
+        const sh: V3 = [-0.18, 1.27, s * 0.165], el: V3 = [0.06, 1.14, s * 0.265], ha: V3 = [0.34, 1.04, s * 0.31];
+        b.add(sph(0.068, ...sh, 1, 1, 1, 10), jacket).add(rod(sh, el, 0.062, 8), jacket);
+        b.add(sph(0.062, ...el, 1, 1, 1, 10), jacket).add(rod(el, ha, 0.052, 8), jacket);
+        b.add(sph(0.050, ...ha, 1, 1, 1, 8), skin);
+        const hi: V3 = [-0.28, 0.87, s * 0.16], kn: V3 = [0.10, 0.72, s * 0.23], ft: V3 = [0.15, 0.39, s * 0.20];
+        b.add(sph(0.086, ...hi, 1, 1, 1, 10), pants).add(rod(hi, kn, 0.078, 8), pants);
+        b.add(sph(0.072, ...kn, 1, 1, 1, 10), pants).add(rod(kn, ft, 0.064, 8), pants);
+        b.add(boxC(0.18, 0.37, s * 0.20, 0.20, 0.085, 0.10), dark);
+        b.add(boxC(0.18, 0.335, s * 0.20, 0.21, 0.025, 0.105), cream);
+      }
+      b.build(g);
+      g.position.set(0, 0, 3.25);
+      return g;
+    };
+    const hero = heroBike(); G.add(hero);
     const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), s3 = new THREE.Vector3(), v3 = new THREE.Vector3(), H = (n: number) => { const f = Math.sin(n * 12.9898) * 43758.5; return f - Math.floor(f); };
     return {
       group: G,
@@ -159,7 +229,7 @@ export const THAO_LONG: SetDef = {
         U.tOn.value = Math.max(p.tint?.on ?? 0, fl ? fl.k : 0); U.tFront.value = p.tint?.front ?? 1e5; U.tRag.value = p.tint?.rag ?? 1; U.tFlood.value = fl?.k ?? 0; U.tReach.value = fl?.reach ?? -1e5; U.tV.value = fl?.v ?? 9;
         dam.group.visible = build > 0;
         if (build > 0) dam.update(t, build, p.gate ?? (() => 0), p.drive === undefined ? t : p.drive, p.barge?.gone ?? -1, fl ? fl.k : 0);
-        hero.group.visible = p.bike !== undefined; if (p.bike !== undefined) hero.group.position.set(p.bike - hx, deckY(p.bike), 0);
+        hero.visible = p.bike !== undefined; if (p.bike !== undefined) hero.position.set(p.bike, deckY(p.bike), 3.25);
         dam.lock(p.lock?.river ?? 0, p.lock?.sea ?? 0);
         cut.group.visible = Boolean(p.cut); rack.group.visible = Boolean(p.rack); pl.visible = Boolean(p.cut || p.rack);
         if (p.cut) cut.update(t, p.cut);

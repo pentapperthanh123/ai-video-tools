@@ -195,8 +195,8 @@ export const THIEN_MU: SetDef = {
 
     // ---- đình Hương Nguyện, its outline, its frame on the move, and the hall that stands on that frame today
     const D = dinh(); place(D.group, TM.DINH);
-    const ghostM = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffdf7e").multiplyScalar(1.25), transparent: true, opacity: 0.4, depthWrite: false }), ghost = dinh(); place(ghost.group, TM.DINH);
-    ghost.group.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.material = ghostM; m.castShadow = m.receiveShadow = false; m.layers.set(NOINK); } });
+    const ghostM = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd96e"), transparent: true, opacity: 0.72, depthWrite: true }), ghost = dinh(); place(ghost.group, TM.DINH);
+    ghost.group.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.material = ghostM; m.castShadow = m.receiveShadow = false; } });
     const F = dinh(), frameG = grp(); F.group.scale.setScalar(0.98); frameG.add(F.group); F.pose(0, 0, true); F.base.visible = false;
     const daG = grp(), daShell = new THREE.Group(), [dx, , dz] = TM.DIATANG;
     mk((b) => b.add(boxC(dx, Y + 0.38, dz, 13.6, 0.78, 11.6, 3), S).add(boxC(dx, Y + 0.2, dz + 6.2, 6, 0.4, 0.9, 3), S), daG);
@@ -270,7 +270,7 @@ export const THIEN_MU: SetDef = {
         const tk = q.tower ?? 1; tw.group.visible = built && !q.cut; cut.visible = built && !!q.cut; if (tw.group.visible) tw.pose(tk, q.towerLit ?? 0); siteG.visible = built && tk < 0.999;
         // đình: standing until 1904, an outline today
         const fall = clamp01(q.dinhFall ?? 0); D.group.visible = era === "1844" && q.carry === undefined && q.dinh !== false; if (D.group.visible) D.pose(fall, q.wheel ?? 0.5 * t);
-        const gk = clamp01(q.ghost ?? 0); ghost.group.visible = era === "now" && gk > 0.01; if (ghost.group.visible) { ghostM.opacity = 0.42 * gk; ghost.pose(0, q.wheel ?? 0.5 * t); }
+        const gk = clamp01(q.ghost ?? 0); ghost.group.visible = era === "now" && gk > 0.01; if (ghost.group.visible) { ghostM.opacity = 0.72 * gk; ghost.pose(0, q.wheel ?? 0.5 * t); }
         // its frame: from the front, past the tower and over the gate, to the back
         const c = q.carry, da = q.diaTang ?? (era === "now" && c === undefined ? 1 : 0);
         frameG.visible = c !== undefined || da > 0.01;
