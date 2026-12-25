@@ -1,13 +1,19 @@
 {
-  "_doc": "EP09 v2: dữ kiện khóa theo data/facts_lock.json#ep09_lock.",
-  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep09_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "_doc": "EP09:: nguồn dữ kiện của lời đọc bản 25/12/2026. Tra ngày 25/12/2026; tựa bài ghi lại theo đường dẫn; trang nào chỉ xem được phần tóm tắt thì ghi ngay ở tựa.",
+  "sources": [
+    {"id": "wiki_thienmu", "author": null, "title": "Chùa Thiên Mụ", "publisher": "Wikipedia tiếng Việt", "date": null, "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5"},
+    {"id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep09_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null},
+    {"id": "tcct_thienmu", "author": null, "title": "Chùa Thiên Mụ, “Thần Kinh nhị thập cảnh” của cố đô Huế", "publisher": "Tạp chí Công Thương", "date": "2023-11-14", "url": "https://tapchicongthuong.vn/chua-thien-mu-than-kinh-nhi-thap-canh-cua-co-do-hue-113744.htm"},
+    {"id": "phapluat_thienmu", "author": null, "title": "Chiêm bái ngôi chùa được mệnh danh đẹp nhất xứ Đàng Trong", "publisher": "Báo Pháp luật Việt Nam", "date": "2020-05-26", "url": "https://baophapluat.vn/chiem-bai-ngoi-chua-duoc-menh-danh-dep-nhat-xu-dang-trong-post347803.html"}
+  ],
   "facts": [
-    { "chapter": "c2", "claim": "Ô châu cận lục (1555) đã chép chùa, tức chùa có trước năm 1558.", "sources": ["facts_lock"], "status": "verified" },
-    { "chapter": "c3", "claim": "Năm 1601 là dựng lại chùa (thường gắn với chúa Nguyễn Hoàng).", "sources": ["facts_lock"], "status": "verified" },
-    { "chapter": "c4", "claim": "Năm 1862 vua Tự Đức đổi tên thành Linh Mụ; cả 2 tên cùng tồn tại.", "sources": ["facts_lock"], "status": "verified" }
+    {"chapter": "c2", "claim": "Ô châu cận lục (1555) đã chép về chùa; Nguyễn Hoàng vào Thuận Hóa năm 1558.", "sources": ["wiki_thienmu", "facts_lock"], "status": "verified"},
+    {"chapter": "c3", "claim": "Năm 1601 chúa Nguyễn Hoàng cho dựng lại chùa trên đồi Hà Khê.", "sources": ["wiki_thienmu", "tcct_thienmu"], "status": "verified"},
+    {"chapter": "c3", "claim": "Truyền thuyết bà lão áo đỏ, quần lục. Lời đọc nói rõ “chuyện kể rằng”.", "sources": ["phapluat_thienmu", "tcct_thienmu"], "status": "truyền thuyết"},
+    {"chapter": "c4", "claim": "Năm 1862 vua Tự Đức đổi thành Linh Mụ, kiêng bảy năm (1862–1869).", "sources": ["phapluat_thienmu", "wiki_thienmu"], "status": "verified"}
   ],
   "visuals": [
-    { "id": "thien_mu_3d", "what": "Chùa Thiên Mụ trên đồi Hà Khê và phòng tư liệu Ô châu cận lục", "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts, archive.ts)", "license": "Original" },
-    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" }
+    {"id": "thien_mu_3d", "what": "Chùa Thiên Mụ trên đồi Hà Khê và phòng tư liệu Ô châu cận lục", "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts, archive.ts)", "license": "Original"},
+    {"id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original"}
   ]
 }

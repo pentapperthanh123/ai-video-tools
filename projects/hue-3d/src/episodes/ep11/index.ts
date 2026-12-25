@@ -9,7 +9,7 @@ import { TIMING } from "./timing";
 const base = makeEpisode3D({
   ep: "ep11",
   name: "EP11-Chuong-Bia-Xe-DBA599",
-  title: "Chuông 3.285 cân (≠ kg), bia đá 1715 & chiếc xe xanh DBA 599",
+  title: "Chuông Thiên Mụ không nặng 3.285 kg, và phía sau tháp còn một chiếc ô tô",
   timing: TIMING,
   body: { sets: SETS, shots: SHOTS, overlays: [] },
   cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },
@@ -19,5 +19,6 @@ const OWN: Readonly<Record<string, React.FC>> = { "ep11-3d-body": Ep11Body, "ep1
 export const EP11_3D: EpisodeDef = {
   ...base,
   srtPath: "",
+  endFade: false,
   stills: base.stills.map((s) => ({ ...s, component: OWN[s.id] ?? s.component })),
 };

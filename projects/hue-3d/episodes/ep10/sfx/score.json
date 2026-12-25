@@ -1,19 +1,19 @@
 {
  "_doc": "Nhạc nền của tập. SINH TỰ ĐỘNG bởi tools/build_score.py; id khớp assets/audio/sources_audio.json.",
  "episode": "ep10",
- "duration_s": 49.595,
- "lufs": -30.04,
+ "duration_s": 50.965,
+ "lufs": -30.031,
  "parts": [
   {
    "id": "bgm_la_citadelle",
    "path": "assets/audio/library/bgm/bgm_la_citadelle.wav",
    "from_s": 0.0,
-   "to_s": 49.595,
-   "src_from_s": 100.913,
-   "src_to_s": 150.508,
+   "to_s": 50.965,
+   "src_from_s": 99.044,
+   "src_to_s": 150.009,
    "speed": 1.0,
    "fade_in_s": 0.5,
-   "fade_out_s": 1.244,
+   "fade_out_s": 0.745,
    "lufs": -30.007
   }
  ]

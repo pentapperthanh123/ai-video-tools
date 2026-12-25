@@ -1,151 +1,381 @@
 {
   "_doc": [
-    "EP09 v2, 5 chương: mở rộng chiều sâu Chùa Thiên Mụ (Ô châu cận lục 1555 trước 1558 -> 1601 dựng lại -> 1862 Linh Mụ), khóa dữ kiện ep09_lock, chuẩn từ toàn dân, giọng Hải Đăng (vieneu)."
+    "EP09 v4 (25/12/2026): mở bằng phủ định năm 1601, thêm chuyện bà lão áo đỏ quần lục, lý do vua Tự Đức đổi tên và mốc 1869 dùng lại tên cũ."
   ],
   "ep": "ep09",
-  "version": 3,
+  "version": 4,
   "engine": "vieneu",
   "voice": "hai-dang",
   "tempo": 1.0,
   "gap_sec": 0.12,
   "lead_in_sec": 0.05,
-  "tail_sec": 1.2,
-  "comma_sec": 0.20,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
   "ref_audio": "",
   "chapters": [
-    { "id": "c1", "title": "Có từ trước 1601" },
-    { "id": "c2", "title": "Ô châu cận lục 1555" },
-    { "id": "c3", "title": "Mốc dựng lại 1601" },
-    { "id": "c4", "title": "1862 đổi tên Linh Mụ" },
-    { "id": "c5", "title": "Ba dấu mốc lịch sử" }
+    {
+      "id": "c1",
+      "title": "Có trước năm 1601"
+    },
+    {
+      "id": "c2",
+      "title": "Sách năm 1555"
+    },
+    {
+      "id": "c3",
+      "title": "Bà lão áo đỏ"
+    },
+    {
+      "id": "c4",
+      "title": "1862: Linh Mụ"
+    },
+    {
+      "id": "c5",
+      "title": "Hai tên, một chùa"
+    }
   ],
   "scenes": [
     {
       "id": "ep09-c1-hook",
       "chapter": "c1",
-      "displayText": "Nhắc tới chùa Thiên Mụ trên đồi Hà Khê, nhiều người mặc định nhớ ngay năm 1601. Nhưng tìm lại thư tịch cổ, ngôi chùa này thực chất đã có mặt từ trước đó khá lâu.",
-      "spokenText": "Nhắc tới chùa Thiên Mụ trên đồi Hà Khê, nhiều người mặc định nhớ ngay năm một nghìn sáu trăm linh một. Nhưng tìm lại thư tịch cổ, ngôi chùa này thực chất đã có mặt từ trước đó khá lâu.",
-      "text": "Nhắc tới chùa Thiên Mụ trên đồi Hà Khê, nhiều người mặc định nhớ ngay năm một nghìn sáu trăm linh một. Nhưng tìm lại thư tịch cổ, ngôi chùa này thực chất đã có mặt từ trước đó khá lâu.",
+      "displayText": "Năm 1601 không phải năm chùa Thiên Mụ ra đời. Một cuốn sách viết trước đó gần nửa thế kỷ đã nhắc tới ngôi chùa này rồi.",
+      "spokenText": "Năm một nghìn sáu trăm linh một không phải năm chùa Thiên Mụ ra đời. Một cuốn sách viết trước đó gần nửa thế kỷ đã nhắc tới ngôi chùa này rồi.",
+      "text": "Năm một nghìn sáu trăm linh một không phải năm chùa Thiên Mụ ra đời. Một cuốn sách viết trước đó gần nửa thế kỷ đã nhắc tới ngôi chùa này rồi.",
       "captions": [
-        "Nhắc tới chùa Thiên Mụ trên đồi Hà Khê,",
-        "nhiều người mặc định nhớ ngay năm 1601.",
-        "Nhưng tìm lại thư tịch cổ, ngôi chùa này",
-        "thực chất đã có mặt từ trước đó khá lâu."
+        "Năm 1601",
+        "không phải năm chùa Thiên Mụ ra đời.",
+        "Một cuốn sách viết trước đó gần nửa thế kỷ",
+        "đã nhắc tới ngôi chùa này rồi."
       ],
       "phrases": [
         {
-          "say": "Nhắc tới chùa Thiên Mụ trên đồi Hà Khê, nhiều người mặc định nhớ ngay năm một nghìn sáu trăm linh một.",
-          "pause": 0.22, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1,
-          "delivery": { "style": "mo_dau", "energy": 3, "why": "Nêu thói quen nhớ mốc 1601" }
+          "say": "Năm một nghìn sáu trăm linh một không phải năm chùa Thiên Mụ ra đời.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.87,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 5,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "Phủ định điều ai cũng nhớ"
+          }
         },
         {
-          "say": "Nhưng tìm lại thư tịch cổ, ngôi chùa này thực chất đã có mặt từ trước đó khá lâu.",
-          "pause": 0.0, "comma": 0.18, "temperature": 0.83, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
-          "delivery": { "style": "nhan", "energy": 3, "why": "Lật ngược bằng thư tịch" }
+          "say": "Một cuốn sách viết trước đó gần nửa thế kỷ đã nhắc tới ngôi chùa này rồi.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.87,
+          "top_k": 28,
+          "top_p": 0.95,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Bằng chứng"
+          }
         }
       ],
-      "gap_after_sec": 0.40
+      "gap_after_sec": 0.42
     },
     {
-      "id": "ep09-c2-ochau",
+      "id": "ep09-c2-sach",
       "chapter": "c2",
-      "displayText": "Bằng chứng rõ ràng nằm ngay trong cuốn Ô châu cận lục soạn năm 1555. Sách đã ghi nhận sự hiện diện của ngôi chùa này.",
-      "spokenText": "Bằng chứng rõ ràng nằm ngay trong cuốn Ô châu cận lục soạn năm một nghìn năm trăm năm mươi lăm. Sách đã ghi nhận sự hiện diện của ngôi chùa này.",
-      "text": "Bằng chứng rõ ràng nằm ngay trong cuốn Ô châu cận lục soạn năm một nghìn năm trăm năm mươi lăm. Sách đã ghi nhận sự hiện diện của ngôi chùa này.",
+      "displayText": "Cuốn sách ấy là Ô châu cận lục, soạn năm 1555, chép về vùng đất Thuận Hóa. Lúc đó, chúa Nguyễn Hoàng còn chưa vào đây. Ba năm sau, năm 1558, ông mới tới.",
+      "spokenText": "Cuốn sách ấy là Ô châu cận lục, soạn năm một nghìn năm trăm năm mươi lăm, chép về vùng đất Thuận Hóa. Lúc đó, chúa Nguyễn Hoàng còn chưa vào đây. Ba năm sau, năm một nghìn năm trăm năm mươi tám, ông mới tới.",
+      "text": "Cuốn sách ấy là Ô châu cận lục, soạn năm một nghìn năm trăm năm mươi lăm, chép về vùng đất Thuận Hóa. Lúc đó, chúa Nguyễn Hoàng còn chưa vào đây. Ba năm sau, năm một nghìn năm trăm năm mươi tám, ông mới tới.",
       "captions": [
-        "Bằng chứng rõ ràng nằm ngay trong cuốn",
-        "Ô châu cận lục soạn năm 1555.",
-        "Sách đã ghi nhận sự hiện diện",
-        "của ngôi chùa này."
+        "Cuốn sách ấy là Ô châu cận lục,",
+        "soạn năm 1555,",
+        "chép về vùng đất Thuận Hóa.",
+        "Lúc đó,",
+        "chúa Nguyễn Hoàng còn chưa vào đây.",
+        "Ba năm sau, năm 1558,",
+        "ông mới tới."
       ],
       "phrases": [
         {
-          "say": "Bằng chứng rõ ràng nằm ngay trong cuốn Ô châu cận lục soạn năm một nghìn năm trăm năm mươi lăm.",
-          "pause": 0.22, "comma": 0.18, "temperature": 0.81, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
-          "delivery": { "style": "ke", "energy": 2, "why": "Dẫn sách Ô châu cận lục 1555" }
+          "say": "Cuốn sách ấy là Ô châu cận lục, soạn năm một nghìn năm trăm năm mươi lăm, chép về vùng đất Thuận Hóa.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "giai_thich",
+            "energy": 2,
+            "why": "Tên sách và mốc"
+          }
         },
         {
-          "say": "Sách đã ghi nhận sự hiện diện của ngôi chùa này.",
-          "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1,
-          "delivery": { "style": "nhan", "energy": 2, "why": "Khẳng định theo tài liệu gốc" }
+          "say": "Lúc đó, chúa Nguyễn Hoàng còn chưa vào đây.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.84,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 2,
+            "why": "Nhấn trước sau"
+          }
+        },
+        {
+          "say": "Ba năm sau, năm một nghìn năm trăm năm mươi tám, ông mới tới.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Mốc so sánh"
+          }
         }
       ],
-      "gap_after_sec": 0.22
+      "gap_after_sec": 0.42
     },
     {
-      "id": "ep09-c2-truoc",
-      "chapter": "c2",
-      "displayText": "Điều đó đồng nghĩa chùa đã có trước cả cột mốc năm 1558, tức sớm hơn hàng chục năm so với mốc đầu thế kỷ XVII.",
-      "spokenText": "Điều đó đồng nghĩa chùa đã có trước cả cột mốc năm một nghìn năm trăm năm mươi tám, tức sớm hơn hàng chục năm so với mốc đầu thế kỷ mười bảy.",
-      "text": "Điều đó đồng nghĩa chùa đã có trước cả cột mốc năm một nghìn năm trăm năm mươi tám, tức sớm hơn hàng chục năm so với mốc đầu thế kỷ mười bảy.",
-      "captions": [
-        "Điều đó đồng nghĩa chùa đã có",
-        "trước cả cột mốc năm 1558,",
-        "tức sớm hơn hàng chục năm",
-        "so với mốc đầu thế kỷ XVII."
-      ],
-      "phrases": [
-        { "say": "Điều đó đồng nghĩa chùa đã có trước cả cột mốc năm một nghìn năm trăm năm mươi tám, tức sớm hơn hàng chục năm so với mốc đầu thế kỷ mười bảy.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "giai_thich", "energy": 2, "why": "Chốt trước năm 1558"} }
-      ],
-      "gap_after_sec": 0.4
-    },
-    {
-      "id": "ep09-c3-1601",
+      "id": "ep09-c3-m1601",
       "chapter": "c3",
-      "displayText": "Vậy con số 1601 là gì? Theo ghi chép lịch sử, năm 1601 đánh dấu đợt dựng lại quy mô ngôi chùa trên đồi Hà Khê và thường gắn với tên tuổi chúa Nguyễn Hoàng, chứ không phải năm khởi dựng đầu tiên.",
-      "spokenText": "Vậy con số một nghìn sáu trăm linh một là gì? Theo ghi chép lịch sử, năm một nghìn sáu trăm linh một đánh dấu đợt dựng lại quy mô ngôi chùa trên đồi Hà Khê và thường gắn với tên tuổi chúa Nguyễn Hoàng, chứ không phải năm khởi dựng đầu tiên.",
-      "text": "Vậy con số một nghìn sáu trăm linh một là gì? Theo ghi chép lịch sử, năm một nghìn sáu trăm linh một đánh dấu đợt dựng lại quy mô ngôi chùa trên đồi Hà Khê và thường gắn với tên tuổi chúa Nguyễn Hoàng, chứ không phải năm khởi dựng đầu tiên.",
+      "displayText": "Vậy năm 1601 có gì? Đó là năm chúa Nguyễn Hoàng cho dựng lại chùa trên đồi Hà Khê.",
+      "spokenText": "Vậy năm một nghìn sáu trăm linh một có gì? Đó là năm chúa Nguyễn Hoàng cho dựng lại chùa trên đồi Hà Khê.",
+      "text": "Vậy năm một nghìn sáu trăm linh một có gì? Đó là năm chúa Nguyễn Hoàng cho dựng lại chùa trên đồi Hà Khê.",
       "captions": [
-        "Vậy con số 1601 là gì?",
-        "Theo ghi chép lịch sử,",
-        "năm 1601 đánh dấu đợt dựng lại quy mô",
-        "ngôi chùa trên đồi Hà Khê",
-        "và thường gắn với tên tuổi",
-        "chúa Nguyễn Hoàng,",
-        "chứ không phải năm khởi dựng đầu tiên."
+        "Vậy năm 1601 có gì?",
+        "Đó là năm chúa Nguyễn Hoàng",
+        "cho dựng lại chùa trên đồi Hà Khê."
       ],
       "phrases": [
-        { "say": "Vậy con số một nghìn sáu trăm linh một là gì?", "pause": 0.22, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "hoi", "energy": 3, "why": "Giải nghi con số 1601"} },
-        { "say": "Theo ghi chép lịch sử, năm một nghìn sáu trăm linh một đánh dấu đợt dựng lại quy mô ngôi chùa trên đồi Hà Khê và thường gắn với tên tuổi chúa Nguyễn Hoàng, chứ không phải năm khởi dựng đầu tiên.", "pause": 0.0, "comma": 0.18, "temperature": 0.81, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Dựng lại chùa năm 1601"} }
+        {
+          "say": "Vậy năm một nghìn sáu trăm linh một có gì?",
+          "pause": 0.3,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 30,
+          "top_p": 0.95,
+          "repetition_penalty": 1.18,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "Hỏi để chuyển ý"
+          }
+        },
+        {
+          "say": "Đó là năm chúa Nguyễn Hoàng cho dựng lại chùa trên đồi Hà Khê.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.85,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 3,
+            "why": "Trả lời"
+          }
+        }
       ],
-      "gap_after_sec": 0.4
+      "gap_after_sec": 0.26
     },
     {
-      "id": "ep09-c4-linhmu",
-      "chapter": "c4",
-      "displayText": "Đến năm 1862 dưới thời vua Tự Đức, nhà vua cho đổi tên chùa từ Thiên Mụ sang Linh Mụ. Tuy vậy, cả hai cách gọi Thiên Mụ và Linh Mụ vẫn cùng song hành trong đời sống Huế tới tận hôm nay.",
-      "spokenText": "Đến năm một nghìn tám trăm sáu mươi hai dưới thời vua Tự Đức, nhà vua cho đổi tên chùa từ Thiên Mụ sang Linh Mụ. Tuy vậy, cả hai cách gọi Thiên Mụ và Linh Mụ vẫn cùng song hành trong đời sống Huế tới tận hôm nay.",
-      "text": "Đến năm một nghìn tám trăm sáu mươi hai dưới thời vua Tự Đức, nhà vua cho đổi tên chùa từ Thiên Mụ sang Linh Mụ. Tuy vậy, cả hai cách gọi Thiên Mụ và Linh Mụ vẫn cùng song hành trong đời sống Huế tới tận hôm nay.",
+      "id": "ep09-c3-balao",
+      "chapter": "c3",
+      "displayText": "Chuyện kể rằng trên đồi từng có một bà lão mặc áo đỏ, quần lục hiện ra, nói rồi sẽ có vị chân chúa tới đây lập chùa, cho đất nước hùng mạnh. Chúa nghe vậy, cho dựng chùa, đặt tên Thiên Mụ, nghĩa là bà mụ nhà trời.",
+      "spokenText": "Chuyện kể rằng trên đồi từng có một bà lão mặc áo đỏ, quần lục hiện ra, nói rồi sẽ có vị chân chúa tới đây lập chùa, cho đất nước hùng mạnh. Chúa nghe vậy, cho dựng chùa, đặt tên Thiên Mụ, nghĩa là bà mụ nhà trời.",
+      "text": "Chuyện kể rằng trên đồi từng có một bà lão mặc áo đỏ, quần lục hiện ra, nói rồi sẽ có vị chân chúa tới đây lập chùa, cho đất nước hùng mạnh. Chúa nghe vậy, cho dựng chùa, đặt tên Thiên Mụ, nghĩa là bà mụ nhà trời.",
       "captions": [
-        "Đến năm 1862 dưới thời vua Tự Đức,",
-        "nhà vua cho đổi tên chùa",
-        "từ Thiên Mụ sang Linh Mụ.",
-        "Tuy vậy, cả hai cách gọi",
-        "Thiên Mụ và Linh Mụ vẫn cùng song hành",
-        "trong đời sống Huế tới tận hôm nay."
+        "Chuyện kể rằng trên đồi",
+        "từng có một bà lão mặc áo đỏ, quần lục",
+        "hiện ra, nói rồi sẽ có vị chân chúa",
+        "tới đây lập chùa, cho đất nước hùng mạnh.",
+        "Chúa nghe vậy, cho dựng chùa,",
+        "đặt tên Thiên Mụ,",
+        "nghĩa là bà mụ nhà trời."
       ],
       "phrases": [
-        { "say": "Đến năm một nghìn tám trăm sáu mươi hai dưới thời vua Tự Đức, nhà vua cho đổi tên chùa từ Thiên Mụ sang Linh Mụ.", "pause": 0.22, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "bao_tin", "energy": 2, "why": "Mốc 1862 vua Tự Đức"} },
-        { "say": "Tuy vậy, cả hai cách gọi Thiên Mụ và Linh Mụ vẫn cùng song hành trong đời sống Huế tới tận hôm nay.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "chot", "energy": 2, "why": "Song song 2 tên gọi"} }
+        {
+          "say": "Chuyện kể rằng trên đồi từng có một bà lão mặc áo đỏ, quần lục hiện ra, nói rồi sẽ có vị chân chúa tới đây lập chùa, cho đất nước hùng mạnh.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Kể truyền thuyết, chậm và gợi"
+          }
+        },
+        {
+          "say": "Chúa nghe vậy, cho dựng chùa, đặt tên Thiên Mụ, nghĩa là bà mụ nhà trời.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.83,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "chot",
+            "energy": 2,
+            "why": "Nghĩa của tên"
+          }
+        }
       ],
-      "gap_after_sec": 0.4
+      "gap_after_sec": 0.42
+    },
+    {
+      "id": "ep09-c4-doi",
+      "chapter": "c4",
+      "displayText": "Tới năm 1862, vua Tự Đức mong có con nối dõi. Sợ chữ Thiên phạm tới Trời, nhà vua cho đổi Thiên Mụ thành Linh Mụ, tức là bà mụ linh thiêng. Phải kiêng suốt bảy năm, tên cũ mới được dùng lại.",
+      "spokenText": "Tới năm một nghìn tám trăm sáu mươi hai, vua Tự Đức mong có con nối dõi. Sợ chữ Thiên phạm tới Trời, nhà vua cho đổi Thiên Mụ thành Linh Mụ, tức là bà mụ linh thiêng. Phải kiêng suốt bảy năm, tên cũ mới được dùng lại.",
+      "text": "Tới năm một nghìn tám trăm sáu mươi hai, vua Tự Đức mong có con nối dõi. Sợ chữ Thiên phạm tới Trời, nhà vua cho đổi Thiên Mụ thành Linh Mụ, tức là bà mụ linh thiêng. Phải kiêng suốt bảy năm, tên cũ mới được dùng lại.",
+      "captions": [
+        "Tới năm 1862,",
+        "vua Tự Đức mong có con nối dõi.",
+        "Sợ chữ Thiên phạm tới Trời,",
+        "nhà vua cho đổi Thiên Mụ thành Linh Mụ,",
+        "tức là bà mụ linh thiêng.",
+        "Phải kiêng suốt bảy năm,",
+        "tên cũ mới được dùng lại."
+      ],
+      "phrases": [
+        {
+          "say": "Tới năm một nghìn tám trăm sáu mươi hai, vua Tự Đức mong có con nối dõi.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Hoàn cảnh"
+          }
+        },
+        {
+          "say": "Sợ chữ Thiên phạm tới Trời, nhà vua cho đổi Thiên Mụ thành Linh Mụ, tức là bà mụ linh thiêng.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.85,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 3,
+            "why": "Lý do đổi tên"
+          }
+        },
+        {
+          "say": "Phải kiêng suốt bảy năm, tên cũ mới được dùng lại.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.95,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 2,
+            "why": "Bước ngoặt nhỏ"
+          }
+        }
+      ],
+      "gap_after_sec": 0.42
     },
     {
       "id": "ep09-c5-chot",
       "chapter": "c5",
-      "displayText": "Tách rõ ba dấu mốc lịch sử: sách 1555 đã chép chùa, năm 1601 dựng lại, và năm 1862 có thêm tên Linh Mụ.",
-      "spokenText": "Tách rõ ba dấu mốc lịch sử: sách một nghìn năm trăm năm mươi lăm đã chép chùa, năm một nghìn sáu trăm linh một dựng lại, và năm một nghìn tám trăm sáu mươi hai có thêm tên Linh Mụ.",
-      "text": "Tách rõ ba dấu mốc lịch sử: sách một nghìn năm trăm năm mươi lăm đã chép chùa, năm một nghìn sáu trăm linh một dựng lại, và năm một nghìn tám trăm sáu mươi hai có thêm tên Linh Mụ.",
+      "displayText": "Lúc đó, người dân đã quen miệng cả hai. Vậy nên bây giờ, bạn gọi Thiên Mụ hay Linh Mụ đều đúng cả.",
+      "spokenText": "Lúc đó, người dân đã quen miệng cả hai. Vậy nên bây giờ, bạn gọi Thiên Mụ hay Linh Mụ đều đúng cả.",
+      "text": "Lúc đó, người dân đã quen miệng cả hai. Vậy nên bây giờ, bạn gọi Thiên Mụ hay Linh Mụ đều đúng cả.",
       "captions": [
-        "Tách rõ ba dấu mốc lịch sử:",
-        "sách 1555 đã chép chùa,",
-        "năm 1601 dựng lại,",
-        "và năm 1862 có thêm tên Linh Mụ."
+        "Lúc đó,",
+        "người dân đã quen miệng cả hai.",
+        "Vậy nên bây giờ,",
+        "bạn gọi Thiên Mụ hay Linh Mụ đều đúng cả."
       ],
       "phrases": [
-        { "say": "Tách rõ ba dấu mốc lịch sử: sách một nghìn năm trăm năm mươi lăm đã chép chùa, năm một nghìn sáu trăm linh một dựng lại, và năm một nghìn tám trăm sáu mươi hai có thêm tên Linh Mụ.", "pause": 0.0, "comma": 0.18, "temperature": 0.83, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "chot", "energy": 3, "why": "Chốt rõ 3 mốc"} }
+        {
+          "say": "Lúc đó, người dân đã quen miệng cả hai.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Vì sao còn hai tên"
+          }
+        },
+        {
+          "say": "Vậy nên bây giờ, bạn gọi Thiên Mụ hay Linh Mụ đều đúng cả.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.84,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "chot",
+            "energy": 3,
+            "why": "Câu chốt áp dụng ngay"
+          }
+        }
       ],
-      "gap_after_sec": 0.22
+      "gap_after_sec": 0.26
     }
   ]
 }

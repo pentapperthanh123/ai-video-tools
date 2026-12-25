@@ -1,19 +1,19 @@
 {
  "_doc": "Nhạc nền của tập. SINH TỰ ĐỘNG bởi tools/build_score.py; id khớp assets/audio/sources_audio.json.",
  "episode": "ep07",
- "duration_s": 59.735,
- "lufs": -30.032,
+ "duration_s": 58.535,
+ "lufs": -30.04,
  "parts": [
   {
    "id": "bgm_barque_sur_le_lac",
    "path": "assets/audio/library/bgm/bgm_barque_sur_le_lac.wav",
    "from_s": 0.0,
-   "to_s": 59.735,
-   "src_from_s": 114.876,
-   "src_to_s": 174.611,
+   "to_s": 58.535,
+   "src_from_s": 115.559,
+   "src_to_s": 174.094,
    "speed": 1.0,
    "fade_in_s": 0.5,
-   "fade_out_s": 1.262,
+   "fade_out_s": 0.745,
    "lufs": -30.018
   }
  ]

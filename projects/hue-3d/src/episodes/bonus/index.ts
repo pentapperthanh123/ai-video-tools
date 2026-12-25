@@ -9,7 +9,7 @@ import { TIMING } from "./timing";
 const base = makeEpisode3D({
   ep: "bonus",
   name: "BONUS-Dau-Thau-Eiffel",
-  title: "Có chắc cầu Trường Tiền do hãng Eiffel xây từ đầu?",
+  title: "Cầu Trường Tiền do hãng Eiffel xây? Hồ sơ đấu thầu năm 1897",
   timing: TIMING,
   body: { sets: SETS, shots: SHOTS, overlays: [] },
   cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },
@@ -19,5 +19,6 @@ const OWN: Readonly<Record<string, React.FC>> = { "bonus-3d-body": BonusBody, "b
 export const BONUS_3D: EpisodeDef = {
   ...base,
   srtPath: "",
+  endFade: false,
   stills: base.stills.map((s) => ({ ...s, component: OWN[s.id] ?? s.component })),
 };

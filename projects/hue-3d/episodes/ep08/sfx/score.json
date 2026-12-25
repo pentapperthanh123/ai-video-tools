@@ -1,20 +1,20 @@
 {
  "_doc": "Nhạc nền của tập. SINH TỰ ĐỘNG bởi tools/build_score.py; id khớp assets/audio/sources_audio.json.",
  "episode": "ep08",
- "duration_s": 54.555,
+ "duration_s": 55.09,
  "lufs": -30.09,
  "parts": [
   {
    "id": "bgm_champ_de_tournesol",
    "path": "assets/audio/library/bgm/bgm_champ_de_tournesol.wav",
    "from_s": 0.0,
-   "to_s": 54.555,
-   "src_from_s": 52.314,
-   "src_to_s": 106.869,
+   "to_s": 55.09,
+   "src_from_s": 51.267,
+   "src_to_s": 106.357,
    "speed": 1.0,
    "fade_in_s": 0.5,
-   "fade_out_s": 1.247,
-   "lufs": -30.058
+   "fade_out_s": 0.735,
+   "lufs": -30.057
   }
  ]
 }

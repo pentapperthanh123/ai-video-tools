@@ -1,13 +1,21 @@
 {
-  "_doc": "EP06 v1: dữ kiện khóa theo data/facts_lock.json#ep06_lock.",
-  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep06_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "_doc": "EP06:: nguồn dữ kiện của lời đọc bản 25/12/2026. Tra ngày 25/12/2026; tựa bài ghi lại theo đường dẫn; trang nào chỉ xem được phần tóm tắt thì ghi ngay ở tựa.",
+  "sources": [
+    {"id": "khamphahue_cau", "author": null, "title": "Sông Hương và những cây cầu đặc trưng xứ Huế", "publisher": "Khám Phá Huế", "date": null, "url": "https://khamphahue.com.vn/Van-hoa/Chi-tiet/tid/Song-Huong-va-nhung-cay-cau-dac-trung-xu-Hue.html/pid/3923/cid/309"},
+    {"id": "mytour_davien", "author": null, "title": "Cầu Dã Viên", "publisher": "Mytour", "date": "2026-12-01", "url": "https://mytour.vn/vi/blog/bai-viet/cau-da-vien.html"},
+    {"id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep06_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null},
+    {"id": "tuoitre_cau_2024", "author": null, "title": "Ngắm những cây cầu nối nhịp đôi dòng Hương", "publisher": "Tuổi Trẻ", "date": "2024-11-12", "url": "https://tuoitre.vn/ngam-nhung-cay-cau-noi-nhip-dong-huong-20241112092907293.htm"},
+    {"id": "vnexpress_2025", "author": null, "title": "Những cây cầu nối đôi bờ sông Hương", "publisher": "VnExpress", "date": "2025-04-05", "url": "https://vnexpress.net/nhung-cay-cau-noi-doi-bo-song-huong-4867058.html"}
+  ],
   "facts": [
-    { "chapter": "c2", "claim": "Cầu sắt Bạch Hổ (1908): đoạn bắc 302,1 m, đoạn nam 102,7 m; tên gốc là Dã Viên.", "sources": ["facts_lock"], "status": "verified" },
-    { "chapter": "c3", "claim": "Cầu gỗ Bạch Hổ (Lợi Tế) trên sông Kẻ Vạn sập năm 1990, làm lại thành cầu Kim Long.", "sources": ["facts_lock"], "status": "verified" },
-    { "chapter": "c4", "claim": "Cầu đường bộ Dã Viên: thông xe 31/8/2012, chốt tên 12/2012 (>77% phiếu), dài 542,5 m, rộng 24,5 m, 5 nhịp, 6 vọng lâu.", "sources": ["facts_lock"], "status": "verified" }
+    {"chapter": "c2", "claim": "Cầu đường sắt 1908 ban đầu mang tên Dã Viên; đoạn bắc 302,1 m, đoạn nam 102,7 m.", "sources": ["khamphahue_cau", "mytour_davien", "facts_lock"], "status": "verified"},
+    {"chapter": "c3", "claim": "Cầu gỗ Bạch Hổ qua sông Kẻ Vạn có từ đời Gia Long, sau gọi là Lợi Tế; sập năm 1990 vì quá tải; làm lại bằng bê tông tên Kim Long.", "sources": ["mytour_davien", "khamphahue_cau"], "status": "verified"},
+    {"chapter": "c4", "claim": "Khởi công mang tên cầu đường bộ Bạch Hổ, khánh thành 31/8/2012.", "sources": ["tuoitre_cau_2024"], "status": "verified"},
+    {"chapter": "c4", "claim": "Tháng 12/2012 HĐND tỉnh thông qua tên Dã Viên, hơn 77% phiếu.", "sources": ["khamphahue_cau", "mytour_davien"], "status": "verified"},
+    {"chapter": "c5", "claim": "Cầu Dã Viên có sáu vọng lâu.", "sources": ["vnexpress_2025"], "status": "verified"}
   ],
   "visuals": [
-    { "id": "bach_ho_3d", "what": "Cồn Dã Viên, cầu sắt 2 đoạn, cầu đường bộ 6 vọng lâu, cầu Kẻ Vạn/Kim Long", "origin": "Dựng bằng mã three.js (src/three/sets/bachHo.ts)", "license": "Original" },
-    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" }
+    {"id": "bach_ho_3d", "what": "Cồn Dã Viên, cầu sắt 2 đoạn, cầu đường bộ 6 vọng lâu, cầu Kẻ Vạn/Kim Long", "origin": "Dựng bằng mã three.js (src/three/sets/bachHo.ts)", "license": "Original"},
+    {"id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original"}
   ]
 }

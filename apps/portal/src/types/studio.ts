@@ -43,6 +43,44 @@ export type MediaFile = {
   modifiedAt: string;
 };
 
+export type PublishPlatformKey = "yt" | "tt" | "fb";
+export type PublishStatus = "todo" | "scheduled" | "published";
+
+export type PublishPlatformState = {
+  status: PublishStatus;
+  scheduled_at: string;
+  url: string;
+  pinned_done: boolean;
+};
+
+export type PublishKitConfig = {
+  title: string;
+  description: string;
+  pinned_comment: string;
+  append_hashtags_on_copy: boolean;
+  platforms: Record<PublishPlatformKey, PublishPlatformState>;
+};
+
+export type ExportCoverResult = {
+  fallbackCanvas: boolean;
+  reason?: string;
+  fileName?: string;
+  savedRelPath?: string;
+  mediaRelPath?: string;
+  width?: number | null;
+  height?: number | null;
+  sizeBytes?: number;
+  timestampSec?: number;
+};
+
+export type PublishDraftResult = {
+  title: string;
+  description: string;
+  pinned_comment: string;
+  usedSources: string[];
+  channelTitle?: string;
+};
+
 export type EpisodeInfo = {
   id: string;
   short: string;
@@ -64,6 +102,7 @@ export type EpisodeInfo = {
   qaProfile: string;
   overrideNote: string | null;
   hashtags?: string[];
+  publishKit?: PublishKitConfig;
   videos: MediaFile[];
   readinessPct: number;
   projectSlug?: string;
@@ -289,6 +328,7 @@ export type EpisodeOverrideConfig = {
   audio_enabled: boolean;
   subtitle: SubtitlePresetConfig | null;
   watermark: WatermarkOverride | null;
+  publish_kit: PublishKitConfig;
 };
 
 /** Cùng hình dạng với core/contracts/watermark.ts. x, y là tâm, tính theo tỉ lệ khung hình. */
@@ -481,9 +521,11 @@ export type EpisodeFullDetail = {
     ttsVoice: string | null;
     subtitle: SubtitlePresetConfig | null;
     watermark: WatermarkOverride | null;
+    outroSec?: number;
   };
   episode: EpisodeInfo;
   audioRelPath: string | null;
+  outroStartSec?: number | null;
   override: EpisodeOverrideConfig;
   vo: EpisodeVoConfig;
   voExists: boolean;

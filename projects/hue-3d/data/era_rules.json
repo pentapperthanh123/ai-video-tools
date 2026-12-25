@@ -26,6 +26,26 @@
       "id": "phuoc_duyen_off_frame",
       "rule": "Tháp Phước Duyên không xuất hiện trong khung nhìn thẳng cầu Trường Tiền (được mã hóa trong qa_rules.json excluded_landmark_rules).",
       "source": "projects/hue-history/src/shared/components/SkyLayer.tsx (Law 5)"
+    },
+    {
+      "id": "huong_nguyen_dinh",
+      "rule": "Đình Hương Nguyện đứng trước tháp Phước Duyên chỉ trong khoảng 1844–1904 (sập trong bão 1904). Cảnh ngày nay không có đình trước tháp; bộ sườn cũ nằm ở điện thờ Địa Tạng phía trong từ 1907.",
+      "source": "facts_lock ep10"
+    },
+    {
+      "id": "phuoc_duyen_from_1844",
+      "rule": "Tháp Phước Duyên chỉ có từ năm 1844. Cảnh 1555, 1558, 1601, 1710 ở đồi Hà Khê không vẽ tháp.",
+      "source": "facts_lock ep10"
+    },
+    {
+      "id": "cua_thuan_name",
+      "rule": "Tên Cửa Thuận chỉ dùng từ ngày 4/11/2026; trước đó gọi là cầu vượt cửa biển Thuận An.",
+      "source": "facts_lock ep08"
+    },
+    {
+      "id": "phu_xuan_pontoon",
+      "rule": "Từ 1968 tới khi có cầu bê tông (xây năm 1970), chỗ cầu Phú Xuân là cầu phao. Cảnh 1968 không vẽ cầu Phú Xuân.",
+      "source": "facts_lock ep05"
     }
   ]
 }

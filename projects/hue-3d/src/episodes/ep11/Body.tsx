@@ -9,10 +9,11 @@ import { Episode3D, Stage3D } from "../../three/Stage3D";
 import { REF_W } from "../../tokens";
 import { CHAPTERS } from "./beats";
 import { Chapters } from "./chapters";
+import { STREET } from "./set";
 import { SHOTS } from "./shots";
 import { CH } from "./ui";
 
-export const SETS = { [THIEN_MU.id]: THIEN_MU };
+export const SETS = { [THIEN_MU.id]: THIEN_MU, [STREET.id]: STREET };
 const COVER = "covers/ep11.png";
 const STAGE: Episode3D = { sets: SETS, shots: SHOTS, overlays: [] };
 

@@ -5,7 +5,6 @@ import { sceneEnterScale } from "@core/transitions";
 import { TopBar } from "../../sheet/chrome";
 import { ClockProvider, Sheet } from "../../sheet/kit";
 import { BrushWipe, CoinWipe, PageWipe, RollerWipe } from "../../sheet/wipes";
-import { WORKSHOP } from "../../three/sets/workshop";
 import { Episode3D, Stage3D } from "../../three/Stage3D";
 import { REF_W } from "../../tokens";
 import { CHAPTERS } from "./beats";
@@ -14,11 +13,11 @@ import { Chapter2 } from "./chapter2";
 import { Chapter3 } from "./chapter3";
 import { Chapter4 } from "./chapter4";
 import { Chapter5 } from "./chapter5";
-import { EP02_BRIDGE, SET_ID } from "./set";
+import { EP02_BRIDGE, EP02_MINT, SET_ID } from "./set";
 import { SHOTS } from "./shots";
 import { CH } from "./ui";
 
-export const SETS = { [SET_ID]: EP02_BRIDGE, [WORKSHOP.id]: WORKSHOP };
+export const SETS = { [SET_ID]: EP02_BRIDGE, [EP02_MINT.id]: EP02_MINT };
 /** Frame 0 is the cover: players and TikTok take a video's first frame as its thumbnail. Rendered cover, copied by tools/make_cover.py. */
 const COVER = "covers/ep02.png";
 const STAGE: Episode3D = { sets: SETS, shots: SHOTS, overlays: [] };

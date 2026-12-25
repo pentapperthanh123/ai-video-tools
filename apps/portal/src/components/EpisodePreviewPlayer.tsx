@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Captions, FastForward, Pause, Play, Rewind, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { Camera, Captions, FastForward, Layers, Pause, Play, Rewind, RotateCcw, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
 import { api } from "../api/client";
-import { NO_BOX_SUBTITLE_EFFECTS } from "../constants/studio";
-import type { EpisodeSceneTiming, SubtitlePresetConfig } from "../types/studio";
+import { NO_BOX_SUBTITLE_EFFECTS, SAFEZONE_MODE_OPTIONS, SAFEZONE_MODE_STORAGE_KEY } from "../constants/studio";
+import type { SafeZoneMode } from "../constants/studio";
+import type { EpisodeSceneTiming, ProfileInfo, SubtitlePresetConfig } from "../types/studio";
 import { formatClock, parseSrtCues } from "../utils/srt";
 
 type SubtitleStyleResolved = Required<
@@ -14,11 +15,15 @@ type SubtitleStyleResolved = Required<
 
 type EpisodePreviewPlayerProps = {
   projectSlug: string;
+  epId?: string;
   epShort: string;
   epTitle: string;
   qaProfile: string;
+  profiles?: ProfileInfo[];
+  profileAliases?: Record<string, string>;
   aspectRatio: [number, number];
   durationSec: number;
+  outroStartSec?: number | null;
   videoRelPath: string | null;
   audioRelPath: string | null;
   thumbnailRelPath: string | null;
@@ -31,17 +36,97 @@ type EpisodePreviewPlayerProps = {
   onToggleShowSubtitles: () => void;
   onToggleAudioEnabled: () => void;
   onRequestRenderMp4?: () => void;
+  onToast?: (msg: string) => void;
 };
 
 const PLAYBACK_RATES = [0.5, 1, 1.5, 2] as const;
 
+type SafeBounds = {
+  topPct: number;
+  bottomPct: number;
+  leftPct: number;
+  rightPct: number;
+};
+
+const readStoredSafeZone = (): SafeZoneMode => {
+  try {
+    const raw = window.localStorage.getItem(SAFEZONE_MODE_STORAGE_KEY);
+    if (raw === "none" || raw === "tiktok" || raw === "shorts" || raw === "fb_reels_1x1") {
+      return raw;
+    }
+  } catch {
+    // ignore storage restrictions
+  }
+  return "none";
+};
+
+const parseTupleRatio = (val: unknown): [number, number, number, number] | null => {
+  if (Array.isArray(val) && val.length === 4 && val.every((n) => typeof n === "number" && Number.isFinite(n))) {
+    return [val[0], val[1], val[2], val[3]];
+  }
+  return null;
+};
+
+/**
+ * Resolve platform SafeZone percentages from `config/qa_profiles.json` first.
+ * When `qa_profiles.json` only stores minimal detector bounds or aliases `youtube_shorts -> reels_9x16`,
+ * apply the distinct platform UI reference bounds so TikTok UI and Shorts UI are clearly distinguishable.
+ */
+const resolvePlatformSafeBounds = (
+  mode: "tiktok" | "shorts",
+  profiles: ProfileInfo[] = [],
+  aliases: Record<string, string> = {},
+): SafeBounds => {
+  const findProfile = (idOrAlias: string): ProfileInfo | undefined => {
+    const direct = profiles.find((p) => p.id === idOrAlias);
+    if (direct) return direct;
+    const target = aliases[idOrAlias];
+    return target ? profiles.find((p) => p.id === target) : undefined;
+  };
+
+  if (mode === "tiktok") {
+    const prof = findProfile("tiktok_9x16");
+    const sz = prof?.safe_zones_ratio ?? {};
+    const top = parseTupleRatio(sz.top_chrome);
+    const bottom = parseTupleRatio(sz.bottom_caption_bar);
+    const right = parseTupleRatio(sz.right_action_rail);
+    const left = parseTupleRatio(sz.left_edge_guard);
+    return {
+      topPct: Math.round(Math.max(top ? top[3] : 0, 0.12) * 1000) / 10,
+      bottomPct: Math.round(Math.max(bottom ? 1 - bottom[1] : 0, 0.28) * 1000) / 10,
+      rightPct: Math.round(Math.max(right ? 1 - right[0] : 0, 0.19) * 1000) / 10,
+      leftPct: Math.round(Math.max(left ? left[2] : 0, 0.035) * 1000) / 10,
+    };
+  }
+
+  // Shorts UI / tight cross-post safe zone
+  const dedicatedShorts = profiles.find((p) => p.id === "youtube_shorts");
+  const prof = dedicatedShorts ?? findProfile("youtube_shorts") ?? findProfile("reels_9x16");
+  const sz = prof?.safe_zones_ratio ?? {};
+  const top = parseTupleRatio(sz.top_chrome);
+  const bottom = parseTupleRatio(sz.bottom_caption_bar);
+  const right = parseTupleRatio(sz.right_action_rail);
+  const left = parseTupleRatio(sz.left_edge_guard);
+
+  return {
+    topPct: Math.round(Math.max(top ? top[3] : 0, 0.15) * 1000) / 10,
+    bottomPct: Math.round(Math.max(bottom ? 1 - bottom[1] : 0, 0.35) * 1000) / 10,
+    leftPct: Math.round(Math.max(left ? left[2] : 0, 0.11) * 1000) / 10,
+    rightPct: Math.round(Math.max(right ? 1 - right[0] : 0, 0.18) * 1000) / 10,
+  };
+};
+
 export const EpisodePreviewPlayer: React.FC<EpisodePreviewPlayerProps> = ({
   projectSlug,
+  epId,
   epShort,
   epTitle,
   qaProfile,
+  profiles,
+  profileAliases,
   aspectRatio,
   durationSec,
+  outroStartSec,
   videoRelPath,
   audioRelPath,
   thumbnailRelPath,
@@ -54,6 +139,7 @@ export const EpisodePreviewPlayer: React.FC<EpisodePreviewPlayerProps> = ({
   onToggleShowSubtitles,
   onToggleAudioEnabled,
   onRequestRenderMp4,
+  onToast,
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -63,10 +149,30 @@ export const EpisodePreviewPlayer: React.FC<EpisodePreviewPlayerProps> = ({
   const [videoDuration, setVideoDuration] = useState(0);
   const [volume, setVolume] = useState(0.9);
   const [rateIdx, setRateIdx] = useState(1);
+  const [safeZoneMode, setSafeZoneMode] = useState<SafeZoneMode>(() => readStoredSafeZone());
+  const [exportingCover, setExportingCover] = useState(false);
 
   const hasMp4 = Boolean(videoRelPath);
   const totalSec = Math.max(1, videoDuration || durationSec || 55);
   const rate = PLAYBACK_RATES[rateIdx];
+  const resolvedOutroSec = useMemo(() => {
+    if (typeof outroStartSec === "number" && Number.isFinite(outroStartSec) && outroStartSec >= 0 && outroStartSec < totalSec) {
+      return outroStartSec;
+    }
+    return Math.max(0, Number((totalSec - 2).toFixed(2)));
+  }, [outroStartSec, totalSec]);
+
+  const handleSelectSafeZone = (next: SafeZoneMode) => {
+    setSafeZoneMode(next);
+    try {
+      window.localStorage.setItem(SAFEZONE_MODE_STORAGE_KEY, next);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const tiktokBounds = useMemo(() => resolvePlatformSafeBounds("tiktok", profiles, profileAliases), [profiles, profileAliases]);
+  const shortsBounds = useMemo(() => resolvePlatformSafeBounds("shorts", profiles, profileAliases), [profiles, profileAliases]);
 
   const cues = useMemo(() => parseSrtCues(srtContent), [srtContent]);
 
@@ -84,7 +190,7 @@ export const EpisodePreviewPlayer: React.FC<EpisodePreviewPlayerProps> = ({
     return frames;
   }, [previewImages]);
 
-  // Reset player on episode switch
+  // Reset player on episode switch (note: safeZoneMode intentionally stays persisted across episodes)
   useEffect(() => {
     setIsPlaying(false);
     setCurrentTime(0);
@@ -190,8 +296,75 @@ export const EpisodePreviewPlayer: React.FC<EpisodePreviewPlayerProps> = ({
     }
   };
 
+  const triggerDownloadUrl = (href: string, fileName: string) => {
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+
+  const captureFromVideoCanvas = (targetName: string): boolean => {
+    const video = videoRef.current;
+    if (!video || !video.videoWidth || !video.videoHeight) return false;
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return false;
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        onToast?.("Không thể chụp khung hình từ thẻ video.");
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      triggerDownloadUrl(url, targetName);
+      window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+      onToast?.(`Đã xuất ảnh bìa (${canvas.width}×${canvas.height}) tải xuống: ${targetName}`);
+    }, "image/png");
+    return true;
+  };
+
+  const handleExportCover = async () => {
+    const targetEp = epId || epShort;
+    const exactTime = hasMp4 && videoRef.current ? videoRef.current.currentTime : currentTime;
+    const defaultFileName = `${targetEp}_cover.png`;
+
+    if (!hasMp4) {
+      onToast?.("Tập này chưa có file MP4 để trích xuất ảnh bìa.");
+      return;
+    }
+
+    setExportingCover(true);
+    try {
+      const res = await api.exportEpisodeCover(projectSlug, targetEp, {
+        timestampSec: exactTime,
+        videoRelPath,
+      });
+      if (!res.fallbackCanvas && res.mediaRelPath) {
+        const dlUrl = `${api.mediaUrl(projectSlug, res.mediaRelPath, true)}&t=${Date.now()}`;
+        triggerDownloadUrl(dlUrl, res.fileName || defaultFileName);
+        const dimLabel = res.width && res.height ? `${res.width}×${res.height}` : "PNG gốc";
+        onToast?.(`Đã xuất Cover (${dimLabel} @ ${formatClock(exactTime)}) → ${res.savedRelPath}`);
+        return;
+      }
+      // Fallback to clean HTML <canvas> capture directly from <video> element (no overlay)
+      if (!captureFromVideoCanvas(defaultFileName)) {
+        onToast?.(res.reason || "Không thể trích xuất khung hình tại thời điểm này.");
+      }
+    } catch (err) {
+      if (!captureFromVideoCanvas(defaultFileName)) {
+        onToast?.(err instanceof Error ? err.message : String(err));
+      }
+    } finally {
+      setExportingCover(false);
+    }
+  };
+
   const [aw, ah] = aspectRatio;
-  const previewW = aw >= ah ? 310 : 210;
+  const previewW = aw >= ah ? 310 : 224;
   const previewH = Math.round((previewW * ah) / aw);
   const showContainerBox = subtitle.boxMode === "pill" ? true : subtitle.boxMode === "none" ? false : !NO_BOX_SUBTITLE_EFFECTS.has(subtitle.effect);
 
@@ -209,6 +382,25 @@ export const EpisodePreviewPlayer: React.FC<EpisodePreviewPlayerProps> = ({
         <span className={`badge ${hasMp4 ? "badge-success" : "badge-info"}`}>
           {hasMp4 ? "MP4 Output" : timedFrames.length > 0 ? `Frames (${timedFrames.length})` : "Cover"}
         </span>
+      </div>
+
+      {/* Multi-platform SafeZone Overlay Switcher */}
+      <div className="safezone-bar" role="group" aria-label="Chế độ lớp phủ SafeZone">
+        <span className="safezone-bar-icon" title="Soi vùng an toàn hiển thị đa nền tảng">
+          <Layers size={12} />
+        </span>
+        {SAFEZONE_MODE_OPTIONS.map((opt) => (
+          <button
+            key={opt.value}
+            type="button"
+            className={`safezone-btn ${safeZoneMode === opt.value ? "active" : ""}`}
+            aria-pressed={safeZoneMode === opt.value}
+            title={opt.title}
+            onClick={() => handleSelectSafeZone(opt.value)}
+          >
+            {opt.label}
+          </button>
+        ))}
       </div>
 
       {/* Viewport */}
@@ -243,11 +435,11 @@ export const EpisodePreviewPlayer: React.FC<EpisodePreviewPlayerProps> = ({
         {!hasMp4 && audioRelPath ? <audio ref={audioRef} src={api.mediaUrl(projectSlug, audioRelPath)} muted={!audioEnabled} /> : null}
 
         {activeScene ? (
-          <span className="preview-scene-chip mono">{activeScene.id}</span>
+          <span className="preview-scene-chip mono pointer-events-none">{activeScene.id}</span>
         ) : null}
 
         {!audioEnabled ? (
-          <span className="preview-mute-chip">
+          <span className="preview-mute-chip pointer-events-none">
             <VolumeX size={11} /> Tắt âm
           </span>
         ) : null}
@@ -255,6 +447,7 @@ export const EpisodePreviewPlayer: React.FC<EpisodePreviewPlayerProps> = ({
         {/* Live Subtitle Overlay */}
         {showSubtitles ? (
           <div
+            className="pointer-events-none"
             style={{
               position: "absolute",
               left: 10,
@@ -298,6 +491,109 @@ export const EpisodePreviewPlayer: React.FC<EpisodePreviewPlayerProps> = ({
             </div>
           </div>
         ) : null}
+
+        {/* SafeZone Overlay: TikTok UI */}
+        {safeZoneMode === "tiktok" ? (
+          <div className="safezone-layer pointer-events-none" data-safezone="tiktok" aria-hidden="true">
+            <div className="sz-mask sz-top" style={{ height: `${tiktokBounds.topPct}%` }}>
+              <span className="sz-tag">TikTok Top ({tiktokBounds.topPct}%)</span>
+            </div>
+            <div
+              className="sz-mask sz-right"
+              style={{
+                top: `${tiktokBounds.topPct}%`,
+                bottom: `${tiktokBounds.bottomPct}%`,
+                width: `${tiktokBounds.rightPct}%`,
+              }}
+            >
+              <svg viewBox="0 0 36 168" className="sz-rail-svg">
+                <circle cx="18" cy="18" r="12" />
+                <circle cx="18" cy="54" r="9" />
+                <circle cx="18" cy="86" r="9" />
+                <circle cx="18" cy="118" r="9" />
+                <circle cx="18" cy="150" r="10" />
+              </svg>
+            </div>
+            <div className="sz-mask sz-bottom" style={{ height: `${tiktokBounds.bottomPct}%` }}>
+              <div className="sz-caption-mock">
+                <div className="sz-caption-line">@huecuatui · Caption ({tiktokBounds.bottomPct}%)</div>
+                <div className="sz-caption-sub">♫ Âm thanh gốc — Huế Của Tui</div>
+              </div>
+            </div>
+            {/* Profile grid bottom-left view counter warning */}
+            <div className="sz-grid-views" title="Góc dưới trái hiện số lượt xem ▷ trên lưới trang cá nhân TikTok">
+              ▷ 12.4K (Lưới)
+            </div>
+            <div
+              className="sz-safe-guide"
+              style={{
+                top: `${tiktokBounds.topPct}%`,
+                bottom: `${tiktokBounds.bottomPct}%`,
+                left: `${tiktokBounds.leftPct}%`,
+                right: `${tiktokBounds.rightPct}%`,
+              }}
+            />
+          </div>
+        ) : null}
+
+        {/* SafeZone Overlay: YouTube Shorts UI */}
+        {safeZoneMode === "shorts" ? (
+          <div className="safezone-layer pointer-events-none" data-safezone="shorts" aria-hidden="true">
+            <div className="sz-mask sz-top" style={{ height: `${shortsBounds.topPct}%` }}>
+              <span className="sz-tag">Shorts Top ({shortsBounds.topPct}%)</span>
+            </div>
+            <div
+              className="sz-mask sz-left"
+              style={{
+                top: `${shortsBounds.topPct}%`,
+                bottom: `${shortsBounds.bottomPct}%`,
+                width: `${shortsBounds.leftPct}%`,
+              }}
+            />
+            <div
+              className="sz-mask sz-right"
+              style={{
+                top: `${shortsBounds.topPct}%`,
+                bottom: `${shortsBounds.bottomPct}%`,
+                width: `${shortsBounds.rightPct}%`,
+              }}
+            >
+              <svg viewBox="0 0 36 168" className="sz-rail-svg">
+                <circle cx="18" cy="20" r="9" />
+                <circle cx="18" cy="52" r="9" />
+                <circle cx="18" cy="84" r="9" />
+                <circle cx="18" cy="116" r="9" />
+                <rect x="9" y="140" width="18" height="18" rx="3" />
+              </svg>
+            </div>
+            <div className="sz-mask sz-bottom" style={{ height: `${shortsBounds.bottomPct}%` }}>
+              <div className="sz-caption-mock">
+                <div className="sz-caption-line">@HueCuaTui · Đăng ký</div>
+                <div className="sz-caption-sub">Tiêu đề &amp; Âm thanh Shorts ({shortsBounds.bottomPct}%)</div>
+              </div>
+            </div>
+            <div
+              className="sz-safe-guide sz-safe-guide-shorts"
+              style={{
+                top: `${shortsBounds.topPct}%`,
+                bottom: `${shortsBounds.bottomPct}%`,
+                left: `${shortsBounds.leftPct}%`,
+                right: `${shortsBounds.rightPct}%`,
+              }}
+            />
+          </div>
+        ) : null}
+
+        {/* SafeZone Overlay: FB Reels 1:1 Center Feed Crop (y: 21.875%..78.125% = 420px..1500px on 1080x1920) */}
+        {safeZoneMode === "fb_reels_1x1" ? (
+          <div className="safezone-layer pointer-events-none" data-safezone="fb_reels_1x1" aria-hidden="true">
+            <div className="sz-fb-crop" style={{ top: 0, height: "21.875%" }} />
+            <div className="sz-fb-crop" style={{ bottom: 0, height: "21.875%" }} />
+            <div className="sz-fb-square" style={{ top: "21.875%", height: "56.25%" }}>
+              <span className="sz-fb-label">Khung cắt vuông 1:1 (FB)</span>
+            </div>
+          </div>
+        ) : null}
       </div>
 
       {/* Transport & Scrub Controls */}
@@ -318,21 +614,39 @@ export const EpisodePreviewPlayer: React.FC<EpisodePreviewPlayerProps> = ({
         </div>
 
         <div className="preview-btn-row">
-          <div className="row" style={{ gap: 4 }}>
+          <div className="row" style={{ gap: 4, flexWrap: "wrap" }}>
             <button type="button" className="btn btn-sm btn-primary" onClick={togglePlay} title={isPlaying ? "Tạm dừng" : "Phát"}>
               {isPlaying ? <Pause size={12} /> : <Play size={12} />}
             </button>
             <button type="button" className="btn btn-sm" onClick={replay} title="Xem lại từ đầu">
-              <RotateCcw size={12} /> Xem lại
+              <RotateCcw size={12} />
             </button>
             <button type="button" className="btn btn-sm" onClick={() => seekTo(currentTime - 5)} title="Tua lùi 5s">
-              <Rewind size={12} /> -5s
+              <Rewind size={11} /> -5s
             </button>
             <button type="button" className="btn btn-sm" onClick={() => seekTo(currentTime + 5)} title="Tua tới 5s">
-              +5s <FastForward size={12} />
+              +5s <FastForward size={11} />
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => seekTo(0)}
+              title="Nhảy về khung mở đầu Hook (0–3s)"
+            >
+              <SkipBack size={11} /> Hook (0–3s)
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => seekTo(resolvedOutroSec)}
+              title={`Nhảy tới mốc kết Outro (${formatClock(resolvedOutroSec)})`}
+            >
+              Outro (2s cuối) <SkipForward size={11} />
             </button>
           </div>
+        </div>
 
+        <div className="preview-btn-row" style={{ borderTop: "1px solid var(--border-color)", paddingTop: 6 }}>
           <div className="row" style={{ gap: 4 }}>
             <button
               type="button"
@@ -341,7 +655,6 @@ export const EpisodePreviewPlayer: React.FC<EpisodePreviewPlayerProps> = ({
               title={audioEnabled ? "Ẩn / tắt âm thanh" : "Hiện / bật âm thanh"}
             >
               {audioEnabled ? <Volume2 size={12} /> : <VolumeX size={12} />}
-              {audioEnabled ? "Âm" : "Tắt âm"}
             </button>
             <input
               type="range"
@@ -350,7 +663,7 @@ export const EpisodePreviewPlayer: React.FC<EpisodePreviewPlayerProps> = ({
               step={0.05}
               value={audioEnabled ? volume : 0}
               onChange={(e) => setVolume(Number(e.target.value))}
-              style={{ width: 54, accentColor: "var(--color-primary)" }}
+              style={{ width: 50, accentColor: "var(--color-primary)" }}
               title="Âm lượng"
               disabled={!audioEnabled}
             />
@@ -371,6 +684,16 @@ export const EpisodePreviewPlayer: React.FC<EpisodePreviewPlayerProps> = ({
               {rate}x
             </button>
           </div>
+
+          <button
+            type="button"
+            className="btn btn-sm"
+            disabled={!hasMp4 || exportingCover}
+            onClick={handleExportCover}
+            title={hasMp4 ? `Trích xuất khung hình sạch tại ${formatClock(currentTime)} ra file PNG độ phân giải gốc` : "Cần có file MP4 để xuất Cover"}
+          >
+            <Camera size={12} /> {exportingCover ? "Đang xuất..." : "Xuất Cover (.png)"}
+          </button>
         </div>
 
         {!hasMp4 && onRequestRenderMp4 ? (

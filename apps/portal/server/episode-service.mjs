@@ -4,6 +4,7 @@ import { writeJsonAtomic as writeJson } from "./atomic-write.mjs";
 import { EPISODE_FILE_TYPE, HTTP_STATUS, TTS_ENGINE } from "./constants.mjs";
 import { STUDIO_ROOT, isSafeEp, isSafeSlug } from "./security.mjs";
 import { cleanWatermark } from "./watermark-service.mjs";
+import { mergePublishKit, normalizePublishKit } from "./publish-kit-service.mjs";
 import { cleanDelivery } from "./voice-styles.mjs";
 import { inferEngineFromVoice, resolveEngine } from "./tts-engine.mjs";
 import { getProjectSummary, listProjects } from "./workspace.mjs";
@@ -315,6 +316,34 @@ const parseTimingScenes = (timingPath) => {
   return scenes;
 };
 
+const detectOutroStartSec = ({ scenes, cueSheetData, cfg, durationSec }) => {
+  if (Array.isArray(scenes)) {
+    const outroScene = scenes.find((s) => /\boutro\b/i.test(String(s?.id ?? "")));
+    if (outroScene && Number.isFinite(outroScene.start) && outroScene.start >= 0) {
+      return Number(outroScene.start);
+    }
+  }
+  if (cueSheetData && typeof cueSheetData === "object") {
+    const cueTimes = [];
+    for (const busKey of ["bus2_hero_sfx", "bus3_ui_sfx", "bus4_ambience", "bus5_bgm"]) {
+      const list = Array.isArray(cueSheetData[busKey]) ? cueSheetData[busKey] : [];
+      for (const c of list) {
+        if (!c) continue;
+        if (c.anchor === "outro" || /\boutro\b/i.test(String(c.id ?? ""))) {
+          const t = Number(c.time_s ?? c.start_s);
+          if (Number.isFinite(t) && t > 0) cueTimes.push(t);
+        }
+      }
+    }
+    if (cueTimes.length > 0) return Math.min(...cueTimes);
+  }
+  const outroSec = Number(cfg?.outro_sec ?? 0);
+  if (Number.isFinite(outroSec) && outroSec > 0 && Number.isFinite(durationSec) && durationSec > outroSec) {
+    return Number((durationSec - outroSec).toFixed(2));
+  }
+  return null;
+};
+
 export const getEpisodeFullDetail = (projectSlug, epIdOrShort) => {
   const ctx = resolveEpisodeContext(projectSlug, epIdOrShort);
   if (ctx.error) return ctx;
@@ -332,6 +361,7 @@ export const getEpisodeFullDetail = (projectSlug, epIdOrShort) => {
 
   const toRel = (p) => path.relative(STUDIO_ROOT, p).replaceAll("\\", "/");
   const audioRelPath = audioFile ? path.relative(projectDir, audioFile).replaceAll("\\", "/") : null;
+  const outroStartSec = detectOutroStartSec({ scenes, cueSheetData, cfg, durationSec: epInfo.durationSec });
 
   return {
     data: {
@@ -345,9 +375,11 @@ export const getEpisodeFullDetail = (projectSlug, epIdOrShort) => {
         ttsVoice: projectDetail.ttsVoice,
         subtitle: projectDetail.subtitle,
         watermark: projectDetail.watermark,
+        outroSec: projectDetail.outroSec ?? 0,
       },
       episode: epInfo,
       audioRelPath,
+      outroStartSec,
       override: {
         qa_profile: override.qa_profile ?? "",
         cue_sheet: override.cue_sheet ?? "",
@@ -358,6 +390,7 @@ export const getEpisodeFullDetail = (projectSlug, epIdOrShort) => {
         audio_enabled: override.audio_enabled ?? true,
         subtitle: override.subtitle ?? null,
         watermark: override.watermark ?? null,
+        publish_kit: normalizePublishKit(override.publish_kit),
       },
       vo,
       voExists,
@@ -420,6 +453,16 @@ export const patchEpisodeConfig = (projectSlug, epIdOrShort, body) => {
     const watermark = cleanWatermark(body.watermark);
     if (watermark) cur.watermark = watermark;
     else delete cur.watermark;
+  }
+  if (body?.publish_kit !== undefined) {
+    let nextKit;
+    try {
+      nextKit = mergePublishKit(cur.publish_kit, body.publish_kit);
+    } catch (err) {
+      return { error: err.message, status: err.status ?? HTTP_STATUS.BAD_REQUEST };
+    }
+    if (nextKit) cur.publish_kit = nextKit;
+    else delete cur.publish_kit;
   }
 
   if (body?.vo && typeof body.vo === "object") {

@@ -1,5 +1,5 @@
 {
- "_doc": "hue-3d bonus_dau_thau_eiffel, 5 lớp âm thanh.",
+ "_doc": "hue-3d tập phụ, 5 lớp âm thanh. SINH TỰ ĐỘNG bởi tools/build_cues.py.",
  "episode_id": "bonus_dau_thau_eiffel",
  "ducking": {
   "threshold": 0.003,
@@ -16,155 +16,447 @@
   {
    "id": "c1_open",
    "time_s": 0.0,
-   "asset": "assets/audio/library/ui_sfx/archival_folder_flip.wav",
+   "asset": "assets/audio/library/ui/cam_glide_01.wav",
    "x": 540,
-   "gain_db": -10,
+   "gain_db": -13,
    "group": "c1_open"
   },
   {
-   "id": "c1_sai_whoosh",
-   "time_s": 9.015,
+   "id": "c1_fail_whoosh",
+   "time_s": 3.695,
    "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
-   "x": 540,
-   "gain_db": -18.0,
-   "group": "c1_sai",
-   "extensions": {
-    "voiceGuardDb": -4.5
-   }
+   "x": 700,
+   "gain_db": -13.5,
+   "group": "c1_fail"
   },
   {
-   "id": "c1_sai_slam",
-   "time_s": 9.164,
+   "id": "c1_fail_slam",
+   "time_s": 3.844,
    "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
-   "x": 540,
-   "gain_db": -13.0,
-   "group": "c1_sai",
-   "extensions": {
-    "voiceGuardDb": -4.5
-   }
+   "x": 700,
+   "gain_db": -8.5,
+   "group": "c1_fail"
   },
   {
-   "id": "c1_sai_sub",
-   "time_s": 9.165,
+   "id": "c1_fail_sub",
+   "time_s": 3.845,
    "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
-   "x": 540,
+   "x": 700,
    "gain_db": -9.5,
-   "group": "c1_sai"
+   "group": "c1_fail"
+  },
+  {
+   "id": "c2_page",
+   "time_s": 4.495,
+   "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav",
+   "x": 540,
+   "gain_db": -13,
+   "group": "c2_page"
   },
   {
    "id": "c2_win_whoosh",
-   "time_s": 20.755,
+   "time_s": 11.229,
    "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
-   "x": 540,
-   "gain_db": -18.0,
-   "group": "c2_win",
-   "extensions": {
-    "voiceGuardDb": -4.5
-   }
-  },
-  {
-   "id": "c2_win_slam",
-   "time_s": 20.904,
-   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
-   "x": 540,
-   "gain_db": -13.0,
-   "group": "c2_win",
-   "extensions": {
-    "voiceGuardDb": -4.5
-   }
-  },
-  {
-   "id": "c2_win_sub",
-   "time_s": 20.905,
-   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
-   "x": 540,
-   "gain_db": -9.5,
+   "x": 700,
+   "gain_db": -14,
    "group": "c2_win"
   },
   {
-   "id": "c3_rot",
-   "time_s": 26.402,
-   "asset": "assets/audio/library/ui_sfx/archival_folder_flip.wav",
+   "id": "c2_win_slam",
+   "time_s": 11.378,
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "x": 700,
+   "gain_db": -9,
+   "group": "c2_win"
+  },
+  {
+   "id": "c2_win_sub",
+   "time_s": 11.379,
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "x": 700,
+   "gain_db": -10,
+   "group": "c2_win"
+  },
+  {
+   "id": "c3_turn",
+   "time_s": 17.053,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/cover_turn.wav",
    "x": 540,
    "gain_db": -10,
-   "group": "c3_rot"
+   "group": "c3_turn"
   },
   {
-   "id": "c4_1937",
-   "time_s": 33.75,
-   "asset": "assets/audio/library/ui/cam_glide_02.wav",
-   "x": 540,
-   "gain_db": -12,
-   "group": "c4_1937"
-  },
-  {
-   "id": "c5_chot_whoosh",
-   "time_s": 51.475,
+   "id": "c3_out_whoosh",
+   "time_s": 19.105,
    "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
-   "x": 540,
-   "gain_db": -14.0,
-   "group": "c5_chot"
+   "x": 700,
+   "gain_db": -14,
+   "group": "c3_out"
   },
   {
-   "id": "c5_chot_slam",
-   "time_s": 51.624,
+   "id": "c3_out_slam",
+   "time_s": 19.254,
    "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
-   "x": 540,
-   "gain_db": -9.0,
-   "group": "c5_chot"
+   "x": 700,
+   "gain_db": -9,
+   "group": "c3_out"
   },
   {
-   "id": "c5_chot_sub",
-   "time_s": 51.625,
+   "id": "c3_out_sub",
+   "time_s": 19.255,
    "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "x": 700,
+   "gain_db": -10,
+   "group": "c3_out"
+  },
+  {
+   "id": "c4_in",
+   "time_s": 29.241,
+   "asset": "assets/audio/library/ui/cam_glide_03.wav",
    "x": 540,
-   "gain_db": -10.0,
-   "group": "c5_chot"
+   "gain_db": -13,
+   "group": "c4_in"
+  },
+  {
+   "id": "c4_walk",
+   "time_s": 38.154,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/walkway_slide.wav",
+   "x": 540,
+   "gain_db": -9.5,
+   "group": "c4_walk"
+  },
+  {
+   "id": "c5_xay",
+   "time_s": 51.974,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/concrete_thud.wav",
+   "x": 330,
+   "gain_db": -11.5,
+   "group": "c5_xay"
+  },
+  {
+   "id": "c5_sua",
+   "time_s": 52.95,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/concrete_thud.wav",
+   "x": 750,
+   "gain_db": -11.5,
+   "group": "c5_sua"
   }
  ],
  "bus3_ui_sfx": [
   {
-   "id": "c2_hs",
-   "time_s": 13.187,
-   "asset": "assets/audio/library/ui_sfx/paper_card_slide.wav",
+   "id": "c1_strike",
+   "time_s": 1.69,
+   "asset": "assets/audio/library/ui_sfx/highlighter_marker_swipe.wav",
    "x": 540,
+   "gain_db": -14
+  },
+  {
+   "id": "c1_desk",
+   "time_s": 2.295,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/dossier_slide_1.wav",
+   "x": 640,
    "gain_db": -13
   },
   {
-   "id": "c3_ts",
-   "time_s": 30.57,
+   "id": "c2_doc_1",
+   "time_s": 6.046,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/dossier_slide_1.wav",
+   "x": 560,
+   "gain_db": -13.5,
+   "extensions": {
+    "voiceGuardDb": -1.5
+   }
+  },
+  {
+   "id": "c2_doc_2",
+   "time_s": 6.271,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/dossier_slide_2.wav",
+   "x": 420,
+   "gain_db": -13.5,
+   "extensions": {
+    "voiceGuardDb": -1.5
+   }
+  },
+  {
+   "id": "c2_doc_3",
+   "time_s": 6.496,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/dossier_slide_3.wav",
+   "x": 380,
+   "gain_db": -13.5,
+   "extensions": {
+    "voiceGuardDb": -1.5
+   }
+  },
+  {
+   "id": "c2_doc_4",
+   "time_s": 6.721,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/dossier_slide_1.wav",
+   "x": 720,
+   "gain_db": -15.5,
+   "extensions": {
+    "voiceGuardDb": -3.5
+   }
+  },
+  {
+   "id": "c2_doc_5",
+   "time_s": 6.946,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/dossier_slide_2.wav",
+   "x": 660,
+   "gain_db": -14.0,
+   "extensions": {
+    "voiceGuardDb": -3.5
+   }
+  },
+  {
+   "id": "c2_leaf",
+   "time_s": 12.087,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/leaf_fall.wav",
+   "x": 600,
+   "gain_db": -11.5
+  },
+  {
+   "id": "c2_scroll",
+   "time_s": 13.387,
    "asset": "assets/audio/library/ui_sfx/quill_scroll_open.wav",
+   "x": 540,
+   "gain_db": -15
+  },
+  {
+   "id": "c3_find",
+   "time_s": 15.187,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/dossier_slide_2.wav",
+   "x": 700,
+   "gain_db": -12.5
+  },
+  {
+   "id": "c3_phone_1",
+   "time_s": 25.342,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/phone_set_1.wav",
+   "x": 560,
+   "gain_db": -13
+  },
+  {
+   "id": "c3_phone_2",
+   "time_s": 25.466,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/phone_set_2.wav",
+   "x": 700,
+   "gain_db": -13
+  },
+  {
+   "id": "c3_phone_3",
+   "time_s": 25.591,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/phone_set_3.wav",
+   "x": 300,
+   "gain_db": -13
+  },
+  {
+   "id": "c3_phone_4",
+   "time_s": 25.715,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/phone_set_1.wav",
+   "x": 860,
+   "gain_db": -13
+  },
+  {
+   "id": "c3_phone_5",
+   "time_s": 25.839,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/phone_set_2.wav",
+   "x": 260,
+   "gain_db": -13
+  },
+  {
+   "id": "c3_phone_6",
+   "time_s": 25.963,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/phone_set_3.wav",
+   "x": 820,
+   "gain_db": -13
+  },
+  {
+   "id": "c3_phone_7",
+   "time_s": 26.088,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/phone_set_1.wav",
+   "x": 640,
+   "gain_db": -13
+  },
+  {
+   "id": "c3_easel",
+   "time_s": 26.113,
+   "asset": "assets/audio/library/ui/cam_glide_02.wav",
+   "x": 540,
+   "gain_db": -14
+  },
+  {
+   "id": "c3_phone_8",
+   "time_s": 26.212,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/phone_set_2.wav",
+   "x": 780,
+   "gain_db": -12.0
+  },
+  {
+   "id": "c4_flip",
+   "time_s": 34.338,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/cover_turn.wav",
    "x": 540,
    "gain_db": -12
   },
   {
-   "id": "c4_bac",
-   "time_s": 44.52,
-   "asset": "episodes/bonus_dau_thau_eiffel/sfx/span_set_1.wav",
-   "x": 540,
-   "gain_db": -10.5
+   "id": "c4_rivet_1",
+   "time_s": 35.515,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/rivet_hit_1.wav",
+   "x": 620,
+   "gain_db": -13.5,
+   "extensions": {
+    "voiceGuardDb": -1.5
+   }
+  },
+  {
+   "id": "c4_rivet_2",
+   "time_s": 36.215,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/rivet_hit_2.wav",
+   "x": 640,
+   "gain_db": -12
+  },
+  {
+   "id": "c4_rivet_3",
+   "time_s": 36.915,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/rivet_hit_3.wav",
+   "x": 620,
+   "gain_db": -12
+  },
+  {
+   "id": "c4_rivet_4",
+   "time_s": 37.615,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/rivet_hit_1.wav",
+   "x": 640,
+   "gain_db": -12.0
+  },
+  {
+   "id": "c4_paint",
+   "time_s": 39.925,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/brush_sweep.wav",
+   "x": 480,
+   "gain_db": -17.5,
+   "extensions": {
+    "voiceGuardDb": -6.0
+   }
+  },
+  {
+   "id": "c4_fire",
+   "time_s": 43.103,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/forge_fire.wav",
+   "x": 380,
+   "gain_db": -14
+  },
+  {
+   "id": "c4_smith_1",
+   "time_s": 43.633,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/anvil_hit_1.wav",
+   "x": 600,
+   "gain_db": -12.5
+  },
+  {
+   "id": "c4_smith_2",
+   "time_s": 44.213,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/anvil_hit_2.wav",
+   "x": 600,
+   "gain_db": -12.5
+  },
+  {
+   "id": "c4_smith_3",
+   "time_s": 44.753,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/anvil_hit_3.wav",
+   "x": 600,
+   "gain_db": -12.5
+  },
+  {
+   "id": "c4_again_1",
+   "time_s": 47.54,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/rivet_hit_1.wav",
+   "x": 560,
+   "gain_db": -12.5
+  },
+  {
+   "id": "c4_again_2",
+   "time_s": 48.22,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/rivet_hit_2.wav",
+   "x": 580,
+   "gain_db": -12.5
+  },
+  {
+   "id": "c4_again_3",
+   "time_s": 48.9,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/rivet_hit_3.wav",
+   "x": 560,
+   "gain_db": -12.5
+  },
+  {
+   "id": "c5_hammer_1",
+   "time_s": 54.284,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/rivet_hit_1.wav",
+   "x": 320,
+   "gain_db": -12
+  },
+  {
+   "id": "c5_hammer_2",
+   "time_s": 54.914,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/rivet_hit_2.wav",
+   "x": 700,
+   "gain_db": -12
+  },
+  {
+   "id": "c5_hammer_3",
+   "time_s": 55.614,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/rivet_hit_3.wav",
+   "x": 340,
+   "gain_db": -12
+  },
+  {
+   "id": "c5_hammer_4",
+   "time_s": 56.314,
+   "asset": "episodes/bonus_dau_thau_eiffel/sfx/rivet_hit_1.wav",
+   "x": 720,
+   "gain_db": -12.0
   }
  ],
  "bus4_ambience": [
   {
-   "id": "amb_room",
+   "id": "amb_river_1",
    "anchor": "abs",
    "start_s": 0.0,
-   "end_s": 34.23,
-   "asset": "assets/audio/library/ambience/archive_room_air.wav",
-   "gain_db": -15.5,
+   "end_s": 2.295,
+   "asset": "assets/audio/library/ambience/song_huong_soft_loop.wav",
+   "gain_db": -14.0,
    "fade_in_s": 0.4,
-   "fade_out_s": 0.6
+   "fade_out_s": 0.3
   },
   {
-   "id": "amb_river",
+   "id": "amb_room_1",
    "anchor": "abs",
-   "start_s": 34.23,
+   "start_s": 2.295,
+   "end_s": 29.585,
+   "asset": "assets/audio/library/ambience/archive_room_air.wav",
+   "gain_db": -19.0,
+   "fade_in_s": 0.3,
+   "fade_out_s": 0.4
+  },
+  {
+   "id": "amb_river_2",
+   "anchor": "abs",
+   "start_s": 29.585,
    "end_s": "auto",
    "asset": "assets/audio/library/ambience/song_huong_soft_loop.wav",
-   "gain_db": -13.5,
+   "gain_db": -14.5,
    "fade_in_s": 0.4,
-   "fade_out_s": 1.24
+   "fade_out_s": 1.2
+  },
+  {
+   "id": "amb_birds",
+   "anchor": "abs",
+   "start_s": 49.33,
+   "end_s": "auto",
+   "asset": "assets/audio/library/ambience/day_river_birds_loop.wav",
+   "gain_db": -19.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 1.2
   }
  ],
  "bus5_bgm": [

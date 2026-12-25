@@ -249,6 +249,15 @@ class CueBoard:
                 return ws[i]["s"]
         raise SystemExit(f"Không thấy “{phrase}” trong {scene}")
 
+    def said(self, phrase: str, nth: int = 0) -> float:
+        """Giây mà một cụm chữ trong lời đọc được đọc lên (chữ như giọng đọc: số viết bằng chữ)."""
+        bare = lambda w: w.lower().strip("“”\".,:;?!")
+        ws, want = self.vo["spoken"], [bare(x) for x in phrase.split()]
+        hits = [ws[i]["s"] for i in range(len(ws) - len(want) + 1) if [bare(w["w"]) for w in ws[i : i + len(want)]] == want]
+        if len(hits) <= nth:
+            raise SystemExit(f"Lời đọc không có “{phrase}”")
+        return hits[nth]
+
     def asset(self, name: str) -> str:
         """"own/x" là tiếng riêng của tập, còn lại lấy trong kho chung."""
         return (f"episodes/{self.ep}/sfx/{name[4:]}" if name.startswith("own/") else f"assets/audio/library/{name}") + ".wav"

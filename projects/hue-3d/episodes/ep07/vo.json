@@ -1,170 +1,442 @@
 {
   "_doc": [
-    "EP07 v2, 5 chương: mở rộng chiều sâu kỹ thuật Cầu – đập Thảo Long (571 m, 15 khoang, 31,5 m/cửa, đại tu ~349 tỷ đồng 6+9 cửa, mốc 31/12/2027), chuẩn từ toàn dân, giọng Hải Đăng (vieneu)."
+    "EP07 v4 (25/12/2026): sửa cơ chế cửa van (clape trục dưới: mở thì nằm rạp dưới đáy, chặn mặn thì dựng lên), tàu thuyền qua âu thuyền riêng, bỏ 'lớn nhất Đông Nam Á'."
   ],
   "ep": "ep07",
-  "version": 3,
+  "version": 4,
   "engine": "vieneu",
   "voice": "hai-dang",
   "tempo": 1.0,
   "gap_sec": 0.12,
   "lead_in_sec": 0.05,
-  "tail_sec": 1.2,
-  "comma_sec": 0.20,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
   "ref_audio": "",
   "chapters": [
-    { "id": "c1", "title": "Cầu kiêm hai nghề" },
-    { "id": "c2", "title": "571 m & 15 khoang" },
-    { "id": "c3", "title": "Ngăn mặn giữ ngọt" },
-    { "id": "c4", "title": "Đại tu 349 tỷ đồng" },
-    { "id": "c5", "title": "Mốc dự kiến 2027" }
+    {
+      "id": "c1",
+      "title": "15 cánh cửa thép"
+    },
+    {
+      "id": "c2",
+      "title": "Trên cầu, dưới đập"
+    },
+    {
+      "id": "c3",
+      "title": "Chặn mặn, xả lũ"
+    },
+    {
+      "id": "c4",
+      "title": "Đại tu 349 tỷ"
+    },
+    {
+      "id": "c5",
+      "title": "Hẹn cuối năm 2027"
+    }
   ],
   "scenes": [
     {
       "id": "ep07-c1-hook",
       "chapter": "c1",
-      "displayText": "Ở hạ lưu sông Hương có một cây cầu rất đặc biệt, vì nó phải kiêm hai nghề cùng lúc: vừa cõng xe chạy trên mặt đường, vừa gánh nguyên một con đập bên dưới.",
-      "spokenText": "Ở hạ lưu sông Hương có một cây cầu rất đặc biệt, vì nó phải kiêm hai nghề cùng lúc: vừa cõng xe chạy trên mặt đường, vừa gánh nguyên một con đập bên dưới.",
-      "text": "Ở hạ lưu sông Hương có một cây cầu rất đặc biệt, vì nó phải kiêm hai nghề cùng lúc: vừa cõng xe chạy trên mặt đường, vừa gánh nguyên một con đập bên dưới.",
+      "displayText": "Dưới đáy sông Hương có 15 cánh cửa thép, mỗi cánh rộng hơn 30 m. Khi mở, chúng nằm rạp dưới nước, không ai nhìn thấy. Đó là đập Thảo Long, cây cầu kiêm luôn việc gác cửa cho sông Hương.",
+      "spokenText": "Dưới đáy sông Hương có mười lăm cánh cửa thép, mỗi cánh rộng hơn ba mươi mét. Khi mở, chúng nằm rạp dưới nước, không ai nhìn thấy. Đó là đập Thảo Long, cây cầu kiêm luôn việc gác cửa cho sông Hương.",
+      "text": "Dưới đáy sông Hương có mười lăm cánh cửa thép, mỗi cánh rộng hơn ba mươi mét. Khi mở, chúng nằm rạp dưới nước, không ai nhìn thấy. Đó là đập Thảo Long, cây cầu kiêm luôn việc gác cửa cho sông Hương.",
       "captions": [
-        "Ở hạ lưu sông Hương",
-        "có một cây cầu rất đặc biệt,",
-        "vì nó phải kiêm hai nghề cùng lúc:",
-        "vừa cõng xe chạy trên mặt đường,",
-        "vừa gánh nguyên một con đập bên dưới."
+        "Dưới đáy sông Hương có 15 cánh cửa thép,",
+        "mỗi cánh rộng hơn 30 m.",
+        "Khi mở,",
+        "chúng nằm rạp dưới nước,",
+        "không ai nhìn thấy.",
+        "Đó là đập Thảo Long,",
+        "cây cầu kiêm luôn việc gác cửa",
+        "cho sông Hương."
       ],
       "phrases": [
-        { "say": "Ở hạ lưu sông Hương có một cây cầu rất đặc biệt, vì nó phải kiêm hai nghề cùng lúc:", "pause": 0.22, "comma": 0.18, "temperature": 0.85, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "mo_dau", "energy": 3, "why": "Hook câu cầu 2 nghề"} },
-        { "say": "vừa cõng xe chạy trên mặt đường, vừa gánh nguyên một con đập bên dưới.", "pause": 0.0, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "nhan", "energy": 3, "why": "Khắc họa hai chức năng chồng lên nhau"} }
+        {
+          "say": "Dưới đáy sông Hương có mười lăm cánh cửa thép, mỗi cánh rộng hơn ba mươi mét.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.87,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "Hình ảnh lạ ngay câu đầu"
+          }
+        },
+        {
+          "say": "Khi mở, chúng nằm rạp dưới nước, không ai nhìn thấy.",
+          "pause": 0.28,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.95,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 2,
+            "why": "Bí mật dưới nước"
+          }
+        },
+        {
+          "say": "Đó là đập Thảo Long, cây cầu kiêm luôn việc gác cửa cho sông Hương.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.84,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 2,
+            "why": "Gọi tên nhân vật"
+          }
+        }
       ],
-      "gap_after_sec": 0.22
+      "gap_after_sec": 0.42
     },
     {
-      "id": "ep07-c1-ten",
-      "chapter": "c1",
-      "displayText": "Đó là cầu đập Thảo Long. Nhìn từ trên xuống giống một cây cầu bê tông bình thường, nhưng lướt mắt xuống gầm lại là hàng cửa khổng lồ sát mặt nước.",
-      "spokenText": "Đó là cầu đập Thảo Long. Nhìn từ trên xuống giống một cây cầu bê tông bình thường, nhưng lướt mắt xuống gầm lại là hàng cửa khổng lồ sát mặt nước.",
-      "text": "Đó là cầu đập Thảo Long. Nhìn từ trên xuống giống một cây cầu bê tông bình thường, nhưng lướt mắt xuống gầm lại là hàng cửa khổng lồ sát mặt nước.",
-      "captions": [
-        "Đó là cầu đập Thảo Long.",
-        "Nhìn từ trên xuống",
-        "giống một cây cầu bê tông bình thường,",
-        "nhưng lướt mắt xuống gầm",
-        "lại là hàng cửa khổng lồ sát mặt nước."
-      ],
-      "phrases": [
-        { "say": "Đó là cầu đập Thảo Long.", "pause": 0.2, "comma": 0.18, "temperature": 0.83, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "bao_tin", "energy": 2, "why": "Gọi tên công trình"} },
-        { "say": "Nhìn từ trên xuống giống một cây cầu bê tông bình thường, nhưng lướt mắt xuống gầm lại là hàng cửa khổng lồ sát mặt nước.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Chuyển góc máy xuống hàng cửa cống"} }
-      ],
-      "gap_after_sec": 0.4
-    },
-    {
-      "id": "ep07-c2-khoang",
+      "id": "ep07-c2-cau",
       "chapter": "c2",
-      "displayText": "Cầu đập Thảo Long dài 571 m, chia thành 15 khoang cống đều tăm tắp. Mỗi cửa thoát lũ rộng tới 31,5 m, đủ cho cả tàu thuyền lớn đi qua khi mở cửa.",
-      "spokenText": "Cầu đập Thảo Long dài năm trăm bảy mươi mốt mét, chia thành mười lăm khoang cống đều tăm tắp. Mỗi cửa thoát lũ rộng tới ba mươi mốt phẩy năm mét, đủ cho cả tàu thuyền lớn đi qua khi mở cửa.",
-      "text": "Cầu đập Thảo Long dài năm trăm bảy mươi mốt mét, chia thành mười lăm khoang cống đều tăm tắp. Mỗi cửa thoát lũ rộng tới ba mươi mốt phẩy năm mét, đủ cho cả tàu thuyền lớn đi qua khi mở cửa.",
+      "displayText": "Nhìn từ trên, đây là một cây cầu dài 571 m, hai làn xe chạy. Nhìn xuống gầm mới thấy 15 khoang cống, mỗi khoang một cánh cửa.",
+      "spokenText": "Nhìn từ trên, đây là một cây cầu dài năm trăm bảy mươi mốt mét, hai làn xe chạy. Nhìn xuống gầm mới thấy mười lăm khoang cống, mỗi khoang một cánh cửa.",
+      "text": "Nhìn từ trên, đây là một cây cầu dài năm trăm bảy mươi mốt mét, hai làn xe chạy. Nhìn xuống gầm mới thấy mười lăm khoang cống, mỗi khoang một cánh cửa.",
       "captions": [
-        "Cầu đập Thảo Long dài 571 m,",
-        "chia thành 15 khoang cống đều tăm tắp.",
-        "Mỗi cửa thoát lũ rộng tới 31,5 m,",
-        "đủ cho cả tàu thuyền lớn đi qua khi mở cửa."
+        "Nhìn từ trên,",
+        "đây là một cây cầu dài 571 m,",
+        "hai làn xe chạy.",
+        "Nhìn xuống gầm mới thấy 15 khoang cống,",
+        "mỗi khoang một cánh cửa."
       ],
       "phrases": [
-        { "say": "Cầu đập Thảo Long dài năm trăm bảy mươi mốt mét, chia thành mười lăm khoang cống đều tăm tắp.", "pause": 0.24, "comma": 0.18, "temperature": 0.8, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 3, "delivery": {"style": "ke", "energy": 2, "why": "Thông số 571 m & 15 khoang"} },
-        { "say": "Mỗi cửa thoát lũ rộng tới ba mươi mốt phẩy năm mét, đủ cho cả tàu thuyền lớn đi qua khi mở cửa.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "giai_thich", "energy": 2, "why": "Cảm nhận độ rộng 31,5 m mỗi cửa"} }
+        {
+          "say": "Nhìn từ trên, đây là một cây cầu dài năm trăm bảy mươi mốt mét, hai làn xe chạy.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Tả phần cầu"
+          }
+        },
+        {
+          "say": "Nhìn xuống gầm mới thấy mười lăm khoang cống, mỗi khoang một cánh cửa.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Tả phần đập"
+          }
+        }
       ],
-      "gap_after_sec": 0.4
+      "gap_after_sec": 0.26
     },
     {
-      "id": "ep07-c3-chanman",
+      "id": "ep07-c2-goc",
+      "chapter": "c2",
+      "displayText": "Đập được đề xuất xây sau trận lũ lịch sử năm 1999, vận hành từ năm 2008.",
+      "spokenText": "Đập được đề xuất xây sau trận lũ lịch sử năm một nghìn chín trăm chín mươi chín, vận hành từ năm hai nghìn không trăm linh tám.",
+      "text": "Đập được đề xuất xây sau trận lũ lịch sử năm một nghìn chín trăm chín mươi chín, vận hành từ năm hai nghìn không trăm linh tám.",
+      "captions": [
+        "Đập được đề xuất xây",
+        "sau trận lũ lịch sử năm 1999,",
+        "vận hành từ năm 2008."
+      ],
+      "phrases": [
+        {
+          "say": "Đập được đề xuất xây sau trận lũ lịch sử năm một nghìn chín trăm chín mươi chín, vận hành từ năm hai nghìn không trăm linh tám.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Gốc tích con đập"
+          }
+        }
+      ],
+      "gap_after_sec": 0.26
+    },
+    {
+      "id": "ep07-c2-thuyen",
+      "chapter": "c2",
+      "displayText": "Tàu thuyền thì có lối đi riêng, gọi là âu thuyền.",
+      "spokenText": "Tàu thuyền thì có lối đi riêng, gọi là âu thuyền.",
+      "text": "Tàu thuyền thì có lối đi riêng, gọi là âu thuyền.",
+      "captions": [
+        "Tàu thuyền thì có lối đi riêng,",
+        "gọi là âu thuyền."
+      ],
+      "phrases": [
+        {
+          "say": "Tàu thuyền thì có lối đi riêng, gọi là âu thuyền.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "giai_thich",
+            "energy": 2,
+            "why": "Lối đi của thuyền"
+          }
+        }
+      ],
+      "gap_after_sec": 0.42
+    },
+    {
+      "id": "ep07-c3-man",
       "chapter": "c3",
-      "displayText": "Nghề tay phải của công trình là ngăn xâm nhập mặn. Gần cửa biển, mùa khô nước mặn dễ dâng ngược vào sông Hương, uy hiếp nước sinh hoạt và đồng ruộng.",
-      "spokenText": "Nghề tay phải của công trình là ngăn xâm nhập mặn. Gần cửa biển, mùa khô nước mặn dễ dâng ngược vào sông Hương, uy hiếp nước sinh hoạt và đồng ruộng.",
-      "text": "Nghề tay phải của công trình là ngăn xâm nhập mặn. Gần cửa biển, mùa khô nước mặn dễ dâng ngược vào sông Hương, uy hiếp nước sinh hoạt và đồng ruộng.",
+      "displayText": "Mùa khô, nước mặn từ phá Tam Giang lấn ngược vào sông. Xi lanh thủy lực đẩy cửa dựng lên, chặn nước mặn ở ngoài, giữ nước ngọt cho ruộng đồng và nhà dân.",
+      "spokenText": "Mùa khô, nước mặn từ phá Tam Giang lấn ngược vào sông. Xi lanh thủy lực đẩy cửa dựng lên, chặn nước mặn ở ngoài, giữ nước ngọt cho ruộng đồng và nhà dân.",
+      "text": "Mùa khô, nước mặn từ phá Tam Giang lấn ngược vào sông. Xi lanh thủy lực đẩy cửa dựng lên, chặn nước mặn ở ngoài, giữ nước ngọt cho ruộng đồng và nhà dân.",
       "captions": [
-        "Nghề tay phải của công trình",
-        "là ngăn xâm nhập mặn.",
-        "Gần cửa biển, mùa khô nước mặn",
-        "dễ dâng ngược vào sông Hương,",
-        "uy hiếp nước sinh hoạt và đồng ruộng."
+        "Mùa khô,",
+        "nước mặn từ phá Tam Giang",
+        "lấn ngược vào sông.",
+        "Xi lanh thủy lực đẩy cửa dựng lên,",
+        "chặn nước mặn ở ngoài,",
+        "giữ nước ngọt cho ruộng đồng và nhà dân."
       ],
       "phrases": [
-        { "say": "Nghề tay phải của công trình là ngăn xâm nhập mặn.", "pause": 0.22, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "nhan", "energy": 3, "why": "Mở bài toán nước mặn"} },
-        { "say": "Gần cửa biển, mùa khô nước mặn dễ dâng ngược vào sông Hương, uy hiếp nước sinh hoạt và đồng ruộng.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "giai_thich", "energy": 2, "why": "Tác hại mặn xâm nhập"} }
+        {
+          "say": "Mùa khô, nước mặn từ phá Tam Giang lấn ngược vào sông.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "giai_thich",
+            "energy": 2,
+            "why": "Mối nguy"
+          }
+        },
+        {
+          "say": "Xi lanh thủy lực đẩy cửa dựng lên, chặn nước mặn ở ngoài, giữ nước ngọt cho ruộng đồng và nhà dân.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.84,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 2,
+            "why": "Cách cửa làm việc"
+          }
+        }
       ],
-      "gap_after_sec": 0.22
+      "gap_after_sec": 0.26
     },
     {
-      "id": "ep07-c3-dong",
+      "id": "ep07-c3-lu",
       "chapter": "c3",
-      "displayText": "Khi triều mặn dâng lên, hệ thống cửa van sẽ hạ xuống đóng kín, giữ nguồn nước ngọt cho phía thượng nguồn và điều tiết thoát lũ lúc mùa mưa.",
-      "spokenText": "Khi triều mặn dâng lên, hệ thống cửa van sẽ hạ xuống đóng kín, giữ nguồn nước ngọt cho phía thượng nguồn và điều tiết thoát lũ lúc mùa mưa.",
-      "text": "Khi triều mặn dâng lên, hệ thống cửa van sẽ hạ xuống đóng kín, giữ nguồn nước ngọt cho phía thượng nguồn và điều tiết thoát lũ lúc mùa mưa.",
+      "displayText": "Mùa lũ thì ngược lại: cửa nằm xuống hết, cho nước thoát ra biển.",
+      "spokenText": "Mùa lũ thì ngược lại: cửa nằm xuống hết, cho nước thoát ra biển.",
+      "text": "Mùa lũ thì ngược lại: cửa nằm xuống hết, cho nước thoát ra biển.",
       "captions": [
-        "Khi triều mặn dâng lên,",
-        "hệ thống cửa van sẽ hạ xuống đóng kín,",
-        "giữ nguồn nước ngọt cho phía thượng nguồn",
-        "và điều tiết thoát lũ lúc mùa mưa."
+        "Mùa lũ thì ngược lại:",
+        "cửa nằm xuống hết,",
+        "cho nước thoát ra biển."
       ],
       "phrases": [
-        { "say": "Khi triều mặn dâng lên, hệ thống cửa van sẽ hạ xuống đóng kín, giữ nguồn nước ngọt cho phía thượng nguồn và điều tiết thoát lũ lúc mùa mưa.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 3, "delivery": {"style": "nhan", "energy": 3, "why": "Cơ chế đóng kín cửa cống"} }
+        {
+          "say": "Mùa lũ thì ngược lại: cửa nằm xuống hết, cho nước thoát ra biển.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Việc thứ hai"
+          }
+        }
       ],
-      "gap_after_sec": 0.4
+      "gap_after_sec": 0.42
     },
     {
-      "id": "ep07-c4-daitu",
+      "id": "ep07-c4-gi",
       "chapter": "c4",
-      "displayText": "Làm việc liên tục giữa vùng nước lợ và mặn nên bộ cửa cống nhanh xuống cấp. Một gói đại tu lớn trị giá khoảng 349 tỷ đồng đã được triển khai để nâng cấp toàn diện.",
-      "spokenText": "Làm việc liên tục giữa vùng nước lợ và mặn nên bộ cửa cống nhanh xuống cấp. Một gói đại tu lớn trị giá khoảng ba trăm bốn mươi chín tỷ đồng đã được triển khai để nâng cấp toàn diện.",
-      "text": "Làm việc liên tục giữa vùng nước lợ và mặn nên bộ cửa cống nhanh xuống cấp. Một gói đại tu lớn trị giá khoảng ba trăm bốn mươi chín tỷ đồng đã được triển khai để nâng cấp toàn diện.",
+      "displayText": "Nhưng thép ngâm nước mặn gần 20 năm thì phải gỉ. Cuối năm 2025, đập bắt đầu đại tu, kinh phí gần 349 tỷ đồng: 6 cửa thay mới, 9 cửa sửa lại.",
+      "spokenText": "Nhưng thép ngâm nước mặn gần hai mươi năm thì phải gỉ. Cuối năm hai nghìn không trăm hai mươi lăm, đập bắt đầu đại tu, kinh phí gần ba trăm bốn mươi chín tỷ đồng: sáu cửa thay mới, chín cửa sửa lại.",
+      "text": "Nhưng thép ngâm nước mặn gần hai mươi năm thì phải gỉ. Cuối năm hai nghìn không trăm hai mươi lăm, đập bắt đầu đại tu, kinh phí gần ba trăm bốn mươi chín tỷ đồng: sáu cửa thay mới, chín cửa sửa lại.",
       "captions": [
-        "Làm việc liên tục giữa vùng nước lợ và mặn",
-        "nên bộ cửa cống nhanh xuống cấp.",
-        "Một gói đại tu lớn",
-        "trị giá khoảng 349 tỷ đồng",
-        "đã được triển khai để nâng cấp toàn diện."
+        "Nhưng thép ngâm nước mặn",
+        "gần 20 năm thì phải gỉ.",
+        "Cuối năm 2025,",
+        "đập bắt đầu đại tu,",
+        "kinh phí gần 349 tỷ đồng:",
+        "6 cửa thay mới, 9 cửa sửa lại."
       ],
       "phrases": [
-        { "say": "Làm việc liên tục giữa vùng nước lợ và mặn nên bộ cửa cống nhanh xuống cấp.", "pause": 0.22, "comma": 0.18, "temperature": 0.81, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "giai_thich", "energy": 2, "why": "Nguyên nhân cần đại tu"} },
-        { "say": "Một gói đại tu lớn trị giá khoảng ba trăm bốn mươi chín tỷ đồng đã được triển khai để nâng cấp toàn diện.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "bao_tin", "energy": 2, "why": "Mức đầu tư khoảng 349 tỷ đồng"} }
+        {
+          "say": "Nhưng thép ngâm nước mặn gần hai mươi năm thì phải gỉ.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Vấn đề"
+          }
+        },
+        {
+          "say": "Cuối năm hai nghìn không trăm hai mươi lăm, đập bắt đầu đại tu, kinh phí gần ba trăm bốn mươi chín tỷ đồng: sáu cửa thay mới, chín cửa sửa lại.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.78,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 3,
+          "delivery": {
+            "style": "bao_tin",
+            "energy": 2,
+            "why": "Số liệu đại tu"
+          }
+        }
       ],
-      "gap_after_sec": 0.22
+      "gap_after_sec": 0.26
     },
     {
-      "id": "ep07-c4-chiacua",
+      "id": "ep07-c4-kho",
       "chapter": "c4",
-      "displayText": "Trong tổng số 15 khoang cống, 6 cửa được thay mới hoàn toàn và 9 cửa còn lại được sửa chữa đại tu, giúp lá chắn sông Hương vận hành ổn định hơn.",
-      "spokenText": "Trong tổng số mười lăm khoang cống, sáu cửa được thay mới hoàn toàn và chín cửa còn lại được sửa chữa đại tu, giúp lá chắn sông Hương vận hành ổn định hơn.",
-      "text": "Trong tổng số mười lăm khoang cống, sáu cửa được thay mới hoàn toàn và chín cửa còn lại được sửa chữa đại tu, giúp lá chắn sông Hương vận hành ổn định hơn.",
+      "displayText": "Cái khó là đập không được nghỉ: vừa sửa, vừa ngăn mặn, vừa thoát lũ.",
+      "spokenText": "Cái khó là đập không được nghỉ: vừa sửa, vừa ngăn mặn, vừa thoát lũ.",
+      "text": "Cái khó là đập không được nghỉ: vừa sửa, vừa ngăn mặn, vừa thoát lũ.",
       "captions": [
-        "Trong tổng số 15 khoang cống,",
-        "6 cửa được thay mới hoàn toàn",
-        "và 9 cửa còn lại được sửa chữa đại tu,",
-        "giúp lá chắn sông Hương",
-        "vận hành ổn định hơn."
+        "Cái khó là đập không được nghỉ:",
+        "vừa sửa, vừa ngăn mặn, vừa thoát lũ."
       ],
       "phrases": [
-        { "say": "Trong tổng số mười lăm khoang cống, sáu cửa được thay mới hoàn toàn và chín cửa còn lại được sửa chữa đại tu, giúp lá chắn sông Hương vận hành ổn định hơn.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Chia 6 mới + 9 đại tu"} }
+        {
+          "say": "Cái khó là đập không được nghỉ: vừa sửa, vừa ngăn mặn, vừa thoát lũ.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.84,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 2,
+            "why": "Điểm éo le"
+          }
+        }
       ],
-      "gap_after_sec": 0.4
+      "gap_after_sec": 0.42
     },
     {
       "id": "ep07-c5-chot",
       "chapter": "c5",
-      "displayText": "Theo kế hoạch, toàn bộ dự án sửa chữa nâng cấp này dự kiến hoàn thành vào ngày 31 tháng 12 năm 2027.",
-      "spokenText": "Theo kế hoạch, toàn bộ dự án sửa chữa nâng cấp này dự kiến hoàn thành vào ngày ba mươi mốt tháng mười hai năm hai nghìn không trăm hai mươi bảy.",
-      "text": "Theo kế hoạch, toàn bộ dự án sửa chữa nâng cấp này dự kiến hoàn thành vào ngày ba mươi mốt tháng mười hai năm hai nghìn không trăm hai mươi bảy.",
+      "displayText": "Dự kiến cuối năm 2027 mới xong. Từ giờ tới đó, mỗi lần chạy xe qua Thảo Long, nhớ là ngay dưới bánh xe có 15 cánh cửa đang canh nước cho cả dòng sông.",
+      "spokenText": "Dự kiến cuối năm hai nghìn không trăm hai mươi bảy mới xong. Từ giờ tới đó, mỗi lần chạy xe qua Thảo Long, nhớ là ngay dưới bánh xe có mười lăm cánh cửa đang canh nước cho cả dòng sông.",
+      "text": "Dự kiến cuối năm hai nghìn không trăm hai mươi bảy mới xong. Từ giờ tới đó, mỗi lần chạy xe qua Thảo Long, nhớ là ngay dưới bánh xe có mười lăm cánh cửa đang canh nước cho cả dòng sông.",
       "captions": [
-        "Theo kế hoạch,",
-        "toàn bộ dự án sửa chữa nâng cấp này",
-        "dự kiến hoàn thành vào ngày 31 tháng 12",
-        "năm 2027."
+        "Dự kiến cuối năm 2027 mới xong.",
+        "Từ giờ tới đó,",
+        "mỗi lần chạy xe qua Thảo Long,",
+        "nhớ là ngay dưới bánh xe có 15 cánh cửa",
+        "đang canh nước cho cả dòng sông."
       ],
       "phrases": [
-        { "say": "Theo kế hoạch, toàn bộ dự án sửa chữa nâng cấp này dự kiến hoàn thành vào ngày ba mươi mốt tháng mười hai năm hai nghìn không trăm hai mươi bảy.", "pause": 0.0, "comma": 0.18, "temperature": 0.81, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "chot", "energy": 2, "why": "Mốc 31/12/2027"} }
+        {
+          "say": "Dự kiến cuối năm hai nghìn không trăm hai mươi bảy mới xong.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.78,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "bao_tin",
+            "energy": 2,
+            "why": "Mốc dự kiến"
+          }
+        },
+        {
+          "say": "Từ giờ tới đó, mỗi lần chạy xe qua Thảo Long, nhớ là ngay dưới bánh xe có mười lăm cánh cửa đang canh nước cho cả dòng sông.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.84,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "chot",
+            "energy": 3,
+            "why": "Khép vòng với câu mở"
+          }
+        }
       ],
-      "gap_after_sec": 0.22
+      "gap_after_sec": 0.26
     }
   ]
 }

@@ -1,28 +1,24 @@
-"""EP09: tổng hợp tiếng động riêng (sách cổ, chuông trầm chùa Thiên Mụ)."""
+"""EP09: tổng hợp tiếng động riêng của tập (sách cổ, dựng chùa, gió trên đồi, bút lông). Cách làm từng tiếng nằm ở scripts/foley.py."""
 import sys
 from pathlib import Path
-import numpy as np
 
 EP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(EP.parents[1] / "scripts"))
-from episode_sound import SR, add, concrete_thud, light_on, lowpass, save, span_set, tt  # noqa: E402
-
-
-def temple_gong():
-    t = tt(2.4)
-    y = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in ((110, 1.0, 1.3), (166, 0.55, 0.9), (247, 0.35, 0.65), (371, 0.18, 0.4)))
-    out = np.zeros((len(t), 2))
-    add(out, lowpass(y, 1600) * np.clip(t / 0.008, 0, 1), 0.0, 1.0)
-    return out
+import foley as F  # noqa: E402
+from episode_sound import save  # noqa: E402
 
 
 def main() -> int:
     out = lambda n, x, db=-3.0: save(EP / "sfx", n, x, db)
-    out("concrete_thud", concrete_thud())
-    out("temple_gong", temple_gong())
+    out("book_open", F.book_open())
+    out("page_turn", F.page_turn())
+    out("strike_out", F.ink_brush(0.5, 52))
+    out("brush", F.ink_brush(0.6, 53))
+    out("hill_gust", F.gust(1.9, 33))
+    out("temple_set", F.stone_step(1))
+    out("bell_far", F.bell(104, 4.5, 1815))
     for i in range(3):
-        out(f"span_set_{i + 1}", span_set(i))
-        out(f"light_on_{i + 1}", light_on(i))
+        out(f"wood_set_{i + 1}", F.wood_set(i))
     return 0
 
 

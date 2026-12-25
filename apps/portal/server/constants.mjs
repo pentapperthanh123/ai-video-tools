@@ -38,6 +38,9 @@ export const API_ROUTES = Object.freeze({
   PROJECT_EPISODES: "/api/projects/([a-z0-9_-]+)/episodes",
   PROJECT_EPISODE_DETAIL: "/api/projects/([a-z0-9_-]+)/episodes/([a-zA-Z0-9_-]+)",
   PROJECT_EPISODE_FILE: "/api/projects/([a-z0-9_-]+)/episodes/([a-zA-Z0-9_-]+)/file",
+  PROJECT_EPISODE_EXPORT_COVER: "/api/projects/([a-z0-9_-]+)/episodes/([a-zA-Z0-9_-]+)/export-cover",
+  PROJECT_EPISODE_PUBLISH_DRAFT: "/api/projects/([a-z0-9_-]+)/episodes/([a-zA-Z0-9_-]+)/publish-draft",
+  PROJECT_EPISODE_PUBLISH_REWRITE: "/api/projects/([a-z0-9_-]+)/episodes/([a-zA-Z0-9_-]+)/publish-rewrite",
   AGENT_STATUS: "/api/agent/status",
   AGENT_PROMPT: "/api/agent/prompt",
   AGENT_CONVERSATION: "/api/agent/conversations/([a-zA-Z0-9_-]+)",
@@ -82,6 +85,15 @@ export const EPISODE_FILTER = Object.freeze({
   STUB: "stub",
   HAS_MP4: "has_mp4",
   HAS_PREVIEW: "has_preview",
+});
+
+export const PUBLISH_FILTER = Object.freeze({
+  ALL: "all",
+  UNPUBLISHED_ANY: "unpublished_any",
+  TODO_YT: "todo_yt",
+  TODO_TT: "todo_tt",
+  TODO_FB: "todo_fb",
+  UNPINNED: "unpinned",
 });
 
 export const CATEGORY_LEVEL = Object.freeze({

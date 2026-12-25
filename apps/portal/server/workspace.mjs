@@ -3,6 +3,7 @@ import path from "node:path";
 import { writeJsonAtomic as writeJson } from "./atomic-write.mjs";
 import { STUDIO_ROOT, isSafeSlug } from "./security.mjs";
 import { cleanWatermark } from "./watermark-service.mjs";
+import { normalizePublishKit } from "./publish-kit-service.mjs";
 
 const readJson = (p, fallback = null) => {
   try {
@@ -317,10 +318,16 @@ const inspectEpisode = (projectDir, cfg, epDirName, distVideos) => {
   const { scenesCount, thumbnailRelPath, previewImages } = collectEpisodePreviews(projectDir, cfg, epDir, short);
 
   const epOutVideos = scanVideosInDir(projectDir, outDir, "episode");
+  const epDistVideos = scanVideosInDir(projectDir, path.join(epDir, "dist_final"), "dist_final");
   const matchingDist = distVideos.filter(
     (v) => v.name.startsWith(`${short}_`) || v.name.startsWith(`${short}-`) || v.name.startsWith(`${epDirName}_`) || v.name.startsWith(`${epDirName}-`),
   );
-  const videos = [...epOutVideos, ...matchingDist];
+  const seenRels = new Set();
+  const videos = [...epOutVideos, ...epDistVideos, ...matchingDist].filter((v) => {
+    if (seenRels.has(v.relPath)) return false;
+    seenRels.add(v.relPath);
+    return true;
+  });
 
   const masterMp3 = path.join(publicRoot, "audio", `${short}-master.mp3`);
   const srtFile = path.join(publicRoot, "subtitles", `${short}.srt`);
@@ -353,6 +360,7 @@ const inspectEpisode = (projectDir, cfg, epDirName, distVideos) => {
     qaProfile: override?.qa_profile ?? cfg.default_profile,
     overrideNote: override?.note ?? null,
     hashtags: Array.isArray(override?.hashtags) ? override.hashtags.map((t) => String(t).trim().replace(/^#+/, "")).filter(Boolean) : [],
+    publishKit: normalizePublishKit(override?.publish_kit),
     videos,
     readinessPct: Math.round((readinessScore / 7) * 100),
   };

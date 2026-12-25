@@ -3,17 +3,19 @@ import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "
 import { sceneEnterScale } from "@core/transitions";
 import { TopBar } from "../../sheet/chrome";
 import { ClockProvider, Sheet } from "../../sheet/kit";
-import { BrushWipe, PageWipe } from "../../sheet/wipes";
+import { BrushWipe, PageWipe, RollerWipe } from "../../sheet/wipes";
 import { NGUYEN_HOANG } from "../../three/sets/nguyenHoang";
 import { THUAN_AN } from "../../three/sets/thuanAn";
 import { Episode3D, Stage3D } from "../../three/Stage3D";
 import { REF_W } from "../../tokens";
 import { CHAPTERS } from "./beats";
 import { Chapters } from "./chapters";
+import { T_FIRST } from "./counts";
+import { EP08_MAP } from "./mapSet";
 import { SHOTS } from "./shots";
 import { CH } from "./ui";
 
-export const SETS = { [NGUYEN_HOANG.id]: NGUYEN_HOANG, [THUAN_AN.id]: THUAN_AN };
+export const SETS = { [EP08_MAP.id]: EP08_MAP, [NGUYEN_HOANG.id]: NGUYEN_HOANG, [THUAN_AN.id]: THUAN_AN };
 const COVER = "covers/ep08.png";
 const STAGE: Episode3D = { sets: SETS, shots: SHOTS, overlays: [] };
 
@@ -28,10 +30,10 @@ export const Ep08Body: React.FC = () => {
       <ClockProvider value={t}>
         <Sheet u={width / REF_W}>
           <Chapters />
-          <PageWipe at={CH.c2.start} />
-          <BrushWipe at={CH.c3.start} />
-          <PageWipe at={CH.c4.start} />
-          <BrushWipe at={CH.c5.start} />
+          <PageWipe at={T_FIRST} />
+          <RollerWipe at={CH.c3.start} coat="#f3c445" />
+          <BrushWipe at={CH.c4.start} />
+          <PageWipe at={CH.c5.start} />
           <TopBar tag="TẬP 08" chapters={CHAPTERS} />
         </Sheet>
       </ClockProvider>

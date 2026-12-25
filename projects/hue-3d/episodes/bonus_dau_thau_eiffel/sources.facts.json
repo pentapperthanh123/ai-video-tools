@@ -1,13 +1,18 @@
 {
-  "_doc": "BONUS v1: cut 55-65 s theo data/facts_lock.json#bonus_lock và tư liệu tập phụ đã lưu trong git history (2e5dc67^).",
-  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (bonus_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "_doc": "Tập phụ: nguồn dữ kiện của lời đọc bản 25/12/2026. Tra ngày 25/12/2026; tựa bài ghi lại theo đường dẫn; trang nào chỉ xem được phần tóm tắt thì ghi ngay ở tựa.",
+  "sources": [
+    {"id": "tuoitre_ky4", "author": null, "title": "Trường Tiền, chuyện chưa kể cây cầu lịch sử, kỳ 4: Sự thật dấu ấn Eiffel", "publisher": "Tuổi Trẻ", "date": "2021-08-06", "url": "https://tuoitre.vn/truong-tien-chuyen-chua-ke-cay-cau-lich-su-ky-4-su-that-dau-an-eiffel-20210806224701246.htm"},
+    {"id": "tuoitre_tacgia", "author": null, "title": "Ai mới là tác giả của cầu Trường Tiền?", "publisher": "Tuổi Trẻ", "date": "2021-05-10", "url": "https://tuoitre.vn/ai-moi-la-tac-gia-cua-cau-truong-tien-20210510214210998.htm"},
+    {"id": "tuoitre_hoso", "author": null, "title": "Hồ sơ quý về 2 lần hãng Eiffel đại trùng tu cầu Trường Tiền lịch sử", "publisher": "Tuổi Trẻ", "date": "2023-12-27", "url": "https://tuoitre.vn/ho-so-quy-ve-2-lan-hang-eiffel-dai-trung-tu-cau-truong-tien-lich-su-20231227231952197.htm"}
+  ],
   "facts": [
-    { "chapter": "c2", "claim": "Tháng 10/1897 xét 5 hồ sơ; Công báo Đông Dương 5/11/1897 ghi liên danh Schneider và Letellier trúng thầu.", "sources": ["facts_lock"], "status": "verified" },
-    { "chapter": "c3", "claim": "Công ty Levallois-Perret (Eiffel) trượt thầu, nhận 2.000 franc tiền thưởng giữ bản vẽ; theo TS. Trần Đình Hằng nhiều bản vẽ cổ lan mạng là bản trượt thầu.", "sources": ["facts_lock"], "status": "verified" },
-    { "chapter": "c4", "claim": "Năm 1937 lấy lại tên Eiffel, cùng thợ Huế đại tu 29 tháng, đưa lối đi bộ ra ngoài vòm và sơn nhũ bạc.", "sources": ["facts_lock"], "status": "verified" }
+    {"chapter": "c1", "claim": "Hãng tiền thân của Eiffel dự thầu nhưng bị loại; không xây cầu Trường Tiền.", "sources": ["tuoitre_ky4", "tuoitre_tacgia"], "status": "verified"},
+    {"chapter": "c2", "claim": "Năm 1897 có 5 hồ sơ; Schneider và Letellier được giao ngày 23/11.", "sources": ["tuoitre_ky4", "tuoitre_tacgia"], "status": "verified"},
+    {"chapter": "c3", "claim": "TS. Trần Đình Hằng: bản vẽ đang lan truyền là của bên trượt thầu.", "sources": ["tuoitre_tacgia", "tuoitre_ky4"], "status": "verified"},
+    {"chapter": "c4", "claim": "1937 lấy lại tên Eiffel; đại tu 29 tháng; quay lại sửa những năm 1953, 1954; có thợ rèn làng Hiền Lương.", "sources": ["tuoitre_hoso", "tuoitre_ky4"], "status": "verified"}
   ],
   "visuals": [
-    { "id": "eiffel_3d", "what": "Văn phòng đấu thầu Paris 1897 (5 hồ sơ) và cầu Trường Tiền 1937–1939", "origin": "Dựng bằng mã three.js (src/three/sets/eiffel.ts, truongTien.ts)", "license": "Original" },
-    { "id": "mascot", "what": "Mèo Mệ", "origin": "assets/public/mascot/*.png", "license": "Original" }
+    {"id": "eiffel_3d", "what": "Văn phòng đấu thầu Paris 1897 (5 hồ sơ) và cầu Trường Tiền 1937–1939", "origin": "Dựng bằng mã three.js (src/three/sets/eiffel.ts, truongTien.ts)", "license": "Original"},
+    {"id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original"}
   ]
 }

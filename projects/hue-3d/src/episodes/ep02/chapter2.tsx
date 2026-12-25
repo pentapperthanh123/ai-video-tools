@@ -97,7 +97,7 @@ const Yard: React.FC = () => {
       <Put x={W / 2} y={352} o={win(t, a, end)} s={0.7 + 0.3 * pop(t, a)} r={-1 + drift(t, 0.4, 2.8)}><Ink size={112}>XƯỞNG ĐÚC TIỀN</Ink></Put>
       {t >= B.c2_truong ? <Put x={W / 2} y={514} o={win(t, B.c2_truong, end)} s={0.5 + 0.5 * k} r={1.5 + drift(t, 0.5, 2.3)} style={{ ...box(GOLD, INK, "18px 44px 0"), ...display(136, INK) }}>= “TRƯỜNG”</Put> : null}
       <Pin shot={s} at={B.c2_bac} until={end} world={[128.6, 5, 10]} size={56} bg={PAPER} lift={64} dx={30}>BỜ BẮC</Pin>
-      <Pin shot={s} at={B.c2_bac + 0.4} until={end} world={[121, 0.4, 20]} size={50} bg="#8fd3ff" lift={56} dx={40}>SÔNG HƯƠNG</Pin>
+      <Pin shot={s} at={B.c2_bac + 0.4} until={end} world={[121, 0.4, 20]} size={50} bg="#8fd3ff" lift={56} dx={84}>SÔNG HƯƠNG</Pin>
     </>
   );
 };

@@ -9,7 +9,7 @@ import { TIMING } from "./timing";
 const base = makeEpisode3D({
   ep: "ep08",
   name: "EP08-Nguyen-Hoang-Thuan-An",
-  title: "“Hạc chầu Thiên Mụ” & cầu vượt cửa biển Thuận An (~2,36 km)",
+  title: "Hai cây cầu mới của Huế: cầu lọng vàng và cầu qua cửa biển",
   timing: TIMING,
   body: { sets: SETS, shots: SHOTS, overlays: [] },
   cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },
@@ -19,5 +19,6 @@ const OWN: Readonly<Record<string, React.FC>> = { "ep08-3d-body": Ep08Body, "ep0
 export const EP08_3D: EpisodeDef = {
   ...base,
   srtPath: "",
+  endFade: false,
   stills: base.stills.map((s) => ({ ...s, component: OWN[s.id] ?? s.component })),
 };

@@ -16,7 +16,7 @@ Skill ngoài `cartoon-3d-short` (nguồn `mromidev/claude-animated-shorts`, MIT,
 | Jokes are researched real facts | Chỉ dùng dữ kiện trong `data/facts_lock.json` hoặc tài liệu nguồn của người dùng. Thiếu thì ghi `[CẦN XÁC MINH]`. Giữ nguyên từ chỉ độ chắc chắn và cách ghi nguồn ("theo lời kể…") |
 | Mix music +3 dB / SFX −6 dB, −14 LUFS | Pipeline `video-audio-5layer`: `studio.py mix` / `qa-audio`, đích theo profile (`tiktok_9x16` −16 ± 1 LUFS, TP −1,5) |
 | Final 2K 1440×2560 `--scale 1.3333` | Mặc định 1080×1920, 30 fps theo profile. 2K chỉ khi người dùng yêu cầu |
-| Không intro/outro | Giống skill gốc: không intro, không outro, không mời xem tập khác. Sau chữ cuối có 1,2 s cho tiếng tắt dần (`tail_sec`), hình tối dần trong 0,6 s cuối (`end_fade_sec`) |
+| Không intro/outro | Giống skill gốc: không intro, không outro, không mời xem tập khác. Từ ep03: sau chữ cuối có 0,7 s cho tiếng tắt dần (`tail_sec`), hình giữ sáng tới hết (`endFade: false`). Ep01, ep02: 1,2 s, hình tối dần trong 0,6 s cuối (`end_fade_sec`) |
 | `npx remotion render` + mux tay | `python scripts/studio.py render` rồi `qa-video`. QA khung bằng `short_qa.py` của skill chỉ là bổ sung |
 | Opus max verifier mỗi vòng | Tùy chọn. Bắt buộc là gate của `video-core-qa` (layout, video, audio, chữ tiếng Việt) |
 

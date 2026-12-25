@@ -44,8 +44,8 @@
       "id": "ep01-c2-ly-lich",
       "chapter": "c2",
       "displayText": "Thật ra cây cầu thép dáng vành lược này dài tới 402,6 m nha. Hợp đồng được ký cuối năm 1897, rồi đến năm 1900 mới khánh thành dưới đời vua Thành Thái đấy.",
-      "spokenText": "Thật ra cây cầu thép dáng vành lược này dài tới bốn trăm linh hai phẩy sáu mét nha. Hợp đồng được ký cuối năm một tám chín bảy, rồi đến năm một nghìn chín trăm mới khánh thành dưới đời vua Thành Thái đấy.",
-      "text": "Thật ra cây cầu thép dáng vành lược này dài tới bốn trăm linh hai phẩy sáu mét nha. Hợp đồng được ký cuối năm một tám chín bảy, rồi đến năm một nghìn chín trăm mới khánh thành dưới đời vua Thành Thái đấy.",
+      "spokenText": "Thật ra cây cầu thép dáng vành lược này dài tới bốn trăm linh hai phẩy sáu mét nha. Hợp đồng được ký cuối năm một tám chín bảy, rồi đến năm một nghìn chín trăm, mới khánh thành dưới đời vua Thành Thái đấy.",
+      "text": "Thật ra cây cầu thép dáng vành lược này dài tới bốn trăm linh hai phẩy sáu mét nha. Hợp đồng được ký cuối năm một tám chín bảy, rồi đến năm một nghìn chín trăm, mới khánh thành dưới đời vua Thành Thái đấy.",
       "captions": [
         "Thật ra cây cầu thép dáng vành lược này",
         "dài tới 402,6 m nha.",
@@ -55,7 +55,7 @@
       ],
       "phrases": [
         { "say": "Thật ra cây cầu thép dáng vành lược này dài tới bốn trăm linh hai phẩy sáu mét nha.", "rate": 0, "pitch": 0, "volume": 0, "pause": 0.26, "comma": 0.2, "temperature": 0.68, "top_k": 22, "top_p": 0.91, "repetition_penalty": 1.2, "pause_scale": 0.92, "speed": 1.03, "take": 5, "delivery": {"style": "thong_tin", "energy": 2, "why": "Giới thiệu thông số cầu bằng giọng kể tự nhiên"} },
-        { "say": "Hợp đồng được ký cuối năm một tám chín bảy, rồi đến năm một nghìn chín trăm mới khánh thành dưới đời vua Thành Thái đấy.", "rate": 0, "pitch": 0, "volume": 0, "pause": 0.0, "comma": 0.22, "temperature": 0.68, "top_k": 22, "top_p": 0.91, "repetition_penalty": 1.2, "pause_scale": 0.95, "speed": 1.02, "take": 2, "delivery": {"style": "thong_tin", "energy": 2, "why": "Mốc năm tháng rõ ràng nhưng nối mạch mềm"} }
+        { "say": "Hợp đồng được ký cuối năm một tám chín bảy, rồi đến năm một nghìn chín trăm, mới khánh thành dưới đời vua Thành Thái đấy.", "rate": 0, "pitch": 0, "volume": 0, "pause": 0.0, "comma": 0.22, "temperature": 0.68, "top_k": 22, "top_p": 0.91, "repetition_penalty": 1.2, "pause_scale": 0.95, "speed": 1.02, "take": 4, "delivery": {"style": "thong_tin", "energy": 2, "why": "Mốc năm tháng rõ ràng nhưng nối mạch mềm"} }
       ],
       "gap_after_sec": 0.32
     },

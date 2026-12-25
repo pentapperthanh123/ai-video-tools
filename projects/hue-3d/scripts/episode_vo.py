@@ -69,12 +69,19 @@ def phrases_of(sc: dict) -> list[dict]:
 
 
 # ---------------------------------------------------------------- kiểm chữ
+# Tập nào cũng kết ở câu chốt nội dung: không móc sang tập khác, đuôi không quá dài.
+NEXT_EPISODE = re.compile(r"tập\s+(sau|tới|kế|tiếp)|(phần|video|kỳ)\s+(sau|tới|tiếp theo)|hẹn gặp lại|đón xem", re.I)
+TAIL_SEC = (0.5, 1.5)
+
+
 def check_script(cfg: dict) -> list[str]:
     err: list[str] = []
     chapters = [c["id"] for c in cfg["chapters"]]
     scenes = cfg["scenes"]
     if not 0.80 <= float(cfg["tempo"]) <= 1.20:
         err.append(f"tempo {cfg['tempo']} nằm ngoài 0.80-1.20")
+    if not TAIL_SEC[0] <= float(cfg["tail_sec"]) <= TAIL_SEC[1]:
+        err.append(f"tail_sec {cfg['tail_sec']} nằm ngoài {TAIL_SEC[0]}-{TAIL_SEC[1]}")
     for i, sc in enumerate(scenes):
         sid = sc["id"]
         for key in ("displayText", "spokenText", "text"):
@@ -83,6 +90,8 @@ def check_script(cfg: dict) -> list[str]:
                 err.append(f"{sid}.{key}: chưa chuẩn hóa NFC")
             if "  " in s or re.search(r"\s[,.;:?!]", s):
                 err.append(f"{sid}.{key}: thừa khoảng trắng")
+            if hit := NEXT_EPISODE.search(s):
+                err.append(f"{sid}.{key}: còn lời móc sang tập khác ('{hit.group(0)}')")
         if sc["text"] != sc["spokenText"]:
             err.append(f"{sid}: text khác spokenText")
         if re.search(r"\d|TS\.|\bm\b", sc["spokenText"]):

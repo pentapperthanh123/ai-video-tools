@@ -13,6 +13,7 @@ import { Batch, box, boxC, flat, metal, rng } from "../../three/kit";
 import { TRUONG_TIEN, TT, ttMid, ttX } from "../../three/sets/truongTien";
 import type { SetCtx, SetDef, SetInstance } from "../../three/sets/types";
 import { clamp01, lerp, SetParams, smoother } from "../../three/spec";
+import { PresenterParams, PresenterProps } from "./presenter";
 
 export const SET_ID = "ep01Bridge";
 /** half distance between the truss planes in the 1900 layout (walkways inside) */
@@ -20,7 +21,7 @@ export const TZ_IN = TT.TZ + 0.9;
 const GIRDER = "#8b939b", BRACE = "#aeb6bf"; // material keys of the shared set (kit.ts caches them by colour + name)
 
 /** what a shot of this episode may pass (on top of the shared set's own params) */
-export type BridgeParams = {
+export type BridgeParams = PresenterParams & {
   /** span -> 0..1, 0 = standing, 1 = lying in the river */
   readonly fall?: Readonly<Record<number, number>>;
   /** 0..6 spans already lifted into place (1897–1900 assembly) */
@@ -65,7 +66,7 @@ const isGroup = (o: THREE.Object3D): o is THREE.Group => (o as THREE.Group).isGr
 
 // ---- storm sea: a faceted grid whose heights and face tones are recomputed per frame ----
 const SEA = { x: TT.BANK_X + 1, z0: -230, z1: 190, cell: 5.2 };
-const seaHeight = (x: number, z: number, t: number) =>
+export const seaHeight = (x: number, z: number, t: number) =>
   1.05 * Math.sin(x * 0.085 + t * 1.9) * Math.cos(z * 0.06 - t * 1.25) +
   0.75 * Math.sin((x * 0.6 + z) * 0.13 - t * 2.6) +
   0.35 * Math.sin((x - z * 0.7) * 0.31 + t * 3.7);
@@ -255,6 +256,7 @@ export const EP01_BRIDGE: SetDef = {
 
     const sea = new StormSea(); G.add(sea.mesh);
     const pour = new PourDeck(); G.add(pour.group);
+    const presenter = new PresenterProps(); G.add(presenter.group);
 
     const mat4 = new THREE.Matrix4(), R = new THREE.Matrix4(), T0 = new THREE.Matrix4(), T1 = new THREE.Matrix4(), e = new THREE.Euler();
     const poseSpan = (g: THREE.Group, span: number, fall: number, lift: number, t: number) => {
@@ -314,6 +316,7 @@ export const EP01_BRIDGE: SetDef = {
         for (const b of boats) b.visible = swell <= 0.02;
         pour.group.visible = q.pour !== undefined;
         if (q.pour !== undefined) pour.pose(q.pour);
+        presenter.pose(q, cam, light);
       },
     };
   },

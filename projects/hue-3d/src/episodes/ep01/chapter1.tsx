@@ -45,7 +45,7 @@ export const Chapter1: React.FC = () => {
           {["c1b", "c1c"].map((id) => <Pin key={id} shot={SHOTS.find((s) => s.id === id)!} at={x} until={end + 0.05} world={TT_ANCHOR.spanTop(i + 1)} size={Math.max(34, 58 - i * 5)} lift={26}>{i + 1}</Pin>)}
         </React.Fragment>
       ))}
-      <Stamp x={600} y={1140} at={B.c1_rua + 0.25} until={end + 0.05} size={122} r={-5}>12 Ở ĐÂU?</Stamp>
+      <Stamp x={640} y={1092} at={B.c1_rua + 0.25} until={end + 0.05} size={122} r={-5}>12 Ở ĐÂU?</Stamp>
     </div>
   );
 };

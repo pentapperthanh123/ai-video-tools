@@ -11,7 +11,8 @@ export type CamKey = { readonly t: number; readonly pos: V3; readonly look: V3; 
 
 export type MascotPose = "neutral" | "surprised" | "magnifying_glass" | "pointing" | "reading_archive" | "shrug_question";
 /** stand: breathes and looks around · work: stirs the furnace, rolls paint · cheer: waves (with walkTo: walks) */
-export type FolkMode = "stand" | "work" | "cheer";
+/** holdL / holdR: that arm reaches out to a partner 0.72 m away (hands touch) · pray: palms together · row: works an oar */
+export type FolkMode = "stand" | "work" | "cheer" | "holdL" | "holdR" | "pray" | "row";
 export type FolkExpr = "neutral" | "grin" | "laugh" | "nervous" | "shock" | "relief" | "stern";
 /** facing: toward the camera (default), the walking direction, or a fixed angle in rad (0 = +z) */
 type Yaw = number | "camera" | "walk";
@@ -43,7 +44,7 @@ export type ActorSpec =
     }
   | {
       readonly kind: "folk"; // people (folk3d.ts)
-      readonly v: number; // outfit variant (toon.ts hueFolk; CREW ids from 100 up)
+      readonly v: number; // outfit variant (toon.ts hueFolk; CREW ids from 100 up, CAST ids from 110 up)
       readonly pos: V3;
       readonly walkTo?: V3;
       readonly yaw?: Yaw; // default: toward the camera, or the walking direction with walkTo

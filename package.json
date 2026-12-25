@@ -14,7 +14,7 @@
     "portal": "pnpm --filter @studio/portal dev",
     "portal:build": "pnpm --filter @studio/portal build",
     "portal:serve": "pnpm --filter @studio/portal start",
-    "portal:test": "node --test apps/portal/server/voice.test.mjs apps/portal/server/watermark.test.mjs apps/portal/server/stream.test.mjs apps/portal/server/llm.test.mjs",
+    "portal:test": "node --test apps/portal/server/voice.test.mjs apps/portal/server/watermark.test.mjs apps/portal/server/stream.test.mjs apps/portal/server/llm.test.mjs apps/portal/server/publish-kit.test.mjs",
     "portal:typecheck": "pnpm --filter @studio/portal typecheck",
     "voice": "node scripts/voice.mjs",
     "voice:samples": "python -X utf8 scripts/voice_samples.py",

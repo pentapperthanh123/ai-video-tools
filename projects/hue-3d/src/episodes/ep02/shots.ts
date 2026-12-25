@@ -1,9 +1,10 @@
 // EP02: the 3D camera stage, one shot list for the whole body. Every time is a VO beat (beats.ts), so the cut follows
-// the narration when the voice or the tempo changes. Mèo Mệ is in every shot: on foot beside the boards and in the yard of
-// the mint, on a Huế kite where the camera hangs over the river (SEAT).
+// the narration when the voice or the tempo changes. Mèo Mệ is in every shot and always stands on something: beside the
+// boards, in the yard of the mint, on the bank, on a sampan, or in a round window where the camera hangs high above (SEAT).
 import { MINT, MintParams, COIN_YAW } from "../../three/sets/workshop";
 import { TT } from "../../three/sets/truongTien";
-import { ActorSpec, clamp01, flyWith, lerp, MascotPose, ramp, SetParams, ShotSpec, V3 } from "../../three/spec";
+import { ActorSpec, CamKey, clamp01, lerp, MascotPose, ramp, SetParams, ShotSpec, V3 } from "../../three/spec";
+import { badgeWith, boatWith, staged, standAt } from "../ep01/presenter";
 import { BEATS as B, CHAPTERS } from "./beats";
 import { COAT_DUR, T_CHAR, T_COAT, T_COIN, T_CRACK, T_FERRY, T_GONE, T_HAMMER, T_POUR, T_SPAN, T_STRINGS } from "./counts";
 import { BridgeParams, CONCRETE, SCAFFOLD, SET_ID, STEEL } from "./set";
@@ -19,7 +20,7 @@ const span = (t: number, [a, b]: readonly number[]) => clamp01((t - a) / (b - a)
 /** the bridge as built in 1900: walkways inside the trusses, no balconies, no flag tower flag */
 const OLD_LAYOUT = { walk: "inside", balconies: false, flag: "none" } as const;
 /** sun behind the camera's shoulder, so that a board or a coin that faces us is lit */
-const FRONT = { sunAz: 142, sunEl: 42 } as const;
+const FRONT = { sunAz: 142, sunEl: 28 } as const;
 const YARD = { sunAz: 118, sunEl: 40 } as const;
 const concrete: V3 = [CONCRETE.x, CONCRETE.y, CONCRETE.z], steel: V3 = [STEEL.x, STEEL.y, STEEL.z];
 /** camera on the axis in front of the big coin */
@@ -69,14 +70,24 @@ const BY_CONCRETE: V3 = [-126.2, TT.DECK + 0.02, 2.8], BY_STEEL: V3 = [-123.4, T
 /** the people at the bridge end who call the name: outfit, x, z (their speech bubbles in chapter3.tsx hang over them) */
 export const CROWD = [[2, -126.2, -0.3], [3, -127, 0.85], [4, -126.4, 1.95], [5, -126, 3.05]] as const;
 
-type Seat = { readonly at?: ReadonlyArray<readonly [number, number]>; readonly px?: readonly number[]; readonly turn?: number };
-/** the kite in the shots without ground near the lens: place of the feet on the sheet and height in px, one per camera key,
- *  chosen so that no card or label of the chapter files lies over Mèo Mệ */
+type Seat = (cam: readonly CamKey[]) => ReturnType<typeof badgeWith>;
+const LOOK = { pose: POSES, talk: SPOKEN } as const;
+const badge = (px = 380, at?: readonly [number, number]): Seat => (cam) => badgeWith(cam, LOOK, { px, ...(at ? { at } : {}) });
+const boat = (o: Parameters<typeof boatWith>[2]): Seat => (cam) => boatWith(cam, LOOK, o);
+/** who carries Mèo Mệ in the shots without ground near the lens; places are chosen so that no card or label of the chapter
+ *  files lies over Mèo Mệ */
 const SEAT: Readonly<Record<string, Seat>> = {
-  c2a: {}, c2f: { px: [360] }, c2h: {}, c2i: {}, c2j: {},
-  c3a: {}, c3b: {}, c3c: {}, c3d: {}, c3f: {},
-  c4c: {}, c5b: {},
+  c2a: badge(), c2h: badge(), c2i: badge(380, [270, 1690]), c2j: badge(380, [270, 1690]) /* clear of the ferry and the landing */,
+  c3a: boat({ d: 18, h: 2.9 }), c3d: boat({ d: 19, h: 2.9 }),
+  c5b: badge(380, [260, 1690]), // clear of the scaffold
 };
+/** Mèo Mệ on level ground y, `d` metres ahead of the first camera key, at sheet column x */
+const onGround = (key: Omit<CamKey, "t">, x: number, d: number, y: number, h: number, turn = 0.2): ActorSpec => meo(standAt([{ t: 0, ...key }], 0, x, d, y), h, turn);
+/** paved walk on both banks of the bridge set */
+const WALK = TT.BANK + 0.04;
+/** moon and low evening sun over the shoulder of the camera: the face under the hat stays lit */
+const MOON = { sunAz: 135, sunEl: 32 } as const;
+const WARM = { sunAz: 138, sunEl: 24 } as const;
 
 const STAGE: readonly ShotSpec[] = [
   // ---------------- 1 · Một cầu, hai biển ----------------
@@ -143,8 +154,7 @@ const STAGE: readonly ShotSpec[] = [
     ],
     cast: [
       meo([151.3, Y, 8.85]),
-      caster(103, [170.5, Y, 19.4], { expr: "stern" }),
-      caster(101, [174.5, Y, 25.4], { walkTo: [171.6, Y, 22.6], from: B.c2_trinh - 0.05, to: B.c2_dap - 0.72 }),
+      caster(103, standAt([{ t: 0, pos: [139.2, 9.3, 4.6], look: [155, 7.5, 12.3], fov: 45.5 }], 0, 300, 23, Y), { expr: "stern" }),
     ],
   },
   {
@@ -193,12 +203,13 @@ const STAGE: readonly ShotSpec[] = [
     ],
   },
   {
-    id: "c2f", a: T_COIN, b: B.c2_thang - 0.04, set: MINT_ID, light: "golden", blur: 9, sunAz: 148, sunEl: 36, focus: MINT.COIN,
+    id: "c2f", a: T_COIN, b: B.c2_thang - 0.04, set: MINT_ID, light: "golden", blur: 9, sunAz: -148, sunEl: 40, focus: MINT.COIN,
     kicks: T_CHAR.map((at) => ({ at, amp: 0.4, frames: 5 })),
     params: (t) => M({
       fire: 1,
       coin: { k: ramp(t, T_COIN, 0.42), turn: -Math.PI * 2 * (1 - ramp(t, T_COIN, 0.75)) + 0.16 * Math.sin((t - T_COIN) * 1.5), lit: { canh: ramp(t, T_CHAR[0] - 0.03, 0.12), hung: ramp(t, T_CHAR[1] - 0.03, 0.12), thuan: ramp(t, T_CHAR[2] - 0.03, 0.12), bao: ramp(t, T_CHAR[3] - 0.03, 0.12) } },
     }),
+    cast: [onGround({ pos: coinCam(19, 1.1, -0.9), look: [146, 11.8, 0], fov: 41 }, 235, 22, Y, 2.6)],
     cam: [
       { t: T_COIN, pos: coinCam(20, 1.4, -2.4), look: [146, 11.6, 0], fov: 41, roll: 0.03 },
       { t: B.c2_thang - 0.04, pos: coinCam(18.4, 0.8, 0.6), look: [146, 12.0, 0], fov: 41, roll: -0.01 },
@@ -247,35 +258,38 @@ const STAGE: readonly ShotSpec[] = [
 
   // ---------------- 3 · Tên trên giấy tờ ----------------
   {
-    id: "c3a", a: C3.start, b: B.c3_khanh - 0.05, set: SET_ID, light: "golden", blur: 7, sunAz: 8, sunEl: 9,
+    id: "c3a", a: C3.start, b: B.c3_khanh - 0.05, set: SET_ID, light: "golden", blur: 7, ...WARM,
     params: () => P({ ...OLD_LAYOUT }),
     cam: [
-      { t: C3.start, pos: [-96, 6.4, 58], look: [10, 10, -10], fov: 42, roll: 0.03 },
-      { t: B.c3_khanh - 0.05, pos: [-74, 8.2, 50], look: [24, 10, -10], fov: 40, roll: -0.01 },
+      { t: C3.start, pos: [-96, 3.7, 58], look: [10, 11, -10], fov: 42, roll: 0.03 },
+      { t: B.c3_khanh - 0.05, pos: [-74, 4.5, 50], look: [24, 11, -10], fov: 40, roll: -0.01 },
     ],
   },
   {
-    id: "c3b", a: B.c3_khanh - 0.05, b: B.c3_day - 0.05, set: SET_ID, light: "day", blur: 0, sunAz: 100, sunEl: 40,
+    id: "c3b", a: B.c3_khanh - 0.05, b: B.c3_day - 0.05, set: SET_ID, light: "day", blur: 2, sunAz: 130, sunEl: 34,
     params: () => P({ ...OLD_LAYOUT }),
     cam: [
-      { t: B.c3_khanh - 0.05, pos: [-196, 26, 84], look: [-50, 22, 0], fov: 44, roll: -0.03 },
-      { t: B.c3_day - 0.05, pos: [-172, 32, 92], look: [-40, 22, 0], fov: 44, roll: 0.01 },
+      { t: B.c3_khanh - 0.05, pos: [-146.5, 8.1, 41], look: [-60, 12.5, -8], fov: 46, roll: -0.03 },
+      { t: B.c3_day - 0.05, pos: [-147.3, 8, 40.2], look: [-60, 12.5, -6], fov: 45, roll: 0.01 },
     ],
+    cast: [onGround({ pos: [-146.5, 8.1, 41], look: [-60, 12.5, -8], fov: 46 }, 300, 13, WALK, 2.4)],
   },
   {
     id: "c3c", a: B.c3_day - 0.05, b: B.c3_45 - 0.12, set: SET_ID, light: "storm", blur: 2,
     params: () => P({ ...OLD_LAYOUT }),
+    sunAz: 130, sunEl: 34,
     cam: [
-      { t: B.c3_day - 0.05, pos: [116, 13, 82], look: [30, 22, -8], fov: 45, roll: 0.03 },
-      { t: B.c3_45 - 0.12, pos: [96, 16, 94], look: [16, 22, -8], fov: 45, roll: -0.01 },
+      { t: B.c3_day - 0.05, pos: [145, 8.1, 50], look: [62, 12.5, -4], fov: 45, roll: 0.03 },
+      { t: B.c3_45 - 0.12, pos: [146, 8, 51.2], look: [62, 12.5, -7], fov: 45, roll: -0.01 },
     ],
+    cast: [onGround({ pos: [145, 8.1, 50], look: [62, 12.5, -4], fov: 45 }, 300, 13, WALK, 2.4)],
   },
   {
-    id: "c3d", a: B.c3_45 - 0.12, b: B.c3_hue - 0.05, set: SET_ID, light: "golden", blur: 3, sunAz: -26, sunEl: 13,
+    id: "c3d", a: B.c3_45 - 0.12, b: B.c3_hue - 0.05, set: SET_ID, light: "golden", blur: 3, ...WARM,
     params: () => P({ paint: "grey", flag: "none" }),
     cam: [
-      { t: B.c3_45 - 0.12, pos: [-30, 9, -84], look: [-66, 21, 0], fov: 45, roll: -0.03 },
-      { t: B.c3_hue - 0.05, pos: [-52, 11, -92], look: [-70, 21, 0], fov: 45, roll: 0.01 },
+      { t: B.c3_45 - 0.12, pos: [-30, 4, -84], look: [-66, 14, 0], fov: 45, roll: -0.03 },
+      { t: B.c3_hue - 0.05, pos: [-52, 4.8, -92], look: [-70, 14, 0], fov: 45, roll: 0.01 },
     ],
   },
   {
@@ -294,18 +308,19 @@ const STAGE: readonly ShotSpec[] = [
     ],
   },
   {
-    id: "c3f", a: B.c3_75 - 0.08, b: C3.end, set: SET_ID, light: "day", blur: 0, sunAz: 96, sunEl: 40,
+    id: "c3f", a: B.c3_75 - 0.08, b: C3.end, set: SET_ID, light: "day", blur: 2, sunAz: -132, sunEl: 34,
     kicks: [{ at: B.c3_chinh, amp: 1.2, frames: 8 }],
     params: () => P({ paint: "lamxam" }),
     cam: [
-      { t: B.c3_75 - 0.08, pos: [-206, 34, 96], look: [-44, 23, 0], fov: 45, roll: 0.03 },
-      { t: C3.end, pos: [-186, 42, 108], look: [-34, 23, 0], fov: 45, roll: -0.01 },
+      { t: B.c3_75 - 0.08, pos: [-141, 8.2, -62], look: [-62, 12, -8], fov: 46, roll: 0.03 },
+      { t: C3.end, pos: [-142.1, 8, -61.5], look: [-61.5, 12, -9.5], fov: 46, roll: -0.01 },
     ],
+    cast: [onGround({ pos: [-141, 8.2, -62], look: [-62, 12, -8], fov: 46 }, 300, 12.5, WALK, 2.4)],
   },
 
   // ---------------- 4 · Trường hay Tràng? ----------------
   {
-    id: "c4a", a: C4.start, b: B.c4_hai - 0.06, set: SET_ID, light: "night", blur: 5, focus: steel,
+    id: "c4a", a: C4.start, b: B.c4_hai - 0.06, set: SET_ID, light: "night", ...MOON, blur: 5, focus: steel,
     params: () => P({ boards: true, boardGlow: 1, lights: true }),
     cam: [
       { t: C4.start, pos: [-140, 11.4, -0.4], look: [-121, 11.4, -3.6], fov: 44, roll: 0.06 },
@@ -323,16 +338,16 @@ const STAGE: readonly ShotSpec[] = [
     cast: [meo([140.1, Y, -4.1], 2)],
   },
   {
-    id: "c4c", a: B.c4_hanoi - 0.06, b: B.c4_hue - 0.06, set: MINT_ID, light: "day", blur: 0, sunAz: 110, sunEl: 40,
+    id: "c4c", a: B.c4_hanoi - 0.06, b: B.c4_hue - 0.06, set: MINT_ID, light: "day", blur: 2, sunAz: 130, sunEl: 36,
     params: () => M({ fire: 1, coins: 1 }),
     cam: [
-      { t: B.c4_hanoi - 0.06, pos: [117, 23, -24], look: [152, 12.5, -3], fov: 46, roll: 0.03 },
-      { t: B.c4_hue - 0.06, pos: [112, 27, -14], look: [152, 12.5, -1], fov: 46, roll: -0.01 },
+      { t: B.c4_hanoi - 0.06, pos: [128, 9.4, 22], look: [150, 9, 2], fov: 46, roll: 0.03 },
+      { t: B.c4_hue - 0.06, pos: [127, 9.8, 22.6], look: [150, 9.3, 2.2], fov: 46, roll: -0.01 },
     ],
-    cast: [caster(100, [152, Y, 2]), caster(101, [144, Y, 4]), caster(103, [147, Y, -13]), caster(102, [148, Y, -5])],
+    cast: [onGround({ pos: [128, 9.4, 22], look: [150, 9, 2], fov: 46 }, 300, 12.5, Y, 2.2), caster(100, [152, Y, 2]), caster(101, [144, Y, 4]), caster(103, [147, Y, -13]), caster(102, [148, Y, -5])],
   },
   {
-    id: "c4d", a: B.c4_hue - 0.06, b: B.c4_sao - 0.08, set: SET_ID, light: "night", blur: 5, focus: steel,
+    id: "c4d", a: B.c4_hue - 0.06, b: B.c4_sao - 0.08, set: SET_ID, light: "night", ...MOON, blur: 5, focus: steel,
     kicks: [{ at: B.c4_sat, amp: 0.5, frames: 6 }],
     params: () => P({ boards: true, boardGlow: 1, lights: true }),
     cam: [
@@ -343,7 +358,7 @@ const STAGE: readonly ShotSpec[] = [
     cast: [meo(BY_STEEL)],
   },
   {
-    id: "c4e", a: B.c4_sao - 0.08, b: C4.end, set: SET_ID, light: "night", blur: 2,
+    id: "c4e", a: B.c4_sao - 0.08, b: C4.end, set: SET_ID, light: "night", ...MOON, blur: 2,
     kicks: [{ at: B.c4_khong, amp: 0.7, frames: 7 }],
     params: () => P({ boards: true, boardGlow: 1, lights: "rainbow" }),
     cam: [
@@ -365,7 +380,7 @@ const STAGE: readonly ShotSpec[] = [
     cast: [meo(BY_CONCRETE, 2.1)],
   },
   {
-    id: "c5b", a: B.c5_26 - 0.06, b: B.c5_bao - 0.06, set: SET_ID, light: "night", blur: 0,
+    id: "c5b", a: B.c5_26 - 0.06, b: B.c5_bao - 0.06, set: SET_ID, light: "night", ...MOON, blur: 0,
     params: (t) => P({ boards: true, scaffold: true, coat: T_COAT.map((x) => ramp(t, x, COAT_DUR)) }),
     cam: [
       { t: B.c5_26 - 0.06, pos: [-107, 14.4, 21], look: [-91, 12.6, 3], fov: 45, roll: 0.03 },
@@ -400,10 +415,7 @@ const STAGE: readonly ShotSpec[] = [
   },
 ];
 
-export const SHOTS: readonly ShotSpec[] = STAGE.map((s) => {
-  const seat = SEAT[s.id];
-  return seat ? { ...s, cast: [...flyWith(s.cam, { pose: POSES, talk: SPOKEN, h: 1.8, at: [[290, 1560]], px: [380], turn: 0.2, lamp: s.light === "night" || s.light === "storm", ...seat }), ...(s.cast ?? [])] } : s;
-});
+export const SHOTS: readonly ShotSpec[] = STAGE.map((s) => { const seat = SEAT[s.id]; return seat ? staged(s, seat(s.cam)) : s; });
 
 export const shotOf = (id: string): ShotSpec => {
   const s = SHOTS.find((x) => x.id === id);

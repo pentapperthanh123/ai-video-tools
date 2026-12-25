@@ -1,9 +1,10 @@
-﻿import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Check, ChevronRight, Film, FolderKanban, FolderPlus, Hash, Image as ImageIcon, Play, Save, Sliders, Tags } from "lucide-react";
 import { api, formatBytes } from "../api/client";
 import { FilterBar } from "../components/FilterBar";
 import { Modal } from "../components/Modal";
 import { PaginationBar } from "../components/PaginationBar";
+import { PublishStatusPills } from "../components/PublishStatusPills";
 import { ProjectStatusBadge } from "../components/StatusBadge";
 import { VoiceSelect } from "../components/VoiceSelect";
 import { PAGE_SIZE_OPTIONS } from "../constants/api";
@@ -13,6 +14,7 @@ import {
   EPISODE_FILTER_OPTIONS,
   NO_BOX_SUBTITLE_EFFECTS,
   PROJECT_STATUS_OPTIONS,
+  PUBLISH_FILTER_OPTIONS,
   SUBTITLE_EFFECT_OPTIONS,
 } from "../constants/studio";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
@@ -138,6 +140,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
 
   const [epQuery, setEpQuery] = useState("");
   const [epFilter, setEpFilter] = useState("all");
+  const [publishFilter, setPublishFilter] = useState("all");
   const debouncedEpQuery = useDebouncedValue(epQuery, 220);
 
   const {
@@ -152,13 +155,14 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
       const res = await api.getCategoryEpisodes(category.id, {
         q: debouncedEpQuery,
         filter: epFilter,
+        publishFilter,
         page,
         pageSize,
       });
       return { items: res.episodes, pagination: res.pagination };
     },
-    [category.id, debouncedEpQuery, epFilter, allProjects.length],
-    12,
+    [category.id, debouncedEpQuery, epFilter, publishFilter, allProjects.length],
+    24,
   );
 
   const [previewEp, setPreviewEp] = useState<EpisodeInfo | null>(null);
@@ -356,11 +360,20 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
               value: epFilter,
               onChange: setEpFilter,
               options: EPISODE_FILTER_OPTIONS,
+              ariaLabel: "Lọc tiến độ video",
+            },
+            {
+              key: "publishFilter",
+              value: publishFilter,
+              onChange: setPublishFilter,
+              options: PUBLISH_FILTER_OPTIONS,
+              ariaLabel: "Lọc trạng thái đăng bài",
             },
           ]}
           onReset={() => {
             setEpQuery("");
             setEpFilter("all");
+            setPublishFilter("all");
           }}
         />
 
@@ -402,11 +415,20 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
                     </div>
                   </div>
                   <div className="ep-body">
-                    <div className="row-between">
-                      <span className="mono small subtle">
+                    <div className="row-between" style={{ gap: 6 }}>
+                      <span className="mono small subtle" title={ep.qaProfile}>
                         {pSlug} · {ep.short}
                       </span>
-                      <span className="mono small subtle">{ep.qaProfile}</span>
+                      <PublishStatusPills
+                        projectSlug={pSlug}
+                        epId={ep.id}
+                        epShort={ep.short}
+                        publishKit={ep.publishKit}
+                        onUpdated={() => {
+                          if (publishFilter !== "all") refreshEpList();
+                        }}
+                        onToast={onToast}
+                      />
                     </div>
                     <div className="ep-title" title={ep.title}>
                       {ep.title}

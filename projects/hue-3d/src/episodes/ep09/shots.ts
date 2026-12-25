@@ -1,221 +1,108 @@
-// EP09: 10-shot tour alternating between Chùa Thiên Mụ (Đồi Hà Khê) and 1555 Archive room with 3D Mèo Mệ.
-import { ARCHIVE } from "../../three/sets/archive";
-import { THIEN_MU, ThienMuParams, TM } from "../../three/sets/thienMu";
-import { ramp, SetParams, ShotSpec } from "../../three/spec";
+// EP09: older than 1601. Era rules: before 1601 only a small thatched temple stands on the hill; the timber temple rises in
+// 1601; tower and gate are there from 1844 on, so 1862 has them and today has them.
+import { meoWith, nguoi } from "../../three/actors";
+import { ARCHIVE, type ArchiveParams } from "../../three/sets/archive";
+import { BOAT_Y, hillY, THIEN_MU, TM, type ThienMuParams } from "../../three/sets/thienMu";
+import { camEase, clamp01, lerp, ramp, SetParams, ShotSpec } from "../../three/spec";
 import { BEATS as B, CHAPTERS } from "./beats";
-import { SPOKEN } from "./ui";
+import { T_BOOK, T_TEMPLE } from "./counts";
+import { say, SPOKEN } from "./ui";
 
-const [C1, C2, C3, C4, C5] = CHAPTERS;
-const P = (p: ThienMuParams & SetParams): SetParams => p;
-export const TM_ID = THIEN_MU.id;
-export const AR_ID = ARCHIVE.id;
-const YARD_Y = TM.HILL_Y + 0.15;
+const [C1, C2, C3, C4, C5] = CHAPTERS, S = THIEN_MU.id, A = ARCHIVE.id, GY = TM.HILL_Y + 0.07, QUAY = 2.26;
+const P = (p: ThienMuParams): SetParams => p, Q = (p: ArchiveParams): SetParams => p, meo = meoWith(SPOKEN);
+export const END = C5.end + 1;
+const on = (x: number, z: number) => [x, hillY(x, z) + 0.02, z] as const;
+
+const K1 = B.c1_sach - 0.42, K2 = say("Lúc đó") - 0.14, K3 = say("Chuyện kể") + 0.5, K4 = say("Chúa nghe vậy") - 0.12, K5 = say("Sợ chữ") - 0.12, K6 = say("Phải kiêng") - 0.12, K7 = say("Vậy nên") - 0.12;
+/** 1558: the party comes upriver and lands as the sentence ends */
+const sail = (t: number) => camEase(clamp01((t - K2) / (C2.end - K2)));
+export const LORD = (t: number) => [lerp(19.4, 1.6, sail(t)), BOAT_Y, lerp(62, 56.5, sail(t))] as const;
 
 export const SHOTS: readonly ShotSpec[] = [
-  // 1. Ch1 Hook: sunset plaza in front of Tháp Phước Duyên asking about 1601
-  {
-    id: "c1a", a: 0, b: B.c1_truoc - 0.15, set: TM_ID, light: "golden", blur: 0, sunAz: 118, sunEl: 32,
-    params: () => P({ pavilion: 1, lanterns: 0.6 }),
-    cast: [
-      {
-        kind: "mascot",
-        pos: [-13, YARD_Y, 7],
-        yaw: -0.35,
-        h: 3.3,
-        pose: [{ t: 0, pose: "shrug_question" }],
-        talk: SPOKEN,
-        from: 0,
-        to: B.c1_truoc - 0.15,
-      },
-    ],
-    cam: [
-      { t: 0, pos: [-34, 21, 34], look: [-3, 15, -4], fov: 46, roll: -0.02 },
-      { t: B.c1_truoc - 0.15, pos: [-26, 17, 26], look: [-2, 15, -4], fov: 45, roll: 0.01 },
-    ],
+  { // 1. from the landing: the pagoda everybody knows, between the four pillars
+    id: "c1a", a: 0, b: K1, set: S, light: "day", sunAz: -138, sunEl: 27,
+    params: () => P({ era: "now" }),
+    cast: [meo(0, K1, [-1.95, QUAY, 48.3], [[0, "pointing"], [B.c1_khong, "shrug_question"]], { turn: 0.3, h: 2.9 })],
+    kicks: [{ at: B.c1_khong, amp: 0.7, frames: 6 }],
+    cam: [{ t: 0, pos: [0.5, 4.2, 63.5], look: [-0.5, 15.6, 0], fov: 50 }, { t: K1, pos: [0.3, 4.3, 60.5], look: [-0.4, 15.4, 0], fov: 49 }],
   },
-  // 2. Ch1 reveal: "có mặt từ trước đó!"
-  {
-    id: "c1b", a: B.c1_truoc - 0.15, b: C1.end, set: TM_ID, light: "golden", blur: 0, sunAz: 114, sunEl: 32,
-    kicks: [{ at: B.c1_truoc, amp: 0.85, frames: 7 }],
-    params: () => P({ pavilion: 1, lanterns: 0.8 }),
-    cast: [
-      {
-        kind: "mascot",
-        pos: [-11, YARD_Y, 5],
-        yaw: -0.3,
-        h: 3.3,
-        pose: [{ t: B.c1_truoc - 0.15, pose: "surprised" }],
-        talk: SPOKEN,
-        from: B.c1_truoc - 0.15,
-        to: C1.end,
-      },
-    ],
-    cam: [
-      { t: B.c1_truoc - 0.15, pos: [-28, 17.5, 30], look: [-3, 14.5, -4], fov: 46, roll: 0.01 },
-      { t: C1.end, pos: [-26, 19, 28], look: [-2, 14.0, -6], fov: 46, roll: -0.01 },
-    ],
+  { // 2. an old book on a scholar's desk, still shut
+    id: "c1b", a: K1, b: C1.end, set: A, light: "day", sunAz: 142, sunEl: 34,
+    params: () => Q({ open: 0 }),
+    cast: [meo(K1, C1.end, [-2.62, 1, 0.75], [[0, "magnifying_glass"], [B.c1_nua, "surprised"]], { turn: 0.25, h: 1.72 })],
+    fx: [{ kind: "stars", at: B.c1_sach + 0.05, pos: [-0.85, 3.4, 0.4], size: 1.7 }],
+    cam: [{ t: K1, pos: [-1.0, 3.3, 8.3], look: [-1.45, 2.6, -0.4], fov: 52 }, { t: C1.end, pos: [-1.2, 3.2, 7.5], look: [-1.5, 2.55, -0.4], fov: 50 }],
   },
-  // 3. Ch2 Archive desk inspection: Ô châu cận lục (1555)
-  {
-    id: "c2a", a: C2.start, b: B.c2_1558 - 1.5, set: AR_ID, light: "golden", blur: 2, sunAz: 115, sunEl: 36, focus: [0, 5, -2],
-    params: (t) => ({ bookHl: ramp(t, B.c2_1555 - 0.2, 0.5) }),
-    cast: [
-      {
-        kind: "mascot",
-        pos: [4.8, 4.4, -1.2],
-        yaw: -0.45,
-        h: 2.2,
-        pose: [{ t: C2.start, pose: "reading_archive" }],
-        talk: SPOKEN,
-        from: C2.start,
-        to: B.c2_1558 - 1.5,
-      },
-    ],
-    cam: [
-      { t: C2.start, pos: [-7, 10.5, 14], look: [3.2, 5.2, -1.5], fov: 46, roll: 0.01 },
-      { t: B.c2_1558 - 1.5, pos: [-5, 10, 12.8], look: [3.4, 5.0, -1.5], fov: 45, roll: -0.01 },
-    ],
+  { // 3. it opens: title, year, the land it describes
+    id: "c2a", a: C2.start, b: K2, set: A, light: "day", sunAz: 142, sunEl: 34, focus: [0, 2.4, 0],
+    params: (t) => Q({ open: clamp01((t - T_BOOK[0]) / 0.75), leaf: clamp01((t - T_BOOK[1]) / 0.65) }),
+    cam: [{ t: C2.start, pos: [0.5, 3.5, 6.9], look: [0, 2.2, -0.4], fov: 56 }, { t: K2, pos: [0, 3.3, 5.9], look: [0, 2.15, -0.4], fov: 56 }],
   },
-  // 4. Ch2 close-up confirming presence before 1558
-  {
-    id: "c2b", a: B.c2_1558 - 1.5, b: C2.end, set: AR_ID, light: "golden", blur: 2, sunAz: 115, sunEl: 36, focus: [0, 5, -2],
-    kicks: [{ at: B.c2_1558, amp: 0.7, frames: 6 }],
-    params: () => ({ bookHl: 1 }),
-    cast: [
-      {
-        kind: "mascot",
-        pos: [4.6, 4.4, -1.0],
-        yaw: -0.4,
-        h: 2.2,
-        pose: [{ t: B.c2_1558 - 1.5, pose: "pointing" }],
-        talk: SPOKEN,
-        from: B.c2_1558 - 1.5,
-        to: C2.end,
-      },
-    ],
-    cam: [
-      { t: B.c2_1558 - 1.5, pos: [-4.5, 9.8, 12.5], look: [3.2, 5.2, -1.2], fov: 46, roll: -0.01 },
-      { t: C2.end, pos: [-3.0, 9.4, 11.8], look: [3.3, 5.0, -1.2], fov: 45, roll: 0.01 },
-    ],
+  { // 4. 1558: Nguyễn Hoàng comes by water; only the thatched temple is on the hill
+    id: "c2b", a: K2, b: C2.end, set: S, light: "day", sunAz: 140, sunEl: 38,
+    params: (t) => { const k = sail(t); return P({ era: "hill", pennants: true, fleet: [{ x: lerp(22, 4.2, k), z: lerp(62, 56.5, k), yaw: -Math.PI / 2 - 0.06 }, { x: lerp(36, 18.6, k), z: lerp(67, 63, k), yaw: -Math.PI / 2 }, { x: lerp(50, 33, k), z: lerp(60, 56, k), yaw: -Math.PI / 2 }] }); },
+    cast: [nguoi(111, K2, C2.end, [19.4, BOAT_Y, 62], { walkTo: [1.6, BOAT_Y, 56.5], yaw: -0.5, scale: 1.45 }), nguoi(103, K2, C2.end, [25.6, BOAT_Y, 62.2], { walkTo: [7.8, BOAT_Y, 56.7], yaw: -1.4, mode: "row", scale: 1.3 }), nguoi(100, K2, C2.end, [33.4, BOAT_Y, 67], { walkTo: [16, BOAT_Y, 63], yaw: -0.9, scale: 1.3 }), nguoi(101, K2, C2.end, [39.4, BOAT_Y, 67.2], { walkTo: [22, BOAT_Y, 63.2], yaw: -1.4, mode: "row", scale: 1.3 }), nguoi(1, K2, C2.end, on(2.2, 42.3), { yaw: 0.9, scale: 1.4 }), nguoi(2, K2, C2.end, on(0.6, 41.8), { yaw: 1.0, scale: 1.4 })],
+    cam: [{ t: K2, pos: [13, 8.6, 90], look: [8.4, 8.2, 40], fov: 46 }, { t: C2.end, pos: [5.4, 5.2, 77], look: [1.4, 7.6, 40], fov: 47 }],
   },
-  // 5. Ch3 Daylight Đồi Hà Khê courtyard — what happened in 1601?
-  {
-    id: "c3a", a: C3.start, b: B.c3_dunglai - 0.4, set: TM_ID, light: "day", blur: 0, sunAz: 112, sunEl: 40,
-    params: () => P({ pavilion: 1 }),
-    cast: [
-      {
-        kind: "mascot",
-        pos: [-14, YARD_Y, -2],
-        yaw: -0.35,
-        h: 3.3,
-        pose: [{ t: C3.start, pose: "shrug_question" }],
-        talk: SPOKEN,
-        from: C3.start,
-        to: B.c3_dunglai - 0.4,
-      },
-    ],
-    cam: [
-      { t: C3.start, pos: [-34, 19, 22], look: [-4, 13.5, -16], fov: 46, roll: -0.01 },
-      { t: B.c3_dunglai - 0.4, pos: [-28, 17, 16], look: [-3, 13.5, -16], fov: 45, roll: 0.01 },
-    ],
+  { // 5. 1601: a proper temple in place of the old one
+    id: "c3a", a: C3.start, b: K3, set: S, light: "day", sunAz: -142, sunEl: 24,
+    params: (t) => P({ era: "old", temple: clamp01((t - T_TEMPLE[0]) / 0.7) }),
+    cast: [nguoi(111, C3.start, K3, on(-3.3, 13.2), { yaw: 2.6, scale: 1.3, expr: "stern" }), nguoi(113, C3.start, K3, on(-4.7, 10.6), { yaw: 2.4, scale: 1.25 }), nguoi(102, C3.start, K3, on(3.4, 3.4), { mode: "work", scale: 1.15 }), nguoi(103, C3.start, K3, on(5.2, 4.6), { mode: "work", scale: 1.15 })],
+    fx: [{ kind: "puff", at: T_TEMPLE[0] + 0.32, pos: [-7, 10, -4], size: 5 }, { kind: "puff", at: T_TEMPLE[0] + 0.4, pos: [6, 10, -4], size: 5.5 }, { kind: "stars", at: T_TEMPLE[0] + 0.55, pos: [0, 17.5, -10], size: 4 }],
+    kicks: [{ at: T_TEMPLE[0] + 0.5, amp: 0.9, frames: 7 }],
+    cam: [{ t: C3.start, pos: [-4.6, 11.6, 25.5], look: [0, 12.9, -8], fov: 54 }, { t: K3, pos: [-3.4, 11.3, 23.8], look: [0, 12.9, -8], fov: 52 }],
   },
-  // 6. Ch3 Major 1601 rebuilding attached to Lord Nguyễn Hoàng
-  {
-    id: "c3b", a: B.c3_dunglai - 0.4, b: C3.end, set: TM_ID, light: "day", blur: 0, sunAz: 116, sunEl: 38,
-    kicks: [{ at: B.c3_dunglai, amp: 0.85, frames: 7 }],
-    params: () => P({ pavilion: 1, lanterns: 0.4 }),
-    cast: [
-      {
-        kind: "mascot",
-        pos: [-10, YARD_Y, -18],
-        yaw: -0.35,
-        h: 3.3,
-        pose: [{ t: B.c3_dunglai - 0.4, pose: "pointing" }],
-        talk: SPOKEN,
-        from: B.c3_dunglai - 0.4,
-        to: C3.end,
-      },
-    ],
-    cam: [
-      { t: B.c3_dunglai - 0.4, pos: [-28, 18, 8], look: [-2, 13, -28], fov: 45, roll: 0.01 },
-      { t: C3.end, pos: [-24, 16, 4], look: [-1, 13, -28], fov: 45, roll: -0.01 },
-    ],
+  { // 6. the legend: the old lady in red on the hill
+    id: "c3b", a: K3, b: K4, set: S, light: "golden", sunAz: 146, sunEl: 22,
+    params: () => P({ era: "hill" }),
+    cast: [nguoi(110, B.c3_balao - 0.08, K4, on(0.25, 12.6), { scale: 1.42, expr: "grin", yaw: -0.1 }), nguoi(1, K3, K4, on(-2.0, 9.6), { yaw: 0.7, expr: "shock" }), nguoi(2, K3, K4, on(2.5, 9.2), { yaw: -0.7, expr: "shock" })],
+    fx: [{ kind: "puff", at: B.c3_balao - 0.1, pos: [0.25, 10.4, 13], size: 2.6, color: "#fff0c0" }, { kind: "stars", at: B.c3_balao, pos: [0.25, 11.5, 11.6], size: 3.6 }],
+    cam: [{ t: K3, pos: [-1.6, 10.9, 21.4], look: [0.2, 11.3, 11], fov: 48 }, { t: B.c3_aodo, pos: [-1.0, 10.8, 20.0], look: [0.2, 11.2, 11], fov: 46 }, { t: K4, pos: [-0.3, 10.7, 19.0], look: [0.2, 11.35, 11], fov: 46 }],
   },
-  // 7. Ch4 1862 King Tự Đức renamed it Linh Mụ
-  {
-    id: "c4a", a: C4.start, b: B.c4_hai - 0.4, set: TM_ID, light: "golden", blur: 0, sunAz: 98, sunEl: 28,
-    params: () => P({ pavilion: 1, lanterns: 0.9 }),
-    cast: [
-      {
-        kind: "mascot",
-        pos: [-12, YARD_Y, 4],
-        yaw: -0.35,
-        h: 3.3,
-        pose: [{ t: C4.start, pose: "reading_archive" }],
-        talk: SPOKEN,
-        from: C4.start,
-        to: B.c4_hai - 0.4,
-      },
-    ],
-    cam: [
-      { t: C4.start, pos: [-32, 18, 26], look: [-3, 14, -8], fov: 46, roll: 0.01 },
-      { t: B.c4_hai - 0.4, pos: [-26, 17, 22], look: [-2, 14, -8], fov: 45, roll: -0.01 },
-    ],
+  { // 7. the lord hears it, the temple gets its name
+    id: "c3c", a: K4, b: C3.end, set: S, light: "day", sunAz: -142, sunEl: 22,
+    params: () => P({ era: "old" }),
+    cast: [nguoi(111, K4, C3.end, on(-1.5, 3.2), { scale: 1.3, expr: "grin", yaw: -0.2 }), nguoi(113, K4, C3.end, on(0.9, 2.6), { scale: 1.2 }), nguoi(1, K4, C3.end, on(-4.0, 0.8), { scale: 1.15 }), nguoi(2, K4, C3.end, on(3.2, 0.9), { scale: 1.15 })],
+    fx: [{ kind: "stars", at: B.c3_thienmu, pos: [0, 17.6, -8], size: 4.5 }],
+    cam: [{ t: K4, pos: [-4.4, 10.8, 14.6], look: [0, 13.4, -8], fov: 54 }, { t: C3.end, pos: [-2.6, 10.6, 12.8], look: [0, 13.4, -8], fov: 52 }],
   },
-  // 8. Ch4 Both names Thiên Mụ & Linh Mụ coexist today
-  {
-    id: "c4b", a: B.c4_hai - 0.4, b: C4.end, set: TM_ID, light: "golden", blur: 0, sunAz: 92, sunEl: 26,
-    kicks: [{ at: B.c4_hai, amp: 0.75, frames: 6 }],
-    params: () => P({ pavilion: 1, towerLit: 0.45, lanterns: 1 }),
-    cast: [
-      {
-        kind: "mascot",
-        pos: [-10, YARD_Y, 6],
-        yaw: -0.3,
-        h: 3.3,
-        pose: [{ t: B.c4_hai - 0.4, pose: "neutral" }],
-        talk: SPOKEN,
-        from: B.c4_hai - 0.4,
-        to: C4.end,
-      },
-    ],
-    cam: [
-      { t: B.c4_hai - 0.4, pos: [-28, 17, 29], look: [-3, 14.5, -6], fov: 46, roll: -0.01 },
-      { t: C4.end, pos: [-25, 18.5, 32], look: [-2, 14.5, -8], fov: 46, roll: 0.01 },
-    ],
+  { // 8. 1862: the king prays for a son
+    id: "c4a", a: C4.start, b: K5, set: S, light: "day", sunAz: 150, sunEl: 36,
+    params: () => P({ era: "1844", altar: true }),
+    cast: [nguoi(112, C4.start, K5, [0, GY, -61.2], { mode: "pray", yaw: Math.PI, scale: 1.3, expr: "nervous" }), nguoi(113, C4.start, K5, [-1.9, GY, -58.9], { mode: "pray", yaw: Math.PI, scale: 1.2 }), nguoi(113, C4.start, K5, [1.9, GY, -58.7], { mode: "pray", yaw: Math.PI, scale: 1.2 })],
+    cam: [{ t: C4.start, pos: [-2.6, 11.3, -69.6], look: [0, 12.4, -58], fov: 52 }, { t: K5, pos: [-1.5, 11.1, -68.2], look: [0, 12.4, -58], fov: 50 }],
   },
-  // 9. Ch5 Timeline 1555 · 1601 · 1862 illuminated summary
-  {
-    id: "c5a", a: C5.start, b: C5.end + 1, set: TM_ID, light: "golden", blur: 0, sunAz: 44, sunEl: 22,
-    params: () => P({ pavilion: 1, towerLit: 1, lanterns: 1 }),
-    cast: [
-      {
-        kind: "mascot",
-        pos: [-12, YARD_Y, 8],
-        yaw: -0.35,
-        h: 3.3,
-        pose: [{ t: C5.start, pose: "pointing" }],
-        talk: SPOKEN,
-        from: C5.start,
-        to: C5.end + 1,
-      },
-    ],
-    cam: [
-      { t: C5.start, pos: [-32, 20, 32], look: [-3, 15, -6], fov: 46, roll: -0.01 },
-      { t: C5.end + 1, pos: [-28, 18.5, 28], look: [-2, 15, -6], fov: 46, roll: 0.01 },
-    ],
+  { // 9. before the gate: one word of the name is changed
+    id: "c4b", a: K5, b: K6, set: S, light: "day", sunAz: -140, sunEl: 38,
+    params: () => P({ era: "1844" }),
+    cast: [nguoi(112, K5, K6, [-1.3, GY, -30.6], { scale: 1.3, yaw: 0.5, expr: "stern" }), nguoi(113, K5, K6, [1.0, GY, -31.2], { scale: 1.2, yaw: -0.4 }), nguoi(100, K5, K6, [3.0, GY, -33.4], { mode: "work", scale: 1.15 })],
+    kicks: [{ at: B.c4_linhmu, amp: 0.7, frames: 6 }], fx: [{ kind: "stars", at: B.c4_linhmu, pos: [0, 19, -38.5], size: 3.6 }],
+    cam: [{ t: K5, pos: [-3.6, 10.9, -20.4], look: [0, 14.2, -42], fov: 54 }, { t: K6, pos: [-2.2, 10.7, -22.4], look: [0, 14.0, -42], fov: 52 }],
+  },
+  { // 10. seven years go by
+    id: "c4c", a: K6, b: C4.end, set: S, light: "golden", sunAz: 138, sunEl: 18,
+    params: () => P({ era: "1844", wheel: 0.4 }),
+    cast: [nguoi(1, K6, C4.end, [3.6, GY, 14.9], { walkTo: [-4.4, GY, 15.0], mode: "cheer", scale: 1.15 }), nguoi(4, K6, C4.end, [-7.8, GY, 14.4], { walkTo: [1.2, GY, 14.2], mode: "cheer", scale: 1.15 })],
+    cam: [{ t: K6, pos: [8.8, 11.4, 27.5], look: [-0.6, 17.8, 0], fov: 58 }, { t: C4.end, pos: [7.4, 11.2, 25.8], look: [-0.6, 17.4, 0], fov: 57 }],
+  },
+  { // 11. people keep both names
+    id: "c5a", a: C5.start, b: K7, set: S, light: "day", sunAz: -140, sunEl: 38,
+    params: () => P({ era: "1844" }),
+    cast: [nguoi(3, C5.start, K7, [-1.35, QUAY, 47.2], { scale: 1.25, yaw: 0.6, expr: "grin" }), nguoi(1, C5.start, K7, [1.35, QUAY, 47.0], { scale: 1.25, yaw: -0.6, expr: "grin" })],
+    cam: [{ t: C5.start, pos: [-0.8, 4.6, 57.2], look: [0, 5.6, 45], fov: 50 }, { t: K7, pos: [0.2, 4.5, 56], look: [0, 5.5, 45], fov: 49 }],
+  },
+  { // 12. today, on the river: both are right
+    id: "c5b", a: K7, b: END, set: S, light: "golden", sunAz: -128, sunEl: 20,
+    params: (t) => P({ era: "now", towerLit: 7 * ramp(t, B.c5_dung, 0.4), fleet: [{ x: -6.3, z: 64.2, yaw: 1.05 }] }),
+    cast: [meo(K7, END, [-3.3, BOAT_Y, 65.9], [[0, "pointing"], [B.c5_dung + 0.1, "neutral"]], { turn: 0.25, h: 3.0 })],
+    cam: [{ t: K7, pos: [-2.4, 3.6, 83], look: [-1.4, 17.0, 0], fov: 50 }, { t: END, pos: [-1.6, 3.5, 80.8], look: [-1.2, 16.8, 0], fov: 49.5 }],
   },
 ];
 
-export const shotOf = (id: string): ShotSpec => {
-  const s = SHOTS.find((x) => x.id === id);
-  if (!s) throw new Error(`ep09: no shot "${id}"`);
-  return s;
-};
-
 export const COVER_SHOT: ShotSpec = {
-  id: "cover", a: 0, b: 1, set: TM_ID, light: "golden", blur: 0, sunAz: 118, sunEl: 32,
-  params: () => P({ pavilion: 1, lanterns: 0.9 }),
-  cast: [{ kind: "mascot", pos: [-11, YARD_Y, 7], yaw: -0.35, h: 3.5, pose: [{ t: 0, pose: "shrug_question" }], from: 0, to: 1 }],
-  cam: [{ t: 0, pos: [-28, 16.5, 28], look: [-3, 15.5, -6], fov: 46, roll: 0 }],
+  id: "cover", a: 0, b: 1, set: S, light: "golden", sunAz: -132, sunEl: 24,
+  params: () => P({ era: "now", towerLit: 7 }),
+  cast: [meo(0, 9, [-4.2, GY, 14.8], "reading_archive", { turn: 0.15, h: 4.4 })],
+  cam: [{ t: 0, pos: [-1, 10.5, 30], look: [-2.4, 23.4, 0], fov: 70 }],
 };
+export const shotOf = (id: string): ShotSpec => SHOTS.find((s) => s.id === id)!;

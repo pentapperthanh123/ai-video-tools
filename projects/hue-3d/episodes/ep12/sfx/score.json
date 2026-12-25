@@ -1,32 +1,32 @@
 {
  "_doc": "Nhạc nền của tập. SINH TỰ ĐỘNG bởi tools/build_score.py; id khớp assets/audio/sources_audio.json.",
  "episode": "ep12",
- "duration_s": 58.49,
- "lufs": -30.168,
+ "duration_s": 49.42,
+ "lufs": -30.148,
  "parts": [
   {
    "id": "bgm_la_citadelle",
    "path": "assets/audio/library/bgm/bgm_la_citadelle.wav",
    "from_s": 0.0,
-   "to_s": 23.824,
-   "src_from_s": 54.293,
+   "to_s": 15.237,
+   "src_from_s": 62.88,
    "src_to_s": 78.117,
    "speed": 1.0,
    "fade_in_s": 0.5,
    "fade_out_s": 2.4,
-   "lufs": -30.05
+   "lufs": -30.03
   },
   {
    "id": "bgm_herbe_sous_les_pieds",
    "path": "assets/audio/library/bgm/bgm_herbe_sous_les_pieds.wav",
-   "from_s": 21.424,
-   "to_s": 58.49,
+   "from_s": 12.837,
+   "to_s": 49.42,
    "src_from_s": 68.084,
-   "src_to_s": 105.15,
+   "src_to_s": 104.667,
    "speed": 1.0,
    "fade_in_s": 2.4,
-   "fade_out_s": 1.223,
-   "lufs": -30.222
+   "fade_out_s": 0.74,
+   "lufs": -30.223
   }
  ]
 }

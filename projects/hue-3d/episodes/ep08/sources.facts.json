@@ -1,13 +1,23 @@
 {
-  "_doc": "EP08 v2: dữ kiện khóa theo data/facts_lock.json#ep08_lock.",
-  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep08_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "_doc": "EP08:: nguồn dữ kiện của lời đọc bản 25/12/2026. Tra ngày 25/12/2026; tựa bài ghi lại theo đường dẫn; trang nào chỉ xem được phần tóm tắt thì ghi ngay ở tựa.",
+  "sources": [
+    {"id": "tuoitre_nguyenhoang", "author": null, "title": "Thông xe cây cầu hơn 1.855 tỉ đồng bắc qua sông Hương", "publisher": "Tuổi Trẻ", "date": "2025-03-26", "url": "https://tuoitre.vn/thong-xe-cay-cau-hon-1-855-ti-dong-bac-qua-song-huong-2025032612161328.htm"},
+    {"id": "daidoanket_nguyenhoang", "author": null, "title": "Ngắm cây cầu có thiết kế độc đáo trong ngày thông xe kỹ thuật", "publisher": "Đại Đoàn Kết", "date": null, "url": "https://daidoanket.vn/ngam-cay-cau-co-thiet-ke-doc-dao-trong-ngay-thong-xe-ky-thuat-10302304.html"},
+    {"id": "tienphong_long", "author": null, "title": "Độc lạ lọng vàng cung đình trên cây cầu nghìn tỷ vượt sông Hương", "publisher": "Tiền Phong", "date": null, "url": "https://tienphong.vn/doc-la-long-vang-cung-dinh-tren-cay-cau-nghin-ty-vuot-song-huong-post1726665.html"},
+    {"id": "nhandan_cuathuan", "author": null, "title": "Cầu vượt biển Thuận An chính thức mang tên Cửa Thuận", "publisher": "Nhân Dân", "date": "2026-11-04", "url": "https://nhandan.vn/cau-vuot-bien-thuan-an-chinh-thuc-mang-ten-cua-thuan-post1000150.html"},
+    {"id": "nqs_thuanan", "author": null, "title": "Thông xe toàn tuyến cầu vượt biển dài nhất miền Trung", "publisher": "Người Quan Sát", "date": null, "url": "https://nguoiquansat.vn/chinh-thuc-thong-xe-toan-tuyen-cau-vuot-bien-dai-nhat-mien-trung-ket-thuc-hon-100-nam-di-chuyen-bang-do-cua-nguoi-dan-doi-bo-307704.html"}
+  ],
   "facts": [
-    { "chapter": "c2", "claim": "Cầu Nguyễn Hoàng thông xe 26/3/2025, dài khoảng 380 m, rộng 43 m, 6 làn, 64 lọng vàng.", "sources": ["facts_lock"], "status": "verified" },
-    { "chapter": "c4", "claim": "Cầu vượt cửa biển Thuận An dài khoảng 2,36 km, 4 làn, thông xe kỹ thuật 30/4/2026.", "sources": ["facts_lock"], "status": "verified" }
+    {"chapter": "c2", "claim": "Cầu Nguyễn Hoàng thông xe 26/3/2025, dài 380 m, rộng 43 m, 6 làn ô tô.", "sources": ["tuoitre_nguyenhoang"], "status": "verified"},
+    {"chapter": "c2", "claim": "Ý tưởng “Hạc chầu Thiên Mụ”.", "sources": ["daidoanket_nguyenhoang", "tienphong_long"], "status": "verified"},
+    {"chapter": "c3", "claim": "Đèn hình lọng cao từ 4,6 m tới hơn 14 m. Số lọng: nơi ghi 64, nơi ghi 60, nên lời đọc và hình không nêu con số.", "sources": ["tienphong_long", "daidoanket_nguyenhoang"], "status": "verified"},
+    {"chapter": "c4", "claim": "Cầu cửa biển Thuận An: 2,36 km, thông xe kỹ thuật 30/4/2026, tàu 5.000 tấn.", "sources": ["nhandan_cuathuan", "nqs_thuanan"], "status": "verified"},
+    {"chapter": "c4", "claim": "8.423 lượt bình chọn, 56,4% chọn Cửa Thuận; tên chính thức từ 4/11/2026.", "sources": ["nhandan_cuathuan"], "status": "verified"},
+    {"chapter": "c5", "claim": "Hơn một trăm năm đi đò qua cửa biển.", "sources": ["nqs_thuanan"], "status": "verified"}
   ],
   "visuals": [
-    { "id": "nguyen_hoang_3d", "what": "Cầu Nguyễn Hoàng vòm vàng, 64 lọng vàng", "origin": "Dựng bằng mã three.js (src/three/sets/nguyenHoang.ts)", "license": "Original" },
-    { "id": "thuan_an_3d", "what": "Cầu vượt cửa biển Thuận An dây văng 2 trụ A", "origin": "Dựng bằng mã three.js (src/three/sets/thuanAn.ts)", "license": "Original" },
-    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" }
+    {"id": "nguyen_hoang_3d", "what": "Cầu Nguyễn Hoàng vòm vàng, 64 lọng vàng", "origin": "Dựng bằng mã three.js (src/three/sets/nguyenHoang.ts)", "license": "Original"},
+    {"id": "thuan_an_3d", "what": "Cầu vượt cửa biển Thuận An dây văng 2 trụ A", "origin": "Dựng bằng mã three.js (src/three/sets/thuanAn.ts)", "license": "Original"},
+    {"id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original"}
   ]
 }

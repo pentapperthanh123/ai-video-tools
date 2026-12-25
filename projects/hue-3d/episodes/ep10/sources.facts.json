@@ -1,12 +1,20 @@
 {
-  "_doc": "EP10 v2: dữ kiện khóa theo data/facts_lock.json#ep10_lock.",
-  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep10_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "_doc": "EP10:: nguồn dữ kiện của lời đọc bản 25/12/2026. Tra ngày 25/12/2026; tựa bài ghi lại theo đường dẫn; trang nào chỉ xem được phần tóm tắt thì ghi ngay ở tựa.",
+  "sources": [
+    {"id": "wiki_thienmu", "author": null, "title": "Chùa Thiên Mụ", "publisher": "Wikipedia tiếng Việt", "date": null, "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5"},
+    {"id": "vinwonders_thap", "author": null, "title": "Khám phá tháp Phước Duyên Huế", "publisher": "VinWonders", "date": "2025-12-12", "url": "https://vinwonders.com/vi/wonderpedia/news/kham-pha-thap-phuoc-duyen-hue/"},
+    {"id": "khuongviet", "author": null, "title": "Chùa Thiên Mụ", "publisher": "Khuông Việt", "date": "2021-10-08", "url": "https://khuongviet.com.vn/van-hoa/chua-thien-mu%CC%A3-8604/00/"},
+    {"id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep10_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null}
+  ],
   "facts": [
-    { "chapter": "c2", "claim": "Tháp Phước Duyên xây 1844 (tên đầu Từ Nhân), 7 tầng bát giác, cao 21 m, có cầu thang xoắn.", "sources": ["facts_lock"], "status": "verified" },
-    { "chapter": "c4", "claim": "Đình Hương Nguyện (có Pháp luân trên mái) sập trong bão năm 1904.", "sources": ["facts_lock"], "status": "verified" }
+    {"chapter": "c2", "claim": "Tháp dựng năm 1844, đời Thiệu Trị, tên đầu Từ Nhân; năm sau đổi thành Phước Duyên.", "sources": ["wiki_thienmu", "vinwonders_thap"], "status": "verified"},
+    {"chapter": "c3", "claim": "Cao 21 m, bảy tầng tám mặt, cầu thang xoắn; tầng bảy phải bắc thang; tượng Phật 300 kg.", "sources": ["khuongviet", "vinwonders_thap"], "status": "verified"},
+    {"chapter": "c4", "claim": "Đình Hương Nguyện ở TRƯỚC tháp, trên nóc có Pháp luân xoay theo gió; sập trong bão Giáp Thìn 1904.", "sources": ["khuongviet"], "status": "verified"},
+    {"chapter": "c4", "claim": "Cũng trận bão đó cuốn trôi bốn vài cầu Trường Tiền.", "sources": ["facts_lock"], "status": "verified"},
+    {"chapter": "c5", "claim": "Năm 1907, đời Thành Thái, bộ sườn đình được đem vào phía trong, dựng lại thành nơi thờ Địa Tạng.", "sources": ["khuongviet"], "status": "verified"}
   ],
   "visuals": [
-    { "id": "thien_mu_3d", "what": "Tháp Phước Duyên 7 tầng bát giác và đình Hương Nguyện (có Pháp luân)", "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts)", "license": "Original" },
-    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" }
+    {"id": "thien_mu_3d", "what": "Tháp Phước Duyên 7 tầng bát giác và đình Hương Nguyện (có Pháp luân)", "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts)", "license": "Original"},
+    {"id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original"}
   ]
 }

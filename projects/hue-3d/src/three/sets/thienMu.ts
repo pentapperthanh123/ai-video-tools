@@ -1,290 +1,304 @@
-// Chùa Thiên Mụ on Đồi Hà Khê (EP09-EP12):
-//   - Curved Hương River bend + stone boat dock leading up grand stairs through Tam Quan gate
-//   - Tháp Phước Duyên (1844, original name Từ Nhân): 7-story octagonal tower (21 m), golden spire, tier highlight
-//   - Đình Hương Nguyện: square timber pavilion with golden Dharma wheel (Pháp luân) on its roof (`pavilion: 0..1` collapses in 1904)
-//   - Lầu Chuông (right pavilion) housing Đại Hồng Chung (1710) + separate 1815 bell highlight
-//   - Nhà Bia (left pavilion) housing stone turtle & stele "Ngự kiến Thiên Mụ tự" (1715)
-//   - Main sanctuary (Đại Hùng Bảo Điện) courtyard behind
-//   - Light-blue Austin A95 Westminster car with plate DBA 599 (`showCar: 0..1` for EP11)
+// Chùa Thiên Mụ on Đồi Hà Khê (EP09-EP12). +z = toward the Hương River (the front), +x = downstream, right when seen
+// from the water. `era` decides what stands on the hill, so no scene shows a building before it was built or after it was lost:
+//   hill   the bare hill of the legend
+//   old    the timber temple of 1601 (also the years 1710-1715: bell and stele)
+//   1844   tower, đình Hương Nguyện before it, gate, halls; also 1862 and the storm of 1904 (dinhFall)
+//   now    no đình before the tower; since 1907 its timber frame stands inside, as the hall of Địa Tạng
 import * as THREE from "three";
-import { cobbleHD, grassHD, roofHD, stoneHD } from "../engine/paint";
+import { grassHD, stoneHD } from "../engine/paint";
 import { NOINK } from "../engine/ink";
-import { Batch, at, box, boxC, flat, glow, lam, metal, quadUp, rng, rod } from "../kit";
-import { clamp01, SetParams } from "../spec";
+import { Batch, at, beam, box, boxC, flat, glow, lam, quadUp, rng, rod } from "../kit";
+import { lanternString, sampan, tree, type TreeKind } from "../props";
+import { clamp01, lerp, smoother, type SetParams, type V3 } from "../spec";
 import type { SetCtx, SetDef, SetInstance } from "./types";
+import { arch, austin, bell, brick, buddha, cutTower, dinh, DINH, gold, hall, lacquer, oldTemple, pavilion, polyRoof, rectRoof, shelter, steleHouse, stone, stoneLantern, tamQuan, tileR, tileY, tower, turtleStele, woodD } from "./thienMuParts";
 
 export const TM = {
   HILL_Y: 9,
-  TOWER: [0, 9, -8] as const,
-  PAVILION: [0, 9, -28] as const, // Đình Hương Nguyện (collapsed 1904)
-  BELL: [18, 9, -28] as const, // Lầu Chuông (east/right side)
-  STELE: [-18, 9, -28] as const, // Nhà Bia (west/left side)
-  HALL: [0, 9, -62] as const, // Đại Hùng Bảo Điện
-  CAR: [14, 9, -46] as const, // Austin A95 DBA 599 courtyard spot
-} as const;
+  /** floor of the pavilions above the hill */
+  FLOOR: 0.75,
+  DINH: [0, 9, 8.6],
+  TOWER: [0, 9, -8],
+  TOWER_TOP: 32.2,
+  BELL: [18, 9, -27], // Đại Hồng Chung 1710
+  STELE: [-18, 9, -27], // turtle and stele 1715
+  GATE: [0, 9, -42],
+  BELL1815: [-17, 9, -54],
+  HALL: [0, 9, -80],
+  DIATANG: [0, 9, -114],
+  CAR: [-27, 9, -94],
+  OLD: [0, 9, -14], // the temple of 1601
+  VAT: [0, 9, 3], // casting the bell, 1710
+} as const satisfies Record<string, V3 | number>;
 
 export type ThienMuParams = {
-  /** 1 = Đình Hương Nguyện intact, 0 = collapsed after 1904 storm */
-  readonly pavilion?: number;
-  /** 0..1 light up the 7 octagonal tiers of Tháp Phước Duyên from base to top */
+  /** a clump of bamboo that bends over the water left of the landing (the old verse) */
+  readonly bamboo?: boolean;
+  readonly era?: "hill" | "old" | "1844" | "now";
+  /** 0..1 the timber temple of 1601 is put up */
+  readonly temple?: number;
+  /** 0..1 the seven storeys are set down one after another */
+  readonly tower?: number;
+  /** how many storeys (0..7) have light in their niches */
   readonly towerLit?: number;
-  /** 0..1 show golden glow around Đại Hồng Chung (1710) */
-  readonly bellGlow?: number;
-  /** 0..1 highlight the 1815 bell separately (EP12) */
-  readonly bell1815?: number;
-  /** 0..1 highlight the 1715 stele + turtle */
-  readonly steleGlow?: number;
-  /** 0..1 show Austin A95 light-blue car DBA 599 (EP11) */
-  readonly showCar?: number;
-  /** 0..1 gentle lantern glow across the courtyard */
+  /** the tower opened toward the river: stairs, shrines, ladder */
+  readonly cut?: boolean;
+  /** 0..1 đình Hương Nguyện goes down in the storm of 1904 */
+  readonly dinhFall?: number;
+  /** false: leave the đình out of a cut-away view of the tower */
+  readonly dinh?: boolean;
+  /** angle (rad) of the Dharma wheel on the roof of the đình */
+  readonly wheel?: number;
+  /** 0..1 outline of the lost đình over its empty place (era now) */
+  readonly ghost?: number;
+  /** 0..1 the timber frame of the đình travels from the front to the back of the grounds; undefined = no frame */
+  readonly carry?: number;
+  /** 0..1 roof and walls close around the frame: the hall of Địa Tạng */
+  readonly diaTang?: number;
+  /** 0..1 the line of characters on the bell of 1710 lights up */
+  readonly bellInk?: number;
+  /** 0..1 the columns of the stele light up one after another */
+  readonly chars?: number;
+  /** swing of the log that strikes the bell of 1815: 1 = drawn back, 0 = touches the bell */
+  readonly log?: number;
+  /** the bell of 1815 trembles for a moment after these strokes (body seconds) */
+  readonly strokes?: readonly number[];
+  /** casting of 1710: vat, fire, mould pit; `toss` = seconds at which a piece of gold flies into the vat */
+  readonly vat?: boolean;
+  readonly toss?: readonly number[];
+  /** wedding before the main hall */
+  readonly wedding?: boolean;
+  /** 0..1 stone lanterns along the paths (default: on at night) */
   readonly lanterns?: number;
-  /** 0..1 storm rain for 1904 collapse (EP10) */
+  /** 0..1 rain driven by the wind */
   readonly rain?: number;
+  /** the two boats that lie at the landing (default: with the stone landing, from the 1800s on) */
+  readonly boats?: boolean;
+  /** up to four boats on the river; people stand on them at y = BOAT_Y. yaw 0 = bow toward +z, -PI/2 = bow upstream (-x) */
+  readonly fleet?: ReadonlyArray<{ readonly x: number; readonly z: number; readonly yaw: number }>;
+  /** pennants of a lord's party on the fleet */
+  readonly pennants?: boolean;
+  /** a small altar with incense before the main hall (1862) */
+  readonly altar?: boolean;
+};
+export const BOAT_Y = 0.5;
+
+const ss = (a: number, b: number, x: number) => { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+/** height of the ground: a flat top, a soft slope down to the river, lower land at the sides and behind */
+export const hillY = (x: number, z: number) => {
+  const side = Math.max(ss(54, 118, Math.abs(x)), ss(-132, -196, z)), top = lerp(9, 3.9, side), front = clamp01((z - 15.8) / 29.7), wild = Math.max(ss(30, 46, Math.abs(x)), ss(17, 24, z) * ss(9, 15, Math.abs(x)), ss(-128, -140, z)); // straight slope: the stairs lie 0.3 m above it
+  return lerp(top, 1.3, front) - ss(45.5, 52, z) * 3 + wild * 0.42 * (Math.sin(x * 0.21 + 1.3) * Math.cos(z * 0.17) + 0.6 * Math.sin(x * 0.09 - z * 0.13));
 };
 
-const hipRoof = (w: number, d: number, h: number, y: number) => {
-  const g = new THREE.CylinderGeometry(0.18, Math.SQRT2 / 2, 1, 4, 1);
-  g.rotateY(Math.PI / 4);
-  g.scale(w, h, d);
-  g.translate(0, y + h / 2, 0);
-  return g;
+/** foot of the timber frame on its way from the front (k = 0) past the tower and over the gate to the back (k = 1) */
+export const framePos = (c: number): V3 => {
+  const k = smoother(clamp01(c)), up = Math.sin(Math.PI * k);
+  return [lerp(TM.DINH[0], TM.DIATANG[0], k) + 21 * up, TM.HILL_Y + 15 * up, lerp(TM.DINH[2], TM.DIATANG[2], k)];
 };
-
 export const THIEN_MU: SetDef = {
   id: "thienMu",
   build: (ctx: SetCtx): SetInstance => {
-    const G = new THREE.Group(), r = rng(1601);
-    const grass = lam("grassHD", () => ({ map: grassHD() }));
-    const brick = lam("tmBrick", () => ({ map: stoneHD("tmBrickHD", ["#c77a6a", "#bd6f60", "#d18778", "#b36556"], "#8f5247") }));
-    const stone = lam("tmStone", () => ({ map: stoneHD("tmStoneHD", ["#d2c9ba", "#c7beaf", "#dbd2c3", "#bdb4a5"], "#9c9385") }));
-    const cobble = lam("cobble", () => ({ map: cobbleHD() }));
-    const roofR = lam("tmRoofR", () => ({ map: roofHD("#b04731") }));
-    const roofG = lam("roofGold", () => ({ map: roofHD("#d9a62e") }));
-    const darkWood = flat("#5e3628"), gold = metal("#f2be35", "tmGold"), bronze = metal("#8a6838", "tmBronze");
-    const turtleM = flat("#73787d"), carBlue = metal("#96c5dc", "tmAustin");
+    const G = new THREE.Group(), r = rng(1601), Y = TM.HILL_Y;
+    const grass = lam("tmGrass", () => ({ map: grassHD(), color: "#b9cbb0" })), S = stone(), pave = lam("tmPave", () => ({ map: stoneHD("tmPaveHD", ["#d3a58c", "#c99a80", "#dbb099", "#c08f76"], "#a67862") }));
+    const grp = () => { const g = new THREE.Group(); G.add(g); return g; };
+    const mk = (f: (b: Batch, l: Batch) => void, parent = grp()) => { const b = new Batch(), l = new Batch(); f(b, l); b.build(parent); l.build(parent, { cast: false, receive: false }); return parent; };
 
-    // River in front (+z)
-    G.add(ctx.water(quadUp(-1600, 1600, 48, 1600, 0)));
-
-    const env = new Batch();
-    // Base bank + Đồi Hà Khê plateau (elevated at y = TM.HILL_Y)
-    env.add(quadUp(-1800, 1800, -1800, 48, 4.0, 6), grass);
-    env.add(box(-120, -2, -135, 120, TM.HILL_Y, 28, 6), grass);
-    env.add(box(-46, TM.HILL_Y - 0.1, -88, 46, TM.HILL_Y + 0.15, 22, 4), cobble);
-    // Stone quay + grand staircase climbing from river dock (z=46) to hilltop (z=18)
-    env.add(box(-18, -2, 28, 18, 2.2, 49, 3), stone);
-    for (let s = 0; s < 14; s++) {
-      const z = 44 - s * 1.9, y = 2.2 + (s + 1) * ((TM.HILL_Y - 2.2) / 14);
-      env.add(box(-8, 0, z - 1.9, 8, y, z, 2), stone);
-    }
-    // Riverside wall flanking the stairs
-    for (const sx of [-1, 1]) {
-      env.add(box(Math.min(sx * 9, sx * 52), TM.HILL_Y, 16, Math.max(sx * 9, sx * 52), TM.HILL_Y + 1.8, 18, 3), stone);
-      env.add(box(Math.min(sx * 44, sx * 46), TM.HILL_Y, -90, Math.max(sx * 44, sx * 46), TM.HILL_Y + 2.4, 18, 3), stone);
-    }
-    // Pine / frangipani trees around Đồi Hà Khê
-    for (let k = 0; k < 48; k++) {
-      const x = (r() - 0.5) * 190, z = -110 + r() * 124;
-      if (Math.abs(x) < 42 && z > -86 && z < 16) continue;
-      env.add(rod([x, TM.HILL_Y, z], [x, TM.HILL_Y + 4.8, z], 0.28, 6), flat("#644632"));
-      const foliage = new THREE.ConeGeometry(2.6 + r() * 1.2, 6.2 + r() * 2, 7);
-      foliage.translate(x, TM.HILL_Y + 6.8 + r(), z);
-      env.add(foliage, flat(r() < 0.5 ? "#3f6f44" : "#518551"));
-    }
-    // Main sanctuary courtyard wall + Đại Hùng Bảo Điện (hall behind, recessed upper drum supporting tier-2 roof)
-    const [hx, hy, hz] = TM.HALL;
-    env.add(boxC(hx, hy + 0.8, hz, 34, 1.6, 20, 3), stone);
-    env.add(boxC(hx, hy + 5.2, hz, 28, 7.2, 14, 3), flat("#ead9b7"));
-    env.add(hipRoof(34, 20, 5.4, hy + 8.6).translate(hx, 0, hz), roofR);
-    env.add(boxC(hx, hy + 12.2, hz, 16, 2.8, 8.5), flat("#ead9b7"), undefined);
-    env.add(hipRoof(24, 12, 3.6, hy + 13.0).translate(hx, 0, hz), roofR);
-    // Tam Quan triple gate facing the tower at z = -42
-    env.add(boxC(0, TM.HILL_Y + 4.2, -40, 22, 8.4, 3.2, 3), brick);
-    env.add(hipRoof(24, 6.2, 2.8, TM.HILL_Y + 8.2).translate(0, 0, -40), roofR);
-    // Doorways in Tam Quan
-    for (const dx of [-6, 0, 6]) env.add(boxC(dx, TM.HILL_Y + 2.8, -38.3, 3.2, 5.0, 0.5), flat("#3c2620"));
-
-    // ---- Lầu Chuông (right/east pavilion at TM.BELL) ----
-    const [bx, by, bz] = TM.BELL;
-    const bellM = at(bx, by, bz);
-    env.add(boxC(0, 0.6, 0, 9.6, 1.2, 9.6, 2), stone, bellM);
-    for (const cx of [-3.6, 3.6]) for (const cz of [-3.6, 3.6]) env.add(rod([cx, 1.2, cz], [cx, 6.8, cz], 0.34, 8), darkWood, bellM);
-    env.add(boxC(0, 6.7, 0, 8.4, 0.5, 0.6), darkWood, bellM); // heavy timber bell suspension crossbeam
-    env.add(rod([0, 4.4, 0], [0, 6.7, 0], 0.22, 6), metal("#3c2a24", "bellYoke"), bellM);
-    env.add(hipRoof(12.2, 12.2, 3.2, 6.6), roofR, bellM);
-    env.add(boxC(0, 8.9, 0, 5.2, 1.8, 5.2), darkWood, bellM);
-    env.add(hipRoof(7.4, 7.4, 2.2, 9.4), roofR, bellM);
-    // Đại Hồng Chung (1710): profile ordered bottom-to-top for outward normals!
-    const dhcGeo = new THREE.LatheGeometry([
-      new THREE.Vector2(1.26, 0.0), new THREE.Vector2(1.42, 0.0), new THREE.Vector2(1.25, 0.8),
-      new THREE.Vector2(1.18, 2.1), new THREE.Vector2(0.95, 2.85), new THREE.Vector2(0.05, 3.1),
-    ], 18);
-    dhcGeo.translate(0, 1.5, 0);
-    env.add(dhcGeo, bronze, bellM);
-
-    // ---- Nhà Bia (left/west pavilion at TM.STELE) ----
-    const [sx, sy, sz] = TM.STELE;
-    const steleM = at(sx, sy, sz);
-    env.add(boxC(0, 0.6, 0, 9.6, 1.2, 9.6, 2), stone, steleM);
-    for (const cx of [-3.6, 3.6]) for (const cz of [-3.6, 3.6]) env.add(rod([cx, 1.2, cz], [cx, 6.8, cz], 0.34, 8), darkWood, steleM);
-    env.add(hipRoof(12.2, 12.2, 3.2, 6.6), roofR, steleM);
-    env.add(boxC(0, 8.9, 0, 5.2, 1.8, 5.2), darkWood, steleM);
-    env.add(hipRoof(7.4, 7.4, 2.2, 9.4), roofR, steleM);
-    // Stone turtle (rùa đá 2,24 m resting directly on plinth top y=1.2) + Stele (1715)
-    env.add(boxC(0, 1.80, 0, 2.5, 1.2, 3.6), turtleM, steleM);
-    env.add(new THREE.SphereGeometry(0.65, 8, 6).translate(0, 1.95, 2.1), turtleM, steleM);
-    env.add(boxC(0, 4.4, 0, 2.2, 4.4, 0.55), stone, steleM);
-    env.add(new THREE.CylinderGeometry(1.1, 1.1, 0.55, 12, 1, false, -Math.PI / 2, Math.PI).rotateX(Math.PI / 2).translate(0, 6.6, 0), stone, steleM);
-
-    // Courtyard evening lamp posts grounding each lantern onto TM.HILL_Y plateau
-    for (const [lx, lz] of [[-12, -16], [12, -16], [-12, -36], [12, -36], [-24, -20], [24, -20]] as const) {
-      env.add(rod([lx, TM.HILL_Y, lz], [lx, TM.HILL_Y + 4.4, lz], 0.14, 6), metal("#3d414c", "tmPost"));
-    }
-
-    env.build(G);
-    ctx.hills(G, { r: 980, color: "#689275", seed: 16 });
-
-    // ---- Tháp Phước Duyên (7-story octagonal tower, flat side facing +z courtyard) ----
-    const towerG = new THREE.Group();
-    const [tx, ty, tz] = TM.TOWER;
-    towerG.position.set(tx, ty, tz);
-    const tierMeshes: THREE.Mesh[] = [];
-    const tierHlMats: THREE.MeshBasicMaterial[] = [];
-    const tb = new Batch();
-    tb.add(new THREE.CylinderGeometry(6.8, 7.5, 1.4, 8).rotateY(Math.PI / 8).translate(0, 0.7, 0), stone);
-    let cy = 1.4;
-    for (let i = 0; i < 7; i++) {
-      const rBot = 5.4 - i * 0.44, rTop = 5.2 - i * 0.44, h = 3.1 - i * 0.14;
-      tb.add(new THREE.CylinderGeometry(rTop, rBot, h, 8).rotateY(Math.PI / 8).translate(0, cy + h / 2, 0), brick);
-      // Curved green-gold octagonal eaves per tier
-      tb.add(new THREE.CylinderGeometry(rTop * 0.85, rBot * 1.24, 0.65, 8).rotateY(Math.PI / 8).translate(0, cy + h + 0.15, 0), roofR);
-      // Highlight ring for counting 1..7
-      const hMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#f6c445").multiplyScalar(1.8), transparent: true, opacity: 0.9 });
-      const hm = new THREE.Mesh(new THREE.CylinderGeometry(rBot * 1.15, rBot * 1.15, 0.36, 8).rotateY(Math.PI / 8), hMat);
-      hm.position.y = cy + h * 0.5;
-      hm.layers.set(NOINK);
-      hm.visible = false;
-      towerG.add(hm);
-      tierMeshes.push(hm);
-      tierHlMats.push(hMat);
-      // Arched doorway on river-facing (+z) side of tier 1
-      if (i === 0) tb.add(boxC(0, cy + 1.1, rBot * 0.94, 1.6, 2.2, 0.4), flat("#3c2620"));
-      cy += h + 0.25;
-    }
-    // Gilded stupa finial
-    tb.add(new THREE.ConeGeometry(1.1, 3.6, 8).translate(0, cy + 1.8, 0), gold);
-    tb.add(new THREE.SphereGeometry(0.65, 8, 6).translate(0, cy + 3.8, 0), gold);
-    tb.build(towerG);
-    G.add(towerG);
-
-    // ---- Đình Hương Nguyện (collapsed in 1904 storm) with golden Dharma wheel (Pháp luân) ----
-    const pavG = new THREE.Group(), pb = new Batch();
-    pb.add(boxC(0, 0.5, 0, 8.8, 1.0, 8.8, 2), stone);
-    for (const cx of [-3.3, 3.3]) for (const cz of [-3.3, 3.3]) pb.add(rod([cx, 1.0, cz], [cx, 5.8, cz], 0.3, 8), flat("#a3352b"));
-    pb.add(hipRoof(11.4, 11.4, 3.0, 5.6), roofG);
-    // Iconic golden Pháp luân (Dharma wheel) atop roof!
-    const wheel = new THREE.TorusGeometry(1.35, 0.2, 8, 16);
-    wheel.translate(0, 9.9, 0);
-    pb.add(wheel, gold);
-    for (let s = 0; s < 4; s++) {
-      const a = (s * Math.PI) / 4;
-      pb.add(rod([Math.cos(a) * -1.35, 9.9 + Math.sin(a) * -1.35, 0], [Math.cos(a) * 1.35, 9.9 + Math.sin(a) * 1.35, 0], 0.1, 5), gold);
-    }
-    pb.build(pavG);
-    pavG.position.set(TM.PAVILION[0], TM.PAVILION[1], TM.PAVILION[2]);
-    G.add(pavG);
-
-    // ---- Glowing indicator rings for bell (1710), 1815 bell, stele (1715) ----
-    const makeRing = (x: number, y: number, z: number, color: string, rad = 3.2) => {
-      const m = new THREE.Mesh(
-        new THREE.TorusGeometry(rad, 0.26, 8, 24).rotateX(Math.PI / 2),
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(1.8), transparent: true, opacity: 0.9 }),
-      );
-      m.position.set(x, y, z);
-      m.layers.set(NOINK);
-      m.visible = false;
-      G.add(m);
-      return m;
-    };
-    const bellRing = makeRing(bx, by + 2.5, bz, "#f6c445", 3.6);
-    const bell1815Ring = makeRing(bx, by + 4.8, bz, "#29d4c5", 4.4);
-    const steleRing = makeRing(sx, sy + 2.8, sz, "#e0533f", 3.6);
-
-    // ---- Austin A95 Westminster light blue car (DBA 599) for EP11 ----
-    const carG = new THREE.Group(), cb = new Batch();
-    cb.add(boxC(0, 0.95, 0, 5.2, 1.05, 2.2), carBlue);
-    cb.add(boxC(-0.2, 1.85, 0, 2.9, 0.85, 1.95), flat("#d8eef7"));
-    cb.add(boxC(0, 1.0, 0, 5.3, 0.24, 2.26), metal("#eef3f7", "tmChrome"));
-    for (const wx of [-1.55, 1.55]) for (const wz of [-1.1, 1.1]) {
-      const wg = new THREE.CylinderGeometry(0.48, 0.48, 0.28, 12);
-      wg.rotateX(Math.PI / 2);
-      wg.translate(wx, 0.48, wz);
-      cb.add(wg, flat("#23252a"));
-    }
-    // Front/back plate blocks
-    cb.add(boxC(2.64, 0.78, 0, 0.1, 0.28, 0.9), flat("#1d1b22"));
-    cb.build(carG);
-    carG.position.set(TM.CAR[0], TM.CAR[1], TM.CAR[2]);
-    carG.rotation.y = -0.6;
-    carG.visible = false;
-    G.add(carG);
-
-    // Courtyard evening lanterns
-    const lanG = new THREE.Group(), lg = new Batch();
-    for (const [lx, lz] of [[-12, -16], [12, -16], [-12, -36], [12, -36], [-24, -20], [24, -20]] as const) {
-      lg.add(new THREE.SphereGeometry(0.42, 8, 6).translate(lx, TM.HILL_Y + 4.4, lz), glow("#ffcb6e", 3.2));
-    }
-    lg.build(lanG, { cast: false, receive: false });
-    G.add(lanG);
-
-    // Storm rain streaks for 1904 collapse (EP10)
-    const rainG = new THREE.Group();
-    const dropGeo = new THREE.BoxGeometry(0.14, 4.4, 0.14);
-    const dropMat = new THREE.MeshBasicMaterial({ color: "#dcecff", transparent: true, opacity: 0.5 });
-    const drops = Array.from({ length: 70 }, (_, i) => {
-      const m = new THREE.Mesh(dropGeo, dropMat);
-      m.position.set(-60 + ((i * 23) % 120), (i * 13) % 52, -70 + ((i * 31) % 110));
-      m.rotation.z = 0.24;
-      m.layers.set(NOINK);
-      rainG.add(m);
-      return { m, x0: m.position.x, y0: m.position.y, z0: m.position.z, spd: 32 + (i % 4) * 6 };
+    // ---- river, land, trees: always there
+    G.add(ctx.water(quadUp(-1600, 1600, 45, 330, 0)));
+    ctx.hills(G, { r: 1000, y: 2, color: "#689275", seed: 16 });
+    mk((b) => {
+      const X = 300, NX = 100, NZ = 88, g = new THREE.PlaneGeometry(1, 1, NX, NZ), p = g.getAttribute("position") as THREE.BufferAttribute, uv = g.getAttribute("uv") as THREE.BufferAttribute;
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i) * 2 * X, z = lerp(-300, 52, 0.5 - p.getY(i)); p.setXYZ(i, x, hillY(x, z), z); uv.setXY(i, x / 6, z / 6); }
+      g.computeVertexNormals(); b.add(g, grass);
+      b.add(quadUp(-1800, 1800, -1800, -298, 3.9, 6), grass).add(box(-1800, -2, -300, -299, 3.9, 47, 6), grass).add(box(299, -2, -300, 1800, 3.9, 47, 6), grass).add(box(-1800, -2, 330, 1800, 3.4, 1900, 6), grass);
     });
-    rainG.visible = false;
-    G.add(rainG);
+    mk((b) => { // pine garden behind, groves on the slopes, a line of trees across the river
+      const put = (x: number, z: number, kind: TreeKind, s: number, i: number) => tree(b, x, hillY(x, z) - 0.15, z, { kind, s, seed: i });
+      for (let i = 0; i < 26; i++) put((i % 2 ? 1 : -1) * (46 + r() * 34), 12 - (i / 26) * 150 + r() * 5, (["pine", "round", "tall", "pine"] as const)[i % 4], 0.95 + r() * 0.45, i);
+      for (let i = 0; i < 12; i++) put((i % 2 ? 1 : -1) * (30 + r() * 26), 25 + r() * 11, (["round", "bush", "bamboo", "phuong"] as const)[i % 4], 0.62 + r() * 0.3, 40 + i);
+      for (let i = 0; i < 26; i++) put(-60 + (i / 25) * 120, -146 - r() * 30, (["pine", "tall", "round"] as const)[i % 3], 1.1 + r() * 0.5, 60 + i);
+      for (let i = 0; i < 24; i++) tree(b, -300 + i * 26 + r() * 9, 3.2, 338 + r() * 10, { kind: (["round", "tall", "areca", "round"] as const)[i % 4], s: 1.3 + r() * 0.5, seed: 90 + i });
+      for (let i = 0; i < 9; i++) put((i % 2 ? 1 : -1) * (16 + r() * 34), 20 + r() * 4, "bush", 0.9 + r() * 0.5, 130 + i);
+    });
+
+    // ---- bare hill and 1601: a footpath of flat stones, an old tree, boulders
+    const wildG = mk((b) => {
+      for (let i = 0; i < 26; i++) { const z = 44 - i * 1.35, x = 3.4 * Math.sin(i * 0.42), h = hillY(x, z); b.add(new THREE.CylinderGeometry(0.62 + (i % 3) * 0.1, 0.7 + (i % 3) * 0.1, 0.3, 9).rotateY(i).translate(x, h - 0.07, z), flat(i % 2 ? "#bdb5a6" : "#aca494")); }
+      for (const [x, z, s] of [[-16.5, 13.4, 1.5], [-19, 11.8, 0.9], [14.5, 13, 1.2], [24, 4, 1.6], [-25, -6, 1.8]] as const) b.add(new THREE.DodecahedronGeometry(s, 0).scale(1.25, 0.75, 1).translate(x, hillY(x, z) + s * 0.3, z), flat("#a9a294"));
+      tree(b, -15.5, Y - 0.1, 5, { kind: "round", s: 1.55, seed: 3 }); tree(b, 17, Y - 0.1, -3, { kind: "tall", s: 1.35, seed: 4 }); tree(b, 26, Y - 0.1, -18, { kind: "pine", s: 1.4, seed: 5 }); tree(b, -27, Y - 0.1, -20, { kind: "pine", s: 1.5, seed: 6 });
+    });
+    const shrineG = mk((b) => { // the small temple that the book of 1555 already mentions: thatch and timber
+      const m = at(-9.5, Y - 0.05, -13, 0.5), th = flat("#c9a45c"), wd = flat("#7f5338");
+      b.add(boxC(0, 0.2, 0, 7.4, 0.4, 5.8, 3), S, m).add(boxC(0, 1.6, -0.3, 5.4, 2.5, 3.8), flat("#a87748"), m).add(boxC(0, 1.35, 1.63, 1.3, 2.0, 0.12), flat("#5a3426"), m).add(rectRoof(8.4, 6.8, 4.2, 2.7, 2.75), th, m).add(boxC(0, 5.4, 0, 4.4, 0.24, 0.4), flat("#a8823f"), m);
+      for (const x of [-3, -1, 1, 3]) b.add(rod([x, 0.4, 2.2], [x, 2.8, 2.2], 0.12, 8), wd, m);
+    });
+    const oldG = grp(); { const o = oldTemple(); o.position.set(...TM.OLD); oldG.add(o); }
+
+    // ---- the grounds as they have been since the 1800s
+    const baseG = mk((b, l) => {
+      b.add(box(-14, -2, 40, 14, 2.2, 49.5, 3), S).add(box(-12, 1, 41, 12, 2.26, 48.6, 3), pave);
+      const n = 26;
+      for (let s = 0; s < n; s++) { const z = 42.5 - s, y = 2.2 + ((s + 1) * (Y - 2.2)) / n; b.add(box(-7, y - 1.6, z - 1, 7, y, z, 3), S); }
+      for (const q of [-1, 1]) {
+        b.add(beam([q * 7.35, 2.5, 43.2], [q * 7.35, 9.5, 16.4], 0.55, 0.75), S);
+        for (const z of [43, 34, 25]) b.add(boxC(q * 7.35, lerp(9.2, 2.4, (z - 16.4) / 26.8) + 0.5, z, 0.8, 1.5, 0.8, 3), S);
+        b.add(box(Math.min(q * 9.6, q * 47), Y - 1.2, 15.6, Math.max(q * 9.6, q * 47), Y + 1.15, 16.4, 3), S).add(box(Math.min(q * 9.6, q * 47), Y + 1.15, 15.4, Math.max(q * 9.6, q * 47), Y + 1.4, 16.6), flat("#b8654a"));
+        b.add(box(Math.min(q * 46.6, q * 47.4), Y - 1, -128, Math.max(q * 46.6, q * 47.4), Y + 1.5, 16, 3), S);
+      }
+      for (const x of [-9.6, -4.4, 4.4, 9.6]) { // the four pillars at the foot of the stairs
+        const h = Math.abs(x) > 5 ? 5.2 : 7.0, y = 2.24;
+        b.add(boxC(x, y + 0.35, 43.6, 1.5, 0.7, 1.5), S).add(boxC(x, y + 0.7 + h / 2, 43.6, 0.92, h, 0.92), flat("#ecdfc0")).add(boxC(x, y + 0.7 + h * 0.5, 43.66, 0.6, h * 0.76, 0.92), flat("#d9b26a")).add(boxC(x, y + 0.8 + h, 43.6, 1.25, 0.24, 1.25), S);
+        b.add(new THREE.LatheGeometry([[0.02, 0], [0.34, 0.02], [0.5, 0.3], [0.42, 0.62], [0.16, 0.95], [0.02, 1.15]].map(([q, w]) => new THREE.Vector2(q, w)), 14).translate(x, y + 0.92 + h, 43.6), flat("#e58f7c"));
+      }
+      b.add(box(-13, Y - 0.2, -17, 13, Y + 0.07, 15.6, 3), pave).add(box(-29, Y - 0.2, -37.5, 29, Y + 0.06, -17, 3), pave).add(box(-4, Y - 0.2, -66, 4, Y + 0.07, -37.5, 3), pave).add(box(-20, Y - 0.2, -70, 20, Y + 0.06, -58, 3), pave).add(box(-3, Y - 0.2, -132, 3, Y + 0.07, -86, 3), pave).add(box(-31, Y - 0.2, -99, -3, Y + 0.06, -95.6, 3), pave).add(box(-31, Y - 0.2, -95.6, -23, Y + 0.05, -86, 3), pave);
+      for (const [x, z, k, s] of [[-24, 10, "pine", 1.05], [37, 9, "pine", 1.1], [-33, -14, "round", 1.0], [33, -12, "tall", 1.1], [-34, -40, "pine", 1.2], [34, -44, "round", 1.05], [-31, -66, "round", 1.0], [30, -68, "pine", 1.15], [31, -96, "pine", 1.3], [-39, -108, "pine", 1.25], [16, -100, "round", 0.8], [38, -28, "bamboo", 1.0], [-39, -84, "bamboo", 1.0]] as const) tree(b, x, Y - 0.1, z, { kind: k, s, seed: Math.round(x + z) });
+      for (const [x, z] of [[-13.5, -15.5], [13.5, -15.5], [-6, -48], [6, -48], [-6, -58], [6, -58]] as const) stoneLantern(b, l, x, Y, z, 0.95);
+    });
+    // the lamps of the stone lanterns are the second batch of baseG: find them to switch them with the light
+    const lamps = baseG.children.filter((m) => (m as THREE.Mesh).castShadow === false);
+    const place = (o: THREE.Object3D, p: V3, yaw = 0, parent: THREE.Object3D = G) => { o.position.set(p[0], p[1], p[2]); o.rotation.y = yaw; parent.add(o); return o; };
+    const xixG = grp();
+    place(tamQuan(), TM.GATE, 0, xixG); place(hall(24, 12, { doors: 5, two: true }), TM.HALL, 0, xixG);
+    const steles46 = grp(); for (const s of [-1, 1]) place(steleHouse(), [s * 17.5, Y, -6], 0, steles46);
+
+    // ---- Tháp Phước Duyên, whole and cut open
+    const tw = tower(), cut = cutTower(); place(tw.group, TM.TOWER); place(cut, TM.TOWER);
+
+    const siteG = mk((b) => { // 1844: stacks of brick, bamboo ladders, a heap of sand
+      for (const [x, z, n] of [[-9.6, -1.5, 3], [9.4, -2.6, 4], [8.2, 1.2, 2], [-10.4, -8, 4]] as const) for (let k = 0; k < n; k++) b.add(boxC(x + (k % 2) * 0.12, Y + 0.38 + k * 0.62, z, 2.5 - k * 0.28, 0.6, 1.5, 1.4), brick());
+      b.add(new THREE.ConeGeometry(1.7, 1.2, 14).translate(-7.6, Y + 0.6, 3.6), flat("#e3c98f"));
+      for (const x of [-3.0, 3.1]) { for (const q of [-0.36, 0.36]) b.add(rod([x + q, Y, -0.4], [x + q, Y + 5.2, -2.6], 0.07, 7), flat("#d8b45c")); for (let k = 1; k < 9; k++) b.add(rod([x - 0.36, Y + k * 0.57, -0.4 - k * 0.243], [x + 0.36, Y + k * 0.57, -0.4 - k * 0.243], 0.045, 6), flat("#d8b45c")); }
+    });
+
+    // ---- Đại Hồng Chung (1710) and the turtle with its stele (1715), each in a six-sided pavilion
+    const relicG = grp(), bellP = pavilion(6, 4.3), steleP = pavilion(6, 4.3), B1 = bell(2.5, 0.7), tur = turtleStele();
+    place(bellP, TM.BELL, 0, relicG); place(steleP, TM.STELE, 0, relicG);
+    const hang = (parent: THREE.Object3D, p: V3, H: number, w: number, up: number) => { // trestle that carries a bell; `up` = mouth above the floor
+      const g = mk((b) => { const y = up + H * 0.93; for (const s of [-1, 1]) b.add(rod([s * w, 0, 0], [s * w, y + 0.12, 0], 0.13, 10), lacquer()).add(boxC(s * w, 0.1, 0, 0.5, 0.2, 1.1), woodD()).add(beam([s * w, 0.2, 0.46], [s * w, y * 0.5, 0], 0.1), lacquer()).add(beam([s * w, 0.2, -0.46], [s * w, y * 0.5, 0], 0.1), lacquer()); b.add(boxC(0, y, 0, 2 * w + 0.9, 0.3, 0.3), woodD()); }, new THREE.Group());
+      return place(g, p, 0, parent);
+    };
+    hang(relicG, [TM.BELL[0], Y + TM.FLOOR, TM.BELL[2]], 2.5, 1.2, 0.34); place(B1.group, [TM.BELL[0], Y + TM.FLOOR + 0.34, TM.BELL[2]], 0, relicG); place(tur.group, [TM.STELE[0], Y + TM.FLOOR, TM.STELE[2] - 0.5], 0, relicG);
+
+    // ---- bell of 1815, the one that is still struck: small brick tower left of the gate
+    const b15 = grp(), [bx, , bz] = TM.BELL1815, bf = Y + 2.05;
+    mk((b) => {
+      b.add(boxC(bx, Y + 0.95, bz, 8.2, 1.9, 8.2, 3), brick()).add(boxC(bx, Y + 1.97, bz, 8.6, 0.16, 8.6), S);
+      for (let s = 0; s < 7; s++) b.add(box(bx + 4.1 + s * 0.4, Y, bz - 1.1, bx + 4.5 + s * 0.4, Y + 1.95 - s * 0.28, bz + 1.1), S);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(rod([bx + sx * 3.4, bf, bz + sz * 3.4], [bx + sx * 3.4, bf + 4.3, bz + sz * 3.4], 0.2, 10), lacquer());
+      for (const s of [-1, 1]) b.add(boxC(bx, bf + 4.1, bz + s * 3.4, 7.2, 0.3, 0.3), woodD()).add(boxC(bx + s * 3.4, bf + 4.1, bz, 0.3, 0.3, 7.2), woodD());
+      b.add(boxC(bx - 0.2, bf + 4.1, bz, 7, 0.34, 0.34), woodD()).add(polyRoof(4, 5.0 * Math.SQRT2, 2.8, bf + 4.35, 0.5).translate(bx, 0, bz), tileR()).add(boxC(bx, bf + 4.32, bz, 9.7, 0.12, 9.7), lacquer()).add(new THREE.SphereGeometry(0.3, 12, 10).translate(bx, bf + 7.4, bz), gold());
+    }, b15);
+    const B2 = bell(1.9, 0.52, "#93703c"), swing = new THREE.Group(), logG = new THREE.Group();
+    swing.position.set(bx - 0.9, bf + 3.95, bz); B2.group.position.y = -3.3; swing.add(B2.group); b15.add(swing); mk((b) => { b.add(rod([0, -1.62, 0], [0, 0, 0], 0.05, 6), flat("#5a4636")); }, new THREE.Group()).children.forEach((m) => swing.add(m.clone()));
+    mk((b) => { const yy = -2.95; b.add(rod([-1.1, yy, 0], [1.1, yy, 0], 0.16, 14), flat("#a8733f")).add(rod([-1.13, yy, 0], [-0.95, yy, 0], 0.175, 14), lacquer()); for (const x of [-0.7, 0.7]) b.add(rod([x, yy, 0], [x, 0, 0], 0.03, 6), flat("#5a4636")); }, logG);
+    logG.position.set(bx + 0.72, bf + 3.95, bz); b15.add(logG);
+
+    // ---- đình Hương Nguyện, its outline, its frame on the move, and the hall that stands on that frame today
+    const D = dinh(); place(D.group, TM.DINH);
+    const ghostM = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffdf7e").multiplyScalar(1.25), transparent: true, opacity: 0.4, depthWrite: false }), ghost = dinh(); place(ghost.group, TM.DINH);
+    ghost.group.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.material = ghostM; m.castShadow = m.receiveShadow = false; m.layers.set(NOINK); } });
+    const F = dinh(), frameG = grp(); F.group.scale.setScalar(0.98); frameG.add(F.group); F.pose(0, 0, true); F.base.visible = false;
+    const daG = grp(), daShell = new THREE.Group(), [dx, , dz] = TM.DIATANG;
+    mk((b) => b.add(boxC(dx, Y + 0.38, dz, 13.6, 0.78, 11.6, 3), S).add(boxC(dx, Y + 0.2, dz + 6.2, 6, 0.4, 0.9, 3), S), daG);
+    mk((b, l) => {
+      b.add(box(-5.6, 0.78, -4.6, 5.6, 5.0, -4.3), flat("#f0d9a2")); for (const s of [-1, 1]) b.add(box(Math.min(s * 5.6, s * 5.3), 0.78, -4.6, Math.max(s * 5.6, s * 5.3), 5.0, 2.4), flat("#ecd9ae")).add(rod([s * 5.6, 0.78, 4.6], [s * 5.6, 5.0, 4.6], 0.22, 10), lacquer()).add(rod([s * 1.9, 0.78, 4.6], [s * 1.9, 5.0, 4.6], 0.22, 10), lacquer());
+      b.add(boxC(0, 4.92, 4.6, 12, 0.32, 0.32), woodD()).add(rectRoof(16.4, 13.8, 9.6, 4.9, 5.0), tileY()).add(boxC(0, 5.0, 0, 15.8, 0.12, 13.2), lacquer()).add(boxC(0, 9.95, 0, 9.8, 0.34, 0.4), flat("#c9713f")).add(new THREE.SphereGeometry(0.4, 12, 10).translate(0, 10.5, 0), gold());
+      for (const s of [-1, 1]) b.add(new THREE.TorusGeometry(0.5, 0.14, 8, 14, Math.PI * 1.3).rotateZ(s > 0 ? -0.6 : 1.4).translate(s * 4.8, 10.45, 0), gold());
+      b.add(boxC(0, 1.45, -3.2, 3.4, 1.35, 1.3), lacquer()).add(boxC(0, 2.16, -3.2, 3.7, 0.1, 1.5), gold()); buddha(b, at(0, 2.2, -3.2), 1.7); // seated golden figure on the altar
+      for (const s of [-1, 1]) { b.add(rod([s * 1.35, 2.2, -2.75], [s * 1.35, 2.75, -2.75], 0.06, 8), gold()); l.add(new THREE.SphereGeometry(0.11, 10, 8).translate(s * 1.35, 2.88, -2.75), glow("#ffd27a", 2.6)); }
+    }, daShell);
+    daShell.position.set(dx, Y, dz); daG.add(daShell);
+
+    // ---- the Austin in its shelter
+    const carG = grp(); place(shelter(), TM.CAR, 0, carG); place(austin(), [TM.CAR[0], Y + 0.12, TM.CAR[2] + 0.2], 0, carG);
+
+    // ---- casting the bell, 1710
+    const vatG = grp(), [vx, , vz] = TM.VAT, bronze = glow("#ff8a2b", 1.7);
+    mk((b, l) => {
+      const m = at(vx, Y, vz);
+      for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2; b.add(boxC(Math.sin(a) * 2.15, 0.42, Math.cos(a) * 2.15, 1.0, 0.84, 0.7, 2), brick(), m); }
+      b.add(new THREE.LatheGeometry([[0.05, 0.55], [1.2, 0.7], [1.9, 1.35], [2.1, 2.2], [2.32, 2.36], [2.32, 2.52], [2.02, 2.52], [1.86, 2.1]].map(([x, y]) => new THREE.Vector2(x, y)), 30), flat("#4a4650"), m);
+      l.add(new THREE.CylinderGeometry(1.9, 1.9, 0.06, 30).translate(0, 2.2, 0), bronze, m);
+      for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2 + 0.3; l.add(new THREE.ConeGeometry(0.28 + (k % 3) * 0.08, 0.9 + (k % 4) * 0.2, 7).translate(Math.sin(a) * 1.62, 0.62, Math.cos(a) * 1.62), glow(k % 2 ? "#ff7a1f" : "#ffc046", 1.8), m); }
+      for (const [x, z] of [[-3.4, 1.4], [3.6, 1.0]] as const) for (let k = 0; k < 6; k++) b.add(rod([x - 0.8, 0.16 + Math.floor(k / 3) * 0.28, z + (k % 3) * 0.32], [x + 0.8, 0.16 + Math.floor(k / 3) * 0.28, z + (k % 3) * 0.32], 0.14, 7), flat(k % 2 ? "#8a5f3f" : "#75503a"), m);
+    }, vatG);
+    const embers = Array.from({ length: 16 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.05 + (i % 3) * 0.02, 6, 5), glow("#ffd06a", 2)); m.layers.set(NOINK); vatG.add(m); return m; });
+    const treasure = Array.from({ length: 14 }, (_, i) => { // bracelets, coins, small ingots
+      const g = i % 3 === 0 ? new THREE.TorusGeometry(0.2, 0.055, 8, 18) : i % 3 === 1 ? new THREE.CylinderGeometry(0.19, 0.19, 0.06, 16) : new THREE.BoxGeometry(0.34, 0.14, 0.18), m = new THREE.Mesh(g, i % 4 === 3 ? flat("#e6edf2") : gold());
+      m.castShadow = true; m.visible = false; vatG.add(m); return m;
+    });
+
+    // ---- wedding before the main hall
+    const wedG = grp(), [, , hz] = TM.HALL, wz = hz + 15.5;
+    mk((b) => {
+      b.add(boxC(0, Y + 0.12, wz + 3, 3, 0.08, 17), flat("#c2362f")).add(boxC(-1.42, Y + 0.13, wz + 3, 0.16, 0.09, 17), gold()).add(boxC(1.42, Y + 0.13, wz + 3, 0.16, 0.09, 17), gold());
+      b.add(new THREE.TorusGeometry(2.7, 0.14, 8, 30, Math.PI).translate(0, Y + 2.0, wz - 1.6), flat("#f3ead8")); for (const s of [-1, 1]) b.add(rod([s * 2.7, Y, wz - 1.6], [s * 2.7, Y + 2.0, wz - 1.6], 0.14, 8), flat("#f3ead8"));
+      const fl = ["#f7a8bd", "#fff3ea", "#ef6f8d", "#ffd27a"];
+      for (let i = 0; i < 44; i++) { const u = i / 43, a = Math.PI * u, x = i < 6 ? -2.7 : i > 37 ? 2.7 : Math.cos(Math.PI - a) * 2.7, y = i < 6 ? 0.5 + i * 0.3 : i > 37 ? 0.5 + (43 - i) * 0.3 : 2.0 + Math.sin(a) * 2.7; b.add(new THREE.SphereGeometry(0.26 + (i % 3) * 0.05, 9, 7).translate(x + (r() - 0.5) * 0.3, Y + y, wz - 1.6 + (r() - 0.5) * 0.3), flat(i % 5 === 4 ? "#6fae5a" : fl[i % 4])); }
+      for (const s of [-1, 1]) for (let k = 0; k < 4; k++) { const z = wz + 9 - k * 3; b.add(new THREE.CylinderGeometry(0.34, 0.26, 0.55, 12).translate(s * 2.15, Y + 0.3, z), flat("#8f4a33")); for (let q = 0; q < 5; q++) b.add(new THREE.SphereGeometry(0.2, 8, 6).translate(s * 2.15 + Math.cos(q * 1.26) * 0.2, Y + 0.72 + (q % 2) * 0.14, z + Math.sin(q * 1.26) * 0.2), flat(fl[q % 4])); }
+    }, wedG);
+    for (const s of [-1, 1]) wedG.add(lanternString([s * 3.0, Y + 6.4, wz + 11], [s * 7.2, Y + 5.6, hz + 9], 7, { r: 0.34, sag: 0.8, lit: false }));
+    wedG.add(lanternString([-7.2, Y + 5.6, hz + 9.2], [7.2, Y + 5.6, hz + 9.2], 9, { r: 0.34, sag: 0.9, lit: false }));
+    mk((b) => { for (const s of [-1, 1]) b.add(rod([s * 3.0, Y, wz + 11], [s * 3.0, Y + 6.5, wz + 11], 0.1, 8), flat("#c89a55")); }, wedG);
+
+    // ---- boats at the landing, rain
+    const boatsG = grp(), boats = [[-19, 53, 1.35], [21, 54.5, -1.7]].map(([x, z, yaw]) => { const s = sampan({ L: 11 }); s.position.set(x, 0, z); s.rotation.y = yaw; boatsG.add(s); return s; });
+    const fleetG = grp(), fleet = Array.from({ length: 4 }, (_, i) => { const s = sampan({ L: 11 }), pb = new Batch(), pg = new THREE.Group(); s.visible = false; fleetG.add(s);
+      pb.add(rod([0, 0.4, -4.3], [0, 4.6, -4.3], 0.06, 7), flat("#6b4630")).add(new THREE.ConeGeometry(0.75, 2.1, 3).rotateZ(Math.PI / 2).scale(1, 1, 0.06).rotateY(Math.PI / 2).translate(0, 3.9, -5.35), flat(i % 2 ? "#d9a441" : "#c0353a")); pb.build(pg); s.add(pg); return { s, pg }; });
+    const altarG = mk((b, l) => { const z = TM.HALL[2] + 16; b.add(boxC(0, Y + 0.62, z, 2.6, 0.12, 1.0), lacquer()).add(boxC(0, Y + 0.34, z, 2.2, 0.5, 0.8), flat("#7f2a24")).add(new THREE.CylinderGeometry(0.26, 0.19, 0.3, 16).translate(0, Y + 0.84, z), gold()); for (const s of [-1, 0, 1]) b.add(rod([s * 0.06, Y + 0.95, z], [s * 0.09, Y + 1.42, z], 0.012, 5), flat("#a8463a")); for (const s of [-1, 1]) { b.add(rod([s * 0.95, Y + 0.68, z], [s * 0.95, Y + 1.12, z], 0.06, 8), flat("#d8453a")); l.add(new THREE.SphereGeometry(0.07, 10, 8).scale(1, 1.7, 1).translate(s * 0.95, Y + 1.24, z), glow("#ffd27a", 2.6)); } });
+    const trucG = grp(), culms = [0, 1, 2].map((g) => mk((b) => { // three groups of culms, swayed one after the other
+      for (let i = g; i < 9; i += 3) {
+        const x0 = ((i * 37) % 10) * 0.16 - 0.8, z0 = ((i * 53) % 10) * 0.14 - 0.7, H = 8.2 + ((i * 29) % 10) * 0.32, bend = 2.6 + ((i * 17) % 10) * 0.34, dz = (((i * 41) % 10) - 5) * 0.18, tone = flat(["#8fb04a", "#7a9d3f", "#a3bd58"][i % 3]);
+        const at1 = (u: number): V3 => [x0 + bend * u * u * u * 1.5, H * (u - 0.2 * u * u * u), z0 + dz * u * u];
+        for (let k = 0; k < 11; k++) { b.add(rod(at1(k / 11), at1((k + 1) / 11), 0.085 - k * 0.0062, 7), tone); if (k < 4) continue;
+          for (let q = 0; q < 5; q++) { const p = at1((k + 0.2 + q * 0.16) / 11), a = i * 1.7 + k * 2.2 + q * 1.26, L = 0.75 + ((k * 7 + q * 3) % 5) * 0.09; b.add(new THREE.ConeGeometry(0.085, L, 4).scale(1, 1, 0.35).rotateX(Math.PI).translate(0, -L / 2, 0).rotateZ(0.95).rotateY(a).translate(p[0], p[1], p[2]), flat(["#6f9f3c", "#86b24a", "#5c8c36"][(k + q) % 3])); } }
+      }
+    }, new THREE.Group())); culms.forEach((c) => trucG.add(c)); trucG.position.set(-23.5, hillY(-23.5, 45) - 0.1, 45);
+    const NR = 260, rainM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.035, 1.9, 0.035), new THREE.MeshBasicMaterial({ color: "#dcecff", transparent: true, opacity: 0.42, depthWrite: false }), NR), seeds = Array.from({ length: NR }, () => [r(), r(), r(), r()]);
+    rainM.frustumCulled = false; rainM.layers.set(NOINK); rainM.castShadow = false; G.add(rainM);
+    const M = new THREE.Matrix4(), Q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -0.42), ONE = new THREE.Vector3(1, 1, 1), P = new THREE.Vector3(), dir = new THREE.Vector3();
+    void arch; void DINH;
 
     return {
       group: G,
-      fogScale: 3.4,
-      update: (t: number, p: SetParams, _cam, light) => {
-        const q = p as ThienMuParams;
-        const pk = clamp01(q.pavilion ?? 1);
-        pavG.visible = pk > 0.04;
-        pavG.scale.set(1, Math.max(0.05, pk), 1);
-        pavG.rotation.z = (1 - pk) * 0.42;
-
-        const tl = clamp01(q.towerLit ?? 0);
-        tierMeshes.forEach((m, i) => {
-          m.visible = tl > 0.02 && i < Math.ceil(tl * 7);
-          tierHlMats[i].opacity = 0.72 + 0.2 * Math.sin(t * 5 - i);
-        });
-
-        bellRing.visible = (q.bellGlow ?? 0) > 0.05;
-        bellRing.scale.setScalar(1 + 0.08 * Math.sin(t * 6));
-        bell1815Ring.visible = (q.bell1815 ?? 0) > 0.05;
-        bell1815Ring.scale.setScalar(1 + 0.08 * Math.sin(t * 4));
-        steleRing.visible = (q.steleGlow ?? 0) > 0.05;
-        steleRing.scale.setScalar(1 + 0.08 * Math.sin(t * 6));
-
-        carG.visible = (q.showCar ?? 0) > 0.05;
-        lanG.visible = (q.lanterns ?? (light === "night" || light === "golden" ? 1 : 0)) > 0.2;
-
-        const rn = clamp01(q.rain ?? 0);
-        rainG.visible = rn > 0.05;
-        if (rainG.visible) {
-          for (const d of drops) {
-            d.m.position.y = 54 - (((54 - d.y0) + d.spd * t) % 54);
-            d.m.position.x = d.x0 - ((d.spd * 0.24 * t) % 24);
-          }
+      fogScale: 3.2,
+      update: (t: number, p: SetParams, cam, light) => {
+        const q = p as ThienMuParams, era = q.era ?? "now", built = era === "1844" || era === "now";
+        wildG.visible = !built; shrineG.visible = era === "hill" || (era === "old" && (q.temple ?? 1) < 0.02); oldG.visible = era === "old"; if (oldG.visible) { const k = smoother(clamp01(q.temple ?? 1)); oldG.scale.set(1, Math.max(0.02, k), 1); oldG.position.y = Y * (1 - Math.max(0.02, k)); oldG.visible = k > 0.01; }
+        baseG.visible = xixG.visible = built; relicG.visible = built; b15.visible = built; steles46.visible = era === "now";
+        // tower
+        const tk = q.tower ?? 1; tw.group.visible = built && !q.cut; cut.visible = built && !!q.cut; if (tw.group.visible) tw.pose(tk, q.towerLit ?? 0); siteG.visible = built && tk < 0.999;
+        // đình: standing until 1904, an outline today
+        const fall = clamp01(q.dinhFall ?? 0); D.group.visible = era === "1844" && q.carry === undefined && q.dinh !== false; if (D.group.visible) D.pose(fall, q.wheel ?? 0.5 * t);
+        const gk = clamp01(q.ghost ?? 0); ghost.group.visible = era === "now" && gk > 0.01; if (ghost.group.visible) { ghostM.opacity = 0.42 * gk; ghost.pose(0, q.wheel ?? 0.5 * t); }
+        // its frame: from the front, past the tower and over the gate, to the back
+        const c = q.carry, da = q.diaTang ?? (era === "now" && c === undefined ? 1 : 0);
+        frameG.visible = c !== undefined || da > 0.01;
+        if (frameG.visible) { const k = clamp01(c ?? 1); frameG.position.set(...framePos(k)); frameG.rotation.z = 0.08 * Math.sin(2 * Math.PI * smoother(k)); }
+        daG.visible = era === "now" || da > 0.01 || c !== undefined; daShell.visible = da > 0.01; if (daShell.visible) { const k = smoother(da); daShell.position.y = Y + (1 - k) * 7; daShell.scale.set(1, 0.6 + 0.4 * k, 1); }
+        // relics
+        B1.ink(q.bellInk ?? 0); tur.chars(q.chars ?? 0);
+        const lg = q.log ?? 0.7; logG.rotation.z = -0.24 * lg; let tr = 0; for (const s of q.strokes ?? []) if (t >= s && t < s + 2.4) tr = 0.045 * Math.exp(-(t - s) * 1.7) * Math.sin((t - s) * 11); swing.rotation.z = -tr;
+        carG.visible = era === "now";
+        // casting
+        vatG.visible = !!q.vat;
+        if (vatG.visible) {
+          embers.forEach((m, i) => { const u = (t * (0.5 + (i % 5) * 0.09) + i * 0.137) % 1; m.position.set(vx + Math.sin(i * 2.4) * (0.5 + 1.2 * u) , Y + 2.3 + 3.4 * u, vz + Math.cos(i * 2.4) * (0.5 + 0.9 * u)); m.scale.setScalar(1 - u * 0.8); });
+          treasure.forEach((m, i) => { const s0 = q.toss?.[i], u = s0 === undefined ? -1 : (t - s0) / 0.85; m.visible = u >= 0 && u < 1; if (m.visible) { const a = (i * 2.399) % 6.283, R = 4.6; m.position.set(vx + Math.sin(a) * R * (1 - u) + 0.4 * Math.sin(i), Y + lerp(1.35, 2.2, u) + 7.6 * u * (1 - u), vz + Math.cos(a) * R * (1 - u) * 0.9); m.rotation.set(6 * u + i, 4 * u, 5 * u); } });
+        }
+        wedG.visible = !!q.wedding;
+        const ln = q.lanterns ?? (light === "night" ? 1 : 0); for (const m of lamps) m.visible = ln > 0.2;
+        boatsG.visible = q.boats ?? built; if (boatsG.visible) boats.forEach((s, i) => { s.position.y = 0.09 * Math.sin(1.5 * t + i * 2); s.rotation.z = 0.025 * Math.sin(1.1 * t + i); });
+        fleet.forEach(({ s, pg }, i) => { const a = q.fleet?.[i]; s.visible = !!a; if (a) { s.position.set(a.x, 0.05 * Math.sin(1.3 * t + i * 1.7), a.z); s.rotation.y = a.yaw; pg.visible = !!q.pennants; } });
+        altarG.visible = !!q.altar;
+        trucG.visible = !!q.bamboo; if (trucG.visible) culms.forEach((c, i) => { c.rotation.z = -0.035 - 0.035 * Math.sin(1.25 * t + i * 0.8); c.rotation.x = 0.014 * Math.sin(0.9 * t + i); });
+        // rain in a box that travels with the lens
+        const rn = clamp01(q.rain ?? 0); rainM.visible = rn > 0.02;
+        if (rainM.visible) {
+          cam.getWorldDirection(dir); const cx = cam.position.x + dir.x * 15, cy = cam.position.y + dir.y * 15, cz = cam.position.z + dir.z * 15;
+          rainM.count = Math.round(NR * rn);
+          for (let i = 0; i < rainM.count; i++) { const [a, b2, d, e] = seeds[i], f = (b2 + t * (1.15 + 0.4 * e)) % 1; P.set(cx + (a - 0.5) * 30 - f * 9 + 4.5, cy + 11 - 22 * f, cz + (d - 0.5) * 24); rainM.setMatrixAt(i, M.compose(P, Q, ONE)); }
+          rainM.instanceMatrix.needsUpdate = true;
         }
       },
     };

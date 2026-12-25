@@ -1,169 +1,136 @@
+// EP11 text layer. Everything appears on the word that names it.
 import React from "react";
+import { Big, NameBoard, rollTo, dots, Strike, Tag, Way } from "../../sheet/plus";
+import { BLUE, body, Dim, display, drift, GOLD, GREEN, Ink, PAPER, Pill, pop, Put, RED, Stamp, useT, W, win } from "../../sheet/kit";
 import { INK } from "../../tokens";
-import {
-  body,
-  box,
-  display,
-  drift,
-  GOLD,
-  Ink,
-  PAPER,
-  Pill,
-  Pin,
-  pop,
-  Put,
-  RED,
-  Stamp,
-  TEAL,
-  useT,
-  W,
-  win,
-} from "../../sheet/kit";
-import { TM } from "../../three/sets/thienMu";
 import { BEATS as B } from "./beats";
+import { T_CHARS } from "./counts";
 import { shotOf } from "./shots";
-import { CH } from "./ui";
+import { CH, say } from "./ui";
 
-const Big: React.FC<{ at: number; until: number; y: number; size: number; color?: string; r?: number; children: React.ReactNode }> = ({ at, until, y, size, color = PAPER, r = 0, children }) => {
-  const t = useT();
-  if (t < at || t >= until) return null;
-  return <Put x={W / 2} y={y} o={win(t, at, until, 0.06, 0.14)} s={0.58 + 0.42 * pop(t, at, 11, 220)} r={r + drift(t, 0.5, 2.2, y)}><Ink size={size} color={color}>{children}</Ink></Put>;
+const Chapter1: React.FC = () => {
+  const a = shotOf("c1a"), { end } = CH.c1;
+  return (
+    <>
+      <Big at={B.c1_3285} until={a.b} y={372} size={176} color={GOLD} r={-3}>3.285 KG</Big>
+      <Strike at={B.c1_sai} until={a.b} x={W / 2} y={376} w={820} r={-5} th={24} />
+      <Stamp x={300} y={566} at={B.c1_sai + 0.05} until={a.b} size={118} color={RED} r={-8}>SAI!</Stamp>
+      <Pill x={700} y={574} at={B.c1_tan - 0.2} until={a.b} size={50} bg={INK}>Lệch hơn 1 tấn</Pill>
+      <Pill x={W / 2} y={318} at={B.c1_khac - 0.05} until={B.c1_can - 0.2} size={50} bg={GOLD} fg={INK}>Chữ khắc trên chuông</Pill>
+      <Big at={B.c1_can - 0.1} until={end} y={336} size={142} color={GOLD} r={-2}>3.285 CÂN</Big>
+      <Pill x={W / 2} y={450} at={say("thời xưa") - 0.05} until={end} size={44} bg={INK}>Cân thời xưa, không phải kg</Pill>
+      <Big at={B.c1_1986 - 0.1} until={end} y={586} size={142} color={PAPER} r={2}>≈ 1.986 KG</Big>
+    </>
+  );
 };
 
-const WeightScaleCard: React.FC<{ at: number; until: number }> = ({ at, until }) => {
+const Chapter2: React.FC = () => {
+  const { end } = CH.c2, a = shotOf("c2a"), b = shotOf("c2b"), c = shotOf("c2c");
+  return (
+    <>
+      <NameBoard y={372} w={960} size={132} until={a.b} names={[{ at: B.c2_ten - 0.05, text: "ĐẠI HỒNG CHUNG", bg: BLUE }]} />
+      <Pill x={330} y={546} at={say("chúa Nguyễn Phúc Chu")} until={a.b} size={42} bg={INK}>Chúa Nguyễn Phúc Chu</Pill>
+      <Big at={B.c2_1710 - 0.25} until={a.b} x={800} y={552} size={150} color={GOLD} r={3}>1710</Big>
+      <Pill x={W / 2} y={312} at={b.a + 0.1} until={b.b} size={46} bg={INK}>Người ta kể…</Pill>
+      <Tag shot={b} at={B.c2_vac} until={b.b} world={[1.2, 12.9, 3.2]} size={58} far={230} dx={-60}>VÀNG BẠC, CỦA QUÝ</Tag>
+      <Tag shot={b} at={say("vạc đồng")} until={b.b} world={[0, 9.9, 5.2]} size={52} dir="down" far={150} dx={-40} bg={RED} fg={PAPER}>VẠC ĐỒNG ĐANG SÔI</Tag>
+      <Dim shot={c} a={[18.9, 10.09, -26.2]} b={[18.9, 12.5, -26.2]} at={B.c2_cao} until={c.b} color={GOLD} width={9} />
+      <Big at={B.c2_cao} until={c.b} y={352} size={100} color={GOLD} r={-2}>CAO HƠN ĐẦU NGƯỜI</Big>
+      <Dim shot={c} a={[17.3, 9.98, -26.2]} b={[18.7, 9.98, -26.2]} at={B.c2_rong} until={c.b} color={PAPER} width={9} />
+      <Tag shot={c} at={say("một phẩy bốn")} until={c.b} world={[18, 9.95, -26.2]} size={62} dir="down" far={56} bg={PAPER}>MIỆNG RỘNG 1,4 M</Tag>
+      <Pill x={W / 2} y={318} at={say("pháp khí")} until={end} size={54} bg={GREEN}>Giữ làm pháp khí</Pill>
+      <Stamp x={W / 2} y={478} at={B.c2_khongdanh} until={end} size={88} color={RED} r={-4}>KHÔNG ĐÁNH NỮA</Stamp>
+    </>
+  );
+};
+
+const Chapter3: React.FC = () => {
+  const t = useT(), { end } = CH.c3, a = shotOf("c3a"), b = shotOf("c3b"), c = shotOf("c3c"), d = shotOf("c3d");
+  const n = t < T_CHARS[0] ? 0 : Math.max(50, Math.round(rollTo(t, T_CHARS[1], 1250, T_CHARS[1] - T_CHARS[0]) / 50) * 50);
+  return (
+    <>
+      <Tag shot={a} at={B.c3_rua - 0.05} until={a.b} world={[-17.2, 10.55, -26.4]} size={60} far={420} dx={-40}>RÙA ĐÁ</Tag>
+      <Dim shot={a} a={[-16.5, 9.82, -25.9]} b={[-16.5, 9.82, -28.6]} at={say("dài hơn")} until={a.b} color={GOLD} width={10} />
+      <Tag shot={a} at={say("hai mét")} until={a.b} world={[-16.5, 9.82, -27.2]} size={76} dir="down" far={90} bg={PAPER}>HƠN 2 M</Tag>
+      <Pill x={W / 2} y={318} at={B.c3_bia - 0.05} until={b.b} size={50} bg={INK}>Tấm bia trên lưng rùa</Pill>
+      <Big at={B.c3_1715} until={b.b} y={452} size={176} color={GOLD} r={-3}>1715</Big>
+      {n > 0 && t < c.b ? <Put x={W / 2} y={372} o={win(t, T_CHARS[0], c.b, 0.06, 0.14)} s={0.7 + 0.3 * pop(t, T_CHARS[0])} r={-2 + drift(t, 0.4, 2.4)}><Ink size={190} color={GOLD}>{dots(n)}</Ink></Put> : null}
+      <Pill x={W / 2} y={520} at={say("chữ Hán")} until={c.b} size={54} bg={RED}>chữ Hán</Pill>
+      <Tag shot={d} at={say("Cả chuông") + 0.2} until={end} world={[18, 18.4, -27]} size={58} far={70} bg={GOLD}>CHUÔNG</Tag>
+      <Tag shot={d} at={say("lẫn bia") + 0.2} until={end} world={[-18, 18.4, -27]} size={58} far={70} bg={GOLD}>BIA</Tag>
+      <Stamp x={W / 2} y={392} at={B.c3_bvqg} until={end} size={96} color={RED} r={-4}>BẢO VẬT QUỐC GIA</Stamp>
+    </>
+  );
+};
+
+/** number plate, black with white letters as on the car */
+const Plate: React.FC<{ at: number; until: number }> = ({ at, until }) => {
+  const t = useT();
+  if (t < at || t >= until) return null;
+  return <Put x={W / 2} y={392} o={win(t, at, until, 0.06, 0.14)} s={0.7 + 0.3 * pop(t, at, 12, 200)} r={-2 + drift(t, 0.3, 2.6)} style={{ background: "#17161b", border: `7px solid ${INK}`, outline: `6px solid ${PAPER}`, outlineOffset: -18, borderRadius: 20, padding: "34px 62px 22px", boxShadow: `9px 10px 0 ${INK}` }}><span style={{ ...display(168, PAPER), letterSpacing: 6 }}>DBA 599</span></Put>;
+};
+
+/** lotus for the sentence about the monk: no bounce, only a slow fade */
+const Lotus: React.FC = () => (
+  <svg width={170} height={112} viewBox="0 0 170 112" style={{ display: "block", margin: "0 auto 4px" }}>
+    {[-62, -38, -15, 15, 38, 62].map((a) => <path key={a} d="M 85 104 C 62 74 66 38 85 14 C 104 38 108 74 85 104 Z" fill={Math.abs(a) > 50 ? "#f3b7c4" : Math.abs(a) > 30 ? "#f7c9d2" : "#fbdde3"} stroke={INK} strokeWidth={4} transform={`rotate(${a} 85 104)`} />)}
+    <path d="M 85 104 C 66 76 69 42 85 20 C 101 42 104 76 85 104 Z" fill="#fff0f2" stroke={INK} strokeWidth={4} />
+  </svg>
+);
+const Homage: React.FC<{ at: number; until: number }> = ({ at, until }) => {
   const t = useT();
   if (t < at || t >= until) return null;
   return (
-    <Put x={W / 2} y={435} o={win(t, at, until, 0.08, 0.14)} s={0.7 + 0.3 * pop(t, at, 12, 200)} style={{ ...box(PAPER, INK, "16px 24px"), width: 820 }}>
-      <div style={{ ...body(28, INK), textAlign: "center", letterSpacing: 1 }}>SÁCH XƯA GHI “3.285 CÂN” — KHÔNG PHẢI kg!</div>
-      <svg viewBox="0 0 760 124" style={{ width: "100%", height: "auto", marginTop: 8 }}>
-        <rect x={16} y={14} width={300} height={92} rx={12} fill="#FCE4E4" stroke={RED} strokeWidth={4} />
-        <text x={166} y={48} textAnchor="middle" fontFamily="Be Vietnam Pro, sans-serif" fontWeight={700} fontSize={21} fill={RED}>HIỂU NHẦM PHỔ BIẾN</text>
-        <text x={166} y={84} textAnchor="middle" fontFamily="Be Vietnam Pro, sans-serif" fontWeight={900} fontSize={34} fill={RED}>3.285 kg</text>
-        <line x1={82} y1={74} x2={250} y2={74} stroke={RED} strokeWidth={5} />
-        <text x={380} y={74} textAnchor="middle" fontFamily="Be Vietnam Pro, sans-serif" fontWeight={900} fontSize={44} fill={INK}>≠</text>
-        <rect x={436} y={14} width={308} height={92} rx={12} fill={GOLD} stroke={INK} strokeWidth={4} />
-        <text x={590} y={48} textAnchor="middle" fontFamily="Be Vietnam Pro, sans-serif" fontWeight={700} fontSize={21} fill={INK}>3.285 CÂN XƯA</text>
-        <text x={590} y={84} textAnchor="middle" fontFamily="Be Vietnam Pro, sans-serif" fontWeight={900} fontSize={32} fill={INK}>≈ 1.985,8 kg</text>
-      </svg>
+    <Put x={W / 2} y={470} o={win(t, at, until, 0.4, 0.3)} style={{ background: PAPER, border: `6px solid ${INK}`, borderRadius: 24, padding: "20px 44px 22px", textAlign: "center" }}>
+      <Lotus />
+      <div style={{ ...body(42, "#6d4a30") }}>Hòa thượng</div>
+      <div style={{ ...display(84, INK), paddingTop: 8 }}>THÍCH QUẢNG ĐỨC</div>
     </Put>
   );
 };
 
-const BellDimsCard: React.FC<{ at: number; until: number }> = ({ at, until }) => {
-  const t = useT();
-  if (t < at || t >= until) return null;
+const Chapter4: React.FC = () => {
+  const { end } = CH.c4, a = shotOf("c4a"), b = shotOf("c4b"), c = shotOf("c4c");
   return (
-    <Put x={W / 2} y={435} o={win(t, at, until, 0.08, 0.14)} s={0.7 + 0.3 * pop(t, at, 12, 200)} style={{ ...box(PAPER, INK, "16px 24px"), width: 800 }}>
-      <div style={{ ...body(28, INK), textAlign: "center", letterSpacing: 1 }}>ĐẠI HỒNG CHUNG · ĐÚC NĂM 1710</div>
-      <svg viewBox="0 0 740 162" style={{ width: "100%", height: "auto", marginTop: 8 }}>
-        <path d="M 165 30 C 130 30, 118 88, 102 126 L 238 126 C 222 88, 210 30, 175 30 Z" fill={GOLD} stroke={INK} strokeWidth={5} />
-        <circle cx={170} cy={22} r={10} fill={RED} stroke={INK} strokeWidth={4} />
-        <line x1={274} y1={22} x2={274} y2={126} stroke={TEAL} strokeWidth={4} />
-        <line x1={262} y1={22} x2={286} y2={22} stroke={TEAL} strokeWidth={4} />
-        <line x1={262} y1={126} x2={286} y2={126} stroke={TEAL} strokeWidth={4} />
-        <text x={298} y={82} fontFamily="Be Vietnam Pro, sans-serif" fontWeight={900} fontSize={32} fill={TEAL}>Cao 240 cm</text>
-        <line x1={102} y1={144} x2={238} y2={144} stroke={RED} strokeWidth={4} />
-        <text x={298} y={136} fontFamily="Be Vietnam Pro, sans-serif" fontWeight={900} fontSize={30} fill={RED}>Miệng rộng 140 cm</text>
-      </svg>
-    </Put>
+    <>
+      <Pill x={W / 2} y={318} at={say("Thứ ba")} until={B.c4_oto - 0.1} size={50} bg={INK}>Thứ ba…</Pill>
+      <Stamp x={W / 2} y={380} at={B.c4_oto + 0.12} until={a.b} size={92} color={RED} r={-4}>MỘT CHIẾC Ô TÔ!</Stamp>
+      <Big at={B.c4_austin} until={B.c4_bien - 0.45} y={360} size={176} color="#bfe0f2" r={-3}>AUSTIN</Big>
+      <Pill x={W / 2} y={496} at={say("màu xanh")} until={B.c4_bien - 0.45} size={48} bg={INK}>Màu xanh nhạt</Pill>
+      <Plate at={B.c4_bien - 0.05} until={b.b} />
+      <Big at={B.c4_1963 - 0.4} until={B.c4_ngai - 0.3} y={372} size={176} color={PAPER}>1963</Big>
+      <Homage at={B.c4_ngai - 0.25} until={c.b} />
+      <Big at={say("Một năm sau")} until={end} y={352} size={150} color={GOLD}>1964</Big>
+      <Stamp x={W / 2} y={506} at={B.c4_1964 + 0.2} until={end} size={96} color={GREEN} r={-3}>XE VỀ HUẾ</Stamp>
+    </>
   );
 };
 
-const SteleDimsCard: React.FC<{ at: number; until: number }> = ({ at, until }) => {
-  const t = useT();
-  if (t < at || t >= until) return null;
-  const sealOn = t >= B.c3_an - 0.3;
+const Chapter5: React.FC = () => {
+  const end = CH.c5.end + 1, a = shotOf("c5a"), c = shotOf("c5c");
   return (
-    <Put x={W / 2} y={445} o={win(t, at, until, 0.08, 0.14)} s={0.7 + 0.3 * pop(t, at, 12, 200)} style={{ ...box(PAPER, INK, "16px 24px"), width: 820 }}>
-      <div style={{ ...body(28, INK), textAlign: "center", letterSpacing: 1 }}>BIA NGỰ KIẾN THIÊN MỤ TỰ (1715)</div>
-      <svg viewBox="0 0 760 162" style={{ width: "100%", height: "auto", marginTop: 8 }}>
-        <rect x={30} y={14} width={120} height={122} rx={18} fill="#E6DEC8" stroke={INK} strokeWidth={5} />
-        <text x={90} y={48} textAnchor="middle" fontFamily="Be Vietnam Pro, sans-serif" fontWeight={900} fontSize={22} fill={INK}>1.250</text>
-        <text x={90} y={72} textAnchor="middle" fontFamily="Be Vietnam Pro, sans-serif" fontWeight={700} fontSize={17} fill={INK}>chữ Hán</text>
-        {sealOn && (
-          <g>
-            <rect x={44} y={84} width={92} height={34} rx={6} fill={RED} stroke={INK} strokeWidth={3} />
-            <text x={90} y={107} textAnchor="middle" fontFamily="Be Vietnam Pro, sans-serif" fontWeight={900} fontSize={15} fill={PAPER}>ẤN 9 CHỮ</text>
-          </g>
-        )}
-        <ellipse cx={90} cy={146} rx={76} ry={12} fill="#C5BBA2" stroke={INK} strokeWidth={4} />
-        <rect x={182} y={14} width={560} height={126} rx={12} fill="#FFF7DF" stroke={INK} strokeWidth={4} />
-        <text x={206} y={50} fontFamily="Be Vietnam Pro, sans-serif" fontWeight={900} fontSize={25} fill={TEAL}>Thân bia: 3,89 × 1,68 × 0,25 m</text>
-        <text x={206} y={86} fontFamily="Be Vietnam Pro, sans-serif" fontWeight={800} fontSize={23} fill={INK}>Rùa đá đội bia: dài 2,24 m</text>
-        <text x={206} y={120} fontFamily="Be Vietnam Pro, sans-serif" fontWeight={800} fontSize={21} fill={sealOn ? RED : "#6E5A3A"}>
-          {sealOn ? "Con ấn 9 chữ đóng đè chữ “Thiên Mụ”" : "Dựng năm 1715 · Khắc 1.250 chữ Hán"}
-        </text>
-      </svg>
-    </Put>
-  );
-};
-
-const PlateDbaCard: React.FC<{ at: number; until: number }> = ({ at, until }) => {
-  const t = useT();
-  if (t < at || t >= until) return null;
-  return (
-    <Put x={W / 2} y={435} o={win(t, at, until, 0.08, 0.14)} s={0.7 + 0.3 * pop(t, at, 12, 200)} style={{ ...box(PAPER, INK, "16px 24px"), width: 800 }}>
-      <div style={{ ...body(28, TEAL), textAlign: "center" }}>AUSTIN A95 WESTMINSTER · MÀU XANH NHẠT</div>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 22, marginTop: 12 }}>
-        <div style={{ background: INK, color: GOLD, border: `5px solid ${INK}`, borderRadius: 12, padding: "10px 24px", ...display(46, GOLD), letterSpacing: 3, whiteSpace: "nowrap" }}>DBA 599</div>
-        <div style={{ ...body(27, INK), lineHeight: 1.4 }}>
-          <div>• 1963: gắn sự kiện lịch sử</div>
-          <div>• 1964: đưa về Huế</div>
-        </div>
-      </div>
-    </Put>
+    <>
+      <Tag shot={a} at={B.c5_ba - 0.05} until={a.b} world={[18, 19, -27]} size={54} far={70}>CHUÔNG</Tag>
+      <Tag shot={a} at={B.c5_ba + 0.12} until={a.b} world={[-18, 19, -27]} size={54} far={70}>BIA</Tag>
+      <Tag shot={a} at={B.c5_ba + 0.29} until={a.b} world={[-27, 14.8, -94]} size={54} far={70}>XE</Tag>
+      <Stamp x={W / 2} y={1420} at={B.c5_sau} until={a.b} size={96} color={RED} r={-3}>PHÍA SAU THÁP</Stamp>
+      <Pill x={W / 2} y={318} at={say("chụp hình")} until={shotOf("c5b").b} size={50} bg={INK}>Chụp hình xong…</Pill>
+      <Way shot={c} at={B.c5_buoc - 0.75} until={end} pts={[[-7.0, 9.1, 6], [-7.6, 9.1, -6], [-8.2, 9.1, -15], [-9.4, 9.1, -24]]} />
+      <Big at={B.c5_buoc - 0.75} until={end} y={332} size={104} r={-2}>ĐI THÊM</Big>
+      <Big at={B.c5_buoc - 0.2} until={end} y={456} size={112} color={GOLD} r={-2}>VÀI CHỤC BƯỚC</Big>
+    </>
   );
 };
 
 export const Chapters: React.FC = () => {
-  const t = useT();
-  const cut1 = B.c1_sai - 0.1;
-  const cut1b = B.c1_can - 0.25;
-  const cut2 = B.c2_2013 - 0.3;
-  const cut3a = B.c3_size - 0.2;
-  const cut3c = B.c3_2020 - 0.2;
-  const cut4 = B.c4_dba - 0.3;
-
+  const t = useT(), on = (c: { start: number; end: number }, tail = 0.3) => t >= c.start - 0.05 && t < c.end + tail;
   return (
     <>
-      {t < CH.c1.end + 0.3 && (
-        <>
-          <Big at={0.12} until={cut1} y={345} size={74} color={GOLD} r={-2}>CHUÔNG NẶNG 3.285 kg?</Big>
-          <Stamp x={W / 2} y={420} at={cut1} until={cut1b} size={86} color={RED} r={-4}>SAI ĐƠN VỊ!</Stamp>
-          <WeightScaleCard at={cut1b} until={CH.c1.end} />
-        </>
-      )}
-      {t >= CH.c2.start - 0.1 && t < CH.c2.end + 0.3 && (
-        <>
-          <BellDimsCard at={CH.c2.start + 0.1} until={cut2} />
-          <Pill x={W / 2} y={325} at={cut2} until={CH.c2.end} size={40} bg={GOLD} fg={INK}>BẢO VẬT QUỐC GIA</Pill>
-          <Pill x={W / 2} y={445} at={B.c2_2013 + 0.15} until={CH.c2.end} size={36} bg={INK} fg={PAPER}>QĐ 2599/QĐ-TTg · 30/12/2013</Pill>
-        </>
-      )}
-      {t >= CH.c3.start - 0.1 && t < CH.c3.end + 0.3 && (
-        <>
-          <Pill x={W / 2} y={320} at={CH.c3.start + 0.1} until={cut3a} size={38} bg={INK} fg={GOLD}>BIA NGỰ KIẾN THIÊN MỤ TỰ · 1715</Pill>
-          <Pill x={W / 2} y={435} at={B.c3_bia + 0.6} until={cut3a} size={36} bg={PAPER} fg={INK}>Dựng trên lưng rùa đá dài 2,24 m</Pill>
-          <SteleDimsCard at={cut3a} until={cut3c} />
-          <Pin shot={shotOf("c3b")} at={B.c3_an - 0.2} until={cut3c} world={[TM.STELE[0], TM.HILL_Y + 4.8, TM.STELE[2]]} size={30} bg={RED} fg={PAPER} lift={88}>CON ẤN 9 CHỮ</Pin>
-          <Pill x={W / 2} y={325} at={cut3c} until={CH.c3.end} size={40} bg={GOLD} fg={INK}>BẢO VẬT QUỐC GIA · 15/1/2020</Pill>
-          <Pill x={W / 2} y={445} at={B.c3_2020 + 0.25} until={CH.c3.end} size={36} bg={INK} fg={PAPER}>QĐ 88/QĐ-TTg</Pill>
-        </>
-      )}
-      {t >= CH.c4.start - 0.1 && t < CH.c4.end + 0.3 && (
-        <>
-          <Pill x={W / 2} y={315} at={CH.c4.start + 0.1} until={cut4} size={38} bg={INK} fg={GOLD}>Ô TÔ CỔ XANH NHẠT Ở SÂN CHÙA</Pill>
-          <Pill x={W / 2} y={435} at={B.c4_xe - 0.5} until={cut4} size={38} bg={TEAL} fg={PAPER}>Austin A95 Westminster</Pill>
-          <PlateDbaCard at={cut4} until={CH.c4.end} />
-        </>
-      )}
-      {t >= CH.c5.start - 0.1 && (
-        <>
-          <Pill x={W / 2} y={325} at={CH.c5.start + 0.1} until={CH.c5.end + 0.5} size={38} bg={INK} fg={GOLD}>TỪ CHUÔNG ĐỒNG ĐẾN XE CỔ</Pill>
-          <Pill x={W / 2} y={445} at={CH.c5.start + 0.6} until={CH.c5.end + 0.5} size={36} bg={TEAL} fg={PAPER}>3 di vật gắn liền lịch sử Thiên Mụ</Pill>
-        </>
-      )}
+      {on(CH.c1) ? <Chapter1 /> : null}
+      {on(CH.c2) ? <Chapter2 /> : null}
+      {on(CH.c3) ? <Chapter3 /> : null}
+      {on(CH.c4) ? <Chapter4 /> : null}
+      {on(CH.c5, 2) ? <Chapter5 /> : null}
     </>
   );
 };

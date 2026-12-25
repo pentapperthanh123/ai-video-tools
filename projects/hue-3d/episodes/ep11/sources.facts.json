@@ -1,14 +1,22 @@
 {
-  "_doc": "EP11 v2: dữ kiện khóa theo data/facts_lock.json#ep11_lock.",
-  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep11_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "_doc": "EP11:: nguồn dữ kiện của lời đọc bản 25/12/2026. Tra ngày 25/12/2026; tựa bài ghi lại theo đường dẫn; trang nào chỉ xem được phần tóm tắt thì ghi ngay ở tựa.",
+  "sources": [
+    {"id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep11_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null},
+    {"id": "nld_chuong", "author": null, "title": "Bí ẩn bảo vật di sản quốc gia Đại Hồng Chung chùa Thiên Mụ", "publisher": "Người Lao Động", "date": "2019-01-15", "url": "https://nld.com.vn/thoi-su/bi-an-bao-vat-di-san-quoc-gia-dai-hong-chung-chua-thien-mu-20190114220245338.htm"},
+    {"id": "phatgiao_chuong", "author": null, "title": "Chuông chùa Thiên Mụ", "publisher": "Phật giáo Việt Nam (phatgiao.org.vn)", "date": "2022-07-17", "url": "https://phatgiao.org.vn/chuong-chua-thien-mu-d53983.html"},
+    {"id": "songhuong_chuong", "author": null, "title": "Đại hồng chung chùa Thiên Mụ được công nhận Bảo vật quốc gia", "publisher": "Tạp chí Sông Hương", "date": null, "url": "http://tapchisonghuong.com.vn/tin-tuc/p0/c39/n13924/Dai-hong-chung-chua-Thien-Mu-duoc-cong-nhan-bao-vat-quoc-gia.html"},
+    {"id": "khuongviet", "author": null, "title": "Chùa Thiên Mụ", "publisher": "Khuông Việt", "date": "2021-10-08", "url": "https://khuongviet.com.vn/van-hoa/chua-thien-mu%CC%A3-8604/00/"}
+  ],
   "facts": [
-    { "chapter": "c1", "claim": "Đại Hồng Chung đúc năm 1710 nặng 3.285 cân (đổi ra chỉ khoảng 1.985,8 kg, không phải 3.285 kg).", "sources": ["facts_lock"], "status": "verified" },
-    { "chapter": "c2", "claim": "Chuông cao 240 cm, miệng rộng 140 cm, Bảo vật Quốc gia QĐ 2599/QĐ-TTg ngày 30/12/2013.", "sources": ["facts_lock"], "status": "verified" },
-    { "chapter": "c3", "claim": "Bia Ngự kiến Thiên Mụ tự 1715 (3,89 × 1,68 × 0,25 m) trên rùa đá 2,24 m, khắc 1.250 chữ Hán, ấn 9 chữ đè hai chữ Thiên Mụ, Bảo vật Quốc gia QĐ 88/QĐ-TTg ngày 15/1/2020.", "sources": ["facts_lock"], "status": "verified" },
-    { "chapter": "c4", "claim": "Xe Austin A95 Westminster màu xanh nhạt biển số DBA 599 gắn sự kiện năm 1963 và đưa về Huế năm 1964.", "sources": ["facts_lock"], "status": "verified" }
+    {"chapter": "c1", "claim": "Chuông nặng 3.285 cân, khoảng 1.985,8 kg.", "sources": ["facts_lock", "nld_chuong"], "status": "verified"},
+    {"chapter": "c2", "claim": "Đúc năm 1710, đời chúa Nguyễn Phúc Chu; chuyện dân đem vàng bạc thả vào vạc là lời kể.", "sources": ["phatgiao_chuong", "nld_chuong"], "status": "verified"},
+    {"chapter": "c2", "claim": "Miệng rộng 1,4 m. Chiều cao: khóa ghi 2,4 m, nguồn khác ghi 2,5 m, nên lời đọc chỉ nói “cao hơn đầu người”.", "sources": ["facts_lock", "songhuong_chuong"], "status": "verified"},
+    {"chapter": "c2", "claim": "Chuông chỉ giữ làm pháp khí, không đánh.", "sources": ["phatgiao_chuong", "khuongviet"], "status": "verified"},
+    {"chapter": "c3", "claim": "Bia 1715 trên rùa đá dài 2,24 m, 1.250 chữ Hán; chuông (QĐ 2599/QĐ-TTg) và bia (QĐ 88/QĐ-TTg) là Bảo vật quốc gia.", "sources": ["facts_lock", "songhuong_chuong"], "status": "verified"},
+    {"chapter": "c4", "claim": "Xe Austin biển số DBA 599, năm 1963; đưa về Huế năm 1964. Hình chỉ có chiếc xe đi một mình, không dựng lại sự kiện.", "sources": ["facts_lock", "khuongviet"], "status": "verified"}
   ],
   "visuals": [
-    { "id": "thien_mu_3d", "what": "Lầu Chuông, Nhà Bia rùa đá và xe Austin A95 DBA 599", "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts)", "license": "Original" },
-    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" }
+    {"id": "thien_mu_3d", "what": "Lầu Chuông, Nhà Bia rùa đá và xe Austin A95 DBA 599", "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts)", "license": "Original"},
+    {"id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original"}
   ]
 }

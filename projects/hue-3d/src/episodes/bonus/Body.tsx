@@ -5,15 +5,17 @@ import { TopBar } from "../../sheet/chrome";
 import { ClockProvider, Sheet } from "../../sheet/kit";
 import { BrushWipe, PageWipe, RollerWipe } from "../../sheet/wipes";
 import { EIFFEL } from "../../three/sets/eiffel";
-import { TRUONG_TIEN } from "../../three/sets/truongTien";
+import { EIFFEL_NET } from "../../three/sets/eiffelNet";
 import { Episode3D, Stage3D } from "../../three/Stage3D";
 import { REF_W } from "../../tokens";
 import { CHAPTERS } from "./beats";
+import { BONUS_BRIDGE } from "./bridgeSet";
 import { Chapters } from "./chapters";
+import { T_1937, T_ROOM } from "./counts";
 import { SHOTS } from "./shots";
 import { CH } from "./ui";
 
-export const SETS = { [EIFFEL.id]: EIFFEL, [TRUONG_TIEN.id]: TRUONG_TIEN };
+export const SETS = { [EIFFEL.id]: EIFFEL, [EIFFEL_NET.id]: EIFFEL_NET, [BONUS_BRIDGE.id]: BONUS_BRIDGE };
 const COVER = "covers/bonus.png";
 const STAGE: Episode3D = { sets: SETS, shots: SHOTS, overlays: [] };
 
@@ -28,9 +30,9 @@ export const BonusBody: React.FC = () => {
       <ClockProvider value={t}>
         <Sheet u={width / REF_W}>
           <Chapters />
-          <PageWipe at={CH.c2.start} />
+          <PageWipe at={T_ROOM} />
           <BrushWipe at={CH.c3.start} />
-          <RollerWipe at={CH.c4.start} coat="#cfd8e0" />
+          <RollerWipe at={T_1937} coat="#cfd8e0" />
           <PageWipe at={CH.c5.start} />
           <TopBar tag="TẬP PHỤ" chapters={CHAPTERS} />
         </Sheet>

@@ -1,120 +1,444 @@
 {
-  "_doc": ["BONUS v2 (target 55-65 s theo facts_lock#bonus_lock): từ toàn dân, giọng Hải Đăng (vieneu)."],
-  "ep": "bonus_dau_thau_eiffel", "version": 3, "engine": "vieneu", "voice": "hai-dang",
-  "tempo": 1.0, "gap_sec": 0.12, "lead_in_sec": 0.05, "tail_sec": 1.2, "comma_sec": 0.22, "ref_audio": "",
+  "_doc": [
+    "Bonus v4 (25/12/2026): mốc giao thầu 23/11/1897 theo Tuổi Trẻ 11/5/2021; bản vẽ trên mạng là của hãng trượt thầu (Tuổi Trẻ 7/8/2021); bỏ chi tiết 2.000 franc và số Công báo vì chưa đối chiếu được; thêm thợ rèn Hiền Lương."
+  ],
+  "ep": "bonus_dau_thau_eiffel",
+  "version": 4,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
+  "ref_audio": "",
   "chapters": [
-    { "id": "c1", "title": "Eiffel xây từ đầu?" },
-    { "id": "c2", "title": "Đấu thầu 1897" },
-    { "id": "c3", "title": "Bản vẽ trượt thầu" },
-    { "id": "c4", "title": "Đại tu 1937–1939" },
-    { "id": "c5", "title": "Chốt lại hồ sơ" }
+    {
+      "id": "c1",
+      "title": "Eiffel xây cầu?"
+    },
+    {
+      "id": "c2",
+      "title": "Đấu thầu 1897"
+    },
+    {
+      "id": "c3",
+      "title": "Bản vẽ trượt thầu"
+    },
+    {
+      "id": "c4",
+      "title": "Đại tu 1937–1939"
+    },
+    {
+      "id": "c5",
+      "title": "Ai xây, ai sửa?"
+    }
   ],
   "scenes": [
     {
       "id": "bonus-c1-hook",
       "chapter": "c1",
-      "displayText": "Đến năm 2026, nhiều bài viết vẫn khẳng định cầu Trường Tiền do hãng Eiffel xây dựng ngay từ đầu. Mở lại hồ sơ đấu thầu thời Pháp ra đối chiếu từng dòng: sự thật lại không đúng như vậy!",
-      "spokenText": "Đến năm hai nghìn không trăm hai mươi sáu, nhiều bài viết vẫn khẳng định cầu Trường Tiền do hãng Ép-phen xây dựng ngay từ đầu. Mở lại hồ sơ đấu thầu thời Pháp ra đối chiếu từng dòng: sự thật lại không đúng như vậy!",
-      "text": "Đến năm hai nghìn không trăm hai mươi sáu, nhiều bài viết vẫn khẳng định cầu Trường Tiền do hãng Ép-phen xây dựng ngay từ đầu. Mở lại hồ sơ đấu thầu thời Pháp ra đối chiếu từng dòng: sự thật lại không đúng như vậy!",
+      "displayText": "Cầu Trường Tiền do hãng Eiffel xây? Không phải. Hãng này có dự thầu thật, nhưng đã trượt.",
+      "spokenText": "Cầu Trường Tiền do hãng Ép-phen xây? Không phải. Hãng này có dự thầu thật, nhưng đã trượt.",
+      "text": "Cầu Trường Tiền do hãng Ép-phen xây? Không phải. Hãng này có dự thầu thật, nhưng đã trượt.",
       "captions": [
-        "Đến năm 2026, nhiều bài viết",
-        "vẫn khẳng định cầu Trường Tiền",
-        "do hãng Eiffel xây dựng ngay từ đầu.",
-        "Mở lại hồ sơ đấu thầu thời Pháp",
-        "ra đối chiếu từng dòng:",
-        "sự thật lại không đúng như vậy!"
+        "Cầu Trường Tiền do hãng Eiffel xây?",
+        "Không phải.",
+        "Hãng này có dự thầu thật,",
+        "nhưng đã trượt."
       ],
       "phrases": [
-        { "say": "Đến năm hai nghìn không trăm hai mươi sáu, nhiều bài viết vẫn khẳng định cầu Trường Tiền do hãng Ép-phen xây dựng ngay từ đầu.", "pause": 0.26, "comma": 0.2, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "mo_dau", "energy": 3, "why": "Hiểu lầm phổ biến"} },
-        { "say": "Mở lại hồ sơ đấu thầu thời Pháp ra đối chiếu từng dòng: sự thật lại không đúng như vậy!", "pause": 0.0, "comma": 0.2, "temperature": 0.86, "top_k": 30, "top_p": 0.95, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 4, "delivery": {"style": "bat_ngo", "energy": 3, "why": "Lật hồ sơ Pháp"} }
+        {
+          "say": "Cầu Trường Tiền do hãng Ép-phen xây? Không phải.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.87,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "Hỏi rồi bác ngay"
+          }
+        },
+        {
+          "say": "Hãng này có dự thầu thật, nhưng đã trượt.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.87,
+          "top_k": 28,
+          "top_p": 0.95,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Tình tiết bất ngờ"
+          }
+        }
       ],
-      "gap_after_sec": 0.4
+      "gap_after_sec": 0.42
     },
     {
-      "id": "bonus-c2-1897",
+      "id": "bonus-c2-thau",
       "chapter": "c2",
-      "displayText": "Tháng 10 năm 1897, một ủy ban chuyên trách họp xét 5 hồ sơ dự thầu cầu sắt ở Huế. Công báo Đông Dương số ra ngày 5 tháng 11 năm đó ghi rõ: liên danh Schneider và Letellier mới là đơn vị trúng thầu.",
-      "spokenText": "Tháng mười năm một nghìn tám trăm chín mươi bảy, một ủy ban chuyên trách họp xét năm hồ sơ dự thầu cầu sắt ở Huế. Công báo Đông Dương số ra ngày năm tháng mười một năm đó ghi rõ: liên danh Xơ-nai-đơ và Lơ-te-li-ê mới là đơn vị trúng thầu.",
-      "text": "Tháng mười năm một nghìn tám trăm chín mươi bảy, một ủy ban chuyên trách họp xét năm hồ sơ dự thầu cầu sắt ở Huế. Công báo Đông Dương số ra ngày năm tháng mười một năm đó ghi rõ: liên danh Xơ-nai-đơ và Lơ-te-li-ê mới là đơn vị trúng thầu.",
+      "displayText": "Năm 1897, có 5 hồ sơ cùng dự thầu xây cây cầu sắt ở Huế. Phương án vượt trội nhất là của liên danh Schneider và Letellier: ngày 23 tháng 11, họ được giao xây cầu.",
+      "spokenText": "Năm một nghìn tám trăm chín mươi bảy, có năm hồ sơ cùng dự thầu xây cây cầu sắt ở Huế. Phương án vượt trội nhất là của liên danh Xơ-nai-đơ và Lơ-te-li-ê: ngày hai mươi ba tháng mười một, họ được giao xây cầu.",
+      "text": "Năm một nghìn tám trăm chín mươi bảy, có năm hồ sơ cùng dự thầu xây cây cầu sắt ở Huế. Phương án vượt trội nhất là của liên danh Xơ-nai-đơ và Lơ-te-li-ê: ngày hai mươi ba tháng mười một, họ được giao xây cầu.",
       "captions": [
-        "Tháng 10 năm 1897,",
-        "một ủy ban chuyên trách",
-        "họp xét 5 hồ sơ dự thầu cầu sắt ở Huế.",
-        "Công báo Đông Dương",
-        "số ra ngày 5 tháng 11 năm đó ghi rõ:",
-        "liên danh Schneider và Letellier",
-        "mới là đơn vị trúng thầu."
+        "Năm 1897,",
+        "có 5 hồ sơ cùng dự thầu",
+        "xây cây cầu sắt ở Huế.",
+        "Phương án vượt trội nhất",
+        "là của liên danh Schneider và Letellier:",
+        "ngày 23 tháng 11,",
+        "họ được giao xây cầu."
       ],
       "phrases": [
-        { "say": "Tháng mười năm một nghìn tám trăm chín mươi bảy, một ủy ban chuyên trách họp xét năm hồ sơ dự thầu cầu sắt ở Huế.", "pause": 0.26, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "5 hồ sơ dự thầu 1897"} },
-        { "say": "Công báo Đông Dương số ra ngày năm tháng mười một năm đó ghi rõ: liên danh Xơ-nai-đơ và Lơ-te-li-ê mới là đơn vị trúng thầu.", "pause": 0.0, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "bao_tin", "energy": 3, "why": "Trúng thầu Schneider & Letellier"} }
+        {
+          "say": "Năm một nghìn tám trăm chín mươi bảy, có năm hồ sơ cùng dự thầu xây cây cầu sắt ở Huế.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Bối cảnh"
+          }
+        },
+        {
+          "say": "Phương án vượt trội nhất là của liên danh Xơ-nai-đơ và Lơ-te-li-ê: ngày hai mươi ba tháng mười một, họ được giao xây cầu.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.85,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 2,
+          "delivery": {
+            "style": "nhan",
+            "energy": 3,
+            "why": "Bên thắng thầu"
+          }
+        }
       ],
-      "gap_after_sec": 0.4
+      "gap_after_sec": 0.42
     },
     {
-      "id": "bonus-c3-rot",
+      "id": "bonus-c3-ten",
       "chapter": "c3",
-      "displayText": "Vậy hãng Eiffel ở đâu trong cuộc đấu thầu này? Lúc ấy công ty mang tên Levallois-Perret. Họ nộp hồ sơ nhưng trượt thầu, chỉ nhận 2.000 franc tiền thưởng giữ bản vẽ. Theo tiến sĩ Trần Đình Hằng, nhiều bản vẽ cổ lan truyền trên mạng chính là bản trượt thầu đó.",
-      "spokenText": "Vậy hãng Ép-phen ở đâu trong cuộc đấu thầu này? Lúc ấy công ty mang tên Lơ-va-loa Pê-rê. Họ nộp hồ sơ nhưng trượt thầu, chỉ nhận hai nghìn phơ-răng tiền thưởng giữ bản vẽ. Theo tiến sĩ Trần Đình Hằng, nhiều bản vẽ cổ lan truyền trên mạng chính là bản trượt thầu đó.",
-      "text": "Vậy hãng Ép-phen ở đâu trong cuộc đấu thầu này? Lúc ấy công ty mang tên Lơ-va-loa Pê-rê. Họ nộp hồ sơ nhưng trượt thầu, chỉ nhận hai nghìn phơ-răng tiền thưởng giữ bản vẽ. Theo tiến sĩ Trần Đình Hằng, nhiều bản vẽ cổ lan truyền trên mạng chính là bản trượt thầu đó.",
+      "displayText": "Vậy hãng Eiffel ở đâu? Lúc đó hãng mang tên Levallois-Perret, và nằm trong nhóm bị loại.",
+      "spokenText": "Vậy hãng Ép-phen ở đâu? Lúc đó hãng mang tên Lơ-va-loa Pê-rê, và nằm trong nhóm bị loại.",
+      "text": "Vậy hãng Ép-phen ở đâu? Lúc đó hãng mang tên Lơ-va-loa Pê-rê, và nằm trong nhóm bị loại.",
       "captions": [
-        "Vậy hãng Eiffel ở đâu",
-        "trong cuộc đấu thầu này?",
-        "Lúc ấy công ty mang tên Levallois-Perret.",
-        "Họ nộp hồ sơ nhưng trượt thầu,",
-        "chỉ nhận 2.000 franc",
-        "tiền thưởng giữ bản vẽ.",
-        "Theo tiến sĩ Trần Đình Hằng,",
-        "nhiều bản vẽ cổ lan truyền trên mạng",
-        "chính là bản trượt thầu đó."
+        "Vậy hãng Eiffel ở đâu?",
+        "Lúc đó hãng mang tên Levallois-Perret,",
+        "và nằm trong nhóm bị loại."
       ],
       "phrases": [
-        { "say": "Vậy hãng Ép-phen ở đâu trong cuộc đấu thầu này? Lúc ấy công ty mang tên Lơ-va-loa Pê-rê.", "pause": 0.24, "comma": 0.2, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "hoi", "energy": 2, "why": "Đổi tên Levallois-Perret"} },
-        { "say": "Họ nộp hồ sơ nhưng trượt thầu, chỉ nhận hai nghìn phơ-răng tiền thưởng giữ bản vẽ.", "pause": 0.24, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Rớt thầu, 2.000 franc"} },
-        { "say": "Theo tiến sĩ Trần Đình Hằng, nhiều bản vẽ cổ lan truyền trên mạng chính là bản trượt thầu đó.", "pause": 0.0, "comma": 0.2, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "bat_ngo", "energy": 3, "why": "Twist bản vẽ cổ"} }
+        {
+          "say": "Vậy hãng Ép-phen ở đâu?",
+          "pause": 0.3,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 30,
+          "top_p": 0.95,
+          "repetition_penalty": 1.18,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "Hỏi dẫn"
+          }
+        },
+        {
+          "say": "Lúc đó hãng mang tên Lơ-va-loa Pê-rê, và nằm trong nhóm bị loại.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "giai_thich",
+            "energy": 2,
+            "why": "Tên cũ của hãng"
+          }
+        }
       ],
-      "gap_after_sec": 0.4
+      "gap_after_sec": 0.26
     },
     {
-      "id": "bonus-c4-1937",
-      "chapter": "c4",
-      "displayText": "Phải tới năm 1937, tức bốn mươi năm sau ngày mở thầu, công ty mới lấy lại tên gọi Eiffel. Họ cùng thợ Huế tiến hành đại trùng tu cầu suốt 29 tháng, đưa 2 lối đi bộ ra ngoài vòm thép và sơn nhũ bạc, tạo nên diện mạo cầu quen thuộc như hôm nay.",
-      "spokenText": "Phải tới năm một nghìn chín trăm ba mươi bảy, tức bốn mươi năm sau ngày mở thầu, công ty mới lấy lại tên gọi Ép-phen. Họ cùng thợ Huế tiến hành đại trùng tu cầu suốt hai mươi chín tháng, đưa hai lối đi bộ ra ngoài vòm thép và sơn nhũ bạc, tạo nên diện mạo cầu quen thuộc như hôm nay.",
-      "text": "Phải tới năm một nghìn chín trăm ba mươi bảy, tức bốn mươi năm sau ngày mở thầu, công ty mới lấy lại tên gọi Ép-phen. Họ cùng thợ Huế tiến hành đại trùng tu cầu suốt hai mươi chín tháng, đưa hai lối đi bộ ra ngoài vòm thép và sơn nhũ bạc, tạo nên diện mạo cầu quen thuộc như hôm nay.",
+      "id": "bonus-c3-banve",
+      "chapter": "c3",
+      "displayText": "Trớ trêu ở chỗ, bản vẽ trượt lại nổi tiếng hơn. Theo tiến sĩ Trần Đình Hằng, các bản thiết kế cầu Trường Tiền đang lan truyền trên mạng là của hãng này. Còn bản vẽ của bên thắng thầu, tới nay vẫn chưa ai thấy.",
+      "spokenText": "Trớ trêu ở chỗ, bản vẽ trượt lại nổi tiếng hơn. Theo tiến sĩ Trần Đình Hằng, các bản thiết kế cầu Trường Tiền đang lan truyền trên mạng là của hãng này. Còn bản vẽ của bên thắng thầu, tới nay vẫn chưa ai thấy.",
+      "text": "Trớ trêu ở chỗ, bản vẽ trượt lại nổi tiếng hơn. Theo tiến sĩ Trần Đình Hằng, các bản thiết kế cầu Trường Tiền đang lan truyền trên mạng là của hãng này. Còn bản vẽ của bên thắng thầu, tới nay vẫn chưa ai thấy.",
       "captions": [
-        "Phải tới năm 1937,",
-        "tức bốn mươi năm sau ngày mở thầu,",
-        "công ty mới lấy lại tên gọi Eiffel.",
-        "Họ cùng thợ Huế",
-        "tiến hành đại trùng tu cầu suốt 29 tháng,",
-        "đưa 2 lối đi bộ ra ngoài vòm thép",
-        "và sơn nhũ bạc,",
-        "tạo nên diện mạo cầu quen thuộc",
-        "như hôm nay."
+        "Trớ trêu ở chỗ,",
+        "bản vẽ trượt lại nổi tiếng hơn.",
+        "Theo tiến sĩ Trần Đình Hằng,",
+        "các bản thiết kế cầu Trường Tiền",
+        "đang lan truyền trên mạng là của hãng này.",
+        "Còn bản vẽ của bên thắng thầu,",
+        "tới nay vẫn chưa ai thấy."
       ],
       "phrases": [
-        { "say": "Phải tới năm một nghìn chín trăm ba mươi bảy, tức bốn mươi năm sau ngày mở thầu, công ty mới lấy lại tên gọi Ép-phen.", "pause": 0.24, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Mốc 1937"} },
-        { "say": "Họ cùng thợ Huế tiến hành đại trùng tu cầu suốt hai mươi chín tháng, đưa hai lối đi bộ ra ngoài vòm thép và sơn nhũ bạc, tạo nên diện mạo cầu quen thuộc như hôm nay.", "pause": 0.0, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.0, "take": 1, "delivery": {"style": "giai_thich", "energy": 2, "why": "Trùng tu 29 tháng"} }
+        {
+          "say": "Trớ trêu ở chỗ, bản vẽ trượt lại nổi tiếng hơn.",
+          "pause": 0.28,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.95,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 4,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 2,
+            "why": "Trớ trêu"
+          }
+        },
+        {
+          "say": "Theo tiến sĩ Trần Đình Hằng, các bản thiết kế cầu Trường Tiền đang lan truyền trên mạng là của hãng này.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Dẫn lời nhà nghiên cứu"
+          }
+        },
+        {
+          "say": "Còn bản vẽ của bên thắng thầu, tới nay vẫn chưa ai thấy.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.84,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 2,
+            "why": "Bí ẩn còn lại"
+          }
+        }
       ],
-      "gap_after_sec": 0.4
+      "gap_after_sec": 0.42
+    },
+    {
+      "id": "bonus-c4-daitu",
+      "chapter": "c4",
+      "displayText": "40 năm sau, hãng mới chạm tay được vào cây cầu. Năm 1937, họ lấy lại tên Eiffel, rồi đại tu cầu Trường Tiền suốt 29 tháng.",
+      "spokenText": "Bốn mươi năm sau, hãng mới chạm tay được vào cây cầu. Năm một nghìn chín trăm ba mươi bảy, họ lấy lại tên Ép-phen, rồi đại tu cầu Trường Tiền suốt hai mươi chín tháng.",
+      "text": "Bốn mươi năm sau, hãng mới chạm tay được vào cây cầu. Năm một nghìn chín trăm ba mươi bảy, họ lấy lại tên Ép-phen, rồi đại tu cầu Trường Tiền suốt hai mươi chín tháng.",
+      "captions": [
+        "40 năm sau,",
+        "hãng mới chạm tay được vào cây cầu.",
+        "Năm 1937,",
+        "họ lấy lại tên Eiffel,",
+        "rồi đại tu cầu Trường Tiền suốt 29 tháng."
+      ],
+      "phrases": [
+        {
+          "say": "Bốn mươi năm sau, hãng mới chạm tay được vào cây cầu.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Trở lại"
+          }
+        },
+        {
+          "say": "Năm một nghìn chín trăm ba mươi bảy, họ lấy lại tên Ép-phen, rồi đại tu cầu Trường Tiền suốt hai mươi chín tháng.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.78,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "bao_tin",
+            "energy": 2,
+            "why": "Mốc đại tu"
+          }
+        }
+      ],
+      "gap_after_sec": 0.26
+    },
+    {
+      "id": "bonus-c4-tho",
+      "chapter": "c4",
+      "displayText": "Hai lối đi bộ được dời ra ngoài vòm, phần thép trên mặt cầu phủ sơn bạc. Kỹ sư là người Pháp, còn thợ là người Việt, có cả thợ rèn làng Hiền Lương.",
+      "spokenText": "Hai lối đi bộ được dời ra ngoài vòm, phần thép trên mặt cầu phủ sơn bạc. Kỹ sư là người Pháp, còn thợ là người Việt, có cả thợ rèn làng Hiền Lương.",
+      "text": "Hai lối đi bộ được dời ra ngoài vòm, phần thép trên mặt cầu phủ sơn bạc. Kỹ sư là người Pháp, còn thợ là người Việt, có cả thợ rèn làng Hiền Lương.",
+      "captions": [
+        "Hai lối đi bộ được dời ra ngoài vòm,",
+        "phần thép trên mặt cầu phủ sơn bạc.",
+        "Kỹ sư là người Pháp,",
+        "còn thợ là người Việt,",
+        "có cả thợ rèn làng Hiền Lương."
+      ],
+      "phrases": [
+        {
+          "say": "Hai lối đi bộ được dời ra ngoài vòm, phần thép trên mặt cầu phủ sơn bạc.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Việc đã làm"
+          }
+        },
+        {
+          "say": "Kỹ sư là người Pháp, còn thợ là người Việt, có cả thợ rèn làng Hiền Lương.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Người làm"
+          }
+        }
+      ],
+      "gap_after_sec": 0.26
+    },
+    {
+      "id": "bonus-c4-lan2",
+      "chapter": "c4",
+      "displayText": "Tới những năm 1953, 1954, hãng còn quay lại sửa cầu thêm một lần nữa.",
+      "spokenText": "Tới những năm một nghìn chín trăm năm mươi ba, năm mươi bốn, hãng còn quay lại sửa cầu thêm một lần nữa.",
+      "text": "Tới những năm một nghìn chín trăm năm mươi ba, năm mươi bốn, hãng còn quay lại sửa cầu thêm một lần nữa.",
+      "captions": [
+        "Tới những năm 1953, 1954,",
+        "hãng còn quay lại sửa cầu thêm một lần nữa."
+      ],
+      "phrases": [
+        {
+          "say": "Tới những năm một nghìn chín trăm năm mươi ba, năm mươi bốn, hãng còn quay lại sửa cầu thêm một lần nữa.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Lần sửa thứ hai"
+          }
+        }
+      ],
+      "gap_after_sec": 0.42
     },
     {
       "id": "bonus-c5-chot",
       "chapter": "c5",
-      "displayText": "Tóm lại thật rõ ba vai trò trong hồ sơ lịch sử: liên danh Schneider và Letellier khai sinh, hậu duệ Eiffel thay chiếc áo mới năm 1937, còn bàn tay thợ Huế trực tiếp dựng lại.",
-      "spokenText": "Tóm lại thật rõ ba vai trò trong hồ sơ lịch sử: liên danh Xơ-nai-đơ và Lơ-te-li-ê khai sinh, hậu duệ Ép-phen thay chiếc áo mới năm một nghìn chín trăm ba mươi bảy, còn bàn tay thợ Huế trực tiếp dựng lại.",
-      "text": "Tóm lại thật rõ ba vai trò trong hồ sơ lịch sử: liên danh Xơ-nai-đơ và Lơ-te-li-ê khai sinh, hậu duệ Ép-phen thay chiếc áo mới năm một nghìn chín trăm ba mươi bảy, còn bàn tay thợ Huế trực tiếp dựng lại.",
+      "displayText": "Nên nói cho đúng: Schneider và Letellier xây cầu, Eiffel sửa cầu. Còn người cầm búa sửa cầu là thợ Việt mình.",
+      "spokenText": "Nên nói cho đúng: Xơ-nai-đơ và Lơ-te-li-ê xây cầu, Ép-phen sửa cầu. Còn người cầm búa sửa cầu là thợ Việt mình.",
+      "text": "Nên nói cho đúng: Xơ-nai-đơ và Lơ-te-li-ê xây cầu, Ép-phen sửa cầu. Còn người cầm búa sửa cầu là thợ Việt mình.",
       "captions": [
-        "Tóm lại thật rõ ba vai trò",
-        "trong hồ sơ lịch sử:",
-        "liên danh Schneider và Letellier khai sinh,",
-        "hậu duệ Eiffel thay chiếc áo mới năm 1937,",
-        "còn bàn tay thợ Huế trực tiếp dựng lại."
+        "Nên nói cho đúng:",
+        "Schneider và Letellier xây cầu,",
+        "Eiffel sửa cầu.",
+        "Còn người cầm búa sửa cầu là thợ Việt mình."
       ],
       "phrases": [
-        { "say": "Tóm lại thật rõ ba vai trò trong hồ sơ lịch sử: liên danh Xơ-nai-đơ và Lơ-te-li-ê khai sinh, hậu duệ Ép-phen thay chiếc áo mới năm một nghìn chín trăm ba mươi bảy, còn bàn tay thợ Huế trực tiếp dựng lại.", "pause": 0.0, "comma": 0.18, "temperature": 0.84, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "chot", "energy": 3, "why": "Ba vế cân xứng"} }
+        {
+          "say": "Nên nói cho đúng: Xơ-nai-đơ và Lơ-te-li-ê xây cầu, Ép-phen sửa cầu.",
+          "pause": 0.28,
+          "comma": 0.18,
+          "temperature": 0.83,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "chot",
+            "energy": 2,
+            "why": "Trả lời gọn"
+          }
+        },
+        {
+          "say": "Còn người cầm búa sửa cầu là thợ Việt mình.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.84,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "chot",
+            "energy": 3,
+            "why": "Câu chốt ấm"
+          }
+        }
       ],
-      "gap_after_sec": 0.0
+      "gap_after_sec": 0.26
     }
   ]
 }

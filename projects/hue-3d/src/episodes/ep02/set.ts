@@ -9,11 +9,13 @@ import { twoTone } from "../../three/engine/shade";
 import { Batch, beam, box, boxC, flat, glow, lam, metal, metalOwn, rod } from "../../three/kit";
 import { archY, PAINT, TRUONG_TIEN, TT, ttX } from "../../three/sets/truongTien";
 import type { SetCtx, SetDef, SetInstance } from "../../three/sets/types";
+import { WORKSHOP } from "../../three/sets/workshop";
 import { clamp01, SetParams, V3 } from "../../three/spec";
+import { PresenterParams, PresenterProps } from "../ep01/presenter";
 
 export const SET_ID = "ep02Bridge";
 
-export type BridgeParams = {
+export type BridgeParams = PresenterParams & {
   /** the two name boards (they exist since the 1991–1995 repair) */
   readonly boards?: boolean;
   /** 0..1 how much the boards shine on their own (night) */
@@ -100,6 +102,7 @@ export const EP02_BRIDGE: SetDef = {
     for (const x of [x0 + 0.4, x1 - 0.4]) { sb.add(rod([x, y, z + 0.6], [x, y + 2.7, z + 0.6], 0.05, 6), tube); lampB.add(boxC(x, y + 2.8, z + 0.5, 0.75, 0.5, 0.2), glow("#fff1cf", 3.4)); }
     sb.build(scaf); lampB.build(scaf, { cast: false, receive: false });
     scaf.visible = false; G.add(scaf);
+    const presenter = new PresenterProps(); G.add(presenter.group);
 
     const old = new THREE.Color(PAINT.grey), fresh = new THREE.Color("#d5dde4"), tmp = new THREE.Color();
     return {
@@ -124,7 +127,18 @@ export const EP02_BRIDGE: SetDef = {
         for (const m of [frameM, panelM, concM, plateM]) { m.emissive.copy(m.color); m.emissiveIntensity = 0.55 * e; }
         colM.emissive.copy(colM.color); colM.emissiveIntensity = 0.3 * e;
         scaf.visible = q.scaffold === true;
+        presenter.pose(q, cam, light);
       },
     };
+  },
+};
+
+/** the shared yard of the mint with this episode's presenter props (presenter.ts of EP01) */
+export const EP02_MINT: SetDef = {
+  id: WORKSHOP.id,
+  build: (ctx: SetCtx): SetInstance => {
+    const base = WORKSHOP.build(ctx), presenter = new PresenterProps();
+    base.group.add(presenter.group);
+    return { ...base, update: (t, p, cam, light) => { base.update?.(t, p, cam, light); presenter.pose(p as PresenterParams, cam, light); } };
   },
 };

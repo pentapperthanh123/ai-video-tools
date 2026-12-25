@@ -2320,3 +2320,308 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ── SafeZone Multi-Platform Overlay & Publish Kit ──────────────────────── */
+.pointer-events-none {
+  pointer-events: none !important;
+}
+
+.safezone-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-container);
+}
+
+.safezone-bar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7px;
+  height: 26px;
+  color: var(--text-tertiary);
+  border-right: 1px solid var(--border-color);
+  background: var(--bg-layout);
+  flex-shrink: 0;
+}
+
+.safezone-btn {
+  flex: 1 1 0;
+  height: 26px;
+  padding: 0 5px;
+  border: 0;
+  border-right: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 100ms ease, color 100ms ease;
+}
+
+.safezone-btn:last-child {
+  border-right: 0;
+}
+
+.safezone-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.safezone-btn.active {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.safezone-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none !important;
+  user-select: none;
+}
+
+.sz-mask {
+  position: absolute;
+  background: rgba(9, 9, 11, 0.46);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+}
+
+.sz-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  border-bottom: 1px dashed rgba(250, 204, 21, 0.65);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.sz-bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed rgba(250, 204, 21, 0.65);
+  display: flex;
+  align-items: flex-start;
+  padding: 6px 8px;
+}
+
+.sz-right {
+  right: 0;
+  border-left: 1px dashed rgba(250, 204, 21, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sz-left {
+  left: 0;
+  border-right: 1px dashed rgba(96, 165, 250, 0.55);
+}
+
+.sz-tag {
+  padding: 1px 5px;
+  background: rgba(9, 9, 11, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+}
+
+.sz-rail-svg {
+  width: 24px;
+  height: 120px;
+  fill: rgba(255, 255, 255, 0.24);
+  stroke: rgba(255, 255, 255, 0.62);
+  stroke-width: 1.4;
+}
+
+.sz-caption-mock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 82%;
+}
+
+.sz-caption-line {
+  font-weight: 700;
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.sz-caption-sub {
+  font-size: 8.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sz-grid-views {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  padding: 2px 5px;
+  background: rgba(249, 115, 22, 0.85);
+  border: 1px dashed #fde047;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sz-safe-guide {
+  position: absolute;
+  border: 1px dashed rgba(250, 204, 21, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.sz-safe-guide-shorts {
+  border-color: rgba(96, 165, 250, 0.92);
+}
+
+.sz-fb-crop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: rgba(9, 9, 11, 0.64);
+}
+
+.sz-fb-square {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed #38bdf8;
+  border-bottom: 2px dashed #38bdf8;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.32);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.sz-fb-label {
+  margin-top: 4px;
+  padding: 1px 6px;
+  background: rgba(9, 9, 11, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.75);
+  color: #bae6fd;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+/* ── Platform Status Pills (YT · TT · FB) on Episode Cards ──────────────── */
+.pub-pill-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pub-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 19px;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: filter 100ms ease, transform 80ms ease;
+}
+
+.pub-pill:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.pub-pill:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.pub-pill-todo {
+  background: var(--bg-elevated);
+  color: var(--text-tertiary);
+  border-color: var(--border-strong);
+}
+
+.pub-pill-scheduled {
+  background: rgba(234, 179, 8, 0.16);
+  color: #eab308;
+  border-color: rgba(234, 179, 8, 0.45);
+}
+
+:root[data-theme="dark"] .pub-pill-scheduled {
+  color: #fde047;
+}
+
+.pub-pill-published {
+  background: var(--color-success-soft);
+  color: var(--color-success-text);
+  border-color: rgba(34, 197, 94, 0.42);
+}
+
+.pub-unpinned-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f97316;
+  box-shadow: 0 0 0 1px rgba(9, 9, 11, 0.7);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ── Publish Kit Tab Panel ──────────────────────────────────────────────── */
+.pub-kit-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pub-kit-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--bg-layout);
+  border: 1px solid var(--border-color);
+}
+
+.pub-char-warn {
+  color: var(--color-warning-text);
+  font-weight: 700;
+}
+
+.pub-table th,
+.pub-table td {
+  padding: 6px 7px;
+  vertical-align: middle;
+}
+
+.pub-status-select-todo {
+  border-color: var(--border-strong);
+}
+
+.pub-status-select-scheduled {
+  border-color: rgba(234, 179, 8, 0.6);
+  color: #eab308;
+  font-weight: 600;
+}
+
+:root[data-theme="dark"] .pub-status-select-scheduled {
+  color: #fde047;
+}
+
+.pub-status-select-published {
+  border-color: rgba(34, 197, 94, 0.6);
+  color: var(--color-success-text);
+  font-weight: 600;
+}

@@ -15,10 +15,10 @@ export const Ep10Cover: React.FC = () => {
       <Stage3D ep={STAGE} stillAt={0} showChip={false} />
       <ClockProvider value={0.5}>
         <Sheet u={width / REF_W}>
-          <Put x={W / 2} y={300} style={{ ...body(38, PAPER), background: INK, border: `5px solid ${INK}`, borderRadius: 18, padding: "8px 28px" }}><span style={{ color: GOLD }}>TẬP 10</span>&nbsp;&nbsp;HUẾ CỦA TUI</Put>
-          <Put x={W / 2} y={452} r={-3}><Ink size={130} color={GOLD}>PHƯỚC DUYÊN</Ink></Put>
-          <Put x={W / 2} y={616} r={2}><Ink size={112} color={PAPER}>&amp; ĐÌNH ĐÃ MẤT</Ink></Put>
-          <Stamp x={W / 2} y={1555} at={0} until={99} size={88} color={RED} r={-3}>7 TẦNG · 21 m</Stamp>
+          <Put x={W / 2} y={295} style={{ ...body(38, PAPER), background: INK, border: `5px solid ${INK}`, borderRadius: 18, padding: "8px 28px" }}><span style={{ color: GOLD }}>TẬP 10</span>&nbsp;&nbsp;HUẾ CỦA TUI</Put>
+          <Put x={W / 2} y={438} r={-3}><Ink size={138} color={PAPER}>NGÔI ĐÌNH</Ink></Put>
+          <Put x={W / 2} y={592} r={2}><Ink size={150} color={GOLD}>MẤT TÍCH</Ink></Put>
+          <Stamp x={W / 2} y={748} at={0} until={99} size={66} color={RED} r={-3}>THIÊN MỤ · 1904</Stamp>
         </Sheet>
       </ClockProvider>
     </AbsoluteFill>

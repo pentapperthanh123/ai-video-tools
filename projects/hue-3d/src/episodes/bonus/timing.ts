@@ -3,12 +3,15 @@ import type { Timing } from "@core/engine/types";
 
 export const TIMING: Timing = {
   fps: 30,
-  durationSec: 57.665,
+  durationSec: 56.33,
   scenes: [
-    { id: "bonus-c1-hook", start: 0.0, end: 10.045 },
-    { id: "bonus-c2-1897", start: 10.045, end: 21.58 },
-    { id: "bonus-c3-rot", start: 21.58, end: 34.23 },
-    { id: "bonus-c4-1937", start: 34.23, end: 47.32 },
-    { id: "bonus-c5-chot", start: 47.32, end: 57.665 },
+    { id: "bonus-c1-hook", start: 0.0, end: 4.355 },
+    { id: "bonus-c2-thau", start: 4.355, end: 14.535 },
+    { id: "bonus-c3-ten", start: 14.535, end: 19.69 },
+    { id: "bonus-c3-banve", start: 19.69, end: 29.485 },
+    { id: "bonus-c4-daitu", start: 29.485, end: 37.55 },
+    { id: "bonus-c4-tho", start: 37.55, end: 44.685 },
+    { id: "bonus-c4-lan2", start: 44.685, end: 49.33 },
+    { id: "bonus-c5-chot", start: 49.33, end: 56.33 },
   ],
 };

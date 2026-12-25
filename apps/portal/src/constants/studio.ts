@@ -1,6 +1,55 @@
-import type { JobStatus, ProjectStatus, SubtitlePresetConfig, VieneuAudioProfile, VieneuTuning, WatermarkConfig } from "../types/studio";
+import type { JobStatus, ProjectStatus, PublishKitConfig, PublishPlatformKey, PublishStatus, SubtitlePresetConfig, VieneuAudioProfile, VieneuTuning, WatermarkConfig } from "../types/studio";
 
 export const THEME_MODE_STORAGE_KEY = "app_theme_mode";
+export const SAFEZONE_MODE_STORAGE_KEY = "studio_safezone_mode";
+
+export type SafeZoneMode = "none" | "tiktok" | "shorts" | "fb_reels_1x1";
+
+export const SAFEZONE_MODE_OPTIONS: Array<{ value: SafeZoneMode; label: string; title: string }> = [
+  { value: "none", label: "Gốc", title: "Tắt toàn bộ lớp phủ SafeZone" },
+  { value: "tiktok", label: "TikTok UI", title: "Lớp phủ nút tương tác phải, caption đáy, thanh trên & ô lượt xem ▷ góc dưới trái" },
+  { value: "shorts", label: "Shorts UI", title: "Lớp phủ YouTube Shorts / đăng chéo chặt (trên 15%, dưới 35%, trái 11%, phải 18%)" },
+  { value: "fb_reels_1x1", label: "FB Reels 1:1", title: "Khung cắt vuông 1:1 chính giữa (y: 21.9%–78.1%) trên bảng tin Facebook" },
+];
+
+export const DEFAULT_PUBLISH_KIT: PublishKitConfig = {
+  title: "",
+  description: "",
+  pinned_comment: "",
+  append_hashtags_on_copy: true,
+  platforms: {
+    yt: { status: "todo", scheduled_at: "", url: "", pinned_done: false },
+    tt: { status: "todo", scheduled_at: "", url: "", pinned_done: false },
+    fb: { status: "todo", scheduled_at: "", url: "", pinned_done: false },
+  },
+};
+
+export const PUBLISH_PLATFORM_META: Array<{ key: PublishPlatformKey; short: string; label: string }> = [
+  { key: "yt", short: "YT", label: "YouTube Shorts" },
+  { key: "tt", short: "TT", label: "TikTok" },
+  { key: "fb", short: "FB", label: "Facebook Reels" },
+];
+
+export const PUBLISH_STATUS_OPTIONS: Array<{ value: PublishStatus; label: string }> = [
+  { value: "todo", label: "Chưa đăng" },
+  { value: "scheduled", label: "Đã lên lịch" },
+  { value: "published", label: "Đã đăng" },
+];
+
+export const PUBLISH_STATUS_CYCLE: Record<PublishStatus, PublishStatus> = {
+  todo: "scheduled",
+  scheduled: "published",
+  published: "todo",
+};
+
+export const PUBLISH_FILTER_OPTIONS = [
+  { value: "all", label: "Tất cả tập" },
+  { value: "unpublished_any", label: "Còn nền tảng chưa đăng" },
+  { value: "todo_yt", label: "Chưa đăng YT" },
+  { value: "todo_tt", label: "Chưa đăng TT" },
+  { value: "todo_fb", label: "Chưa đăng FB" },
+  { value: "unpinned", label: "Chưa ghim nguồn" },
+];
 
 export const THEME_MODE = {
   DARK: "dark",

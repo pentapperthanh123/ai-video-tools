@@ -1,116 +1,444 @@
 {
-  "_doc": ["EP11 v2, 5 chương: mở rộng chi tiết kích thước bia/chuông & bối cảnh xe Austin A95, chuẩn từ toàn dân, giọng Hải Đăng (vieneu). Khóa số liệu ep11_lock."],
-  "ep": "ep11", "version": 3, "engine": "vieneu", "voice": "hai-dang",
-  "tempo": 1.0, "gap_sec": 0.12, "lead_in_sec": 0.05, "tail_sec": 1.2, "comma_sec": 0.22, "ref_audio": "",
+  "_doc": [
+    "EP11 v4 (25/12/2026): mở bằng lỗi cân/kg, bỏ số đo bia đang lệch giữa các nguồn, gọi rõ chiếc xe gắn với Hòa thượng Thích Quảng Đức."
+  ],
+  "ep": "ep11",
+  "version": 4,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
+  "ref_audio": "",
   "chapters": [
-    { "id": "c1", "title": "3.285 cân ≠ kg!" },
-    { "id": "c2", "title": "Đại Hồng Chung 1710" },
-    { "id": "c3", "title": "Bia đá 1715" },
-    { "id": "c4", "title": "Xe xanh DBA 599" },
-    { "id": "c5", "title": "Ba di vật, một chùa" }
+    {
+      "id": "c1",
+      "title": "3.285 cân hay kg?"
+    },
+    {
+      "id": "c2",
+      "title": "Đại Hồng Chung 1710"
+    },
+    {
+      "id": "c3",
+      "title": "Rùa cõng bia 1715"
+    },
+    {
+      "id": "c4",
+      "title": "Chiếc xe DBA 599"
+    },
+    {
+      "id": "c5",
+      "title": "Đi thêm vài bước"
+    }
   ],
   "scenes": [
     {
       "id": "ep11-c1-hook",
       "chapter": "c1",
-      "displayText": "Đại Hồng Chung chùa Thiên Mụ nặng 3.285 kg? Nghe rất quen, nhưng sai mất đơn vị rồi! Đơn vị gốc là cân xưa, đổi ra chỉ khoảng 1.985,8 kg thôi, tức nhẹ hơn lời truyền tai hơn một tấn.",
-      "spokenText": "Đại Hồng Chung chùa Thiên Mụ nặng ba nghìn hai trăm tám mươi lăm ki lô gam? Nghe rất quen, nhưng sai mất đơn vị rồi! Đơn vị gốc là cân xưa, đổi ra chỉ khoảng một nghìn chín trăm tám mươi lăm phẩy tám ki lô gam thôi, tức nhẹ hơn lời truyền tai hơn một tấn.",
-      "text": "Đại Hồng Chung chùa Thiên Mụ nặng ba nghìn hai trăm tám mươi lăm ki lô gam? Nghe rất quen, nhưng sai mất đơn vị rồi! Đơn vị gốc là cân xưa, đổi ra chỉ khoảng một nghìn chín trăm tám mươi lăm phẩy tám ki lô gam thôi, tức nhẹ hơn lời truyền tai hơn một tấn.",
+      "displayText": "Có nơi viết chuông chùa Thiên Mụ nặng 3.285 kg. Sai mất hơn một tấn!",
+      "spokenText": "Có nơi viết chuông chùa Thiên Mụ nặng ba nghìn hai trăm tám mươi lăm ki lô gam. Sai mất hơn một tấn!",
+      "text": "Có nơi viết chuông chùa Thiên Mụ nặng ba nghìn hai trăm tám mươi lăm ki lô gam. Sai mất hơn một tấn!",
       "captions": [
-        "Đại Hồng Chung chùa Thiên Mụ nặng 3.285 kg?",
-        "Nghe rất quen, nhưng sai mất đơn vị rồi!",
-        "Đơn vị gốc là cân xưa,",
-        "đổi ra chỉ khoảng 1.985,8 kg thôi,",
-        "tức nhẹ hơn lời truyền tai hơn một tấn."
+        "Có nơi viết chuông chùa Thiên Mụ",
+        "nặng 3.285 kg.",
+        "Sai mất hơn một tấn!"
       ],
       "phrases": [
-        { "say": "Đại Hồng Chung chùa Thiên Mụ nặng ba nghìn hai trăm tám mươi lăm ki lô gam?", "pause": 0.26, "comma": 0.2, "temperature": 0.85, "top_k": 28, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "hoi", "energy": 3, "why": "Bẫy hiểu nhầm đơn vị"} },
-        { "say": "Nghe rất quen, nhưng sai mất đơn vị rồi!", "pause": 0.24, "comma": 0.2, "temperature": 0.86, "top_k": 28, "top_p": 0.95, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "bat_ngo", "energy": 3, "why": "Chặt nhầm lẫn"} },
-        { "say": "Đơn vị gốc là cân xưa, đổi ra chỉ khoảng một nghìn chín trăm tám mươi lăm phẩy tám ki lô gam thôi, tức nhẹ hơn lời truyền tai hơn một tấn.", "pause": 0.0, "comma": 0.2, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "giai_thich", "energy": 2, "why": "Quy đổi chính xác ≈ 1.985,8 kg"} }
+        {
+          "say": "Có nơi viết chuông chùa Thiên Mụ nặng ba nghìn hai trăm tám mươi lăm ki lô gam.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.87,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "Nêu con số quen tai"
+          }
+        },
+        {
+          "say": "Sai mất hơn một tấn!",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.87,
+          "top_k": 28,
+          "top_p": 0.95,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Bác ngay"
+          }
+        }
       ],
-      "gap_after_sec": 0.4
+      "gap_after_sec": 0.26
+    },
+    {
+      "id": "ep11-c1-can",
+      "chapter": "c1",
+      "displayText": "Con số đó khắc trên chuông, nhưng tính bằng cân thời xưa. Đổi ra chỉ khoảng 1.986 kg.",
+      "spokenText": "Con số đó khắc trên chuông, nhưng tính bằng cân thời xưa. Đổi ra chỉ khoảng một nghìn chín trăm tám mươi sáu ki lô gam.",
+      "text": "Con số đó khắc trên chuông, nhưng tính bằng cân thời xưa. Đổi ra chỉ khoảng một nghìn chín trăm tám mươi sáu ki lô gam.",
+      "captions": [
+        "Con số đó khắc trên chuông,",
+        "nhưng tính bằng cân thời xưa.",
+        "Đổi ra chỉ khoảng 1.986 kg."
+      ],
+      "phrases": [
+        {
+          "say": "Con số đó khắc trên chuông, nhưng tính bằng cân thời xưa.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "giai_thich",
+            "energy": 2,
+            "why": "Vì sao sai"
+          }
+        },
+        {
+          "say": "Đổi ra chỉ khoảng một nghìn chín trăm tám mươi sáu ki lô gam.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.84,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 2,
+          "delivery": {
+            "style": "nhan",
+            "energy": 2,
+            "why": "Số đúng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.42
     },
     {
       "id": "ep11-c2-chuong",
       "chapter": "c2",
-      "displayText": "Quả chuông đồng đồ sộ này được đúc năm 1710, thân cao tới 240 cm, đường kính miệng rộng 140 cm. Với giá trị đặc biệt về lịch sử và kỹ thuật đúc, chuông được công nhận Bảo vật Quốc gia ngày 30 tháng 12 năm 2013.",
-      "spokenText": "Quả chuông đồng đồ sộ này được đúc năm một nghìn bảy trăm mười, thân cao tới hai trăm bốn mươi xen ti mét, đường kính miệng rộng một trăm bốn mươi xen ti mét. Với giá trị đặc biệt về lịch sử và kỹ thuật đúc, chuông được công nhận Bảo vật Quốc gia ngày ba mươi tháng mười hai năm hai nghìn không trăm mười ba.",
-      "text": "Quả chuông đồng đồ sộ này được đúc năm một nghìn bảy trăm mười, thân cao tới hai trăm bốn mươi xen ti mét, đường kính miệng rộng một trăm bốn mươi xen ti mét. Với giá trị đặc biệt về lịch sử và kỹ thuật đúc, chuông được công nhận Bảo vật Quốc gia ngày ba mươi tháng mười hai năm hai nghìn không trăm mười ba.",
+      "displayText": "Đây là Đại Hồng Chung, do chúa Nguyễn Phúc Chu cho đúc năm 1710. Người ta kể, lúc đúc chuông, dân chúng đem vàng bạc, của quý thả vào vạc đồng đang sôi. Chuông cao hơn đầu người, miệng rộng 1,4 m. Giờ chuông chỉ được giữ làm pháp khí, không đánh nữa.",
+      "spokenText": "Đây là Đại Hồng Chung, do chúa Nguyễn Phúc Chu cho đúc năm một nghìn bảy trăm mười. Người ta kể, lúc đúc chuông, dân chúng đem vàng bạc, của quý thả vào vạc đồng đang sôi. Chuông cao hơn đầu người, miệng rộng một phẩy bốn mét. Giờ chuông chỉ được giữ làm pháp khí, không đánh nữa.",
+      "text": "Đây là Đại Hồng Chung, do chúa Nguyễn Phúc Chu cho đúc năm một nghìn bảy trăm mười. Người ta kể, lúc đúc chuông, dân chúng đem vàng bạc, của quý thả vào vạc đồng đang sôi. Chuông cao hơn đầu người, miệng rộng một phẩy bốn mét. Giờ chuông chỉ được giữ làm pháp khí, không đánh nữa.",
       "captions": [
-        "Quả chuông đồng đồ sộ này",
-        "được đúc năm 1710, thân cao tới 240 cm,",
-        "đường kính miệng rộng 140 cm.",
-        "Với giá trị đặc biệt",
-        "về lịch sử và kỹ thuật đúc,",
-        "chuông được công nhận Bảo vật Quốc gia",
-        "ngày 30 tháng 12 năm 2013."
+        "Đây là Đại Hồng Chung,",
+        "do chúa Nguyễn Phúc Chu cho đúc năm 1710.",
+        "Người ta kể, lúc đúc chuông,",
+        "dân chúng đem vàng bạc, của quý",
+        "thả vào vạc đồng đang sôi.",
+        "Chuông cao hơn đầu người,",
+        "miệng rộng 1,4 m.",
+        "Giờ chuông chỉ được giữ làm pháp khí,",
+        "không đánh nữa."
       ],
       "phrases": [
-        { "say": "Quả chuông đồng đồ sộ này được đúc năm một nghìn bảy trăm mười, thân cao tới hai trăm bốn mươi xen ti mét, đường kính miệng rộng một trăm bốn mươi xen ti mét.", "pause": 0.24, "comma": 0.2, "temperature": 0.8, "top_k": 25, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 5, "delivery": {"style": "bao_tin", "energy": 2, "why": "Kích thước 240x140 cm năm 1710"} },
-        { "say": "Với giá trị đặc biệt về lịch sử và kỹ thuật đúc, chuông được công nhận Bảo vật Quốc gia ngày ba mươi tháng mười hai năm hai nghìn không trăm mười ba.", "pause": 0.0, "comma": 0.2, "temperature": 0.81, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "QĐ 2599/QĐ-TTg 30/12/2013"} }
+        {
+          "say": "Đây là Đại Hồng Chung, do chúa Nguyễn Phúc Chu cho đúc năm một nghìn bảy trăm mười.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Tên và gốc tích"
+          }
+        },
+        {
+          "say": "Người ta kể, lúc đúc chuông, dân chúng đem vàng bạc, của quý thả vào vạc đồng đang sôi.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Truyền thuyết đúc chuông"
+          }
+        },
+        {
+          "say": "Chuông cao hơn đầu người, miệng rộng một phẩy bốn mét.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Cho dễ hình dung"
+          }
+        },
+        {
+          "say": "Giờ chuông chỉ được giữ làm pháp khí, không đánh nữa.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.84,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 2,
+            "why": "Chi tiết ít người biết"
+          }
+        }
       ],
-      "gap_after_sec": 0.4
+      "gap_after_sec": 0.42
     },
     {
       "id": "ep11-c3-bia",
       "chapter": "c3",
-      "displayText": "Bảo vật thứ hai là tấm bia “Ngự kiến Thiên Mụ tự”, dựng năm 1715 trên lưng rùa đá dài 2,24 m. Thân bia cao 3,89 m, rộng 1,68 m, dày 0,25 m, khắc 1.250 chữ Hán kèm con ấn 9 chữ đóng đè lên hai chữ Thiên Mụ, và thành Bảo vật Quốc gia ngày 15 tháng 1 năm 2020.",
-      "spokenText": "Bảo vật thứ hai là tấm bia Ngự kiến Thiên Mụ tự, dựng năm một nghìn bảy trăm mười lăm trên lưng rùa đá dài hai phẩy hai tư mét. Thân bia cao ba phẩy tám chín mét, rộng một phẩy sáu tám mét, dày không phẩy hai lăm mét, khắc một nghìn hai trăm năm mươi chữ Hán kèm con ấn chín chữ đóng đè lên hai chữ Thiên Mụ, và thành Bảo vật Quốc gia ngày mười lăm tháng một năm hai nghìn không trăm hai mươi.",
-      "text": "Bảo vật thứ hai là tấm bia Ngự kiến Thiên Mụ tự, dựng năm một nghìn bảy trăm mười lăm trên lưng rùa đá dài hai phẩy hai tư mét. Thân bia cao ba phẩy tám chín mét, rộng một phẩy sáu tám mét, dày không phẩy hai lăm mét, khắc một nghìn hai trăm năm mươi chữ Hán kèm con ấn chín chữ đóng đè lên hai chữ Thiên Mụ, và thành Bảo vật Quốc gia ngày mười lăm tháng một năm hai nghìn không trăm hai mươi.",
+      "displayText": "Bảo vật thứ hai là một con rùa đá dài hơn 2 m, trên lưng cõng tấm bia dựng năm 1715. Bia khắc 1.250 chữ Hán. Cả chuông lẫn bia đều là Bảo vật quốc gia.",
+      "spokenText": "Bảo vật thứ hai là một con rùa đá dài hơn hai mét, trên lưng cõng tấm bia dựng năm một nghìn bảy trăm mười lăm. Bia khắc một nghìn hai trăm năm mươi chữ Hán. Cả chuông lẫn bia đều là Bảo vật quốc gia.",
+      "text": "Bảo vật thứ hai là một con rùa đá dài hơn hai mét, trên lưng cõng tấm bia dựng năm một nghìn bảy trăm mười lăm. Bia khắc một nghìn hai trăm năm mươi chữ Hán. Cả chuông lẫn bia đều là Bảo vật quốc gia.",
       "captions": [
-        "Bảo vật thứ hai là tấm bia",
-        "“Ngự kiến Thiên Mụ tự”, dựng năm 1715",
-        "trên lưng rùa đá dài 2,24 m.",
-        "Thân bia cao 3,89 m, rộng 1,68 m,",
-        "dày 0,25 m, khắc 1.250 chữ Hán",
-        "kèm con ấn 9 chữ",
-        "đóng đè lên hai chữ Thiên Mụ,",
-        "và thành Bảo vật Quốc gia",
-        "ngày 15 tháng 1 năm 2020."
+        "Bảo vật thứ hai",
+        "là một con rùa đá dài hơn 2 m,",
+        "trên lưng cõng tấm bia dựng năm 1715.",
+        "Bia khắc 1.250 chữ Hán.",
+        "Cả chuông lẫn bia đều là Bảo vật quốc gia."
       ],
       "phrases": [
-        { "say": "Bảo vật thứ hai là tấm bia Ngự kiến Thiên Mụ tự, dựng năm một nghìn bảy trăm mười lăm trên lưng rùa đá dài hai phẩy hai tư mét.", "pause": 0.22, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 4, "delivery": {"style": "ke", "energy": 2, "why": "Bia 1715 & rùa 2,24 m"} },
-        { "say": "Thân bia cao ba phẩy tám chín mét, rộng một phẩy sáu tám mét, dày không phẩy hai lăm mét, khắc một nghìn hai trăm năm mươi chữ Hán kèm con ấn chín chữ đóng đè lên hai chữ Thiên Mụ, và thành Bảo vật Quốc gia ngày mười lăm tháng một năm hai nghìn không trăm hai mươi.", "pause": 0.0, "comma": 0.18, "temperature": 0.81, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "bao_tin", "energy": 2, "why": "Kích thước bia, ấn 9 chữ & QĐ 88"} }
+        {
+          "say": "Bảo vật thứ hai là một con rùa đá dài hơn hai mét, trên lưng cõng tấm bia dựng năm một nghìn bảy trăm mười lăm.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Rùa cõng bia"
+          }
+        },
+        {
+          "say": "Bia khắc một nghìn hai trăm năm mươi chữ Hán.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 4,
+          "delivery": {
+            "style": "giai_thich",
+            "energy": 2,
+            "why": "Con số"
+          }
+        },
+        {
+          "say": "Cả chuông lẫn bia đều là Bảo vật quốc gia.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.84,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 2,
+            "why": "Giá trị"
+          }
+        }
       ],
-      "gap_after_sec": 0.4
+      "gap_after_sec": 0.42
     },
     {
       "id": "ep11-c4-xe",
       "chapter": "c4",
-      "displayText": "Đi sâu vào sân trong, nhiều người ngạc nhiên khi thấy một chiếc ô tô cổ màu xanh nhạt đậu giữa khuôn viên chùa. Đó là chiếc Austin A95 Westminster mang biển số DBA 599, gắn với sự kiện năm 1963 và được đưa về Huế năm 1964.",
-      "spokenText": "Đi sâu vào sân trong, nhiều người ngạc nhiên khi thấy một chiếc ô tô cổ màu xanh nhạt đậu giữa khuôn viên chùa. Đó là chiếc Austin A chín lăm Westminster mang biển số đê bê a năm chín chín, gắn với sự kiện năm một nghìn chín trăm sáu mươi ba và được đưa về Huế năm một nghìn chín trăm sáu mươi tư.",
-      "text": "Đi sâu vào sân trong, nhiều người ngạc nhiên khi thấy một chiếc ô tô cổ màu xanh nhạt đậu giữa khuôn viên chùa. Đó là chiếc Austin A chín lăm Westminster mang biển số đê bê a năm chín chín, gắn với sự kiện năm một nghìn chín trăm sáu mươi ba và được đưa về Huế năm một nghìn chín trăm sáu mươi tư.",
+      "displayText": "Thứ ba thì không ai ngờ lại nằm trong chùa: một chiếc ô tô. Đó là chiếc Austin màu xanh nhạt, biển số DBA 599.",
+      "spokenText": "Thứ ba thì không ai ngờ lại nằm trong chùa: một chiếc ô tô. Đó là chiếc Austin màu xanh nhạt, biển số đê bê a năm chín chín.",
+      "text": "Thứ ba thì không ai ngờ lại nằm trong chùa: một chiếc ô tô. Đó là chiếc Austin màu xanh nhạt, biển số đê bê a năm chín chín.",
       "captions": [
-        "Đi sâu vào sân trong,",
-        "nhiều người ngạc nhiên khi thấy",
-        "một chiếc ô tô cổ màu xanh nhạt",
-        "đậu giữa khuôn viên chùa.",
-        "Đó là chiếc Austin A95 Westminster",
-        "mang biển số DBA 599,",
-        "gắn với sự kiện năm 1963",
-        "và được đưa về Huế năm 1964."
+        "Thứ ba thì không ai ngờ lại nằm trong chùa:",
+        "một chiếc ô tô.",
+        "Đó là chiếc Austin màu xanh nhạt,",
+        "biển số DBA 599."
       ],
       "phrases": [
-        { "say": "Đi sâu vào sân trong, nhiều người ngạc nhiên khi thấy một chiếc ô tô cổ màu xanh nhạt đậu giữa khuôn viên chùa.", "pause": 0.22, "comma": 0.18, "temperature": 0.83, "top_k": 27, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.02, "take": 1, "delivery": {"style": "ke", "energy": 2, "why": "Dẫn vào xe trưng bày ở sân sau"} },
-        { "say": "Đó là chiếc Austin A chín lăm Westminster mang biển số đê bê a năm chín chín, gắn với sự kiện năm một nghìn chín trăm sáu mươi ba và được đưa về Huế năm một nghìn chín trăm sáu mươi tư.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 2, "delivery": {"style": "bao_tin", "energy": 2, "why": "Nêu chuẩn xe & biển DBA 599"} }
+        {
+          "say": "Thứ ba thì không ai ngờ lại nằm trong chùa: một chiếc ô tô.",
+          "pause": 0.28,
+          "comma": 0.18,
+          "temperature": 0.87,
+          "top_k": 28,
+          "top_p": 0.95,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Bất ngờ"
+          }
+        },
+        {
+          "say": "Đó là chiếc Austin màu xanh nhạt, biển số đê bê a năm chín chín.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Nhận dạng xe"
+          }
+        }
       ],
-      "gap_after_sec": 0.4
+      "gap_after_sec": 0.26
     },
     {
-      "id": "ep11-c5-t12",
-      "chapter": "c5",
-      "displayText": "Vậy chỉ trong một ngôi chùa đã có đủ chuông cổ, bia đá đến di vật thế kỷ XX.",
-      "spokenText": "Vậy chỉ trong một ngôi chùa đã có đủ chuông cổ, bia đá đến di vật thế kỷ hai mươi.",
-      "text": "Vậy chỉ trong một ngôi chùa đã có đủ chuông cổ, bia đá đến di vật thế kỷ hai mươi.",
+      "id": "ep11-c4-m1963",
+      "chapter": "c4",
+      "displayText": "Năm 1963, chiếc xe này đưa Hòa thượng Thích Quảng Đức đi, trong ngày ngài vị pháp thiêu thân. Một năm sau, xe được đưa về Huế.",
+      "spokenText": "Năm một nghìn chín trăm sáu mươi ba, chiếc xe này đưa Hòa thượng Thích Quảng Đức đi, trong ngày ngài vị pháp thiêu thân. Một năm sau, xe được đưa về Huế.",
+      "text": "Năm một nghìn chín trăm sáu mươi ba, chiếc xe này đưa Hòa thượng Thích Quảng Đức đi, trong ngày ngài vị pháp thiêu thân. Một năm sau, xe được đưa về Huế.",
       "captions": [
-        "Vậy chỉ trong một ngôi chùa",
-        "đã có đủ chuông cổ, bia đá",
-        "đến di vật thế kỷ XX."
+        "Năm 1963, chiếc xe này",
+        "đưa Hòa thượng Thích Quảng Đức đi,",
+        "trong ngày ngài vị pháp thiêu thân.",
+        "Một năm sau,",
+        "xe được đưa về Huế."
       ],
       "phrases": [
-        { "say": "Vậy chỉ trong một ngôi chùa đã có đủ chuông cổ, bia đá đến di vật thế kỷ hai mươi.", "pause": 0.0, "comma": 0.18, "temperature": 0.82, "top_k": 26, "top_p": 0.94, "repetition_penalty": 1.2, "pause_scale": 1.0, "speed": 1.01, "take": 1, "delivery": {"style": "chot", "energy": 2, "why": "Tổng kết 3 di vật trong khuôn viên"} }
+        {
+          "say": "Năm một nghìn chín trăm sáu mươi ba, chiếc xe này đưa Hòa thượng Thích Quảng Đức đi, trong ngày ngài vị pháp thiêu thân.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.75,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 0.99,
+          "take": 2,
+          "delivery": {
+            "style": "ke",
+            "energy": 1,
+            "why": "Trầm, tôn kính"
+          }
+        },
+        {
+          "say": "Một năm sau, xe được đưa về Huế.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.75,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 0.99,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 1,
+            "why": "Trầm"
+          }
+        }
       ],
-      "gap_after_sec": 0.0
+      "gap_after_sec": 0.42
+    },
+    {
+      "id": "ep11-c5-chot",
+      "chapter": "c5",
+      "displayText": "Cả ba đều nằm phía sau ngọn tháp. Nên chụp hình với tháp xong, bạn nhớ đi thêm vài chục bước.",
+      "spokenText": "Cả ba đều nằm phía sau ngọn tháp. Nên chụp hình với tháp xong, bạn nhớ đi thêm vài chục bước.",
+      "text": "Cả ba đều nằm phía sau ngọn tháp. Nên chụp hình với tháp xong, bạn nhớ đi thêm vài chục bước.",
+      "captions": [
+        "Cả ba đều nằm phía sau ngọn tháp.",
+        "Nên chụp hình với tháp xong,",
+        "bạn nhớ đi thêm vài chục bước."
+      ],
+      "phrases": [
+        {
+          "say": "Cả ba đều nằm phía sau ngọn tháp.",
+          "pause": 0.28,
+          "comma": 0.18,
+          "temperature": 0.83,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 2,
+          "delivery": {
+            "style": "chot",
+            "energy": 2,
+            "why": "Gom ba di vật"
+          }
+        },
+        {
+          "say": "Nên chụp hình với tháp xong, bạn nhớ đi thêm vài chục bước.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.84,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "chot",
+            "energy": 3,
+            "why": "Rủ đi tiếp"
+          }
+        }
+      ],
+      "gap_after_sec": 0.26
     }
   ]
 }

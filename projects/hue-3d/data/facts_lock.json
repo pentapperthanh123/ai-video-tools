@@ -41,10 +41,10 @@
     {
       "id": "ep05_lock",
       "episode": "ep05",
-      "claim": "Cầu Phú Xuân xây 1970, dài 374,65 m, rộng 17 m; sau 1968 có cầu phao tạm; sticker vàng `MỚI`",
+      "claim": "Cầu Phú Xuân xây năm 1970 (Tuổi Trẻ ghi hoàn thành 1971, không nói “xong năm 1970”), dài 374,65 m, rộng 17 m, lòng xe 12 m; tên đầu cầu Sông Hương, sau 1975 đổi thành Phú Xuân; gọi Cầu Mới vì xây sau cầu Trường Tiền; sau 1968 có cầu phao tạm ngay chỗ đó",
       "source": ".agents/skills/genre-comic-hue/references/qa_checklist.md#fact-lock-micro",
       "verified": true,
-      "notes": "Khóa nguyên văn từ bảng fact lock của brief micro-episode."
+      "notes": "Bổ sung lòng xe, tên đầu, năm hoàn thành. Nguồn từng ý: episodes/<tập>/sources.facts.json. Sửa ngày 25/12/2026."
     },
     {
       "id": "ep06_lock",
@@ -57,18 +57,18 @@
     {
       "id": "ep07_lock",
       "episode": "ep07",
-      "claim": "Thảo Long: 15 khoang cống, mỗi cửa 31,5 m; cầu dài 571 m; đại tu khoảng 349 tỷ (6 cửa mới, 9 cửa đại tu), xong 31/12/2027",
+      "claim": "Thảo Long: 15 khoang cống, mỗi cửa 31,5 m, cửa trục dưới: mở thì nằm rạp dưới đáy, đóng thì xi lanh thủy lực dựng lên; cầu dài 571 m, hai làn; tàu thuyền đi qua âu thuyền riêng, không đi qua cửa van; đề xuất sau lũ 1999, khai thác 2008; đại tu gần 349 tỷ từ cuối 2025 (6 cửa mới, 9 cửa sửa), dự kiến xong cuối 2027",
       "source": ".agents/skills/genre-comic-hue/references/qa_checklist.md#fact-lock-micro",
       "verified": true,
-      "notes": "Khóa nguyên văn từ bảng fact lock của brief micro-episode."
+      "notes": "Sửa cách đóng mở cửa và lối tàu đi. Nguồn từng ý: episodes/<tập>/sources.facts.json. Sửa ngày 25/12/2026."
     },
     {
       "id": "ep08_lock",
       "episode": "ep08",
-      "claim": "Cầu Nguyễn Hoàng: thông xe 26/3/2025, khoảng 380 m, rộng 43 m, 6 làn, 64 lọng vàng. Cầu vượt cửa biển Thuận An: khoảng 2,36 km, 4 làn, thông xe kỹ thuật 30/4/2026",
+      "claim": "Cầu Nguyễn Hoàng: thông xe 26/3/2025, 380 m, rộng 43 m, 6 làn ô tô; đèn hình lọng cao 4,6 m tới hơn 14 m, số lọng có nơi ghi 64 có nơi ghi 60 nên không nêu. Cầu vượt cửa biển Thuận An: khoảng 2,36 km, 4 làn, thông xe kỹ thuật 30/4/2026, tên chính thức Cửa Thuận từ 4/11/2026 (56,4% phiếu)",
       "source": ".agents/skills/genre-comic-hue/references/qa_checklist.md#fact-lock-micro",
       "verified": true,
-      "notes": "Khóa nguyên văn từ bảng fact lock của brief micro-episode."
+      "notes": "Bỏ con số 64 lọng vì nguồn lệch nhau; thêm tên Cửa Thuận. Nguồn từng ý: episodes/<tập>/sources.facts.json. Sửa ngày 25/12/2026."
     },
     {
       "id": "ep09_lock",
@@ -81,10 +81,10 @@
     {
       "id": "ep10_lock",
       "episode": "ep10",
-      "claim": "Tháp Phước Duyên: 1844 (tên đầu Từ Nhân), 7 tầng bát giác, cao 21 m, cầu thang xoắn. Đình Hương Nguyện (Pháp luân trên mái) sập trong bão 1904",
+      "claim": "Tháp Phước Duyên: dựng 1844 (tên đầu Từ Nhân), năm sau đổi tên, 7 tầng bát giác, cao 21 m, cầu thang xoắn, tầng 7 phải bắc thang. Đình Hương Nguyện (Pháp luân trên mái) đứng TRƯỚC tháp, sập trong bão 1904; năm 1907 bộ sườn đem vào phía trong dựng thành nơi thờ Địa Tạng",
       "source": ".agents/skills/genre-comic-hue/references/qa_checklist.md#fact-lock-micro",
       "verified": true,
-      "notes": "Khóa nguyên văn từ bảng fact lock của brief micro-episode."
+      "notes": "Thêm vị trí đình và việc dời sườn đình năm 1907. Nguồn từng ý: episodes/<tập>/sources.facts.json. Sửa ngày 25/12/2026."
     },
     {
       "id": "ep11_lock",
@@ -105,10 +105,10 @@
     {
       "id": "bonus_lock",
       "episode": "bonus_dau_thau_eiffel",
-      "claim": "Chỉ dữ kiện có trong kịch bản `k_ch_b_n_t_p_1_*.md`; cắt 55–65 s",
+      "claim": "Năm 1897 có 5 hồ sơ dự thầu cầu Trường Tiền; Schneider và Letellier được giao ngày 23/11; Levallois-Perret (tiền thân Eiffel) bị loại; 1937 lấy lại tên Eiffel, đại tu 29 tháng, quay lại sửa những năm 1953, 1954. Không dùng: 2.000 franc, Công báo 5/11/1897 (không tìm được nguồn)",
       "source": ".agents/skills/genre-comic-hue/references/qa_checklist.md#fact-lock-micro",
       "verified": true,
-      "notes": "Khóa nguyên văn từ bảng fact lock của brief micro-episode."
+      "notes": "Bỏ hai chi tiết không có nguồn. Nguồn từng ý: episodes/<tập>/sources.facts.json. Sửa ngày 25/12/2026."
     }
   ]
 }

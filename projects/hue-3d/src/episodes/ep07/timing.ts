@@ -3,15 +3,16 @@ import type { Timing } from "@core/engine/types";
 
 export const TIMING: Timing = {
   fps: 30,
-  durationSec: 59.735,
+  durationSec: 58.535,
   scenes: [
-    { id: "ep07-c1-hook", start: 0.0, end: 7.275 },
-    { id: "ep07-c1-ten", start: 7.275, end: 14.105 },
-    { id: "ep07-c2-khoang", start: 14.105, end: 22.84 },
-    { id: "ep07-c3-chanman", start: 22.84, end: 30.095 },
-    { id: "ep07-c3-dong", start: 30.095, end: 36.71 },
-    { id: "ep07-c4-daitu", start: 36.71, end: 45.43 },
-    { id: "ep07-c4-chiacua", start: 45.43, end: 52.85 },
-    { id: "ep07-c5-chot", start: 52.85, end: 59.735 },
+    { id: "ep07-c1-hook", start: 0.0, end: 9.54 },
+    { id: "ep07-c2-cau", start: 9.54, end: 16.95 },
+    { id: "ep07-c2-goc", start: 16.95, end: 22.465 },
+    { id: "ep07-c2-thuyen", start: 22.465, end: 24.985 },
+    { id: "ep07-c3-man", start: 24.985, end: 32.915 },
+    { id: "ep07-c3-lu", start: 32.915, end: 36.16 },
+    { id: "ep07-c4-gi", start: 36.16, end: 45.24 },
+    { id: "ep07-c4-kho", start: 45.24, end: 49.135 },
+    { id: "ep07-c5-chot", start: 49.135, end: 58.535 },
   ],
 };

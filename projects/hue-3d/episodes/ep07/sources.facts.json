@@ -1,12 +1,21 @@
 {
-  "_doc": "EP07 v2: dữ kiện khóa theo data/facts_lock.json#ep07_lock.",
-  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep07_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "_doc": "EP07:: nguồn dữ kiện của lời đọc bản 25/12/2026. Tra ngày 25/12/2026; tựa bài ghi lại theo đường dẫn; trang nào chỉ xem được phần tóm tắt thì ghi ngay ở tựa.",
+  "sources": [
+    {"id": "tienphong_thaolong", "author": null, "title": "Hàng trăm tỷ đồng đại trùng tu đập ngăn mặn, giữ ngọt ở Huế", "publisher": "Tiền Phong", "date": "2026-06-16", "url": "https://tienphong.vn/hang-tram-ty-dong-dai-trung-tu-dap-ngan-man-giu-ngot-o-hue-post1851841.tpo"},
+    {"id": "nhandan_trudo", "author": null, "title": "Thành công bước đầu về công nghệ đập trụ đỡ (chỉ xem được phần tóm tắt)", "publisher": "Nhân Dân", "date": null, "url": "https://nhandan.vn/thanh-cong-buoc-dau-ve-cong-nghe-dap-tru-do-post559996.html"},
+    {"id": "vietnamplus_thaolong", "author": null, "title": "Đảm bảo ngăn mặn, thoát lũ khi sửa chữa đập Thảo Long trên sông Hương", "publisher": "VietnamPlus", "date": "2026-08-11", "url": "https://www.vietnamplus.vn/dam-bao-ngan-man-thoat-lu-khi-sua-chua-dap-thao-long-tren-song-huong-post1129515.vnp"},
+    {"id": "daidoanket_thaolong", "author": null, "title": "Cận cảnh dự án sửa chữa, nâng cấp đập ngăn mặn giữ ngọt ở hạ lưu sông Hương", "publisher": "Đại Đoàn Kết", "date": "2026-08-25", "url": "https://daidoanket.vn/can-canh-du-an-sua-chua-nang-cap-dap-ngan-man-giu-ngot-o-ha-luu-song-huong.html"},
+    {"id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep07_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null}
+  ],
   "facts": [
-    { "chapter": "c2", "claim": "Thảo Long dài 571 m, 15 khoang cống, mỗi cửa rộng 31,5 m.", "sources": ["facts_lock"], "status": "verified" },
-    { "chapter": "c4", "claim": "Đại tu khoảng 349 tỷ đồng (6 cửa mới, 9 cửa đại tu), dự kiến xong 31/12/2027.", "sources": ["facts_lock"], "status": "verified" }
+    {"chapter": "c1", "claim": "15 cửa van nằm dưới đáy khi mở, mỗi cửa rộng 31,5 m.", "sources": ["tienphong_thaolong", "nhandan_trudo"], "status": "verified"},
+    {"chapter": "c2", "claim": "Cầu dài 571 m, hai làn xe, có âu thuyền; đề xuất sau lũ 1999, khai thác từ 2008.", "sources": ["tienphong_thaolong", "vietnamplus_thaolong"], "status": "verified"},
+    {"chapter": "c3", "claim": "Cửa trục dưới, xi lanh thủy lực đẩy dựng lên để ngăn mặn, nằm xuống để thoát lũ.", "sources": ["nhandan_trudo"], "status": "verified"},
+    {"chapter": "c4", "claim": "Đại tu từ cuối năm 2025, gần 349 tỷ đồng, 6 cửa thay mới và 9 cửa sửa lại.", "sources": ["tienphong_thaolong", "daidoanket_thaolong"], "status": "verified"},
+    {"chapter": "c5", "claim": "Dự kiến xong cuối năm 2027 (VietnamPlus ghi 11/2027, khóa cũ ghi 31/12/2027).", "sources": ["vietnamplus_thaolong", "facts_lock"], "status": "verified"}
   ],
   "visuals": [
-    { "id": "thao_long_3d", "what": "Cầu – đập Thảo Long 15 khoang cống đóng/mở chặn mặn", "origin": "Dựng bằng mã three.js (src/three/sets/thaoLong.ts)", "license": "Original" },
-    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" }
+    {"id": "thao_long_3d", "what": "Cầu – đập Thảo Long 15 khoang cống đóng/mở chặn mặn", "origin": "Dựng bằng mã three.js (src/three/sets/thaoLong.ts)", "license": "Original"},
+    {"id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original"}
   ]
 }

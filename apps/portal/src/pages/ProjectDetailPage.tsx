@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ChevronRight,
   ExternalLink,
@@ -22,9 +22,10 @@ import { ProjectWatermarkPanel } from "../components/ProjectWatermarkPanel";
 import { FilterBar } from "../components/FilterBar";
 import { Modal } from "../components/Modal";
 import { PaginationBar } from "../components/PaginationBar";
+import { PublishStatusPills } from "../components/PublishStatusPills";
 import { ProjectStatusBadge } from "../components/StatusBadge";
 import { PAGE_SIZE_OPTIONS } from "../constants/api";
-import { CAPTION_BOX_MODE_OPTIONS, EPISODE_FILTER_OPTIONS, SUBTITLE_EFFECT_OPTIONS } from "../constants/studio";
+import { CAPTION_BOX_MODE_OPTIONS, EPISODE_FILTER_OPTIONS, PUBLISH_FILTER_OPTIONS, SUBTITLE_EFFECT_OPTIONS } from "../constants/studio";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import { usePagedResource } from "../hooks/usePagedResource";
 import { useUrlSearchParam } from "../hooks/usePortalRouter";
@@ -61,6 +62,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
   const setViewMode = (m: ViewMode) => setViewModeRaw(m);
   const [epQuery, setEpQuery] = useState("");
   const [epFilter, setEpFilter] = useState<EpFilter>("all");
+  const [publishFilter, setPublishFilter] = useState("all");
 
   // Output Preview Modal state
   const [previewEp, setPreviewEp] = useState<EpisodeInfo | null>(null);
@@ -114,13 +116,14 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
       const res = await api.getProjectEpisodes(slug, {
         q: debouncedEpQuery,
         filter: epFilter,
+        publishFilter,
         page,
         pageSize,
       });
       return { items: res.episodes, pagination: res.pagination };
     },
-    [slug, debouncedEpQuery, epFilter],
-    12,
+    [slug, debouncedEpQuery, epFilter, publishFilter],
+    24,
   );
 
   const openOutputPreview = (ep: EpisodeInfo) => {
@@ -341,11 +344,20 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               value: epFilter,
               onChange: (v) => setEpFilter(v as EpFilter),
               options: EPISODE_FILTER_OPTIONS,
+              ariaLabel: "Lọc tiến độ video",
+            },
+            {
+              key: "publishFilter",
+              value: publishFilter,
+              onChange: setPublishFilter,
+              options: PUBLISH_FILTER_OPTIONS,
+              ariaLabel: "Lọc trạng thái đăng bài",
             },
           ]}
           onReset={() => {
             setEpQuery("");
             setEpFilter("all");
+            setPublishFilter("all");
           }}
         />
 
@@ -391,9 +403,18 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
 
                   <div className="ep-body">
                     <div>
-                      <div className="row-between">
-                        <span className="mono small subtle">{ep.short}</span>
-                        <span className="mono small subtle">{ep.qaProfile}</span>
+                      <div className="row-between" style={{ gap: 6 }}>
+                        <span className="mono small subtle" title={ep.qaProfile}>{ep.short}</span>
+                        <PublishStatusPills
+                          projectSlug={project.slug}
+                          epId={ep.id}
+                          epShort={ep.short}
+                          publishKit={ep.publishKit}
+                          onUpdated={() => {
+                            if (publishFilter !== "all") refreshEpisodes();
+                          }}
+                          onToast={onToast}
+                        />
                       </div>
                       <div className="ep-title" title={ep.title}>
                         {ep.title}

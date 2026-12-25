@@ -6,11 +6,13 @@ import type {
   ContentStage,
   EpisodeFullDetail,
   EpisodeInfo,
+  ExportCoverResult,
   JobRecord,
   OverviewData,
   PaginationMeta,
   ProjectDetail,
   ProjectSummary,
+  PublishDraftResult,
   ReferenceRef,
   VideoCategory,
   LlmKeyCheck,
@@ -95,7 +97,7 @@ export const api = {
     request<{ deleted: string }>(API_ENDPOINTS.CATEGORY_BY_ID(id), { method: "DELETE" }),
   applyCategoryDefaults: (id: string) =>
     request<{ appliedTo: string[] }>(API_ENDPOINTS.CATEGORY_APPLY_DEFAULTS(id), { method: "POST" }),
-  getCategoryEpisodes: (id: string, params?: { q?: string; filter?: string; project?: string; page?: number; pageSize?: number }) =>
+  getCategoryEpisodes: (id: string, params?: { q?: string; filter?: string; publishFilter?: string; project?: string; page?: number; pageSize?: number }) =>
     request<{ episodes: EpisodeInfo[]; pagination: PaginationMeta }>(
       `${API_ENDPOINTS.CATEGORY_EPISODES(id)}${buildQueryString(params)}`,
     ),
@@ -103,7 +105,7 @@ export const api = {
   getProjects: (params?: { q?: string; category?: string; recursive?: boolean; status?: string; videoType?: string; page?: number; pageSize?: number }) =>
     request<{ projects: ProjectSummary[]; pagination?: PaginationMeta }>(`${API_ENDPOINTS.PROJECTS}${buildQueryString(params)}`),
   getProject: (slug: string) => request<{ project: ProjectDetail }>(API_ENDPOINTS.PROJECT_BY_ID(slug)),
-  getProjectEpisodes: (slug: string, params?: { q?: string; filter?: string; page?: number; pageSize?: number }) =>
+  getProjectEpisodes: (slug: string, params?: { q?: string; filter?: string; publishFilter?: string; page?: number; pageSize?: number }) =>
     request<{ episodes: EpisodeInfo[]; pagination: PaginationMeta }>(
       `${API_ENDPOINTS.PROJECT_EPISODES(slug)}${buildQueryString(params)}`,
     ),
@@ -116,6 +118,23 @@ export const api = {
       method: "PUT",
       body: JSON.stringify({ fileType, content }),
     }),
+  exportEpisodeCover: (slug: string, ep: string, body: { timestampSec: number; videoRelPath?: string | null }) =>
+    request<ExportCoverResult>(API_ENDPOINTS.PROJECT_EPISODE_EXPORT_COVER(slug, ep), {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  generatePublishDraft: (slug: string, ep: string) =>
+    request<PublishDraftResult>(API_ENDPOINTS.PROJECT_EPISODE_PUBLISH_DRAFT(slug, ep), {
+      method: "POST",
+    }),
+  rewritePublishDraft: (slug: string, ep: string, body: { title: string; description: string; pinned_comment: string; model?: string }) =>
+    request<{ title: string; description: string; pinned_comment: string; model: string }>(
+      API_ENDPOINTS.PROJECT_EPISODE_PUBLISH_REWRITE(slug, ep),
+      {
+        method: "POST",
+        body: JSON.stringify(body),
+      },
+    ),
   uploadWatermarkImage: (slug: string, file: File) =>
     request<{ image: string }>(API_ENDPOINTS.PROJECT_WATERMARK_IMAGE(slug), { method: "POST", headers: { "Content-Type": file.type || "application/octet-stream" }, body: file }),
   patchProject: (slug: string, body: Record<string, unknown>) =>
@@ -183,7 +202,8 @@ export const api = {
     request<{ job: JobRecord }>(API_ENDPOINTS.JOBS, { method: "POST", body: JSON.stringify(body) }),
   cancelJob: (id: string) => request<{ job: JobRecord }>(API_ENDPOINTS.JOB_CANCEL(id), { method: "POST" }),
 
-  mediaUrl: (slug: string, relPath: string) => API_ENDPOINTS.MEDIA(slug, relPath),
+  mediaUrl: (slug: string, relPath: string, download = false) =>
+    `${API_ENDPOINTS.MEDIA(slug, relPath)}${download ? "?download=1" : ""}`,
 };
 
 export const formatBytes = (bytes: number): string => {

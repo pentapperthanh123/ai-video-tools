@@ -1,13 +1,24 @@
 {
-  "_doc": "EP05 v1: dữ kiện khóa theo data/facts_lock.json#ep05_lock.",
-  "sources": [{ "id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep05_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null }],
+  "_doc": "EP05:: nguồn dữ kiện của lời đọc bản 25/12/2026. Tra ngày 25/12/2026; tựa bài ghi lại theo đường dẫn; trang nào chỉ xem được phần tóm tắt thì ghi ngay ở tựa.",
+  "sources": [
+    {"id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep05_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null},
+    {"id": "blog_cauphao", "author": null, "title": "Cầu Phú Xuân Huế", "publisher": "huongrivercruises.com (blog du lịch)", "date": "2026-03-08", "url": "https://huongrivercruises.com/cau-phu-xuan-hue/"},
+    {"id": "vnexpress_2025", "author": null, "title": "Những cây cầu nối đôi bờ sông Hương", "publisher": "VnExpress", "date": "2025-04-05", "url": "https://vnexpress.net/nhung-cay-cau-noi-doi-bo-song-huong-4867058.html"},
+    {"id": "khamphahue_cau", "author": null, "title": "Sông Hương và những cây cầu đặc trưng xứ Huế", "publisher": "Khám Phá Huế", "date": null, "url": "https://khamphahue.com.vn/Van-hoa/Chi-tiet/tid/Song-Huong-va-nhung-cay-cau-dac-trung-xu-Hue.html/pid/3923/cid/309"},
+    {"id": "tuoitre_cau_2024", "author": null, "title": "Ngắm những cây cầu nối nhịp đôi dòng Hương", "publisher": "Tuổi Trẻ", "date": "2024-11-12", "url": "https://tuoitre.vn/ngam-nhung-cay-cau-noi-nhip-dong-huong-20241112092907293.htm"},
+    {"id": "tuoitre_nguyenhoang", "author": null, "title": "Thông xe cây cầu hơn 1.855 tỉ đồng bắc qua sông Hương", "publisher": "Tuổi Trẻ", "date": "2025-03-26", "url": "https://tuoitre.vn/thong-xe-cay-cau-hon-1-855-ti-dong-bac-qua-song-huong-2025032612161328.htm"}
+  ],
   "facts": [
-    { "chapter": "c2", "claim": "Cầu Phú Xuân xây năm 1970, dài 374,65 m, rộng 17 m.", "sources": ["facts_lock"], "status": "verified" },
-    { "chapter": "c3", "claim": "Sau 1968 từng có cầu phao tạm trước khi có cầu Phú Xuân.", "sources": ["facts_lock"], "status": "verified" },
-    { "chapter": "c5", "claim": "Người đặt tên 'Cầu Mới' và năm bắt đầu gọi chưa có tài liệu chắc chắn.", "sources": ["facts_lock"], "status": "[CẦN XÁC MINH]" }
+    {"chapter": "c2", "claim": "Tết Mậu Thân 1968 cầu Trường Tiền gãy nhịp. Hình vẽ một nhịp phía bờ bắc theo khóa ep04, không khẳng định cách đánh số nhịp.", "sources": ["facts_lock"], "status": "verified"},
+    {"chapter": "c2", "claim": "Trước cầu bê tông, chỗ này có cầu phao tạm (1968–1969).", "sources": ["blog_cauphao", "facts_lock"], "status": "verified (nguồn ngoài chỉ là blog du lịch)"},
+    {"chapter": "c3", "claim": "Cầu xây năm 1970, dài 374,65 m, rộng 17 m, lòng xe 12 m. Tuổi Trẻ ghi hoàn thành năm 1971, nên lời đọc chỉ nói “được xây” năm 1970, không nói “xong”.", "sources": ["vnexpress_2025", "khamphahue_cau", "tuoitre_cau_2024"], "status": "verified"},
+    {"chapter": "c3", "claim": "Lòng xe cầu Trường Tiền 5,6 m.", "sources": ["facts_lock"], "status": "verified"},
+    {"chapter": "c4", "claim": "Tên đầu là cầu Sông Hương, sau 1975 đổi thành Phú Xuân. Gọi là Cầu Mới vì xây sau cầu Trường Tiền.", "sources": ["vnexpress_2025"], "status": "verified"},
+    {"chapter": "c5", "claim": "Cầu Dã Viên thông xe 31/8/2012, cầu Nguyễn Hoàng thông xe 26/3/2025.", "sources": ["tuoitre_cau_2024", "tuoitre_nguyenhoang"], "status": "verified"},
+    {"chapter": "hình", "claim": "Số trụ và dáng trụ, lan can, đèn của cầu Phú Xuân trong cảnh 3D là hình minh họa, không đo theo bản vẽ.", "sources": [], "status": "minh họa"}
   ],
   "visuals": [
-    { "id": "phu_xuan_3d", "what": "Cầu Phú Xuân bê tông 1970 và cầu phao tạm minh họa 1968", "origin": "Dựng bằng mã three.js (src/three/sets/phuXuan.ts)", "license": "Original" },
-    { "id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original" }
+    {"id": "phu_xuan_3d", "what": "Cầu Phú Xuân bê tông 1970 và cầu phao tạm minh họa 1968", "origin": "Dựng bằng mã three.js (src/three/sets/phuXuan.ts)", "license": "Original"},
+    {"id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original"}
   ]
 }

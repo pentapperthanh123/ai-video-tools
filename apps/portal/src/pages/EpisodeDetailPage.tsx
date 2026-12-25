@@ -14,6 +14,7 @@ import {
   RefreshCw,
   Save,
   Send,
+  Share2,
   Sliders,
   Stamp,
   Volume2,
@@ -22,9 +23,10 @@ import { api, formatBytes, formatTime } from "../api/client";
 import type { EnqueueJobPayload } from "../api/client";
 import { CollapsibleSection } from "../components/CollapsibleSection";
 import { EpisodePreviewPlayer } from "../components/EpisodePreviewPlayer";
+import { EpisodePublishKitPanel } from "../components/EpisodePublishKitPanel";
 import { EpisodeVoiceoverPanel } from "../components/EpisodeVoiceoverPanel";
 import { EpisodeWatermarkPanel } from "../components/EpisodeWatermarkPanel";
-import { JOB_STATUS, CAPTION_BOX_MODE_OPTIONS, DEFAULT_SUBTITLE_PRESET, EPISODE_FILE_TYPE, EPISODE_QUICK_PROMPTS, SUBTITLE_EFFECT_OPTIONS } from "../constants/studio";
+import { DEFAULT_PUBLISH_KIT, JOB_STATUS, CAPTION_BOX_MODE_OPTIONS, DEFAULT_SUBTITLE_PRESET, EPISODE_FILE_TYPE, EPISODE_QUICK_PROMPTS, SUBTITLE_EFFECT_OPTIONS } from "../constants/studio";
 import { useEpisodeAgent } from "../hooks/useEpisodeAgent";
 import { useEpisodeDetail } from "../hooks/useEpisodeDetail";
 import { useUrlSearchParam } from "../hooks/usePortalRouter";
@@ -42,7 +44,7 @@ type EpisodeDetailPageProps = {
   onToast: (msg: string) => void;
 };
 
-type StudioTab = "output" | "customize" | "voiceover" | "watermark" | "subtitles" | "code";
+type StudioTab = "output" | "customize" | "publish_kit" | "voiceover" | "watermark" | "subtitles" | "code";
 
 export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
   projectSlug,
@@ -64,7 +66,10 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
   );
 
   const [tabRaw, setTabRaw] = useUrlSearchParam("tab", "customize");
-  const tab: StudioTab = tabRaw === "output" || tabRaw === "voiceover" || tabRaw === "watermark" || tabRaw === "subtitles" || tabRaw === "code" ? tabRaw : "customize";
+  const tab: StudioTab =
+    tabRaw === "output" || tabRaw === "publish_kit" || tabRaw === "voiceover" || tabRaw === "watermark" || tabRaw === "subtitles" || tabRaw === "code"
+      ? tabRaw
+      : "customize";
   const setTab = (next: StudioTab) => setTabRaw(next);
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const [trackedVoJobId, setTrackedVoJobId] = useState<string | null>(null);
@@ -272,6 +277,10 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
             <button type="button" className={`tab-btn ${tab === "customize" ? "active" : ""}`} onClick={() => setTab("customize")}>
               <Sliders size={12} style={{ verticalAlign: "middle", marginRight: 4 }} />
               Tuỳ chỉnh Video & Phụ đề
+            </button>
+            <button type="button" className={`tab-btn ${tab === "publish_kit" ? "active" : ""}`} onClick={() => setTab("publish_kit")}>
+              <Share2 size={12} style={{ verticalAlign: "middle", marginRight: 4 }} />
+              Bộ đăng bài
             </button>
             <button type="button" className={`tab-btn ${tab === "output" ? "active" : ""}`} onClick={() => setTab("output")}>
               <Film size={12} style={{ verticalAlign: "middle", marginRight: 4 }} />
@@ -538,11 +547,15 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
               {/* Interactive Video / Timeline Preview Player */}
               <EpisodePreviewPlayer
                 projectSlug={project.slug}
+                epId={episode.id}
                 epShort={episode.short}
                 epTitle={episode.title}
                 qaProfile={qaProfile || project.defaultProfile}
+                profiles={catalog.profiles}
+                profileAliases={catalog.profileAliases}
                 aspectRatio={aspectRatio}
                 durationSec={episode.durationSec ?? 55}
+                outroStartSec={detail.outroStartSec}
                 videoRelPath={episode.videos[0]?.relPath ?? null}
                 audioRelPath={audioRelPath}
                 thumbnailRelPath={episode.thumbnailRelPath}
@@ -555,8 +568,25 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
                 onToggleShowSubtitles={() => setShowSubtitles((v) => !v)}
                 onToggleAudioEnabled={() => setAudioEnabled((v) => !v)}
                 onRequestRenderMp4={enqueueRenderMp4}
+                onToast={onToast}
               />
             </div>
+          ) : null}
+
+          {tab === "publish_kit" ? (
+            <EpisodePublishKitPanel
+              projectSlug={project.slug}
+              epId={episode.id}
+              epShort={episode.short}
+              episodeTitle={epTitle || episode.title}
+              hashtags={normalizeHashtags(hashtagsText)}
+              publishKit={detail.override.publish_kit ?? DEFAULT_PUBLISH_KIT}
+              ollamaProvider={providers.find((p) => p.id === "ollama")}
+              selectedOllamaModel={provider === "ollama" ? model : undefined}
+              saving={saving}
+              onSave={async (nextKit) => Boolean(await saveConfig({ publish_kit: nextKit }))}
+              onToast={onToast}
+            />
           ) : null}
 
           {tab === "output" ? (

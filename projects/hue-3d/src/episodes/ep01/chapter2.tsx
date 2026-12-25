@@ -19,7 +19,7 @@ const lensAt = (t: number): Lens | null => {
   if (t >= b0 && t < b1 + 0.5) return { l: ramp(t, b1, 0.5), r: 1, top: 1 - ramp(t, b0, 0.5), edge: t < b0 + 0.5 ? "y" : t > b1 ? "x" : null };
   return null;
 };
-/** Round window in the drawing around Mèo Mệ on the kite: inside it the 3D picture keeps its own colours. */
+/** Round window in the drawing around Mèo Mệ (the same window as presenter.ts): inside it the 3D picture keeps its own colours. */
 const HOLE = { x: 290, y: 1394, r: 198 };
 /** Lives outside <Sheet>: the sheet is scaled, which isolates it, and a blend inside it could not reach the 3D picture. */
 export const BlueprintLens: React.FC<{ readonly u: number }> = ({ u }) => {
@@ -207,7 +207,7 @@ const TwoRows: React.FC = () => {
   const top = (i: number, side: 1 | -1): V3 => [ttMid(i), archY(0.5) + 0.6, side * (TZ_IN + ex)];
   return (
     <>
-      <Pin shot={shot} at={B.c2_hai_vong} until={shot.b} world={top(2, 1)} size={52} bg={RED} fg={PAPER} lift={70} dx={40}>VÒNG 1</Pin>
+      <Pin shot={shot} at={B.c2_hai_vong} until={shot.b} world={top(2, 1)} size={52} bg={RED} fg={PAPER} lift={70} dx={-16}>VÒNG 1</Pin>
       <Pin shot={shot} at={B.c2_hai_vong + 0.28} until={shot.b} world={top(3, -1)} size={52} bg={VIO} fg={PAPER} lift={52} dx={-40}>VÒNG 2</Pin>
       <Put x={W / 2} y={318} o={win(t, B.c2_nhip_nao, B.c2_vay)} s={0.7 + 0.3 * pop(t, B.c2_nhip_nao)} r={-1.5 + drift(t, 0.5, 2.6)} style={{ ...box(PAPER), padding: "14px 34px 4px" }}>
         <span style={display(66)}>1 nhịp = <span style={{ color: RED }}>2</span> vòng thép</span>

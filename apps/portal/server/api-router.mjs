@@ -5,8 +5,9 @@ import {
   runEpisodeAgentPrompt,
   syncAntigravityConversation,
 } from "./agent-service.mjs";
-import { API_ROUTES, CATEGORY_LEVEL, EPISODE_FILTER, HTTP_METHOD, HTTP_STATUS, PAGINATION_DEFAULTS } from "./constants.mjs";
+import { API_ROUTES, CATEGORY_LEVEL, EPISODE_FILTER, HTTP_METHOD, HTTP_STATUS, PAGINATION_DEFAULTS, PUBLISH_FILTER } from "./constants.mjs";
 import { getEpisodeFullDetail, patchEpisodeConfig, saveEpisodeFile } from "./episode-service.mjs";
+import { buildPublishDraftFromEpisode, exportEpisodeCover, rewritePublishDraftWithOllama } from "./publish-kit-service.mjs";
 import { getJobActions, getJobRunner } from "./job-runner.mjs";
 import { applyQueryPagination } from "./query.mjs";
 import { isSafeSlug, readJsonBody, resolveProjectMedia, sendJson, streamFileWithRange } from "./security.mjs";
@@ -45,6 +46,28 @@ import {
 const matchRoute = (pathname, pattern) => {
   const rx = new RegExp(`^${pattern}$`);
   return rx.exec(pathname);
+};
+
+const matchPublishFilter = (ep, publishFilter) => {
+  if (!publishFilter || publishFilter === PUBLISH_FILTER.ALL) return true;
+  const p = ep.publishKit?.platforms;
+  if (!p) {
+    return publishFilter !== PUBLISH_FILTER.UNPINNED;
+  }
+  if (publishFilter === PUBLISH_FILTER.UNPUBLISHED_ANY) {
+    return p.yt.status !== "published" || p.tt.status !== "published" || p.fb.status !== "published";
+  }
+  if (publishFilter === PUBLISH_FILTER.TODO_YT) return p.yt.status !== "published";
+  if (publishFilter === PUBLISH_FILTER.TODO_TT) return p.tt.status !== "published";
+  if (publishFilter === PUBLISH_FILTER.TODO_FB) return p.fb.status !== "published";
+  if (publishFilter === PUBLISH_FILTER.UNPINNED) {
+    return (
+      (p.yt.status === "published" && !p.yt.pinned_done) ||
+      (p.tt.status === "published" && !p.tt.pinned_done) ||
+      (p.fb.status === "published" && !p.fb.pinned_done)
+    );
+  }
+  return true;
 };
 
 /** Trang web khác không được dùng trình duyệt của người dùng để ra lệnh cho nhóm API này. */
@@ -250,6 +273,7 @@ export const createPortalApiHandler = () => {
         }
         const sp = urlObj.searchParams;
         const epFilter = sp.get("filter") ?? EPISODE_FILTER.ALL;
+        const publishFilter = sp.get("publishFilter") ?? PUBLISH_FILTER.ALL;
         const projFilter = sp.get("project") ?? "all";
         const result = applyQueryPagination(allEps, sp, {
           pageSize: PAGINATION_DEFAULTS.EPISODES_PAGE_SIZE,
@@ -260,6 +284,8 @@ export const createPortalApiHandler = () => {
             epFilter === EPISODE_FILTER.STUB ? (ep) => ep.isStub : null,
             epFilter === EPISODE_FILTER.HAS_MP4 ? (ep) => ep.videos.length > 0 : null,
             epFilter === EPISODE_FILTER.HAS_PREVIEW ? (ep) => Boolean(ep.thumbnailRelPath) : null,
+            Object.values(PUBLISH_FILTER).includes(epFilter) && epFilter !== PUBLISH_FILTER.ALL ? (ep) => matchPublishFilter(ep, epFilter) : null,
+            publishFilter !== PUBLISH_FILTER.ALL ? (ep) => matchPublishFilter(ep, publishFilter) : null,
           ],
         });
         return sendJson(res, HTTP_STATUS.OK, { episodes: result.items, pagination: result.pagination });
@@ -325,6 +351,32 @@ export const createPortalApiHandler = () => {
         const resFile = saveEpisodeFile(mEpFile[1], mEpFile[2], String(body.fileType ?? ""), body.content);
         if (resFile.error) return sendJson(res, resFile.status ?? HTTP_STATUS.BAD_REQUEST, { error: resFile.error });
         return sendJson(res, HTTP_STATUS.OK, resFile.data);
+      }
+
+      const mEpCover = matchRoute(pathname, API_ROUTES.PROJECT_EPISODE_EXPORT_COVER);
+      if (mEpCover && method === HTTP_METHOD.POST) {
+        if (isCrossSite(req)) return sendJson(res, 403, { error: "Yêu cầu đến từ trang khác, đã chặn." });
+        const body = await readJsonBody(req);
+        const resCover = await exportEpisodeCover(mEpCover[1], mEpCover[2], body);
+        if (resCover.error) return sendJson(res, resCover.status ?? HTTP_STATUS.BAD_REQUEST, { error: resCover.error });
+        return sendJson(res, HTTP_STATUS.OK, resCover.data);
+      }
+
+      const mEpDraft = matchRoute(pathname, API_ROUTES.PROJECT_EPISODE_PUBLISH_DRAFT);
+      if (mEpDraft && method === HTTP_METHOD.POST) {
+        if (isCrossSite(req)) return sendJson(res, 403, { error: "Yêu cầu đến từ trang khác, đã chặn." });
+        const resDraft = buildPublishDraftFromEpisode(mEpDraft[1], mEpDraft[2]);
+        if (resDraft.error) return sendJson(res, resDraft.status ?? HTTP_STATUS.BAD_REQUEST, { error: resDraft.error });
+        return sendJson(res, HTTP_STATUS.OK, resDraft.data);
+      }
+
+      const mEpRewrite = matchRoute(pathname, API_ROUTES.PROJECT_EPISODE_PUBLISH_REWRITE);
+      if (mEpRewrite && method === HTTP_METHOD.POST) {
+        if (isCrossSite(req)) return sendJson(res, 403, { error: "Yêu cầu đến từ trang khác, đã chặn." });
+        const body = await readJsonBody(req);
+        const resRewrite = await rewritePublishDraftWithOllama(mEpRewrite[1], mEpRewrite[2], body);
+        if (resRewrite.error) return sendJson(res, resRewrite.status ?? HTTP_STATUS.BAD_REQUEST, { error: resRewrite.error });
+        return sendJson(res, HTTP_STATUS.OK, resRewrite.data);
       }
 
       // --- Giọng đọc (apps/voice)
@@ -417,6 +469,7 @@ export const createPortalApiHandler = () => {
         if (!detail) return sendJson(res, 404, { error: `Project '${mEp[1]}' không tồn tại` });
         const sp = urlObj.searchParams;
         const epFilter = sp.get("filter") ?? "all";
+        const publishFilter = sp.get("publishFilter") ?? PUBLISH_FILTER.ALL;
         const result = applyQueryPagination(detail.episodes, sp, {
           pageSize: 12,
           searchFields: ["id", "short", "title", "compName"],
@@ -425,6 +478,7 @@ export const createPortalApiHandler = () => {
             epFilter === "stub" ? (ep) => ep.isStub : null,
             epFilter === "has_mp4" ? (ep) => ep.videos.length > 0 : null,
             epFilter === "has_preview" ? (ep) => Boolean(ep.thumbnailRelPath) : null,
+            publishFilter !== PUBLISH_FILTER.ALL ? (ep) => matchPublishFilter(ep, publishFilter) : null,
           ],
         });
         return sendJson(res, 200, { episodes: result.items, pagination: result.pagination });
@@ -510,6 +564,10 @@ export const createPortalApiHandler = () => {
       if (m && (method === "GET" || method === "HEAD")) {
         const filePath = resolveProjectMedia(m[1], m[2]);
         if (!filePath) return sendJson(res, 404, { error: "Media file not found" });
+        if (urlObj.searchParams.get("download") === "1") {
+          const baseName = filePath.replace(/\\/g, "/").split("/").pop() || "download";
+          res.setHeader("Content-Disposition", `attachment; filename="${baseName.replace(/[^a-zA-Z0-9._-]/g, "_")}"`);
+        }
         return streamFileWithRange(req, res, filePath);
       }
 

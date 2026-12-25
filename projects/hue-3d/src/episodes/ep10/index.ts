@@ -9,7 +9,7 @@ import { TIMING } from "./timing";
 const base = makeEpisode3D({
   ep: "ep10",
   name: "EP10-Thap-Phuoc-Duyen-1904",
-  title: "Tháp Phước Duyên 7 tầng & ngôi đình “biến mất” năm 1904",
+  title: "Trước tháp Thiên Mụ từng có một ngôi đình. Giờ nó ở đâu?",
   timing: TIMING,
   body: { sets: SETS, shots: SHOTS, overlays: [] },
   cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },
@@ -19,5 +19,6 @@ const OWN: Readonly<Record<string, React.FC>> = { "ep10-3d-body": Ep10Body, "ep1
 export const EP10_3D: EpisodeDef = {
   ...base,
   srtPath: "",
+  endFade: false,
   stills: base.stills.map((s) => ({ ...s, component: OWN[s.id] ?? s.component })),
 };
