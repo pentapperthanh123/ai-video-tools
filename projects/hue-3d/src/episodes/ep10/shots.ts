@@ -1,7 +1,7 @@
 // EP10: the đình whose floor still lies before the tower. Era rules: đình Hương Nguyện only from 1844 to the storm of 1904; today only its
 // stone floor (`nen`) and an outline (ghost) may show there. +z = toward the river, tower at z = -8, floor of the đình at z = 8.6.
 import { meoWith, nguoi } from "../../three/actors";
-import { framePos, hillY, THIEN_MU, TM, type ThienMuParams } from "../../three/sets/thienMu";
+import { framePos, hillY, ROUTE, THIEN_MU, TM, type ThienMuParams } from "../../three/sets/thienMu";
 import { TIERS } from "../../three/sets/thienMuParts";
 import { clamp01, flyWith, lerp, ramp, SetParams, ShotSpec, smoother, V3 } from "../../three/spec";
 import { BEATS as B, CHAPTERS } from "./beats";
@@ -22,6 +22,8 @@ const K1 = say("Trên nóc") - 0.12, K2 = say("Mừng thọ kiểu") - 0.1, K3 =
 /** 0 = whole, 1 = taken apart */
 export const jointK = (t: number) => ramp(t, T_JOINT[0], 0.42) * (1 - ramp(t, T_JOINT[1], 0.42));
 const WHEEL_CAM = [{ t: K4, pos: [-5.6, 19.6, 21.6], look: [0.4, 19.3, 8.4], fov: 44 }, { t: K5, pos: [-3.6, 20.0, 20.8], look: [0.4, 19.4, 8.4], fov: 43 }] as const;
+/** the line on the ground passes each building on the word that names it */
+export const routeK = (t: number) => t < B.c5_quathap + 0.15 ? ROUTE.tower * ramp(t, K13 + 0.12, B.c5_quathap + 0.03 - K13) : t < B.c5_dien + 0.4 ? lerp(ROUTE.tower, ROUTE.hall, (t - B.c5_quathap - 0.15) / (B.c5_dien + 0.25 - B.c5_quathap)) : lerp(ROUTE.hall, 1, ramp(t, B.c5_dien + 0.4, B.c5_sau - B.c5_dien - 0.4));
 const frameK = (t: number) => clamp01((t - T_FRAME[0]) / (T_FRAME[1] - T_FRAME[0]));
 
 export const SHOTS: readonly ShotSpec[] = [
@@ -137,14 +139,14 @@ export const SHOTS: readonly ShotSpec[] = [
   },
   { // the way in, seen from above: tower, main hall, the hall at the back
     id: "c5g", a: K13, b: K14, set: S, light: "day", sunAz: -130, sunEl: 48, blur: 0,
-    params: () => P({ era: "now", nen: true, nenGlow: 1 }),
-    cam: [{ t: K13, pos: [-26, 66, 58], look: [0, 6, -38], fov: 58 }, { t: K14, pos: [-20, 72, 40], look: [0, 6, -52], fov: 58 }],
+    params: (t) => P({ era: "now", nen: true, nenGlow: 1, route: routeK(t) }),
+    cam: [{ t: K13, pos: [-28, 68, 56], look: [0, 6, -38], fov: 58 }, { t: K14, pos: [-28, 84, 26], look: [-1, 6, -56], fov: 58 }],
   },
   { // the hall of Địa Tạng: the old frame is still in it
-    id: "c5h", a: K14, b: END, set: S, light: "day", sunAz: 158, sunEl: 36, blur: 0,
-    params: () => P({ era: "now", nen: true }),
-    cast: [meo(K14, END, [-2.7, GY, -102.8], "pointing", { turn: 0.35, h: 2.6 })],
-    cam: [{ t: K14, pos: [-2.8, 11.9, -90.5], look: [0.2, 14.4, -112], fov: 52 }, { t: END, pos: [-2.6, 11.8, -91.4], look: [0, 14.1, -112], fov: 52 }],
+    id: "c5h", a: K14, b: END, set: S, light: "day", sunAz: -142, sunEl: 34, blur: 0,
+    params: () => P({ era: "now", nen: true, mainHall: false }),
+    cast: [meo(K14, END, [-3.0, GY, -97.5], "pointing", { turn: 0.35, h: 3.0 })],
+    cam: [{ t: K14, pos: [-3.0, 12.4, -80.5], look: [0.1, 15.0, -112], fov: 57 }, { t: END, pos: [-2.4, 12.1, -82.0], look: [0.1, 14.8, -112], fov: 57 }],
   },
 ];
 void hillY; void smoother;

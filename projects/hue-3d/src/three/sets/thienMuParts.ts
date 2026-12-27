@@ -39,6 +39,37 @@ export const rectRoof = (w: number, d: number, ridge: number, h: number, y: numb
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
   return g;
 };
+/** a full tiled roof: tiles, a wooden underside (no flat ceiling, so timber below stays in view), an eave board that follows the lifted
+ *  corners, and the four hip ridges. Same measures as rectRoof. */
+export const tileRoof = (b: Batch, w: number, d: number, ridge: number, h: number, y: number, tiles: THREE.Material, m?: THREE.Matrix4) => {
+  const put = (g: THREE.BufferGeometry, mat: THREE.Material) => { b.add(g, mat, m); };
+  put(rectRoof(w, d, ridge, h, y), tiles);
+  const under = rectRoof(w - 0.06, d - 0.06, ridge, h, y - 0.12), p = under.getAttribute("position") as THREE.BufferAttribute;
+  for (let i = 0; i < p.count; i += 3) { const x = p.getX(i), yy = p.getY(i), z = p.getZ(i); p.setXYZ(i, p.getX(i + 1), p.getY(i + 1), p.getZ(i + 1)); p.setXYZ(i + 1, x, yy, z); }
+  under.computeVertexNormals(); put(under, flat("#9a5a35"));
+  const N = 12, lift = (k: number) => 0.09 * h * Math.pow(Math.abs(k), 5);
+  for (let side = 0; side < 4; side++) for (let j = 0; j < N; j++) {
+    const e = (q: number): [number, number, number] => { const k = (2 * q) / N - 1, X = w / 2, Z = d / 2, yy = y + lift(k) - 0.07; return side === 0 ? [k * X, yy, Z] : side === 1 ? [X, yy, -k * Z] : side === 2 ? [-k * X, yy, -Z] : [-X, yy, k * Z]; };
+    put(beam(e(j), e(j + 1), 0.2, 0.26), lacquer());
+  }
+  const hip = (sx: number, sz: number, u: number): [number, number, number] => [sx * lerp(w / 2, ridge / 2, u), y + h * Math.pow(u, 1.4) + 0.09 * h * Math.pow(1 - u, 3) + 0.08, sz * lerp(d / 2, 0, u)];
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    for (let i = 0; i < 6; i++) put(rod(hip(sx, sz, i / 6), hip(sx, sz, (i + 1) / 6), 0.17, 8), flat("#c9713f"));
+    put(new THREE.SphereGeometry(0.24, 12, 10).translate(...hip(sx, sz, 0)), gold());
+  }
+};
+/** ridge of a hall, `len` long with its foot at y: a bar, a horn that grows out of each end and curls inward, a pearl on a lotus foot in the middle */
+export const ridgeSet = (b: Batch, len: number, y: number, k = 1, m?: THREE.Matrix4) => {
+  const V = (x: number, yy: number) => new THREE.Vector3(x, yy, 0), H = 0.42 * k;
+  b.add(boxC(0, y + H / 2 - 0.2, 0, len + 0.5 * k, H + 0.34, 0.42 * k), flat("#c9713f"), m).add(boxC(0, y + H - 0.02, 0, len + 0.7 * k, 0.12 * k, 0.56 * k), gold(), m);
+  for (const s of [-1, 1]) {
+    const c = new THREE.CatmullRomCurve3([V(-0.75, 0.08), V(-0.05, 0.2), V(0.5, 0.55), V(0.66, 1.1), V(0.36, 1.52), V(-0.08, 1.42), V(-0.14, 1.08), V(0.1, 0.98)]), NT = 40, NR = 12, g = new THREE.TubeGeometry(c, NT, 1, NR, false), p = g.getAttribute("position") as THREE.BufferAttribute;
+    for (let i = 0; i <= NT; i++) { const o = c.getPointAt(i / NT), q = lerp(0.3, 0.1, Math.pow(i / NT, 0.8)); for (let j = 0; j <= NR; j++) { const n = i * (NR + 1) + j; p.setXYZ(n, o.x + (p.getX(n) - o.x) * q, o.y + (p.getY(n) - o.y) * q, o.z + (p.getZ(n) - o.z) * q); } }
+    const horn = [g, new THREE.SphereGeometry(0.15, 12, 10).translate(0.1, 0.98, 0)];
+    for (const h of horn) { h.scale(k, k, k); if (s < 0) h.rotateY(Math.PI); b.add(h.translate(s * (len / 2 - 0.05 * k), y + H, 0), gold(), m); }
+  }
+  b.add(new THREE.LatheGeometry([[0.001, 0], [0.55, 0], [0.5, 0.12], [0.24, 0.24], [0.3, 0.36], [0.46, 0.62], [0.4, 0.9], [0.2, 1.1], [0.08, 1.32], [0.001, 1.5]].map(([x, yy]) => new THREE.Vector2(x * k, yy * k)), 20).translate(0, y + H, 0), gold(), m);
+};
 /** round-headed doorway or niche lying on a wall whose surface is z = 0 */
 export const arch = (w: number, h: number, th = 0.12) => {
   const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, h - w / 2); s.absarc(0, h - w / 2, w / 2, 0, Math.PI, false); s.lineTo(-w / 2, 0);
@@ -223,11 +254,10 @@ export const hall = (w: number, d: number, o: { doors?: number; two?: boolean; r
   }
   for (let k = 0; k <= n; k++) { const x = (k / n - 0.5) * (w + 1.6); b.add(rod([x, 0.9, d / 2 + 1.5], [x, 0.9 + H, d / 2 + 1.5], 0.24, 10), lacquer()); }
   b.add(boxC(0, 0.9 + H - 0.2, d / 2 + 1.5, w + 2.2, 0.34, 0.34), woodD());
-  b.add(rectRoof(w + 5, d + 6.4, w * 0.72, o.two ? 3.0 : 4.4, 0.9 + H), R).add(boxC(0, 0.9 + H, 0, w + 4.4, 0.14, d + 5.8), lacquer());
-  if (o.two) b.add(boxC(0, 0.9 + H + 3.3, 0, w * 0.66, 1.5, d * 0.45, 3), wl).add(boxC(0, 0.9 + H + 4.05, 0, w * 0.76, 0.12, d * 0.72), lacquer()).add(rectRoof(w * 0.8, d * 0.78, w * 0.5, 2.8, 0.9 + H + 4.1), R);
+  tileRoof(b, w + 5, d + 6.4, w * 0.72, o.two ? 3.0 : 4.4, 0.9 + H, R);
+  if (o.two) { b.add(boxC(0, 0.9 + H + 3.3, 0, w * 0.66, 1.9, d * 0.45, 3), wl); tileRoof(b, w * 0.8, d * 0.78, w * 0.5, 2.8, 0.9 + H + 4.1, R); }
   const ry = 0.9 + H + (o.two ? 6.9 : 4.4), rl = w * (o.two ? 0.25 : 0.36);
-  b.add(boxC(0, ry + 0.05, 0, rl * 2, 0.34, 0.4), flat("#c9713f")).add(new THREE.SphereGeometry(0.4, 12, 10).translate(0, ry + 0.6, 0), gold());
-  for (const s of [-1, 1]) b.add(new THREE.TorusGeometry(0.55, 0.15, 8, 14, Math.PI * 1.3).rotateZ(s > 0 ? -0.6 : 1.4).translate(s * rl, ry + 0.55, 0), gold());
+  ridgeSet(b, rl * 2, ry);
   b.build(G);
   return G;
 };

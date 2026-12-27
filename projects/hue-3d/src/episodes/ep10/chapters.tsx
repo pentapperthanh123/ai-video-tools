@@ -2,7 +2,7 @@
 import React from "react";
 import { PanelSizeProvider, RevealProvider } from "@core/layout/Reveal";
 import { CounterStat, LineReveal } from "@packs/data-charts";
-import { Big, NameBoard, rollTo, Tag, Way } from "../../sheet/plus";
+import { Big, NameBoard, rollTo, Tag } from "../../sheet/plus";
 import { box, Dim, display, OnBoard, GOLD, GREEN, h1, PAPER, Pill, pj, pop, Put, RED, Stamp, Svg, TEAL, useT, W, win } from "../../sheet/kit";
 import { framePos, TM } from "../../three/sets/thienMu";
 import { clamp01, V3 } from "../../three/spec";
@@ -38,16 +38,18 @@ const Floor: React.FC<{ id: string; at: number; until: number; children: React.R
   return <OnBoard shot={shot} face={SLAB} w={583} h={204} style={{ ...display(132, RED), opacity: win(t, at, until, 0.16, 0.12), textAlign: "center", lineHeight: "216px", letterSpacing: 6 }}>{children}</OnBoard>;
 };
 
-/** the view of a phone camera: four corners, a focus square on the couple */
+/** the view of a phone camera: four corners, a focus frame that holds both people from head to foot */
+const COUPLE: readonly V3[] = [-1.35, 1.42].flatMap((x) => [9.76, 12.28].map((y): V3 => [x, y, 10]));
 const Finder: React.FC<{ until: number }> = ({ until }) => {
   const t = useT();
   if (t >= until) return null;
-  const s = shotOf("c1a"), p = pj(s, t, [0.2, 11.6, 10.6]), o = win(t, -1, until, 0.1, 0.16), hit = t >= T_PHOTO[0] - 0.25, q = 118 - 14 * pop(t, T_PHOTO[0] - 0.25);
+  const s = shotOf("c1a"), c = COUPLE.map((q) => pj(s, t, q)), o = win(t, -1, until, 0.1, 0.16), hit = t >= T_PHOTO[0] - 0.25, m = 34 - 16 * pop(t, T_PHOTO[0] - 0.25);
+  const x0 = Math.min(...c.map((q) => q.x)) - m, x1 = Math.max(...c.map((q) => q.x)) + m, y0 = Math.min(...c.map((q) => q.y)) - m, y1 = Math.max(...c.map((q) => q.y)) + m;
   const corner = (x: number, y: number, dx: number, dy: number) => <path key={`${x}${y}`} d={`M ${x + 120 * dx} ${y} L ${x} ${y} L ${x} ${y + 120 * dy}`} fill="none" stroke={PAPER} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" />;
   return (
     <Svg o={o}>
-      {[corner(84, 300, 1, 1), corner(996, 300, -1, 1), corner(84, 1600, 1, -1), corner(996, 1600, -1, -1)]}
-      <rect x={p.x - q} y={p.y - q} width={2 * q} height={2 * q} rx={16} fill="none" stroke={hit ? "#7dff8a" : GOLD} strokeWidth={9} />
+      {[corner(84, 300, 1, 1), corner(996, 300, -1, 1), corner(84, 1764, 1, -1), corner(996, 1764, -1, -1)]}
+      <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} rx={16} fill="none" stroke={hit ? "#7dff8a" : GOLD} strokeWidth={9} />
     </Svg>
   );
 };
@@ -185,11 +187,10 @@ const Chapter5: React.FC = () => {
       <Floor id="c5e" at={B.c5_nen - 0.08} until={e.b + 1}>NỀN ĐÌNH</Floor>
       <Floor id="c5f" at={0} until={f.b + 1}>NỀN ĐÌNH</Floor>
       <Pill x={W / 2} y={336} at={f.a + 0.1} until={f.b} size={70} bg={RED}>Nhìn xuống chân mình</Pill>
-      <Way shot={g} at={g.a + 0.15} until={g.b} dur={B.c5_sau - g.a} th={0.9} pts={[[0, 10, 8.6], [-9, 10, 2], [-9.5, 10, -16], [-2, 10, -34], [0, 10, -46], [-4, 10, -62], [-17, 10, -72], [-17, 10, -90], [-3, 10, -101], [0, 10, -106]]} />
       <Stop n={1} at={B.c5_quathap} until={g.b} world={[0, 31, TM.TOWER[2]]} dx={190}>THÁP</Stop>
-      <Stop n={2} at={B.c5_dien + 0.05} until={g.b} world={[0, 24, TM.HALL[2]]} dx={210}>CHÍNH ĐIỆN</Stop>
-      <Stop n={3} at={B.c5_sau - 0.05} until={g.b} world={[0, 20, TM.DIATANG[2]]} dx={-60} bg={RED}>ĐIỆN ĐỊA TẠNG</Stop>
-      <Tag shot={h} at={B.c5_bosuon} until={end} world={[1.3, 13.4, -107.4]} size={60} far={170} dx={-40} bg={GOLD}>BỘ KHUNG NĂM XƯA</Tag>
+      <Stop n={2} at={B.c5_dien + 0.05} until={g.b} world={[2.4, 20.2, TM.HALL[2]]} dx={230}>CHÍNH ĐIỆN</Stop>
+      <Stop n={3} at={B.c5_sau - 0.05} until={g.b} world={[0, 19.6, TM.DIATANG[2]]} dx={-60} bg={RED}>ĐIỆN ĐỊA TẠNG</Stop>
+      <Tag shot={h} at={B.c5_bosuon} until={end} world={[1.3, 13.4, -107.4]} size={60} dir="down" far={500} dx={60} bg={GOLD}>BỘ KHUNG NĂM XƯA</Tag>
       <Pill x={W / 2} y={318} at={h.a + 0.1} until={end} size={48} bg={GREEN}>Điện Địa Tạng, phía sau chính điện</Pill>
     </>
   );

@@ -15,7 +15,7 @@ import { IncenseSmoke, jossSticks } from "../costume3d";
 import { lanternString, sampan, tree, type TreeKind } from "../props";
 import { clamp01, lerp, smoother, type SetParams, type V3 } from "../spec";
 import type { SetCtx, SetDef, SetInstance } from "./types";
-import { arch, austin, bell, brick, buddha, cutTower, dinh, DINH, gold, hall, lacquer, oldTemple, pavilion, polyRoof, rectRoof, shelter, steleHouse, stone, stoneLantern, tamQuan, tileR, tileY, tower, turtleStele, woodD } from "./thienMuParts";
+import { arch, austin, bell, brick, buddha, cutTower, dinh, DINH, gold, hall, lacquer, oldTemple, pavilion, polyRoof, rectRoof, shelter, ridgeSet, steleHouse, stone, stoneLantern, tamQuan, tileR, tileRoof, tileY, tower, turtleStele, woodD } from "./thienMuParts";
 
 export const TM = {
   HILL_Y: 9,
@@ -83,6 +83,10 @@ export type ThienMuParams = {
   readonly wedding?: boolean;
   /** 0..1 stone lanterns along the paths (default: on at night) */
   readonly lanterns?: number;
+  /** false: take the main hall away, for a lens that has to stand where it is (never in view) */
+  readonly mainHall?: boolean;
+  /** 0..1 a gold line runs over the ground from the floor of the đình to the hall of Địa Tạng (see ROUTE) */
+  readonly route?: number;
   /** 0..1 rain driven by the wind */
   readonly rain?: number;
   /** the two boats that lie at the landing (default: with the stone landing, from the 1800s on) */
@@ -109,6 +113,34 @@ export const hillY = (x: number, z: number) => {
 export const framePos = (c: number): V3 => {
   const k = smoother(clamp01(c)), up = Math.sin(Math.PI * k);
   return [lerp(TM.DINH[0], TM.DIATANG[0], k) + 21 * up, TM.HILL_Y + 15 * up, lerp(TM.DINH[2], TM.DIATANG[2], k)];
+};
+
+/** the way round the buildings, on the ground: left of the tower, before the gate, round the bell of 1815, left of the main hall.
+ *  Corners are rounded; `k` = share of the length at a point, so a shot can time the stops. */
+const ROUTE_PTS: readonly V3[] = [[-1.2, 10.0, 8.6], [-5.1, 10.0, 7.4], [-5.9, 9.3, 7.0], [-9.6, 9.3, 1.5], [-10.4, 9.3, -32.5], [-14.4, 9.3, -38.6], [-25, 9.3, -43], [-25, 9.3, -66], [-17.2, 9.3, -75.5], [-17.2, 9.3, -93], [-15.6, 9.3, -103], [-10.6, 9.3, -107.6]];
+export const ROUTE = (() => {
+  const v = ROUTE_PTS.map((p) => new THREE.Vector3(...p)), path = new THREE.CurvePath<THREE.Vector3>(); let from = v[0];
+  for (let i = 1; i < v.length - 1; i++) {
+    const cut = (o: THREE.Vector3) => v[i].clone().lerp(o, Math.min(0.45, 2.6 / v[i].distanceTo(o))), a = cut(v[i - 1]), b = cut(v[i + 1]);
+    path.add(new THREE.LineCurve3(from, a)); path.add(new THREE.QuadraticBezierCurve3(a, v[i], b)); from = b;
+  }
+  path.add(new THREE.LineCurve3(from, v[v.length - 1]));
+  const pts = path.getSpacedPoints(260), stop = (z: number) => pts.findIndex((p) => p.z <= z) / 260;
+  return { pts, tower: stop(TM.TOWER[2]), hall: stop(TM.HALL[2]) };
+})();
+/** a flat band with an arrowhead that grows along ROUTE */
+const routeBand = (w: number, lift: number, grow: number, color: THREE.ColorRepresentation) => {
+  const n = ROUTE.pts.length, g = new THREE.BufferGeometry(), p = new THREE.BufferAttribute(new Float32Array((2 * n + 3) * 3), 3), ix: number[] = [];
+  for (let i = 0; i < n - 1; i++) ix.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2);
+  ix.push(2 * n, 2 * n + 1, 2 * n + 2); g.setAttribute("position", p); g.setIndex(ix);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })), a = new THREE.Vector3(), d = new THREE.Vector3(); m.frustumCulled = false; m.layers.set(NOINK);
+  const on = (u: number, o: THREE.Vector3) => { const q = Math.min(n - 1.0001, Math.max(0, u * (n - 1))), i = Math.floor(q); return o.copy(ROUTE.pts[i]).lerp(ROUTE.pts[i + 1], q - i); };
+  const pose = (k: number) => {
+    for (let i = 0; i < n; i++) { const u = Math.min(k, i / (n - 1)); on(u, a); on(Math.min(1, u + 0.004), d).sub(on(Math.max(0, u - 0.004), new THREE.Vector3())); const l = Math.hypot(d.x, d.z) || 1, x = (-d.z / l) * w * 0.5, z = (d.x / l) * w * 0.5; if (!i) a.addScaledVector(d, -grow / l); /* the ink closes the tail */ p.setXYZ(2 * i, a.x + x, a.y + lift, a.z + z); p.setXYZ(2 * i + 1, a.x - x, a.y + lift, a.z - z); }
+    const l = Math.hypot(d.x, d.z) || 1, ux = d.x / l, uz = d.z / l, W = 1.45 + 1.9 * grow, L = 2.7 + 2.2 * grow, y = a.y + lift; // d, a = direction and place of the tip
+    p.setXYZ(2 * n, a.x + ux * L, y, a.z + uz * L); p.setXYZ(2 * n + 1, a.x - uz * W - ux * grow, y, a.z + ux * W - uz * grow); p.setXYZ(2 * n + 2, a.x + uz * W - ux * grow, y, a.z - ux * W - uz * grow); p.needsUpdate = true;
+  };
+  return { m, pose };
 };
 const THAP_GLB = "models/thap_phuoc_duyen.glb";
 const TAMQUAN_GLB = "models/tam_quan.glb";
@@ -330,17 +362,21 @@ export const THIEN_MU: SetDef = {
     }
     const place = (o: THREE.Object3D, p: V3, yaw = 0, parent: THREE.Object3D = G) => { o.position.set(p[0], p[1], p[2]); o.rotation.y = yaw; parent.add(o); return o; };
     const xixG = grp();
-    place(tamQuanFromGlb(), TM.GATE, 0, xixG); place(hall(24, 12, { doors: 5, two: true }), TM.HALL, 0, xixG);
+    place(tamQuanFromGlb(), TM.GATE, 0, xixG); const hallG = place(hall(24, 12, { doors: 5, two: true }), TM.HALL, 0, xixG);
     const steles46 = grp(); for (const s of [-1, 1]) place(steleHouse(), [s * 17.5, Y, -6], 0, steles46);
 
     // ---- Tháp Phước Duyên (Blender GLB hero), whole and cut open
     const tw = towerFromGlb(), cut = cutTower(); place(tw.group, TM.TOWER); place(cut, TM.TOWER);
 
-    const siteG = mk((b) => { // 1844: stacks of brick, bamboo ladders, a heap of sand
+    const siteAll = grp(); mk((b) => { // 1844: stacks of brick, a heap of sand
       for (const [x, z, n] of [[-9.6, -1.5, 3], [9.4, -2.6, 4], [8.2, 1.2, 2], [-10.4, -8, 4]] as const) for (let k = 0; k < n; k++) b.add(boxC(x + (k % 2) * 0.12, Y + 0.38 + k * 0.62, z, 2.5 - k * 0.28, 0.6, 1.5, 1.4), brick());
       b.add(new THREE.ConeGeometry(1.7, 1.2, 14).translate(-7.6, Y + 0.6, 3.6), flat("#e3c98f"));
+    }, siteAll);
+    const ladderG = mk((b) => { // they lean on the first storey, so they come after it
       for (const x of [-3.0, 3.1]) { for (const q of [-0.36, 0.36]) b.add(rod([x + q, Y, -0.4], [x + q, Y + 5.2, -2.6], 0.07, 7), flat("#d8b45c")); for (let k = 1; k < 9; k++) b.add(rod([x - 0.36, Y + k * 0.57, -0.4 - k * 0.243], [x + 0.36, Y + k * 0.57, -0.4 - k * 0.243], 0.045, 6), flat("#d8b45c")); }
-    });
+    }, new THREE.Group()); siteAll.add(ladderG);
+    // ---- the way in: ink band below, gold band on it
+    const routeG = grp(), routes = [routeBand(1.8, 0, 0.36, "#241726"), routeBand(1.15, 0.07, 0, new THREE.Color("#ffc93c").multiplyScalar(1.25))]; for (const q of routes) routeG.add(q.m);
 
     // ---- Đại Hồng Chung (1710) and the turtle with its stele (1715), each in a six-sided pavilion
     const relicG = grp(), bellP = pavilion(6, 4.3), steleP = pavilion(6, 4.3), B1 = bell(2.5, 0.7), tur = turtleStele();
@@ -396,8 +432,7 @@ export const THIEN_MU: SetDef = {
     mk((b) => b.add(boxC(dx, Y + 0.38, dz, 13.6, 0.78, 11.6, 3), S).add(boxC(dx, Y + 0.2, dz + 6.2, 6, 0.4, 0.9, 3), S), daG);
     mk((b, l) => {
       b.add(box(-5.6, 0.78, -4.6, 5.6, 5.0, -4.3), flat("#f0d9a2")); for (const s of [-1, 1]) b.add(box(Math.min(s * 5.6, s * 5.3), 0.78, -4.6, Math.max(s * 5.6, s * 5.3), 5.0, 2.4), flat("#ecd9ae")).add(rod([s * 5.6, 0.78, 4.6], [s * 5.6, 5.0, 4.6], 0.22, 10), lacquer()).add(rod([s * 1.9, 0.78, 4.6], [s * 1.9, 5.0, 4.6], 0.22, 10), lacquer());
-      b.add(boxC(0, 4.92, 4.6, 12, 0.32, 0.32), woodD()).add(rectRoof(16.4, 13.8, 9.6, 4.9, 5.0), tileY()).add(boxC(0, 5.0, 0, 15.8, 0.12, 13.2), lacquer()).add(boxC(0, 9.95, 0, 9.8, 0.34, 0.4), flat("#c9713f")).add(new THREE.SphereGeometry(0.4, 12, 10).translate(0, 10.5, 0), gold());
-      for (const s of [-1, 1]) b.add(new THREE.TorusGeometry(0.5, 0.14, 8, 14, Math.PI * 1.3).rotateZ(s > 0 ? -0.6 : 1.4).translate(s * 4.8, 10.45, 0), gold());
+      b.add(boxC(0, 4.92, 4.6, 12, 0.32, 0.32), woodD()); tileRoof(b, 16.4, 13.8, 9.6, 4.9, 5.0, tileY()); ridgeSet(b, 9.6, 9.86);
       b.add(boxC(0, 1.45, -3.2, 3.4, 1.35, 1.3), lacquer()).add(boxC(0, 2.16, -3.2, 3.7, 0.1, 1.5), gold()); buddha(b, at(0, 2.2, -3.2), 1.7); // seated golden figure on the altar
       for (const s of [-1, 1]) { b.add(rod([s * 1.35, 2.2, -2.75], [s * 1.35, 2.75, -2.75], 0.06, 8), gold()); l.add(new THREE.SphereGeometry(0.11, 10, 8).translate(s * 1.35, 2.88, -2.75), glow("#ffd27a", 2.6)); }
     }, daShell);
@@ -475,9 +510,11 @@ export const THIEN_MU: SetDef = {
       update: (t: number, p: SetParams, cam, light) => {
         const q = p as ThienMuParams, era = q.era ?? "now", built = era === "1844" || era === "now";
         wildG.visible = !built; shrineG.visible = era === "hill" || (era === "old" && (q.temple ?? 1) < 0.02); if (q.shrine === false) shrineG.visible = false; else { const k = q.shrine ?? { x: -9.5, z: -13, s: 1 }; shrineG.scale.setScalar(k.s); shrineG.position.set(k.x + 9.5 * k.s, (Y - 0.05) * (1 - k.s), k.z + 13 * k.s); } oldG.visible = era === "old"; if (oldG.visible) { const k = smoother(clamp01(q.temple ?? 1)); oldG.scale.set(1, Math.max(0.02, k), 1); oldG.position.y = Y * (1 - Math.max(0.02, k)); oldG.visible = k > 0.01; }
-        baseG.visible = xixG.visible = built; relicG.visible = built; b15.visible = built; steles46.visible = era === "now";
+        baseG.visible = xixG.visible = built; hallG.visible = q.mainHall !== false; relicG.visible = built; b15.visible = built; steles46.visible = era === "now";
         // tower
-        const tk = q.tower ?? 1; tw.group.visible = built && !q.cut; cut.visible = built && !!q.cut; if (tw.group.visible) tw.pose(tk, q.towerLit ?? 0); siteG.visible = built && tk < 0.999;
+        const tk = q.tower ?? 1; tw.group.visible = built && !q.cut; cut.visible = built && !!q.cut; if (tw.group.visible) tw.pose(tk, q.towerLit ?? 0); siteAll.visible = built && tk < 0.999;
+        if (siteAll.visible) { const grow = (g: THREE.Object3D, k: number) => { g.visible = k > 0.01; g.scale.y = Math.max(0.01, k); g.position.y = Y * (1 - g.scale.y); }; grow(siteAll, 1 - smoother(clamp01(tk * 7 - 6))); grow(ladderG, smoother(clamp01(tk * 7 - 1))); if (siteAll.scale.y < 0.02) siteAll.visible = false; }
+        const rt = clamp01(q.route ?? 0); routeG.visible = rt > 0.004; if (routeG.visible) for (const s of routes) s.pose(rt);
         // đình: standing until 1904, an outline today
         const fall = clamp01(q.dinhFall ?? 0); D.group.visible = era === "1844" && q.carry === undefined && q.dinh !== false; if (D.group.visible) D.pose(fall, q.wheel ?? 0.5 * t);
         const gk = clamp01(q.ghost ?? 0); ghost.group.visible = era === "now" && gk > 0.01; if (ghost.group.visible) { ghostM.opacity = 0.72 * gk; ghost.pose(0, q.wheel ?? 0.5 * t); }
