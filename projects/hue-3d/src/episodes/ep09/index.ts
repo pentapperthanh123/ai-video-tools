@@ -9,7 +9,7 @@ import { TIMING } from "./timing";
 const base = makeEpisode3D({
   ep: "ep09",
   name: "EP09-Chua-Thien-Mu-1601",
-  title: "Chùa Thiên Mụ có trước năm 1601, sao lại còn tên Linh Mụ?",
+  title: "Vì sao chùa Thiên Mụ từng phải đổi tên suốt 7 năm?",
   timing: TIMING,
   body: { sets: SETS, shots: SHOTS, overlays: [] },
   cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },

@@ -16,12 +16,12 @@
     {
       "id": "data-charts",
       "const": "DATA_CHARTS",
-      "status": "stub"
+      "status": "active"
     },
     {
       "id": "map-story",
       "const": "MAP_STORY",
-      "status": "stub"
+      "status": "active"
     },
     {
       "id": "three-showcase",
@@ -30,7 +30,10 @@
     }
   ],
   "project_packs": {
-    "hue-3d": []
+    "hue-3d": [
+      "data-charts",
+      "map-story"
+    ]
   },
   "missing": [],
   "stub_used": []

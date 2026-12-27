@@ -22,166 +22,273 @@
    "group": "c1_open"
   },
   {
-   "id": "c2_mo",
-   "time_s": 9.345,
-   "asset": "episodes/ep09/sfx/book_open.wav",
-   "x": 540,
-   "gain_db": -8,
-   "group": "c2_mo"
-  },
-  {
-   "id": "c2_chua_whoosh",
-   "time_s": 18.805,
-   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "id": "c2_doi",
+   "time_s": 11.464,
+   "asset": "episodes/ep09/sfx/brush.wav",
    "x": 540,
    "gain_db": -14.5,
-   "group": "c2_chua"
+   "group": "c2_doi",
+   "extensions": {
+    "voiceGuardDb": -4.5
+   }
   },
   {
-   "id": "c2_chua_slam",
-   "time_s": 18.954,
+   "id": "c2_khong_whoosh",
+   "time_s": 18.981,
+   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "x": 540,
+   "gain_db": -15.5,
+   "group": "c2_khong"
+  },
+  {
+   "id": "c2_khong_slam",
+   "time_s": 19.13,
    "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
    "x": 540,
-   "gain_db": -9.5,
-   "group": "c2_chua"
+   "gain_db": -10.5,
+   "group": "c2_khong"
   },
   {
-   "id": "c2_chua_sub",
-   "time_s": 18.955,
+   "id": "c2_khong_sub",
+   "time_s": 19.131,
    "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
    "x": 540,
-   "gain_db": -10.5,
-   "group": "c2_chua"
+   "gain_db": -11.5,
+   "group": "c2_khong"
   },
   {
-   "id": "c3_dung",
-   "time_s": 27.187,
-   "asset": "episodes/ep09/sfx/temple_set.wav",
+   "id": "c2_ngoi",
+   "time_s": 23.458,
+   "asset": "episodes/ep09/sfx/bell_far.wav",
    "x": 540,
-   "gain_db": -8,
-   "group": "c3_dung"
+   "gain_db": -12,
+   "group": "c2_ngoi"
   },
   {
    "id": "c3_gio",
-   "time_s": 29.85,
+   "time_s": 27.92,
    "asset": "episodes/ep09/sfx/hill_gust.wav",
    "x": 540,
    "gain_db": -12,
    "group": "c3_gio"
   },
   {
-   "id": "c3_ten",
-   "time_s": 37.95,
-   "asset": "episodes/ep09/sfx/bell_far.wav",
+   "id": "c3_dung",
+   "time_s": 36.007,
+   "asset": "episodes/ep09/sfx/temple_set.wav",
    "x": 540,
-   "gain_db": -13,
-   "group": "c3_ten"
+   "gain_db": -8,
+   "group": "c3_dung"
   },
   {
-   "id": "c4_doi",
-   "time_s": 47.448,
-   "asset": "episodes/ep09/sfx/brush.wav",
-   "x": 540,
-   "gain_db": -14.5,
-   "group": "c4_doi",
-   "extensions": {
-    "voiceGuardDb": -4.5
-   }
-  },
-  {
-   "id": "c5_dung_whoosh",
-   "time_s": 64.048,
+   "id": "c4_khong_whoosh",
+   "time_s": 39.719,
    "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
    "x": 540,
-   "gain_db": -18.5,
-   "group": "c5_dung",
-   "extensions": {
-    "voiceGuardDb": -4.5
-   }
+   "gain_db": -14,
+   "group": "c4_khong"
   },
   {
-   "id": "c5_dung_slam",
-   "time_s": 64.197,
+   "id": "c4_khong_slam",
+   "time_s": 39.868,
    "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
    "x": 540,
-   "gain_db": -13.5,
-   "group": "c5_dung",
-   "extensions": {
-    "voiceGuardDb": -4.5
-   }
+   "gain_db": -9,
+   "group": "c4_khong"
   },
   {
-   "id": "c5_dung_sub",
-   "time_s": 64.198,
+   "id": "c4_khong_sub",
+   "time_s": 39.869,
    "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
    "x": 540,
    "gain_db": -10,
-   "group": "c5_dung"
+   "group": "c4_khong"
+  },
+  {
+   "id": "c4_mo",
+   "time_s": 40.575,
+   "asset": "episodes/ep09/sfx/book_open.wav",
+   "x": 540,
+   "gain_db": -8,
+   "group": "c4_mo"
+  },
+  {
+   "id": "c4_roi_whoosh",
+   "time_s": 57.352,
+   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "x": 540,
+   "gain_db": -14.5,
+   "group": "c4_roi"
+  },
+  {
+   "id": "c4_roi_slam",
+   "time_s": 57.501,
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "x": 540,
+   "gain_db": -9.5,
+   "group": "c4_roi"
+  },
+  {
+   "id": "c4_roi_sub",
+   "time_s": 57.502,
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "x": 540,
+   "gain_db": -10.5,
+   "group": "c4_roi"
+  },
+  {
+   "id": "c5_khong_whoosh",
+   "time_s": 60.133,
+   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "x": 540,
+   "gain_db": -15,
+   "group": "c5_khong"
+  },
+  {
+   "id": "c5_khong_slam",
+   "time_s": 60.282,
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "x": 540,
+   "gain_db": -10,
+   "group": "c5_khong"
+  },
+  {
+   "id": "c5_khong_sub",
+   "time_s": 60.283,
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "x": 540,
+   "gain_db": -11,
+   "group": "c5_khong"
+  },
+  {
+   "id": "c5_chuong",
+   "time_s": 68.863,
+   "asset": "episodes/ep09/sfx/bell_far.wav",
+   "x": 540,
+   "gain_db": -15,
+   "group": "c5_chuong"
   }
  ],
  "bus3_ui_sfx": [
   {
    "id": "c1_gach",
-   "time_s": 1.496,
+   "time_s": 1.398,
    "asset": "episodes/ep09/sfx/strike_out.wav",
    "x": 540,
-   "gain_db": -11
+   "gain_db": -15.0,
+   "extensions": {
+    "voiceGuardDb": -5.0
+   }
   },
   {
-   "id": "c1_sach",
-   "time_s": 5.262,
-   "asset": "assets/audio/library/ui/cam_glide_02.wav",
-   "x": 540,
-   "gain_db": -14
-  },
-  {
-   "id": "c2_to",
-   "time_s": 12.205,
-   "asset": "episodes/ep09/sfx/page_turn.wav",
-   "x": 540,
-   "gain_db": -10
-  },
-  {
-   "id": "c4_in",
-   "time_s": 39.856,
-   "asset": "assets/audio/library/ui/cam_glide_03.wav",
-   "x": 540,
-   "gain_db": -14
-  },
-  {
-   "id": "c4_bien",
-   "time_s": 48.315,
+   "id": "c2_bien",
+   "time_s": 12.096,
    "asset": "episodes/ep09/sfx/wood_set_1.wav",
    "x": 540,
    "gain_db": -11
   },
   {
-   "id": "c4_nam_1",
-   "time_s": 50.38,
+   "id": "c2_nam_1",
+   "time_s": 13.904,
    "asset": "episodes/ep09/sfx/wood_set_1.wav",
    "x": 300,
    "gain_db": -13
   },
   {
-   "id": "c4_nam_2",
-   "time_s": 51.02,
+   "id": "c2_nam_2",
+   "time_s": 14.204,
    "asset": "episodes/ep09/sfx/wood_set_2.wav",
    "x": 460,
    "gain_db": -13
   },
   {
-   "id": "c4_nam_3",
-   "time_s": 51.66,
+   "id": "c2_nam_3",
+   "time_s": 14.504,
    "asset": "episodes/ep09/sfx/wood_set_3.wav",
    "x": 620,
    "gain_db": -13
   },
   {
-   "id": "c4_nam_4",
-   "time_s": 52.3,
+   "id": "c2_nam_4",
+   "time_s": 14.804,
    "asset": "episodes/ep09/sfx/wood_set_1.wav",
    "x": 780,
    "gain_db": -11.5
+  },
+  {
+   "id": "c2_ten_cu",
+   "time_s": 15.831,
+   "asset": "episodes/ep09/sfx/wood_set_2.wav",
+   "x": 540,
+   "gain_db": -12
+  },
+  {
+   "id": "c2_chau_1",
+   "time_s": 20.364,
+   "asset": "assets/audio/library/ui/cloth_swish_01.wav",
+   "x": 560,
+   "gain_db": -13
+  },
+  {
+   "id": "c2_chau_2",
+   "time_s": 20.604,
+   "asset": "assets/audio/library/ui/cloth_swish_02.wav",
+   "x": 720,
+   "gain_db": -15.0,
+   "extensions": {
+    "voiceGuardDb": -2.0
+   }
+  },
+  {
+   "id": "c2_chau_3",
+   "time_s": 20.844,
+   "asset": "assets/audio/library/ui/cloth_swish_01.wav",
+   "x": 860,
+   "gain_db": -13
+  },
+  {
+   "id": "c4_to",
+   "time_s": 43.303,
+   "asset": "episodes/ep09/sfx/page_turn.wav",
+   "x": 540,
+   "gain_db": -10
+  },
+  {
+   "id": "c4_ban_do",
+   "time_s": 48.942,
+   "asset": "assets/audio/library/ui/archival_folder_flip.wav",
+   "x": 540,
+   "gain_db": -13
+  },
+  {
+   "id": "c4_buom",
+   "time_s": 52.562,
+   "asset": "episodes/ep09/sfx/mast.wav",
+   "x": 420,
+   "gain_db": -19.0,
+   "extensions": {
+    "voiceGuardDb": -4.0
+   }
+  },
+  {
+   "id": "c4_cheo",
+   "time_s": 52.812,
+   "asset": "episodes/ep09/sfx/oar.wav",
+   "x": 480,
+   "gain_db": -15.0,
+   "extensions": {
+    "voiceGuardDb": -4.0
+   }
+  },
+  {
+   "id": "c4_cap",
+   "time_s": 54.462,
+   "asset": "episodes/ep09/sfx/land.wav",
+   "x": 720,
+   "gain_db": -17.0,
+   "extensions": {
+    "voiceGuardDb": -5.0
+   }
   }
  ],
  "bus4_ambience": [
@@ -189,46 +296,86 @@
    "id": "amb_song",
    "anchor": "abs",
    "start_s": 0.0,
-   "end_s": 5.762,
+   "end_s": 4.465,
    "asset": "assets/audio/library/ambience/song_huong_soft_loop.wav",
-   "gain_db": -13.5,
+   "gain_db": -14,
    "fade_in_s": 0.4,
    "fade_out_s": 0.5
-  },
-  {
-   "id": "amb_phong",
-   "anchor": "abs",
-   "start_s": 5.762,
-   "end_s": 17.119,
-   "asset": "assets/audio/library/ambience/archive_room_air.wav",
-   "gain_db": -16,
-   "fade_in_s": 0.4,
-   "fade_out_s": 0.5
-  },
-  {
-   "id": "amb_doi",
-   "anchor": "abs",
-   "start_s": 17.119,
-   "end_s": 40.2,
-   "asset": "assets/audio/library/ambience/wind_golden_loop.wav",
-   "gain_db": -15.5,
-   "fade_in_s": 0.5,
-   "fade_out_s": 0.6
   },
   {
    "id": "amb_san",
    "anchor": "abs",
-   "start_s": 40.2,
-   "end_s": 57.76,
+   "start_s": 4.465,
+   "end_s": 25.905,
    "asset": "assets/audio/library/ambience/day_river_birds_loop.wav",
    "gain_db": -16,
    "fade_in_s": 0.5,
    "fade_out_s": 0.5
   },
   {
+   "id": "amb_doi",
+   "anchor": "abs",
+   "start_s": 25.905,
+   "end_s": 38.87,
+   "asset": "assets/audio/library/ambience/wind_golden_loop.wav",
+   "gain_db": -15.5,
+   "fade_in_s": 0.5,
+   "fade_out_s": 0.5
+  },
+  {
+   "id": "amb_phong",
+   "anchor": "abs",
+   "start_s": 38.87,
+   "end_s": 46.16,
+   "asset": "assets/audio/library/ambience/archive_room_air.wav",
+   "gain_db": -16,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.4
+  },
+  {
+   "id": "amb_doi2",
+   "anchor": "abs",
+   "start_s": 46.16,
+   "end_s": 49.235,
+   "asset": "assets/audio/library/ambience/day_river_birds_loop.wav",
+   "gain_db": -16,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.4
+  },
+  {
+   "id": "amb_bien",
+   "anchor": "abs",
+   "start_s": 49.235,
+   "end_s": 54.485,
+   "asset": "assets/audio/library/ambience/song_huong_soft_loop.wav",
+   "gain_db": -12.5,
+   "fade_in_s": 0.3,
+   "fade_out_s": 0.4
+  },
+  {
+   "id": "amb_doi3",
+   "anchor": "abs",
+   "start_s": 54.485,
+   "end_s": 58.4,
+   "asset": "assets/audio/library/ambience/day_river_birds_loop.wav",
+   "gain_db": -16,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.5
+  },
+  {
+   "id": "amb_dem",
+   "anchor": "abs",
+   "start_s": 58.4,
+   "end_s": 63.955,
+   "asset": "assets/audio/library/ambience/night_field_insects_loop.wav",
+   "gain_db": -17,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.5
+  },
+  {
    "id": "amb_cuoi",
    "anchor": "abs",
-   "start_s": 57.76,
+   "start_s": 63.955,
    "end_s": "auto",
    "asset": "assets/audio/library/ambience/song_huong_soft_loop.wav",
    "gain_db": -13.5,

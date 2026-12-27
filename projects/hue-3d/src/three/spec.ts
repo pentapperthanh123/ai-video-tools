@@ -12,7 +12,7 @@ export type CamKey = { readonly t: number; readonly pos: V3; readonly look: V3; 
 export type MascotPose = "neutral" | "surprised" | "magnifying_glass" | "pointing" | "reading_archive" | "shrug_question";
 /** stand: breathes and looks around · work: stirs the furnace, rolls paint · cheer: waves (with walkTo: walks) */
 /** holdL / holdR: that arm reaches out to a partner 0.72 m away (hands touch) · pray: palms together · incense: holds 3 lit incense sticks · row: works an oar */
-export type FolkMode = "stand" | "work" | "cheer" | "holdL" | "holdR" | "pray" | "incense" | "row";
+export type FolkMode = "stand" | "work" | "cheer" | "holdL" | "holdR" | "pray" | "incense" | "row" | "order" | "tell";
 export type FolkExpr = "neutral" | "grin" | "laugh" | "nervous" | "shock" | "relief" | "stern";
 /** facing: toward the camera (default), the walking direction, or a fixed angle in rad (0 = +z) */
 type Yaw = number | "camera" | "walk";
@@ -53,6 +53,8 @@ export type ActorSpec =
       readonly from?: number;
       readonly to?: number;
       readonly scale?: number;
+      /** walkTo is the way of what carries this person (a boat): the feet stay still */
+      readonly carried?: boolean;
       /** body seconds at which a sledgehammer comes down (the character holds one) */
       readonly hammer?: readonly number[];
     };
@@ -64,6 +66,8 @@ export type SetParams = Readonly<Record<string, unknown>>;
 
 export type KickSpec = { readonly at: number; readonly amp?: number; readonly frames?: number };
 
+export type Arc = { readonly d: number; readonly az: number; readonly el: number; readonly fov?: number };
+
 export type ShotSpec = {
   readonly id: string;
   readonly a: number; // body seconds
@@ -71,6 +75,9 @@ export type ShotSpec = {
   readonly set: string; // set id (src/three/sets)
   readonly light: LightId;
   readonly cam: readonly CamKey[];
+  /** The camera turns round a point instead of gliding from key to key (then `cam` may be empty): a steady turn that only
+   *  eases at its two ends, from `a` to `b` of the shot. az, el, d, fov: as in orbit(). */
+  readonly spin?: { readonly at: V3; readonly from: Arc; readonly to: Arc };
   /** Set-specific state as a pure function of body time (highlights, paint, collapse progress…). */
   readonly params?: (t: number) => SetParams;
   readonly cast?: readonly ActorSpec[];
@@ -130,7 +137,14 @@ const glide = (K: readonly CamKey[], t: number): { readonly c: CamPose; readonly
   return { c: { pos: lerp3(A.pos, B.pos, k), look: lerp3(A.look, B.look, k), fov: lerp(A.fov ?? DEFAULT_FOV, B.fov ?? DEFAULT_FOV, k), roll: lerp(A.roll ?? 0, B.roll ?? 0, k) }, i, k };
 };
 
-export const camAt = (shot: ShotSpec, t: number): CamPose => applyKicks(glide(shot.cam, t).c, shot.kicks, t);
+/** linear in the middle, a short soft start and stop (e = share of the way spent on each) */
+const steady = (x: number, e = 0.16) => { const u = clamp01(x), v = 1 / (1 - e); return u < e ? (v * u * u) / (2 * e) : u > 1 - e ? 1 - (v * (1 - u) * (1 - u)) / (2 * e) : v * (u - e / 2); };
+const turnRound = ({ a, b, spin }: ShotSpec, t: number): CamPose => {
+  const { at, from: p, to: q } = spin!, k = steady((t - a) / (b - a)), c = orbit(t, at, lerp(p.d, q.d, k), lerp(p.az, q.az, k), lerp(p.el, q.el, k), lerp(p.fov ?? DEFAULT_FOV, q.fov ?? DEFAULT_FOV, k));
+  return { pos: c.pos, look: c.look, fov: c.fov ?? DEFAULT_FOV, roll: 0 };
+};
+
+export const camAt = (shot: ShotSpec, t: number): CamPose => applyKicks(shot.spin ? turnRound(shot, t) : glide(shot.cam, t).c, shot.kicks, t);
 
 export const shotAt = (shots: readonly ShotSpec[], t: number): ShotSpec => {
   for (const s of shots) if (t >= s.a && t < s.b) return s;
@@ -202,6 +216,13 @@ export const flyWith = (cam: readonly CamKey[], f: Flight): ActorSpec[] => {
     return unproject(c, lerp(p[0], q[0], k), lerp(p[1], q[1], k), (h * 960) / (size * Math.tan((c.fov * Math.PI) / 360)));
   };
   return [{ kind: "mascot", ride: "kite", ...rest, pos: path(cam[0].t), path }];
+};
+
+/** the same for a shot whose lens turns round a point (ShotSpec.spin) */
+export const flyRound = (shot: Pick<ShotSpec, "a" | "b"> & { readonly spin: NonNullable<ShotSpec["spin"]> }, f: Omit<Flight, "at" | "px"> & { readonly at: readonly [number, number]; readonly px: number }): ActorSpec => {
+  const { at, px, ...rest } = f, h = rest.h ?? 2.6, s = shot as ShotSpec;
+  const path = (t: number): V3 => { const c = turnRound(s, t); return unproject(c, at[0], at[1], (h * 960) / (px * Math.tan((c.fov * Math.PI) / 360))); };
+  return { kind: "mascot", ride: "kite", ...rest, pos: path(shot.a), path };
 };
 
 /** camera key from a target: az = degrees around the target from +z (toward +x), el = degrees up, d = distance */

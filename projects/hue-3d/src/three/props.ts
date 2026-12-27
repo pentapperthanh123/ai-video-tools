@@ -102,11 +102,14 @@ export const hull = (L: number, W: number, H: number, sheer = 0.35, blunt = 0.5)
 export const sampan = (o: { L?: number; roof?: boolean } = {}) => {
   const G = new THREE.Group(), b = new Batch(), L = o.L ?? 8, W = L * 0.24;
   const wood = flat("#8a5a38"), dark = flat("#5f3c28");
-  b.add(hull(L, W, 0.8, 0.9, 0.5), wood, at(0, -0.34, 0)).add(boxC(0, 0.36, 0, W * 0.72, 0.08, L * 0.76), flat("#a97548"));
-  for (const z of [-0.3, 0, 0.3]) b.add(boxC(0, 0.5, z * L, W * 0.8, 0.1, 0.26), dark);
+  b.add(hull(L, W, 0.8, 0.9, 0.5), wood, at(0, -0.34, 0)).add(boxC(0, 0.36, 0, W * 0.7, 0.08, L * 0.56), flat("#a97548"));
+  // the hull narrows toward its ends: boards and seats there are shorter, or they stick out through the planks
+  for (const s of [-1, 1]) b.add(boxC(0, 0.36, s * L * 0.33, W * 0.43, 0.08, L * 0.1), flat("#a97548"));
+  for (const z of [-0.3, 0, 0.3]) b.add(boxC(0, 0.5, z * L, W * (z ? 0.62 : 0.8), 0.1, 0.26), dark);
   if (o.roof ?? true) {
     const roof = new THREE.CylinderGeometry(W * 0.52, W * 0.52, L * 0.36, 16, 1, true, -Math.PI / 2, Math.PI).rotateX(-Math.PI / 2).translate(0, 0.62, -L * 0.1);
     b.add(roof, figure("#c9a25a"));
+    for (const s of [-1, 1]) b.add(boxC(s * W * 0.52, 0.5, -L * 0.1, 0.03, 0.26, L * 0.36), figure("#c9a25a")); // the mat reaches down to the gunwale, no gap under it
     for (const z of [-0.28, -0.1, 0.08]) b.add(new THREE.TorusGeometry(W * 0.53, 0.05, 6, 16, Math.PI).translate(0, 0.62, z * L), dark);
   }
   for (const m of b.build(G)) if (Array.isArray(m.material) === false) (m.material as THREE.Material).side = THREE.DoubleSide;

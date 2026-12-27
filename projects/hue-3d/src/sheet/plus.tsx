@@ -125,6 +125,8 @@ export const Arrow: React.FC<Span & { readonly x0: number; readonly y0: number; 
 };
 
 type Say = Span & { readonly shot: ShotSpec; readonly mouth: V3 | ((t: number) => V3); readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly bg?: string; readonly fg?: string; readonly size?: number; readonly gap?: number; readonly maxTail?: number; readonly children: React.ReactNode };
+/** px a tail stands out of its bubble at least */
+const TAIL_MIN = 50;
 /** speech bubble (think: thought bubble) centred on (x, y); its tail follows the head of whoever speaks */
 export const Bubble: React.FC<Say & { readonly think?: boolean }> = ({ shot, at, until, mouth, x, y, w, h, bg = PAPER, fg = INK, size = 46, think = false, gap = 34, maxTail, children }) => {
   const t = useT();
@@ -137,15 +139,31 @@ export const Bubble: React.FC<Say & { readonly think?: boolean }> = ({ shot, at,
     const tdx = ex - bx, tdy = ey - by, tl = Math.hypot(tdx, tdy) || 1;
     if (tl > maxTail) { ex = bx + (tdx * maxTail) / tl; ey = by + (tdy * maxTail) / tl; }
   }
-  const q = maxTail !== undefined ? 22 : 30;
-  const tail = side ? `${bx - q},${by} ${bx + q},${by} ${ex},${ey}` : `${bx},${by - q} ${bx},${by + q} ${ex},${ey}`;
+  const inner: React.CSSProperties = { width: w, height: h, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "6px 20px", ...body(size, fg), lineHeight: 1.16 };
+  if (think) return (
+    <>
+      <Svg o={o}>{[0.2, 0.5, 0.78].map((u, i) => <circle key={u} cx={bx + (ex - bx) * u} cy={by + (ey - by) * u} r={(25 - i * 7) * k} fill={bg} stroke={INK} strokeWidth={6} />)}</Svg>
+      <Put x={x} y={y} o={o} s={s} r={0} style={{ ...inner, background: bg, border: `7px solid ${INK}`, borderRadius: h / 2, boxShadow: `7px 8px 0 ${INK}` }}><div>{children}</div></Put>
+    </>
+  );
+  // box and tail are ONE outline (drawn round the origin), so no border runs between them; the tail stands out at least TAIL_MIN
+  const q = 30, X = w / 2 - 3.5, Y = h / 2 - 3.5, R = 32, sx = Math.sign(dx) || 1, sy = Math.sign(dy) || 1;
+  const c = side ? Math.max(-X + R + q, Math.min(X - R - q, bx - x)) : Math.max(-Y + R + q, Math.min(Y - R - q, by - y));
+  const tx = side ? ex - x : sx * Math.max(X + TAIL_MIN, sx * (ex - x)), ty = side ? sy * Math.max(Y + TAIL_MIN, sy * (ey - y)) : ey - y;
+  const on = (d: "t" | "r" | "b" | "l") => (side ? d === (sy > 0 ? "b" : "t") : d === (sx > 0 ? "r" : "l"));
+  const arc = (px: number, py: number) => `A ${R} ${R} 0 0 1 ${px} ${py}`, tip = `L ${tx} ${ty}`;
+  const d = [
+    `M ${-X + R} ${-Y}`, on("t") ? `L ${c - q} ${-Y} ${tip} L ${c + q} ${-Y}` : "", `L ${X - R} ${-Y}`, arc(X, -Y + R),
+    on("r") ? `L ${X} ${c - q} ${tip} L ${X} ${c + q}` : "", `L ${X} ${Y - R}`, arc(X - R, Y),
+    on("b") ? `L ${c + q} ${Y} ${tip} L ${c - q} ${Y}` : "", `L ${-X + R} ${Y}`, arc(-X, Y - R),
+    on("l") ? `L ${-X} ${c + q} ${tip} L ${-X} ${c - q}` : "", `L ${-X} ${-Y + R}`, arc(-X + R, -Y), "Z",
+  ].join(" ");
   return (
     <>
       <Svg o={o}>
-        {think ? [0.2, 0.5, 0.78].map((u, i) => <circle key={u} cx={bx + (ex - bx) * u} cy={by + (ey - by) * u} r={(25 - i * 7) * k} fill={bg} stroke={INK} strokeWidth={6} />) : <polygon points={tail} fill={bg} stroke={INK} strokeWidth={7} strokeLinejoin="round" opacity={k > 0.5 ? 1 : 0} />}
+        <g transform={`translate(${x} ${y}) scale(${s})`} stroke={INK} strokeWidth={7} strokeLinejoin="round"><path d={d} fill={INK} transform="translate(7 8)" /><path d={d} fill={bg} /></g>
       </Svg>
-      <Put x={x} y={y} o={o} s={s} r={0} style={{ width: w, height: h, background: bg, border: `7px solid ${INK}`, borderRadius: think ? h / 2 : 34, boxShadow: `7px 8px 0 ${INK}`, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "6px 20px", ...body(size, fg), lineHeight: 1.16 }}><div>{children}</div></Put>
-      {think ? null : <Svg o={k > 0.5 ? o : 0}><polygon points={side ? `${bx - q + 5},${by - 6 * Math.sign(dy)} ${bx + q - 5},${by - 6 * Math.sign(dy)} ${bx + (ex - bx) * 0.25},${by + (ey - by) * 0.25}` : `${bx - 6 * Math.sign(dx)},${by - q + 5} ${bx - 6 * Math.sign(dx)},${by + q - 5} ${bx + (ex - bx) * 0.25},${by + (ey - by) * 0.25}`} fill={bg} /></Svg>}
+      <Put x={x} y={y} o={o} s={s} r={0} style={inner}><div>{children}</div></Put>
     </>
   );
 };

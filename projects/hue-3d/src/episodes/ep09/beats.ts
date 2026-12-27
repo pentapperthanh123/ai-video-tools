@@ -1,41 +1,66 @@
 // Tự sinh từ episodes/ep09/vo.json bằng episodes/ep09/tools/build_vo.py. Không sửa tay.
 /** Giây tính từ đầu thân tập, khớp đúng tiếng được đọc (episodes/ep09/beats.map.json). */
 export const BEATS = {
-  c1_1601: 0.263, // Số 1601
-  c1_khong: 1.496, // Gạch bỏ 1601
-  c1_sach: 6.162, // Cuốn sách cổ
-  c1_nua: 7.519, // Sớm hơn gần nửa thế kỷ
-  c2_ochau: 10.298, // Tựa sách Ô CHÂU CẬN LỤC
-  c2_tacgia: 11.411, // Tác giả Dương Văn An
-  c2_1555: 12.955, // Soạn năm 1555
-  c2_chua: 18.925, // Nguyễn Hoàng chưa vào
-  c2_1558: 21.512, // Mốc 1558
-  c3_1601: 25.164, // 1601 CÓ GÌ?
-  c3_dunglai: 27.237, // DỰNG LẠI
-  c3_hakhe: 28.648, // Ghim đồi Hà Khê
-  c3_balao: 31.212, // Bà lão hiện ra
-  c3_aodo: 31.794, // Áo đỏ, quần lục
-  c3_chanchua: 33.919, // Lời báo: chân chúa tới lập chùa
-  c3_thienmu: 37.95, // THIÊN MỤ
-  c3_nghia: 39.233, // = bà mụ nhà trời
-  c4_1862: 43.53, // Mốc 1862
-  c4_con: 45.107, // Mong có con nối dõi
-  c4_thien: 45.966, // Chữ THIÊN
-  c4_doi: 47.448, // Đổi chữ
-  c4_linhmu: 48.315, // LINH MỤ
-  c4_linhthieng: 49.321, // = bà mụ linh thiêng
-  c4_1869: 50.36, // Kiêng 7 năm: 1862–1869
-  c4_dunglai: 56.817, // Tên cũ dùng lại
-  c5_quen: 59.637, // Quen miệng cả hai
-  c5_tm: 62.427, // THIÊN MỤ
-  c5_lm: 63.035, // LINH MỤ
-  c5_dung: 64.118, // ĐỀU ĐÚNG
+  c1_bay: 0.264, // Bảy năm
+  c1_ten: 0.851, // Tên THIÊN MỤ
+  c1_khong: 1.398, // Gạch tên
+  c1_vua: 3.139, // Ông vua
+  c1_con: 3.68, // Mong có con
+  c2_1862: 5.586, // Mốc 1862
+  c2_vua: 6.273, // Vua Tự Đức
+  c2_tuoi: 6.929, // Ngoài ba mươi
+  c2_con: 8.171, // Chưa có con nối dõi
+  c2_thien: 9.025, // Chữ THIÊN
+  c2_so: 9.869, // Sợ phạm tới Trời
+  c2_doi: 11.464, // Đổi chữ
+  c2_linhmu: 12.096, // LINH MỤ
+  c2_linhthieng: 12.778, // = bà mụ linh thiêng
+  c2_1869: 13.843, // Bảy năm trôi qua
+  c2_moc69: 14.824, // Mốc 1869
+  c2_lai: 16.131, // Tên cũ dùng lại
+  c2_hoi: 17.824, // Còn chuyện con cái
+  c2_khong: 19.101, // Không có con ruột
+  c2_ba: 20.464, // Ba người cháu
+  c2_nuoi: 21.278, // Con nuôi
+  c2_vuahet: 23.458, // Cả ba đều làm vua
+  c2_bangay: 25.158, // Ở ngôi ba ngày
+  c3_ai: 26.863, // Bà mụ ấy là ai
+  c3_hakhe: 28.403, // Đồi Hà Khê
+  c3_balao: 29.262, // Bà lão hiện ra
+  c3_aodo: 29.841, // Áo đỏ
+  c3_quanluc: 30.335, // Quần lục
+  c3_chanchua: 32.087, // Lời báo
+  c3_1601: 34.732, // Mốc 1601
+  c3_dung: 36.057, // Dựng chùa
+  c3_thienmu: 36.585, // THIÊN MỤ
+  c3_nghia: 37.908, // = bà mụ nhà trời
+  c4_khong: 39.839, // KHÔNG KHỚP
+  c4_sach: 40.625, // Tựa sách
+  c4_1555: 43.074, // 1555
+  c4_muc: 44.253, // Mục Thiên Mụ tự
+  c4_tuc: 44.955, // = chùa Thiên Mụ
+  c4_nui: 47.299, // Trên đỉnh núi
+  c4_song: 48.474, // Dưới là dòng sông
+  c4_chua: 50.593, // Chúa chưa vào
+  c4_thuanhoa: 50.988, // Thuận Hóa
+  c4_1558: 51.735, // Mốc 1558
+  c4_thuyen: 52.912, // Đường biển
+  c4_thanh: 53.512, // Thanh Hóa
+  c4_46: 56.254, // 46 năm
+  c4_roi: 57.472, // Đã có chùa
+  c5_ai: 58.794, // Ai dựng
+  c5_khong: 60.503, // Sách không nói
+  c5_cham: 63.182, // Chùa của người Chăm
+  c5_haiten: 65.54, // Hai tên
+  c5_ban: 66.52, // Hỏi bạn
+  c5_tm: 67.742, // THIÊN MỤ
+  c5_lm: 68.313, // LINH MỤ
 } as const;
 
 export const CHAPTERS = [
-  { id: "c1", title: "Có trước năm 1601", start: 0.0, end: 9.225 },
-  { id: "c2", title: "Sách năm 1555", start: 9.225, end: 23.52 },
-  { id: "c3", title: "Bà lão áo đỏ", start: 23.52, end: 40.2 },
-  { id: "c4", title: "1862: Linh Mụ", start: 40.2, end: 57.76 },
-  { id: "c5", title: "Hai tên, một chùa", start: 57.76, end: 65.235 },
+  { id: "c1", title: "Bảy năm kiêng tên", start: 0.0, end: 4.465 },
+  { id: "c2", title: "Vua mong có con", start: 4.465, end: 25.905 },
+  { id: "c3", title: "Bà lão áo đỏ", start: 25.905, end: 38.87 },
+  { id: "c4", title: "Cuốn sách năm 1555", start: 38.87, end: 58.4 },
+  { id: "c5", title: "Hai tên, một chùa", start: 58.4, end: 69.44 },
 ] as const;

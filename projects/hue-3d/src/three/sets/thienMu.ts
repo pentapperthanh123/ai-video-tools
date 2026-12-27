@@ -11,6 +11,7 @@ import { grassHD, stoneHD } from "../engine/paint";
 import { NOINK } from "../engine/ink";
 import { twoTone } from "../engine/shade";
 import { Batch, at, beam, box, boxC, flat, glow, lam, quadUp, rng, rod } from "../kit";
+import { IncenseSmoke, jossSticks } from "../costume3d";
 import { lanternString, sampan, tree, type TreeKind } from "../props";
 import { clamp01, lerp, smoother, type SetParams, type V3 } from "../spec";
 import type { SetCtx, SetDef, SetInstance } from "./types";
@@ -81,6 +82,8 @@ export type ThienMuParams = {
   readonly fleet?: ReadonlyArray<{ readonly x: number; readonly z: number; readonly yaw: number }>;
   /** pennants of a lord's party on the fleet */
   readonly pennants?: boolean;
+  /** the small temple from before 1601 (eras hill, old): place and scale, or false to leave it out; default: at the side */
+  readonly shrine?: false | { readonly x: number; readonly z: number; readonly s: number };
   /** a small altar with incense before the main hall (1862) */
   readonly altar?: boolean;
 };
@@ -401,27 +404,20 @@ export const THIEN_MU: SetDef = {
       pb.add(rod([0, 0.4, -4.3], [0, 4.6, -4.3], 0.06, 7), flat("#6b4630")).add(new THREE.ConeGeometry(0.75, 2.1, 3).rotateZ(Math.PI / 2).scale(1, 1, 0.06).rotateY(Math.PI / 2).translate(0, 3.9, -5.35), flat(i % 2 ? "#d9a441" : "#c0353a")); pb.build(pg); s.add(pg); return { s, pg }; });
     const altarZ = TM.HALL[2] + 16;
     const altarG = mk((b) => {
-      b.add(boxC(0, Y + 0.62, altarZ, 2.6, 0.12, 1.0), lacquer()).add(boxC(0, Y + 0.34, altarZ, 2.2, 0.5, 0.8), flat("#7f2a24")).add(new THREE.CylinderGeometry(0.26, 0.19, 0.3, 16).translate(0, Y + 0.84, altarZ), gold());
-      for (const s of [-1, 0, 1]) {
-        b.add(rod([s * 0.055, Y + 0.95, altarZ], [s * 0.068, Y + 1.12, altarZ], 0.011, 6), flat("#b82e24"))
-          .add(rod([s * 0.068, Y + 1.12, altarZ], [s * 0.095, Y + 1.46, altarZ], 0.013, 6), flat("#cfa864"));
-      }
+      b.add(boxC(0, Y + 0.62, altarZ, 2.6, 0.12, 1.0), lacquer()).add(boxC(0, Y + 0.34, altarZ, 2.2, 0.5, 0.8), flat("#7f2a24"));
+      // bronze censer: belly, neck, lip, two ears, three feet, ash inside
+      b.add(new THREE.LatheGeometry([[0.001, 0.07], [0.13, 0.075], [0.215, 0.14], [0.225, 0.21], [0.17, 0.27], [0.165, 0.3], [0.215, 0.325], [0.215, 0.35], [0.17, 0.35]].map(([r0, y]) => new THREE.Vector2(r0, y)), 28, Math.PI).translate(0, Y + 0.68, altarZ), gold())
+        .add(new THREE.CylinderGeometry(0.172, 0.172, 0.02, 24).translate(0, Y + 1.01, altarZ), flat("#cdc4b4"));
+      for (const s of [-1, 1]) b.add(new THREE.TorusGeometry(0.06, 0.018, 8, 18).translate(s * 0.235, Y + 1.03, altarZ), gold());
+      for (const a of [0.5, 2.6, 4.7]) b.add(rod([0.14 * Math.sin(a), Y + 0.68, altarZ + 0.14 * Math.cos(a)], [0.13 * Math.sin(a), Y + 0.8, altarZ + 0.13 * Math.cos(a)], 0.03, 8), gold());
       for (const s of [-1, 1]) b.add(rod([s * 0.95, Y + 0.68, altarZ], [s * 0.95, Y + 1.12, altarZ], 0.06, 8), flat("#d8453a"));
     });
-    // candle flames, glowing incense embers & curling smoke wisps strictly on NOINK layer (zero black outline rings!)
-    const altarEmberM = glow("#ff5a1f", 2.8);
-    for (const s of [-1, 0, 1]) {
-      const tip = new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 6), altarEmberM);
-      tip.position.set(s * 0.095, Y + 1.468, altarZ); tip.layers.set(NOINK); altarG.add(tip);
-    }
-    for (const s of [-1, 1]) {
-      const fl = new THREE.Mesh(new THREE.SphereGeometry(0.072, 10, 8).scale(1, 1.7, 1), glow("#ffd27a", 2.6));
-      fl.position.set(s * 0.95, Y + 1.24, altarZ); fl.layers.set(NOINK); altarG.add(fl);
-    }
-    const altarSmokeMat = new THREE.MeshBasicMaterial({ color: "#f7f3ea", transparent: true, opacity: 0.19, depthWrite: false });
-    const altarSmoke = Array.from({ length: 8 }, () => {
-      const m = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), altarSmokeMat);
-      m.layers.set(NOINK); altarG.add(m); return m;
+    // joss sticks, flames and smoke on the NOINK layer: at this size an ink line would turn them into black needles
+    const altarJoss = jossSticks(0.46, 0.012); altarJoss.position.set(0, Y + 1.03, altarZ); altarG.add(altarJoss);
+    const altarSmoke = new IncenseSmoke(0.95, 18, 0.11); altarSmoke.group.position.set(0, Y + 1.5, altarZ); altarG.add(altarSmoke.group);
+    const flames = [-1, 1].map((s) => {
+      const fl = new THREE.Mesh(new THREE.LatheGeometry([[0.001, 0], [0.034, 0.03], [0.046, 0.07], [0.036, 0.12], [0.016, 0.175], [0.001, 0.22]].map(([r0, y]) => new THREE.Vector2(r0, y)), 14), glow("#ffc45a", 1.9));
+      fl.position.set(s * 0.95, Y + 1.13, altarZ); fl.layers.set(NOINK); altarG.add(fl); return fl;
     });
     const trucG = grp(), culms = [0, 1, 2].map((g) => mk((b) => { // three groups of culms, swayed one after the other
       for (let i = g; i < 9; i += 3) {
@@ -441,7 +437,7 @@ export const THIEN_MU: SetDef = {
       fogScale: 3.2,
       update: (t: number, p: SetParams, cam, light) => {
         const q = p as ThienMuParams, era = q.era ?? "now", built = era === "1844" || era === "now";
-        wildG.visible = !built; shrineG.visible = era === "hill" || (era === "old" && (q.temple ?? 1) < 0.02); oldG.visible = era === "old"; if (oldG.visible) { const k = smoother(clamp01(q.temple ?? 1)); oldG.scale.set(1, Math.max(0.02, k), 1); oldG.position.y = Y * (1 - Math.max(0.02, k)); oldG.visible = k > 0.01; }
+        wildG.visible = !built; shrineG.visible = era === "hill" || (era === "old" && (q.temple ?? 1) < 0.02); if (q.shrine === false) shrineG.visible = false; else { const k = q.shrine ?? { x: -9.5, z: -13, s: 1 }; shrineG.scale.setScalar(k.s); shrineG.position.set(k.x + 9.5 * k.s, (Y - 0.05) * (1 - k.s), k.z + 13 * k.s); } oldG.visible = era === "old"; if (oldG.visible) { const k = smoother(clamp01(q.temple ?? 1)); oldG.scale.set(1, Math.max(0.02, k), 1); oldG.position.y = Y * (1 - Math.max(0.02, k)); oldG.visible = k > 0.01; }
         baseG.visible = xixG.visible = built; relicG.visible = built; b15.visible = built; steles46.visible = era === "now";
         // tower
         const tk = q.tower ?? 1; tw.group.visible = built && !q.cut; cut.visible = built && !!q.cut; if (tw.group.visible) tw.pose(tk, q.towerLit ?? 0); siteG.visible = built && tk < 0.999;
@@ -468,11 +464,7 @@ export const THIEN_MU: SetDef = {
         boatsG.visible = q.boats ?? built; if (boatsG.visible) boats.forEach((s, i) => { s.position.y = 0.09 * Math.sin(1.5 * t + i * 2); s.rotation.z = 0.025 * Math.sin(1.1 * t + i); });
         fleet.forEach(({ s, pg }, i) => { const a = q.fleet?.[i]; s.visible = !!a; if (a) { s.position.set(a.x, 0.05 * Math.sin(1.3 * t + i * 1.7), a.z); s.rotation.y = a.yaw; pg.visible = !!q.pennants; } });
         altarG.visible = !!q.altar;
-        if (altarG.visible) altarSmoke.forEach((m, i) => {
-          const u = (t * 0.44 + i / altarSmoke.length) % 1;
-          m.position.set(Math.sin(t * 1.9 + i * 1.2) * 0.065 * u, Y + 1.50 + u * 0.85, altarZ + Math.cos(t * 1.4 + i) * 0.035 * u);
-          m.scale.setScalar(0.55 + u * 1.25);
-        });
+        if (altarG.visible) { altarSmoke.pose(t); flames.forEach((m, i) => m.scale.set(1, 1 + 0.07 * Math.sin(5.1 * t + i * 2) + 0.04 * Math.sin(8.3 * t + i), 1)); }
         trucG.visible = !!q.bamboo; if (trucG.visible) culms.forEach((c, i) => { c.rotation.z = -0.035 - 0.035 * Math.sin(1.25 * t + i * 0.8); c.rotation.x = 0.014 * Math.sin(0.9 * t + i); });
         // rain in a box that travels with the lens
         const rn = clamp01(q.rain ?? 0); rainM.visible = rn > 0.02;

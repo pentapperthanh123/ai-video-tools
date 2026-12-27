@@ -1,31 +1,326 @@
 [
-  {"key": "c1_1601", "scene": "ep09-c1-hook", "at": "một nghìn sáu trăm linh một", "what": "Số 1601"},
-  {"key": "c1_khong", "scene": "ep09-c1-hook", "at": "không phải", "what": "Gạch bỏ 1601"},
-  {"key": "c1_sach", "scene": "ep09-c1-hook", "at": "một cuốn sách", "what": "Cuốn sách cổ"},
-  {"key": "c1_nua", "scene": "ep09-c1-hook", "at": "nửa thế kỷ", "what": "Sớm hơn gần nửa thế kỷ"},
-  {"key": "c2_ochau", "scene": "ep09-c2-sach", "at": "ô châu cận lục", "what": "Tựa sách Ô CHÂU CẬN LỤC"},
-  {"key": "c2_tacgia", "scene": "ep09-c2-sach", "at": "dương văn an", "what": "Tác giả Dương Văn An"},
-  {"key": "c2_1555", "scene": "ep09-c2-sach", "at": "năm mươi lăm", "what": "Soạn năm 1555"},
-  {"key": "c2_chua", "scene": "ep09-c2-sach", "at": "chưa vào đây", "what": "Nguyễn Hoàng chưa vào"},
-  {"key": "c2_1558", "scene": "ep09-c2-sach", "at": "năm mươi tám", "what": "Mốc 1558"},
-  {"key": "c3_1601", "scene": "ep09-c3-m1601", "at": "có gì", "what": "1601 CÓ GÌ?"},
-  {"key": "c3_dunglai", "scene": "ep09-c3-m1601", "at": "dựng lại", "what": "DỰNG LẠI"},
-  {"key": "c3_hakhe", "scene": "ep09-c3-m1601", "at": "đồi hà khê", "what": "Ghim đồi Hà Khê"},
-  {"key": "c3_balao", "scene": "ep09-c3-balao", "at": "bà lão", "what": "Bà lão hiện ra"},
-  {"key": "c3_aodo", "scene": "ep09-c3-balao", "at": "áo đỏ", "what": "Áo đỏ, quần lục"},
-  {"key": "c3_chanchua", "scene": "ep09-c3-balao", "at": "vị chân chúa", "what": "Lời báo: chân chúa tới lập chùa"},
-  {"key": "c3_thienmu", "scene": "ep09-c3-balao", "at": "đặt tên thiên mụ", "what": "THIÊN MỤ"},
-  {"key": "c3_nghia", "scene": "ep09-c3-balao", "at": "bà mụ nhà trời", "what": "= bà mụ nhà trời"},
-  {"key": "c4_1862", "scene": "ep09-c4-doi", "at": "sáu mươi hai", "what": "Mốc 1862"},
-  {"key": "c4_con", "scene": "ep09-c4-doi", "at": "con nối dõi", "what": "Mong có con nối dõi"},
-  {"key": "c4_thien", "scene": "ep09-c4-doi", "at": "chữ thiên", "what": "Chữ THIÊN"},
-  {"key": "c4_doi", "scene": "ep09-c4-doi", "at": "hạ lệnh đổi", "what": "Đổi chữ"},
-  {"key": "c4_linhmu", "scene": "ep09-c4-doi", "at": "thành linh mụ", "what": "LINH MỤ"},
-  {"key": "c4_linhthieng", "scene": "ep09-c4-doi", "at": "bà mụ linh thiêng", "what": "= bà mụ linh thiêng"},
-  {"key": "c4_1869", "scene": "ep09-c4-doi", "at": "suốt bảy năm", "what": "Kiêng 7 năm: 1862–1869"},
-  {"key": "c4_dunglai", "scene": "ep09-c4-doi", "at": "dùng lại", "what": "Tên cũ dùng lại"},
-  {"key": "c5_quen", "scene": "ep09-c5-chot", "at": "quen miệng", "what": "Quen miệng cả hai"},
-  {"key": "c5_tm", "scene": "ep09-c5-chot", "at": "gọi thiên mụ", "what": "THIÊN MỤ"},
-  {"key": "c5_lm", "scene": "ep09-c5-chot", "at": "hay linh mụ", "what": "LINH MỤ"},
-  {"key": "c5_dung", "scene": "ep09-c5-chot", "at": "đều đúng", "what": "ĐỀU ĐÚNG"}
+ {
+  "key": "c1_bay",
+  "scene": "ep09-c1-hook",
+  "at": "bảy năm",
+  "what": "Bảy năm"
+ },
+ {
+  "key": "c1_ten",
+  "scene": "ep09-c1-hook",
+  "at": "chùa thiên mụ",
+  "what": "Tên THIÊN MỤ"
+ },
+ {
+  "key": "c1_khong",
+  "scene": "ep09-c1-hook",
+  "at": "không được gọi",
+  "what": "Gạch tên"
+ },
+ {
+  "key": "c1_vua",
+  "scene": "ep09-c1-hook",
+  "at": "một ông vua",
+  "what": "Ông vua"
+ },
+ {
+  "key": "c1_con",
+  "scene": "ep09-c1-hook",
+  "at": "mong có con",
+  "what": "Mong có con"
+ },
+ {
+  "key": "c2_1862",
+  "scene": "ep09-c2-vua",
+  "at": "sáu mươi hai",
+  "what": "Mốc 1862"
+ },
+ {
+  "key": "c2_vua",
+  "scene": "ep09-c2-vua",
+  "at": "vua tự đức",
+  "what": "Vua Tự Đức"
+ },
+ {
+  "key": "c2_tuoi",
+  "scene": "ep09-c2-vua",
+  "at": "ngoài ba mươi",
+  "what": "Ngoài ba mươi"
+ },
+ {
+  "key": "c2_con",
+  "scene": "ep09-c2-vua",
+  "at": "con nối dõi",
+  "what": "Chưa có con nối dõi"
+ },
+ {
+  "key": "c2_thien",
+  "scene": "ep09-c2-vua",
+  "at": "thiên nghĩa là",
+  "what": "Chữ THIÊN"
+ },
+ {
+  "key": "c2_so",
+  "scene": "ep09-c2-vua",
+  "at": "vua sợ",
+  "what": "Sợ phạm tới Trời"
+ },
+ {
+  "key": "c2_doi",
+  "scene": "ep09-c2-vua",
+  "at": "nên đổi",
+  "what": "Đổi chữ"
+ },
+ {
+  "key": "c2_linhmu",
+  "scene": "ep09-c2-vua",
+  "at": "thành linh mụ",
+  "what": "LINH MỤ"
+ },
+ {
+  "key": "c2_linhthieng",
+  "scene": "ep09-c2-vua",
+  "at": "bà mụ linh thiêng",
+  "what": "= bà mụ linh thiêng"
+ },
+ {
+  "key": "c2_1869",
+  "scene": "ep09-c2-vua",
+  "at": "đến năm",
+  "what": "Bảy năm trôi qua"
+ },
+ {
+  "key": "c2_moc69",
+  "scene": "ep09-c2-vua",
+  "at": "sáu mươi chín",
+  "what": "Mốc 1869"
+ },
+ {
+  "key": "c2_lai",
+  "scene": "ep09-c2-vua",
+  "at": "dùng lại",
+  "what": "Tên cũ dùng lại"
+ },
+ {
+  "key": "c2_hoi",
+  "scene": "ep09-c2-con",
+  "at": "con cái",
+  "what": "Còn chuyện con cái"
+ },
+ {
+  "key": "c2_khong",
+  "scene": "ep09-c2-con",
+  "at": "không có con ruột",
+  "what": "Không có con ruột"
+ },
+ {
+  "key": "c2_ba",
+  "scene": "ep09-c2-con",
+  "at": "ba người cháu",
+  "what": "Ba người cháu"
+ },
+ {
+  "key": "c2_nuoi",
+  "scene": "ep09-c2-con",
+  "at": "con nuôi",
+  "what": "Con nuôi"
+ },
+ {
+  "key": "c2_vuahet",
+  "scene": "ep09-c2-con",
+  "at": "lên ngôi vua",
+  "what": "Cả ba đều làm vua"
+ },
+ {
+  "key": "c2_bangay",
+  "scene": "ep09-c2-con",
+  "at": "được ba ngày",
+  "what": "Ở ngôi ba ngày"
+ },
+ {
+  "key": "c3_ai",
+  "scene": "ep09-c3-balao",
+  "at": "là ai",
+  "what": "Bà mụ ấy là ai"
+ },
+ {
+  "key": "c3_hakhe",
+  "scene": "ep09-c3-balao",
+  "at": "đồi hà khê",
+  "what": "Đồi Hà Khê"
+ },
+ {
+  "key": "c3_balao",
+  "scene": "ep09-c3-balao",
+  "at": "bà lão",
+  "what": "Bà lão hiện ra"
+ },
+ {
+  "key": "c3_aodo",
+  "scene": "ep09-c3-balao",
+  "at": "áo đỏ",
+  "what": "Áo đỏ"
+ },
+ {
+  "key": "c3_quanluc",
+  "scene": "ep09-c3-balao",
+  "at": "quần lục",
+  "what": "Quần lục"
+ },
+ {
+  "key": "c3_chanchua",
+  "scene": "ep09-c3-balao",
+  "at": "vị chân chúa",
+  "what": "Lời báo"
+ },
+ {
+  "key": "c3_1601",
+  "scene": "ep09-c3-m1601",
+  "at": "linh một",
+  "what": "Mốc 1601"
+ },
+ {
+  "key": "c3_dung",
+  "scene": "ep09-c3-m1601",
+  "at": "dựng chùa",
+  "what": "Dựng chùa"
+ },
+ {
+  "key": "c3_thienmu",
+  "scene": "ep09-c3-m1601",
+  "at": "đặt tên thiên mụ",
+  "what": "THIÊN MỤ"
+ },
+ {
+  "key": "c3_nghia",
+  "scene": "ep09-c3-m1601",
+  "at": "bà mụ nhà trời",
+  "what": "= bà mụ nhà trời"
+ },
+ {
+  "key": "c4_khong",
+  "scene": "ep09-c4-sach",
+  "at": "không khớp",
+  "what": "KHÔNG KHỚP"
+ },
+ {
+  "key": "c4_sach",
+  "scene": "ep09-c4-sach",
+  "at": "ô châu cận lục",
+  "what": "Tựa sách"
+ },
+ {
+  "key": "c4_1555",
+  "scene": "ep09-c4-sach",
+  "at": "năm mươi lăm",
+  "what": "1555"
+ },
+ {
+  "key": "c4_muc",
+  "scene": "ep09-c4-sach",
+  "at": "thiên mụ tự",
+  "what": "Mục Thiên Mụ tự"
+ },
+ {
+  "key": "c4_tuc",
+  "scene": "ep09-c4-sach",
+  "at": "tức là",
+  "what": "= chùa Thiên Mụ"
+ },
+ {
+  "key": "c4_nui",
+  "scene": "ep09-c4-sach",
+  "at": "đỉnh núi",
+  "what": "Trên đỉnh núi"
+ },
+ {
+  "key": "c4_song",
+  "scene": "ep09-c4-sach",
+  "at": "dòng sông",
+  "what": "Dưới là dòng sông"
+ },
+ {
+  "key": "c4_chua",
+  "scene": "ep09-c4-truoc",
+  "at": "chưa vào",
+  "what": "Chúa chưa vào"
+ },
+ {
+  "key": "c4_thuanhoa",
+  "scene": "ep09-c4-truoc",
+  "at": "thuận hóa",
+  "what": "Thuận Hóa"
+ },
+ {
+  "key": "c4_1558",
+  "scene": "ep09-c4-truoc",
+  "at": "ba năm sau",
+  "what": "Mốc 1558"
+ },
+ {
+  "key": "c4_thuyen",
+  "scene": "ep09-c4-truoc",
+  "at": "đi thuyền",
+  "what": "Đường biển"
+ },
+ {
+  "key": "c4_thanh",
+  "scene": "ep09-c4-truoc",
+  "at": "thanh hóa",
+  "what": "Thanh Hóa"
+ },
+ {
+  "key": "c4_46",
+  "scene": "ep09-c4-truoc",
+  "at": "bốn mươi sáu",
+  "what": "46 năm"
+ },
+ {
+  "key": "c4_roi",
+  "scene": "ep09-c4-truoc",
+  "at": "đã có chùa",
+  "what": "Đã có chùa"
+ },
+ {
+  "key": "c5_ai",
+  "scene": "ep09-c5-ai",
+  "at": "ai dựng",
+  "what": "Ai dựng"
+ },
+ {
+  "key": "c5_khong",
+  "scene": "ep09-c5-ai",
+  "at": "không nói",
+  "what": "Sách không nói"
+ },
+ {
+  "key": "c5_cham",
+  "scene": "ep09-c5-ai",
+  "at": "người chăm",
+  "what": "Chùa của người Chăm"
+ },
+ {
+  "key": "c5_haiten",
+  "scene": "ep09-c5-chot",
+  "at": "cả hai",
+  "what": "Hai tên"
+ },
+ {
+  "key": "c5_ban",
+  "scene": "ep09-c5-chot",
+  "at": "còn bạn",
+  "what": "Hỏi bạn"
+ },
+ {
+  "key": "c5_tm",
+  "scene": "ep09-c5-chot",
+  "at": "thiên mụ",
+  "what": "THIÊN MỤ"
+ },
+ {
+  "key": "c5_lm",
+  "scene": "ep09-c5-chot",
+  "at": "linh mụ",
+  "what": "LINH MỤ"
+ }
 ]

@@ -67,9 +67,9 @@ export const Chapter2: React.FC = () => {
       <Big at={14.99} until={b.b} y={330} size={108} r={-2}>15 KHOANG CỐNG</Big>
       <BayNumbers />
       <Big at={15.95} until={b2.b} y={330} size={96} r={-2}>1 KHOANG = 1 CỬA</Big>
-      <Pill x={W / 2} y={300} at={17.47} until={f.b} size={46} bg={GOLD} fg={INK}>Đề xuất xây đập sau</Pill>
-      <Big at={B.c2_1999} until={f.b} y={428} size={110} r={-2}>LŨ LỊCH SỬ</Big>
-      <Stamp x={W / 2} y={594} at={19.41} until={f.b} size={124} color={RED} r={-4}>1999</Stamp>
+      <Pill x={W / 2} y={292} at={17.47} until={f.b} size={46} bg={GOLD} fg={INK}>Đề xuất xây đập sau</Pill>
+      <Big at={B.c2_1999} until={f.b} y={438} size={110} r={-2}>LŨ LỊCH SỬ</Big>
+      <Stamp x={W / 2} y={604} at={19.41} until={f.b} size={112} color={RED} r={-4}>1999</Stamp>
       <Pill x={W / 2} y={310} at={B.c2_2008} until={g.b} size={52} bg={INK} fg={PAPER}>Vận hành từ</Pill>
       <Big at={21.21} until={g.b} y={448} size={180} color={GOLD} r={-2}>2008</Big>
       <Pill x={W / 2} y={310} at={23.32} until={end} size={48} bg={GOLD} fg={INK}>Lối đi riêng cho tàu thuyền</Pill>
@@ -86,12 +86,12 @@ export const Chapter3: React.FC = () => {
   return (
     <>
       <Pill x={W / 2} y={300} at={25.46} until={a.b} size={50} bg={GOLD} fg={INK}>Mùa khô</Pill>
-      <Tag shot={a} at={B.c3_man} until={a.b} world={(q) => [40, 0, 96 - (130 * (Math.min(q, 27.9) - 25.4)) / 2.7]} size={66} bg={SALT} fg={PAPER} dir="down" far={120} dx={-120}>NƯỚC MẶN</Tag>
+      <Tag shot={a} at={B.c3_man} until={a.b} world={(q) => [40, 0, 96 - (130 * (Math.min(q, 27.9) - 25.4)) / 2.7]} size={66} bg={SALT} fg={PAPER} dir="down" far={120} dx={60}>NƯỚC MẶN</Tag>
       <Tag shot={a} at={26.36} until={a.b} world={[60, 0, 200]} size={46} bg={PAPER} dir="up" far={90} dx={-40}>PHÁ TAM GIANG</Tag>
       <Tag shot={b} at={B.c3_xilanh} until={b.b} world={cutAt(6, -1.5, 11.2)} size={56} bg={RED} fg={PAPER} dir="up" far={430} dx={-150}>XI LANH THỦY LỰC</Tag>
       <Big at={B.c3_dung} until={b.b} y={330} size={122} r={-2}>DỰNG LÊN!</Big>
       <Tag shot={c} at={30.13} until={30.98} world={[-183, 0, 13]} size={52} bg={SALT} fg={PAPER} dir="down" far={250} dx={10}>NƯỚC MẶN</Tag>
-      <Tag shot={c} at={31.2} until={c.b} world={[-258, 0, -72]} size={60} bg={FRESH} fg={PAPER} dir="up" far={90} dx={0}>NƯỚC NGỌT</Tag>
+      <Tag shot={c} at={31.2} until={c.b} world={[-258, 0, -72]} size={60} bg={FRESH} fg={PAPER} dir="down" far={90} dx={0}>NƯỚC NGỌT</Tag>
       <Tag shot={c} at={31.79} until={c.b} world={[-372, 3.4, -110]} size={48} bg={GOLD} dir="up" far={180} dx={40}>RUỘNG ĐỒNG</Tag>
       <Pill x={W / 2} y={300} at={B.c3_lu} until={d.b} size={50} bg={MUD} fg={PAPER}>Mùa lũ</Pill>
       <Big at={B.c3_nam} until={d.b} y={426} size={120} r={-2}>CỬA NẰM XUỐNG</Big>

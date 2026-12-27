@@ -101,7 +101,7 @@ export const buildDam = () => {
   const lb = new Batch(), lockG = new THREE.Group(), lx = TL.LOCK; G.add(lockG);
   lb.add(box(lx - 7, -4.4, 14, lx - 4, 2.4, 40, 3), conc).add(box(lx - 7, -4.4, -34, lx - 4, 2.4, -7, 3), conc).add(box(lx + 4, -4.4, -34, lx + 7, 2.4, 40, 3), conc);
   for (const x of [lx - 6.8, lx + 6.8]) for (const [z0, z1] of [[-33, -8], [15, 39]] as const) { for (const y of [2.95, 3.4]) lb.add(rod([x, y, z0], [x, y, z1], 0.06, 6), hand); for (let z = z0; z <= z1; z += 2.5) lb.add(boxC(x, 2.9, z, 0.14, 1.0, 0.14), conc); }
-  for (const [x, z] of [[lx - 4.6, -30], [lx + 4.6, -30], [lx - 4.6, 36], [lx + 4.6, 36], [lx - 4.6, 24], [lx + 4.6, 24]] as const) lb.add(new THREE.CylinderGeometry(0.24, 0.3, 0.7, 12).translate(x, 2.75, z), metal("#c8a23a", "tlBollard"));
+  for (const [x, z] of [[lx - 4.6, -30], [lx + 4.6, -30], [lx - 4.6, 36], [lx + 4.6, 36], [lx - 4.6, 24], [lx + 6.1, 24]] as const) lb.add(new THREE.CylinderGeometry(0.24, 0.3, 0.7, 12).translate(x, 2.75, z), metal("#c8a23a", "tlBollard"));
   lb.build(lockG);
   const leaves = [-31, 37].flatMap((z) => [-1, 1].map((s) => { const g = new THREE.Group(), b = new Batch(); b.add(box(0, -3, -0.18, -s * 4.35, 1.9, 0.18), flat(GATE.steel)); for (const y of [-0.2, 0.6, 1.4]) b.add(box(0, y, -0.3, -s * 4.3, y + 0.16, 0.3), flat(GATE.rib)); b.build(g); g.position.set(lx + s * 4, 0, z); lockG.add(g); return { g, s }; }));
   // ends of the road on the banks

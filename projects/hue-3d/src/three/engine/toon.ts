@@ -21,6 +21,8 @@ export type Outfit = {
   build?: Build;
   /** pale see-through figure without ink line (a spirit) */
   ghost?: boolean;
+  /** long robe with jointed arms (costume3d.ts); hem = colour of the band at its foot, sleeve = radius at the wrist */
+  robe?: boolean; hem?: string; sleeve?: number;
 };
 type P2 = [number, number];
 
@@ -84,10 +86,10 @@ const CREW: readonly Outfit[] = [
 
 /** people named by the stories, v = 110 + index (no portraits of real persons: only the dress of their time) */
 const CAST: readonly Outfit[] = [
-  { jacket: "#c8322c", pants: "#3f8a4c", boots: "#5a3b2a", skin: "#ebc49c", hat: "granny", hair: "#eef1f4", dress: "#c8322c" }, // 110 old lady of the legend: red áo, green trousers, white hair, a stick
-  { jacket: "#7a2f3a", pants: "#efe6d2", boots: "#2a2430", skin: "#e0b48a", hat: "khandong", hair: "#241c1a", cap: "#3a2f3f", dress: "#7a2f3a", sash: "#d9a441" }, // 111 lord of the 1600s
-  { jacket: "#e8b23c", pants: "#f4f1ea", boots: "#2a2430", skin: "#ecc9a2", hat: "khandong", hair: "#241c1a", cap: "#f0c04a", dress: "#e8b23c", sash: "#c0353a" }, // 112 king of the 1800s, royal yellow
-  { jacket: "#2f5f9e", pants: "#f4f1ea", boots: "#2a2430", skin: "#d9a878", hat: "khandong", hair: "#241c1a", cap: "#241c2a", dress: "#2f5f9e" }, // 113 mandarin
+  { jacket: "#c8322c", pants: "#3f8a4c", boots: "#5a3b2a", skin: "#ebc49c", hat: "granny", hair: "#eef1f4", dress: "#c8322c", robe: true, sleeve: 0.072 }, // 110 old lady of the legend: red áo, green trousers, white hair, a stick
+  { jacket: "#7a2f3a", pants: "#efe6d2", boots: "#2a2430", skin: "#e0b48a", hat: "khandong", hair: "#241c1a", cap: "#3a2f3f", dress: "#7a2f3a", sash: "#d9a441", robe: true, sleeve: 0.092, hem: "#4e1d28" }, // 111 lord of the 1600s
+  { jacket: "#e8b23c", pants: "#f4f1ea", boots: "#2a2430", skin: "#ecc9a2", hat: "khandong", hair: "#241c1a", cap: "#f0c04a", dress: "#e8b23c", sash: "#c0353a", robe: true, sleeve: 0.108, hem: "#c0353a" }, // 112 king of the 1800s, royal yellow
+  { jacket: "#2f5f9e", pants: "#f4f1ea", boots: "#2a2430", skin: "#d9a878", hat: "khandong", hair: "#241c1a", cap: "#241c2a", dress: "#2f5f9e", robe: true, sleeve: 0.096, hem: "#23467a" }, // 113 mandarin
   { jacket: "#2a5aa8", pants: "#f4f1ea", boots: "#2a2430", skin: "#ecc9a2", hat: "khandong", hair: "#241c1a", cap: "#2a4a86", dress: "#2a5aa8" }, // 114 groom
   { jacket: "#d2332f", pants: "#f4f1ea", boots: "#c0353a", skin: "#f5d3b0", hat: "khanvan", hair: "#241c1a", cap: "#f0b43c", dress: "#d2332f" }, // 115 bride
   { jacket: "#b0713a", pants: "#8a5a32", boots: "#6a4630", skin: "#e0b48a", hat: "bald", dress: "#b0713a", sash: "#d9a441" }, // 116 monk
@@ -99,6 +101,9 @@ const CAST: readonly Outfit[] = [
   { jacket: "#4a3a34", pants: "#2e2b30", boots: "#8a5a3a", skin: "#c99067", hat: "hair", hair: "#1f1816", sash: "#8a8f98" }, // 122 blacksmith of Hiền Lương
   { jacket: "#6a4a36", pants: "#2e2b30", boots: "#8a5a3a", skin: "#c99067", hat: "nonla" }, // 123 ferry rower
   { jacket: "#8a6a44", pants: "#4a3a30", boots: "#7a5a40", skin: "#d9a878", hat: "khandong", hair: "#241c1a", cap: "#5a4632", ghost: true }, // 124 the young man's spirit
+  { jacket: "#2f7f6d", pants: "#f4f1ea", boots: "#2a2430", skin: "#ecc9a2", hat: "khandong", hair: "#241c1a", cap: "#1f4f46", dress: "#2f7f6d", sash: "#d9a441", robe: true, sleeve: 0.092, hem: "#1f5a4d" }, // 125 prince, green
+  { jacket: "#7a5ab0", pants: "#f4f1ea", boots: "#2a2430", skin: "#f0cfa8", hat: "khandong", hair: "#241c1a", cap: "#4a3578", dress: "#7a5ab0", sash: "#d9a441", robe: true, sleeve: 0.092, hem: "#553c86" }, // 126 prince, violet
+  { jacket: "#d9775a", pants: "#f4f1ea", boots: "#2a2430", skin: "#f5d3b0", hat: "khandong", hair: "#241c1a", cap: "#8c3b2a", dress: "#d9775a", sash: "#f0c04a", robe: true, sleeve: 0.092, hem: "#a84f38" }, // 127 prince, coral
 ];
 
 /** Huế townsfolk: áo dài in muted Huế colours over light trousers; every other one wears a nón lá. */

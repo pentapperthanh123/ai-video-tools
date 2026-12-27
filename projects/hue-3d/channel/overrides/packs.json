@@ -1,3 +1,6 @@
 {
-  "packs": []
+  "packs": [
+    "data-charts",
+    "map-story"
+  ]
 }

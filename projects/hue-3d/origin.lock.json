@@ -30,7 +30,7 @@
       "files": {},
       "override": {
         "path": "channel/overrides/packs.json",
-        "sha256": "f510c9b7410904e9cf2c13dfb2e2111458d5873542f0b0f44ab6cd578595c6a5"
+        "sha256": "9939d8e0eb97d4ed3787f1e07e25e3e396a831d59fbd035fc7e8b55887e644b5"
       }
     },
     "voice": {
@@ -93,6 +93,6 @@
     }
   },
   "generated": {
-    "channel/resolved.json": "5195d62a6165b66159ccd3a957eb7f4be16e22cd9e806337e8dc36c6a589489d"
+    "channel/resolved.json": "02ff047c4f0e8a40d2deede988dfbc354bb3ba0456b988b79a723a14532a3be4"
   }
 }

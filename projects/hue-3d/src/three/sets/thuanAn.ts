@@ -107,7 +107,7 @@ export const THUAN_AN: SetDef = {
     const bw = flat("#8a5a38"), basket = flat("#b98d52"), rim = flat("#7a5b3e"), SY = CT.SAND;
     for (const [x, z, yaw, L, c] of [[-335.6, 43.2, 1.05, 7.2, "#2f7fae"], [-336.8, 57.5, 2.5, 6.4, "#c8482f"]] as const) {
       const m = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, SY - 0.1, z).multiply(new THREE.Matrix4().makeRotationZ(0.16));
-      env.add(hull(L, L * 0.27, 1.05, 0.7, 0.5), flat(c), m).add(boxC(0, 0.72, 0, L * 0.2, 0.08, L * 0.72), flat("#d8b27a"), m).add(boxC(0, 0.98, L * 0.16, L * 0.24, 0.1, 0.3), bw, m).add(boxC(0, 0.98, -L * 0.16, L * 0.24, 0.1, 0.3), bw, m);
+      env.add(hull(L, L * 0.27, 1.05, 0.7, 0.5), flat(c), m).add(boxC(0, 0.72, 0, L * 0.19, 0.08, L * 0.52), flat("#d8b27a"), m).add(boxC(0, 0.72, L * 0.31, L * 0.15, 0.08, L * 0.1), flat("#d8b27a"), m).add(boxC(0, 0.72, -L * 0.31, L * 0.15, 0.08, L * 0.1), flat("#d8b27a"), m).add(boxC(0, 0.98, L * 0.16, L * 0.24, 0.1, 0.3), bw, m).add(boxC(0, 0.98, -L * 0.16, L * 0.24, 0.1, 0.3), bw, m);
     }
     for (const [x, z, tilt] of [[-341.4, 50.9, 0.12], [-339.4, 53.4, 0], [-342.6, 37.4, 0.05]] as const) {
       const m = new THREE.Matrix4().makeRotationX(tilt).setPosition(x, SY + 0.78, z);
@@ -196,12 +196,13 @@ export const THUAN_AN: SetDef = {
     const flying = Array.from({ length: 44 }, (_, i) => { const m = new THREE.Mesh(leaf, leafM); V.add(m); return { m, i, to: i % 9 < 5 ? 0 : 1 }; });
 
     // ---------------- boats ----------------
-    const ship = cargoShip(88), ferry = sampan({ L: 11 }); G.add(ship, ferry);
+    const ship = cargoShip(88), ferry = sampan({ L: 11 }), poop = new Batch(); G.add(ship, ferry);
+    poop.add(boxC(0, 0.8, -4.15, 1.0, 0.1, 0.9), flat("#a97548")).build(ferry); // raised board at the stern: the ferryman looks over the mat roof
     // fishing boats; the last three only show from the air, each with the white V of its wake
     const wakeM = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.62, depthWrite: false, side: THREE.DoubleSide });
     const far = [[-120, 62, 0.4, 1.3], [96, -74, -0.7, 1.1], [180, 118, 0.2, 1.6], [-206, -128, 1.2, 0.9], [-152, 62, 0.5, 5], [-86, 78, 2.6, 5.5], [-126, 26, -0.4, 4.5]].map(([x, z, yaw, v], i) => {
       const g = new THREE.Group(), fb = new Batch(); // fishing boats: painted hull, cabin, mast
-      fb.add(hull(11, 3.2, 1.3, 0.7, 0.5), flat(["#2f7fae", "#c8482f", "#3b8f6a", "#2f7fae", "#c8482f", "#2f7fae", "#3b8f6a"][i]), new THREE.Matrix4().makeTranslation(0, -0.5, 0)).add(boxC(0, 0.7, 0, 2.5, 0.12, 8.6), flat("#c99a62"));
+      fb.add(hull(11, 3.2, 1.3, 0.7, 0.5), flat(["#2f7fae", "#c8482f", "#3b8f6a", "#2f7fae", "#c8482f", "#2f7fae", "#3b8f6a"][i]), new THREE.Matrix4().makeTranslation(0, -0.5, 0)).add(boxC(0, 0.7, 0, 2.4, 0.12, 5.8), flat("#c99a62")).add(boxC(0, 0.7, 3.6, 1.7, 0.12, 1.4), flat("#c99a62")).add(boxC(0, 0.7, -3.6, 1.7, 0.12, 1.4), flat("#c99a62"));
       fb.add(box(-0.9, 0.7, -3.4, 0.9, 2.5, -1.2), flat("#f2ead6")).add(box(-1.1, 2.5, -3.7, 1.1, 2.66, -0.9), flat("#c8482f")).add(rod([0, 0.7, 1.4], [0, 4.4, 1.4], 0.07, 6), flat("#7a5b3e"));
       fb.build(g); g.rotation.y = yaw; g.scale.setScalar(i > 3 ? 1.7 : 1); G.add(g);
       if (i > 3) for (const s of [-1, 1]) {

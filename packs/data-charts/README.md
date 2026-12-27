@@ -1,22 +1,17 @@
-# Pack `data-charts` (STUB)
+# Pack `data-charts`
 
-Biểu đồ dữ liệu: cột, đường, số đếm, chạy theo VO.
+Biểu đồ dữ liệu: cột, đường, số đếm, chạy theo VO. Vẽ bằng HTML/SVG, không cần dependency nào thêm.
 
-Trạng thái hiện tại là **stub**: pack mới có hợp đồng (`pack.contract.ts`) và README này, chưa có component chạy được và chưa cài dependency nặng nào. `PackRegistry.require()` sẽ từ chối các pack đang ở trạng thái stub.
-
-| Thành phần dự kiến | Lớp QA | Mô tả |
+| Thành phần | Lớp QA | Mô tả |
 |---|---|---|
-| `BarRace` | `chart` | Cột tăng dần |
-| `LineReveal` | `chart` | Đường vẽ dần |
-| `CounterStat` | `ui_pill` | Số đếm |
+| `BarRace` | `chart` | Thanh ngang cùng một tỉ lệ, tính từ 0. Mỗi thanh dài ra đúng tiếng `row.at`; con số luôn ghi cạnh thanh. |
+| `LineReveal` | `chart` | Đường vẽ dần. Bỏ trống `y` ở mọi điểm thì thành trục thời gian, khoảng cách giữa các mốc đúng tỉ lệ. `span` tô đậm một đoạn. |
+| `CounterStat` | `ui_pill` | Số chạy từ `from` tới `value`, dừng đúng tiếng `at`. |
 
-**Dependency dự kiến** (chỉ cài khi bắt tay làm pack; pin đúng version, không dùng `^`):
-- (không cần thêm)
+**Quy tắc**
+- Chỉ import từ `core/`. Không chứa tên riêng hay dữ kiện: nhãn, số và màu do project truyền vào.
+- `size`, `w`, `h` tính theo hệ tọa độ của khung chứa; màu và font lấy từ theme.
+- Chuyển động tính từ `useCurrentFrame()` (qua `useReveal`), nên cần `<RevealProvider>` để hiện theo lời đọc.
+- Không cắt gốc trục của `BarRace`, không vẽ thanh sai tỉ lệ.
 
-**Quy tắc** (giống mọi pack):
-- Chỉ import từ `core/`.
-- Không chứa tên riêng hay dữ kiện.
-- Vị trí tính theo tỉ lệ 0..1, màu và font lấy từ theme.
-- Chuyển động tính từ `useCurrentFrame()`.
-
-Skill tham khảo: `dataviz`.
+Đang dùng ở: `projects/hue-3d/src/episodes/ep09/`. Skill tham khảo: `dataviz`.

@@ -1,19 +1,19 @@
 {
  "_doc": "Nhạc nền của tập. SINH TỰ ĐỘNG bởi tools/build_score.py; id khớp assets/audio/sources_audio.json.",
  "episode": "ep09",
- "duration_s": 65.235,
- "lufs": -30.349,
+ "duration_s": 69.44,
+ "lufs": -30.343,
  "parts": [
   {
    "id": "bgm_remember_this_shadow",
    "path": "assets/audio/library/bgm/bgm_remember_this_shadow.wav",
    "from_s": 0.0,
-   "to_s": 65.235,
-   "src_from_s": 41.454,
-   "src_to_s": 106.689,
+   "to_s": 69.44,
+   "src_from_s": 37.279,
+   "src_to_s": 106.719,
    "speed": 1.0,
    "fade_in_s": 0.5,
-   "fade_out_s": 0.73,
+   "fade_out_s": 0.76,
    "lufs": -30.309
   }
  ]

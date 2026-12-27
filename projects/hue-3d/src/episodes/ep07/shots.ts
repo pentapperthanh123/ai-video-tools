@@ -29,6 +29,11 @@ const RIDE = Array.from({ length: 117 }, (_, n) => {
   return { t, pos: [x + v[0], v[1], v[2]] as V3, look: [x + v[3], v[4], v[5]] as V3, fov: 46 };
 });
 
+/** the sampan of 1999 drifts past the drowned houses, bow half toward the camera */
+const FLOOD_YAW = 0.6;
+const floodBoat = (t: number): V3 => [-270.6, 5.0, lerp(-86.6, -83.4, linear(t, 17, 20.4))];
+const foredeck = (t: number): V3 => { const [x, y, z] = floodBoat(t), d = 1.45; return [x + d * Math.sin(FLOOD_YAW), y + 0.42, z + d * Math.cos(FLOOD_YAW)]; };
+
 export const SHOTS: readonly ShotSpec[] = [
   // ---------------------------------------------------------------- 1. fifteen steel doors
   { // the doors come up out of the water, one after the other
@@ -79,11 +84,11 @@ export const SHOTS: readonly ShotSpec[] = [
     cast: [meo(15.72, 17, [pierX(11), TL.PLAT, 11.8], { turn: 0.35, pose: "pointing" })],
     cam: [{ t: 15.72, pos: [pierX(11) - 13.4, 7.6, 21], look: [pierX(11) + 22, 2.6, 2.6], fov: 46 }, { t: 17.0, pos: [pierX(11) - 12.6, 7.0, 20], look: [pierX(11) + 22, 2.8, 2.6], fov: 46 }],
   },
-  { // the flood of 1999, no dam yet
+  { // the flood of 1999, no dam yet: Mèo Mệ stands on the open foredeck, the mat roof is behind
     id: "c2c", a: 17.0, b: 20.4, set: SET_ID, light: "storm", sunAz: 130, sunEl: 40, blur: 0.4,
-    params: (t) => P({ era: "1999", level: 5.0, flood: { k: 1, reach: 900, v: 10 }, boats: [{ p: [-270.6, 5.0, lerp(-86.6, -83.4, linear(t, 17, 20.4))], yaw: 0 }] }),
-    cast: [meo(17, 20.4, [-270.6, 5.42, -86.6], { path: (t) => [-270.6, 5.42, lerp(-86.6, -83.4, linear(t, 17, 20.4))], pose: [{ t: 17, pose: "neutral" }, { t: B.c2_1999, pose: "surprised" }] })],
-    cam: [{ t: 17.0, pos: [-257, 9.8, -80.8], look: [-291, 6.6, -91], fov: 46 }, { t: 20.4, pos: [-258.4, 9.0, -79.4], look: [-291, 6.6, -89], fov: 46 }],
+    params: (t) => P({ era: "1999", level: 5.0, flood: { k: 1, reach: 900, v: 10 }, boats: [{ p: floodBoat(t), yaw: FLOOD_YAW }] }),
+    cast: [meo(17, 20.4, foredeck(17), { path: foredeck, pose: [{ t: 17, pose: "neutral" }, { t: B.c2_1999, pose: "surprised" }] })],
+    cam: [{ t: 17.0, pos: [-252.6, 9.6, -80.6], look: [-291, 8.6, -91], fov: 46 }, { t: 20.4, pos: [-253.6, 9.0, -79.4], look: [-291, 8.6, -89], fov: 46 }],
   },
   { // 2008: the dam grows from bank to bank
     id: "c2d", a: 20.4, b: 22.5, set: SET_ID, light: "day", sunAz: -120, sunEl: 42, blur: 0.3,
@@ -141,8 +146,8 @@ export const SHOTS: readonly ShotSpec[] = [
   },
   { // welders on the barge
     id: "c4c", a: 41.2, b: 43.32, set: SET_ID, light: "day", sunAz: 140, sunEl: 42, blur: 0.6,
-    params: () => P({ gate: guard, barge: { lift: 7.6, yaw: 0, gone: 5, fresh: true }, weld: [[-77.2, 2.9, 27.2], [-67, 2.9, 27.2]] }),
-    cast: [meo(41.2, 43.32, [-74.1, BARGE.DECK, 31], { turn: 0.3 }), crew(41.2, 43.32, 101, [-78, BARGE.DECK, 27.8], "work", 2.2), crew(41.2, 43.32, 103, [-67.8, BARGE.DECK, 27.8], "work", 2.2), crew(41.2, 43.32, 104, [-70.4, BARGE.DECK, 27.6], "stand", 0.4)],
+    params: () => P({ gate: guard, barge: { lift: 6.2, yaw: 0, gone: 5, fresh: true }, weld: [[-77.2, 2.9, 27.2], [-67, 2.9, 27.2]] }),
+    cast: [meo(41.2, 43.32, [-75.6, BARGE.DECK, 31], { turn: 0.3 }), crew(41.2, 43.32, 101, [-78, BARGE.DECK, 27.8], "work", 2.2), crew(41.2, 43.32, 103, [-67.8, BARGE.DECK, 27.8], "work", 2.2), crew(41.2, 43.32, 104, [-70.4, BARGE.DECK, 27.6], "stand", 0.4)],
     cam: [{ t: 41.2, pos: [-84.6, 7, 43.6], look: [-70.4, 5.2, 21], fov: 46 }, { t: 43.32, pos: [-83.8, 6.4, 42.6], look: [-70.4, 5.4, 21], fov: 46 }],
   },
   { // fifteen plates: six new ones, nine repaired ones

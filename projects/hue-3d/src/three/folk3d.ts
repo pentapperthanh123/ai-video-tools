@@ -13,10 +13,10 @@ const HIP = 0.8, SHOULDER = 1.27, HEAD = 1.55, ARM = 0.5;
 const ball = (r: number, sx = 1, sy = 1, sz = 1, x = 0, y = 0, z = 0) => new THREE.SphereGeometry(r, 18, 14).scale(sx, sy, sz).translate(x, y, z);
 const cone = (r0: number, r1: number, h: number, y: number, seg = 18) => new THREE.CylinderGeometry(r1, r0, h, seg).translate(0, y + h / 2, 0);
 
-type Face = { group: THREE.Group; brows: THREE.Object3D[]; eyes: THREE.Object3D[]; line: THREE.Object3D; smile: THREE.Object3D; open: THREE.Object3D };
+export type Face = { group: THREE.Group; brows: THREE.Object3D[]; eyes: THREE.Object3D[]; line: THREE.Object3D; smile: THREE.Object3D; open: THREE.Object3D };
 const BROW: Record<FolkExpr, number> = { neutral: 0, grin: -6, laugh: -10, nervous: -20, shock: -14, relief: -8, stern: 20 };
 
-const buildFace = (): Face => {
+export const buildFace = (): Face => {
   const ink = figure(INK, 0), mouth = figure("#8f2f26", 0.4), group = new THREE.Group();
   const add = (g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); group.add(o); return o; };
   const eyes = [-1, 1].map((s) => add(ball(0.019, 1, 1.25, 0.55), ink, s * 0.068, 0.018, 0.184));
@@ -25,6 +25,17 @@ const buildFace = (): Face => {
   const smile = add(new THREE.TorusGeometry(0.036, 0.007, 6, 12, Math.PI).rotateZ(Math.PI), ink, 0, -0.052, 0.184);
   const open = add(ball(0.034, 1, 0.78, 0.45), mouth, 0, -0.068, 0.175);
   return { group, brows, eyes, line, smile, open };
+};
+
+/** eyes, brows and mouth of an expression; people blink now and then */
+export const poseFace = (f: Face, { t, v, expr }: { readonly t: number; readonly v: number; readonly expr: FolkExpr }) => {
+  const wide = expr === "shock" ? 1.5 : 1, blink = expr !== "shock" && ((t + v * 0.61) % 3.1) < 0.12;
+  f.eyes.forEach((e) => e.scale.set(wide, blink || expr === "laugh" ? 0.16 : wide, 1));
+  f.brows.forEach((b, i) => { b.rotation.z = (i ? 1 : -1) * BROW[expr] * DEG; b.position.y = 0.075 + (expr === "shock" ? 0.022 : 0); });
+  f.line.visible = expr === "neutral" || expr === "stern" || expr === "nervous";
+  f.smile.visible = expr === "grin" || expr === "relief";
+  f.open.visible = expr === "laugh" || expr === "shock";
+  f.open.scale.set(expr === "shock" ? 0.75 : 1.3, expr === "shock" ? 1.3 : 1, 1);
 };
 
 export type FolkPose = {
@@ -181,13 +192,6 @@ export class Folk3DInstance {
       this.body.position.y += 0.035 * Math.abs(Math.sin(c * 0.5));
     }
     if (this.old && mode === "stand") { R.rotation.set(-32 * DEG, 0, 4 * DEG); this.body.rotation.x = 5 * DEG; } // leaning on the stick
-    // face
-    const f = this.face, wide = expr === "shock" ? 1.5 : 1, blink = expr !== "shock" && ((t + this.v * 0.61) % 3.1) < 0.12;
-    f.eyes.forEach((e) => e.scale.set(wide, blink || expr === "laugh" ? 0.16 : wide, 1));
-    f.brows.forEach((b, i) => { b.rotation.z = (i ? 1 : -1) * BROW[expr] * DEG; b.position.y = 0.075 + (expr === "shock" ? 0.022 : 0); });
-    f.line.visible = expr === "neutral" || expr === "stern" || expr === "nervous";
-    f.smile.visible = expr === "grin" || expr === "relief";
-    f.open.visible = expr === "laugh" || expr === "shock";
-    f.open.scale.set(expr === "shock" ? 0.75 : 1.3, expr === "shock" ? 1.3 : 1, 1);
+    poseFace(this.face, { t, v: this.v, expr });
   }
 }

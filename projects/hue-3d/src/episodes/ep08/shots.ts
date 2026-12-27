@@ -43,11 +43,11 @@ const T_NOW = CUT.now; // "Bây giờ": the bridge is there
 const YEAR = (i: number) => lerp(CUT.years, T_NOW, i / 3);
 const ferryAt = (t: number): V3 => lerp3(FER.a, FER.b, camEase((t - C5.start) / (C5.end + 1 - C5.start)));
 /** a place on board: `al` metres toward the bow, `ac` metres to the left of the course; feet on the planks */
-const onBoard = (o: V3, al: number, ac: number): V3 => [o[0] + al * Math.sin(BOW) + ac * Math.cos(BOW), 0.42, o[2] + al * Math.cos(BOW) - ac * Math.sin(BOW)];
+const onBoard = (o: V3, al: number, ac: number, y = 0.42): V3 => [o[0] + al * Math.sin(BOW) + ac * Math.cos(BOW), y, o[2] + al * Math.cos(BOW) - ac * Math.sin(BOW)];
 /** a passenger who is seen from a to b: short steps along the crossing, so that the feet stay on the planks */
 const aboard = (v: number, al: number, ac: number, a: number, b: number, o: FolkO = {}): ActorSpec[] => {
   const n = Math.max(1, Math.round((b - a) * 30)), at = (i: number) => a + ((b - a) * i) / n;
-  return Array.from({ length: n }, (_, i) => folk(v, onBoard(ferryAt((at(i) + at(i + 1)) / 2), al, ac), { from: at(i), to: at(i + 1), ...o }));
+  return Array.from({ length: n }, (_, i) => folk(v, onBoard(ferryAt((at(i) + at(i + 1)) / 2), al, ac, al < -4 ? 0.85 : 0.42), { from: at(i), to: at(i + 1), ...o }));
 };
 /** who is on the ferry in the four parts of c5 before the bridge: [who, along, across] */
 const RIDERS: ReadonlyArray<ReadonlyArray<readonly [number, number, number]>> = [[], [[118, 2.0, 0.5], [117, 2.9, -0.35]], [[116, 2.5, 0]], [[110, 1.9, 0.5], [6, 2.7, -0.4], [21, 3.6, 0.15]]];
@@ -195,15 +195,15 @@ export const SHOTS: readonly ShotSpec[] = [
     params: (t) => ta({ bridge: false, ferry: ferry(t) }),
     cast: [
       ...(i === 0 ? [me({ pos: onBoard(FER.a, 2.9, 0), path: (t) => onBoard(ferryAt(t), 2.9, 0.1), pose: "neutral" })] : []),
-      ...aboard(123, -4.4, 0, a, b, { mode: "row", yaw: BOW, scale: 1.1 }),
+      ...aboard(123, -4.15, 0, a, b, { mode: "row", yaw: BOW, scale: 1.1 }),
       ...RIDERS[i].flatMap(([v, al, ac]) => aboard(v, al, ac, a, b)),
     ],
     cam: CAM5,
   }))),
   {
-    id: "c5e", a: T_NOW, b: C5.end + 1, set: TAS, light: "golden", blur: 0, sunAz: 104, sunEl: 21,
+    id: "c5e", a: T_NOW, b: C5.end + 1, set: TAS, light: "golden", blur: 0, sunAz: 128, sunEl: 40,
     params: (t) => ta({ ferry: ferry(t) }),
-    cast: [me({ pos: [-236, ctDeck(-236), CT.WALK_Z], pose: [{ t: T_NOW, pose: "neutral" }, { t: B.c5_phut, pose: "surprised" }, { t: B.c5_phut + 1, pose: "neutral" }], turn: -0.1 }), ...aboard(123, -4.4, 0, T_NOW, C5.end + 1, { mode: "row", yaw: BOW, scale: 1.1 })],
+    cast: [me({ pos: [-236, ctDeck(-236), CT.WALK_Z], pose: [{ t: T_NOW, pose: "neutral" }, { t: B.c5_phut, pose: "surprised" }, { t: B.c5_phut + 1, pose: "neutral" }], turn: -0.1 }), ...aboard(123, -4.15, 0, T_NOW, C5.end + 1, { mode: "row", yaw: BOW, scale: 1.1 })],
     cam: [{ t: T_NOW, pos: [-251.6, 3.3, 47.0], look: [-201, 6.6, 40.0], fov: 50, roll: 0.01 }, { t: T_NOW + 0.36, pos: [-251.6, 4.2, 46.2], look: [-201, 8.4, 38], fov: 50, roll: 0 }, { t: T_NOW + 1.3, pos: [-250, ctDeck(-250) + 4.4, 7.2], look: [-150, 30, 5.4], fov: 50, roll: 0 }, { t: C5.end + 1, pos: [-247, ctDeck(-247) + 2.9, 7.3], look: [-150, 29, 5.4], fov: 50, roll: -0.01 }],
   },
 ];

@@ -1,23 +1,18 @@
-# Pack `map-story` (STUB)
+# Pack `map-story`
 
-Bản đồ kể chuyện: đường đi, ghim địa điểm, zoom theo VO.
+Bản đồ kể chuyện: đường đi, ghim địa điểm, zoom theo VO. Bản đồ vẽ bằng SVG từ tọa độ do project truyền vào, không dùng tile, không gọi mạng, không cần dependency nào thêm.
 
-Trạng thái hiện tại là **stub**: pack mới có hợp đồng (`pack.contract.ts`) và README này, chưa có component chạy được và chưa cài dependency nặng nào. `PackRegistry.require()` sẽ từ chối các pack đang ở trạng thái stub.
-
-| Thành phần dự kiến | Lớp QA | Mô tả |
+| Thành phần | Lớp QA | Mô tả |
 |---|---|---|
-| `RouteLine` | `route` | Đường đi vẽ dần theo frame |
-| `PinMarker` | `ui_pill` | Ghim địa điểm + nhãn |
-| `MapFrame` | `stage` | Khung bản đồ tile tĩnh/vector |
+| `MapFrame` | `stage` | Biển, đất liền (`land`), sông (`rivers`). Truyền `view` đã nội suy bằng `mixView` để lia và zoom. |
+| `RouteLine` | `route` | Đường đi vẽ dần từ `at` trong `dur` giây. `head` là vật đi ở đầu đường (mặc định là mũi tên). |
+| `PinMarker` | `ui_pill` | Ghim + nhãn, rơi xuống đúng tiếng `at`. |
 
-**Dependency dự kiến** (chỉ cài khi bắt tay làm pack; pin đúng version, không dùng `^`):
-- @remotion/maps (chưa cài)
-- mapbox-gl hoặc maplibre-gl (chưa cài)
+**Quy tắc**
+- Tọa độ luôn là `[kinh độ, vĩ độ]`. Đường bờ vẽ tay chỉ để minh họa thì ghi rõ trên hình.
+- `RouteLine` và `PinMarker` phải nằm trong `<MapFrame>`.
+- Chỉ import từ `core/`. Không chứa tên riêng hay dữ kiện.
+- Kích thước tính theo tỉ lệ của khung chứa; màu và font lấy từ theme.
+- Chuyển động tính từ `useCurrentFrame()` (qua `useReveal`), nên cần `<RevealProvider>` để hiện theo lời đọc.
 
-**Quy tắc** (giống mọi pack):
-- Chỉ import từ `core/`.
-- Không chứa tên riêng hay dữ kiện.
-- Vị trí tính theo tỉ lệ 0..1, màu và font lấy từ theme.
-- Chuyển động tính từ `useCurrentFrame()`.
-
-Skill tham khảo: `remotion-maps`.
+Đang dùng ở: `projects/hue-3d/src/episodes/ep09/`. Cần tile bản đồ thật thì xem skill `remotion-maps`.

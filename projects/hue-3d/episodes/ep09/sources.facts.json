@@ -1,20 +1,180 @@
 {
-  "_doc": "EP09:: nguồn dữ kiện của lời đọc bản v5 (27/12/2026). Tra ngày 25–27/12/2026; giữ nguyên dữ kiện khóa ep09_lock.",
+  "_doc": "EP09: nguồn dữ kiện của lời đọc bản v6 (27/12/2026). Tra ngày 27/12/2026; giữ nguyên dữ kiện khóa ep09_lock.",
   "sources": [
-    {"id": "wiki_thienmu", "author": null, "title": "Chùa Thiên Mụ", "publisher": "Wikipedia tiếng Việt", "date": null, "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5"},
-    {"id": "wiki_ochau", "author": "Dương Văn An (1555)", "title": "Ô châu cận lục", "publisher": "Wikipedia tiếng Việt", "date": null, "url": "https://vi.wikipedia.org/wiki/%C3%94_ch%C3%A2u_c%E1%BA%ADn_l%E1%BB%A5c"},
-    {"id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep09_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null},
-    {"id": "tcct_thienmu", "author": null, "title": "Chùa Thiên Mụ, “Thần Kinh nhị thập cảnh” của cố đô Huế", "publisher": "Tạp chí Công Thương", "date": "2023-11-14", "url": "https://tapchicongthuong.vn/chua-thien-mu-than-kinh-nhi-thap-canh-cua-co-do-hue-113744.htm"},
-    {"id": "phapluat_thienmu", "author": null, "title": "Chiêm bái ngôi chùa được mệnh danh đẹp nhất xứ Đàng Trong", "publisher": "Báo Pháp luật Việt Nam", "date": "2020-05-26", "url": "https://baophapluat.vn/chiem-bai-ngoi-chua-duoc-menh-danh-dep-nhat-xu-dang-trong-post347803.html"}
+    {
+      "id": "wiki_thienmu",
+      "author": null,
+      "title": "Chùa Thiên Mụ",
+      "publisher": "Wikipedia tiếng Việt",
+      "date": null,
+      "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5"
+    },
+    {
+      "id": "wiki_ochau",
+      "author": "Dương Văn An (1555)",
+      "title": "Ô châu cận lục",
+      "publisher": "Wikipedia tiếng Việt",
+      "date": null,
+      "url": "https://vi.wikipedia.org/wiki/%C3%94_ch%C3%A2u_c%E1%BA%ADn_l%E1%BB%A5c"
+    },
+    {
+      "id": "facts_lock",
+      "author": "Huế Của Tui",
+      "title": "Bảng khóa dữ kiện series (ep09_lock)",
+      "publisher": "projects/hue-3d/data/facts_lock.json",
+      "date": null,
+      "url": null
+    },
+    {
+      "id": "tcct_thienmu",
+      "author": null,
+      "title": "Chùa Thiên Mụ, “Thần Kinh nhị thập cảnh” của cố đô Huế",
+      "publisher": "Tạp chí Công Thương",
+      "date": "2023-11-14",
+      "url": "https://tapchicongthuong.vn/chua-thien-mu-than-kinh-nhi-thap-canh-cua-co-do-hue-113744.htm"
+    },
+    {
+      "id": "phapluat_thienmu",
+      "author": null,
+      "title": "Chiêm bái ngôi chùa được mệnh danh đẹp nhất xứ Đàng Trong",
+      "publisher": "Báo Pháp luật Việt Nam",
+      "date": "2020-05-26",
+      "url": "https://baophapluat.vn/chiem-bai-ngoi-chua-duoc-menh-danh-dep-nhat-xu-dang-trong-post347803.html"
+    },
+    {
+      "id": "wiki_tuduc",
+      "author": null,
+      "title": "Tự Đức",
+      "publisher": "Wikipedia tiếng Việt",
+      "date": null,
+      "url": "https://vi.wikipedia.org/wiki/T%E1%BB%B1_%C4%90%E1%BB%A9c"
+    },
+    {
+      "id": "wiki_ducduc",
+      "author": null,
+      "title": "Dục Đức",
+      "publisher": "Wikipedia tiếng Việt",
+      "date": null,
+      "url": "https://vi.wikipedia.org/wiki/D%E1%BB%A5c_%C4%90%E1%BB%A9c"
+    },
+    {
+      "id": "gialai_thienmu",
+      "author": null,
+      "title": "Truyền thuyết chùa Thiên Mụ: thủ thuật chính trị của chúa Nguyễn Hoàng?",
+      "publisher": "Báo Gia Lai",
+      "date": null,
+      "url": "https://baogialai.com.vn/truyen-thuyet-chua-thien-mu-thu-thuat-chinh-tri-cua-chua-nguyen-hoang-post19001.html"
+    },
+    {
+      "id": "daklak_thienmu",
+      "author": null,
+      "title": "Huyền sử Thiên Mụ tự",
+      "publisher": "Báo Đắk Lắk",
+      "date": null,
+      "url": "https://baodaklak.vn/van-hoa-du-lich-van-hoc-nghe-thuat/202301/huyen-su-thien-mu-tu-de724f9/"
+    },
+    {
+      "id": "vhpg_1869",
+      "author": null,
+      "title": "Bài về chùa Thiên Mụ (mục lưu trữ 15503)",
+      "publisher": "Tạp chí Văn hóa Phật giáo",
+      "date": null,
+      "url": "https://tapchivanhoaphatgiao.com/luu-tru/15503"
+    }
   ],
   "facts": [
-    {"chapter": "c2", "claim": "Ô châu cận lục do Dương Văn An soạn năm 1555, là địa chí cổ nhất còn lại về Thuận Hóa; theo ep09_lock đã chép về chùa; Nguyễn Hoàng vào Thuận Hóa năm 1558.", "sources": ["wiki_ochau", "wiki_thienmu", "facts_lock"], "status": "verified"},
-    {"chapter": "c3", "claim": "Năm 1601 chúa Nguyễn Hoàng cho dựng lại chùa trên đồi Hà Khê.", "sources": ["wiki_thienmu", "tcct_thienmu"], "status": "verified"},
-    {"chapter": "c3", "claim": "Truyền thuyết bà lão áo đỏ, quần lục. Lời đọc nói rõ “chuyện kể rằng”.", "sources": ["phapluat_thienmu", "tcct_thienmu"], "status": "truyền thuyết"},
-    {"chapter": "c4", "claim": "Năm 1862 vua Tự Đức đổi thành Linh Mụ, kiêng bảy năm (1862–1869), sau đó dùng lại tên cũ.", "sources": ["phapluat_thienmu", "wiki_thienmu"], "status": "verified"}
+    {
+      "chapter": "c1, c2",
+      "claim": "Năm 1862, vì mong có con nối dõi và sợ chữ \"Thiên\" phạm tới Trời, vua Tự Đức cho đổi Thiên Mụ thành Linh Mụ; kiêng tới năm 1869 thì dùng lại tên cũ.",
+      "sources": [
+        "wiki_thienmu",
+        "gialai_thienmu",
+        "vhpg_1869"
+      ],
+      "status": "verified"
+    },
+    {
+      "chapter": "c2",
+      "claim": "Tự Đức sinh năm 1829 (năm 1862 ngoài ba mươi), không có con ruột, nhận ba người cháu làm con nuôi: Ưng Ái (sau đổi Ưng Chân), Ưng Kỷ, Ưng Đăng.",
+      "sources": [
+        "wiki_tuduc",
+        "wiki_ducduc"
+      ],
+      "status": "verified"
+    },
+    {
+      "chapter": "c2",
+      "claim": "Cả ba đều làm vua: Dục Đức (20–23/7/1883, ba ngày), Kiến Phúc (2/12/1883–31/7/1884, gần 8 tháng), Đồng Khánh (19/9/1885–28/1/1889, hơn 3 năm).",
+      "sources": [
+        "wiki_ducduc",
+        "wiki_tuduc"
+      ],
+      "status": "verified",
+      "note": "Thanh biểu đồ dùng số ngày 3, 242 và 1227."
+    },
+    {
+      "chapter": "c3",
+      "claim": "Truyền thuyết bà lão áo đỏ, quần lục trên đồi Hà Khê. Lời đọc nói rõ \"chuyện kể rằng\".",
+      "sources": [
+        "gialai_thienmu",
+        "phapluat_thienmu",
+        "tcct_thienmu"
+      ],
+      "status": "truyền thuyết"
+    },
+    {
+      "chapter": "c3",
+      "claim": "Năm 1601 chúa Nguyễn Hoàng cho dựng chùa, đặt tên Thiên Mụ.",
+      "sources": [
+        "wiki_thienmu",
+        "gialai_thienmu",
+        "facts_lock"
+      ],
+      "status": "verified"
+    },
+    {
+      "chapter": "c4",
+      "claim": "Ô châu cận lục (Dương Văn An) có mục Thiên Mụ tự, tả \"trên là đỉnh núi, dưới là dòng sông\"; không ghi ai dựng.",
+      "sources": [
+        "gialai_thienmu",
+        "daklak_thienmu",
+        "facts_lock"
+      ],
+      "status": "verified",
+      "note": "Năm soạn: phần lớn ghi 1555, có nơi ghi 1553 hoặc 1554. Một bản dịch đọc tên chùa là \"Thiên Lão\". Kênh theo ep09_lock: 1555, Thiên Mụ."
+    },
+    {
+      "chapter": "c4",
+      "claim": "Năm 1558 Nguyễn Hoàng đi đường biển từ Thanh Hóa vào Cửa Việt. 1601 - 1555 = 46 năm.",
+      "sources": [
+        "wiki_thienmu",
+        "facts_lock"
+      ],
+      "status": "verified",
+      "note": "Đường đi và bờ biển trên bản đồ là hình minh họa."
+    },
+    {
+      "chapter": "c5",
+      "claim": "Trước 1601 trên đồi đã có một ngôi chùa của người Chăm.",
+      "sources": [
+        "wiki_thienmu"
+      ],
+      "status": "một tài liệu, chưa kiểm chéo",
+      "note": "Lời đọc nói \"có tài liệu cho rằng\", hình ghi dấu hỏi."
+    }
   ],
   "visuals": [
-    {"id": "thien_mu_3d", "what": "Chùa Thiên Mụ trên đồi Hà Khê và phòng tư liệu Ô châu cận lục", "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts, archive.ts)", "license": "Original"},
-    {"id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original"}
+    {
+      "id": "thien_mu_3d",
+      "what": "Chùa Thiên Mụ trên đồi Hà Khê và phòng tư liệu Ô châu cận lục",
+      "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts, archive.ts)",
+      "license": "Original"
+    },
+    {
+      "id": "mascot",
+      "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)",
+      "origin": "assets/public/models/meo_me.glb của kênh",
+      "license": "Original"
+    }
   ]
 }

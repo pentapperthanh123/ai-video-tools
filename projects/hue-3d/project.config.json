@@ -15,7 +15,10 @@
     "cartoon-3d"
   ],
   "theme": "neo-brutalist-paper",
-  "packs": [],
+  "packs": [
+    "data-charts",
+    "map-story"
+  ],
   "default_profile": "tiktok_9x16",
   "profiles": [
     "tiktok_9x16"
@@ -89,7 +92,14 @@
     "ep01": {
       "show_subtitles": false,
       "audio_enabled": true,
-      "hashtags": ["huecuatui", "hue", "cautruongtien", "6vai12nhip", "lichsuhue", "disanhue"],
+      "hashtags": [
+        "huecuatui",
+        "hue",
+        "cautruongtien",
+        "6vai12nhip",
+        "lichsuhue",
+        "disanhue"
+      ],
       "watermark": {
         "enabled": true,
         "kind": "image",
@@ -114,12 +124,45 @@
         "strokeColor": "#241726",
         "strokeWidthScale": 1,
         "shadowColor": "#F6C445"
+      },
+      "publish_kit": {
+        "title": "",
+        "description": "",
+        "pinned_comment": "",
+        "append_hashtags_on_copy": true,
+        "platforms": {
+          "yt": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "tt": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "fb": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          }
+        }
       }
     },
     "ep02": {
       "show_subtitles": false,
       "audio_enabled": true,
-      "hashtags": ["huecuatui", "hue", "cautruongtien", "cautrangtien", "lichsuhue", "disanhue"],
+      "hashtags": [
+        "huecuatui",
+        "hue",
+        "cautruongtien",
+        "cautrangtien",
+        "lichsuhue",
+        "disanhue"
+      ],
       "watermark": {
         "enabled": true,
         "kind": "image",
@@ -144,23 +187,394 @@
         "strokeColor": "#241726",
         "strokeWidthScale": 1,
         "shadowColor": "#F6C445"
+      },
+      "publish_kit": {
+        "title": "",
+        "description": "",
+        "pinned_comment": "",
+        "append_hashtags_on_copy": true,
+        "platforms": {
+          "yt": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "tt": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "fb": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          }
+        }
       }
     },
-    "ep03": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "cautruongtien", "kientruchue", "lichsuhue", "disanhue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
-    "ep04": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "cautruongtien", "songhuong", "lichsuhue", "disanhue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
-    "ep05": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "cauphuxuan", "caumoi", "songhuong", "lichsuhue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
-    "ep06": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "caubachho", "caudavien", "caukimlong", "lichsuhue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
-    "ep07": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "caudapthaolong", "thaolong", "songhuong", "khamphahue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
-    "ep08": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "caunguyenhoang", "cauthuanan", "hacchauthienmu", "khamphahue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
-    "ep09": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "chuathienmu", "chualinhmu", "lichsuhue", "disanhue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
-    "ep10": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "thapphuocduyen", "chuathienmu", "dinhhuongnguyen", "lichsuhue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
-    "ep11": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "chuathienmu", "daihongchung", "dba599", "disanhue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
-    "ep12": { "show_subtitles": false, "audio_enabled": true, "hashtags": ["huecuatui", "hue", "chuathienmu", "loinguyenchiatay", "108tiengchuong", "vanhoahue"], "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 } },
+    "ep03": {
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "huecuatui",
+        "hue",
+        "cautruongtien",
+        "kientruchue",
+        "lichsuhue",
+        "disanhue"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "",
+        "description": "",
+        "pinned_comment": "",
+        "append_hashtags_on_copy": true,
+        "platforms": {
+          "yt": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "tt": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "fb": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          }
+        }
+      }
+    },
+    "ep04": {
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "huecuatui",
+        "hue",
+        "cautruongtien",
+        "songhuong",
+        "lichsuhue",
+        "disanhue"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "",
+        "description": "",
+        "pinned_comment": "",
+        "append_hashtags_on_copy": true,
+        "platforms": {
+          "yt": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "tt": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "fb": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          }
+        }
+      }
+    },
+    "ep05": {
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "huecuatui",
+        "hue",
+        "cauphuxuan",
+        "caumoi",
+        "songhuong",
+        "lichsuhue"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "",
+        "description": "",
+        "pinned_comment": "",
+        "append_hashtags_on_copy": true,
+        "platforms": {
+          "yt": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "tt": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "fb": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          }
+        }
+      }
+    },
+    "ep06": {
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "huecuatui",
+        "hue",
+        "caubachho",
+        "caudavien",
+        "caukimlong",
+        "lichsuhue"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "",
+        "description": "",
+        "pinned_comment": "",
+        "append_hashtags_on_copy": true,
+        "platforms": {
+          "yt": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "tt": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "fb": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          }
+        }
+      }
+    },
+    "ep07": {
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "huecuatui",
+        "hue",
+        "caudapthaolong",
+        "thaolong",
+        "songhuong",
+        "khamphahue"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "",
+        "description": "",
+        "pinned_comment": "",
+        "append_hashtags_on_copy": true,
+        "platforms": {
+          "yt": {
+            "status": "todo",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "tt": {
+            "status": "todo",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "fb": {
+            "status": "todo",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          }
+        }
+      }
+    },
+    "ep08": {
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "huecuatui",
+        "hue",
+        "caunguyenhoang",
+        "cauthuanan",
+        "hacchauthienmu",
+        "khamphahue"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      }
+    },
+    "ep09": {
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "huecuatui",
+        "hue",
+        "chuathienmu",
+        "chualinhmu",
+        "lichsuhue",
+        "disanhue"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      }
+    },
+    "ep10": {
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "huecuatui",
+        "hue",
+        "thapphuocduyen",
+        "chuathienmu",
+        "dinhhuongnguyen",
+        "lichsuhue"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      }
+    },
+    "ep11": {
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "huecuatui",
+        "hue",
+        "chuathienmu",
+        "daihongchung",
+        "dba599",
+        "disanhue"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      }
+    },
+    "ep12": {
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "huecuatui",
+        "hue",
+        "chuathienmu",
+        "loinguyenchiatay",
+        "108tiengchuong",
+        "vanhoahue"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      }
+    },
     "bonus_dau_thau_eiffel": {
       "show_subtitles": false,
       "audio_enabled": true,
-      "hashtags": ["huecuatui", "hue", "cautruongtien", "eiffel", "lichsuhue", "disanhue"],
-      "watermark": { "enabled": true, "kind": "image", "image": "brand/huecuatui-watermark.png", "x": 0.835, "y": 0.088, "scale": 1.72, "opacity": 1 },
+      "hashtags": [
+        "huecuatui",
+        "hue",
+        "cautruongtien",
+        "eiffel",
+        "lichsuhue",
+        "disanhue"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
       "note": "Tập phụ 3D cut 55-65 s theo data/facts_lock.json#bonus_lock."
     }
   }

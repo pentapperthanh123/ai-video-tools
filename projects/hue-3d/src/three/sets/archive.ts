@@ -171,7 +171,7 @@ export const ARCHIVE: SetDef = {
     const restSrc = loadedBookDesk?.scene.getObjectByName("DeskRest");
     if (restSrc) {
       const rest = restSrc.clone(true);
-      rest.position.set(0, D, 0);
+      rest.position.set(0, D, -0.13); // clear of the open cover: its two rails came through the right page
       convertArchiveMesh(rest);
       G.add(rest);
     } else {

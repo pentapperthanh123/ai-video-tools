@@ -73,8 +73,8 @@ export const THAO_LONG: SetDef = {
   float mud = tFlood * smoothstep(14.0, -14.0, vWP.z - tReach + 15.0 * n1 + 7.0 * n2);
   float sw = 0.7 * sin(wp.y / 23.0 + n1);
   float st = texture2D(wMap, vec2((wp.x + sw) / 17.0, (wp.y - wTime * tV) / 170.0)).z + 0.5 * texture2D(wMap, vec2((wp.x - sw) / 7.0, (wp.y - wTime * tV * 1.2) / 90.0) + 0.37).z;
-  tb = mix(tb, mix(tMud, tLight, 0.72 * smoothstep(0.75, 1.25, st)), mud);
-  wc = mix(wc, tb * kd, tOn);
+  tb = mix(tb, mix(tMud, tLight, 0.5 * smoothstep(0.75, 1.25, st)), mud);
+  wc = mix(wc, tb * mix(kd, 1.0, 0.6 * mud), tOn);
   wF *= 1.0 - 0.55 * tOn;
   diffuseColor.rgb = wc;`);
     };
@@ -119,7 +119,7 @@ export const THAO_LONG: SetDef = {
     for (const [x, z, s] of [[-303, -58, 1], [-301, -75, 0.92], [-303, -94, 1.05], [-300, -113, 0.95], [-304, -134, 1]] as const) tree(ob, x, B, z, { kind: "areca", s });
     street(ob, [300, -260], [300, -40], B, -Math.PI / 2, ["tile", "thatch"], 24, 21);
     ob.build(old);
-    const junk = Array.from({ length: 16 }, (_, i) => { const g = new THREE.Group(), b = new Batch(); if (i % 3 === 0) b.add(boxC(0, 0.05, 0, 0.9, 0.6, 0.7), flat("#b98a50")); else b.add(rod([-1.6 - (i % 4) * 0.3, 0, 0], [1.6, 0.05, 0.2], 0.16, 7), flat("#7a5a3a")); if (i % 3 === 1) b.add(new THREE.SphereGeometry(0.5, 8, 6).scale(1.2, 0.6, 1).translate(-1.4, 0.15, 0.1), flat("#4f8a3f")); b.build(g); G.add(g); return { g, x: -270 + r() * 60, z: r() * 200 }; });
+    const junk = Array.from({ length: 16 }, (_, i) => { const g = new THREE.Group(), b = new Batch(); if (i % 3 === 0) b.add(boxC(0, 0.05, 0, 0.9, 0.6, 0.7), flat("#b98a50")); else b.add(rod([-1.6 - (i % 4) * 0.3, 0, 0], [1.6, 0.05, 0.2], 0.16, 7), flat("#7a5a3a")); if (i % 3 === 1) b.add(new THREE.SphereGeometry(0.5, 8, 6).scale(1.2, 0.6, 1).translate(-1.4, 0.15, 0.1), flat("#4f8a3f")); b.build(g); G.add(g); return { g, x: -283 + r() * 8, z: r() * 200 }; }); // between the houses and the boat: nothing floats past the lens
 
     // ---- dam, exhibits, barge, boats ----
     const dam = buildDam(), cut = cutaway(), rack = gateRack(), pl = plinth(9.7, 5.4, SHOW.PLINTH);

@@ -64,7 +64,10 @@
       "tokens": {}
     },
     "packs": {
-      "packs": []
+      "packs": [
+        "data-charts",
+        "map-story"
+      ]
     },
     "voice": {
       "skills": [

@@ -6,4 +6,4 @@ import P0 from "@projects/hue-3d/src";
 export const PROJECTS: readonly StudioProject[] = [P0];
 
 /** Packs each project declares in project.config.json (validated by the PackRegistry at load). */
-export const PROJECT_PACKS: Readonly<Record<string, readonly string[]>> = {"hue-3d": []};
+export const PROJECT_PACKS: Readonly<Record<string, readonly string[]>> = {"hue-3d": ["data-charts", "map-story"]};

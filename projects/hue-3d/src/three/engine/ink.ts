@@ -5,7 +5,7 @@
 // Round 2: widths x1.5 (5.1 -> 3.3 px from 6 to 90 m), pure near-black #030303, far opacity 0.95, depth jumps from 1 %.
 //
 // How it works
-//  1. Re-render the WORLD ONLY (camera layer 0) into a non-MSAA target: view-space normal (rgb), coverage (a) and
+//  1. Re-render the WORLD ONLY (camera layer 0) into a non-MSAA target (2 x 2 samples per pixel): view-space normal (rgb), coverage (a) and
 //     a depth texture. Character billboards, effect cards, sky, clouds and smoke live on layer NOINK, so they never
 //     get rectangle outlines and never cut holes into the world's lines.
 //  2. Edge mask (full resolution), pixel steps 1..6 along x, y and both diagonals:
@@ -28,6 +28,9 @@ import { Pass } from "postprocessing";
 
 /** Layer for things that must never be outlined (camera-facing sprites, sky, clouds, smoke). */
 export const NOINK = 3;
+
+/** samples of the world buffer per output pixel, each way (the sliver test of the mask counts on 2) */
+const WORLD_SS = 2;
 
 export type InkOptions = {
   color?: THREE.ColorRepresentation; // sRGB hex of the ink
@@ -141,10 +144,31 @@ float crease(vec3 n0, vec3 P0, float zc, vec2 uq, float zq) {
   return k;
 }
 
+// Slivers: the thin side of a label, a door frame or a stair tread is often about a pixel wide on screen, so it is hit by
+// the samples of one frame and missed in the next, and a full-width line flashed on and off with it. A crease therefore gets
+// its ink from the width of the face it belongs to: none at 1 px, full from 5 px. The world buffer has two samples per pixel
+// each way (WORLD_SS), so the width is known to half a pixel.
+#define HN 14
+vec4 N[2 * HN + 1];   // normals along the current axis in half-pixel steps, centre at HN
+bool same(vec4 a, vec4 b) { return b.a > 0.5 && dot(a.xyz, b.xyz) > 0.9; }
+float sliver(int dir, vec4 nc) {
+  int f = 0;                                                      // first sample of the other face on this side
+  for (int i = 1; i <= 7; i++) if (!same(nc, N[HN + dir * i])) { f = i; break; }
+  if (f == 0) return 1.0;
+  float w = 20.0;                                                 // width in half pixels
+  for (int i = f + 1; i <= HN; i++) if (same(nc, N[HN + dir * i])) { w = float(i - f); break; }   // our own face comes back behind it
+  for (int i = 1; i <= 10; i++) if (!same(nc, N[HN - dir * i])) {  // we are the sliver: the same face on both sides of us
+    if (N[HN + dir * f].a > 0.5 && same(N[HN + dir * f], N[HN - dir * i])) w = min(w, float(f + i - 1));
+    break;
+  }
+  return smoothstep(1.0, 5.0, 0.5 * w);
+}
+
 void main() {
-  vec4 nc = textureLod(tNormal, vUv, 0.0);
+  vec2 wUv = vUv + 0.25 * texel;                                 // centre of one of the four world samples of this pixel
+  vec4 nc = textureLod(tNormal, wUv, 0.0);
   if (nc.a < 0.5) { gl_FragColor = vec4(0.0); return; }          // sky / empty: ink lives on the near object only
-  float zc = dist(tDepth, vUv);
+  float zc = dist(tDepth, wUv);
 
   // characters, cards etc. (not in the world buffer) in front of this pixel: fade out smoothly so silhouettes never buzz
   float mainOcc = 1.0;
@@ -163,21 +187,31 @@ void main() {
   float hc = 0.5 * w * creaseScale;                  // crease line half width (px), drawn on both faces
   float Wc = 1.0 / zc;
   vec3 n0 = nc.xyz;
-  vec3 P0 = viewPos(vUv, zc);
+  vec3 P0 = viewPos(wUv, zc);
   float eD = 0.0, eN = 0.0;
   for (int a = 0; a < 4; a++) {
+    float g1 = -1.0, g2 = -1.0;                      // ink left by the sliver test on both sides (looked up when a crease is found)
     for (int r = 1; r <= RMAX; r++) {
       vec2 o = STEP[a] * texel * float(r);
       float d = (float(r) - 0.5) * SLEN[a];          // distance of this pixel's centre to an edge first seen at r
       float cw = smoothstep(-0.75, 0.75, w - d);     // 1.5 px smooth AA ramp reduces marching-ants shimmer on slow pushes
       float ch = smoothstep(-0.75, 0.75, hc - d);
       if (cw <= 0.0 && ch <= 0.0) break;
-      float z1 = dist(tDepth, vUv - o), z2 = dist(tDepth, vUv + o);
+      float z1 = dist(tDepth, wUv - o), z2 = dist(tDepth, wUv + o);
       // depth jump: this pixel is in front of its neighbours (2nd difference of 1/z < 0; exactly 0 on planes)
       float s = (1.0 / z1 + 1.0 / z2 - 2.0 * Wc) / Wc;
       eD = max(eD, smoothstep(depthLo, depthHi, -s) * cw);
       // crease: normal turns towards a neighbour at the same depth
-      if (ch > 0.0) eN = max(eN, max(crease(n0, P0, zc, vUv - o, z1), crease(n0, P0, zc, vUv + o, z2)) * ch);
+      if (ch > 0.0) {
+        float k1 = crease(n0, P0, zc, wUv - o, z1) * ch, k2 = crease(n0, P0, zc, wUv + o, z2) * ch;
+        if (max(k1, k2) > eN) {
+          if (g1 < 0.0) {
+            for (int i = -HN; i <= HN; i++) N[HN + i] = textureLod(tNormal, wUv + 0.5 * STEP[a] * texel * float(i), 0.0);
+            g1 = sliver(-1, nc); g2 = sliver(1, nc);
+          }
+          eN = max(eN, max(k1 * g1, k2 * g2));
+        }
+      }
     }
   }
 
@@ -319,7 +353,7 @@ export class InkPass extends Pass {
   }
 
   override setSize(width: number, height: number) {
-    this.rt.setSize(width, height);
+    this.rt.setSize(width * WORLD_SS, height * WORLD_SS);
     this.maskRT.setSize(width, height);
     this.tmpRT.setSize(width, height);
     (this.maskMat.uniforms.texel.value as THREE.Vector2).set(1 / width, 1 / height);

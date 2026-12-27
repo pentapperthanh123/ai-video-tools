@@ -2,9 +2,10 @@
 // cards. Pool / Fx are ported from mromidev/claude-animated-shorts templates/bridge/cast.ts (MIT, commit e3b817b).
 import * as THREE from "three";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { Pen, fxBurst, fxStars, fxRing, fxPuff, fxSplash, fxContact } from "./engine/toon";
+import { Pen, fxBurst, fxStars, fxRing, fxPuff, fxSplash, fxContact, hueFolk } from "./engine/toon";
 import { NOINK } from "./engine/ink";
 import { blobMaterial } from "./engine/cardshade";
+import { Costume3DInstance } from "./costume3d";
 import { Folk3DInstance } from "./folk3d";
 import { Mascot3DInstance } from "./mascot3d";
 import { ActorSpec, actorAt, clamp01, FxSpec, poseAt } from "./spec";
@@ -107,7 +108,7 @@ const STEEP = [0.5, 0.9] as const;
 export class Cast {
   private pool = new Pool();
   private mascots: Array<{ m: Mascot3DInstance; lit: boolean }> = [];
-  private folks = new Map<number, Folk3DInstance[]>();
+  private folks = new Map<number, Array<Folk3DInstance | Costume3DInstance>>();
   private fxs: Fx[] = [];
   private v = new THREE.Vector3();
   private readonly axes = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()] as const;
@@ -127,7 +128,7 @@ export class Cast {
   private folk(v: number, i: number) {
     const l = this.folks.get(v) ?? [];
     this.folks.set(v, l);
-    while (l.length <= i) { const f = new Folk3DInstance(v); this.root.add(f.group); l.push(f); }
+    while (l.length <= i) { const o = hueFolk(v), f = o.robe ? new Costume3DInstance(v, o) : new Folk3DInstance(v); this.root.add(f.group); l.push(f); }
     return l[i];
   }
   /** turns a rider at p to the lens: `view` = angle of the lens above it, then pitch, yaw and roll of its own */
@@ -160,7 +161,7 @@ export class Cast {
         const i = used.get(a.v) ?? 0, f = this.folk(a.v, i), s = a.scale ?? 1;
         used.set(a.v, i + 1);
         f.group.position.set(x, y, z); f.group.rotation.set(0, face, 0); f.group.scale.setScalar(s);
-        f.pose({ t, mode: a.mode ?? "stand", expr: a.expr ?? "neutral", walking: onWay, ...(a.hammer ? { strike: strike(t, a.hammer) } : {}) });
+        f.pose({ t, mode: a.mode ?? "stand", expr: a.expr ?? "neutral", walking: onWay && !a.carried, ...(a.hammer ? { strike: strike(t, a.hammer) } : {}) });
         f.group.visible = true;
         blob(x, y, z, 0.9 * s);
         continue;

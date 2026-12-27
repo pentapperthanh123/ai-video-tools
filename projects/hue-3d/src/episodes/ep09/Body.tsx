@@ -27,9 +27,9 @@ export const Ep09Body: React.FC = () => {
         <Sheet u={width / REF_W}>
           <Chapters />
           <PageWipe at={CH.c2.start} />
-          <PageWipe at={CH.c3.start} />
-          <BrushWipe at={CH.c4.start} />
-          <PageWipe at={CH.c5.start} />
+          <BrushWipe at={CH.c3.start} />
+          <PageWipe at={CH.c4.start} />
+          <BrushWipe at={CH.c5.start} />
           <TopBar tag="TẬP 09" chapters={CHAPTERS} />
         </Sheet>
       </ClockProvider>

@@ -50,8 +50,8 @@ const Chapter2: React.FC = () => {
   return (
     <>
       <NameBoard names={[{ at: B.c2_nh, text: "NGUYỄN HOÀNG", sub: "CẦU", bg: BLUE }]} until={a.b} y={345} w={800} size={92} />
-      <Pill x={W / 2} y={474} at={say("thông xe ngày")} until={a.b} size={40} bg={PAPER} fg={INK}>THÔNG XE</Pill>
-      <Big at={B.c2_ngay} until={a.b} y={578} size={112} color={GOLD} r={-1}>26/3/2025</Big>
+      <Pill x={W / 2} y={490} at={say("thông xe ngày")} until={a.b} size={40} bg={PAPER} fg={INK}>THÔNG XE</Pill>
+      <Big at={B.c2_ngay} until={a.b} y={600} size={112} color={GOLD} r={-1}>26/3/2025</Big>
       <Dim shot={b} at={B.c2_dai} until={dive} a={[-NH.X, NH.DECK, R]} b={[NH.X, NH.DECK, R]} color={PAPER} width={9} />
       <Near shot={b} at={B.c2_dai} until={dive} world={[4, NH.DECK, R]} dx={-196} size={112} color={GOLD}>380 m</Near>
       <Dim shot={b} at={B.c2_rong + 0.05} until={b.b} a={[-107, NH.WALK + 0.2, -NH.W]} b={[-107, NH.WALK + 0.2, NH.W]} color={PAPER} width={9} />
