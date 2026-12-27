@@ -84,7 +84,7 @@
       "claim": "Tháp Phước Duyên: dựng 1844 (tên đầu Từ Nhân), năm sau đổi tên, 7 tầng bát giác, cao 21 m, cầu thang xoắn, tầng 7 phải bắc thang. Đình Hương Nguyện (Pháp luân trên mái) đứng TRƯỚC tháp, sập trong bão 1904; năm 1907 bộ sườn đem vào phía trong dựng thành nơi thờ Địa Tạng",
       "source": ".agents/skills/genre-comic-hue/references/qa_checklist.md#fact-lock-micro",
       "verified": true,
-      "notes": "Thêm vị trí đình và việc dời sườn đình năm 1907. Nguồn từng ý: episodes/<tập>/sources.facts.json. Sửa ngày 25/12/2026."
+      "notes": "Nền móng đá của đình vẫn còn trước tháp. Không nói bà nội vua thọ 80 tuổi: bà sinh năm 1769, năm 1844 chưa tròn 80. Thêm vị trí đình và việc dời sườn đình năm 1907. Nguồn từng ý: episodes/<tập>/sources.facts.json. Sửa ngày 25/12/2026."
     },
     {
       "id": "ep11_lock",

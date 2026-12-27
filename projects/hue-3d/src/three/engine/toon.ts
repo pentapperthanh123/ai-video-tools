@@ -104,6 +104,7 @@ const CAST: readonly Outfit[] = [
   { jacket: "#2f7f6d", pants: "#f4f1ea", boots: "#2a2430", skin: "#ecc9a2", hat: "khandong", hair: "#241c1a", cap: "#1f4f46", dress: "#2f7f6d", sash: "#d9a441", robe: true, sleeve: 0.092, hem: "#1f5a4d" }, // 125 prince, green
   { jacket: "#7a5ab0", pants: "#f4f1ea", boots: "#2a2430", skin: "#f0cfa8", hat: "khandong", hair: "#241c1a", cap: "#4a3578", dress: "#7a5ab0", sash: "#d9a441", robe: true, sleeve: 0.092, hem: "#553c86" }, // 126 prince, violet
   { jacket: "#d9775a", pants: "#f4f1ea", boots: "#2a2430", skin: "#f5d3b0", hat: "khandong", hair: "#241c1a", cap: "#8c3b2a", dress: "#d9775a", sash: "#f0c04a", robe: true, sleeve: 0.092, hem: "#a84f38" }, // 127 prince, coral
+  { jacket: "#b8433a", pants: "#f4f1ea", boots: "#2a2430", skin: "#f0cfa8", hat: "granny", hair: "#eef1f4", dress: "#b8433a", sash: "#f0c04a", robe: true, sleeve: 0.1, hem: "#e8b23c" }, // 128 the king's grandmother: court red with a gold hem, white hair
 ];
 
 /** Huế townsfolk: áo dài in muted Huế colours over light trousers; every other one wears a nón lá. */

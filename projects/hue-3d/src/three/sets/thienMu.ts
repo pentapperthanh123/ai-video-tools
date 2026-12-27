@@ -57,6 +57,15 @@ export type ThienMuParams = {
   readonly ghost?: number;
   /** 0..1 the timber frame of the đình travels from the front to the back of the grounds; undefined = no frame */
   readonly carry?: number;
+  /** 0..1 the frame is taken apart: every post slides out, the top is lifted off its tenons (needs `carry`) */
+  readonly burst?: number;
+  /** the stone floor of the đình, still there today without the building */
+  readonly nen?: boolean;
+  /** 0..1 a gold line lights up around that floor */
+  readonly nenGlow?: number;
+  /** a village on the low land downstream, seen with the tower behind it; `ruin` 0..1 = the storm takes its roofs one after another */
+  readonly village?: boolean;
+  readonly ruin?: number;
   /** 0..1 roof and walls close around the frame: the hall of Địa Tạng */
   readonly diaTang?: number;
   /** 0..1 the line of characters on the bell of 1710 lights up */
@@ -199,16 +208,22 @@ const dinhFromGlb = () => {
   const top = root.getObjectByName("Dinh_Top");
   const roof = root.getObjectByName("Dinh_Roof");
   const wheel = root.getObjectByName("Dinh_Wheel");
-  const cols: Array<{ g: THREE.Object3D; i: number }> = [];
+  const cols: Array<{ g: THREE.Object3D; i: number; p: THREE.Vector3 }> = [];
   for (let i = 1; i <= 12; i++) {
     const c = root.getObjectByName(`Dinh_Col_${String(i).padStart(2, "0")}`);
-    if (c) cols.push({ g: c, i: i - 1 });
+    if (c) cols.push({ g: c, i: i - 1, p: c.position.clone() });
   }
   if (!base || !top || cols.length < 12) return dinh();
   const H = 3.7, y0 = 0.8;
   return {
     group: root,
     base,
+    /** burst 0..1: the timber frame taken apart, each post on its own way out */
+    burst: (k: number) => {
+      const e = (d: number) => smoother(clamp01(k * 1.5 - d));
+      cols.forEach(({ g, i, p }) => { const q = e(0.25 + 0.02 * i); g.position.set(p.x * (1 + 0.62 * q), p.y + (0.7 + 0.35 * (i % 3)) * q, p.z * (1 + 0.45 * q)); });
+      top.position.y += 3.1 * e(0);
+    },
     pose: (fall: number, spin: number, bare = false) => {
       const a = smoother(clamp01(fall / 0.4)), d = clamp01((fall - 0.4) / 0.6), f = d * d, th = 0.24 * a;
       cols.forEach(({ g, i }) => { const own = 0.12 * Math.sin(i * 2.3); g.rotation.z = -(th + (1.3 + own) * f); g.rotation.x = 0.5 * own * f; });
@@ -354,6 +369,28 @@ export const THIEN_MU: SetDef = {
     const D = dinhFromGlb(); place(D.group, TM.DINH);
     const ghostM = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd96e"), transparent: true, opacity: 0.72, depthWrite: true }), ghost = dinhFromGlb(); place(ghost.group, TM.DINH);
     ghost.group.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.material = ghostM; m.castShadow = m.receiveShadow = false; } });
+    const N = dinhFromGlb(), nenG = grp(); place(N.group, TM.DINH, 0, nenG); { const keep = new Set<THREE.Object3D>(); N.base.traverse((o) => keep.add(o)); N.group.traverse((o) => { if ((o as THREE.Mesh).isMesh && !keep.has(o)) o.visible = false; }); }
+    const rimM = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd24a").multiplyScalar(1.5), transparent: true, opacity: 0 }), rimG = grp();
+    for (const s of [-1, 1]) for (const [w, d, x, z] of [[9.9, 0.3, 0, s * 4.8], [0.3, 9.9, s * 4.8, 0]] as const) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), rimM); m.position.set(TM.DINH[0] + x, Y + 0.84, TM.DINH[2] + z); m.layers.set(NOINK); rimG.add(m); }
+    // ---- the village of 1904: thatched and tiled houses in rows; bodies and roofs are instanced, so forty houses cost four draws
+    const vilG = grp(), rv = rng(1904), HN = 44, homes = Array.from({ length: HN }, (_, i) => { const c = i % 4, q = Math.floor(i / 4), x = 132 + q * 13.5 + (rv() - 0.5) * 4, z = -44 + c * 21 + (q % 2) * 9 + (rv() - 0.5) * 5; return { x, z, yaw: (rv() - 0.5) * 0.7, s: 0.92 + rv() * 0.3, tile: i % 5 === 2, at: clamp01(((x - 132) / 150) * 0.55 + rv() * 0.3), k: rv() }; });
+    const wallM = flat("#e2c58e"), postM = flat("#7f5338"), thatchM = flat("#cfa85c"), tileM = flat("#b5553a");
+    const inst = (g: THREE.BufferGeometry, m: THREE.Material, n = HN) => { const im = new THREE.InstancedMesh(g, m, n); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; vilG.add(im); return im; };
+    const vBody = inst(boxC(0, 1.3, 0, 7.4, 2.6, 4.8), wallM), vFloor = inst(boxC(0, 2.61, 0, 6.8, 0.06, 4.2), flat("#6b4a35")), vDoor = inst(boxC(0, 1.05, 2.42, 1.5, 2.1, 0.14), postM), vPost = [-3.4, -1.2, 1.2, 3.4].map((x) => inst(rod([x, 0, 3.4], [x, 2.7, 3.4], 0.14, 7), postM));
+    const vThatch = inst(rectRoof(9.4, 8.2, 4.8, 3.1, 0), thatchM), vTile = inst(rectRoof(9.0, 7.8, 5.6, 2.5, 0), tileM);
+    const vm = new THREE.Matrix4(), vq = new THREE.Quaternion(), ve = new THREE.Euler(), vp = new THREE.Vector3(), vs = new THREE.Vector3(), HIDE = new THREE.Matrix4().makeScale(0, 0, 0);
+    const poseVillage = (ruin: number) => {
+      homes.forEach((h, i) => {
+        const y = hillY(h.x, h.z), u = clamp01((ruin * 1.35 - h.at) / 0.4), f = u * u * (3 - 2 * u), fly = u > 0 ? u : 0;
+        vq.setFromEuler(ve.set(0.12 * f * (h.k - 0.5), h.yaw, -0.3 * f)); vm.compose(vp.set(h.x, y, h.z), vq, vs.set(h.s, h.s * (1 - 0.62 * f), h.s));
+        for (const b of [vBody, vFloor, vDoor, ...vPost]) b.setMatrixAt(i, vm);
+        // the roof lifts with the gust, turns over and comes down beside the house, away from the wind
+        vq.setFromEuler(ve.set(2.2 * fly * (h.k - 0.35), h.yaw + 1.6 * fly * h.k, -2.4 * fly * (0.6 + 0.4 * h.k)));
+        vm.compose(vp.set(h.x + 13 * fly * (0.7 + h.k), y + 2.6 * h.s * (1 - fly) + 11 * fly * (1 - fly) * (0.7 + h.k) + 1.0 * fly, h.z + 4 * fly * (h.k - 0.5)), vq, vs.setScalar(h.s));
+        vThatch.setMatrixAt(i, h.tile ? HIDE : vm); vTile.setMatrixAt(i, h.tile ? vm : HIDE);
+      });
+      for (const b of [vBody, vFloor, vDoor, ...vPost, vThatch, vTile]) b.instanceMatrix.needsUpdate = true;
+    };
     const F = dinhFromGlb(), frameG = grp(); F.group.scale.setScalar(0.98); frameG.add(F.group); F.pose(0, 0, true); F.base.visible = false;
     const daG = grp(), daShell = new THREE.Group(), [dx, , dz] = TM.DIATANG;
     mk((b) => b.add(boxC(dx, Y + 0.38, dz, 13.6, 0.78, 11.6, 3), S).add(boxC(dx, Y + 0.2, dz + 6.2, 6, 0.4, 0.9, 3), S), daG);
@@ -446,7 +483,9 @@ export const THIEN_MU: SetDef = {
         const gk = clamp01(q.ghost ?? 0); ghost.group.visible = era === "now" && gk > 0.01; if (ghost.group.visible) { ghostM.opacity = 0.72 * gk; ghost.pose(0, q.wheel ?? 0.5 * t); }
         // its frame: from the front, past the tower and over the gate, to the back
         const c = q.carry, da = q.diaTang ?? (era === "now" && c === undefined ? 1 : 0);
-        frameG.visible = c !== undefined || da > 0.01;
+        frameG.visible = c !== undefined || da > 0.01; F.pose(0, 0, true); F.burst(clamp01(q.burst ?? 0));
+        nenG.visible = !!q.nen && !D.group.visible; const rk = clamp01(q.nenGlow ?? 0); rimG.visible = rk > 0.01; rimM.opacity = rk;
+        vilG.visible = !!q.village; if (vilG.visible) poseVillage(clamp01(q.ruin ?? 0));
         if (frameG.visible) { const k = clamp01(c ?? 1); frameG.position.set(...framePos(k)); frameG.rotation.z = 0.08 * Math.sin(2 * Math.PI * smoother(k)); }
         daG.visible = era === "now" || da > 0.01 || c !== undefined; daShell.visible = da > 0.01; if (daShell.visible) { const k = smoother(da); daShell.position.y = Y + (1 - k) * 7; daShell.scale.set(1, 0.6 + 0.4 * k, 1); }
         // relics

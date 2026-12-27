@@ -1,31 +1,320 @@
 [
-  {"key": "c1_truoc", "scene": "ep10-c1-hook", "at": "ngay trước ngọn tháp", "what": "Chỗ trống trước tháp"},
-  {"key": "c1_dinh", "scene": "ep10-c1-hook", "at": "một ngôi đình", "what": "Bóng ngôi đình hiện ra"},
-  {"key": "c1_banhxe", "scene": "ep10-c1-hook", "at": "bánh xe", "what": "Bánh xe trên nóc"},
-  {"key": "c1_quay", "scene": "ep10-c1-hook", "at": "là quay", "what": "Bánh xe quay"},
-  {"key": "c1_dau", "scene": "ep10-c1-hook", "at": "đâu rồi", "what": "ĐÂU RỒI?"},
-  {"key": "c2_1844", "scene": "ep10-c2-thap", "at": "bốn mươi tư", "what": "Mốc 1844"},
-  {"key": "c2_dung", "scene": "ep10-c2-thap", "at": "dựng ngọn tháp", "what": "Tháp mọc lên"},
-  {"key": "c2_tunhan", "scene": "ep10-c2-thap", "at": "từ nhân", "what": "Tên đầu: TỪ NHÂN"},
-  {"key": "c2_phuocduyen", "scene": "ep10-c2-thap", "at": "phước duyên", "what": "Tên sau: PHƯỚC DUYÊN"},
-  {"key": "c3_21", "scene": "ep10-c3-tang", "at": "hai mươi mốt mét", "what": "Thước cao 21 m"},
-  {"key": "c3_mat", "scene": "ep10-c3-tang", "at": "tám mặt", "what": "8 mặt"},
-  {"key": "c3_tang", "scene": "ep10-c3-tang", "at": "bảy tầng", "what": "Đếm 7 tầng"},
-  {"key": "c3_phat", "scene": "ep10-c3-tang", "at": "thờ phật", "what": "Mỗi tầng thờ Phật"},
-  {"key": "c3_thang", "scene": "ep10-c3-tang", "at": "cầu thang xoắn ốc", "what": "Cầu thang xoắn ốc"},
-  {"key": "c3_bacthang", "scene": "ep10-c3-tang", "at": "phải bắc thang", "what": "Tầng 7 phải bắc thang"},
-  {"key": "c3_300", "scene": "ep10-c3-tang", "at": "ba trăm ki", "what": "Tượng Phật 300 kg"},
-  {"key": "c4_dinh", "scene": "ep10-c4-dinh", "at": "đình hương nguyện", "what": "Tên ĐÌNH HƯƠNG NGUYỆN"},
-  {"key": "c4_phapluan", "scene": "ep10-c4-dinh", "at": "pháp luân", "what": "Ghim bánh xe Pháp luân"},
-  {"key": "c4_gio", "scene": "ep10-c4-dinh", "at": "xoay theo", "what": "Bánh xe xoay theo gió"},
-  {"key": "c4_1904", "scene": "ep10-c4-bao", "at": "linh bốn", "what": "Bão Giáp Thìn 1904"},
-  {"key": "c4_sap", "scene": "ep10-c4-bao", "at": "đình sập xuống", "what": "Đình sập"},
-  {"key": "c4_tt", "scene": "ep10-c4-bao", "at": "bốn vài cầu", "what": "Trường Tiền cũng gãy"},
-  {"key": "c5_khong", "scene": "ep10-c5-doi", "at": "không mất hẳn", "what": "KHÔNG MẤT HẲN"},
-  {"key": "c5_1907", "scene": "ep10-c5-doi", "at": "linh bảy", "what": "Mốc 1907"},
-  {"key": "c5_suon", "scene": "ep10-c5-doi", "at": "bộ sườn", "what": "Bộ sườn gỗ của đình"},
-  {"key": "c5_vao", "scene": "ep10-c5-doi", "at": "vào phía trong", "what": "Dời vào phía trong"},
-  {"key": "c5_diatang", "scene": "ep10-c5-doi", "at": "địa tạng", "what": "Điện thờ ĐỊA TẠNG"},
-  {"key": "c5_ditiep", "scene": "ep10-c5-chot", "at": "đi tiếp qua", "what": "Đi tiếp qua ngọn tháp"},
-  {"key": "c5_trongdo", "scene": "ep10-c5-chot", "at": "đang ở trong đó", "what": "Ngôi đình ở trong đó"}
+  {
+    "key": "c1_chup",
+    "scene": "ep10-c1-hook",
+    "at": "chụp hình",
+    "what": "chụp hình"
+  },
+  {
+    "key": "c1_dung",
+    "scene": "ep10-c1-hook",
+    "at": "đang đứng",
+    "what": "đang đứng"
+  },
+  {
+    "key": "c1_nen",
+    "scene": "ep10-c1-hook",
+    "at": "nền của",
+    "what": "nền của"
+  },
+  {
+    "key": "c1_dinh",
+    "scene": "ep10-c1-hook",
+    "at": "ngôi đình",
+    "what": "ngôi đình"
+  },
+  {
+    "key": "c1_banhxe",
+    "scene": "ep10-c1-hoi",
+    "at": "bánh xe",
+    "what": "bánh xe"
+  },
+  {
+    "key": "c1_quay",
+    "scene": "ep10-c1-hoi",
+    "at": "quay",
+    "what": "quay"
+  },
+  {
+    "key": "c1_dau",
+    "scene": "ep10-c1-hoi",
+    "at": "đâu rồi",
+    "what": "đâu rồi"
+  },
+  {
+    "key": "c2_1844",
+    "scene": "ep10-c2-tho",
+    "at": "một nghìn tám trăm",
+    "what": "một nghìn tám trăm"
+  },
+  {
+    "key": "c2_tho",
+    "scene": "ep10-c2-tho",
+    "at": "mừng thọ bà nội",
+    "what": "mừng thọ bà nội"
+  },
+  {
+    "key": "c2_kieu",
+    "scene": "ep10-c2-tho",
+    "at": "mừng thọ kiểu",
+    "what": "mừng thọ kiểu"
+  },
+  {
+    "key": "c2_dung",
+    "scene": "ep10-c2-tho",
+    "at": "dựng hẳn",
+    "what": "dựng hẳn"
+  },
+  {
+    "key": "c2_bay",
+    "scene": "ep10-c2-tho",
+    "at": "bảy tầng",
+    "what": "bảy tầng"
+  },
+  {
+    "key": "c2_21",
+    "scene": "ep10-c2-tho",
+    "at": "hai mươi mốt",
+    "what": "hai mươi mốt"
+  },
+  {
+    "key": "c2_truoc",
+    "scene": "ep10-c2-dinh",
+    "at": "ngay trước",
+    "what": "ngay trước"
+  },
+  {
+    "key": "c2_go",
+    "scene": "ep10-c2-dinh",
+    "at": "đình gỗ",
+    "what": "đình gỗ"
+  },
+  {
+    "key": "c2_bagian",
+    "scene": "ep10-c2-dinh",
+    "at": "ba gian",
+    "what": "ba gian"
+  },
+  {
+    "key": "c2_ten",
+    "scene": "ep10-c2-dinh",
+    "at": "hương nguyện",
+    "what": "hương nguyện"
+  },
+  {
+    "key": "c3_nghi",
+    "scene": "ep10-c3-banhxe",
+    "at": "nghỉ chân",
+    "what": "nghỉ chân"
+  },
+  {
+    "key": "c3_le",
+    "scene": "ep10-c3-banhxe",
+    "at": "vào lễ",
+    "what": "vào lễ"
+  },
+  {
+    "key": "c3_banhxe",
+    "scene": "ep10-c3-banhxe",
+    "at": "bánh xe trên",
+    "what": "bánh xe trên"
+  },
+  {
+    "key": "c3_phapluan",
+    "scene": "ep10-c3-banhxe",
+    "at": "pháp luân",
+    "what": "pháp luân"
+  },
+  {
+    "key": "c3_phat",
+    "scene": "ep10-c3-banhxe",
+    "at": "biểu tượng",
+    "what": "biểu tượng"
+  },
+  {
+    "key": "c3_gio",
+    "scene": "ep10-c3-banhxe",
+    "at": "gió thổi",
+    "what": "gió thổi"
+  },
+  {
+    "key": "c3_xoay",
+    "scene": "ep10-c3-banhxe",
+    "at": "xoay",
+    "what": "xoay"
+  },
+  {
+    "key": "c3_60",
+    "scene": "ep10-c3-60nam",
+    "at": "sáu mươi",
+    "what": "sáu mươi"
+  },
+  {
+    "key": "c3_don",
+    "scene": "ep10-c3-60nam",
+    "at": "đón gió",
+    "what": "đón gió"
+  },
+  {
+    "key": "c4_ngay",
+    "scene": "ep10-c4-bao",
+    "at": "mười một",
+    "what": "mười một"
+  },
+  {
+    "key": "c4_1904",
+    "scene": "ep10-c4-bao",
+    "at": "một nghìn chín trăm",
+    "what": "một nghìn chín trăm"
+  },
+  {
+    "key": "c4_bao",
+    "scene": "ep10-c4-bao",
+    "at": "bão lớn",
+    "what": "bão lớn"
+  },
+  {
+    "key": "c4_22",
+    "scene": "ep10-c4-bao",
+    "at": "hai mươi hai",
+    "what": "hai mươi hai"
+  },
+  {
+    "key": "c4_pha",
+    "scene": "ep10-c4-bao",
+    "at": "phá hủy",
+    "what": "phá hủy"
+  },
+  {
+    "key": "c4_thap",
+    "scene": "ep10-c4-sap",
+    "at": "ngọn tháp",
+    "what": "ngọn tháp"
+  },
+  {
+    "key": "c4_go",
+    "scene": "ep10-c4-sap",
+    "at": "ngôi đình gỗ",
+    "what": "ngôi đình gỗ"
+  },
+  {
+    "key": "c4_sap",
+    "scene": "ep10-c4-sap",
+    "at": "sập",
+    "what": "sập"
+  },
+  {
+    "key": "c5_het",
+    "scene": "ep10-c5-mong",
+    "at": "hết",
+    "what": "hết"
+  },
+  {
+    "key": "c5_mong",
+    "scene": "ep10-c5-mong",
+    "at": "mộng",
+    "what": "mộng"
+  },
+  {
+    "key": "c5_thao",
+    "scene": "ep10-c5-mong",
+    "at": "tháo ra",
+    "what": "tháo ra"
+  },
+  {
+    "key": "c5_rap",
+    "scene": "ep10-c5-mong",
+    "at": "ráp lại",
+    "what": "ráp lại"
+  },
+  {
+    "key": "c5_1907",
+    "scene": "ep10-c5-doi",
+    "at": "một nghìn chín trăm",
+    "what": "một nghìn chín trăm"
+  },
+  {
+    "key": "c5_sua",
+    "scene": "ep10-c5-doi",
+    "at": "sửa chùa",
+    "what": "sửa chùa"
+  },
+  {
+    "key": "c5_suon",
+    "scene": "ep10-c5-doi",
+    "at": "bộ khung gỗ",
+    "what": "bộ khung gỗ"
+  },
+  {
+    "key": "c5_vao",
+    "scene": "ep10-c5-doi",
+    "at": "vào phía sau",
+    "what": "vào phía sau"
+  },
+  {
+    "key": "c5_diatang",
+    "scene": "ep10-c5-doi",
+    "at": "địa tạng",
+    "what": "địa tạng"
+  },
+  {
+    "key": "c5_khong",
+    "scene": "ep10-c5-nen",
+    "at": "không mất",
+    "what": "không mất"
+  },
+  {
+    "key": "c5_doicho",
+    "scene": "ep10-c5-nen",
+    "at": "dời đi",
+    "what": "dời đi"
+  },
+  {
+    "key": "c5_nen",
+    "scene": "ep10-c5-nen",
+    "at": "cái nền",
+    "what": "cái nền"
+  },
+  {
+    "key": "c5_lantoi",
+    "scene": "ep10-c5-chot",
+    "at": "lần tới",
+    "what": "lần tới"
+  },
+  {
+    "key": "c5_chan",
+    "scene": "ep10-c5-chot",
+    "at": "xuống chân",
+    "what": "xuống chân"
+  },
+  {
+    "key": "c5_quathap",
+    "scene": "ep10-c5-chot",
+    "at": "qua tháp",
+    "what": "qua tháp"
+  },
+  {
+    "key": "c5_dien",
+    "scene": "ep10-c5-chot",
+    "at": "qua chính điện",
+    "what": "qua chính điện"
+  },
+  {
+    "key": "c5_sau",
+    "scene": "ep10-c5-chot",
+    "at": "phía sau",
+    "what": "phía sau"
+  },
+  {
+    "key": "c5_bosuon",
+    "scene": "ep10-c5-chot",
+    "at": "bộ khung gỗ",
+    "what": "bộ khung gỗ"
+  },
+  {
+    "key": "c5_odo",
+    "scene": "ep10-c5-chot",
+    "at": "ở đó",
+    "what": "ở đó"
+  }
 ]

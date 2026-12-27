@@ -9,7 +9,7 @@ import { TIMING } from "./timing";
 const base = makeEpisode3D({
   ep: "ep10",
   name: "EP10-Thap-Phuoc-Duyen-1904",
-  title: "Trước tháp Thiên Mụ từng có một ngôi đình. Giờ nó ở đâu?",
+  title: "Trước tháp Thiên Mụ, dưới chân bạn là nền một ngôi đình đã mất",
   timing: TIMING,
   body: { sets: SETS, shots: SHOTS, overlays: [] },
   cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },

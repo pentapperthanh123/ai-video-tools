@@ -14,4 +14,4 @@ Biểu đồ dữ liệu: cột, đường, số đếm, chạy theo VO. Vẽ b�
 - Chuyển động tính từ `useCurrentFrame()` (qua `useReveal`), nên cần `<RevealProvider>` để hiện theo lời đọc.
 - Không cắt gốc trục của `BarRace`, không vẽ thanh sai tỉ lệ.
 
-Đang dùng ở: `projects/hue-3d/src/episodes/ep09/`. Skill tham khảo: `dataviz`.
+Đang dùng ở: `projects/hue-3d/src/episodes/ep09/`, `ep10/`. Skill tham khảo: `dataviz`.

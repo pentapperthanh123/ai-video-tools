@@ -1,9 +1,9 @@
 {
   "_doc": [
-    "EP10 v4 (25/12/2026): sửa lỗi dữ kiện (đình Hương Nguyện ở phía TRƯỚC tháp); kết bằng số phận thật của ngôi đình: bộ sườn được dời vào trong năm 1907 để thờ Địa Tạng."
+    "EP10 v5 (27/12/2026): viết lại thành chuyện đi tìm ngôi đình. Mở và kết cùng ở cái nền đá dưới chân khách. Bỏ đoạn liệt kê số liệu tháp và vụ cầu Trường Tiền (đã có ở ep04). Không đọc 'thọ 80 tuổi': bà sinh năm 1769, năm 1844 chưa tròn 80."
   ],
   "ep": "ep10",
-  "version": 4,
+  "version": 5,
   "engine": "vieneu",
   "voice": "hai-dang",
   "tempo": 1.0,
@@ -15,45 +15,44 @@
   "chapters": [
     {
       "id": "c1",
-      "title": "Ngôi đình mất tích"
+      "title": "Dưới chân bạn"
     },
     {
       "id": "c2",
-      "title": "Tháp Từ Nhân 1844"
+      "title": "Mừng thọ bà nội"
     },
     {
       "id": "c3",
-      "title": "Bảy tầng, 21 m"
+      "title": "Bánh xe trên nóc"
     },
     {
       "id": "c4",
-      "title": "Bão Giáp Thìn 1904"
+      "title": "Bão 11/9/1904"
     },
     {
       "id": "c5",
-      "title": "Ngôi đình dời chỗ"
+      "title": "Tháo ra, ráp lại"
     }
   ],
   "scenes": [
     {
       "id": "ep10-c1-hook",
       "chapter": "c1",
-      "displayText": "Ngay trước ngọn tháp này từng có một ngôi đình, trên nóc gắn bánh xe, gió thổi là quay. Giờ ngôi đình đó đâu rồi?",
-      "spokenText": "Ngay trước ngọn tháp này từng có một ngôi đình, trên nóc gắn bánh xe, gió thổi là quay. Giờ ngôi đình đó đâu rồi?",
-      "text": "Ngay trước ngọn tháp này từng có một ngôi đình, trên nóc gắn bánh xe, gió thổi là quay. Giờ ngôi đình đó đâu rồi?",
+      "displayText": "Lên chùa Thiên Mụ chụp hình với tháp, có thể bạn đang đứng trên nền của một ngôi đình đã mất.",
+      "spokenText": "Lên chùa Thiên Mụ chụp hình với tháp, có thể bạn đang đứng trên nền của một ngôi đình đã mất.",
+      "text": "Lên chùa Thiên Mụ chụp hình với tháp, có thể bạn đang đứng trên nền của một ngôi đình đã mất.",
       "captions": [
-        "Ngay trước ngọn tháp này",
-        "từng có một ngôi đình,",
-        "trên nóc gắn bánh xe, gió thổi là quay.",
-        "Giờ ngôi đình đó đâu rồi?"
+        "Lên chùa Thiên Mụ chụp hình với tháp,",
+        "có thể bạn đang đứng",
+        "trên nền của một ngôi đình đã mất."
       ],
       "phrases": [
         {
-          "say": "Ngay trước ngọn tháp này từng có một ngôi đình, trên nóc gắn bánh xe, gió thổi là quay.",
-          "pause": 0.26,
+          "say": "Lên chùa Thiên Mụ chụp hình với tháp, có thể bạn đang đứng trên nền của một ngôi đình đã mất.",
+          "pause": 0,
           "comma": 0.18,
           "temperature": 0.87,
-          "top_k": 28,
+          "top_k": 27,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
@@ -62,17 +61,49 @@
           "delivery": {
             "style": "mo_dau",
             "energy": 3,
-            "why": "Hình ảnh lạ"
+            "why": "Kéo người xem vào ngay chỗ họ từng đứng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep10-c1-hoi",
+      "chapter": "c1",
+      "displayText": "Trên nóc đình có một bánh xe, gió thổi là quay. Giờ nó đâu rồi?",
+      "spokenText": "Trên nóc đình có một bánh xe, gió thổi là quay. Giờ nó đâu rồi?",
+      "text": "Trên nóc đình có một bánh xe, gió thổi là quay. Giờ nó đâu rồi?",
+      "captions": [
+        "Trên nóc đình có một bánh xe,",
+        "gió thổi là quay.",
+        "Giờ nó đâu rồi?"
+      ],
+      "phrases": [
+        {
+          "say": "Trên nóc đình có một bánh xe, gió thổi là quay.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "Chi tiết lạ"
           }
         },
         {
-          "say": "Giờ ngôi đình đó đâu rồi?",
-          "pause": 0.0,
+          "say": "Giờ nó đâu rồi?",
+          "pause": 0,
           "comma": 0.18,
-          "temperature": 0.87,
-          "top_k": 30,
-          "top_p": 0.95,
-          "repetition_penalty": 1.18,
+          "temperature": 0.86,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
           "pause_scale": 1.0,
           "speed": 1.0,
           "take": 1,
@@ -86,216 +117,211 @@
       "gap_after_sec": 0.42
     },
     {
-      "id": "ep10-c2-thap",
+      "id": "ep10-c2-tho",
       "chapter": "c2",
-      "displayText": "Quay lại năm 1844. Vua Thiệu Trị cho dựng ngọn tháp ở chùa Thiên Mụ, đặt tên là Từ Nhân. Năm sau, tháp đổi tên thành Phước Duyên.",
-      "spokenText": "Quay lại năm một nghìn tám trăm bốn mươi tư. Vua Thiệu Trị cho dựng ngọn tháp ở chùa Thiên Mụ, đặt tên là Từ Nhân. Năm sau, tháp đổi tên thành Phước Duyên.",
-      "text": "Quay lại năm một nghìn tám trăm bốn mươi tư. Vua Thiệu Trị cho dựng ngọn tháp ở chùa Thiên Mụ, đặt tên là Từ Nhân. Năm sau, tháp đổi tên thành Phước Duyên.",
+      "displayText": "Năm 1844, vua Thiệu Trị mừng thọ bà nội. Mừng thọ kiểu nhà vua: dựng hẳn một ngọn tháp bảy tầng, cao 21 mét.",
+      "spokenText": "Năm một nghìn tám trăm bốn mươi bốn, vua Thiệu Trị mừng thọ bà nội. Mừng thọ kiểu nhà vua, dựng hẳn một ngọn tháp bảy tầng, cao hai mươi mốt mét.",
+      "text": "Năm một nghìn tám trăm bốn mươi bốn, vua Thiệu Trị mừng thọ bà nội. Mừng thọ kiểu nhà vua, dựng hẳn một ngọn tháp bảy tầng, cao hai mươi mốt mét.",
       "captions": [
-        "Quay lại năm 1844.",
-        "Vua Thiệu Trị cho dựng ngọn tháp",
-        "ở chùa Thiên Mụ,",
-        "đặt tên là Từ Nhân.",
-        "Năm sau,",
-        "tháp đổi tên thành Phước Duyên."
+        "Năm 1844,",
+        "vua Thiệu Trị mừng thọ bà nội.",
+        "Mừng thọ kiểu nhà vua:",
+        "dựng hẳn một ngọn tháp",
+        "bảy tầng, cao 21 mét."
       ],
       "phrases": [
         {
-          "say": "Quay lại năm một nghìn tám trăm bốn mươi tư.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 26,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "Lùi thời gian"
-          }
-        },
-        {
-          "say": "Vua Thiệu Trị cho dựng ngọn tháp ở chùa Thiên Mụ, đặt tên là Từ Nhân.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 26,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "Tên gốc"
-          }
-        },
-        {
-          "say": "Năm sau, tháp đổi tên thành Phước Duyên.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.84,
-          "top_k": 27,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "nhan",
-            "energy": 2,
-            "why": "Đổi tên"
-          }
-        }
-      ],
-      "gap_after_sec": 0.42
-    },
-    {
-      "id": "ep10-c3-tang",
-      "chapter": "c3",
-      "displayText": "Tháp cao 21 m, tám mặt, bảy tầng, càng lên cao càng nhỏ lại. Tầng nào cũng thờ Phật, bên trong có cầu thang xoắn ốc. Riêng tầng bảy phải bắc thang mới lên được, trên đó có pho tượng Phật nặng 300 kg.",
-      "spokenText": "Tháp cao hai mươi mốt mét, tám mặt, bảy tầng, càng lên cao càng nhỏ lại. Tầng nào cũng thờ Phật, bên trong có cầu thang xoắn ốc. Riêng tầng bảy phải bắc thang mới lên được, trên đó có pho tượng Phật nặng ba trăm ki lô gam.",
-      "text": "Tháp cao hai mươi mốt mét, tám mặt, bảy tầng, càng lên cao càng nhỏ lại. Tầng nào cũng thờ Phật, bên trong có cầu thang xoắn ốc. Riêng tầng bảy phải bắc thang mới lên được, trên đó có pho tượng Phật nặng ba trăm ki lô gam.",
-      "captions": [
-        "Tháp cao 21 m, tám mặt, bảy tầng,",
-        "càng lên cao càng nhỏ lại.",
-        "Tầng nào cũng thờ Phật,",
-        "bên trong có cầu thang xoắn ốc.",
-        "Riêng tầng bảy phải bắc thang mới lên được,",
-        "trên đó có pho tượng Phật nặng 300 kg."
-      ],
-      "phrases": [
-        {
-          "say": "Tháp cao hai mươi mốt mét, tám mặt, bảy tầng, càng lên cao càng nhỏ lại.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 25,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "giai_thich",
-            "energy": 2,
-            "why": "Tả tháp"
-          }
-        },
-        {
-          "say": "Tầng nào cũng thờ Phật, bên trong có cầu thang xoắn ốc.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 26,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "Bên trong tháp"
-          }
-        },
-        {
-          "say": "Riêng tầng bảy phải bắc thang mới lên được, trên đó có pho tượng Phật nặng ba trăm ki lô gam.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.95,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.02,
-          "take": 1,
-          "delivery": {
-            "style": "bat_ngo",
-            "energy": 2,
-            "why": "Chi tiết ít người biết"
-          }
-        }
-      ],
-      "gap_after_sec": 0.42
-    },
-    {
-      "id": "ep10-c4-dinh",
-      "chapter": "c4",
-      "displayText": "Còn phía trước tháp là đình Hương Nguyện. Trên nóc đình có bánh xe Pháp luân, biểu tượng của nhà Phật, xoay theo chiều gió.",
-      "spokenText": "Còn phía trước tháp là đình Hương Nguyện. Trên nóc đình có bánh xe Pháp luân, biểu tượng của nhà Phật, xoay theo chiều gió.",
-      "text": "Còn phía trước tháp là đình Hương Nguyện. Trên nóc đình có bánh xe Pháp luân, biểu tượng của nhà Phật, xoay theo chiều gió.",
-      "captions": [
-        "Còn phía trước tháp là đình Hương Nguyện.",
-        "Trên nóc đình có bánh xe Pháp luân,",
-        "biểu tượng của nhà Phật,",
-        "xoay theo chiều gió."
-      ],
-      "phrases": [
-        {
-          "say": "Còn phía trước tháp là đình Hương Nguyện.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 26,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "Quay lại ngôi đình"
-          }
-        },
-        {
-          "say": "Trên nóc đình có bánh xe Pháp luân, biểu tượng của nhà Phật, xoay theo chiều gió.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 25,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "giai_thich",
-            "energy": 2,
-            "why": "Bánh xe Pháp luân"
-          }
-        }
-      ],
-      "gap_after_sec": 0.26
-    },
-    {
-      "id": "ep10-c4-bao",
-      "chapter": "c4",
-      "displayText": "Rồi trận bão năm Giáp Thìn 1904 ập tới, đình sập xuống. Cũng năm đó, bão cuốn trôi bốn vài cầu Trường Tiền.",
-      "spokenText": "Rồi trận bão năm Giáp Thìn một nghìn chín trăm linh bốn ập tới, đình sập xuống. Cũng năm đó, bão cuốn trôi bốn vài cầu Trường Tiền.",
-      "text": "Rồi trận bão năm Giáp Thìn một nghìn chín trăm linh bốn ập tới, đình sập xuống. Cũng năm đó, bão cuốn trôi bốn vài cầu Trường Tiền.",
-      "captions": [
-        "Rồi trận bão năm Giáp Thìn 1904 ập tới,",
-        "đình sập xuống.",
-        "Cũng năm đó,",
-        "bão cuốn trôi bốn vài cầu Trường Tiền."
-      ],
-      "phrases": [
-        {
-          "say": "Rồi trận bão năm Giáp Thìn một nghìn chín trăm linh bốn ập tới, đình sập xuống.",
-          "pause": 0.26,
+          "say": "Năm một nghìn tám trăm bốn mươi bốn, vua Thiệu Trị mừng thọ bà nội.",
+          "pause": 0.3,
           "comma": 0.18,
           "temperature": 0.85,
           "top_k": 27,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.01,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Lùi về gốc chuyện"
+          }
+        },
+        {
+          "say": "Mừng thọ kiểu nhà vua, dựng hẳn một ngọn tháp bảy tầng, cao hai mươi mốt mét.",
+          "pause": 0,
+          "comma": 0.24,
+          "temperature": 0.87,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Hóm, so với quà thường"
+          }
+        }
+      ],
+      "gap_after_sec": 0.28
+    },
+    {
+      "id": "ep10-c2-dinh",
+      "chapter": "c2",
+      "displayText": "Ngay trước tháp, vua cho dựng thêm một ngôi đình gỗ ba gian, tên là Hương Nguyện.",
+      "spokenText": "Ngay trước tháp, vua cho dựng thêm một ngôi đình gỗ ba gian, tên là Hương Nguyện.",
+      "text": "Ngay trước tháp, vua cho dựng thêm một ngôi đình gỗ ba gian, tên là Hương Nguyện.",
+      "captions": [
+        "Ngay trước tháp, vua cho dựng thêm",
+        "một ngôi đình gỗ ba gian,",
+        "tên là Hương Nguyện."
+      ],
+      "phrases": [
+        {
+          "say": "Ngay trước tháp, vua cho dựng thêm một ngôi đình gỗ ba gian, tên là Hương Nguyện.",
+          "pause": 0,
+          "comma": 0.18,
+          "temperature": 0.85,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Nhân vật chính ra mắt"
+          }
+        }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep10-c3-banhxe",
+      "chapter": "c3",
+      "displayText": "Đình này là nơi vua nghỉ chân trước khi vào lễ chùa. Còn bánh xe trên nóc là Pháp luân, biểu tượng của nhà Phật. Gió thổi chiều nào, bánh xe xoay chiều đó.",
+      "spokenText": "Đình này là nơi vua nghỉ chân trước khi vào lễ chùa. Còn bánh xe trên nóc là Pháp luân, biểu tượng của nhà Phật. Gió thổi chiều nào, bánh xe xoay chiều đó.",
+      "text": "Đình này là nơi vua nghỉ chân trước khi vào lễ chùa. Còn bánh xe trên nóc là Pháp luân, biểu tượng của nhà Phật. Gió thổi chiều nào, bánh xe xoay chiều đó.",
+      "captions": [
+        "Đình này là nơi vua nghỉ chân",
+        "trước khi vào lễ chùa.",
+        "Còn bánh xe trên nóc là Pháp luân,",
+        "biểu tượng của nhà Phật.",
+        "Gió thổi chiều nào,",
+        "bánh xe xoay chiều đó."
+      ],
+      "phrases": [
+        {
+          "say": "Đình này là nơi vua nghỉ chân trước khi vào lễ chùa.",
+          "pause": 0.28,
+          "comma": 0.18,
+          "temperature": 0.85,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Công dụng"
+          }
+        },
+        {
+          "say": "Còn bánh xe trên nóc là Pháp luân, biểu tượng của nhà Phật.",
+          "pause": 0.28,
+          "comma": 0.18,
+          "temperature": 0.85,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Giải nghĩa bánh xe"
+          }
+        },
+        {
+          "say": "Gió thổi chiều nào, bánh xe xoay chiều đó.",
+          "pause": 0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 2,
+            "why": "Nhịp nhẹ, dễ nhớ"
+          }
+        }
+      ],
+      "gap_after_sec": 0.3
+    },
+    {
+      "id": "ep10-c3-60nam",
+      "chapter": "c3",
+      "displayText": "Sáu mươi năm, ngôi đình đứng đó đón gió.",
+      "spokenText": "Sáu mươi năm, ngôi đình đứng đó đón gió.",
+      "text": "Sáu mươi năm, ngôi đình đứng đó đón gió.",
+      "captions": [
+        "Sáu mươi năm,",
+        "ngôi đình đứng đó đón gió."
+      ],
+      "phrases": [
+        {
+          "say": "Sáu mươi năm, ngôi đình đứng đó đón gió.",
+          "pause": 0,
+          "comma": 0.24,
+          "temperature": 0.83,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 0.98,
+          "take": 1,
+          "delivery": {
+            "style": "tram",
+            "energy": 1,
+            "why": "Lặng trước bão"
+          }
+        }
+      ],
+      "gap_after_sec": 0.45
+    },
+    {
+      "id": "ep10-c4-bao",
+      "chapter": "c4",
+      "displayText": "Rồi ngày 11 tháng 9 năm 1904, bão lớn đổ vào Huế. Cả vùng có khoảng 22.000 ngôi nhà bị phá hủy.",
+      "spokenText": "Rồi ngày mười một tháng chín năm một nghìn chín trăm linh bốn, bão lớn đổ vào Huế. Cả vùng có khoảng hai mươi hai nghìn ngôi nhà bị phá hủy.",
+      "text": "Rồi ngày mười một tháng chín năm một nghìn chín trăm linh bốn, bão lớn đổ vào Huế. Cả vùng có khoảng hai mươi hai nghìn ngôi nhà bị phá hủy.",
+      "captions": [
+        "Rồi ngày 11 tháng 9 năm 1904,",
+        "bão lớn đổ vào Huế.",
+        "Cả vùng có khoảng 22.000 ngôi nhà",
+        "bị phá hủy."
+      ],
+      "phrases": [
+        {
+          "say": "Rồi ngày mười một tháng chín năm một nghìn chín trăm linh bốn, bão lớn đổ vào Huế.",
+          "pause": 0.28,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
           "take": 1,
           "delivery": {
             "style": "nhan",
@@ -304,110 +330,10 @@
           }
         },
         {
-          "say": "Cũng năm đó, bão cuốn trôi bốn vài cầu Trường Tiền.",
-          "pause": 0.0,
+          "say": "Cả vùng có khoảng hai mươi hai nghìn ngôi nhà bị phá hủy.",
+          "pause": 0,
           "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 26,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "Nối với chuyện cây cầu"
-          }
-        }
-      ],
-      "gap_after_sec": 0.42
-    },
-    {
-      "id": "ep10-c5-doi",
-      "chapter": "c5",
-      "displayText": "Nhưng ngôi đình không mất hẳn. Năm 1907, vua Thành Thái cho sửa chùa. Bộ sườn của đình được đem vào phía trong, dựng lại thành nơi thờ Địa Tạng.",
-      "spokenText": "Nhưng ngôi đình không mất hẳn. Năm một nghìn chín trăm linh bảy, vua Thành Thái cho sửa chùa. Bộ sườn của đình được đem vào phía trong, dựng lại thành nơi thờ Địa Tạng.",
-      "text": "Nhưng ngôi đình không mất hẳn. Năm một nghìn chín trăm linh bảy, vua Thành Thái cho sửa chùa. Bộ sườn của đình được đem vào phía trong, dựng lại thành nơi thờ Địa Tạng.",
-      "captions": [
-        "Nhưng ngôi đình không mất hẳn.",
-        "Năm 1907,",
-        "vua Thành Thái cho sửa chùa.",
-        "Bộ sườn của đình được đem vào phía trong,",
-        "dựng lại thành nơi thờ Địa Tạng."
-      ],
-      "phrases": [
-        {
-          "say": "Nhưng ngôi đình không mất hẳn.",
-          "pause": 0.28,
-          "comma": 0.18,
-          "temperature": 0.87,
-          "top_k": 28,
-          "top_p": 0.95,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.02,
-          "take": 1,
-          "delivery": {
-            "style": "bat_ngo",
-            "energy": 3,
-            "why": "Lật ý"
-          }
-        },
-        {
-          "say": "Năm một nghìn chín trăm linh bảy, vua Thành Thái cho sửa chùa.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 26,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "Mốc sửa chùa"
-          }
-        },
-        {
-          "say": "Bộ sườn của đình được đem vào phía trong, dựng lại thành nơi thờ Địa Tạng.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 26,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "Số phận ngôi đình"
-          }
-        }
-      ],
-      "gap_after_sec": 0.26
-    },
-    {
-      "id": "ep10-c5-chot",
-      "chapter": "c5",
-      "displayText": "Nên lần tới lên Thiên Mụ, bạn hãy đi tiếp qua ngọn tháp. Ngôi đình năm xưa đang ở trong đó.",
-      "spokenText": "Nên lần tới lên Thiên Mụ, bạn hãy đi tiếp qua ngọn tháp. Ngôi đình năm xưa đang ở trong đó.",
-      "text": "Nên lần tới lên Thiên Mụ, bạn hãy đi tiếp qua ngọn tháp. Ngôi đình năm xưa đang ở trong đó.",
-      "captions": [
-        "Nên lần tới lên Thiên Mụ,",
-        "bạn hãy đi tiếp qua ngọn tháp.",
-        "Ngôi đình năm xưa đang ở trong đó."
-      ],
-      "phrases": [
-        {
-          "say": "Nên lần tới lên Thiên Mụ, bạn hãy đi tiếp qua ngọn tháp.",
-          "pause": 0.28,
-          "comma": 0.18,
-          "temperature": 0.83,
+          "temperature": 0.85,
           "top_k": 27,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
@@ -415,14 +341,77 @@
           "speed": 1.0,
           "take": 1,
           "delivery": {
-            "style": "chot",
+            "style": "tram",
             "energy": 2,
-            "why": "Rủ người nghe đi tiếp"
+            "why": "Quy mô trận bão"
+          }
+        }
+      ],
+      "gap_after_sec": 0.3
+    },
+    {
+      "id": "ep10-c4-sap",
+      "chapter": "c4",
+      "displayText": "Ngọn tháp gạch vẫn đứng đó. Còn ngôi đình gỗ thì sập xuống.",
+      "spokenText": "Ngọn tháp gạch vẫn đứng đó. Còn ngôi đình gỗ thì sập xuống.",
+      "text": "Ngọn tháp gạch vẫn đứng đó. Còn ngôi đình gỗ thì sập xuống.",
+      "captions": [
+        "Ngọn tháp gạch vẫn đứng đó.",
+        "Còn ngôi đình gỗ thì sập xuống."
+      ],
+      "phrases": [
+        {
+          "say": "Ngọn tháp gạch vẫn đứng đó.",
+          "pause": 0.3,
+          "comma": 0.18,
+          "temperature": 0.85,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Đối lập"
           }
         },
         {
-          "say": "Ngôi đình năm xưa đang ở trong đó.",
-          "pause": 0.0,
+          "say": "Còn ngôi đình gỗ thì sập xuống.",
+          "pause": 0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 3,
+            "why": "Điểm rơi"
+          }
+        }
+      ],
+      "gap_after_sec": 0.6
+    },
+    {
+      "id": "ep10-c5-mong",
+      "chapter": "c5",
+      "displayText": "Tưởng vậy là hết. Nhưng nhà gỗ xưa ráp bằng mộng, tháo ra được thì cũng ráp lại được.",
+      "spokenText": "Tưởng vậy là hết. Nhưng nhà gỗ xưa ráp bằng mộng, tháo ra được thì cũng ráp lại được.",
+      "text": "Tưởng vậy là hết. Nhưng nhà gỗ xưa ráp bằng mộng, tháo ra được thì cũng ráp lại được.",
+      "captions": [
+        "Tưởng vậy là hết.",
+        "Nhưng nhà gỗ xưa ráp bằng mộng,",
+        "tháo ra được thì cũng ráp lại được."
+      ],
+      "phrases": [
+        {
+          "say": "Tưởng vậy là hết.",
+          "pause": 0.34,
           "comma": 0.18,
           "temperature": 0.84,
           "top_k": 27,
@@ -432,13 +421,196 @@
           "speed": 1.0,
           "take": 1,
           "delivery": {
-            "style": "chot",
+            "style": "tram",
+            "energy": 1,
+            "why": "Khựng lại"
+          }
+        },
+        {
+          "say": "Nhưng nhà gỗ xưa ráp bằng mộng, tháo ra được thì cũng ráp lại được.",
+          "pause": 0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
             "energy": 3,
-            "why": "Trả lời câu hỏi đầu tập"
+            "why": "Chìa khóa của câu chuyện"
           }
         }
       ],
-      "gap_after_sec": 0.26
+      "gap_after_sec": 0.35
+    },
+    {
+      "id": "ep10-c5-doi",
+      "chapter": "c5",
+      "displayText": "Năm 1907, vua Thành Thái cho sửa chùa. Bộ khung gỗ được đưa vào phía sau, dựng lại làm nơi thờ Địa Tạng.",
+      "spokenText": "Năm một nghìn chín trăm linh bảy, vua Thành Thái cho sửa chùa. Bộ khung gỗ được đưa vào phía sau, dựng lại làm nơi thờ Địa Tạng.",
+      "text": "Năm một nghìn chín trăm linh bảy, vua Thành Thái cho sửa chùa. Bộ khung gỗ được đưa vào phía sau, dựng lại làm nơi thờ Địa Tạng.",
+      "captions": [
+        "Năm 1907,",
+        "vua Thành Thái cho sửa chùa.",
+        "Bộ khung gỗ được đưa vào phía sau,",
+        "dựng lại làm nơi thờ Địa Tạng."
+      ],
+      "phrases": [
+        {
+          "say": "Năm một nghìn chín trăm linh bảy, vua Thành Thái cho sửa chùa.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.85,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Mốc dời đình"
+          }
+        },
+        {
+          "say": "Bộ khung gỗ được đưa vào phía sau, dựng lại làm nơi thờ Địa Tạng.",
+          "pause": 0,
+          "comma": 0.18,
+          "temperature": 0.85,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 3,
+            "why": "Lời giải"
+          }
+        }
+      ],
+      "gap_after_sec": 0.35
+    },
+    {
+      "id": "ep10-c5-nen",
+      "chapter": "c5",
+      "displayText": "Vậy là ngôi đình không mất. Nó chỉ dời đi chỗ khác, để lại cái nền.",
+      "spokenText": "Vậy là ngôi đình không mất. Nó chỉ dời đi chỗ khác, để lại cái nền.",
+      "text": "Vậy là ngôi đình không mất. Nó chỉ dời đi chỗ khác, để lại cái nền.",
+      "captions": [
+        "Vậy là ngôi đình không mất.",
+        "Nó chỉ dời đi chỗ khác, để lại cái nền."
+      ],
+      "phrases": [
+        {
+          "say": "Vậy là ngôi đình không mất.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Trả lời câu hỏi đầu video"
+          }
+        },
+        {
+          "say": "Nó chỉ dời đi chỗ khác, để lại cái nền.",
+          "pause": 0,
+          "comma": 0.18,
+          "temperature": 0.85,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Nối về cái nền"
+          }
+        }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep10-c5-chot",
+      "chapter": "c5",
+      "displayText": "Lần tới lên Thiên Mụ, bạn nhìn xuống chân mình trước đã. Rồi đi qua tháp, qua chính điện, vào tới phía sau. Bộ khung gỗ năm xưa vẫn đang ở đó.",
+      "spokenText": "Lần tới lên Thiên Mụ, bạn nhìn xuống chân mình trước đã. Rồi đi qua tháp, qua chính điện, vào tới phía sau. Bộ khung gỗ năm xưa vẫn đang ở đó.",
+      "text": "Lần tới lên Thiên Mụ, bạn nhìn xuống chân mình trước đã. Rồi đi qua tháp, qua chính điện, vào tới phía sau. Bộ khung gỗ năm xưa vẫn đang ở đó.",
+      "captions": [
+        "Lần tới lên Thiên Mụ,",
+        "bạn nhìn xuống chân mình trước đã.",
+        "Rồi đi qua tháp, qua chính điện,",
+        "vào tới phía sau.",
+        "Bộ khung gỗ năm xưa vẫn đang ở đó."
+      ],
+      "phrases": [
+        {
+          "say": "Lần tới lên Thiên Mụ, bạn nhìn xuống chân mình trước đã.",
+          "pause": 0.28,
+          "comma": 0.18,
+          "temperature": 0.85,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Khép vòng với câu mở"
+          }
+        },
+        {
+          "say": "Rồi đi qua tháp, qua chính điện, vào tới phía sau.",
+          "pause": 0.3,
+          "comma": 0.2,
+          "temperature": 0.85,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Chỉ đường"
+          }
+        },
+        {
+          "say": "Bộ khung gỗ năm xưa vẫn đang ở đó.",
+          "pause": 0,
+          "comma": 0.18,
+          "temperature": 0.84,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 0.98,
+          "take": 1,
+          "delivery": {
+            "style": "chot",
+            "energy": 2,
+            "why": "Kết ấm"
+          }
+        }
+      ],
+      "gap_after_sec": 0
     }
   ]
 }

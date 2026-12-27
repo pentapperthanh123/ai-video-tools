@@ -1,41 +1,65 @@
 // Tự sinh từ episodes/ep10/vo.json bằng episodes/ep10/tools/build_vo.py. Không sửa tay.
 /** Giây tính từ đầu thân tập, khớp đúng tiếng được đọc (episodes/ep10/beats.map.json). */
 export const BEATS = {
-  c1_truoc: 0.072, // Chỗ trống trước tháp
-  c1_dinh: 1.365, // Bóng ngôi đình hiện ra
-  c1_banhxe: 2.767, // Bánh xe trên nóc
-  c1_quay: 3.815, // Bánh xe quay
-  c1_dau: 5.361, // ĐÂU RỒI?
-  c2_1844: 7.394, // Mốc 1844
-  c2_dung: 8.906, // Tháp mọc lên
-  c2_tunhan: 10.949, // Tên đầu: TỪ NHÂN
-  c2_phuocduyen: 13.229, // Tên sau: PHƯỚC DUYÊN
-  c3_21: 14.504, // Thước cao 21 m
-  c3_mat: 15.233, // 8 mặt
-  c3_tang: 15.678, // Đếm 7 tầng
-  c3_phat: 18.234, // Mỗi tầng thờ Phật
-  c3_thang: 19.417, // Cầu thang xoắn ốc
-  c3_bacthang: 21.173, // Tầng 7 phải bắc thang
-  c3_300: 23.803, // Tượng Phật 300 kg
-  c4_dinh: 26.341, // Tên ĐÌNH HƯƠNG NGUYỆN
-  c4_phapluan: 28.595, // Ghim bánh xe Pháp luân
-  c4_gio: 30.384, // Bánh xe xoay theo gió
-  c4_1904: 33.458, // Bão Giáp Thìn 1904
-  c4_sap: 34.298, // Đình sập
-  c4_tt: 36.659, // Trường Tiền cũng gãy
-  c5_khong: 38.636, // KHÔNG MẤT HẲN
-  c5_1907: 40.379, // Mốc 1907
-  c5_suon: 42.384, // Bộ sườn gỗ của đình
-  c5_vao: 43.459, // Dời vào phía trong
-  c5_diatang: 45.086, // Điện thờ ĐỊA TẠNG
-  c5_ditiep: 47.253, // Đi tiếp qua ngọn tháp
-  c5_trongdo: 49.414, // Ngôi đình ở trong đó
+  c1_chup: 0.8, // chụp hình
+  c1_dung: 2.194, // đang đứng
+  c1_nen: 2.775, // nền của
+  c1_dinh: 3.294, // ngôi đình
+  c1_banhxe: 5.381, // bánh xe
+  c1_quay: 6.455, // quay
+  c1_dau: 7.397, // đâu rồi
+  c2_1844: 8.494, // một nghìn tám trăm
+  c2_tho: 10.427, // mừng thọ bà nội
+  c2_kieu: 11.533, // mừng thọ kiểu
+  c2_dung: 12.794, // dựng hẳn
+  c2_bay: 13.672, // bảy tầng
+  c2_21: 14.385, // hai mươi mốt
+  c2_truoc: 15.23, // ngay trước
+  c2_go: 17.107, // đình gỗ
+  c2_bagian: 17.458, // ba gian
+  c2_ten: 18.256, // hương nguyện
+  c3_nghi: 20.001, // nghỉ chân
+  c3_le: 20.811, // vào lễ
+  c3_banhxe: 21.87, // bánh xe trên
+  c3_phapluan: 22.896, // pháp luân
+  c3_phat: 23.46, // biểu tượng
+  c3_gio: 24.81, // gió thổi
+  c3_xoay: 26.31, // xoay
+  c3_60: 27.317, // sáu mươi
+  c3_don: 28.976, // đón gió
+  c4_ngay: 30.177, // mười một
+  c4_1904: 30.96, // một nghìn chín trăm
+  c4_bao: 32.078, // bão lớn
+  c4_22: 34.129, // hai mươi hai
+  c4_pha: 35.325, // phá hủy
+  c4_thap: 35.975, // ngọn tháp
+  c4_go: 37.732, // ngôi đình gỗ
+  c4_sap: 38.482, // sập
+  c5_het: 40.057, // hết
+  c5_mong: 41.726, // mộng
+  c5_thao: 42.065, // tháo ra
+  c5_rap: 42.993, // ráp lại
+  c5_1907: 44.088, // một nghìn chín trăm
+  c5_sua: 46.044, // sửa chùa
+  c5_suon: 46.72, // bộ khung gỗ
+  c5_vao: 47.621, // vào phía sau
+  c5_diatang: 49.249, // địa tạng
+  c5_khong: 50.686, // không mất
+  c5_doicho: 51.678, // dời đi
+  c5_nen: 52.86, // cái nền
+  c5_lantoi: 53.665, // lần tới
+  c5_chan: 55.082, // xuống chân
+  c5_quathap: 56.867, // qua tháp
+  c5_dien: 57.435, // qua chính điện
+  c5_sau: 58.619, // phía sau
+  c5_bosuon: 59.412, // bộ khung gỗ
+  c5_odo: 60.705, // ở đó
 } as const;
 
 export const CHAPTERS = [
-  { id: "c1", title: "Ngôi đình mất tích", start: 0.0, end: 5.975 },
-  { id: "c2", title: "Tháp Từ Nhân 1844", start: 5.975, end: 13.945 },
-  { id: "c3", title: "Bảy tầng, 21 m", start: 13.945, end: 24.99 },
-  { id: "c4", title: "Bão Giáp Thìn 1904", start: 24.99, end: 37.88 },
-  { id: "c5", title: "Ngôi đình dời chỗ", start: 37.88, end: 50.965 },
+  { id: "c1", title: "Dưới chân bạn", start: 0.0, end: 8.105 },
+  { id: "c2", title: "Mừng thọ bà nội", start: 8.105, end: 18.88 },
+  { id: "c3", title: "Bánh xe trên nóc", start: 18.88, end: 29.62 },
+  { id: "c4", title: "Bão 11/9/1904", start: 29.62, end: 39.235 },
+  { id: "c5", title: "Tháo ra, ráp lại", start: 39.235, end: 61.73 },
 ] as const;

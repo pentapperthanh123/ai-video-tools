@@ -1,20 +1,195 @@
 {
-  "_doc": "EP10:: nguồn dữ kiện của lời đọc bản 25/12/2026. Tra ngày 25/12/2026; tựa bài ghi lại theo đường dẫn; trang nào chỉ xem được phần tóm tắt thì ghi ngay ở tựa.",
+  "_doc": "EP10: nguồn dữ kiện của lời đọc v5 (27/12/2026). Tra ngày 27/12/2026.",
   "sources": [
-    {"id": "wiki_thienmu", "author": null, "title": "Chùa Thiên Mụ", "publisher": "Wikipedia tiếng Việt", "date": null, "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5"},
-    {"id": "vinwonders_thap", "author": null, "title": "Khám phá tháp Phước Duyên Huế", "publisher": "VinWonders", "date": "2025-12-12", "url": "https://vinwonders.com/vi/wonderpedia/news/kham-pha-thap-phuoc-duyen-hue/"},
-    {"id": "khuongviet", "author": null, "title": "Chùa Thiên Mụ", "publisher": "Khuông Việt", "date": "2021-10-08", "url": "https://khuongviet.com.vn/van-hoa/chua-thien-mu%CC%A3-8604/00/"},
-    {"id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep10_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null}
+    {
+      "id": "wiki_thienmu",
+      "author": null,
+      "title": "Chùa Thiên Mụ",
+      "publisher": "Wikipedia tiếng Việt",
+      "date": null,
+      "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5"
+    },
+    {
+      "id": "vinwonders_thap",
+      "author": null,
+      "title": "Khám phá tháp Phước Duyên Huế",
+      "publisher": "VinWonders",
+      "date": "2025-12-12",
+      "url": "https://vinwonders.com/vi/wonderpedia/news/kham-pha-thap-phuoc-duyen-hue/"
+    },
+    {
+      "id": "khuongviet",
+      "author": null,
+      "title": "Chùa Thiên Mụ",
+      "publisher": "Khuông Việt",
+      "date": "2021-10-08",
+      "url": "https://khuongviet.com.vn/van-hoa/chua-thien-mu%CC%A3-8604/00/"
+    },
+    {
+      "id": "facts_lock",
+      "author": "Huế Của Tui",
+      "title": "Bảng khóa dữ kiện series (ep10_lock)",
+      "publisher": "projects/hue-3d/data/facts_lock.json",
+      "date": null,
+      "url": null
+    },
+    {
+      "id": "codohue",
+      "author": null,
+      "title": "Chùa Thiên Mụ và những bí ẩn",
+      "publisher": "Cố đô Huế",
+      "date": null,
+      "url": "https://codohue.vn/chua-thien-mu-va-nhung-bi-an/"
+    },
+    {
+      "id": "phanxipang",
+      "author": null,
+      "title": "Leo tháp Phước Duyên chùa Thiên Mụ",
+      "publisher": "thantrinhomhue.com (bài của Phanxipăng)",
+      "date": "2019-03-26",
+      "url": "https://thantrinhomhue.com/2019/03/26/leo-thap-phuoc-duyen-chua-thien-mu-phanxipang/"
+    },
+    {
+      "id": "tcncph",
+      "author": null,
+      "title": "Chùa Thiên Mụ - biểu tượng tâm linh cố đô Huế",
+      "publisher": "Tạp chí Nghiên cứu Phật học",
+      "date": null,
+      "url": "https://tapchinghiencuuphathoc.vn/chua-thien-mu-bieu-tuong-tam-linh-co-do-hue.html"
+    },
+    {
+      "id": "znews_1904",
+      "author": null,
+      "title": "Thành phố Huế và trận đại hồng thủy năm 1904",
+      "publisher": "Znews",
+      "date": "2025-10-30",
+      "url": "https://znews.vn/thanh-pho-hue-va-tran-dai-hong-thuy-nam-1904-post1598062.html"
+    },
+    {
+      "id": "wiki_tranthidang",
+      "author": null,
+      "title": "Trần Thị Đang (Thuận Thiên Cao Hoàng hậu)",
+      "publisher": "Wikipedia tiếng Việt",
+      "date": null,
+      "url": "https://vi.wikipedia.org/wiki/Thu%E1%BA%ADn_Thi%C3%AAn_Cao_ho%C3%A0ng_h%E1%BA%ADu"
+    },
+    {
+      "id": "nharuong",
+      "author": null,
+      "title": "Kiến trúc độc đáo nhà rường Huế (chỉ xem được phần tóm tắt trong kết quả tìm kiếm)",
+      "publisher": "VinWonders",
+      "date": null,
+      "url": "https://vinwonders.com/vi/wonderpedia/news/kien-truc-doc-dao-nha-ruong-hue/"
+    }
   ],
   "facts": [
-    {"chapter": "c2", "claim": "Tháp dựng năm 1844, đời Thiệu Trị, tên đầu Từ Nhân; năm sau đổi thành Phước Duyên.", "sources": ["wiki_thienmu", "vinwonders_thap"], "status": "verified"},
-    {"chapter": "c3", "claim": "Cao 21 m, bảy tầng tám mặt, cầu thang xoắn; tầng bảy phải bắc thang; tượng Phật 300 kg.", "sources": ["khuongviet", "vinwonders_thap"], "status": "verified"},
-    {"chapter": "c4", "claim": "Đình Hương Nguyện ở TRƯỚC tháp, trên nóc có Pháp luân xoay theo gió; sập trong bão Giáp Thìn 1904.", "sources": ["khuongviet"], "status": "verified"},
-    {"chapter": "c4", "claim": "Cũng trận bão đó cuốn trôi bốn vài cầu Trường Tiền.", "sources": ["facts_lock"], "status": "verified"},
-    {"chapter": "c5", "claim": "Năm 1907, đời Thành Thái, bộ sườn đình được đem vào phía trong, dựng lại thành nơi thờ Địa Tạng.", "sources": ["khuongviet"], "status": "verified"}
+    {
+      "chapter": "c1",
+      "claim": "Nền móng đá của đình Hương Nguyện vẫn còn trước tháp, khách đi lại trên nền đó.",
+      "sources": [
+        "phanxipang",
+        "codohue",
+        "tcncph"
+      ],
+      "status": "verified"
+    },
+    {
+      "chapter": "c2",
+      "claim": "Năm 1844 vua Thiệu Trị dựng tháp bảy tầng cao 21 m, nhân lễ mừng thọ bà nội (Thuận Thiên Cao Hoàng hậu).",
+      "sources": [
+        "wiki_thienmu",
+        "khuongviet"
+      ],
+      "status": "verified",
+      "note": "Nhiều trang ghi mừng thọ 80 tuổi, nhưng bà sinh năm 1769 (wiki_tranthidang), năm 1844 chưa tròn 80; lời đọc chỉ nói \"mừng thọ\"."
+    },
+    {
+      "chapter": "c2",
+      "claim": "Đình Hương Nguyện: ba gian, bằng gỗ, ngay trước tháp.",
+      "sources": [
+        "khuongviet",
+        "wiki_thienmu"
+      ],
+      "status": "verified"
+    },
+    {
+      "chapter": "c3",
+      "claim": "Đình là nơi vua dừng chân tĩnh túc trước khi vào lễ chùa.",
+      "sources": [
+        "codohue"
+      ],
+      "status": "verified",
+      "note": "Một nguồn."
+    },
+    {
+      "chapter": "c3",
+      "claim": "Trên nóc đình có Pháp luân, biểu tượng nhà Phật, xoay theo chiều gió.",
+      "sources": [
+        "wiki_thienmu",
+        "khuongviet"
+      ],
+      "status": "verified"
+    },
+    {
+      "chapter": "c4",
+      "claim": "Bão ngày 11/9/1904; khoảng 22.000 ngôi nhà bị phá hủy ở Huế và vùng phụ cận.",
+      "sources": [
+        "znews_1904"
+      ],
+      "status": "verified",
+      "note": "Một nguồn; lời đọc có chữ \"khoảng\"."
+    },
+    {
+      "chapter": "c4",
+      "claim": "Đình Hương Nguyện sập trong trận bão năm Giáp Thìn 1904.",
+      "sources": [
+        "wiki_thienmu",
+        "khuongviet",
+        "codohue"
+      ],
+      "status": "verified"
+    },
+    {
+      "chapter": "c5",
+      "claim": "Nhà gỗ truyền thống ráp bằng mộng, tháo và lắp lại được.",
+      "sources": [
+        "nharuong"
+      ],
+      "status": "verified",
+      "note": "Kỹ thuật chung của nhà rường; không có nguồn tả riêng việc tháo dỡ đình Hương Nguyện."
+    },
+    {
+      "chapter": "c5",
+      "claim": "Năm 1907, đời Thành Thái, đình được đưa vào phía trong dựng lại để thờ Địa Tạng; bộ sườn cũ vẫn còn.",
+      "sources": [
+        "khuongviet",
+        "codohue"
+      ],
+      "status": "verified",
+      "note": "khuongviet: dựng trên nền điện Di Lặc; codohue: đặt trên nền điện Địa Tạng. Lời đọc chỉ nói \"phía sau\"."
+    },
+    {
+      "chapter": "c5",
+      "claim": "Điện Địa Tạng nằm sau điện Đại Hùng (chính điện).",
+      "sources": [
+        "tcncph",
+        "codohue"
+      ],
+      "status": "verified"
+    }
   ],
   "visuals": [
-    {"id": "thien_mu_3d", "what": "Tháp Phước Duyên 7 tầng bát giác và đình Hương Nguyện (có Pháp luân)", "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts)", "license": "Original"},
-    {"id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original"}
+    {
+      "id": "thien_mu_3d",
+      "what": "Tháp Phước Duyên 7 tầng bát giác và đình Hương Nguyện (có Pháp luân)",
+      "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts)",
+      "license": "Original"
+    },
+    {
+      "id": "mascot",
+      "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)",
+      "origin": "assets/public/models/meo_me.glb của kênh",
+      "license": "Original"
+    }
   ]
 }

@@ -1,157 +1,196 @@
-// EP10 text layer. Everything appears on the word that names it.
+// EP10 text layer. Everything appears on the word that names it. Time line and counter: pack data-charts.
 import React from "react";
+import { PanelSizeProvider, RevealProvider } from "@core/layout/Reveal";
+import { CounterStat, LineReveal } from "@packs/data-charts";
 import { Big, NameBoard, rollTo, Tag, Way } from "../../sheet/plus";
-import { box, Dim, display, drift, GOLD, GREEN, h1, PAPER, Pill, pj, pop, Put, RED, Stamp, Svg, TEAL, useT, W, win } from "../../sheet/kit";
+import { box, Dim, display, OnBoard, GOLD, GREEN, h1, PAPER, Pill, pj, pop, Put, RED, Stamp, Svg, TEAL, useT, W, win } from "../../sheet/kit";
 import { framePos, TM } from "../../three/sets/thienMu";
-import { TIERS } from "../../three/sets/thienMuParts";
-import { TT } from "../../three/sets/truongTien";
 import { clamp01, V3 } from "../../three/spec";
-import { INK } from "../../tokens";
+import { INK, THEME } from "../../tokens";
 import { BEATS as B } from "./beats";
-import { T_FALL, T_FRAME, T_TIERS } from "./counts";
-import { shotOf } from "./shots";
+import { T_FRAME, T_JOINT, T_PHOTO } from "./counts";
+import { jointK, shotOf } from "./shots";
 import { CH, say } from "./ui";
 
-const WHEEL: V3 = [0, 19.4, 8.6];
+const WHEEL: V3 = [0, 19.4, 8.6], SLAB: readonly V3[] = [[-3.5, 9.84, 10.9], [2.5, 9.84, 10.9], [2.5, 9.84, 13.0], [-3.5, 9.84, 13.0]];
+
+/** pack components read the voice time through RevealProvider and their size through PanelSizeProvider */
+const Pack: React.FC<{ w: number; h: number; children: React.ReactNode }> = ({ w, h, children }) => <RevealProvider offsetSec={0}><PanelSizeProvider w={w} h={h}>{children}</PanelSizeProvider></RevealProvider>;
 
 /** strokes of wind that run past a point of the picture */
-const Wind: React.FC<{ at: number; until: number; y: number; n?: number; h?: number; dir?: 1 | -1 }> = ({ at, until, y, n = 7, h = 420, dir = 1 }) => {
+const Wind: React.FC<{ at: number; until: number; y: number; n?: number; h?: number }> = ({ at, until, y, n = 7, h = 420 }) => {
   const t = useT();
   if (t < at || t >= until) return null;
   return (
     <Svg o={win(t, at, until, 0.2, 0.2) * 0.92}>
       {Array.from({ length: n }, (_, i) => {
-        const u = ((t - at) * (0.62 + 0.25 * h1(i, 1)) + h1(i)) % 1, len = 170 + 150 * h1(i, 2), x = (dir > 0 ? u : 1 - u) * (W + 2 * len) - len, yy = y + (h1(i, 3) - 0.5) * h, d = dir * len;
-        return <path key={i} d={`M ${x - d} ${yy} q ${d * 0.35} ${-22} ${d * 0.66} 0 t ${d * 0.34} ${-4}`} fill="none" stroke="#ffffff" strokeWidth={9} strokeLinecap="round" opacity={Math.sin(Math.PI * u)} />;
+        const u = ((t - at) * (0.62 + 0.25 * h1(i, 1)) + h1(i)) % 1, len = 170 + 150 * h1(i, 2), x = u * (W + 2 * len) - len, yy = y + (h1(i, 3) - 0.5) * h;
+        return <path key={i} d={`M ${x - len} ${yy} q ${len * 0.35} ${-22} ${len * 0.66} 0 t ${len * 0.34} ${-4}`} fill="none" stroke="#ffffff" strokeWidth={9} strokeLinecap="round" opacity={Math.sin(Math.PI * u)} />;
       })}
     </Svg>
   );
 };
 
-/** slanting rain over the bridge shot (the pagoda has rain of its own) */
-const Rain: React.FC<{ at: number; until: number }> = ({ at, until }) => {
+/** words painted on the stone floor of the lost đình */
+const Floor: React.FC<{ id: string; at: number; until: number; children: React.ReactNode }> = ({ id, at, until, children }) => {
+  const t = useT(), shot = shotOf(id);
+  if (t < Math.max(at, shot.a) || t >= Math.min(until, shot.b)) return null;
+  return <OnBoard shot={shot} face={SLAB} w={583} h={204} style={{ ...display(132, RED), opacity: win(t, at, until, 0.16, 0.12), textAlign: "center", lineHeight: "216px", letterSpacing: 6 }}>{children}</OnBoard>;
+};
+
+/** the view of a phone camera: four corners, a focus square on the couple */
+const Finder: React.FC<{ until: number }> = ({ until }) => {
   const t = useT();
-  if (t < at || t >= until) return null;
+  if (t >= until) return null;
+  const s = shotOf("c1a"), p = pj(s, t, [0.2, 11.6, 10.6]), o = win(t, -1, until, 0.1, 0.16), hit = t >= T_PHOTO[0] - 0.25, q = 118 - 14 * pop(t, T_PHOTO[0] - 0.25);
+  const corner = (x: number, y: number, dx: number, dy: number) => <path key={`${x}${y}`} d={`M ${x + 120 * dx} ${y} L ${x} ${y} L ${x} ${y + 120 * dy}`} fill="none" stroke={PAPER} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" />;
   return (
-    <Svg o={0.6}>
-      {Array.from({ length: 70 }, (_, i) => { const u = (h1(i) + t * (1.5 + h1(i, 1) * 0.6)) % 1, x = h1(i, 2) * (W + 500) - u * 420, y = u * 2100 - 150, l = 90 + 60 * h1(i, 3); return <line key={i} x1={x} y1={y} x2={x - l * 0.38} y2={y + l} stroke="#e4eefb" strokeWidth={4} strokeLinecap="round" />; })}
+    <Svg o={o}>
+      {[corner(84, 300, 1, 1), corner(996, 300, -1, 1), corner(84, 1600, 1, -1), corner(996, 1600, -1, -1)]}
+      <rect x={p.x - q} y={p.y - q} width={2 * q} height={2 * q} rx={16} fill="none" stroke={hit ? "#7dff8a" : GOLD} strokeWidth={9} />
     </Svg>
   );
 };
 
-/** the tower seen from above: eight sides drawn one after another */
-const EightSides: React.FC<{ at: number; until: number; x: number; y: number }> = ({ at, until, x, y }) => {
+/** tenon and mortise: a beam slides out of the post and back in, together with the frame behind the card */
+const Joint: React.FC<{ at: number; until: number }> = ({ at, until }) => {
   const t = useT();
   if (t < at || t >= until) return null;
-  const R = 74, p = Array.from({ length: 9 }, (_, i) => { const a = (Math.PI / 4) * i + Math.PI / 8; return [100 + R * Math.sin(a), 92 - R * Math.cos(a)] as const; }), n = clamp01((t - at) / 0.4) * 8;
+  const d = 150 * jointK(t), out = d > 6, wood = "#c98a48", dark = "#7f4a26", light = "#e0a865";
   return (
-    <Put x={x} y={y} o={win(t, at, until, 0.08, 0.14)} s={0.7 + 0.3 * pop(t, at)} r={drift(t, 1, 2.4)} style={{ ...box(PAPER, INK, "10px 14px 8px"), width: 236, textAlign: "center" }}>
-      <svg width={200} height={184} viewBox="0 0 200 184" style={{ display: "block" }}>
-        <polygon points={p.slice(0, 8).map((q) => q.join(",")).join(" ")} fill="#e3a58c" />
-        {p.slice(0, 8).map((q, i) => (i < n ? <line key={i} x1={q[0]} y1={q[1]} x2={p[i + 1][0]} y2={p[i + 1][1]} stroke={RED} strokeWidth={12} strokeLinecap="round" /> : null))}
-        <circle cx={100} cy={92} r={26} fill={GOLD} stroke={INK} strokeWidth={5} />
+    <Put x={W / 2} y={452} o={win(t, at, until, 0.1, 0.14)} s={0.78 + 0.22 * pop(t, at)} style={{ ...box(PAPER, INK, "16px 22px 14px"), width: 800, textAlign: "center" }}>
+      <svg width={740} height={236} viewBox="0 0 740 236" style={{ display: "block", margin: "0 auto" }} stroke={INK} strokeWidth={6} strokeLinejoin="round">
+        <rect x={128} y={6} width={128} height={224} fill={dark} />
+        <rect x={150} y={82} width={106} height={56} fill="#2c1a12" />
+        <path d={`M ${262 + d} 58 H 716 V 162 H ${262 + d} V 138 H ${156 + d} V 82 H ${262 + d} Z`} fill={wood} />
+        <path d={`M ${290 + d} 88 H 700 M ${290 + d} 124 H 700`} stroke={light} strokeWidth={5} fill="none" />
+        <rect x={128} y={6} width={22} height={224} fill={dark} />
+        <path d="M 150 6 H 256 V 82 H 150 Z M 150 138 H 256 V 230 H 150 Z" fill={dark} />
+        {out ? null : <path d="M 150 82 H 256 V 138 H 150 Z" fill={dark} />}
       </svg>
-      <div style={display(46, INK)}>8 MẶT</div>
+      <div style={{ ...display(60, t >= T_JOINT[1] ? GREEN : t >= T_JOINT[0] ? RED : INK), marginTop: 8 }}>{t >= T_JOINT[1] ? "RÁP LẠI ĐƯỢC" : t >= T_JOINT[0] ? "THÁO RA ĐƯỢC" : "RÁP BẰNG MỘNG"}</div>
     </Put>
   );
 };
 
-/** a number beside each storey, from the ground up */
-const Storeys: React.FC<{ until: number }> = ({ until }) => {
-  const t = useT(), shot = shotOf("c3a");
-  if (t < T_TIERS[0] || t >= until) return null;
+/** 1844 to 1904: a tick every ten years, at its true place on the line */
+const SixtyYears: React.FC<{ until: number }> = ({ until }) => {
+  const t = useT(), at = shotOf("c3c").a, end = B.c3_don + 0.1, tick = (i: number) => at + 0.3 + ((end - at - 0.3) * i) / 6;
+  if (t < at || t >= until) return null;
   return (
-    <>
-      {TIERS.map(({ r, h, y }, i) => {
-        const p = pj(shot, t, [-(r * 1.3 + 1.0), TM.HILL_Y + y + h * 0.55, TM.TOWER[2]]);
-        return t < T_TIERS[i] ? null : (
-          <Put key={i} x={p.x} y={p.y} o={win(t, T_TIERS[i], until, 0.05, 0.14)} s={0.5 + 0.5 * pop(t, T_TIERS[i], 11, 230)} style={{ ...display(i === 6 ? 58 : 46, i === 6 ? PAPER : INK), background: i === 6 ? RED : GOLD, border: `5px solid ${INK}`, borderRadius: 999, width: i === 6 ? 82 : 66, height: i === 6 ? 82 : 66, display: "flex", alignItems: "center", justifyContent: "center", paddingTop: 7, boxSizing: "border-box", boxShadow: `4px 5px 0 ${INK}` }}>{i + 1}</Put>
-        );
-      })}
-    </>
+    <Put x={W / 2} y={398} o={win(t, at, until, 0.1, 0.14)} s={0.76 + 0.24 * pop(t, at)} style={{ ...box(PAPER, INK, "14px 24px 18px"), width: 880 }}>
+      <Pack w={820} h={170}>
+        <LineReveal id="ep10-years" theme={THEME} w={820} h={150} size={44} at={at - 0.1} dur={0.2} span={{ from: "y0", to: "y6", at: tick(0), color: GOLD }}
+          points={Array.from({ length: 7 }, (_, i) => ({ id: `y${i}`, x: 1844 + i * 10, at: i ? tick(i) + 0.1 : undefined, color: i === 6 ? RED : GOLD, label: i === 0 || i === 6 ? String(1844 + i * 10) : undefined }))} />
+      </Pack>
+      <div style={{ ...display(66, INK), textAlign: "center" }}>60 NĂM ĐÓN GIÓ</div>
+    </Put>
   );
 };
 
+/** a numbered stop on the way in */
+const Stop: React.FC<{ n: number; at: number; until: number; world: V3; dx: number; bg?: string; children: React.ReactNode }> = ({ n, at, until, world, dx, bg = PAPER, children }) => (
+  <Tag shot={shotOf("c5g")} at={at} until={until} world={world} size={56} far={36} dx={dx} bg={bg} fg={bg === PAPER ? INK : PAPER}>{n}. {children}</Tag>
+);
+
 const Chapter1: React.FC = () => {
-  const s = shotOf("c1"), end = CH.c1.end, ask = B.c1_dau - 0.12;
+  const a = shotOf("c1a"), b = shotOf("c1b"), { end } = CH.c1, ask = say("Giờ nó") - 0.08;
   return (
     <>
-      <Big at={B.c1_truoc + 0.05} until={ask} y={318} size={74} r={-2}>NGAY TRƯỚC NGỌN THÁP</Big>
-      <Tag shot={s} at={B.c1_dinh} until={B.c1_banhxe} world={WHEEL} size={54} far={96}>1 NGÔI ĐÌNH</Tag>
-      <Tag shot={s} at={B.c1_banhxe} until={B.c1_quay} world={WHEEL} size={50} far={96}>GẮN BÁNH XE</Tag>
-      <Wind at={B.c1_quay - 0.1} until={ask + 0.2} y={760} />
-      <Tag shot={s} at={B.c1_quay} until={ask} world={WHEEL} size={50} far={96} bg={TEAL} fg={PAPER}>GIÓ THỔI LÀ QUAY</Tag>
-      <Stamp x={W / 2} y={440} at={ask} until={end} size={88} color={RED} r={-4}>GIỜ ĐÂU RỒI?</Stamp>
+      <Finder until={B.c1_dung - 0.2} />
+      <Big at={B.c1_dung - 0.1} until={B.c1_nen - 0.06} y={330} size={104} color={PAPER} r={-2}>BẠN ĐANG ĐỨNG…</Big>
+      <Floor id="c1a" at={B.c1_nen - 0.05} until={a.b + 1}>NỀN ĐÌNH</Floor>
+      <Big at={B.c1_dinh} until={a.b} y={330} size={96} color={GOLD} r={-2}>CỦA MỘT NGÔI ĐÌNH</Big>
+      <Tag shot={b} at={B.c1_banhxe} until={B.c1_quay - 0.32} world={WHEEL} size={58} far={96}>CÓ BÁNH XE</Tag>
+      <Wind at={B.c1_quay - 0.4} until={ask + 0.2} y={760} />
+      <Tag shot={b} at={B.c1_quay - 0.3} until={ask} world={WHEEL} size={58} far={96} bg={TEAL} fg={PAPER}>GIÓ THỔI LÀ QUAY</Tag>
+      <Stamp x={W / 2} y={440} at={ask + 0.04} until={end} size={106} color={RED} r={-4}>GIỜ ĐÂU RỒI?</Stamp>
     </>
   );
 };
 
 const Chapter2: React.FC = () => {
-  const t = useT(), { start, end } = CH.c2, cut = B.c2_dung - 0.14, y = rollTo(t, B.c2_1844 + 0.1, 1844, 1.25, 2026);
+  const t = useT(), { start, end } = CH.c2, a = shotOf("c2a"), b = shotOf("c2b"), c = shotOf("c2c"), TZ = TM.TOWER[2];
   return (
     <>
-      <Big at={start + 0.12} until={cut} y={400} size={230} color={GOLD} r={-3}>{String(y)}</Big>
-      <Pill x={W / 2} y={560} at={say("Vua Thiệu Trị")} until={cut} size={42} bg={RED}>Đời vua Thiệu Trị</Pill>
-      <NameBoard y={400} w={900} size={96} until={end} names={[{ at: B.c2_tunhan, text: "THÁP TỪ NHÂN", sub: "Tên đầu tiên · năm 1844" }, { at: B.c2_phuocduyen - 0.1, text: "THÁP PHƯỚC DUYÊN", sub: "Tên từ năm sau", bg: RED }]} />
+      <Big at={start + 0.14} until={a.b} y={384} size={206} color={GOLD} r={-3}>{String(rollTo(t, B.c2_1844 + 0.3, 1844, 1.1, 2026))}</Big>
+      <Pill x={W / 2} y={532} at={say("vua Thiệu Trị")} until={B.c2_tho - 0.04} size={50} bg={RED}>Vua Thiệu Trị</Pill>
+      <Pill x={W / 2} y={532} at={B.c2_tho} until={a.b} size={50} bg={RED}>Mừng thọ bà nội</Pill>
+      <Big at={say("Mừng thọ kiểu") - 0.02} until={B.c2_dung - 0.06} y={352} size={96} color={PAPER} r={-2}>QUÀ KIỂU NHÀ VUA</Big>
+      <Big at={B.c2_dung} until={B.c2_21 - 0.14} y={352} size={130} color={GOLD} r={-2}>THÁP 7 TẦNG</Big>
+      <Dim shot={b} a={[7.3, 9, TZ + 1]} b={[7.3, 30, TZ + 1]} at={B.c2_21 - 0.4} until={b.b} color={PAPER} width={9} />
+      <Big at={B.c2_21 - 0.1} until={b.b} y={352} size={150} color={GOLD} r={-2}>CAO 21 m</Big>
+      <Pill x={W / 2} y={318} at={c.a + 0.1} until={B.c2_ten - 0.1} size={48} bg={INK}>Ngay trước tháp</Pill>
+      <Big at={B.c2_go} until={B.c2_ten - 0.1} y={436} size={112} color={GOLD} r={-2}>ĐÌNH GỖ 3 GIAN</Big>
+      <NameBoard y={392} w={920} size={98} until={end} names={[{ at: B.c2_ten - 0.06, text: "ĐÌNH HƯƠNG NGUYỆN", sub: "Dựng năm 1844", bg: RED }]} />
     </>
   );
 };
 
 const Chapter3: React.FC = () => {
-  const { start, end } = CH.c3, a = shotOf("c3a"), b = shotOf("c3b"), c = shotOf("c3c"), TZ = TM.TOWER[2], top: V3 = [6.4, 30.4, TZ], foot: V3 = [7.3, 9, TZ + 1], nho = say("càng lên cao");
-  const f5 = TM.HILL_Y + TIERS[5].y, f3 = TM.HILL_Y + TIERS[3].y, f2 = TM.HILL_Y + TIERS[2].y;
+  const { start, end } = CH.c3, a = shotOf("c3a"), b = shotOf("c3b");
   return (
     <>
-      <Dim shot={a} a={foot} b={[7.3, 30, TZ + 1]} at={B.c3_21 - 0.45} until={a.b} color={PAPER} width={8} />
-      <Tag shot={a} at={B.c3_21} until={a.b} world={top} size={76} far={20} dx={70} bg={PAPER}>21 m</Tag>
-      <EightSides at={B.c3_mat} until={nho - 0.1} x={186} y={470} />
-      <Storeys until={a.b} />
-      <Big at={nho} until={a.b} y={330} size={66} r={-2}>CÀNG CAO CÀNG NHỎ LẠI</Big>
-      <Tag shot={b} at={B.c3_phat} until={B.c3_thang - 0.05} world={[1.2, f2 + 1.0, TZ - 1.4]} size={50} far={210} dx={-30}>TẦNG NÀO CŨNG THỜ PHẬT</Tag>
-      <Tag shot={b} at={B.c3_thang} until={b.b} world={[-1.5, f3 + 1.6, TZ + 0.6]} size={52} far={250} dx={40} bg={TEAL} fg={PAPER}>CẦU THANG XOẮN ỐC</Tag>
-      <Tag shot={c} at={B.c3_bacthang} until={B.c3_300 - 0.1} world={[-0.9, f5 + 2.0, TZ + 0.3]} size={56} far={330} dx={60} bg={TEAL} fg={PAPER}>TẦNG 7: PHẢI BẮC THANG</Tag>
-      <Tag shot={c} at={B.c3_300} until={end} world={[0, f5 + 3.9, TZ - 0.7]} size={72} far={170} bg={GOLD}>TƯỢNG PHẬT 300 KG</Tag>
-      <Pill x={W / 2} y={300} at={start + 0.1} until={B.c3_21 - 0.05} size={40} bg={INK}>Tháp Phước Duyên</Pill>
+      <Pill x={W / 2} y={318} at={start + 0.12} until={B.c3_nghi - 0.06} size={48} bg={INK}>Đình Hương Nguyện để làm gì?</Pill>
+      <Pill x={W / 2} y={336} at={B.c3_nghi - 0.02} until={a.b} size={72} bg={RED}>Nơi vua nghỉ chân</Pill>
+      <Pill x={W / 2} y={452} at={B.c3_le} until={a.b} size={48} bg={INK}>trước khi vào lễ chùa</Pill>
+      <NameBoard y={384} w={860} size={130} until={B.c3_gio - 0.1} names={[{ at: B.c3_phapluan - 0.06, text: "PHÁP LUÂN", sub: "Biểu tượng của nhà Phật", bg: RED }]} />
+      <Wind at={B.c3_gio - 0.1} until={b.b} y={820} n={9} h={700} />
+      <Big at={B.c3_gio} until={b.b} y={350} size={100} color={GOLD} r={-2}>GIÓ CHIỀU NÀO</Big>
+      <Big at={B.c3_xoay - 0.42} until={b.b} y={462} size={100} color={PAPER} r={-2}>XOAY CHIỀU ĐÓ</Big>
+      <SixtyYears until={end} />
     </>
   );
 };
 
 const Chapter4: React.FC = () => {
-  const { end } = CH.c4, a = shotOf("c4a"), b = shotOf("c4b"), c = shotOf("c4c"), d = shotOf("c4d");
+  const { start, end } = CH.c4, a = shotOf("c4a"), b = shotOf("c4b"), c = shotOf("c4c");
   return (
     <>
-      <NameBoard y={372} w={900} size={92} until={a.b} names={[{ at: B.c4_dinh - 0.05, text: "ĐÌNH HƯƠNG NGUYỆN", sub: "Ngay phía trước tháp", bg: RED }]} />
-      <Tag shot={b} at={B.c4_phapluan} until={B.c4_gio - 0.1} world={[0, 20.4, 8.6]} size={56} far={110}>BÁNH XE PHÁP LUÂN</Tag>
-      <Pill x={W / 2} y={318} at={say("biểu tượng")} until={B.c4_gio - 0.1} size={42} bg={RED}>Biểu tượng của nhà Phật</Pill>
-      <Wind at={B.c4_gio - 0.25} until={b.b} y={820} n={9} h={700} />
-      <Big at={B.c4_gio} until={b.b} y={345} size={84} color={GOLD} r={-2}>XOAY THEO CHIỀU GIÓ</Big>
-      <Wind at={c.a} until={c.b} y={760} n={10} h={900} />
-      <Pill x={W / 2} y={300} at={say("trận bão")} until={c.b} size={42} bg={INK}>Trận bão năm Giáp Thìn</Pill>
-      <Big at={B.c4_1904} until={T_FALL[0] - 0.12} y={430} size={190} color={GOLD} r={-3}>1904</Big>
-      <Stamp x={W / 2} y={440} at={T_FALL[0]} until={c.b} size={108} color={RED} r={-4}>ĐÌNH SẬP</Stamp>
-      <Rain at={d.a} until={d.b} />
-      <Pill x={W / 2} y={300} at={d.a + 0.08} until={end} size={42} bg={INK}>Cũng năm 1904, cũng trận bão đó</Pill>
-      <Big at={say("bốn vài")} until={end} y={430} size={116} color={GOLD} r={-2}>MẤT 4 VÀI CẦU</Big>
-      <Tag shot={d} at={B.c4_tt} until={end} world={[-40, TT.DECK + 7, 0]} size={44} far={110} dx={120} bg={PAPER}>CẦU TRƯỜNG TIỀN</Tag>
+      <Wind at={a.a} until={a.b} y={820} n={10} h={900} />
+      <Pill x={W / 2} y={306} at={start + 0.12} until={a.b} size={48} bg={INK}>Bão năm Giáp Thìn</Pill>
+      <Big at={say("mười một")} until={a.b} y={442} size={150} color={GOLD} r={-3}>11/9/1904</Big>
+      <Pill x={W / 2} y={318} at={b.a + 0.1} until={b.b} size={48} bg={INK}>Huế và vùng phụ cận</Pill>
+      {/* the figure counts up while it is read */}
+      <Tally until={b.b} />
+      <Tag shot={c} at={B.c4_thap + 0.1} until={B.c4_go - 0.2} world={[0, 33.2, TM.TOWER[2]]} size={62} far={60} dx={-20} bg={GREEN} fg={PAPER}>THÁP GẠCH: ĐỨNG</Tag>
+      <Pill x={W / 2} y={318} at={B.c4_go - 0.1} until={B.c4_sap - 0.1} size={52} bg={INK}>Còn ngôi đình gỗ…</Pill>
+      <Stamp x={W / 2} y={432} at={B.c4_sap} until={end} size={132} color={RED} r={-4}>ĐÌNH SẬP</Stamp>
     </>
   );
 };
 
+const Tally: React.FC<{ until: number }> = ({ until }) => {
+  const t = useT(), at = B.c4_22 - 0.35;
+  if (t < at || t >= until) return null;
+  return (
+    <Put x={W / 2} y={494} o={win(t, at, until, 0.1, 0.14)} s={0.78 + 0.22 * pop(t, at)} style={{ ...box(PAPER, INK, "10px 30px 18px"), width: 820, textAlign: "center" }}>
+      <Pack w={760} h={190}><CounterStat id="ep10-homes" theme={THEME} from={0} value={22000} sep="." size={150} color={RED} at={B.c4_22 + 0.85} dur={1.15} label="ngôi nhà bị phá hủy (khoảng)" /></Pack>
+    </Put>
+  );
+};
+
 const Chapter5: React.FC = () => {
-  const t = useT(), end = CH.c5.end + 1, a = shotOf("c5a"), b = shotOf("c5b"), c = shotOf("c5c"), d = shotOf("c5d");
-  const k = clamp01((t - T_FRAME[0]) / (T_FRAME[1] - T_FRAME[0]));
+  const end = CH.c5.end + 1, a = shotOf("c5a"), c = shotOf("c5c"), d = shotOf("c5d"), e = shotOf("c5e"), f = shotOf("c5f"), g = shotOf("c5g"), h = shotOf("c5h");
   return (
     <>
-      <Big at={B.c5_khong} until={say("Năm một nghìn chín trăm linh bảy") - 0.1} y={380} size={108} color={GOLD} r={-3}>KHÔNG MẤT HẲN!</Big>
-      <Big at={B.c5_1907} until={a.b} y={400} size={200} color={GOLD} r={-3}>1907</Big>
-      <Pill x={W / 2} y={545} at={say("vua Thành Thái")} until={a.b} size={42} bg={RED}>Vua Thành Thái cho sửa chùa</Pill>
-      <Tag shot={b} at={B.c5_suon} until={T_FRAME[1] - 0.1} world={(q) => { const p = framePos(clamp01((q - T_FRAME[0]) / (T_FRAME[1] - T_FRAME[0]))); return [p[0], p[1] + 8.6, p[2]]; }} size={52} far={90}>BỘ SƯỜN GỖ</Tag>
-      <Tag shot={b} at={B.c5_diatang} until={b.b} world={[0, 19.6, TM.DIATANG[2]]} size={60} far={120} bg={RED} fg={PAPER}>NƠI THỜ ĐỊA TẠNG</Tag>
-      {k > 0 && k < 1 ? null : <Pill x={W / 2} y={318} at={T_FRAME[1]} until={b.b} size={42} bg={INK}>Dựng lại ở phía trong</Pill>}
-      <Big at={B.c5_ditiep - 0.05} until={c.b} y={350} size={74} r={-2}>ĐI TIẾP QUA NGỌN THÁP</Big>
-      <Way shot={c} at={B.c5_ditiep - 0.05} until={c.b} pts={[[-7.2, 9.1, 3.5], [-7.7, 9.1, -8], [-7.2, 9.1, -17], [-3.8, 9.1, -27], [0, 9.1, -36.5]]} />
-      <Tag shot={d} at={B.c5_trongdo - 0.15} until={end} world={[1.3, 13.4, -107.4]} size={58} far={170} dx={-40} bg={GOLD}>NGÔI ĐÌNH NĂM XƯA</Tag>
-      <Pill x={W / 2} y={318} at={d.a + 0.1} until={end} size={42} bg={GREEN}>Điện thờ Địa Tạng, ở phía trong</Pill>
+      <Big at={a.a + 0.15} until={a.b} y={372} size={124} color={PAPER} r={-3}>VẬY LÀ HẾT?</Big>
+      <Joint at={shotOf("c5b").a + 0.1} until={shotOf("c5b").b} />
+      <Big at={c.a + 0.1} until={c.b} y={384} size={206} color={GOLD} r={-3}>1907</Big>
+      <Pill x={W / 2} y={532} at={say("vua Thành Thái")} until={c.b} size={50} bg={RED}>Vua Thành Thái cho sửa chùa</Pill>
+      <Tag shot={d} at={B.c5_suon} until={T_FRAME[1] - 0.1} world={(q) => { const p = framePos(clamp01((q - T_FRAME[0]) / (T_FRAME[1] - T_FRAME[0]))); return [p[0], p[1] + 8.6, p[2]]; }} size={56} far={90}>BỘ KHUNG GỖ</Tag>
+      <Tag shot={d} at={B.c5_diatang - 0.05} until={B.c5_khong - 0.5} world={[0, 19.6, TM.DIATANG[2]]} size={62} far={120} bg={RED} fg={PAPER}>NƠI THỜ ĐỊA TẠNG</Tag>
+      <Stamp x={W / 2} y={372} at={B.c5_khong - 0.05} until={B.c5_doicho - 0.12} size={118} color={GREEN} r={-3}>KHÔNG MẤT!</Stamp>
+      <Big at={B.c5_doicho - 0.06} until={d.b} y={372} size={116} color={GOLD} r={-2}>CHỈ DỜI CHỖ</Big>
+      <Floor id="c5e" at={B.c5_nen - 0.08} until={e.b + 1}>NỀN ĐÌNH</Floor>
+      <Floor id="c5f" at={0} until={f.b + 1}>NỀN ĐÌNH</Floor>
+      <Pill x={W / 2} y={336} at={f.a + 0.1} until={f.b} size={70} bg={RED}>Nhìn xuống chân mình</Pill>
+      <Way shot={g} at={g.a + 0.15} until={g.b} dur={B.c5_sau - g.a} th={0.9} pts={[[0, 10, 8.6], [-9, 10, 2], [-9.5, 10, -16], [-2, 10, -34], [0, 10, -46], [-4, 10, -62], [-17, 10, -72], [-17, 10, -90], [-3, 10, -101], [0, 10, -106]]} />
+      <Stop n={1} at={B.c5_quathap} until={g.b} world={[0, 31, TM.TOWER[2]]} dx={190}>THÁP</Stop>
+      <Stop n={2} at={B.c5_dien + 0.05} until={g.b} world={[0, 24, TM.HALL[2]]} dx={210}>CHÍNH ĐIỆN</Stop>
+      <Stop n={3} at={B.c5_sau - 0.05} until={g.b} world={[0, 20, TM.DIATANG[2]]} dx={-60} bg={RED}>ĐIỆN ĐỊA TẠNG</Stop>
+      <Tag shot={h} at={B.c5_bosuon} until={end} world={[1.3, 13.4, -107.4]} size={60} far={170} dx={-40} bg={GOLD}>BỘ KHUNG NĂM XƯA</Tag>
+      <Pill x={W / 2} y={318} at={h.a + 0.1} until={end} size={48} bg={GREEN}>Điện Địa Tạng, phía sau chính điện</Pill>
     </>
   );
 };

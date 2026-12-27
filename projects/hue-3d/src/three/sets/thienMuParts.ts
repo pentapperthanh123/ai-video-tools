@@ -166,6 +166,7 @@ export const dinh = () => {
   top.position.y = y0 + H; G.add(top);
   return {
     group: G, base: baseG,
+    burst: (k: number) => { top.position.y += 3.1 * smoother(clamp01(k)); cols.forEach(({ g, i }) => { const [x, z] = P[i], q = smoother(clamp01(k)); g.position.set(x * (1 + 0.62 * q), y0 + (0.7 + 0.35 * (i % 3)) * q, z * (1 + 0.45 * q)); }); },
     /** fall 0..1: leans before the wind, then the posts go over and the roof comes down; wheel = angle (rad); bare: only the timber frame, without tiles and wheel */
     pose: (fall: number, spin: number, bare = false) => {
       const a = smoother(clamp01(fall / 0.4)), d = clamp01((fall - 0.4) / 0.6), f = d * d, th = 0.24 * a;

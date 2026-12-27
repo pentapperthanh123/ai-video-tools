@@ -4,7 +4,6 @@ import { TopBar } from "../../sheet/chrome";
 import { ClockProvider, Sheet } from "../../sheet/kit";
 import { BrushWipe, PageWipe } from "../../sheet/wipes";
 import { THIEN_MU } from "../../three/sets/thienMu";
-import { TRUONG_TIEN } from "../../three/sets/truongTien";
 import { Episode3D, Stage3D } from "../../three/Stage3D";
 import { REF_W } from "../../tokens";
 import { CHAPTERS } from "./beats";
@@ -12,7 +11,7 @@ import { Chapters } from "./chapters";
 import { SHOTS } from "./shots";
 import { CH } from "./ui";
 
-export const SETS = { [THIEN_MU.id]: THIEN_MU, [TRUONG_TIEN.id]: TRUONG_TIEN };
+export const SETS = { [THIEN_MU.id]: THIEN_MU };
 const COVER = "covers/ep10.png";
 const STAGE: Episode3D = { sets: SETS, shots: SHOTS, overlays: [] };
 
