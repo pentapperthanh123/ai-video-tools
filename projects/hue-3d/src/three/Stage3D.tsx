@@ -37,10 +37,16 @@ const makeBloom = () => {
   return b;
 };
 
-const useMascot3D = () => {
+const useEpisodeAssets = (ep: Episode3D) => {
   const [gltf, setGltf] = useState<GLTF | null>(null);
-  const [handle] = useState(() => delayRender("hue-3d 3D mascot GLB"));
-  useEffect(() => { loadMascot3D().then((m) => { setGltf(m); continueRender(handle); }, (err) => cancelRender(err)); }, [handle]);
+  const [handle] = useState(() => delayRender("hue-3d 3D assets (mascot + set GLBs)"));
+  useEffect(() => {
+    const preloads = Object.values(ep.sets).map((s) => (s.preload ? s.preload() : Promise.resolve()));
+    Promise.all([loadMascot3D(), ...preloads]).then(
+      ([m]) => { setGltf(m); continueRender(handle); },
+      (err) => cancelRender(err),
+    );
+  }, [ep.sets, handle]);
   return gltf;
 };
 
@@ -90,7 +96,7 @@ const Inner: React.FC<{ ep: Episode3D; t: number; gltf: GLTF; aspect: number }> 
 export const Stage3D: React.FC<{ readonly ep: Episode3D; readonly tOffset?: number; readonly stillAt?: number; readonly showChip?: boolean }> = ({ ep, tOffset = 0, stillAt, showChip = true }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  const gltf = useMascot3D();
+  const gltf = useEpisodeAssets(ep);
   const t = stillAt ?? frame / fps + tOffset;
   const shot = shotAt(ep.shots, t);
   const chip = showChip ? (ep.chips?.[shot.id] ?? ep.chip) : undefined;
@@ -113,7 +119,7 @@ export const Stage3D: React.FC<{ readonly ep: Episode3D; readonly tOffset?: numb
     <AbsoluteFill style={{ background: "#9fc3e8" }}>
       {gltf ? (
         <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
-          camera={{ fov: 40, near: 0.2, far: 2400 }}>
+          camera={{ fov: 40, near: 0.5, far: 2400 }}>
           <Inner ep={ep} t={t} gltf={gltf} aspect={width / height} />
         </ThreeCanvas>
       ) : null}

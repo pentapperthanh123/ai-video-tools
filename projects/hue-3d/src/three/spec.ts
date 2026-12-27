@@ -11,8 +11,8 @@ export type CamKey = { readonly t: number; readonly pos: V3; readonly look: V3; 
 
 export type MascotPose = "neutral" | "surprised" | "magnifying_glass" | "pointing" | "reading_archive" | "shrug_question";
 /** stand: breathes and looks around · work: stirs the furnace, rolls paint · cheer: waves (with walkTo: walks) */
-/** holdL / holdR: that arm reaches out to a partner 0.72 m away (hands touch) · pray: palms together · row: works an oar */
-export type FolkMode = "stand" | "work" | "cheer" | "holdL" | "holdR" | "pray" | "row";
+/** holdL / holdR: that arm reaches out to a partner 0.72 m away (hands touch) · pray: palms together · incense: holds 3 lit incense sticks · row: works an oar */
+export type FolkMode = "stand" | "work" | "cheer" | "holdL" | "holdR" | "pray" | "incense" | "row";
 export type FolkExpr = "neutral" | "grin" | "laugh" | "nervous" | "shock" | "relief" | "stern";
 /** facing: toward the camera (default), the walking direction, or a fixed angle in rad (0 = +z) */
 type Yaw = number | "camera" | "walk";
@@ -112,10 +112,10 @@ const applyKicks = (base: CamPose, kicks: readonly KickSpec[] | undefined, t: nu
     const f = (t - k.at) * 30;
     if (f < 0 || f > frames) continue;
     const u = f / frames;
-    const sgn = Math.round(f) % 2 === 0 ? 1 : -1;
+    const wave = Math.sin(f * 1.15);
     const env = (1 - u) * (1 - u) * (k.amp ?? 1);
-    dy += sgn * 0.28 * env;
-    dr += sgn * 0.014 * env;
+    dy += wave * 0.14 * env;
+    dr += wave * 0.006 * env;
   }
   if (dy === 0 && dr === 0) return base;
   return { ...base, look: [base.look[0], base.look[1] + dy, base.look[2]], roll: base.roll + dr };
@@ -145,7 +145,7 @@ export const applyCam = (cam: THREE.PerspectiveCamera, p: CamPose, aspect: numbe
   cam.rotateZ(p.roll);
   cam.fov = p.fov;
   cam.aspect = aspect;
-  cam.near = 0.2;
+  cam.near = 0.5;
   cam.far = 2400;
   cam.updateProjectionMatrix();
   cam.updateMatrixWorld();

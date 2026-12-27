@@ -34,18 +34,19 @@ export const contentFrames = (p: StudioProject, ep: string): number => {
 export const episodeDuration = (p: StudioProject, ep: string): number => introFrames(p) + contentFrames(p, ep) + outroFrames(p);
 
 /** One scene: spring settle, VO-synced beats (RevealProvider), optional camera, slow push-in. Frame-driven. */
-const KeyframeScene: React.FC<{ readonly from: number; readonly dur: number; readonly camera?: readonly CameraKey[]; readonly children: React.ReactNode }> = ({
+const KeyframeScene: React.FC<{ readonly from: number; readonly dur: number; readonly camera?: readonly CameraKey[]; readonly noEnterScale?: boolean; readonly children: React.ReactNode }> = ({
   from,
   dur,
   camera,
+  noEnterScale,
   children,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  const scale = sceneEnterScale(frame, fps, dur);
+  const scale = noEnterScale ? 1 : sceneEnterScale(frame, fps, dur);
   const t = (from + frame) / fps;
   return (
-    <AbsoluteFill style={{ transform: `scale(${scale})`, transformOrigin: "50% 62%" }}>
+    <AbsoluteFill style={noEnterScale ? undefined : { transform: `scale(${scale})`, transformOrigin: "50% 62%" }}>
       <AbsoluteFill style={{ transform: camera ? cameraAt(camera, t, width, height) : undefined, transformOrigin: "0 0" }}>
         <RevealProvider offsetSec={from / fps}>{children}</RevealProvider>
       </AbsoluteFill>
@@ -90,7 +91,7 @@ export const makeStudioComposition = (project: StudioProject): React.FC<StudioCo
             const Scene = still.component;
             return (
               <Sequence key={id} name={still.label} from={from} durationInFrames={dur}>
-                <KeyframeScene from={from} dur={dur} camera={still.camera}>
+                <KeyframeScene from={from} dur={dur} camera={still.camera} noEnterScale={def?.noEnterScale}>
                   <Scene />
                 </KeyframeScene>
               </Sequence>

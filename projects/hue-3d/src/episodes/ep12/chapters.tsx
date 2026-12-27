@@ -31,8 +31,8 @@ const Chapter1: React.FC = () => {
   return (
     <>
       <Big at={B.c1_dung - 0.1} until={B.c1_chiatay - 0.12} y={330} size={116} r={-2}>ĐỪNG DẮT NHAU</Big>
-      <Big at={say("lên chùa")} until={B.c1_chiatay - 0.12} y={466} size={138} color={GOLD} r={-2}>LÊN CHÙA NÀY?</Big>
-      <Stamp x={W / 2} y={360} at={B.c1_chiatay} until={end} size={112} color={RED} r={-4}>KẺO CHIA TAY!</Stamp>
+      <Big at={say("lên chùa")} until={B.c1_chiatay - 0.12} y={466} size={112} color={GOLD} r={-2}>LÊN CHÙA NÀY?</Big>
+      <Stamp x={W / 2} y={360} at={B.c1_chiatay} until={end} size={82} color={RED} r={-4}>KẺO CHIA TAY!</Stamp>
       <Heart at={B.c1_chiatay} until={a.b} x={W / 2} y={620} size={250} gap={(t) => ramp(t, B.c1_chiatay + 0.18, 0.25)} />
     </>
   );
@@ -44,11 +44,11 @@ const Chapter2: React.FC = () => {
     <>
       <Pill x={W / 2} y={312} at={say("Chuyện kể")} until={B.c2_cam - 0.1} size={50} bg={INK}>Chuyện kể rằng…</Pill>
       <Heart at={say("thương nhau")} until={a.b} x={W / 2} y={620} size={230} gap={(t) => ramp(t, B.c2_cam + 0.05, 0.25)} />
-      <Stamp x={W / 2} y={360} at={B.c2_cam} until={a.b} size={104} color={RED} r={-4}>GIA ĐÌNH CẤM</Stamp>
+      <Stamp x={W / 2} y={360} at={B.c2_cam} until={a.b} size={86} color={RED} r={-4}>GIA ĐÌNH CẤM</Stamp>
       <Pill x={W / 2} y={322} at={B.c2_mat} until={say("cô gái") - 0.1} size={56} bg={INK}>Chàng trai mất</Pill>
       <Pill x={W / 2} y={322} at={say("cô gái")} until={b.b} size={56} bg={RED}>Cô gái bị ép gả</Pill>
       <Big at={B.c2_hon} until={B.c2_chiare - 0.1} y={360} size={92} color="#d7ecff" r={-2}>LINH HỒN Ở LẠI</Big>
-      <Stamp x={W / 2} y={360} at={B.c2_chiare} until={end} size={100} color={RED} r={-4}>CHIA RẼ CÁC ĐÔI</Stamp>
+      <Stamp x={W / 2} y={360} at={B.c2_chiare} until={end} size={74} color={RED} r={-4}>CHIA RẼ CÁC ĐÔI</Stamp>
     </>
   );
 };
@@ -67,8 +67,8 @@ const Chapter3: React.FC = () => {
     <>
       <Scholar at={B.c3_hovinh - 0.05} until={a.b} name="HỒ VĨNH"><div style={{ ...display(84, RED), opacity: ramp(t, B.c3_khongthat, 0.1), transform: `scale(${1.5 - 0.5 * pop(t, B.c3_khongthat)}) rotate(-3deg)` }}>KHÔNG CÓ THẬT</div></Scholar>
       <Scholar at={B.c3_phanthuanan - 0.05} until={b.b} name="PHAN THUẬN AN"><div style={{ textAlign: "center" }}><div style={{ ...display(62, RED), opacity: ramp(t, B.c3_canhgiac - 0.25, 0.15) }}>LỜI ĐỒN ĐỂ CẢNH GIÁC</div><div style={{ ...body(42, INK), opacity: ramp(t, say("giữ ý"), 0.15) }}>Giữ ý ở chốn trang nghiêm</div></div></Scholar>
-      <Stamp x={W / 2} y={344} at={B.c3_nguoclai} until={B.c3_hangthuan - 0.15} size={128} color={GREEN} r={-4}>NGƯỢC LẠI!</Stamp>
-      <Big at={B.c3_hangthuan - 0.1} until={end} y={340} size={122} color={GOLD} r={-2}>LỄ HẰNG THUẬN</Big>
+      <Stamp x={W / 2} y={344} at={B.c3_nguoclai} until={B.c3_hangthuan - 0.15} size={98} color={GREEN} r={-4}>NGƯỢC LẠI!</Stamp>
+      <Big at={B.c3_hangthuan - 0.1} until={end} y={340} size={108} color={GOLD} r={-2}>LỄ HẰNG THUẬN</Big>
       <Pill x={W / 2} y={466} at={B.c3_cuoi} until={end} size={48} bg={RED}>Lễ cưới theo nghi thức nhà Phật</Pill>
     </>
   );
@@ -79,7 +79,7 @@ const Chapter4: React.FC = () => {
   const line = (at: number) => ({ opacity: ramp(t, at, 0.3) });
   return (
     <>
-      <Big at={B.c4_tieng} until={a.b} y={360} size={142} color={GOLD} r={-2}>TIẾNG CHUÔNG</Big>
+      <Big at={B.c4_tieng} until={a.b} y={360} size={116} color={GOLD} r={-2}>TIẾNG CHUÔNG</Big>
       {t >= B.c4_cadao && t < b.b ? (
         <Put x={W / 2} y={400} o={win(t, B.c4_cadao, b.b, 0.25, 0.2)} style={{ ...box(PAPER, INK, "22px 34px 24px"), width: 930, textAlign: "center" }}>
           <div style={{ ...body(49, INK), lineHeight: 1.36, whiteSpace: "nowrap" }}>Gió đưa cành trúc la đà,</div>
@@ -134,11 +134,11 @@ const Chapter5: React.FC = () => {
       <Clock at={B.c5_sang - 0.02} until={T_COUNT108[0] - 0.05} x={290} hour={3} label="3 GIỜ 30 SÁNG" night="#4a5fa0" />
       <Clock at={B.c5_toi - 0.02} until={T_COUNT108[0] - 0.05} x={790} hour={7} label="7 GIỜ 30 TỐI" night="#3a2f6b" />
       <Dots until={a.b} />
-      <Big at={B.c5_namtay - 0.3} until={b.b} y={340} size={116} r={-2}>CỨ NẮM TAY NHAU</Big>
-      <Big at={say("lên chùa", 1)} until={b.b} y={476} size={132} color={GOLD} r={-2}>MÀ LÊN CHÙA</Big>
-      <Big at={say("một trăm linh tám", 2)} until={B.c5_nguoi - 0.35} y={350} size={104} r={-2}>108 TIẾNG CHUÔNG</Big>
+      <Big at={B.c5_namtay - 0.3} until={b.b} y={340} size={96} r={-2}>CỨ NẮM TAY NHAU</Big>
+      <Big at={say("lên chùa", 1)} until={b.b} y={476} size={118} color={GOLD} r={-2}>MÀ LÊN CHÙA</Big>
+      <Big at={say("một trăm linh tám", 2)} until={B.c5_nguoi - 0.35} y={350} size={92} r={-2}>108 TIẾNG CHUÔNG</Big>
       <Heart at={say("có giận")} until={end} x={W / 2} y={586} size={220} gap={(t) => 1 - ramp(t, T_MEND[0] - 0.05, 0.22)} />
-      <Stamp x={W / 2} y={360} at={B.c5_nguoi - 0.3} until={end} size={80} color={GREEN} r={-3}>GIẬN GÌ CŨNG NGUÔI</Stamp>
+      <Stamp x={W / 2} y={360} at={B.c5_nguoi - 0.3} until={end} size={68} color={GREEN} r={-3}>GIẬN GÌ CŨNG NGUÔI</Stamp>
     </>
   );
 };

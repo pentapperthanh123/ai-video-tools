@@ -19,11 +19,11 @@ const BROW: Record<FolkExpr, number> = { neutral: 0, grin: -6, laugh: -10, nervo
 const buildFace = (): Face => {
   const ink = figure(INK, 0), mouth = figure("#8f2f26", 0.4), group = new THREE.Group();
   const add = (g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); group.add(o); return o; };
-  const eyes = [-1, 1].map((s) => add(ball(0.021, 1, 1.35, 0.6), ink, s * 0.07, 0.015, 0.182));
-  const brows = [-1, 1].map((s) => add(new THREE.BoxGeometry(0.062, 0.013, 0.014), ink, s * 0.072, 0.075, 0.18));
-  const line = add(new THREE.BoxGeometry(0.06, 0.012, 0.014), ink, 0, -0.075, 0.182);
-  const smile = add(new THREE.TorusGeometry(0.045, 0.008, 6, 12, Math.PI).rotateZ(Math.PI), ink, 0, -0.055, 0.183);
-  const open = add(ball(0.04, 1, 0.8, 0.45), mouth, 0, -0.075, 0.172);
+  const eyes = [-1, 1].map((s) => add(ball(0.019, 1, 1.25, 0.55), ink, s * 0.068, 0.018, 0.184));
+  const brows = [-1, 1].map((s) => add(new THREE.BoxGeometry(0.056, 0.010, 0.012), ink, s * 0.068, 0.070, 0.182));
+  const line = add(new THREE.BoxGeometry(0.052, 0.010, 0.012), ink, 0, -0.068, 0.184);
+  const smile = add(new THREE.TorusGeometry(0.036, 0.007, 6, 12, Math.PI).rotateZ(Math.PI), ink, 0, -0.052, 0.184);
+  const open = add(ball(0.034, 1, 0.78, 0.45), mouth, 0, -0.068, 0.175);
   return { group, brows, eyes, line, smile, open };
 };
 
@@ -43,6 +43,8 @@ export class Folk3DInstance {
   private readonly legs: THREE.Group[] = [];
   private readonly arms: THREE.Group[] = [];
   private readonly hammer = new THREE.Group();
+  private readonly incenseG = new THREE.Group();
+  private readonly incenseSmoke: THREE.Mesh[] = [];
   private readonly face = buildFace();
   private readonly old: boolean;
 
@@ -57,16 +59,22 @@ export class Folk3DInstance {
       b.add(rod([0, 0, 0], [0, -HIP + 0.07, 0], 0.085, 12), pants).add(ball(0.085, 0.95, 0.62, 1.45, 0, -HIP + 0.055, 0.04), shoes);
       b.build(leg, own); leg.position.set(s * 0.1, HIP, 0); this.group.add(leg); this.legs.push(leg);
     }
-    // trunk: a short jacket, or the long flap of the áo dài
+    // trunk: single watertight LatheGeometry robe/jacket (zero intersecting shoulder seam, zero chest/back ink dots or dashes)
     const b = new Batch();
-    if (o.dress) b.add(cone(0.255, 0.165, 0.78, 0.44), coat);
-    b.add(cone(0.2, 0.15, 0.46, 0.76), coat).add(ball(0.168, 1.12, 0.7, 0.92, 0, 1.24, 0), coat).add(cone(0.062, 0.058, 0.12, 1.3, 12), skin);
-    if (o.belt ?? o.sash) b.add(cone(0.212, 0.205, 0.07, 0.84), figure((o.belt ?? o.sash) as string));
+    const prof = o.dress
+      ? [[0.001, 0.44], [0.258, 0.44], [0.232, 0.62], [0.200, 0.84], [0.184, 1.00], [0.182, 1.15], [0.175, 1.24], [0.145, 1.295], [0.068, 1.32]]
+      : [[0.001, 0.76], [0.195, 0.76], [0.186, 0.92], [0.184, 1.12], [0.174, 1.23], [0.145, 1.295], [0.068, 1.32]];
+    const trunk = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 24).scale(1.06, 1.0, 0.86);
+    b.add(trunk, coat).add(cone(0.060, 0.056, 0.12, 1.30, 12), skin);
+    if (o.belt ?? o.sash) {
+      const r = o.dress ? 0.196 : 0.186;
+      b.add(new THREE.TorusGeometry(r, 0.028, 12, 28).rotateX(Math.PI / 2).scale(1.06, 1.5, 0.86).translate(0, 0.885, 0), figure((o.belt ?? o.sash) as string));
+    }
     if (o.belt) for (const s of [-1, 1]) b.add(box(s * 0.1 - 0.025, 0.9, 0.13, s * 0.1 + 0.025, 1.26, 0.19), figure(o.belt)); // reflective vest
     b.build(this.body, own);
     // head: hair, conical hat or helmet
     const hb = new Batch();
-    hb.add(ball(0.19, 0.98, 1.06, 0.98), skin).add(ball(0.03, 1, 1, 1, 0, -0.03, 0.19), skin);
+    hb.add(ball(0.19, 0.98, 1.06, 0.98), skin).add(ball(0.017, 1.0, 0.85, 0.75, 0, -0.022, 0.188), skin);
     if (o.hat !== "cap" && o.hat !== "bald" && o.hat !== "pith") hb.add(new THREE.SphereGeometry(0.2, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.46).scale(1.02, 1.06, 1.04).rotateX(-0.34), figure(o.hair ?? "#241c1a"));
     if (o.hat === "nonla") hb.add(new THREE.ConeGeometry(0.4, 0.25, 28).translate(0, 0.2, 0), figure(STRAW));
     if (o.hat === "cap") hb.add(new THREE.SphereGeometry(0.21, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.5).translate(0, 0.03, 0), figure(o.cap ?? "#f6c62e")).add(cone(0.235, 0.235, 0.02, 0.025, 22), figure(o.cap ?? "#f6c62e"));
@@ -80,12 +88,40 @@ export class Folk3DInstance {
     if (o.moustache) hb.add(ball(0.05, 1.5, 0.4, 0.5, 0, -0.048, 0.19), figure(o.moustache));
     hb.build(this.head, own);
     this.head.add(this.face.group); this.head.position.set(0, HEAD, 0); this.body.add(this.head);
-    // arms: the pivot is the shoulder
+    // arms: tucked cleanly into the shoulder curve with soft sleeve taper (no sharp boxy bumps)
     for (const s of [-1, 1]) {
       const arm = new THREE.Group(), ab = new Batch();
-      ab.add(rod([0, 0, 0], [0, -ARM + 0.08, 0], 0.058, 10), coat).add(ball(0.062), coat).add(ball(0.056, 1, 1, 1, 0, -ARM + 0.03, 0), skin);
-      ab.build(arm, own); arm.position.set(s * 0.225, SHOULDER, 0); arm.rotation.order = "ZXY"; this.body.add(arm); this.arms.push(arm);
+      ab.add(rod([0, 0, 0], [0, -ARM + 0.08, 0], o.dress ? 0.056 : 0.052, 12), coat).add(ball(o.dress ? 0.054 : 0.050, 0.88, 0.94, 0.88), coat).add(ball(0.050, 1, 1, 1, 0, -ARM + 0.03, 0), skin);
+      ab.build(arm, own); arm.position.set(s * 0.160, SHOULDER - 0.034, 0); arm.rotation.order = "ZXY"; this.body.add(arm); this.arms.push(arm);
     }
+    // 3 lit incense sticks (cây hương) held in praying hands when mode === "incense"
+    const ib = new Batch();
+    const stemM = figure("#b82e24"), bodyM = figure("#cfa864");
+    for (const [dx, angZ] of [[-0.022, 0.11], [0, 0], [0.022, -0.11]] as const) {
+      const sx = dx * 0.35;
+      ib.add(rod([sx, 0, 0], [sx + Math.sin(angZ) * 0.12, 0.12, 0], 0.008, 6), stemM)
+        .add(rod([sx + Math.sin(angZ) * 0.12, 0.12, 0], [sx + Math.sin(angZ) * 0.44, 0.44, 0], 0.010, 6), bodyM);
+    }
+    ib.build(this.incenseG, { cast: false, receive: false });
+    const emberM = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ff5a1f").multiplyScalar(2.6), toneMapped: true });
+    for (const [dx, angZ] of [[-0.022, 0.11], [0, 0], [0.022, -0.11]] as const) {
+      const sx = dx * 0.35;
+      const tip = new THREE.Mesh(new THREE.SphereGeometry(0.019, 8, 6), emberM);
+      tip.position.set(sx + Math.sin(angZ) * 0.445, 0.445, 0);
+      tip.layers.set(NOINK);
+      this.incenseG.add(tip);
+    }
+    const smokeMat = new THREE.MeshBasicMaterial({ color: "#f7f3ea", transparent: true, opacity: 0.20, depthWrite: false });
+    for (let i = 0; i < 6; i++) {
+      const wisp = new THREE.Mesh(new THREE.SphereGeometry(0.022 + (i % 3) * 0.008, 8, 6), smokeMat);
+      wisp.layers.set(NOINK);
+      this.incenseG.add(wisp);
+      this.incenseSmoke.push(wisp);
+    }
+    this.incenseG.position.set(0, SHOULDER - 0.21, 0.48);
+    this.incenseG.rotation.x = 0.36;
+    this.incenseG.visible = false;
+    this.body.add(this.incenseG);
     if (o.hat === "granny") { const cb = new Batch(); cb.add(rod([0.27, 0, 0.3], [0.27, 1.0, 0.27], 0.02, 8), figure("#7a5236")).add(ball(0.034, 1, 1, 1, 0.27, 1.02, 0.27), figure("#7a5236")); cb.build(this.group, own); }
     this.old = o.hat === "granny";
     const mb = new Batch();
@@ -107,6 +143,7 @@ export class Folk3DInstance {
     this.head.rotation.set(0.04 * breath, 0.16 * Math.sin(0.55 * t + ph), 0.03 * Math.sin(0.8 * t + ph));
     L.rotation.set(-26 * DEG * swing, 0, -9 * DEG); R.rotation.set(26 * DEG * swing, 0, 9 * DEG);
     this.hammer.visible = strike !== undefined;
+    this.incenseG.visible = mode === "incense";
     if (strike !== undefined) {
       const a = (-150 + 92 * strike) * DEG; // both arms go from over the head to the front
       this.body.rotation.x = (strike * 20 - 6) * DEG;
@@ -120,9 +157,20 @@ export class Folk3DInstance {
     } else if (mode === "holdL" || mode === "holdR") {
       // the figure's own left hand is at -x of its model, seen from the front it is on the right
       if (mode === "holdL") L.rotation.set(-6 * DEG, 0, -30 * DEG); else R.rotation.set(-6 * DEG, 0, 30 * DEG);
-    } else if (mode === "pray") {
-      L.rotation.set(-78 * DEG, 0, 27 * DEG); R.rotation.set(-78 * DEG, 0, -27 * DEG);
-      this.head.rotation.x += 9 * DEG;
+    } else if (mode === "pray" || mode === "incense") {
+      // hands meet cleanly around the incense stems at chest level (respectful prayer posture)
+      L.rotation.set(-76 * DEG, 0, mode === "incense" ? 28 * DEG : 22 * DEG);
+      R.rotation.set(-76 * DEG, 0, mode === "incense" ? -28 * DEG : -22 * DEG);
+      this.head.rotation.x += 10 * DEG;
+      if (mode === "incense") {
+        const bow = Math.sin(1.4 * t) * 2.0 * DEG;
+        this.body.rotation.x = 4 * DEG + bow;
+        this.incenseSmoke.forEach((w, i) => {
+          const u = (t * 0.50 + i / this.incenseSmoke.length) % 1;
+          w.position.set(Math.sin(t * 2.0 + i * 1.4) * 0.04 * u, 0.47 + u * 0.55, Math.cos(t * 1.5 + i) * 0.025 * u);
+          w.scale.setScalar(0.55 + u * 1.25);
+        });
+      }
     } else if (mode === "row") {
       const c = Math.sin(2.3 * t + ph);
       L.rotation.set((-66 + 22 * c) * DEG, 0, 8 * DEG); R.rotation.set((-66 + 22 * c) * DEG, 0, -8 * DEG);

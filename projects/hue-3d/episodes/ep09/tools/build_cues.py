@@ -37,8 +37,8 @@ stamp("c5_dung", B["c5_dung"] + 0.05, -9)
 
 # Quang cảnh
 bed("amb_song", None, B["c1_sach"] - 0.4, "ambience/song_huong_soft_loop", -13.5, 0.4, 0.5)
-bed("amb_phong", B["c1_sach"] - 0.4, C.said("Lúc đó"), "ambience/archive_room_air", -16, 0.4, 0.5)
-bed("amb_doi", C.said("Lúc đó"), C4, "ambience/wind_golden_loop", -15.5, 0.5, 0.6)
+bed("amb_phong", B["c1_sach"] - 0.4, C.said("Lúc sách ra đời"), "ambience/archive_room_air", -16, 0.4, 0.5)
+bed("amb_doi", C.said("Lúc sách ra đời"), C4, "ambience/wind_golden_loop", -15.5, 0.5, 0.6)
 bed("amb_san", C4, C5, "ambience/day_river_birds_loop", -16, 0.5, 0.5)
 bed("amb_cuoi", C5, None, "ambience/song_huong_soft_loop", -13.5, 0.4, 1.2)
 

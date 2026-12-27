@@ -3,7 +3,7 @@
 import React from "react";
 import { INK } from "../tokens";
 import { clamp01, ramp, ShotSpec, V3 } from "../three/spec";
-import { body, box, display, drift, GOLD, GREEN, H, Ink, PAPER, pj, pop, Put, RED, Svg, useT, W, win } from "./kit";
+import { body, box, display, GOLD, GREEN, H, Ink, PAPER, pj, pop, Put, RED, Svg, useT, W, win } from "./kit";
 
 type Span = { readonly at: number; readonly until: number };
 
@@ -11,7 +11,7 @@ type Span = { readonly at: number; readonly until: number };
 export const Big: React.FC<Span & { readonly x?: number; readonly y: number; readonly size: number; readonly color?: string; readonly r?: number; readonly children: React.ReactNode }> = ({ at, until, x = W / 2, y, size, color = PAPER, r = 0, children }) => {
   const t = useT();
   if (t < at || t >= until) return null;
-  return <Put x={x} y={y} o={win(t, at, until, 0.06, 0.14)} s={0.58 + 0.42 * pop(t, at, 11, 220)} r={r + drift(t, 0.5, 2.2, y)}><Ink size={size} color={color}>{children}</Ink></Put>;
+  return <Put x={x} y={y} o={win(t, at, until, 0.06, 0.14)} s={0.58 + 0.42 * pop(t, at, 11, 220)} r={r}><Ink size={size} color={color}>{children}</Ink></Put>;
 };
 
 const chars = (n: React.ReactNode): number => (typeof n === "string" || typeof n === "number" ? String(n).length : Array.isArray(n) ? n.reduce<number>((a, q) => a + chars(q), 0) : 10);
@@ -44,7 +44,7 @@ export const Card: React.FC<Span & { readonly x?: number; readonly y: number; re
   const t = useT();
   if (t < at || t >= until) return null;
   return (
-    <Put x={x} y={y} o={win(t, at, until, 0.1, 0.16)} s={0.74 + 0.26 * pop(t, at, 12, 200)} r={r + drift(t, 0.25, 3.1)} style={{ ...box(PAPER, INK, "0"), width: w, overflow: "hidden" }}>
+    <Put x={x} y={y} o={win(t, at, until, 0.1, 0.16)} s={0.74 + 0.26 * pop(t, at, 12, 200)} r={r} style={{ ...box(PAPER, INK, "0"), width: w, overflow: "hidden" }}>
       {title ? <div style={{ ...body(33, PAPER), background: tone, padding: "9px 22px 10px", textAlign: "center", letterSpacing: 0.5 }}>{title}</div> : null}
       <div style={{ padding: "16px 24px 18px" }}>{children}</div>
     </Put>
@@ -59,7 +59,7 @@ export const NameBoard: React.FC<{ readonly names: readonly Name[]; readonly unt
   size = Math.min(size, (w - 74) / (0.64 * Math.max(...names.map((q) => chars(q.text))))); // the longest name still fits the board
   const i = names.reduce((n, q, k) => (t >= q.at ? k : n), 0), cur = names[i], u = i === 0 ? 1 : clamp01((t - cur.at) / 0.3), turn = i === 0 ? 1 : Math.abs(Math.cos(Math.PI * u)), face = i > 0 && u < 0.5 ? names[i - 1] : cur;
   return (
-    <Put x={x} y={y} o={win(t, names[0].at, until, 0.08, 0.16)} s={0.6 + 0.4 * pop(t, names[0].at, 12, 200)} r={r + drift(t, 0.6, 2.6)}>
+    <Put x={x} y={y} o={win(t, names[0].at, until, 0.08, 0.16)} s={0.6 + 0.4 * pop(t, names[0].at, 12, 200)} r={r}>
       <div style={{ transform: `scaleY(${Math.max(0.04, turn)})`, width: w, background: face.bg ?? "#174a9c", color: face.fg ?? PAPER, border: `7px solid ${INK}`, borderRadius: 22, boxShadow: `10px 12px 0 ${INK}`, padding: "10px 18px 12px", textAlign: "center", boxSizing: "border-box" }}>
         <div style={{ position: "absolute", inset: 8, border: `4px solid ${face.fg ?? PAPER}`, borderRadius: 13, opacity: 0.75 }} />
         {face.sub ? <div style={{ ...body(29, face.fg ?? PAPER), opacity: 0.92, position: "relative" }}>{face.sub}</div> : null}
@@ -124,20 +124,27 @@ export const Arrow: React.FC<Span & { readonly x0: number; readonly y0: number; 
   return <Svg o={win(t, at, until, 0.04, 0.14)}><path d={d} fill="none" stroke={INK} strokeWidth={th + 11} strokeLinecap="round" /><path d={head} fill={INK} stroke={INK} strokeWidth={12} strokeLinejoin="round" /><path d={d} fill="none" stroke={color} strokeWidth={th} strokeLinecap="round" /><path d={head} fill={color} /></Svg>;
 };
 
-type Say = Span & { readonly shot: ShotSpec; readonly mouth: V3 | ((t: number) => V3); readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly bg?: string; readonly fg?: string; readonly size?: number; readonly children: React.ReactNode };
+type Say = Span & { readonly shot: ShotSpec; readonly mouth: V3 | ((t: number) => V3); readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly bg?: string; readonly fg?: string; readonly size?: number; readonly gap?: number; readonly maxTail?: number; readonly children: React.ReactNode };
 /** speech bubble (think: thought bubble) centred on (x, y); its tail follows the head of whoever speaks */
-export const Bubble: React.FC<Say & { readonly think?: boolean }> = ({ shot, at, until, mouth, x, y, w, h, bg = PAPER, fg = INK, size = 46, think = false, children }) => {
+export const Bubble: React.FC<Say & { readonly think?: boolean }> = ({ shot, at, until, mouth, x, y, w, h, bg = PAPER, fg = INK, size = 46, think = false, gap = 34, maxTail, children }) => {
   const t = useT();
   if (t < at || t >= until || t < shot.a || t >= shot.b) return null;
   const m = pj(shot, t, typeof mouth === "function" ? mouth(t) : mouth), k = pop(t, at, 12, 210), o = win(t, at, until, 0.06, 0.14), s = 0.55 + 0.45 * k, dx = m.x - x, dy = m.y - y;
-  const L = Math.hypot(dx, dy) || 1, ex = x + dx * (1 - 34 / L), ey = y + dy * (1 - 34 / L), side = Math.abs(dy) > Math.abs(dx) * 0.8, bx = side ? Math.max(x - w * 0.34, Math.min(x + w * 0.34, x + dx * 0.45)) : x + Math.sign(dx) * (w / 2 - 6), by = side ? y + Math.sign(dy) * (h / 2 - 6) : Math.max(y - h * 0.3, Math.min(y + h * 0.3, y + dy * 0.4)), q = 30;
+  const L = Math.hypot(dx, dy) || 1, reach = Math.max(0, L - gap), side = Math.abs(dy) > Math.abs(dx) * 0.8;
+  const bx = side ? Math.max(x - w * 0.34, Math.min(x + w * 0.34, x + dx * 0.45)) : x + Math.sign(dx) * (w / 2 - 6), by = side ? y + Math.sign(dy) * (h / 2 - 6) : Math.max(y - h * 0.3, Math.min(y + h * 0.3, y + dy * 0.4));
+  let ex = x + (dx * reach) / L, ey = y + (dy * reach) / L;
+  if (maxTail !== undefined) {
+    const tdx = ex - bx, tdy = ey - by, tl = Math.hypot(tdx, tdy) || 1;
+    if (tl > maxTail) { ex = bx + (tdx * maxTail) / tl; ey = by + (tdy * maxTail) / tl; }
+  }
+  const q = maxTail !== undefined ? 22 : 30;
   const tail = side ? `${bx - q},${by} ${bx + q},${by} ${ex},${ey}` : `${bx},${by - q} ${bx},${by + q} ${ex},${ey}`;
   return (
     <>
       <Svg o={o}>
         {think ? [0.2, 0.5, 0.78].map((u, i) => <circle key={u} cx={bx + (ex - bx) * u} cy={by + (ey - by) * u} r={(25 - i * 7) * k} fill={bg} stroke={INK} strokeWidth={6} />) : <polygon points={tail} fill={bg} stroke={INK} strokeWidth={7} strokeLinejoin="round" opacity={k > 0.5 ? 1 : 0} />}
       </Svg>
-      <Put x={x} y={y} o={o} s={s} r={drift(t, 0.4, 2.7, x)} style={{ width: w, height: h, background: bg, border: `7px solid ${INK}`, borderRadius: think ? h / 2 : 34, boxShadow: `7px 8px 0 ${INK}`, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "6px 20px", ...body(size, fg), lineHeight: 1.16 }}><div>{children}</div></Put>
+      <Put x={x} y={y} o={o} s={s} r={0} style={{ width: w, height: h, background: bg, border: `7px solid ${INK}`, borderRadius: think ? h / 2 : 34, boxShadow: `7px 8px 0 ${INK}`, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "6px 20px", ...body(size, fg), lineHeight: 1.16 }}><div>{children}</div></Put>
       {think ? null : <Svg o={k > 0.5 ? o : 0}><polygon points={side ? `${bx - q + 5},${by - 6 * Math.sign(dy)} ${bx + q - 5},${by - 6 * Math.sign(dy)} ${bx + (ex - bx) * 0.25},${by + (ey - by) * 0.25}` : `${bx - 6 * Math.sign(dx)},${by - q + 5} ${bx - 6 * Math.sign(dx)},${by + q - 5} ${bx + (ex - bx) * 0.25},${by + (ey - by) * 0.25}`} fill={bg} /></Svg>}
     </>
   );

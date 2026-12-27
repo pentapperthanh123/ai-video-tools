@@ -1,7 +1,7 @@
 // EP09 text layer. Everything appears on the word that names it.
 import React from "react";
 import { Big, Bubble, Mark, NameBoard, Strike, Tag } from "../../sheet/plus";
-import { BLUE, body, box, BROWN, count, display, drift, GOLD, GREEN, OLD, OnBoard, PAPER, Pill, pop, Put, RED, Stamp, useT, W, win } from "../../sheet/kit";
+import { BLUE, body, box, BROWN, count, display, GOLD, GREEN, OLD, OnBoard, PAPER, Pill, pop, Put, RED, Stamp, useT, W, win } from "../../sheet/kit";
 import { pageFace } from "../../three/sets/archive";
 import { ramp } from "../../three/spec";
 import { INK } from "../../tokens";
@@ -11,15 +11,19 @@ import { LORD, shotOf } from "./shots";
 import { CH, say } from "./ui";
 
 const Chapter1: React.FC = () => {
-  const a = shotOf("c1a"), b = shotOf("c1b");
+  const t = useT(), a = shotOf("c1a"), b = shotOf("c1b");
   return (
     <>
       <Big at={B.c1_1601 - 0.1} until={a.b} y={392} size={236} color={GOLD} r={-3}>1601</Big>
       <Strike at={B.c1_khong} until={a.b} x={W / 2} y={392} w={640} r={-7} th={26} />
       <Pill x={W / 2} y={560} at={B.c1_khong + 0.12} until={a.b} size={46} bg={RED}>Không phải năm chùa ra đời</Pill>
       <Tag shot={b} at={B.c1_sach} until={B.c1_nua - 0.1} world={[-0.8, 3.36, 0.1]} size={62} far={130}>MỘT CUỐN SÁCH</Tag>
-      <Big at={B.c1_nua} until={b.b} y={352} size={84} r={-2}>VIẾT TRƯỚC ĐÓ</Big>
-      <Big at={B.c1_nua + 0.1} until={b.b} y={452} size={96} color={GOLD} r={-2}>GẦN NỬA THẾ KỶ</Big>
+      {t >= B.c1_nua && t < b.b ? (
+        <Put x={W / 2} y={400} o={win(t, B.c1_nua, b.b, 0.08, 0.14)} s={0.8 + 0.2 * pop(t, B.c1_nua)} style={{ background: "rgba(22, 18, 28, 0.86)", border: `5px solid ${INK}`, borderRadius: 28, padding: "18px 42px 14px", textAlign: "center", boxShadow: `0 8px 0 ${INK}` }}>
+          <div style={{ ...display(80, PAPER), lineHeight: 1.05, whiteSpace: "nowrap" }}>VIẾT TRƯỚC ĐÓ</div>
+          <div style={{ ...display(92, GOLD), lineHeight: 1.05, whiteSpace: "nowrap" }}>GẦN NỬA THẾ KỶ</div>
+        </Put>
+      ) : null}
     </>
   );
 };
@@ -36,9 +40,10 @@ const Chapter2: React.FC = () => {
   return (
     <>
       <Page side={-1} at={T_BOOK[0] + 0.45}>
-        <div style={{ position: "absolute", inset: 22, border: `6px double ${brown}` }} />
-        <div style={{ ...display(102, brown), lineHeight: 1.1, marginTop: 74, whiteSpace: "normal", opacity: ramp(t, B.c2_ochau - 0.05, 0.25) }}>Ô CHÂU CẬN LỤC</div>
-        {[470, 510, 550, 590].map((y, i) => line(y, 330 - i * 40))}
+        <div style={{ position: "absolute", inset: 22, border: `8px solid ${brown}` }} />
+        <div style={{ ...display(96, brown), lineHeight: 1.08, marginTop: 64, whiteSpace: "normal", opacity: ramp(t, B.c2_ochau - 0.05, 0.25) }}>Ô CHÂU CẬN LỤC</div>
+        <div style={{ ...body(42, RED), marginTop: 22, opacity: ramp(t, B.c2_tacgia - 0.05, 0.22) }}>Dương Văn An</div>
+        {[490, 530, 570].map((y, i) => line(y, 320 - i * 45))}
       </Page>
       <Page side={1} at={T_BOOK[1] + 0.6}>
         <div style={{ ...body(48, brown), marginTop: 40, opacity: ramp(t, B.c2_1555 - 0.05, 0.2) }}>Soạn năm</div>
@@ -47,9 +52,10 @@ const Chapter2: React.FC = () => {
         <div style={{ ...display(72, brown), opacity: ramp(t, say("Thuận Hóa"), 0.2) }}>THUẬN HÓA</div>
         {[560, 596].map((y, i) => line(y, 300 - i * 60))}
       </Page>
-      <Big at={B.c2_ochau} until={shotOf("c2a").b} y={352} size={92} color={GOLD} r={-2}>Ô CHÂU CẬN LỤC</Big>
-      <Tag shot={b} at={say("chúa Nguyễn Hoàng")} until={end} world={(q) => { const p = LORD(q); return [p[0], p[1] + 2.45, p[2]]; }} size={48} far={150} bg={PAPER}>CHÚA NGUYỄN HOÀNG</Tag>
-      <Stamp x={W / 2} y={392} at={B.c2_chua} until={B.c2_1558 - 1.15} size={104} color={RED} r={-4}>CHƯA VÀO ĐÂY</Stamp>
+      <Big at={B.c2_ochau} until={B.c2_tacgia - 0.08} y={352} size={92} color={GOLD} r={-2}>Ô CHÂU CẬN LỤC</Big>
+      <Pill x={W / 2} y={322} at={B.c2_tacgia - 0.04} until={shotOf("c2a").b} size={46} bg={RED}>Dương Văn An • Địa chí cổ nhất</Pill>
+      <Tag shot={b} at={say("chúa Nguyễn Hoàng")} until={end} world={(q) => { const p = LORD(q); return [p[0], p[1] + 2.75, p[2]]; }} size={46} far={255} dx={40} bg={PAPER}>CHÚA NGUYỄN HOÀNG</Tag>
+      <Stamp x={W / 2} y={392} at={B.c2_chua} until={B.c2_1558 - 1.15} size={86} color={RED} r={-4}>CHƯA VÀO ĐÂY</Stamp>
       <Pill x={W / 2} y={300} at={say("Ba năm sau")} until={end} size={44} bg={INK}>3 năm sau cuốn sách</Pill>
       <Big at={B.c2_1558} until={end} y={436} size={206} color={GOLD} r={-3}>1558</Big>
     </>
@@ -61,12 +67,12 @@ const Chapter3: React.FC = () => {
   return (
     <>
       <Big at={B.c3_1601 - 0.1} until={B.c3_dunglai - 0.12} y={385} size={130} color={GOLD} r={-3}>1601 CÓ GÌ?</Big>
-      <Stamp x={W / 2} y={424} at={B.c3_dunglai} until={say("Chuyện kể")} size={112} color={RED} r={-4}>DỰNG LẠI CHÙA</Stamp>
+      <Stamp x={W / 2} y={424} at={B.c3_dunglai} until={say("Chuyện kể")} size={82} color={RED} r={-4}>DỰNG LẠI CHÙA</Stamp>
       <Tag shot={a} at={B.c3_hakhe} until={a.b} world={[0.9, 8.9, 14.2]} size={56} far={70} dx={130} bg={GREEN} fg={PAPER}>ĐỒI HÀ KHÊ</Tag>
       <Pill x={W / 2} y={306} at={say("Chuyện kể")} until={B.c3_chanchua - 0.45} size={44} bg={BROWN}>Chuyện kể rằng…</Pill>
-      <Tag shot={b} at={B.c3_aodo} until={B.c3_chanchua - 0.45} world={[0.62, 10.75, 12.9]} size={52} far={40} dx={250} bg={RED} fg={PAPER}>ÁO ĐỎ</Tag>
+      <Tag shot={b} at={B.c3_aodo} until={B.c3_chanchua - 0.45} world={[0.35, 10.62, 12.9]} size={46} dir="up" far={28} dx={265} bg={RED} fg={PAPER}>ÁO ĐỎ</Tag>
       <Tag shot={b} at={say("quần lục")} until={B.c3_chanchua - 0.45} world={[-0.1, 9.45, 12.9]} size={52} far={10} dx={-260} bg={GREEN} fg={PAPER}>QUẦN LỤC</Tag>
-      <Bubble shot={b} at={B.c3_chanchua - 0.4} until={b.b} mouth={[0.3, 11.35, 12.9]} x={W / 2} y={425} w={820} h={230} size={56}>Rồi sẽ có vị <span style={{ color: RED }}>chân chúa</span><br />tới đây lập chùa</Bubble>
+      <Bubble shot={b} at={B.c3_chanchua - 0.4} until={b.b} mouth={[0.3, 11.78, 12.9]} x={W / 2} y={530} w={820} h={215} size={56} gap={48} maxTail={115}>Rồi sẽ có vị <span style={{ color: RED }}>chân chúa</span><br />tới đây lập chùa</Bubble>
       <NameBoard y={392} w={820} size={150} until={end} names={[{ at: B.c3_thienmu - 0.05, text: "THIÊN MỤ", sub: "Chúa đặt tên chùa", bg: RED }]} />
       <Pill x={W / 2} y={572} at={B.c3_nghia} until={end} size={50} bg={GOLD} fg={INK}>= Bà mụ nhà trời</Pill>
     </>
@@ -87,7 +93,7 @@ const SevenYears: React.FC<{ until: number }> = ({ until }) => {
   if (t < at || t >= until) return null;
   const n = count(t, T_YEARS), x0 = 60, dx = 98;
   return (
-    <Put x={W / 2} y={404} o={win(t, at, until, 0.1, 0.14)} s={0.76 + 0.24 * pop(t, at)} r={drift(t, 0.3, 3)} style={{ ...box(PAPER, INK, "18px 24px 20px"), width: 860 }}>
+    <Put x={W / 2} y={404} o={win(t, at, until, 0.1, 0.14)} s={0.76 + 0.24 * pop(t, at)} r={0} style={{ ...box(PAPER, INK, "18px 24px 20px"), width: 860 }}>
       <svg width={800} height={128} viewBox="0 0 800 128" style={{ display: "block" }}>
         <line x1={x0} y1={74} x2={x0 + 7 * dx} y2={74} stroke="#cdbfa4" strokeWidth={16} strokeLinecap="round" />
         <line x1={x0} y1={74} x2={x0 + n * dx} y2={74} stroke={RED} strokeWidth={16} strokeLinecap="round" />
@@ -104,12 +110,13 @@ const Chapter4: React.FC = () => {
   const { end } = CH.c4, a = shotOf("c4a"), b = shotOf("c4b");
   return (
     <>
+      <Pill x={W / 2} y={348} at={CH.c4.start + 0.18} until={B.c4_1862 - 0.08} size={48} bg={BROWN}>Tên ấy từng bị kiêng…</Pill>
       <Big at={B.c4_1862} until={a.b} y={372} size={176} color={GOLD} r={-3}>1862</Big>
       <Pill x={W / 2} y={504} at={say("vua Tự Đức")} until={a.b} size={44} bg={RED}>Vua Tự Đức</Pill>
-      <Bubble think shot={a} at={B.c4_con - 0.25} until={a.b} mouth={[0.1, 11.75, -61.4]} x={780} y={700} w={270} h={236} size={30}><Baby /></Bubble>
+      <Bubble think shot={a} at={B.c4_con - 0.85} until={a.b} mouth={[0.1, 11.75, -61.4]} x={780} y={700} w={270} h={236} size={30}><Baby /></Bubble>
       <NameBoard y={392} w={840} size={150} until={b.b} names={[{ at: B.c4_thien - 0.1, text: <><span style={{ color: GOLD }}>THIÊN</span> MỤ</>, sub: "Tên đang dùng", bg: BLUE }, { at: B.c4_linhmu - 0.12, text: <><span style={{ color: GOLD }}>LINH</span> MỤ</>, sub: "Tên đổi năm 1862", bg: RED }]} />
       <Strike at={B.c4_doi - 0.1} until={B.c4_linhmu - 0.02} x={372} y={412} w={380} r={-6} />
-      <Pill x={W / 2} y={574} at={say("phạm tới Trời")} until={B.c4_doi - 0.1} size={46} bg={INK}>Thiên là trời: sợ phạm tới Trời</Pill>
+      <Pill x={W / 2} y={574} at={B.c4_thien} until={B.c4_doi - 0.08} size={46} bg={INK}>Thiên là trời: sợ phạm tới Trời</Pill>
       <Pill x={W / 2} y={574} at={B.c4_linhthieng} until={b.b} size={50} bg={GOLD} fg={INK}>= Bà mụ linh thiêng</Pill>
       <SevenYears until={B.c4_dunglai - 0.32} />
       <NameBoard y={400} w={840} size={150} until={end} names={[{ at: B.c4_dunglai - 0.3, text: "THIÊN MỤ", sub: "Tên cũ dùng lại", bg: BLUE }]} />
@@ -121,8 +128,8 @@ const Chapter5: React.FC = () => {
   const end = CH.c5.end + 1, a = shotOf("c5a");
   return (
     <>
-      <Bubble shot={a} at={B.c5_quen - 0.1} until={a.b} mouth={[-1.25, 4.5, 47.3]} x={300} y={820} w={470} h={160} size={66} bg={BLUE} fg={PAPER}>Thiên Mụ</Bubble>
-      <Bubble shot={a} at={B.c5_quen + 0.35} until={a.b} mouth={[1.3, 4.5, 47.1]} x={760} y={900} w={420} h={160} size={66} bg={RED} fg={PAPER}>Linh Mụ</Bubble>
+      <Bubble shot={a} at={B.c5_quen - 0.1} until={a.b} mouth={[-1.25, 4.75, 47.3]} x={285} y={1140} w={400} h={146} size={58} gap={44} maxTail={90} bg={BLUE} fg={PAPER}>Thiên Mụ</Bubble>
+      <Bubble shot={a} at={B.c5_quen + 0.25} until={a.b} mouth={[1.3, 4.75, 47.1]} x={755} y={1140} w={370} h={146} size={58} gap={44} maxTail={90} bg={RED} fg={PAPER}>Linh Mụ</Bubble>
       <NameBoard x={282} y={372} w={496} size={96} r={-2} until={end} names={[{ at: B.c5_tm - 0.05, text: "THIÊN MỤ", bg: BLUE }]} />
       <NameBoard x={798} y={372} w={496} size={96} r={2} until={end} names={[{ at: B.c5_lm - 0.05, text: "LINH MỤ", bg: RED }]} />
       <Mark ok at={B.c5_dung} until={end} x={282} y={478} size={104} />

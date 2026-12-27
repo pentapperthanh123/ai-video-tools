@@ -35,7 +35,7 @@ const Chapter2: React.FC = () => {
       <Tag shot={b} at={B.c2_vac} until={b.b} world={[1.2, 12.9, 3.2]} size={58} far={230} dx={-60}>VÀNG BẠC, CỦA QUÝ</Tag>
       <Tag shot={b} at={say("vạc đồng")} until={b.b} world={[0, 9.9, 5.2]} size={52} dir="down" far={150} dx={-40} bg={RED} fg={PAPER}>VẠC ĐỒNG ĐANG SÔI</Tag>
       <Dim shot={c} a={[18.9, 10.09, -26.2]} b={[18.9, 12.5, -26.2]} at={B.c2_cao} until={c.b} color={GOLD} width={9} />
-      <Big at={B.c2_cao} until={c.b} y={352} size={100} color={GOLD} r={-2}>CAO HƠN ĐẦU NGƯỜI</Big>
+      <Big at={B.c2_cao} until={c.b} y={352} size={86} color={GOLD} r={-2}>CAO HƠN ĐẦU NGƯỜI</Big>
       <Dim shot={c} a={[17.3, 9.98, -26.2]} b={[18.7, 9.98, -26.2]} at={B.c2_rong} until={c.b} color={PAPER} width={9} />
       <Tag shot={c} at={say("một phẩy bốn")} until={c.b} world={[18, 9.95, -26.2]} size={62} dir="down" far={56} bg={PAPER}>MIỆNG RỘNG 1,4 M</Tag>
       <Pill x={W / 2} y={318} at={say("pháp khí")} until={end} size={54} bg={GREEN}>Giữ làm pháp khí</Pill>
@@ -58,7 +58,7 @@ const Chapter3: React.FC = () => {
       <Pill x={W / 2} y={520} at={say("chữ Hán")} until={c.b} size={54} bg={RED}>chữ Hán</Pill>
       <Tag shot={d} at={say("Cả chuông") + 0.2} until={end} world={[18, 18.4, -27]} size={58} far={70} bg={GOLD}>CHUÔNG</Tag>
       <Tag shot={d} at={say("lẫn bia") + 0.2} until={end} world={[-18, 18.4, -27]} size={58} far={70} bg={GOLD}>BIA</Tag>
-      <Stamp x={W / 2} y={392} at={B.c3_bvqg} until={end} size={96} color={RED} r={-4}>BẢO VẬT QUỐC GIA</Stamp>
+      <Stamp x={W / 2} y={392} at={B.c3_bvqg} until={end} size={84} color={RED} r={-4}>BẢO VẬT QUỐC GIA</Stamp>
     </>
   );
 };
@@ -94,7 +94,7 @@ const Chapter4: React.FC = () => {
   return (
     <>
       <Pill x={W / 2} y={318} at={say("Thứ ba")} until={B.c4_oto - 0.1} size={50} bg={INK}>Thứ ba…</Pill>
-      <Stamp x={W / 2} y={380} at={B.c4_oto + 0.12} until={a.b} size={92} color={RED} r={-4}>MỘT CHIẾC Ô TÔ!</Stamp>
+      <Stamp x={W / 2} y={380} at={B.c4_oto + 0.12} until={a.b} size={78} color={RED} r={-4}>MỘT CHIẾC Ô TÔ!</Stamp>
       <Big at={B.c4_austin} until={B.c4_bien - 0.45} y={360} size={176} color="#bfe0f2" r={-3}>AUSTIN</Big>
       <Pill x={W / 2} y={496} at={say("màu xanh")} until={B.c4_bien - 0.45} size={48} bg={INK}>Màu xanh nhạt</Pill>
       <Plate at={B.c4_bien - 0.05} until={b.b} />
@@ -113,7 +113,7 @@ const Chapter5: React.FC = () => {
       <Tag shot={a} at={B.c5_ba - 0.05} until={a.b} world={[18, 19, -27]} size={54} far={70}>CHUÔNG</Tag>
       <Tag shot={a} at={B.c5_ba + 0.12} until={a.b} world={[-18, 19, -27]} size={54} far={70}>BIA</Tag>
       <Tag shot={a} at={B.c5_ba + 0.29} until={a.b} world={[-27, 14.8, -94]} size={54} far={70}>XE</Tag>
-      <Stamp x={W / 2} y={1420} at={B.c5_sau} until={a.b} size={96} color={RED} r={-3}>PHÍA SAU THÁP</Stamp>
+      <Stamp x={480} y={1420} at={B.c5_sau} until={a.b} size={84} color={RED} r={-3}>PHÍA SAU THÁP</Stamp>
       <Pill x={W / 2} y={318} at={say("chụp hình")} until={shotOf("c5b").b} size={50} bg={INK}>Chụp hình xong…</Pill>
       <Way shot={c} at={B.c5_buoc - 0.75} until={end} pts={[[-7.0, 9.1, 6], [-7.6, 9.1, -6], [-8.2, 9.1, -15], [-9.4, 9.1, -24]]} />
       <Big at={B.c5_buoc - 0.75} until={end} y={332} size={104} r={-2}>ĐI THÊM</Big>

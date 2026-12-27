@@ -51,8 +51,8 @@ const DEF: Required<InkOptions> = {
   // round 2 (reviewer: "world outlines ~1.5x thicker, pure black on every silhouette"): widths x1.5 (creases follow
   // via creaseScale), pure near-black, far opacity 0.75 -> 0.95; fog tint of the ink 0.6 -> 0.3 (compMat fogInk)
   color: "#030303", strength: 1.0,
-  widthNear: 5.1, widthFar: 3.3, distNear: 6, distFar: 90, creaseScale: 0.8, // round 3: creases 0.64 -> 0.8 (building corners)
-  depthLo: 0.01, depthHi: 0.03, angleLo: 35, angleHi: 50, concaveGain: 0.7, // depth jumps from 1 %; creases from 35 deg (roof eaves)
+  widthNear: 5.2, widthFar: 3.4, distNear: 6, distFar: 90, creaseScale: 0.78, // round 3: creases 0.64 -> 0.8 (building corners)
+  depthLo: 0.022, depthHi: 0.062, angleLo: 42, angleHi: 64, concaveGain: 0.7, // wider ramps stop shallow stair risers/seams blinking
   farOpacity: 0.95, fadeNear: 150, fadeFar: 450,
 };
 
@@ -130,11 +130,13 @@ const float SLEN[4] = float[4](1.0, 1.0, 1.41421, 1.41421);
 float dist(sampler2D t, vec2 uv) { return -perspectiveDepthToViewZ(textureLod(t, uv, 0.0).x, cNear, cFar); }
 vec3 viewPos(vec2 uv, float d) { vec2 n = uv * 2.0 - 1.0; return vec3(n.x * d / p00, n.y * d / p11, -d); }
 
-// crease strength between this pixel (n0, P0) and a neighbour
+// crease strength between this pixel (n0, P0) and a neighbour (smooth depth ramp prevents flashing on grazing/thin edges)
 float crease(vec3 n0, vec3 P0, float zc, vec2 uq, float zq) {
   vec4 nq = textureLod(tNormal, uq, 0.0);
-  if (nq.a < 0.5 || abs(zq - zc) > zc * depthLo) return 0.0;       // sky / depth jump: not a crease
-  float k = 1.0 - smoothstep(cosHi, cosLo, dot(n0, nq.xyz));
+  if (nq.a < 0.5) return 0.0;
+  float dz = 1.0 - smoothstep(zc * depthLo * 0.85, zc * depthHi * 1.35, abs(zq - zc));
+  if (dz <= 0.001) return 0.0;
+  float k = (1.0 - smoothstep(cosHi, cosLo, dot(n0, nq.xyz))) * dz;
   if (dot(viewPos(uq, zq) - P0, n0) > 0.0) k *= concaveGain;        // neighbour in front of our tangent plane: concave
   return k;
 }
@@ -144,14 +146,16 @@ void main() {
   if (nc.a < 0.5) { gl_FragColor = vec4(0.0); return; }          // sky / empty: ink lives on the near object only
   float zc = dist(tDepth, vUv);
 
-  // characters, cards etc. (not in the world buffer) in front of this pixel: no world ink over them
+  // characters, cards etc. (not in the world buffer) in front of this pixel: fade out smoothly so silhouettes never buzz
+  float mainOcc = 1.0;
   if (useMain > 0.5) {
     float zm = dist(tMainDepth, vUv);
     zm = min(zm, dist(tMainDepth, vUv + vec2(texel.x, 0.0)));
     zm = min(zm, dist(tMainDepth, vUv - vec2(texel.x, 0.0)));
     zm = min(zm, dist(tMainDepth, vUv + vec2(0.0, texel.y)));
     zm = min(zm, dist(tMainDepth, vUv - vec2(0.0, texel.y)));
-    if (zm < zc * 0.985 - 0.03) { gl_FragColor = vec4(0.0); return; }
+    mainOcc = smoothstep(zc * 0.972 - 0.055, zc * 0.992 - 0.01, zm);
+    if (mainOcc <= 0.001) { gl_FragColor = vec4(0.0); return; }
   }
 
   float t = clamp(log(zc / dNear) / log(dFar / dNear), 0.0, 1.0);
@@ -165,8 +169,8 @@ void main() {
     for (int r = 1; r <= RMAX; r++) {
       vec2 o = STEP[a] * texel * float(r);
       float d = (float(r) - 0.5) * SLEN[a];          // distance of this pixel's centre to an edge first seen at r
-      float cw = clamp(w + 0.5 - d, 0.0, 1.0);       // continuous coverage -> no width popping, built-in AA
-      float ch = clamp(hc + 0.5 - d, 0.0, 1.0);
+      float cw = smoothstep(-0.75, 0.75, w - d);     // 1.5 px smooth AA ramp reduces marching-ants shimmer on slow pushes
+      float ch = smoothstep(-0.75, 0.75, hc - d);
       if (cw <= 0.0 && ch <= 0.0) break;
       float z1 = dist(tDepth, vUv - o), z2 = dist(tDepth, vUv + o);
       // depth jump: this pixel is in front of its neighbours (2nd difference of 1/z < 0; exactly 0 on planes)
@@ -177,7 +181,7 @@ void main() {
     }
   }
 
-  float ink = max(eD, eN) * strength * mix(1.0, farOpacity, t) * (1.0 - smoothstep(fadeNear, fadeFar, zc));
+  float ink = max(eD, eN) * mainOcc * strength * mix(1.0, farOpacity, t) * (1.0 - smoothstep(fadeNear, fadeFar, zc));
   float f0 = max(fogRange.x, fogStart);
   float fogK = fogRange.y > f0 ? clamp((zc - f0) / (fogRange.y - f0), 0.0, 1.0) : 0.0;
   gl_FragColor = vec4(ink, fogK, 0.0, 1.0);
@@ -196,8 +200,8 @@ varying vec2 vUv;
 float m(float x, float y) { return texture2D(tMask, vUv + vec2(x, y) * texel).r; }
 void main() {
   float a = (4.0 * m(0.0, 0.0)
-    + 2.0 * (m(1.0, 0.0) + m(-1.0, 0.0) + m(0.0, 1.0) + m(0.0, -1.0))
-    + m(1.0, 1.0) + m(-1.0, 1.0) + m(1.0, -1.0) + m(-1.0, -1.0)) / 16.0;   // 1-2-1 tent = anti-aliasing
+    + 2.0 * (m(1.1, 0.0) + m(-1.1, 0.0) + m(0.0, 1.1) + m(0.0, -1.1))
+    + m(1.1, 1.1) + m(-1.1, 1.1) + m(1.1, -1.1) + m(-1.1, -1.1)) / 16.0;   // smooth bilinear tent on LinearFilter maskRT
   vec4 c = texture2D(inputBuffer, vUv);
   if (debug == 1) { gl_FragColor = vec4(vec3(1.0 - a), 1.0); return; }               // mask only
   if (debug == 2) { gl_FragColor = vec4(texture2D(tNormal, vUv).xyz * 0.5 + 0.5, 1.0); return; } // world normals
@@ -251,7 +255,7 @@ export class InkPass extends Pass {
       depthTexture: new THREE.DepthTexture(1, 1, THREE.UnsignedIntType),
     });
     this.maskRT = new THREE.WebGLRenderTarget(1, 1, {
-      type: THREE.UnsignedByteType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter,
+      type: THREE.UnsignedByteType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
       generateMipmaps: false, depthBuffer: false,
     });
     this.tmpRT = new THREE.WebGLRenderTarget(1, 1, {

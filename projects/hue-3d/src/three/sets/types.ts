@@ -17,4 +17,8 @@ export type SetInstance = {
   readonly fogScale?: number;
 };
 
-export type SetDef = { readonly id: string; readonly build: (ctx: SetCtx) => SetInstance };
+export type SetDef = {
+  readonly id: string;
+  readonly preload?: () => Promise<unknown>;
+  readonly build: (ctx: SetCtx) => SetInstance;
+};

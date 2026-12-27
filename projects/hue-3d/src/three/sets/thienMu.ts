@@ -5,8 +5,11 @@
 //   1844   tower, đình Hương Nguyện before it, gate, halls; also 1862 and the storm of 1904 (dinhFall)
 //   now    no đình before the tower; since 1907 its timber frame stands inside, as the hall of Địa Tạng
 import * as THREE from "three";
+import { staticFile } from "remotion";
+import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { grassHD, stoneHD } from "../engine/paint";
 import { NOINK } from "../engine/ink";
+import { twoTone } from "../engine/shade";
 import { Batch, at, beam, box, boxC, flat, glow, lam, quadUp, rng, rod } from "../kit";
 import { lanternString, sampan, tree, type TreeKind } from "../props";
 import { clamp01, lerp, smoother, type SetParams, type V3 } from "../spec";
@@ -95,8 +98,128 @@ export const framePos = (c: number): V3 => {
   const k = smoother(clamp01(c)), up = Math.sin(Math.PI * k);
   return [lerp(TM.DINH[0], TM.DIATANG[0], k) + 21 * up, TM.HILL_Y + 15 * up, lerp(TM.DINH[2], TM.DIATANG[2], k)];
 };
+const THAP_GLB = "models/thap_phuoc_duyen.glb";
+const TAMQUAN_GLB = "models/tam_quan.glb";
+const DINH_GLB = "models/dinh_huong_nguyen.glb";
+
+let tmModelsPromise: Promise<[GLTF, GLTF, GLTF]> | null = null;
+let loadedThap: GLTF | null = null;
+let loadedTamQuan: GLTF | null = null;
+let loadedDinh: GLTF | null = null;
+
+/** Preload Blender-crafted hero Thiên Mụ landmarks once before building the set. */
+export const loadThienMuModels = (): Promise<[GLTF, GLTF, GLTF]> => {
+  if (!tmModelsPromise) {
+    const loader = new GLTFLoader();
+    tmModelsPromise = Promise.all([
+      loader.loadAsync(staticFile(THAP_GLB)),
+      loader.loadAsync(staticFile(TAMQUAN_GLB)),
+      loader.loadAsync(staticFile(DINH_GLB)),
+    ]).then(([t, q, d]) => {
+      loadedThap = t;
+      loadedTamQuan = q;
+      loadedDinh = d;
+      return [t, q, d] as [GLTF, GLTF, GLTF];
+    });
+  }
+  return tmModelsPromise;
+};
+
+const TM_MAT_CACHE = new Map<string, THREE.Material>();
+const convertTmMesh = (obj: THREE.Object3D) => {
+  obj.traverse((child) => {
+    const m = child as THREE.Mesh;
+    if (!m.isMesh) return;
+    const orig = Array.isArray(m.material) ? m.material : [m.material];
+    const next = orig.map((raw) => {
+      const std = raw as THREE.MeshStandardMaterial;
+      const key = std.name || "default";
+      let cached = TM_MAT_CACHE.get(key);
+      if (!cached) {
+        if (key === "TM_LitGlow") {
+          cached = glow("#ffc862", 1.55);
+        } else if (key.includes("Gold") || key.includes("Brass")) {
+          cached = twoTone(new THREE.MeshPhongMaterial({ color: std.color ? std.color.clone() : new THREE.Color("#f2be35"), specular: "#a89870", shininess: 50 }), 0.25);
+        } else {
+          cached = twoTone(new THREE.MeshLambertMaterial({ color: std.color ? std.color.clone() : new THREE.Color("#d4cbbd") }), 1.0);
+        }
+        TM_MAT_CACHE.set(key, cached);
+      }
+      return cached;
+    });
+    m.material = Array.isArray(m.material) ? next : next[0];
+    const isGlow = next.some((mm) => mm instanceof THREE.MeshBasicMaterial);
+    m.castShadow = !isGlow;
+    m.receiveShadow = !isGlow;
+  });
+};
+
+const towerFromGlb = () => {
+  if (!loadedThap) return tower();
+  const root = loadedThap.scene.clone(true);
+  convertTmMesh(root);
+  const tiers: Array<{ g: THREE.Object3D; lit: THREE.Object3D | null; y: number }> = [];
+  for (let i = 1; i <= 7; i++) {
+    const tag = String(i).padStart(2, "0");
+    const g = root.getObjectByName(`Tier_${tag}`);
+    if (!g) continue;
+    const lit = g.getObjectByName(`Tier_${tag}_Lit`) ?? null;
+    tiers.push({ g, lit, y: g.position.y });
+  }
+  if (tiers.length !== 7) return tower();
+  return {
+    group: root,
+    pose: (build: number, lit: number) => tiers.forEach((q, i) => {
+      const k = clamp01(build * 7 - i), e = smoother(k);
+      q.g.visible = k > 0.001;
+      q.g.position.y = q.y + (1 - e) * 5;
+      if (q.lit) q.lit.visible = lit > i + 0.02;
+    }),
+  };
+};
+
+const tamQuanFromGlb = () => {
+  if (!loadedTamQuan) return tamQuan();
+  const gateSrc = loadedTamQuan.scene.getObjectByName("TamQuanGate");
+  if (!gateSrc) return tamQuan();
+  const gate = gateSrc.clone(true);
+  gate.position.set(0, 0, 0);
+  convertTmMesh(gate);
+  return gate;
+};
+
+const dinhFromGlb = () => {
+  if (!loadedDinh) return dinh();
+  const root = loadedDinh.scene.clone(true);
+  convertTmMesh(root);
+  const base = root.getObjectByName("Dinh_Base");
+  const top = root.getObjectByName("Dinh_Top");
+  const roof = root.getObjectByName("Dinh_Roof");
+  const wheel = root.getObjectByName("Dinh_Wheel");
+  const cols: Array<{ g: THREE.Object3D; i: number }> = [];
+  for (let i = 1; i <= 12; i++) {
+    const c = root.getObjectByName(`Dinh_Col_${String(i).padStart(2, "0")}`);
+    if (c) cols.push({ g: c, i: i - 1 });
+  }
+  if (!base || !top || cols.length < 12) return dinh();
+  const H = 3.7, y0 = 0.8;
+  return {
+    group: root,
+    base,
+    pose: (fall: number, spin: number, bare = false) => {
+      const a = smoother(clamp01(fall / 0.4)), d = clamp01((fall - 0.4) / 0.6), f = d * d, th = 0.24 * a;
+      cols.forEach(({ g, i }) => { const own = 0.12 * Math.sin(i * 2.3); g.rotation.z = -(th + (1.3 + own) * f); g.rotation.x = 0.5 * own * f; });
+      top.position.set(Math.sin(th) * H + 1.5 * f, y0 + Math.cos(th) * H - (H - 0.75) * f, 0.3 * f);
+      top.rotation.set(0.1 * f, 0.12 * f, -(0.05 * a + 0.2 * f));
+      if (roof) roof.visible = !bare;
+      if (wheel) { wheel.visible = !bare; wheel.rotation.z = spin; }
+    },
+  };
+};
+
 export const THIEN_MU: SetDef = {
   id: "thienMu",
+  preload: loadThienMuModels,
   build: (ctx: SetCtx): SetInstance => {
     const G = new THREE.Group(), r = rng(1601), Y = TM.HILL_Y;
     const grass = lam("tmGrass", () => ({ map: grassHD(), color: "#b9cbb0" })), S = stone(), pave = lam("tmPave", () => ({ map: stoneHD("tmPaveHD", ["#d3a58c", "#c99a80", "#dbb099", "#c08f76"], "#a67862") }));
@@ -121,11 +244,26 @@ export const THIEN_MU: SetDef = {
       for (let i = 0; i < 9; i++) put((i % 2 ? 1 : -1) * (16 + r() * 34), 20 + r() * 4, "bush", 0.9 + r() * 0.5, 130 + i);
     });
 
-    // ---- bare hill and 1601: a footpath of flat stones, an old tree, boulders
+    // ---- bare hill and 1601: natural weathered stepping stones, lush framing shrubs, bamboo, old trees, mossy boulders
     const wildG = mk((b) => {
-      for (let i = 0; i < 26; i++) { const z = 44 - i * 1.35, x = 3.4 * Math.sin(i * 0.42), h = hillY(x, z); b.add(new THREE.CylinderGeometry(0.62 + (i % 3) * 0.1, 0.7 + (i % 3) * 0.1, 0.3, 9).rotateY(i).translate(x, h - 0.07, z), flat(i % 2 ? "#bdb5a6" : "#aca494")); }
-      for (const [x, z, s] of [[-16.5, 13.4, 1.5], [-19, 11.8, 0.9], [14.5, 13, 1.2], [24, 4, 1.6], [-25, -6, 1.8]] as const) b.add(new THREE.DodecahedronGeometry(s, 0).scale(1.25, 0.75, 1).translate(x, hillY(x, z) + s * 0.3, z), flat("#a9a294"));
-      tree(b, -15.5, Y - 0.1, 5, { kind: "round", s: 1.55, seed: 3 }); tree(b, 17, Y - 0.1, -3, { kind: "tall", s: 1.35, seed: 4 }); tree(b, 26, Y - 0.1, -18, { kind: "pine", s: 1.4, seed: 5 }); tree(b, -27, Y - 0.1, -20, { kind: "pine", s: 1.5, seed: 6 });
+      for (let i = 0; i < 26; i++) {
+        const z = 44 - i * 1.35, x = 3.4 * Math.sin(i * 0.42), h = hillY(x, z);
+        b.add(new THREE.CylinderGeometry(0.46 + (i % 3) * 0.08, 0.56 + (i % 3) * 0.08, 0.22, 10).scale(1.15, 1, 0.88).rotateY(i * 0.7).translate(x, h - 0.06, z), flat(i % 2 ? "#c4b89f" : "#b3a68d"));
+      }
+      for (const [x, z, s] of [[-16.5, 13.4, 1.5], [-19, 11.8, 0.9], [14.5, 13, 1.2], [24, 4, 1.6], [-25, -6, 1.8], [-6.8, 13.5, 0.65], [7.2, 12.2, 0.78]] as const)
+        b.add(new THREE.DodecahedronGeometry(s, 0).scale(1.25, 0.72, 1).translate(x, hillY(x, z) + s * 0.26, z), flat("#9f9a89"));
+      // Lush side framing groves so the 1555/1601 hilltop feels alive instead of bare green grass
+      for (const [x, z, k, s] of [
+        [-15.5, 5, "round", 1.55], [17, -3, "tall", 1.35], [26, -18, "pine", 1.4], [-27, -20, "pine", 1.5],
+        [-7.8, 10.6, "bamboo", 0.95], [8.2, 9.8, "bamboo", 0.9], [-9.2, 15.0, "bush", 1.15], [9.4, 14.5, "bush", 1.1],
+        [-5.6, 5.2, "bush", 0.95], [6.4, 4.4, "bush", 1.0], [-11.5, -2.5, "phuong", 1.1], [12.0, 2.0, "round", 1.15],
+        [-7.2, 19.5, "bush", 1.05], [7.6, 18.8, "bush", 1.0], [-12.8, 22.0, "bamboo", 0.9], [12.6, 21.5, "tall", 1.05],
+      ] as const) tree(b, x, hillY(x, z) - 0.12, z, { kind: k, s, seed: Math.round(x * 3 + z * 5) });
+      // Subtle wild grass tufts scattered around the boulders & path edges
+      for (let i = 0; i < 24; i++) {
+        const sgn = i % 2 ? 1 : -1, gx = sgn * (4.6 + r() * 8.5), gz = -2 + r() * 26, gy = hillY(gx, gz);
+        b.add(new THREE.ConeGeometry(0.18 + r() * 0.1, 0.52 + r() * 0.25, 5).translate(gx, gy + 0.2, gz), flat(i % 3 === 0 ? "#7cb34f" : "#5e9842"));
+      }
     });
     const shrineG = mk((b) => { // the small temple that the book of 1555 already mentions: thatch and timber
       const m = at(-9.5, Y - 0.05, -13, 0.5), th = flat("#c9a45c"), wd = flat("#7f5338");
@@ -137,18 +275,22 @@ export const THIEN_MU: SetDef = {
     // ---- the grounds as they have been since the 1800s
     const baseG = mk((b, l) => {
       b.add(box(-14, -2, 40, 14, 2.2, 49.5, 3), S).add(box(-12, 1, 41, 12, 2.26, 48.6, 3), pave);
-      const n = 26;
-      for (let s = 0; s < n; s++) { const z = 42.5 - s, y = 2.2 + ((s + 1) * (Y - 2.2)) / n; b.add(box(-7, y - 1.6, z - 1, 7, y, z, 3), S); }
+      const n = 26, stepMat = flat("#dbd2c3"); // clean sandstone avoids high-frequency mortar moiré across 26 shallow steps
+      for (let s = 0; s < n; s++) { const z = 42.5 - s, y = 2.2 + ((s + 1) * (Y - 2.2)) / n; b.add(box(-7, y - 1.6, z - 1, 7, y, z), stepMat); }
       for (const q of [-1, 1]) {
         b.add(beam([q * 7.35, 2.5, 43.2], [q * 7.35, 9.5, 16.4], 0.55, 0.75), S);
         for (const z of [43, 34, 25]) b.add(boxC(q * 7.35, lerp(9.2, 2.4, (z - 16.4) / 26.8) + 0.5, z, 0.8, 1.5, 0.8, 3), S);
         b.add(box(Math.min(q * 9.6, q * 47), Y - 1.2, 15.6, Math.max(q * 9.6, q * 47), Y + 1.15, 16.4, 3), S).add(box(Math.min(q * 9.6, q * 47), Y + 1.15, 15.4, Math.max(q * 9.6, q * 47), Y + 1.4, 16.6), flat("#b8654a"));
         b.add(box(Math.min(q * 46.6, q * 47.4), Y - 1, -128, Math.max(q * 46.6, q * 47.4), Y + 1.5, 16, 3), S);
       }
-      for (const x of [-9.6, -4.4, 4.4, 9.6]) { // the four pillars at the foot of the stairs
-        const h = Math.abs(x) > 5 ? 5.2 : 7.0, y = 2.24;
-        b.add(boxC(x, y + 0.35, 43.6, 1.5, 0.7, 1.5), S).add(boxC(x, y + 0.7 + h / 2, 43.6, 0.92, h, 0.92), flat("#ecdfc0")).add(boxC(x, y + 0.7 + h * 0.5, 43.66, 0.6, h * 0.76, 0.92), flat("#d9b26a")).add(boxC(x, y + 0.8 + h, 43.6, 1.25, 0.24, 1.25), S);
-        b.add(new THREE.LatheGeometry([[0.02, 0], [0.34, 0.02], [0.5, 0.3], [0.42, 0.62], [0.16, 0.95], [0.02, 1.15]].map(([q, w]) => new THREE.Vector2(q, w)), 14).translate(x, y + 0.92 + h, 43.6), flat("#e58f7c"));
+      if (!loadedTamQuan) {
+        for (const x of [-9.6, -4.4, 4.4, 9.6]) { // fallback procedural pillars
+          const h = Math.abs(x) > 5 ? 5.2 : 7.0, y = 2.24;
+          b.add(boxC(x, y + 0.35, 43.6, 1.5, 0.7, 1.5), S).add(boxC(x, y + 0.7 + h / 2, 43.6, 0.92, h, 0.92), flat("#ecdfc0"));
+          for (const qz of [-1, 1]) b.add(boxC(x, y + 0.7 + h * 0.5, 43.6 + qz * 0.475, 0.56, h * 0.76, 0.05), flat("#d9b26a"));
+          b.add(boxC(x, y + 0.8 + h, 43.6, 1.25, 0.24, 1.25), S);
+          b.add(new THREE.LatheGeometry([[0.02, 0], [0.34, 0.02], [0.5, 0.3], [0.42, 0.62], [0.16, 0.95], [0.02, 1.15]].map(([q, w]) => new THREE.Vector2(q, w)), 14).translate(x, y + 0.92 + h, 43.6), flat("#e58f7c"));
+        }
       }
       b.add(box(-13, Y - 0.2, -17, 13, Y + 0.07, 15.6, 3), pave).add(box(-29, Y - 0.2, -37.5, 29, Y + 0.06, -17, 3), pave).add(box(-4, Y - 0.2, -66, 4, Y + 0.07, -37.5, 3), pave).add(box(-20, Y - 0.2, -70, 20, Y + 0.06, -58, 3), pave).add(box(-3, Y - 0.2, -132, 3, Y + 0.07, -86, 3), pave).add(box(-31, Y - 0.2, -99, -3, Y + 0.06, -95.6, 3), pave).add(box(-31, Y - 0.2, -95.6, -23, Y + 0.05, -86, 3), pave);
       for (const [x, z, k, s] of [[-24, 10, "pine", 1.05], [37, 9, "pine", 1.1], [-33, -14, "round", 1.0], [33, -12, "tall", 1.1], [-34, -40, "pine", 1.2], [34, -44, "round", 1.05], [-31, -66, "round", 1.0], [30, -68, "pine", 1.15], [31, -96, "pine", 1.3], [-39, -108, "pine", 1.25], [16, -100, "round", 0.8], [38, -28, "bamboo", 1.0], [-39, -84, "bamboo", 1.0]] as const) tree(b, x, Y - 0.1, z, { kind: k, s, seed: Math.round(x + z) });
@@ -156,13 +298,25 @@ export const THIEN_MU: SetDef = {
     });
     // the lamps of the stone lanterns are the second batch of baseG: find them to switch them with the light
     const lamps = baseG.children.filter((m) => (m as THREE.Mesh).castShadow === false);
+    if (loadedTamQuan) {
+      const tallSrc = loadedTamQuan.scene.getObjectByName("Pillar_Tall");
+      const shortSrc = loadedTamQuan.scene.getObjectByName("Pillar_Short");
+      for (const x of [-9.6, -4.4, 4.4, 9.6]) {
+        const src = Math.abs(x) > 5 ? shortSrc : tallSrc;
+        if (!src) continue;
+        const p = src.clone(true);
+        p.position.set(x, 2.24, 43.6);
+        convertTmMesh(p);
+        baseG.add(p);
+      }
+    }
     const place = (o: THREE.Object3D, p: V3, yaw = 0, parent: THREE.Object3D = G) => { o.position.set(p[0], p[1], p[2]); o.rotation.y = yaw; parent.add(o); return o; };
     const xixG = grp();
-    place(tamQuan(), TM.GATE, 0, xixG); place(hall(24, 12, { doors: 5, two: true }), TM.HALL, 0, xixG);
+    place(tamQuanFromGlb(), TM.GATE, 0, xixG); place(hall(24, 12, { doors: 5, two: true }), TM.HALL, 0, xixG);
     const steles46 = grp(); for (const s of [-1, 1]) place(steleHouse(), [s * 17.5, Y, -6], 0, steles46);
 
-    // ---- Tháp Phước Duyên, whole and cut open
-    const tw = tower(), cut = cutTower(); place(tw.group, TM.TOWER); place(cut, TM.TOWER);
+    // ---- Tháp Phước Duyên (Blender GLB hero), whole and cut open
+    const tw = towerFromGlb(), cut = cutTower(); place(tw.group, TM.TOWER); place(cut, TM.TOWER);
 
     const siteG = mk((b) => { // 1844: stacks of brick, bamboo ladders, a heap of sand
       for (const [x, z, n] of [[-9.6, -1.5, 3], [9.4, -2.6, 4], [8.2, 1.2, 2], [-10.4, -8, 4]] as const) for (let k = 0; k < n; k++) b.add(boxC(x + (k % 2) * 0.12, Y + 0.38 + k * 0.62, z, 2.5 - k * 0.28, 0.6, 1.5, 1.4), brick());
@@ -193,11 +347,11 @@ export const THIEN_MU: SetDef = {
     mk((b) => { const yy = -2.95; b.add(rod([-1.1, yy, 0], [1.1, yy, 0], 0.16, 14), flat("#a8733f")).add(rod([-1.13, yy, 0], [-0.95, yy, 0], 0.175, 14), lacquer()); for (const x of [-0.7, 0.7]) b.add(rod([x, yy, 0], [x, 0, 0], 0.03, 6), flat("#5a4636")); }, logG);
     logG.position.set(bx + 0.72, bf + 3.95, bz); b15.add(logG);
 
-    // ---- đình Hương Nguyện, its outline, its frame on the move, and the hall that stands on that frame today
-    const D = dinh(); place(D.group, TM.DINH);
-    const ghostM = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd96e"), transparent: true, opacity: 0.72, depthWrite: true }), ghost = dinh(); place(ghost.group, TM.DINH);
+    // ---- đình Hương Nguyện (Blender GLB hero), its outline, its frame on the move, and the hall that stands on that frame today
+    const D = dinhFromGlb(); place(D.group, TM.DINH);
+    const ghostM = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd96e"), transparent: true, opacity: 0.72, depthWrite: true }), ghost = dinhFromGlb(); place(ghost.group, TM.DINH);
     ghost.group.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.material = ghostM; m.castShadow = m.receiveShadow = false; } });
-    const F = dinh(), frameG = grp(); F.group.scale.setScalar(0.98); frameG.add(F.group); F.pose(0, 0, true); F.base.visible = false;
+    const F = dinhFromGlb(), frameG = grp(); F.group.scale.setScalar(0.98); frameG.add(F.group); F.pose(0, 0, true); F.base.visible = false;
     const daG = grp(), daShell = new THREE.Group(), [dx, , dz] = TM.DIATANG;
     mk((b) => b.add(boxC(dx, Y + 0.38, dz, 13.6, 0.78, 11.6, 3), S).add(boxC(dx, Y + 0.2, dz + 6.2, 6, 0.4, 0.9, 3), S), daG);
     mk((b, l) => {
@@ -245,7 +399,30 @@ export const THIEN_MU: SetDef = {
     const boatsG = grp(), boats = [[-19, 53, 1.35], [21, 54.5, -1.7]].map(([x, z, yaw]) => { const s = sampan({ L: 11 }); s.position.set(x, 0, z); s.rotation.y = yaw; boatsG.add(s); return s; });
     const fleetG = grp(), fleet = Array.from({ length: 4 }, (_, i) => { const s = sampan({ L: 11 }), pb = new Batch(), pg = new THREE.Group(); s.visible = false; fleetG.add(s);
       pb.add(rod([0, 0.4, -4.3], [0, 4.6, -4.3], 0.06, 7), flat("#6b4630")).add(new THREE.ConeGeometry(0.75, 2.1, 3).rotateZ(Math.PI / 2).scale(1, 1, 0.06).rotateY(Math.PI / 2).translate(0, 3.9, -5.35), flat(i % 2 ? "#d9a441" : "#c0353a")); pb.build(pg); s.add(pg); return { s, pg }; });
-    const altarG = mk((b, l) => { const z = TM.HALL[2] + 16; b.add(boxC(0, Y + 0.62, z, 2.6, 0.12, 1.0), lacquer()).add(boxC(0, Y + 0.34, z, 2.2, 0.5, 0.8), flat("#7f2a24")).add(new THREE.CylinderGeometry(0.26, 0.19, 0.3, 16).translate(0, Y + 0.84, z), gold()); for (const s of [-1, 0, 1]) b.add(rod([s * 0.06, Y + 0.95, z], [s * 0.09, Y + 1.42, z], 0.012, 5), flat("#a8463a")); for (const s of [-1, 1]) { b.add(rod([s * 0.95, Y + 0.68, z], [s * 0.95, Y + 1.12, z], 0.06, 8), flat("#d8453a")); l.add(new THREE.SphereGeometry(0.07, 10, 8).scale(1, 1.7, 1).translate(s * 0.95, Y + 1.24, z), glow("#ffd27a", 2.6)); } });
+    const altarZ = TM.HALL[2] + 16;
+    const altarG = mk((b) => {
+      b.add(boxC(0, Y + 0.62, altarZ, 2.6, 0.12, 1.0), lacquer()).add(boxC(0, Y + 0.34, altarZ, 2.2, 0.5, 0.8), flat("#7f2a24")).add(new THREE.CylinderGeometry(0.26, 0.19, 0.3, 16).translate(0, Y + 0.84, altarZ), gold());
+      for (const s of [-1, 0, 1]) {
+        b.add(rod([s * 0.055, Y + 0.95, altarZ], [s * 0.068, Y + 1.12, altarZ], 0.011, 6), flat("#b82e24"))
+          .add(rod([s * 0.068, Y + 1.12, altarZ], [s * 0.095, Y + 1.46, altarZ], 0.013, 6), flat("#cfa864"));
+      }
+      for (const s of [-1, 1]) b.add(rod([s * 0.95, Y + 0.68, altarZ], [s * 0.95, Y + 1.12, altarZ], 0.06, 8), flat("#d8453a"));
+    });
+    // candle flames, glowing incense embers & curling smoke wisps strictly on NOINK layer (zero black outline rings!)
+    const altarEmberM = glow("#ff5a1f", 2.8);
+    for (const s of [-1, 0, 1]) {
+      const tip = new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 6), altarEmberM);
+      tip.position.set(s * 0.095, Y + 1.468, altarZ); tip.layers.set(NOINK); altarG.add(tip);
+    }
+    for (const s of [-1, 1]) {
+      const fl = new THREE.Mesh(new THREE.SphereGeometry(0.072, 10, 8).scale(1, 1.7, 1), glow("#ffd27a", 2.6));
+      fl.position.set(s * 0.95, Y + 1.24, altarZ); fl.layers.set(NOINK); altarG.add(fl);
+    }
+    const altarSmokeMat = new THREE.MeshBasicMaterial({ color: "#f7f3ea", transparent: true, opacity: 0.19, depthWrite: false });
+    const altarSmoke = Array.from({ length: 8 }, () => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), altarSmokeMat);
+      m.layers.set(NOINK); altarG.add(m); return m;
+    });
     const trucG = grp(), culms = [0, 1, 2].map((g) => mk((b) => { // three groups of culms, swayed one after the other
       for (let i = g; i < 9; i += 3) {
         const x0 = ((i * 37) % 10) * 0.16 - 0.8, z0 = ((i * 53) % 10) * 0.14 - 0.7, H = 8.2 + ((i * 29) % 10) * 0.32, bend = 2.6 + ((i * 17) % 10) * 0.34, dz = (((i * 41) % 10) - 5) * 0.18, tone = flat(["#8fb04a", "#7a9d3f", "#a3bd58"][i % 3]);
@@ -291,6 +468,11 @@ export const THIEN_MU: SetDef = {
         boatsG.visible = q.boats ?? built; if (boatsG.visible) boats.forEach((s, i) => { s.position.y = 0.09 * Math.sin(1.5 * t + i * 2); s.rotation.z = 0.025 * Math.sin(1.1 * t + i); });
         fleet.forEach(({ s, pg }, i) => { const a = q.fleet?.[i]; s.visible = !!a; if (a) { s.position.set(a.x, 0.05 * Math.sin(1.3 * t + i * 1.7), a.z); s.rotation.y = a.yaw; pg.visible = !!q.pennants; } });
         altarG.visible = !!q.altar;
+        if (altarG.visible) altarSmoke.forEach((m, i) => {
+          const u = (t * 0.44 + i / altarSmoke.length) % 1;
+          m.position.set(Math.sin(t * 1.9 + i * 1.2) * 0.065 * u, Y + 1.50 + u * 0.85, altarZ + Math.cos(t * 1.4 + i) * 0.035 * u);
+          m.scale.setScalar(0.55 + u * 1.25);
+        });
         trucG.visible = !!q.bamboo; if (trucG.visible) culms.forEach((c, i) => { c.rotation.z = -0.035 - 0.035 * Math.sin(1.25 * t + i * 0.8); c.rotation.x = 0.014 * Math.sin(0.9 * t + i); });
         // rain in a box that travels with the lens
         const rn = clamp01(q.rain ?? 0); rainM.visible = rn > 0.02;

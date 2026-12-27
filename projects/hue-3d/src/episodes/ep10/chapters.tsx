@@ -81,7 +81,7 @@ const Chapter1: React.FC = () => {
       <Tag shot={s} at={B.c1_banhxe} until={B.c1_quay} world={WHEEL} size={50} far={96}>GẮN BÁNH XE</Tag>
       <Wind at={B.c1_quay - 0.1} until={ask + 0.2} y={760} />
       <Tag shot={s} at={B.c1_quay} until={ask} world={WHEEL} size={50} far={96} bg={TEAL} fg={PAPER}>GIÓ THỔI LÀ QUAY</Tag>
-      <Stamp x={W / 2} y={440} at={ask} until={end} size={112} color={RED} r={-4}>GIỜ ĐÂU RỒI?</Stamp>
+      <Stamp x={W / 2} y={440} at={ask} until={end} size={88} color={RED} r={-4}>GIỜ ĐÂU RỒI?</Stamp>
     </>
   );
 };
@@ -128,7 +128,7 @@ const Chapter4: React.FC = () => {
       <Wind at={c.a} until={c.b} y={760} n={10} h={900} />
       <Pill x={W / 2} y={300} at={say("trận bão")} until={c.b} size={42} bg={INK}>Trận bão năm Giáp Thìn</Pill>
       <Big at={B.c4_1904} until={T_FALL[0] - 0.12} y={430} size={190} color={GOLD} r={-3}>1904</Big>
-      <Stamp x={W / 2} y={440} at={T_FALL[0]} until={c.b} size={118} color={RED} r={-4}>ĐÌNH SẬP</Stamp>
+      <Stamp x={W / 2} y={440} at={T_FALL[0]} until={c.b} size={108} color={RED} r={-4}>ĐÌNH SẬP</Stamp>
       <Rain at={d.a} until={d.b} />
       <Pill x={W / 2} y={300} at={d.a + 0.08} until={end} size={42} bg={INK}>Cũng năm 1904, cũng trận bão đó</Pill>
       <Big at={say("bốn vài")} until={end} y={430} size={116} color={GOLD} r={-2}>MẤT 4 VÀI CẦU</Big>

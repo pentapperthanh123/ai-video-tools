@@ -69,7 +69,7 @@ export const Stamp: React.FC<{ readonly x: number; readonly y: number; readonly 
   const t = useT(), s = pop(t, at, 12, 210);
   if (t < at || t >= until) return null;
   return (
-    <Put x={x} y={y} o={win(t, at, until, 0.06)} s={(1.75 - 0.75 * s) * (1 + drift(t, 0.012, 1.3))} r={r + drift(t, 0.7, 2.1)}
+    <Put x={x} y={y} o={win(t, at, until, 0.06)} s={1.75 - 0.75 * s} r={r}
       style={{ ...display(size, color), background: PAPER, border: `9px solid ${color}`, outline: `5px solid ${INK}`, borderRadius: 20, padding: "14px 30px 10px", boxShadow: `9px 10px 0 ${INK}`, maxWidth: maxW, textAlign: "center", whiteSpace: "normal" }}>{children}</Put>
   );
 };

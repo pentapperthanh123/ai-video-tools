@@ -39,6 +39,8 @@ export type EpisodeDef = {
   readonly srtPath?: string; // public path of the SRT
   /** false = this episode stops on a live frame even when the project has an endFade. */
   readonly endFade?: false;
+  /** true = skip StudioComposition's outer CSS sceneEnterScale zoom (avoids fractional resampling on native 3D episodes). */
+  readonly noEnterScale?: boolean;
   /** Extension seam (ignored by StudioComposition): capabilities this episode needs + namespaced data. */
   readonly requires?: readonly string[];
   readonly extensions?: Readonly<Record<string, unknown>>;

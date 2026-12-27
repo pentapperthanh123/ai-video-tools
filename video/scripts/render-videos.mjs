@@ -14,7 +14,7 @@ const arg = makeArg(args);
 const PROJECT = projectId(arg("project"));
 // Default from config/studio.config.json (default_concurrency, chosen by `studio.py benchmark`); --concurrency overrides.
 const CONCURRENCY = arg("concurrency") ? Number(arg("concurrency")) : (studioConfig().default_concurrency ?? null);
-const CRF = arg("crf") ? Number(arg("crf")) : Number(process.env.STUDIO_CRF || 18);
+const CRF = arg("crf") ? Number(arg("crf")) : Number(process.env.STUDIO_CRF || 16);
 const X264_PRESET = arg("preset") || process.env.STUDIO_X264_PRESET || "";
 const OUT_ROOT = arg("out-root") ? path.resolve(process.cwd(), arg("out-root")) : null;
 const parsePropsArg = (raw) => {
@@ -96,7 +96,9 @@ const main = async () => {
       serveUrl,
       inputProps: mergedProps,
       codec: "h264",
+      imageFormat: "png",
       pixelFormat: "yuv420p",
+      colorSpace: "bt709",
       audioCodec: "aac",
       crf: CRF,
       ...(X264_PRESET ? { x264Preset: X264_PRESET } : {}),

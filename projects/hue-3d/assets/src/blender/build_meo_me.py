@@ -456,11 +456,11 @@ def build_armature(col: bpy.types.Collection) -> bpy.types.Object:
         add_bone("Coat_L", (0.105, 0.0, 0.20), (0.135, 0.0, 0.085), "Pelvis")
         add_bone("Coat_R", (-0.105, 0.0, 0.20), (-0.135, 0.0, 0.085), "Pelvis")
 
-        # Iconic curved cat tail reaching visible -X flank from front & back
-        add_bone("Tail_01", (0.0, 0.095, 0.165), (-0.115, 0.082, 0.158), "Pelvis")
-        add_bone("Tail_02", (-0.115, 0.082, 0.158), (-0.235, 0.045, 0.185), "Tail_01", connected=True)
-        add_bone("Tail_03", (-0.235, 0.045, 0.185), (-0.268, -0.005, 0.285), "Tail_02", connected=True)
-        add_bone("Tail_04", (-0.268, -0.005, 0.285), (-0.215, -0.025, 0.365), "Tail_03", connected=True)
+        # Iconic curved cat tail reaching clearly past -X flank from front & back
+        add_bone("Tail_01", (0.0, 0.095, 0.162), (-0.140, 0.074, 0.148), "Pelvis")
+        add_bone("Tail_02", (-0.140, 0.074, 0.148), (-0.292, 0.022, 0.194), "Tail_01", connected=True)
+        add_bone("Tail_03", (-0.292, 0.022, 0.194), (-0.334, -0.018, 0.354), "Tail_02", connected=True)
+        add_bone("Tail_04", (-0.334, -0.018, 0.354), (-0.214, -0.014, 0.368), "Tail_03", connected=True)
 
         add_bone("PropBone_Magnifier", (0.242, -0.036, 0.215), (0.242, -0.11, 0.28), "Hand_L")
         add_bone("PropBone_Archive", (0.0, -0.16, 0.30), (0.0, -0.22, 0.36), "Chest")
@@ -521,19 +521,19 @@ def create_body_mesh(
         for v in verts:
             vert_bone_hint[v] = bname
 
-    n_u = 28
+    n_u = 32
     profile = [
-        (0.088, 0.146, 0.114),
-        (0.072, 0.160, 0.125),
-        (0.115, 0.156, 0.122),
-        (0.165, 0.149, 0.118),
-        (0.215, 0.142, 0.113),
-        (0.265, 0.137, 0.109),
-        (0.315, 0.133, 0.106),
-        (0.365, 0.124, 0.100),
-        (0.398, 0.108, 0.088),
-        (0.415, 0.078, 0.074),
-        (0.440, 0.074, 0.070),
+        (0.088, 0.150, 0.118),
+        (0.072, 0.168, 0.130),
+        (0.115, 0.162, 0.126),
+        (0.165, 0.154, 0.121),
+        (0.215, 0.146, 0.116),
+        (0.265, 0.140, 0.111),
+        (0.315, 0.135, 0.107),
+        (0.365, 0.126, 0.101),
+        (0.398, 0.110, 0.089),
+        (0.415, 0.080, 0.075),
+        (0.440, 0.075, 0.071),
     ]
     tunic_rings = [[Vector((math.cos(2.0 * math.pi * s / n_u) * rx, math.sin(2.0 * math.pi * s / n_u) * ry, z)) for s in range(n_u)] for z, rx, ry in profile]
 
@@ -561,24 +561,26 @@ def create_body_mesh(
     v_strap = bmesh_tube_along_points(bm, collar_pts, [0.008] * len(collar_pts), m_crimson, segs=10, cap_start=False, cap_end=False)
     tag(v_strap, "Neck")
 
-    # Slim quai nón crimson silk straps ascending gently past cheeks under hat brim
+    # Slim quai nón crimson silk straps hugging cleanly outside the wider cheeks up into the tilted hat brim
+    hat_roll = math.radians(-7.5)
     for sgn in (1.0, -1.0):
+        brim_dz = sgn * 0.18 * math.sin(hat_roll)
         q_pts = [
-            Vector((sgn * 0.058, -0.062, 0.425)),
-            Vector((sgn * 0.138, -0.045, 0.495)),
-            Vector((sgn * 0.180, -0.015, 0.585)),
-            Vector((sgn * 0.168, 0.012, 0.710)),
+            Vector((sgn * 0.062, -0.056, 0.428)),
+            Vector((sgn * 0.158, -0.032, 0.492)),
+            Vector((sgn * 0.204, -0.006, 0.585)),
+            Vector((sgn * 0.192, 0.018, 0.692 + brim_dz)),
         ]
-        vq = bmesh_tube_along_points(bm, q_pts, [0.0055] * len(q_pts), m_crimson, segs=8)
+        vq = bmesh_tube_along_points(bm, q_pts, [0.0055] * len(q_pts), m_crimson, segs=10)
         tag(vq, "QUAI")
 
     for bx, by, bz in (
-        (0.012, -0.078, 0.412),
-        (0.054, -0.092, 0.372),
-        (0.088, -0.086, 0.330),
-        (0.094, -0.088, 0.285),
+        (0.012, -0.080, 0.414),
+        (0.056, -0.095, 0.372),
+        (0.090, -0.090, 0.328),
+        (0.098, -0.092, 0.282),
     ):
-        vb = bmesh_uv_sphere_at(bm, Vector((bx, by, bz)), Vector((0.011, 0.009, 0.011)), m_gold, segs=10, rings=6)
+        vb = bmesh_uv_sphere_at(bm, Vector((bx, by, bz)), Vector((0.0125, 0.0095, 0.0125)), m_gold, segs=12, rings=8)
         tag(vb, "Chest")
 
     for sgn, side in ((1.0, "L"), (-1.0, "R")):
@@ -590,13 +592,13 @@ def create_body_mesh(
             Vector((sgn * 0.200, -0.021, 0.270)),
             Vector((sgn * 0.220, -0.028, 0.238)),
         ]
-        arm_rad = [0.045, 0.046, 0.045, 0.043, 0.043, 0.045]
-        v_sl = bmesh_tube_along_points(bm, arm_pts, arm_rad, m_navy, segs=16, cap_start=True, cap_end=True, uv_layer=uv_layer)
+        arm_rad = [0.047, 0.048, 0.048, 0.049, 0.052, 0.055]
+        v_sl = bmesh_tube_along_points(bm, arm_pts, arm_rad, m_navy, segs=18, cap_start=True, cap_end=True, uv_layer=uv_layer)
         tag(v_sl, f"ARM_{side}")
 
-        paw_center = Vector((sgn * 0.234, -0.031, 0.218))
-        v_paw = bmesh_uv_sphere_at(bm, paw_center, Vector((0.037, 0.032, 0.038)), m_cream, segs=14, rings=10, rot=Euler((0, sgn * 0.65, 0), "XYZ"))
-        v_th = bmesh_uv_sphere_at(bm, paw_center + Vector((-sgn * 0.018, -0.022, 0.014)), Vector((0.014, 0.014, 0.019)), m_cream, segs=10, rings=6, rot=Euler((0.3, sgn * 0.2, 0), "XYZ"))
+        paw_center = Vector((sgn * 0.234, -0.031, 0.214))
+        v_paw = bmesh_uv_sphere_at(bm, paw_center, Vector((0.040, 0.035, 0.040)), m_cream, segs=16, rings=10, rot=Euler((0, sgn * 0.65, 0), "XYZ"))
+        v_th = bmesh_uv_sphere_at(bm, paw_center + Vector((-sgn * 0.019, -0.022, 0.014)), Vector((0.015, 0.015, 0.020)), m_cream, segs=10, rings=6, rot=Euler((0.3, sgn * 0.2, 0), "XYZ"))
         tag(v_paw + v_th, f"Hand_{side}")
 
     for sgn, side in ((1.0, "L"), (-1.0, "R")):
@@ -605,29 +607,31 @@ def create_body_mesh(
         tag(v_leg, f"LEG_{side}")
 
         toe_yaw = sgn * 0.14
-        v_sole = bmesh_uv_sphere_at(bm, Vector((sgn * 0.064, -0.022, 0.008)), Vector((0.048, 0.072, 0.008)), m_ink, segs=16, rings=8, rot=Euler((0, 0, toe_yaw), "XYZ"))
-        v_shoe = bmesh_uv_sphere_at(bm, Vector((sgn * 0.064, -0.024, 0.027)), Vector((0.046, 0.070, 0.024)), m_crimson, segs=16, rings=10, rot=Euler((0, 0, toe_yaw), "XYZ"))
+        v_sole = bmesh_uv_sphere_at(bm, Vector((sgn * 0.066, -0.020, 0.008)), Vector((0.052, 0.070, 0.008)), m_ink, segs=18, rings=8, rot=Euler((0, 0, toe_yaw), "XYZ"))
+        v_shoe = bmesh_uv_sphere_at(bm, Vector((sgn * 0.066, -0.022, 0.028)), Vector((0.050, 0.068, 0.025)), m_crimson, segs=18, rings=10, rot=Euler((0, 0, toe_yaw), "XYZ"))
         for v in v_sole + v_shoe:
             if v.co.z < 0.000:
                 v.co.z = 0.000
         tag(v_sole + v_shoe, f"Foot_{side}")
 
-    # Iconic rounded cat tail sweeping gracefully out past viewer-left hip (-X) so front view sees it clearly!
+    # Iconic smooth rounded J-curl cat tail sweeping clearly past viewer-left arm (-X) like neutral.png!
     tail_pts = [
-        Vector((0.0, 0.095, 0.165)),
-        Vector((-0.070, 0.090, 0.158)),
-        Vector((-0.145, 0.074, 0.162)),
-        Vector((-0.215, 0.048, 0.184)),
-        Vector((-0.258, 0.018, 0.228)),
-        Vector((-0.268, -0.006, 0.286)),
-        Vector((-0.246, -0.020, 0.342)),
-        Vector((-0.205, -0.024, 0.370)),
-        Vector((-0.175, -0.020, 0.355)),
+        Vector((0.0, 0.095, 0.162)),
+        Vector((-0.070, 0.090, 0.150)),
+        Vector((-0.148, 0.072, 0.148)),
+        Vector((-0.228, 0.048, 0.162)),
+        Vector((-0.292, 0.022, 0.194)),
+        Vector((-0.332, 0.002, 0.244)),
+        Vector((-0.344, -0.012, 0.300)),
+        Vector((-0.334, -0.018, 0.354)),
+        Vector((-0.306, -0.020, 0.394)),
+        Vector((-0.264, -0.020, 0.408)),
+        Vector((-0.228, -0.018, 0.394)),
+        Vector((-0.214, -0.014, 0.368)),
     ]
-    tail_r = [0.028, 0.028, 0.027, 0.027, 0.026, 0.025, 0.024, 0.022, 0.016]
-    v_tail = bmesh_tube_along_points(bm, tail_pts, tail_r, m_cream, segs=12, cap_start=True, cap_end=True)
-    # Softly dome tip and include in TAIL tag
-    v_tip = bmesh_uv_sphere_at(bm, tail_pts[-1], Vector((0.017, 0.017, 0.017)), m_cream, segs=10, rings=6)
+    tail_r = [0.030, 0.030, 0.029, 0.029, 0.028, 0.028, 0.027, 0.026, 0.025, 0.024, 0.022, 0.020]
+    v_tail = bmesh_tube_along_points(bm, tail_pts, tail_r, m_cream, segs=18, cap_start=True, cap_end=True)
+    v_tip = bmesh_uv_sphere_at(bm, tail_pts[-1], Vector((0.021, 0.021, 0.021)), m_cream, segs=12, rings=8)
     tag(v_tail + v_tip, "TAIL")
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -640,10 +644,10 @@ def create_body_mesh(
 
     weights: list[dict[str, float]] = []
     tail_centers = [
-        ("Tail_01", Vector((-0.055, 0.088, 0.162))),
-        ("Tail_02", Vector((-0.175, 0.060, 0.175))),
-        ("Tail_03", Vector((-0.255, 0.005, 0.255))),
-        ("Tail_04", Vector((-0.205, -0.022, 0.352))),
+        ("Tail_01", Vector((-0.070, 0.085, 0.155))),
+        ("Tail_02", Vector((-0.228, 0.045, 0.168))),
+        ("Tail_03", Vector((-0.336, -0.010, 0.295))),
+        ("Tail_04", Vector((-0.256, -0.018, 0.396))),
     ]
     for i, v in enumerate(mesh.vertices):
         h = hint_by_idx.get(i, "")
@@ -715,12 +719,12 @@ def create_body_mesh(
 # ---------------------------------------------------------------------------
 # Part 2: MeoMe_Head (Skull, Cat Ears, Expressive Facial Rig + 11 Shape Keys)
 # ---------------------------------------------------------------------------
-def head_front_y(x: float, z: float, rx: float = 0.184, ry: float = 0.158, rz: float = 0.162, zc: float = 0.592) -> float:
+def head_front_y(x: float, z: float, rx: float = 0.194, ry: float = 0.162, rz: float = 0.164, zc: float = 0.592) -> float:
     inside = max(0.02, 1.0 - (x / rx) ** 2 - ((z - zc) / rz) ** 2)
     return -ry * math.sqrt(inside)
 
 
-def head_surface_normal(x: float, z: float, rx: float = 0.184, ry: float = 0.158, rz: float = 0.162, zc: float = 0.592) -> Vector:
+def head_surface_normal(x: float, z: float, rx: float = 0.194, ry: float = 0.162, rz: float = 0.164, zc: float = 0.592) -> Vector:
     y = head_front_y(x, z, rx, ry, rz, zc)
     return Vector((x / (rx * rx), y / (ry * ry), (z - zc) / (rz * rz))).normalized()
 
@@ -778,7 +782,7 @@ def create_head_mesh(
     m_crimson = add_material_slot(bm, mesh, mats["Crimson"])
     m_spec = add_material_slot(bm, mesh, mats["EyeSpec"])
 
-    rx, ry, rz, zc = 0.184, 0.158, 0.162, 0.592
+    rx, ry, rz, zc = 0.194, 0.162, 0.164, 0.592
 
     res = bmesh.ops.create_cube(bm, size=1.0)
     skull_verts = res["verts"]
@@ -792,24 +796,25 @@ def create_head_mesh(
 
     ear_verts_map: dict[str, list[bmesh.types.BMVert]] = {"L": [], "R": []}
     for sgn, side in ((1.0, "L"), (-1.0, "R")):
-        base_c = Vector((sgn * 0.118, 0.015, 0.708))
-        tilt = Euler((0.08, sgn * 0.44, -sgn * 0.12), "XYZ").to_matrix()
+        # Tucked neatly under the tilted nón lá crown so ears stay cute without awkwardly piercing the brim
+        base_c = Vector((sgn * 0.112, 0.022, 0.698))
+        tilt = Euler((0.12, sgn * 0.36, -sgn * 0.10), "XYZ").to_matrix()
         er_rings = []
-        for erx, ery, h in ((0.044, 0.032, 0.0), (0.033, 0.024, 0.036), (0.017, 0.013, 0.068), (0.004, 0.004, 0.086)):
+        for erx, ery, h in ((0.036, 0.026, 0.0), (0.026, 0.020, 0.024), (0.013, 0.010, 0.044), (0.004, 0.004, 0.056)):
             ring = [base_c + tilt @ Vector((math.cos(2 * math.pi * s / 10) * erx, math.sin(2 * math.pi * s / 10) * ery, h)) for s in range(10)]
             er_rings.append(ring)
         ev = bmesh_loft(bm, er_rings, m_cream, closed_u=True, cap_end=True, uv_layer=uv_layer)
         ear_verts_map[side].extend(ev)
 
     for sgn in (1.0, -1.0):
-        place_curved_disc(bm, sgn * 0.102, 0.556, 0.028, 0.016, 0.0020, m_blush, segs=16)
-        for wz, tilt_z in ((0.576, 0.008), (0.556, -0.006)):
-            w0 = Vector((sgn * 0.152, -0.065, wz))
-            w1 = Vector((sgn * 0.232, -0.055, wz + tilt_z))
-            bmesh_tube_along_points(bm, [w0, w1], [0.0032, 0.0022], m_ink, segs=6)
+        place_curved_disc(bm, sgn * 0.114, 0.556, 0.032, 0.018, 0.0020, m_blush, segs=18)
+        for wz, tilt_z in ((0.578, 0.010), (0.555, -0.008)):
+            w0 = Vector((sgn * 0.156, -0.068, wz))
+            w1 = Vector((sgn * 0.254, -0.054, wz + tilt_z))
+            bmesh_tube_along_points(bm, [w0, w1], [0.0034, 0.0022], m_ink, segs=6)
 
     nose_c = Vector((0.0, head_front_y(0.0, 0.580) - 0.003, 0.580))
-    bmesh_uv_sphere_at(bm, nose_c, Vector((0.014, 0.006, 0.010)), m_crimson, segs=10, rings=6)
+    bmesh_uv_sphere_at(bm, nose_c, Vector((0.015, 0.006, 0.011)), m_crimson, segs=10, rings=6)
 
     normal_eyes: list[bmesh.types.BMVert] = []
     shock_eyes: list[bmesh.types.BMVert] = []
@@ -819,10 +824,10 @@ def create_head_mesh(
     brows_R: list[bmesh.types.BMVert] = []
 
     for sgn, side in ((1.0, "L"), (-1.0, "R")):
-        ex = sgn * 0.058
+        ex = sgn * 0.062
         ez = 0.608
-        normal_eyes.extend(place_curved_disc(bm, ex, ez, 0.021, 0.022, 0.0025, m_ink, segs=18))
-        normal_eyes.extend(place_curved_disc(bm, ex + 0.006, ez + 0.007, 0.0065, 0.0065, 0.0038, m_spec, segs=10))
+        normal_eyes.extend(place_curved_disc(bm, ex, ez, 0.025, 0.026, 0.0026, m_ink, segs=20))
+        normal_eyes.extend(place_curved_disc(bm, ex + 0.007, ez + 0.008, 0.008, 0.008, 0.0039, m_spec, segs=12))
 
         shk = []
         shk.extend(place_curved_disc(bm, ex, ez, 0.036, 0.038, 0.0022, m_ink, segs=20))
@@ -979,14 +984,14 @@ def create_nonla_mesh(
     m_nonla = add_material_slot(bm, mesh, mats["NonLa"])
     m_ink = add_material_slot(bm, mesh, mats["InkBlack"])
 
-    # Pitch -10.5 deg around X lifts the front (-Y) brim UP to reveal forehead/eyes brightly!
-    # Slight roll -3.5 deg around Y echoes neutral.png's charming jaunty tilt.
-    hat_pivot = Vector((0.0, 0.015, 0.708))
-    hat_tilt = Euler((math.radians(-10.5), math.radians(-3.5), 0.0), "XYZ").to_matrix()
+    # Pitch -7.5 deg around X keeps face & eyes bright without floating far back;
+    # Jaunty roll -7.5 deg around Y matches neutral.png's signature "đội nón hơi lệch"!
+    hat_pivot = Vector((0.0, 0.016, 0.692))
+    hat_tilt = Euler((math.radians(-7.5), math.radians(-7.5), math.radians(1.5)), "XYZ").to_matrix()
 
-    n_u = 36
-    outer_radii = [0.008, 0.045, 0.11, 0.18, 0.25, 0.305, 0.328]
-    outer_h = [0.292, 0.265, 0.210, 0.146, 0.082, 0.028, 0.004]
+    n_u = 40
+    outer_radii = [0.008, 0.048, 0.118, 0.194, 0.268, 0.326, 0.352]
+    outer_h = [0.304, 0.276, 0.218, 0.152, 0.086, 0.030, 0.004]
     rings_pts: list[list[Vector]] = []
 
     def add_polar_ring(r: float, z: float) -> list[Vector]:
@@ -994,7 +999,7 @@ def create_nonla_mesh(
 
     for r, h in zip(outer_radii, outer_h):
         rings_pts.append(add_polar_ring(r, h))
-    rings_pts.append(add_polar_ring(0.328, -0.004))
+    rings_pts.append(add_polar_ring(0.352, -0.004))
     for r, h in reversed(list(zip(outer_radii, [max(0.0, hv - 0.007) for hv in outer_h]))):
         rings_pts.append(add_polar_ring(r, h))
 
@@ -1005,13 +1010,13 @@ def create_nonla_mesh(
     for f in bm.faces:
         for l in f.loops:
             local = inv_tilt @ (l.vert.co - hat_pivot)
-            u = 0.5 + (local.x / 0.328) * 0.48
-            v = 0.5 + (local.y / 0.328) * 0.48
+            u = 0.5 + (local.x / 0.352) * 0.48
+            v = 0.5 + (local.y / 0.352) * 0.48
             l[uv_layer].uv = (u, v)
 
-    rim_loop = add_polar_ring(0.327, 0.0)
+    rim_loop = add_polar_ring(0.351, 0.0)
     rim_loop.append(rim_loop[0])
-    bmesh_tube_along_points(bm, rim_loop, [0.0052] * len(rim_loop), m_ink, segs=8, cap_start=False, cap_end=False)
+    bmesh_tube_along_points(bm, rim_loop, [0.0056] * len(rim_loop), m_ink, segs=8, cap_start=False, cap_end=False)
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.to_mesh(mesh)

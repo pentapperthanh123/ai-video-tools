@@ -1,6 +1,5 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { sceneEnterScale } from "@core/transitions";
 import { TopBar } from "../../sheet/chrome";
 import { ClockProvider, Sheet } from "../../sheet/kit";
 import { BrushWipe, PageWipe } from "../../sheet/wipes";
@@ -20,9 +19,8 @@ export const Ep12Body: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, width, durationInFrames } = useVideoConfig();
   const t = frame / fps;
-  const steady = durationInFrames > 1 ? 1 / sceneEnterScale(frame, fps, durationInFrames) : 1;
   return (
-    <AbsoluteFill style={{ transform: `scale(${steady})`, transformOrigin: "50% 62%" }}>
+    <AbsoluteFill>
       <Stage3D ep={STAGE} showChip={false} />
       <ClockProvider value={t}>
         <Sheet u={width / REF_W}>

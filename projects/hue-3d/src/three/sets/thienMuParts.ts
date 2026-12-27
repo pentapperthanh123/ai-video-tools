@@ -138,13 +138,25 @@ export const dinh = () => {
   const top = new THREE.Group(), fr = new Batch(), W = flat("#c07a3c"), W2 = flat("#dd9a52"); // plates, tie beams, rafters: light timber, so the bare frame reads from afar
   for (const s of [-1, 1]) {
     fr.add(boxC(0, 0.12, s * 3.6, 8.0, 0.3, 0.3), W).add(boxC(s * 3.6, 0.12, 0, 0.3, 0.3, 8.0), W).add(boxC(0, 0.12, s * 1.3, 7.4, 0.24, 0.24), W2).add(boxC(s * 1.3, 0.12, 0, 0.24, 0.24, 7.4), W2);
-    for (const q of [-1, 1]) fr.add(beam([s * 4.7, 0.2, q * 4.7], [s * 1.3, 2.0, q * 1.3], 0.22), W).add(rod([s * 1.3, 0.1, q * 1.3], [s * 1.3, 2.9, q * 1.3], 0.16, 8), lacquer()).add(beam([s * 1.9, 2.95, q * 1.9], [0, 5.2, 0], 0.18), W);
+    for (const q of [-1, 1]) {
+      // curved two-segment hip beams strictly underneath the concave roof tiles (zero tile piercing)
+      fr.add(beam([s * 4.7, 0.18, q * 4.7], [s * 3.2, 0.52, q * 3.2], 0.18), W)
+        .add(beam([s * 3.2, 0.52, q * 3.2], [s * 1.52, 1.65, q * 1.52], 0.18), W)
+        .add(rod([s * 1.3, 0.1, q * 1.3], [s * 1.3, 2.9, q * 1.3], 0.16, 8), lacquer())
+        .add(beam([s * 1.9, 2.95, q * 1.9], [0, 4.6, 0], 0.18), W);
+    }
     fr.add(boxC(0, 2.05, s * 1.3, 3.0, 0.24, 0.24), W).add(boxC(s * 1.3, 2.05, 0, 0.24, 0.24, 3.0), W).add(boxC(0, 2.9, s * 1.3, 3.0, 0.22, 0.22), W).add(boxC(s * 1.3, 2.9, 0, 0.22, 0.22, 3.0), W);
-    for (let k = -3; k <= 3; k++) fr.add(beam([k * 1.25, 0.24, s * 4.7], [k * 0.36, 2.0, s * 1.35], 0.1), W2).add(beam([s * 4.7, 0.24, k * 1.25], [s * 1.35, 2.0, k * 0.36], 0.1), W2);
+    for (let k = -3; k <= 3; k++) {
+      const x0 = k * 1.25, x1 = k * 0.80, x2 = k * 0.36;
+      fr.add(beam([x0, 0.20, s * 4.7], [x1, 0.56, s * 3.2], 0.09), W2)
+        .add(beam([x1, 0.56, s * 3.2], [x2, 1.65, s * 1.52], 0.09), W2)
+        .add(beam([s * 4.7, 0.20, x0], [s * 3.2, 0.56, x1], 0.09), W2)
+        .add(beam([s * 3.2, 0.56, x1], [s * 1.52, 1.65, x2], 0.09), W2);
+    }
   }
   fr.build(top);
   const skin = new THREE.Group(), sk = new Batch(), Q = Math.SQRT2;
-  sk.add(polyRoof(4, 5.2 * Q, 1.75, 0.3, 1.5 * Q), tileY()).add(eave(4, 5.15 * Q, 0.3, 0.14), lacquer()).add(boxC(0, 2.5, 0, 2.7, 0.9, 2.7), ochre()).add(polyRoof(4, 2.6 * Q, 2.0, 3.0, 0.2), tileY()).add(eave(4, 2.55 * Q, 3.0, 0.12), lacquer());
+  sk.add(polyRoof(4, 5.25 * Q, 1.85, 0.38, 1.5 * Q), tileY()).add(eave(4, 5.20 * Q, 0.36, 0.14), lacquer()).add(boxC(0, 2.5, 0, 2.7, 0.9, 2.7), ochre()).add(polyRoof(4, 2.6 * Q, 2.0, 3.0, 0.2), tileY()).add(eave(4, 2.55 * Q, 3.0, 0.12), lacquer());
   sk.build(skin); top.add(skin);
   const wheel = new THREE.Group(), wb = new Batch(), post = new Batch(), WR = DINH.WHEEL_R;
   post.add(rod([0, 4.9, 0], [0, 5.85, -0.1], 0.13, 8), gold()); const postG = new THREE.Group(); post.build(postG); top.add(postG);
@@ -187,11 +199,11 @@ export const tamQuan = () => {
   const G = new THREE.Group(), b = new Batch(), B = brick(), R = tileY(), F = 2.6;
   b.add(boxC(0, 2.9, 0, 21, 5.8, 5.2, 3), B).add(boxC(0, 5.95, 0, 21.8, 0.3, 6), stone()).add(boxC(0, 0.2, 0, 22, 0.4, 6.4, 3), stone());
   for (const [x, w, h] of [[-6.8, 2.8, 3.9], [0, 3.6, 4.7], [6.8, 2.8, 3.9]] as const) for (const s of [0, Math.PI])
-    b.add(arch(w + 0.5, h + 0.25, 0.14).translate(s ? -x : x, 0.4, F), stone(), at(0, 0, 0, s)).add(arch(w, h, 0.2).translate(s ? -x : x, 0.4, F), flat("#6b2f28"), at(0, 0, 0, s)).add(boxC(s ? -x : x, 0.4 + h * 0.36, F + 0.22, 0.12, h * 0.72, 0.06), gold(), at(0, 0, 0, s));
-  b.add(rectRoof(22.6, 7.2, 17, 1.5, 6.1), R).add(boxC(0, 6.14, 0, 22.2, 0.1, 6.8), lacquer()); // boards close every roof from below
-  for (const [x, w, d, h, y] of [[0, 7.2, 4.2, 2.8, 7.2], [-7.4, 4.2, 3.2, 1.9, 7.0], [7.4, 4.2, 3.2, 1.9, 7.0]] as const) {
-    b.add(boxC(x, y + h / 2, 0, w, h, d, 3), ochre()).add(rectRoof(w + 2.0, d + 2.0, w * 0.62, 1.7, y + h).translate(x, 0, 0), R).add(boxC(x, y + h + 0.02, 0, w + 1.7, 0.1, d + 1.7), lacquer());
-    for (const s of [0, Math.PI]) b.add(arch(w * 0.34, h * 0.72, 0.1).translate(s ? -x : x, y + 0.2, d / 2), flat(DARK), at(0, 0, 0, s));
+    b.add(arch(w + 0.5, h + 0.25, 0.14).translate(s ? -x : x, 0.4, F + 0.02), stone(), at(0, 0, 0, s)).add(arch(w, h, 0.2).translate(s ? -x : x, 0.4, F + 0.06), flat("#6b2f28"), at(0, 0, 0, s)).add(boxC(s ? -x : x, 0.4 + h * 0.36, F + 0.28, 0.12, h * 0.72, 0.06), gold(), at(0, 0, 0, s));
+  b.add(rectRoof(22.6, 7.2, 17, 1.5, 6.1), R).add(boxC(0, 6.12, 0, 22.2, 0.14, 6.8), lacquer()); // boards close every roof from below
+  for (const [x, w, d, h, y] of [[0, 7.2, 4.2, 3.1, 6.8], [-7.4, 4.2, 3.2, 2.2, 6.65], [7.4, 4.2, 3.2, 2.2, 6.65]] as const) {
+    b.add(boxC(x, y + h / 2, 0, w, h, d, 3), ochre()).add(rectRoof(w + 2.0, d + 2.0, w * 0.62, 1.7, y + h).translate(x, 0, 0), R).add(boxC(x, y + h + 0.02, 0, w + 1.7, 0.14, d + 1.7), lacquer());
+    for (const s of [0, Math.PI]) b.add(arch(w * 0.34, h * 0.68, 0.12).translate(s ? -x : x, y + 0.35, d / 2 + 0.02), flat(DARK), at(0, 0, 0, s));
   }
   b.build(G);
   return G;
@@ -205,8 +217,8 @@ export const hall = (w: number, d: number, o: { doors?: number; two?: boolean; r
   b.add(boxC(0, 0.9 + H / 2, -0.4, w, H, d - 0.8, 3), wl);
   for (let k = 0; k < n; k++) {
     const x = ((k - (n - 1) / 2) * w * 0.9) / n, dw = (w * 0.9) / n - 0.7;
-    b.add(boxC(x, 0.9 + 1.55, d / 2 - 0.75, dw, 3.1, 0.14), wood());
-    for (let q = 0; q < 4; q++) b.add(boxC(x + (q - 1.5) * (dw / 4), 0.9 + 1.55, d / 2 - 0.66, dw / 4 - 0.12, 2.9, 0.1), flat(q % 2 ? "#a4573a" : "#95492f"));
+    b.add(boxC(x, 0.9 + 1.55, d / 2 - 0.72, dw, 3.1, 0.14), wood());
+    for (let q = 0; q < 4; q++) b.add(boxC(x + (q - 1.5) * (dw / 4), 0.9 + 1.55, d / 2 - 0.62, dw / 4 - 0.12, 2.9, 0.08), flat(q % 2 ? "#a4573a" : "#95492f"));
   }
   for (let k = 0; k <= n; k++) { const x = (k / n - 0.5) * (w + 1.6); b.add(rod([x, 0.9, d / 2 + 1.5], [x, 0.9 + H, d / 2 + 1.5], 0.24, 10), lacquer()); }
   b.add(boxC(0, 0.9 + H - 0.2, d / 2 + 1.5, w + 2.2, 0.34, 0.34), woodD());
@@ -223,7 +235,7 @@ export const hall = (w: number, d: number, o: { doors?: number; two?: boolean; r
 export const steleHouse = () => {
   const G = new THREE.Group(), b = new Batch(), Q = Math.SQRT2;
   b.add(boxC(0, 0.3, 0, 6.2, 0.6, 6.2, 3), stone()).add(boxC(0, 2.3, 0, 4.8, 3.4, 4.8, 3), ochre());
-  for (let k = 0; k < 4; k++) b.add(arch(1.9, 2.6, 0.12).translate(0, 0.6, 2.4), flat(DARK), at(0, 0, 0, (k * Math.PI) / 2));
+  for (let k = 0; k < 4; k++) b.add(arch(1.9, 2.6, 0.12).translate(0, 0.6, 2.42), flat(DARK), at(0, 0, 0, (k * Math.PI) / 2));
   b.add(eave(4, 3.3 * Q, 4.0, 0.14), lacquer()).add(polyRoof(4, 3.35 * Q, 1.5, 4.05, 1.2 * Q), tileY()).add(boxC(0, 5.7, 0, 2.1, 0.6, 2.1), ochre()).add(polyRoof(4, 1.8 * Q, 1.4, 6.0, 0.15), tileY());
   b.build(G);
   return G;
@@ -234,7 +246,7 @@ export const oldTemple = () => {
   const G = new THREE.Group(), b = new Batch(), R = lam("tmRoofOld", () => ({ map: roofHD("#7d5a44") }));
   b.add(boxC(0, 0.35, 0, 17, 0.7, 12, 3), stone()).add(boxC(0, 2.4, -0.6, 13, 3.4, 7.4), flat("#d8b07a"));
   for (let k = 0; k < 6; k++) b.add(rod([-7 + k * 2.8, 0.7, 4.3], [-7 + k * 2.8, 4.1, 4.3], 0.2, 10), woodD());
-  for (let k = 0; k < 5; k++) b.add(boxC(-5.2 + k * 2.6, 2.0, 3.12, 2.1, 2.6, 0.1), flat(k === 2 ? "#6b3a28" : "#a8663f"));
+  for (let k = 0; k < 5; k++) b.add(boxC(-5.2 + k * 2.6, 2.0, 3.16, 2.1, 2.6, 0.12), flat(k === 2 ? "#6b3a28" : "#a8663f"));
   b.add(boxC(0, 4.0, 4.3, 15, 0.3, 0.3), woodD()).add(rectRoof(19, 13.4, 10.5, 4.2, 4.1), R).add(boxC(0, 4.1, 0, 18.4, 0.12, 12.8), woodD()).add(boxC(0, 8.35, 0, 10.8, 0.3, 0.36), flat("#5f4334"));
   b.build(G);
   return G;

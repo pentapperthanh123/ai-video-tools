@@ -20,5 +20,6 @@ export const EP09_3D: EpisodeDef = {
   ...base,
   srtPath: "",
   endFade: false,
+  noEnterScale: true,
   stills: base.stills.map((s) => ({ ...s, component: OWN[s.id] ?? s.component })),
 };
