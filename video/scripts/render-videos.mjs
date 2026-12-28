@@ -3,19 +3,41 @@
 // Usage (from video/, or via `python scripts/studio.py render --project <slug> ...`):
 //   node scripts/render-videos.mjs [--project hue-history] --eps ep01,ep02,...  [--profile <id>] [--concurrency N] [--out-root <dir>]
 //   node scripts/render-videos.mjs --ep bonus
+//
+// Preview / check flags (without them the final render is unchanged: png frames, scale 1, gl angle):
+//   --fast-preview       x264 "ultrafast" + jpeg frames + scale 0.45, written to <ep>_preview.mp4
+//                        (--preset, --scale and --suffix still win)
+//   --frames <ranges>    only these parts, joined in one file: frames "0-89,300-389" (end included),
+//                        or times "12s-15s,1:05-1:08.5" (end excluded). Written to <ep>_frames.mp4 / <ep>_preview.mp4.
+//   --gl <backend>       angle (default) | swangle | egl | swiftshader | vulkan | angle-egl
+//   --log <level>        Remotion log level, e.g. verbose. Every flag also accepts --name=value.
 import { bundle } from "@remotion/bundler";
 import { getCompositions, renderMedia, selectComposition } from "@remotion/renderer";
 import fs from "node:fs";
 import path from "node:path";
 import { ENTRY_POINT, episodeDirName, makeArg, projectConfig, projectId, projectPath, publicDir, studioConfig, webpackOverride } from "./studio-env.mjs";
 
-const args = process.argv.slice(2);
+// "--name=value" is the same as "--name value".
+const args = process.argv.slice(2).flatMap((a) => {
+  const m = /^(--[a-z0-9-]+)=(.*)$/s.exec(a);
+  return m ? [m[1], m[2]] : [a];
+});
 const arg = makeArg(args);
 const PROJECT = projectId(arg("project"));
 // Default from config/studio.config.json (default_concurrency, chosen by `studio.py benchmark`); --concurrency overrides.
 const CONCURRENCY = arg("concurrency") ? Number(arg("concurrency")) : (studioConfig().default_concurrency ?? null);
+if (CONCURRENCY !== null && !(Number.isInteger(CONCURRENCY) && CONCURRENCY > 0)) throw new Error(`--concurrency must be a positive integer: ${arg("concurrency")}`);
+const FAST_PREVIEW = args.includes("--fast-preview");
+const FRAMES = arg("frames");
+if (args.includes("--frames") && (!FRAMES || FRAMES.startsWith("--"))) throw new Error('--frames needs ranges, e.g. "0-89,300-389" or "12s-15s"');
+const GL = arg("gl") || "angle";
+const LOG_LEVEL = arg("log");
 const CRF = arg("crf") ? Number(arg("crf")) : Number(process.env.STUDIO_CRF || 16);
-const X264_PRESET = arg("preset") || process.env.STUDIO_X264_PRESET || "";
+const SCALE = arg("scale") ? Number(arg("scale")) : FAST_PREVIEW ? 0.45 : 1;
+// A preview or a partial render must never replace the final candidate.
+const SUFFIX = arg("suffix") || (FAST_PREVIEW ? "_preview" : FRAMES ? "_frames" : "");
+const X264_PRESET = arg("preset") || (FAST_PREVIEW ? "ultrafast" : process.env.STUDIO_X264_PRESET || "");
+const IMAGE_FORMAT = FAST_PREVIEW || SCALE < 1 ? "jpeg" : "png";
 const OUT_ROOT = arg("out-root") ? path.resolve(process.cwd(), arg("out-root")) : null;
 const parsePropsArg = (raw) => {
   if (!raw) return null;
@@ -43,7 +65,37 @@ const PROFILE = arg("profile", DEFAULT_PROFILE);
 const VARIANT_SLUGS = (projectConfig(PROJECT).profiles ?? []).filter((p) => p !== DEFAULT_PROFILE).map(slug);
 const matchesProfile = (id) =>
   PROFILE === DEFAULT_PROFILE ? !VARIANT_SLUGS.some((s) => id.endsWith(`-${s}`)) : id.endsWith(`-${slug(PROFILE)}`);
-const outName = (ep) => (PROFILE === DEFAULT_PROFILE ? `${ep}_final_candidate.mp4` : `${ep}_final_candidate_${PROFILE}.mp4`);
+const outName = (ep) => {
+  if (SUFFIX) return PROFILE === DEFAULT_PROFILE ? `${ep}${SUFFIX}.mp4` : `${ep}${SUFFIX}_${PROFILE}.mp4`;
+  return PROFILE === DEFAULT_PROFILE ? `${ep}_final_candidate.mp4` : `${ep}_final_candidate_${PROFILE}.mp4`;
+};
+
+/** "0-89,12s-15s,1:05-1:08" -> [[first, last], ...] (inclusive frames, sorted, inside the composition) */
+const parseFrames = (raw, fps, duration) => {
+  const point = (text) => {
+    if (/^\d+$/.test(text)) return { frame: Number(text), time: false };
+    const m = /^(?:(\d+):)?(\d+(?:\.\d+)?)s?$/.exec(text);
+    if (!m) throw new Error(`--frames: cannot read "${text}"`);
+    return { frame: Math.round((Number(m[1] ?? 0) * 60 + Number(m[2])) * fps), time: true };
+  };
+  const ranges = raw.split(",").map((s) => s.trim()).filter(Boolean).map((part) => {
+    const ends = part.split("-").map((s) => s.trim());
+    if (ends.length > 2) throw new Error(`--frames: cannot read "${part}"`);
+    const a = point(ends[0]);
+    const b = ends.length === 2 ? point(ends[1]) : { frame: a.frame, time: false };
+    const last = Math.min(b.time ? b.frame - 1 : b.frame, duration - 1);
+    if (a.frame > last) throw new Error(`--frames: "${part}" is empty or outside 0-${duration - 1}`);
+    return [a.frame, last];
+  }).sort((x, y) => x[0] - y[0]);
+  if (ranges.length === 0) throw new Error("--frames: no range given");
+  // Join ranges that touch or overlap, so no frame is rendered twice.
+  return ranges.reduce((out, [a, b]) => {
+    const prev = out[out.length - 1];
+    if (prev && a <= prev[1] + 1) prev[1] = Math.max(prev[1], b);
+    else out.push([a, b]);
+    return out;
+  }, []);
+};
 
 const main = async () => {
   const epArg = arg("ep");
@@ -90,13 +142,16 @@ const main = async () => {
     const started = Date.now();
     const mergedProps = mergeProps(mergeProps(v.defaultProps, epProps), EXTRA_PROPS);
     const comp = await selectComposition({ serveUrl, id: v.id, inputProps: mergedProps });
+    const ranges = FRAMES ? parseFrames(FRAMES, comp.fps, comp.durationInFrames) : null;
+    const frameCount = ranges ? ranges.reduce((n, [a, b]) => n + b - a + 1, 0) : comp.durationInFrames;
     let lastPct = -10;
     await renderMedia({
       composition: comp,
       serveUrl,
       inputProps: mergedProps,
       codec: "h264",
-      imageFormat: "png",
+      imageFormat: IMAGE_FORMAT,
+      ...(SCALE !== 1 ? { scale: SCALE } : {}),
       pixelFormat: "yuv420p",
       colorSpace: "bt709",
       audioCodec: "aac",
@@ -105,7 +160,9 @@ const main = async () => {
       audioBitrate: "192k",
       outputLocation: outPath,
       overwrite: true,
-      chromiumOptions: { gl: "angle" },
+      chromiumOptions: { gl: GL },
+      ...(ranges ? { frameRange: ranges.length === 1 ? ranges[0] : ranges } : {}),
+      ...(LOG_LEVEL ? { logLevel: LOG_LEVEL } : {}),
       ...(CONCURRENCY ? { concurrency: CONCURRENCY } : {}),
       onProgress: ({ progress }) => {
         const pct = Math.floor(progress * 100);
@@ -117,7 +174,7 @@ const main = async () => {
     });
     const durSec = ((Date.now() - started) / 1000).toFixed(1);
     const sizeMb = (fs.statSync(outPath).size / (1024 * 1024)).toFixed(2);
-    console.log(`OK  ${ep} (${v.id}, ${v.durationInFrames}f) -> ${outPath} [${sizeMb} MB, ${durSec}s]`);
+    console.log(`OK  ${ep} (${v.id}, ${frameCount}f) -> ${outPath} [${sizeMb} MB, ${durSec}s]`);
   }
 };
 

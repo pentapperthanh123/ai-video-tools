@@ -696,6 +696,87 @@
   color: var(--text-secondary);
 }
 
+.project-episodes-shell {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-episodes-shell > .collapsible-card {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 68px);
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.project-episodes-shell .collapsible-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.episodes-filter-sticky {
+  flex-shrink: 0;
+}
+
+.episodes-scroll-pane {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.episodes-pagination-pinned {
+  flex-shrink: 0;
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: var(--bg-container);
+}
+
+.list-page-shell {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 46px - 36px);
+  min-height: 400px;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.list-page-filter {
+  flex-shrink: 0;
+}
+
+.list-page-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.list-page-footer {
+  flex-shrink: 0;
+  background: var(--bg-container);
+}
+
+.tab-list-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 200px);
+}
+
+.tab-list-shell > .tab-list-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: var(--bg-container);
+}
+
 .pagination-controls {
   display: flex;
   align-items: center;
@@ -1072,6 +1153,22 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   min-height: 36px;
+}
+
+.ep-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  margin-top: 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ep-desc-table {
+  max-width: 420px;
+  -webkit-line-clamp: 1;
 }
 
 .ep-asset-strip {

@@ -10,7 +10,7 @@ import { getEpisodeFullDetail, patchEpisodeConfig, saveEpisodeFile } from "./epi
 import { buildPublishDraftFromEpisode, exportEpisodeCover, rewritePublishDraftWithOllama } from "./publish-kit-service.mjs";
 import { getJobActions, getJobRunner } from "./job-runner.mjs";
 import { applyQueryPagination } from "./query.mjs";
-import { isSafeSlug, readJsonBody, resolveProjectMedia, sendJson, streamFileWithRange } from "./security.mjs";
+import { isSafeSlug, readJsonBody, resolvePackDemo, resolveProjectMedia, sendJson, streamFileWithRange } from "./security.mjs";
 import {
   applyVoice,
   cloneVoice,
@@ -26,6 +26,7 @@ import {
 import { checkProvider, publicProviders, saveProviders } from "./llm/index.mjs";
 import { directVoice } from "./voice-direction.mjs";
 import { saveWatermarkImage } from "./watermark-service.mjs";
+import { listProjectBgmTracks, resolveBgmFile, saveBgmUpload } from "./bgm-service.mjs";
 import {
   collectDescendantCategoryIds,
   getCatalog,
@@ -156,6 +157,16 @@ export const createPortalApiHandler = () => {
         return sendJson(res, HTTP_STATUS.OK, getCatalog());
       }
 
+      // --- Pack demo video streaming (packs/<packId>/demo.mp4)
+      let packDemoMatch = matchRoute(pathname, "/api/packs/([a-z0-9_-]+)/demo");
+      if (packDemoMatch && (method === HTTP_METHOD.GET || method === HTTP_METHOD.HEAD)) {
+        const packId = packDemoMatch[1];
+        if (!isSafeSlug(packId)) return sendJson(res, HTTP_STATUS.BAD_REQUEST, { error: "Invalid pack id" });
+        const demoFile = resolvePackDemo(packId);
+        if (!demoFile) return sendJson(res, HTTP_STATUS.NOT_FOUND, { error: `Pack '${packId}' chưa có video demo` });
+        return streamFileWithRange(req, res, demoFile);
+      }
+
       // --- Categories CRUD
       if (method === HTTP_METHOD.GET && pathname === API_ROUTES.CATEGORIES) {
         const allCategories = getEnrichedCategories();
@@ -277,7 +288,7 @@ export const createPortalApiHandler = () => {
         const projFilter = sp.get("project") ?? "all";
         const result = applyQueryPagination(allEps, sp, {
           pageSize: PAGINATION_DEFAULTS.EPISODES_PAGE_SIZE,
-          searchFields: ["id", "short", "title", "compName", "projectSlug"],
+          searchFields: ["id", "short", "title", "description", "compName", "projectSlug"],
           predicates: [
             projFilter !== "all" ? (ep) => ep.projectSlug === projFilter : null,
             epFilter === EPISODE_FILTER.READY ? (ep) => !ep.isStub : null,
@@ -472,7 +483,7 @@ export const createPortalApiHandler = () => {
         const publishFilter = sp.get("publishFilter") ?? PUBLISH_FILTER.ALL;
         const result = applyQueryPagination(detail.episodes, sp, {
           pageSize: 12,
-          searchFields: ["id", "short", "title", "compName"],
+          searchFields: ["id", "short", "title", "description", "compName"],
           predicates: [
             epFilter === "ready" ? (ep) => !ep.isStub : null,
             epFilter === "stub" ? (ep) => ep.isStub : null,
@@ -557,6 +568,25 @@ export const createPortalApiHandler = () => {
         const job = runner.getJob(m[1]);
         if (!job) return sendJson(res, 404, { error: "Không tìm thấy job" });
         return sendJson(res, 200, { job });
+      }
+
+      // --- Project BGM library, preview streaming & custom upload
+      m = matchRoute(pathname, "/api/projects/([a-z0-9_-]+)/bgm");
+      if (m && method === "GET") {
+        return sendJson(res, 200, { tracks: listProjectBgmTracks(m[1]) });
+      }
+      m = matchRoute(pathname, "/api/projects/([a-z0-9_-]+)/bgm/upload");
+      if (m && method === "POST") {
+        if (isCrossSite(req)) return sendJson(res, 403, { error: "Yêu cầu đến từ trang khác, đã chặn." });
+        const rawName = urlObj.searchParams.get("filename") || req.headers["x-filename"] || "custom-bgm.mp3";
+        const track = await saveBgmUpload(m[1], req, rawName);
+        return sendJson(res, HTTP_STATUS.CREATED, { track });
+      }
+      m = matchRoute(pathname, "/api/projects/([a-z0-9_-]+)/bgm/file/(.+)");
+      if (m && (method === "GET" || method === "HEAD")) {
+        const filePath = resolveBgmFile(m[1], m[2]);
+        if (!filePath) return sendJson(res, 404, { error: "BGM file not found" });
+        return streamFileWithRange(req, res, filePath);
       }
 
       // --- Safe media streaming

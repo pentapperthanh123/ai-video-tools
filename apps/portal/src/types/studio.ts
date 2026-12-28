@@ -85,6 +85,7 @@ export type EpisodeInfo = {
   id: string;
   short: string;
   title: string;
+  description?: string;
   compName: string;
   isStub: boolean;
   durationSec: number | null;
@@ -176,6 +177,7 @@ export type PackInfo = {
   status: string;
   description: string;
   hasReadme: boolean;
+  hasDemo?: boolean;
   components: PackComponent[];
 };
 
@@ -318,16 +320,43 @@ export type RouteKey =
 export type EpisodeSceneTiming = { id: string; start: number; end: number };
 export type EpisodeBeat = { key: string; scene?: string; phrase?: string; what?: string; t: number; frame?: number };
 
+export type BgmMode = "series" | "library" | "custom" | "off";
+
+export type BgmTrackInfo = {
+  id: string;
+  name: string;
+  relPath: string;
+  source: "library" | "custom";
+  sizeBytes: number;
+  durationSec?: number | null;
+  license?: string | null;
+  note?: string | null;
+  modifiedAt?: string;
+};
+
+export type BgmOverrideConfig = {
+  mode: BgmMode;
+  enabled?: boolean;
+  file?: string;
+  track?: string;
+  gain_db?: number;
+  fade_in?: number;
+  fade_out?: number;
+  start_sec?: number;
+};
+
 export type EpisodeOverrideConfig = {
   qa_profile: string;
   cue_sheet: string;
   note: string;
+  description: string;
   hashtags?: string[];
   tts_voice: string;
   show_subtitles: boolean;
   audio_enabled: boolean;
   subtitle: SubtitlePresetConfig | null;
   watermark: WatermarkOverride | null;
+  bgm?: BgmOverrideConfig | null;
   publish_kit: PublishKitConfig;
 };
 

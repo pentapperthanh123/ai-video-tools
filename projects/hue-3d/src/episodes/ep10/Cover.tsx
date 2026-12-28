@@ -17,7 +17,7 @@ export const Ep10Cover: React.FC = () => {
         <Sheet u={width / REF_W}>
           <Put x={W / 2} y={295} style={{ ...body(38, PAPER), background: INK, border: `5px solid ${INK}`, borderRadius: 18, padding: "8px 28px" }}><span style={{ color: GOLD }}>TẬP 10</span>&nbsp;&nbsp;HUẾ CỦA TUI</Put>
           <Put x={W / 2} y={438} r={-3}><Ink size={126} color={PAPER}>DƯỚI CHÂN BẠN</Ink></Put>
-          <Put x={W / 2} y={592} r={2}><Ink size={106} color={GOLD}>TỪNG CÓ NGÔI ĐÌNH</Ink></Put>
+          <Put x={W / 2} y={592} r={2}><Ink size={94} color={GOLD}>TỪNG CÓ NGÔI ĐÌNH</Ink></Put>
           <Stamp x={W / 2} y={748} at={0} until={99} size={66} color={RED} r={-3}>CHÙA THIÊN MỤ</Stamp>
         </Sheet>
       </ClockProvider>

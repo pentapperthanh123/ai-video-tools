@@ -1,7 +1,8 @@
 // Rigged 3D Mèo Mệ (Blender -> GLB) driver for Three.js + Remotion (hue-3d).
-// Follows Three.js + Remotion rules: zero useFrame(), deterministic evaluation via mixer.setTime(),
+// Follows Three.js + Remotion rules: zero useFrame(), deterministic evaluation via mixer.update(0),
 // SkeletonUtils.clone() for safe per-instance cloning, hue-3d twoTone() cel shading,
-// skinned inverted-hull ink outlines on NOINK layer, and syllable-accurate VO lip-sync.
+// skinned inverted-hull ink outlines on NOINK layer, syllable-accurate VO lip-sync (with Hide_CatMouth),
+// automatic blinking + pose eyebrows, and lively speech-synced body gestures.
 import * as THREE from "three";
 import { staticFile } from "remotion";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -9,7 +10,7 @@ import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
 import { NOINK } from "./engine/ink";
 import { twoTone } from "./engine/shade";
 import { talkState, type TalkWord } from "./lips";
-import { clamp01, lerp, type MascotPose } from "./spec";
+import { clamp01, lerp, smoother, type MascotPose } from "./spec";
 
 export type MascotClipName =
   | "Idle"
@@ -31,15 +32,35 @@ const POSE_TO_CLIP: Record<MascotPose, MascotClipName> = {
 };
 
 const MOUTHS = ["Mouth_Open", "Mouth_O", "Mouth_Smile", "Mouth_Wavy"] as const;
-/** Every mouth lies 24 mm under the skin at morph weight 0 (measured on the GLB): below 0.68 the face has no mouth at all,
- *  from there it grows out of the skin, and at 0.84 it is whole, ink line included. */
+/** Every mouth lies 24 mm under the skin at morph weight 0: below 0.68 the face has no mouth, at 0.85 it is fully formed. */
 const MOUTH_SHOWS = 0.68;
-/** the mouth of each kind of vowel (lips.ts) and its weight when wide open; the round one stays small, whole it is a cry */
-const MOUTH = { wide: ["Mouth_Open", 0.84], round: ["Mouth_O", 0.72], flat: ["Mouth_Smile", 0.84] } as const;
+const MOUTH = {
+  wide: ["Mouth_Open", 0.82],
+  round: ["Mouth_O", 0.72],
+  flat: ["Mouth_Smile", 0.82],
+} as const;
+
+/** Bones layered procedurally on top of clips (reset before each mixer.update(0) for 100% determinism). */
+const PROCEDURAL_BONES = [
+  "Neck",
+  "Head",
+  "Hat",
+  "Spine",
+  "Chest",
+  "Ear_L",
+  "Ear_R",
+  "Tail_01",
+  "Tail_02",
+  "Tail_03",
+  "Tail_04",
+  "UpperArm_R",
+  "Forearm_R",
+] as const;
+type ProcBoneName = (typeof PROCEDURAL_BONES)[number];
 
 const MASCOT_GLB_PATH = "models/meo_me.glb";
 const INK_HEX = "#1d1b22";
-const OUTLINE_THICKNESS = 0.0085; // normalized 1.0 m asset scale -> ~2.5-3.5 px contour matching InkPass bridges
+const OUTLINE_THICKNESS = 0.0085;
 
 let gltfPromise: Promise<GLTF> | null = null;
 
@@ -50,7 +71,7 @@ export const loadMascot3D = (): Promise<GLTF> => {
     gltfPromise = loader.loadAsync(staticFile(MASCOT_GLB_PATH)).catch((err) => {
       throw new Error(
         `hue-3d: cannot load ${MASCOT_GLB_PATH} from public dir (${err?.message ?? err}). ` +
-          `Run Blender build_meo_me.py or check projects/hue-3d/assets/public/${MASCOT_GLB_PATH}.`,
+          `Check projects/hue-3d/assets/public/${MASCOT_GLB_PATH}.`,
       );
     });
   }
@@ -92,12 +113,7 @@ const convertMaterialToHueToon = (orig: THREE.Material): THREE.Material => {
   const name = orig.name ?? "";
 
   if (name === "Mat_EyeSpec") {
-    return new THREE.MeshBasicMaterial({
-      name,
-      color: 0xffffff,
-      fog: false,
-      toneMapped: false,
-    });
+    return new THREE.MeshBasicMaterial({ name, color: 0xffffff, fog: false, toneMapped: false });
   }
   if (name === "Mat_LensGlass") {
     return new THREE.MeshBasicMaterial({
@@ -109,31 +125,41 @@ const convertMaterialToHueToon = (orig: THREE.Material): THREE.Material => {
       depthWrite: false,
     });
   }
-
   const lam = new THREE.MeshLambertMaterial({
     name,
     color: std.color ? std.color.clone() : new THREE.Color(0xffffff),
     map: std.map ?? null,
     side: std.side ?? THREE.FrontSide,
   });
-  // Higher liftK (1.15) keeps cream fur & pastel cheeks crisp even in shaded angles
   return twoTone(lam, 1.15, true);
 };
 
 const shouldAddOutline = (meshName: string, matName: string): boolean => {
-  if (matName === "Mat_LensGlass" || matName === "Mat_EyeSpec") {
+  if (matName === "Mat_LensGlass" || matName === "Mat_EyeSpec" || matName === "Mat_CheekBlush") {
     return false;
   }
-  if (meshName.includes("Head")) {
-    return matName === "Mat_CreamFur";
-  }
-  if (meshName.includes("NonLa")) {
-    return matName === "Mat_NonLa";
-  }
-  if (meshName.includes("Archive")) {
-    return matName === "Mat_Dossier";
-  }
+  if (meshName.includes("InnerEar")) return false;
+  if (meshName.includes("Head")) return matName === "Mat_CreamFur";
+  if (meshName.includes("NonLa")) return matName === "Mat_NonLa";
+  if (meshName.includes("Archive")) return matName === "Mat_Dossier";
   return matName !== "Mat_InkBlack" || meshName.includes("Body");
+};
+
+const setMorph = (meshes: THREE.SkinnedMesh[], key: string, weight: number) => {
+  for (const m of meshes) {
+    const idx = m.morphTargetDictionary?.[key];
+    if (idx !== undefined && m.morphTargetInfluences) {
+      m.morphTargetInfluences[idx] = weight;
+    }
+  }
+};
+
+/** Deterministic natural blink envelope (0 = open, 1 = closed) occurring ~every 3.3s. */
+const blinkWave = (t: number): number => {
+  const period = 3.35;
+  const phase = ((t + 0.85) % period + period) % period;
+  if (phase > 0.16) return 0;
+  return Math.sin((phase / 0.16) * Math.PI);
 };
 
 export class Mascot3DInstance {
@@ -145,8 +171,8 @@ export class Mascot3DInstance {
   private readonly outlineMeshes: THREE.SkinnedMesh[] = [];
   private readonly magnifierObjs: THREE.Object3D[] = [];
   private readonly archiveObjs: THREE.Object3D[] = [];
-  /** neck and head with the share each takes of a look upwards, and their rotation as the clip left it */
-  private readonly nod: Array<{ readonly bone: THREE.Object3D; readonly share: number; readonly clip: THREE.Quaternion }> = [];
+  /** Saved quaternions of bones driven procedurally, restored before every mixer.update(0). */
+  private readonly procBones = new Map<ProcBoneName, { readonly bone: THREE.Object3D; readonly clip: THREE.Quaternion }>();
   /** face morphs as the clip left them, one list per head mesh */
   private readonly clipFace: number[][] = [];
 
@@ -225,14 +251,19 @@ export class Mascot3DInstance {
       action.paused = false;
       this.actions.set(clip.name as MascotClipName, action);
     }
-    for (const [name, share] of [["Neck", 0.4], ["Head", 0.6]] as const) {
-      const bone = this.model.getObjectByName(name);
-      if (!bone) throw new Error(`hue-3d: ${MASCOT_GLB_PATH} has no bone "${name}"`);
-      this.nod.push({ bone, share, clip: bone.quaternion.clone() });
+
+    for (const bname of PROCEDURAL_BONES) {
+      const bone = this.model.getObjectByName(bname);
+      if (bone) {
+        this.procBones.set(bname, { bone, clip: bone.quaternion.clone() });
+      }
+    }
+    if (!this.procBones.has("Neck") || !this.procBones.has("Head")) {
+      throw new Error(`hue-3d: ${MASCOT_GLB_PATH} missing required bones Neck/Head`);
     }
   }
 
-  /** Deterministically pose animation clip, prop visibility & VO syllable lip-sync at body time t (s). */
+  /** Deterministically pose animation clip, prop visibility, rich body gestures, expressions & VO lip-sync at body time t (s). */
   pose(opts: {
     readonly t: number;
     readonly pose: MascotPose;
@@ -243,49 +274,122 @@ export class Mascot3DInstance {
   }): void {
     const { t, pose, walking, talk, lookUp = 0 } = opts;
     const speech = talkState(t, talk);
-    const inSpeech = speech.env > 0.15;
+    const talkBlend = smoother(speech.env);
+    const inSpeech = talkBlend > 0.02;
 
     let clipName: MascotClipName = POSE_TO_CLIP[pose];
+    const blendIdleTalk = pose === "neutral" && !walking;
     if (walking && pose === "neutral") {
       clipName = "Walk";
-    } else if (pose === "neutral" && inSpeech) {
+    } else if (blendIdleTalk && talkBlend > 0.5) {
       clipName = "Talk";
     }
 
-    const active = this.actions.get(clipName) ?? this.actions.get("Idle");
+    const idleAct = this.actions.get("Idle");
+    const talkAct = this.actions.get("Talk");
+    const active = this.actions.get(clipName) ?? idleAct;
     for (const [, action] of this.actions) {
-      if (action === active) {
+      let weight = 0;
+      if (blendIdleTalk && idleAct && talkAct) {
+        if (action === idleAct) weight = 1 - talkBlend;
+        else if (action === talkAct) weight = talkBlend;
+      } else if (action === active) {
+        weight = 1;
+      }
+      if (weight > 0.0001) {
         const dur = Math.max(0.05, action.getClip().duration);
         const loopT = ((t % dur) + dur) % dur;
         action.enabled = true;
-        action.setEffectiveWeight(1);
+        action.setEffectiveWeight(weight);
         action.time = loopT;
       } else {
         action.setEffectiveWeight(0);
       }
     }
 
-    // Evaluate mixer deterministically at zero delta after scrubbing exact action.time. The mixer writes a property only
-    // when the clip moves it, so what the lips and the look upwards changed on the previous frame is put back first.
-    for (const n of this.nod) n.bone.quaternion.copy(n.clip);
+    // 1. Restore bones & morphs to clip-clean state before scrubbing mixer at delta 0
+    for (const entry of this.procBones.values()) entry.bone.quaternion.copy(entry.clip);
     this.headMeshes.forEach((m, i) => this.clipFace[i]?.forEach((v, k) => { m.morphTargetInfluences![k] = v; }));
     this.mixer.update(0);
-    for (const n of this.nod) { n.clip.copy(n.bone.quaternion); n.bone.rotateX(-lookUp * n.share); }
+    for (const entry of this.procBones.values()) entry.clip.copy(entry.bone.quaternion);
     this.headMeshes.forEach((m, i) => { this.clipFace[i] = [...m.morphTargetInfluences!]; });
 
-    // Toggle prop hierarchies explicitly in addition to keyframed bone scale
+    // 2. Layer calm, C-infinity continuous speech gestures on top of the active clip
+    //    (Never switch frequencies inside Math.sin(t * freq), and never snap bones on syllable spikes!)
+    const breath = Math.sin(t * 1.9);
+    const nodBeat = speech.beat * 0.032; // gentle expressive nod, zero head-jerking
+    const sway = lerp(Math.sin(t * 1.1) * 0.016, Math.sin(t * 1.75) * 0.026, talkBlend);
+
+    this.procBones.get("Spine")?.bone.rotateX(breath * 0.018 + speech.beat * 0.01);
+    this.procBones.get("Chest")?.bone.rotateZ(sway * 0.45);
+    this.procBones.get("Neck")?.bone.rotateX(-lookUp * 0.4 + nodBeat * 0.4);
+    this.procBones.get("Head")?.bone.rotateX(-lookUp * 0.6 + nodBeat * 0.6);
+    this.procBones.get("Head")?.bone.rotateZ(sway * 0.7);
+    // Gentle hat lag bob following breath/nod
+    this.procBones.get("Hat")?.bone.rotateX(-nodBeat * 0.22 + breath * 0.01);
+
+    // Subtle ear perk synchronized smoothly to speech swell (no erratic 5.2 rad/s twitching)
+    const earPerk = speech.beat * 0.022 + Math.sin(t * 1.8) * 0.012 * talkBlend;
+    this.procBones.get("Ear_L")?.bone.rotateZ(earPerk);
+    this.procBones.get("Ear_R")?.bone.rotateZ(-earPerk);
+
+    // Smooth continuous-phase tail wag (blends two fixed-frequency waves — zero phase teleports!)
+    (["Tail_01", "Tail_02", "Tail_03", "Tail_04"] as const).forEach((tb, idx) => {
+      const k = 0.75 + idx * 0.15;
+      const idleWave = Math.sin(t * 1.9 - idx * 0.5) * 0.055 * k;
+      const talkWave = Math.sin(t * 2.6 - idx * 0.5) * 0.095 * k;
+      const surpriseWave = Math.sin(t * 3.8 - idx * 0.5) * 0.13 * k;
+      const wave = clipName === "Surprised" ? surpriseWave : lerp(idleWave, talkWave, talkBlend);
+      this.procBones.get(tb)?.bone.rotateY(wave);
+    });
+
+    // Note: the Blender `Talk` clip already smoothly animates UpperArm_R/Forearm_R,
+    // so do NOT stack extra fast beat pumping on top of the arm bones.
+
+    // 3. Toggle prop hierarchies explicitly
     const showMag = clipName === "MagnifyingGlass";
     const showArc = clipName === "ReadingArchive";
     for (const o of this.magnifierObjs) o.visible = showMag;
     for (const o of this.archiveObjs) o.visible = showArc;
 
-    // Lips follow the voice in every pose: the drawn mouth of the pose gives way to the vowel of the word and comes back in
-    // the pauses. The round mouth of "surprised" stays round and swells with the voice.
+    // 4. Synced facial expressions: auto-blink + smooth pose eyebrows (no syllable strobing!)
     const stunned = clipName === "Surprised";
-    if (speech.open > 0.14 || (stunned && speech.env > 0.7)) {
-      const [shown, full] = stunned ? ["Mouth_O", 0.84] : MOUTH[speech.shape], w = lerp(MOUTH_SHOWS, full, clamp01((speech.open - 0.14) / 0.46));
-      for (const { morphTargetDictionary: dict, morphTargetInfluences: inf } of this.headMeshes) {
-        if (dict && inf) for (const m of MOUTHS) if (dict[m] !== undefined) inf[dict[m]] = m === shown ? w : 0;
+    if (!stunned) {
+      const b = blinkWave(t);
+      if (b > 0.02) {
+        setMorph(this.headMeshes, "Blink", b);
+        setMorph(this.headMeshes, "Hide_NormalEyes", clamp01(b * 1.6));
+      }
+    } else {
+      setMorph(this.headMeshes, "Eyes_Shock", 0.92);
+      setMorph(this.headMeshes, "Hide_NormalEyes", 1.0);
+    }
+
+    if (clipName === "ShrugQuestion") {
+      setMorph(this.headMeshes, "Brows_Question", 0.9);
+    } else if (clipName === "ReadingArchive") {
+      setMorph(this.headMeshes, "Brows_Focused", 0.78);
+    } else if (inSpeech && (clipName === "Pointing" || clipName === "Talk" || clipName === "Idle")) {
+      setMorph(this.headMeshes, "Brows_Focused", 0.28 * talkBlend);
+    }
+
+    // 5. Crisp syllable-synced lip-sync — Hide_CatMouth prevents the double-mouth overlap,
+    //    and speech.hold avoids blinking back to the drawn `w` mouth during tiny inter-word gaps.
+    const mouthActive = speech.open > 0.08 || speech.hold || (stunned && speech.env > 0.55);
+    if (mouthActive) {
+      const [shown, full] = stunned ? (["Mouth_O", 0.86] as const) : MOUTH[speech.shape];
+      const w = lerp(MOUTH_SHOWS, full, clamp01((speech.open - 0.08) / 0.42));
+      setMorph(this.headMeshes, "Hide_CatMouth", 1.0);
+      for (const m of MOUTHS) {
+        setMorph(this.headMeshes, m, m === shown ? w : 0);
+      }
+    } else if (stunned) {
+      setMorph(this.headMeshes, "Hide_CatMouth", 1.0);
+      setMorph(this.headMeshes, "Mouth_O", 0.74);
+    } else {
+      setMorph(this.headMeshes, "Hide_CatMouth", 0.0);
+      for (const m of MOUTHS) {
+        setMorph(this.headMeshes, m, 0);
       }
     }
   }

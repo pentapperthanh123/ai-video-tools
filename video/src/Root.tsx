@@ -2,6 +2,7 @@ import React from "react";
 import { createStudioRoot } from "@core/engine/StudioRoot";
 import { createUniversalRoot } from "@core/engine/universal";
 import { createHostRegistry } from "./extensions";
+import { PackDemosRoot } from "./pack-demos";
 import { PACK_REGISTRY } from "./packs.generated";
 import { PROJECT_PACKS, PROJECTS } from "./projects.generated";
 
@@ -18,5 +19,6 @@ export const RemotionRoot: React.FC = () => (
   <>
     <ProjectsRoot />
     <UniversalRoot />
+    <PackDemosRoot />
   </>
 );

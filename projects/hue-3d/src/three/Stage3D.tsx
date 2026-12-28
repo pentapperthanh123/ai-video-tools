@@ -53,8 +53,9 @@ const useEpisodeAssets = (ep: Episode3D) => {
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
 const Inner: React.FC<{ ep: Episode3D; t: number; gltf: GLTF; aspect: number }> = ({ ep, t, gltf, aspect }) => {
-  const { camera, scene } = useThree();
+  const { camera, scene, gl } = useThree();
   const world = useMemo(() => new HueWorld(ep.sets, gltf), [ep.sets, gltf]);
+  const shadowRef = React.useRef<string | null | undefined>(undefined);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
     lens: new LensBlur({ maxCoC: 18, nearScale: 0.75 }),
@@ -77,7 +78,16 @@ const Inner: React.FC<{ ep: Episode3D; t: number; gltf: GLTF; aspect: number }> 
   const shot = shotAt(ep.shots, t);
   const cam = camera as THREE.PerspectiveCamera;
   world.update(shot, t, cam, scene, aspect);
-  noInkFallback(world.root);
+  if (world.consumeNoInkCheck()) noInkFallback(world.root);
+  // Safe static-shot shadowMap reuse: shadow frustum is frozen per shot, so when no shadow-casting object
+  // moved since the previous frame in this tab, skip re-rendering the 4096x4096 depth map. Dynamic shots
+  // (Mèo Mệ, moving ladder, falling structures, etc.) set shadowStateKey = null and update every frame.
+  const sk = world.shadowStateKey;
+  gl.shadowMap.autoUpdate = false;
+  if (sk === null || sk !== shadowRef.current) {
+    gl.shadowMap.needsUpdate = true;
+  }
+  shadowRef.current = sk;
   cam.getWorldDirection(fwd);
   const fp = focusAt(shot, t);
   fpt.set(fp[0], fp[1], fp[2]);
@@ -118,7 +128,7 @@ export const Stage3D: React.FC<{ readonly ep: Episode3D; readonly tOffset?: numb
   return (
     <AbsoluteFill style={{ background: "#9fc3e8" }}>
       {gltf ? (
-        <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
+        <ThreeCanvas width={width} height={height} shadows="percentage" gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
           camera={{ fov: 40, near: 0.5, far: 2400 }}>
           <Inner ep={ep} t={t} gltf={gltf} aspect={width / height} />
         </ThreeCanvas>

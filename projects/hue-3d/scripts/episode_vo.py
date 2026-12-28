@@ -230,26 +230,40 @@ def breathe(x: np.ndarray, toks: list[dict], comma: float) -> tuple[np.ndarray, 
         if toks[i]["tok"][-1] not in ",:;.!?":
             continue
         mono = np.abs(out).mean(axis=1)
-        lo, hi = int(max(toks[i]["s"], toks[i]["e"] - 0.12) * SR), int((toks[i + 1]["s"] + 0.10) * SR)
+        lo_sec = max(0.0, toks[i]["s"], toks[i]["e"] - 0.18)
+        hi_sec = min(len(mono) / SR, toks[i + 1]["s"] + 0.36)
+        if toks[i + 1]["tok"][-1] in ",:;.!?":
+            hi_sec = min(hi_sec, max(lo_sec, toks[i + 1]["e"] - 0.04))
+        lo, hi = int(lo_sec * SR), int(hi_sec * SR)
         n = (hi - lo) // hop
+        if n <= 0:
+            continue
         env = 20 * np.log10(np.sqrt((mono[lo : lo + n * hop].reshape(n, hop) ** 2).mean(axis=1) + 1e-12))
         c = int(env.argmin())
+        if env[c] >= SILENCE_DB:
+            # Không có chỗ lặng thật trong cửa sổ tìm kiếm -> tuyệt đối không cắt ngang chữ đang đọc để chèn 0
+            continue
         a = b = c
         while a > 0 and env[a - 1] < SILENCE_DB:
             a -= 1
         while b < n - 1 and env[b + 1] < SILENCE_DB:
             b += 1
         have, at = (b - a + 1) * hop, lo + c * hop + hop // 2
-        delta = int(comma * SR) - (have if env[c] < SILENCE_DB else 0)
+        delta = int(comma * SR) - have
         if delta > 0:
-            f = int(0.004 * SR)
+            f = min(int(0.004 * SR), at, len(out) - at)
             left, right = out[:at].copy(), out[at:].copy()
-            left[-f:] *= np.linspace(1, 0, f)[:, None]
-            right[:f] *= np.linspace(0, 1, f)[:, None]
+            if f > 0:
+                left[-f:] *= np.linspace(1, 0, f)[:, None]
+                right[:f] *= np.linspace(0, 1, f)[:, None]
             out = np.concatenate([left, np.zeros((delta, 2), np.float32), right])
         elif delta < 0:
-            at = lo + (a + b + 1) * hop // 2 + delta // 2
-            out = np.concatenate([out[:at], out[at - delta :]])
+            cut_lo = max(0, lo + (a + b + 1) * hop // 2 + delta // 2)
+            cut_hi = min(len(out), cut_lo - delta)
+            delta = cut_lo - cut_hi
+            out = np.concatenate([out[:cut_lo], out[cut_hi:]])
+        else:
+            continue
         for t in toks[i + 1 :]:
             t["s"], t["e"] = t["s"] + delta / SR, t["e"] + delta / SR
     return out, toks

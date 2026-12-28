@@ -17,7 +17,7 @@ const blow = (t: number, at: number, v: number) => { const u = Math.max(0, t - a
 const floorY = (i: number) => TM.HILL_Y + TIERS[i].y;
 
 // cuts: a breath before the word that needs the new picture
-const K1 = say("Trên nóc") - 0.12, K2 = say("Mừng thọ kiểu") - 0.1, K3 = B.c2_truoc - 0.16, K4 = say("Còn bánh xe") - 0.12, K5 = B.c3_60 - 0.16, K6 = say("Cả vùng") - 0.12, K7 = B.c4_thap - 0.16, K8 = say("Nhưng nhà gỗ") - 0.12, K9 = say("Năm một nghìn chín trăm linh bảy") - 0.14, K10 = B.c5_suon - 0.14, K11 = say("để lại") - 0.1, K12 = say("bạn nhìn xuống") - 0.1, K13 = B.c5_quathap - 0.55, K14 = B.c5_bosuon - 0.16;
+const K1 = say("Trên nóc") - 0.12, K2 = say("Mừng thọ kiểu") - 0.1, K3 = B.c2_truoc - 0.16, K4 = say("Còn bánh xe") - 0.12, K5 = B.c3_60 - 0.16, K6 = say("Cả vùng") - 0.12, K7 = B.c4_thap - 0.16, K8 = say("Nhưng nhà gỗ") - 0.12, K9 = say("Ba năm sau") - 0.14, K10 = B.c5_suon - 0.14, K11 = say("để lại") - 0.1, K12 = say("bạn thử nhìn xuống") - 0.1, K13 = B.c5_quathap - 0.55, K14 = B.c5_bosuon - 0.16;
 
 /** 0 = whole, 1 = taken apart */
 export const jointK = (t: number) => ramp(t, T_JOINT[0], 0.42) * (1 - ramp(t, T_JOINT[1], 0.42));
@@ -37,7 +37,7 @@ export const SHOTS: readonly ShotSpec[] = [
   { // the lost đình as an outline, its wheel in the wind; then it is gone
     id: "c1b", a: K1, b: C1.end, set: S, light: "day", sunAz: -140, sunEl: 28, blur: 0,
     params: (t) => P({ era: "now", nen: true, nenGlow: ramp(t, B.c1_dau - 0.2, 0.3), ghost: 1 - ramp(t, B.c1_dau - 0.25, 0.4), wheel: blow(t, B.c1_quay - 0.3, 5.0) }),
-    cast: [meo(K1, C1.end, [-5.5, GY, 16.0], [[0, "pointing"], [say("Giờ nó") - 0.05, "shrug_question"]], { turn: 0.35, h: 3.1 })],
+    cast: [meo(K1, C1.end, [-5.5, GY, 16.0], [[0, "pointing"], [say("Thế cả") - 0.05, "shrug_question"]], { turn: 0.35, h: 3.1 })],
     fx: [{ kind: "puff", at: B.c1_dau - 0.1, pos: [0, 14.5, 9.5], size: 7 }],
     cam: [{ t: K1, pos: [-5.2, 12.2, 32.6], look: [-0.5, 17.0, 2], fov: 57 }, { t: C1.end, pos: [-4.8, 12.0, 31.2], look: [-0.5, 16.8, 2], fov: 57 }],
   },
@@ -55,9 +55,15 @@ export const SHOTS: readonly ShotSpec[] = [
     kicks: T_DROP.map((d) => ({ at: d, amp: 0.45, frames: 5 })),
     cam: [{ t: K2, pos: [-9.6, 11.4, 31], look: [0.2, 18.2, -4], fov: 62 }, { t: K3, pos: [-8.6, 11.2, 29.8], look: [0.6, 18.6, -4], fov: 61 }],
   },
-  { // before the tower: posts and beams slide into one another, then the roof
+  { // before the tower: empty floor until "đình gỗ", then posts and beams slide together, then the roof lands on "Hương Nguyện"
     id: "c2c", a: K3, b: C2.end, set: S, light: "day", sunAz: -140, sunEl: 36, blur: 0,
-    params: (t) => (t < T_BUILD[1] ? P({ era: "1844", carry: 0, burst: 1 - ramp(t, T_BUILD[0] - 0.55, 0.85), nen: true, diaTang: 0 }) : P({ era: "1844", wheel: 0.6 * t })),
+    params: (t) => (
+      t < B.c2_go - 0.22
+        ? P({ era: "1844", dinh: false, carry: undefined, nen: true, nenGlow: ramp(t, B.c2_truoc, 0.35), diaTang: 0 })
+        : t < T_BUILD[1]
+          ? P({ era: "1844", carry: 0, burst: 1 - ramp(t, B.c2_go - 0.22, T_BUILD[1] - B.c2_go + 0.14), nen: true, diaTang: 0 })
+          : P({ era: "1844", wheel: 0.6 * t })
+    ),
     cast: [nguoi(100, K3, C2.end, [-6.6, GY, 11.6], { mode: "work", scale: 1.3 }), nguoi(101, K3, C2.end, [6.4, GY, 12.6], { mode: "work", scale: 1.3 })],
     fx: [{ kind: "puff", at: T_BUILD[1], pos: [-3, 14.5, 13.2], size: 5 }, { kind: "puff", at: T_BUILD[1] + 0.04, pos: [3.2, 14.5, 13.2], size: 5 }],
     kicks: [{ at: T_BUILD[1], amp: 1.0, frames: 7 }],

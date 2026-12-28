@@ -2,6 +2,7 @@
 // thienMu.ts places them on the hill and decides which era shows what. Metres, life size (people of the cast are about 1.75 m).
 import * as THREE from "three";
 import { ctex, roofHD, stoneHD } from "../engine/paint";
+import { NOINK } from "../engine/ink";
 import { Batch, at, beam, box, boxC, flat, glow, lam, metal, rng, rod } from "../kit";
 import { clamp01, lerp, smoother } from "../spec";
 
@@ -113,15 +114,25 @@ export const tower = () => {
     /** build 0..1: the storeys are set down one after another; lit: number of storeys with light in their niches */
     pose: (build: number, lit: number) => tiers.forEach((q, i) => {
       const k = clamp01(build * 7 - i), e = smoother(k);
-      q.g.visible = k > 0.001; q.g.position.y = q.y + (1 - e) * 5; q.lit.visible = lit > i + 0.02;
+      const sxz = 0.9 + 0.1 * e;
+      q.g.visible = k > 0.001; q.g.position.y = q.y; q.g.scale.set(sxz, Math.max(0.01, e), sxz); q.lit.visible = lit > i + 0.02;
     }),
   };
 };
 
-/** the same tower with its three front sides open: spiral stairs, a shrine on every floor, a ladder to the 7th */
+/** the same tower with its three front sides open: spiral stairs, a shrine on every floor, a removable ladder to the 7th */
 export const cutTower = () => {
-  const G = new THREE.Group(), b = new Batch(), l = new Batch(), B = brick(), S = stone(), R = tileR(), inner = flat("#f3e2c0"), rail = flat("#8a4a34");
+  const G = new THREE.Group(), b = new Batch(), B = brick(), S = stone(), R = tileR(), inner = flat("#f3e2c0"), rail = flat("#8a4a34");
+  const ladderG = new THREE.Group(), lb = new Batch();
+  const tierLits: THREE.Group[] = [], tierHalos: THREE.Mesh[] = [];
+  const stairDots: THREE.Mesh[] = [];
+  const stairStopG = new THREE.Group();
+  let topAura: THREE.Mesh | null = null;
   b.add(new THREE.CylinderGeometry(6.4, 6.8, 0.8, 8).rotateY(Math.PI / 8).translate(0, 0.4, 0), S).add(new THREE.CylinderGeometry(5.7, 5.9, 0.7, 8).rotateY(Math.PI / 8).translate(0, 1.15, 0), S);
+  const haloMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd466").multiplyScalar(1.45), side: THREE.DoubleSide, transparent: true, opacity: 0.92, depthWrite: false });
+  const dotMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffc93c").multiplyScalar(1.6) });
+  const auraMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffcf5a").multiplyScalar(1.5), side: THREE.DoubleSide, transparent: true, opacity: 0, depthWrite: false });
+  const stopMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#e8423a").multiplyScalar(1.35), side: THREE.DoubleSide });
   TIERS.forEach(({ r, h, y }, i) => {
     const ap = r * Math.cos(Math.PI / 8), side = 2 * r * Math.sin(Math.PI / 8);
     for (let k = 2; k <= 6; k++) {
@@ -138,19 +149,88 @@ export const cutTower = () => {
       for (let q = 0; q < n; q++) {
         const a = -0.2 + (q / n) * Math.PI * 1.9, yy = y + ((q + 1) / n) * (h + 0.26);
         b.add(new THREE.BoxGeometry(rs, 0.15, 0.72).translate(rs / 2 + 0.08, yy - 0.08, 0), flat(q % 2 ? "#e08a5a" : "#eba274"), at(sx, 0, sz, a));
+        if (q % 3 === 0) {
+          const dm = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), dotMat);
+          const dr = rs * 0.62;
+          dm.position.set(sx + Math.cos(a) * dr, yy + 0.18, sz - Math.sin(a) * dr);
+          dm.layers.set(NOINK);
+          dm.visible = false;
+          G.add(dm);
+          stairDots.push(dm);
+        }
       }
     }
-    if (i === 5) { // the last flight is a ladder
-      for (const s of [-0.28, 0.28]) b.add(beam([sx + s, y, 0.75], [sx * 0.6 + s, y + h + 0.95, -0.1], 0.1), flat("#e8a94f"));
-      for (let q = 1; q < 8; q++) { const u = q / 8, x = sx * (1 - 0.4 * u); b.add(rod([x - 0.28, y + u * (h + 0.95), 0.75 - 0.85 * u], [x + 0.28, y + u * (h + 0.95), 0.75 - 0.85 * u], 0.045, 6), flat("#e8a94f")); }
+    if (i === 5) { // the last flight is a removable wooden ladder (separate group so it can hide/drop!)
+      for (const s of [-0.28, 0.28]) lb.add(beam([sx + s, y, 0.75], [sx * 0.6 + s, y + h + 0.95, -0.1], 0.11), flat("#e8a94f"));
+      for (let q = 1; q < 8; q++) { const u = q / 8, x = sx * (1 - 0.4 * u); lb.add(rod([x - 0.28, y + u * (h + 0.95), 0.75 - 0.85 * u], [x + 0.28, y + u * (h + 0.95), 0.75 - 0.85 * u], 0.05, 6), flat("#e8a94f")); }
+      // red stop ring right where the spiral stairs end on floor 6
+      const sr = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.86, 24).rotateX(-Math.PI / 2), stopMat);
+      sr.position.set(sx, y + 0.08, sz + 0.1);
+      sr.layers.set(NOINK);
+      stairStopG.add(sr);
+      const sb = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.16, 0.2), stopMat);
+      sb.position.set(sx, y + 0.12, sz + 0.1);
+      sb.rotation.y = 0.78;
+      sb.layers.set(NOINK);
+      stairStopG.add(sb);
+      const sb2 = sb.clone();
+      sb2.rotation.y = -0.78;
+      stairStopG.add(sb2);
+      stairStopG.visible = false;
+      G.add(stairStopG);
     }
     b.add(boxC(bx, y + 0.22, -ap * (big ? 0.42 : 0.36), big ? 1.5 : 1.2, 0.44, 0.7), lacquer());
     buddha(b, at(bx, y + 0.44, -ap * (big ? 0.42 : 0.36)), big ? 1.28 : 1.05);
-    l.add(new THREE.SphereGeometry(0.13, 10, 8).translate(-ap * 0.55, y + h - 0.35, -ap * 0.4), glow("#ffd27a", 2.4)).add(new THREE.SphereGeometry(0.13, 10, 8).translate(ap * 0.55, y + h - 0.35, -ap * 0.4), glow("#ffd27a", 2.4));
-    if (big) b.add(new THREE.CylinderGeometry(r * 1.05, r * 1.12, 0.2, 8).rotateY(Math.PI / 8).translate(0, y + h + 0.1, 0), S).add(polyRoof(8, r * 1.28, 1.5, y + h + 0.18, 0.3), R).add(new THREE.CylinderGeometry(0.16, 0.42, 0.7, 12).translate(0, y + h + 1.8, 0), gold()).add(new THREE.SphereGeometry(0.36, 14, 10).translate(0, y + h + 2.25, 0), gold());
+    const tl = new THREE.Group(), lBatch = new Batch();
+    lBatch.add(new THREE.SphereGeometry(0.13, 10, 8).translate(-ap * 0.55, y + h - 0.35, -ap * 0.4), glow("#ffd27a", 2.4)).add(new THREE.SphereGeometry(0.13, 10, 8).translate(ap * 0.55, y + h - 0.35, -ap * 0.4), glow("#ffd27a", 2.4));
+    lBatch.build(tl, { cast: false, receive: false });
+    G.add(tl);
+    tierLits.push(tl);
+    const halo = new THREE.Mesh(new THREE.RingGeometry(big ? 0.56 : 0.42, big ? 0.74 : 0.56, 24), haloMat);
+    halo.position.set(bx, y + (big ? 1.08 : 0.94), -ap * (big ? 0.42 : 0.36) - 0.18);
+    halo.layers.set(NOINK);
+    halo.visible = false;
+    G.add(halo);
+    tierHalos.push(halo);
+    if (big) {
+      topAura = new THREE.Mesh(new THREE.CircleGeometry(1.45, 28), auraMat);
+      topAura.position.set(0, y + 0.96, -ap * 0.42 - 0.24);
+      topAura.layers.set(NOINK);
+      topAura.visible = false;
+      G.add(topAura);
+      b.add(new THREE.CylinderGeometry(r * 1.05, r * 1.12, 0.2, 8).rotateY(Math.PI / 8).translate(0, y + h + 0.1, 0), S).add(polyRoof(8, r * 1.28, 1.5, y + h + 0.18, 0.3), R).add(new THREE.CylinderGeometry(0.16, 0.42, 0.7, 12).translate(0, y + h + 1.8, 0), gold()).add(new THREE.SphereGeometry(0.36, 14, 10).translate(0, y + h + 2.25, 0), gold());
+    }
   });
-  b.build(G); l.build(G, { cast: false, receive: false });
-  return G;
+  b.build(G);
+  lb.build(ladderG);
+  G.add(ladderG);
+  return {
+    group: G,
+    pose: (opts?: { ladder?: number; lit?: number; topGlow?: number; stairGlow?: number }) => {
+      const lad = clamp01(opts?.ladder ?? 1);
+      const eLad = smoother(lad);
+      ladderG.visible = lad > 0.01;
+      ladderG.position.set(0, (1 - eLad) * 1.8, (1 - eLad) * 1.4);
+      const lit = opts?.lit ?? 7;
+      for (let i = 0; i < 7; i++) {
+        const on = lit > i + 0.05;
+        tierLits[i].visible = on;
+        tierHalos[i].visible = lit < 7 ? on : false;
+      }
+      const sg = clamp01(opts?.stairGlow ?? 0);
+      stairDots.forEach((dm, idx) => {
+        const threshold = (idx + 0.3) / Math.max(1, stairDots.length);
+        dm.visible = sg > threshold;
+      });
+      stairStopG.visible = sg > 0.88;
+      const tg = clamp01(opts?.topGlow ?? 0);
+      if (topAura) {
+        topAura.visible = tg > 0.02;
+        auraMat.opacity = 0.52 * tg;
+        topAura.scale.setScalar(0.8 + 0.35 * tg);
+      }
+    },
+  };
 };
 
 // ---------------------------------------------------------------- Đình Hương Nguyện: before the tower until the storm of 1904

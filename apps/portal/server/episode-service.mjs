@@ -4,6 +4,7 @@ import { writeJsonAtomic as writeJson } from "./atomic-write.mjs";
 import { EPISODE_FILE_TYPE, HTTP_STATUS, TTS_ENGINE } from "./constants.mjs";
 import { STUDIO_ROOT, isSafeEp, isSafeSlug } from "./security.mjs";
 import { cleanWatermark } from "./watermark-service.mjs";
+import { cleanBgmOverride } from "./bgm-service.mjs";
 import { mergePublishKit, normalizePublishKit } from "./publish-kit-service.mjs";
 import { cleanDelivery } from "./voice-styles.mjs";
 import { inferEngineFromVoice, resolveEngine } from "./tts-engine.mjs";
@@ -384,12 +385,14 @@ export const getEpisodeFullDetail = (projectSlug, epIdOrShort) => {
         qa_profile: override.qa_profile ?? "",
         cue_sheet: override.cue_sheet ?? "",
         note: override.note ?? "",
+        description: override.description ?? "",
         hashtags: normalizeHashtags(override.hashtags),
         tts_voice: override.tts_voice ?? "",
         show_subtitles: override.show_subtitles ?? epInfo.hasSrt,
         audio_enabled: override.audio_enabled ?? true,
         subtitle: override.subtitle ?? null,
         watermark: override.watermark ?? null,
+        bgm: override.bgm ?? null,
         publish_kit: normalizePublishKit(override.publish_kit),
       },
       vo,
@@ -430,6 +433,11 @@ export const patchEpisodeConfig = (projectSlug, epIdOrShort, body) => {
     if (body.note) cur.note = String(body.note).trim();
     else delete cur.note;
   }
+  if (body?.description !== undefined) {
+    const desc = String(body.description).trim();
+    if (desc) cur.description = desc;
+    else delete cur.description;
+  }
   if (body?.hashtags !== undefined) {
     const tags = normalizeHashtags(body.hashtags);
     if (tags.length > 0) cur.hashtags = tags;
@@ -453,6 +461,16 @@ export const patchEpisodeConfig = (projectSlug, epIdOrShort, body) => {
     const watermark = cleanWatermark(body.watermark);
     if (watermark) cur.watermark = watermark;
     else delete cur.watermark;
+  }
+  if (body?.bgm !== undefined) {
+    let bgm;
+    try {
+      bgm = cleanBgmOverride(body.bgm);
+    } catch (err) {
+      return { error: err.message, status: err.status ?? HTTP_STATUS.BAD_REQUEST };
+    }
+    if (bgm) cur.bgm = bgm;
+    else delete cur.bgm;
   }
   if (body?.publish_kit !== undefined) {
     let nextKit;

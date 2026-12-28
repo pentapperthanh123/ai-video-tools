@@ -148,18 +148,28 @@ float crease(vec3 n0, vec3 P0, float zc, vec2 uq, float zq) {
 // the samples of one frame and missed in the next, and a full-width line flashed on and off with it. A crease therefore gets
 // its ink from the width of the face it belongs to: none at 1 px, full from 5 px. The world buffer has two samples per pixel
 // each way (WORLD_SS), so the width is known to half a pixel.
+// Sample directly on the fly (no vec4[29] local array) to avoid per-thread register spilling on integrated GPUs.
 #define HN 14
-vec4 N[2 * HN + 1];   // normals along the current axis in half-pixel steps, centre at HN
 bool same(vec4 a, vec4 b) { return b.a > 0.5 && dot(a.xyz, b.xyz) > 0.9; }
-float sliver(int dir, vec4 nc) {
+float sliver(vec2 wUv, vec2 hstep, float dir, vec4 nc) {
   int f = 0;                                                      // first sample of the other face on this side
-  for (int i = 1; i <= 7; i++) if (!same(nc, N[HN + dir * i])) { f = i; break; }
+  vec4 nf = vec4(0.0);
+  for (int i = 1; i <= 7; i++) {
+    vec4 s = textureLod(tNormal, wUv + hstep * (dir * float(i)), 0.0);
+    if (!same(nc, s)) { f = i; nf = s; break; }
+  }
   if (f == 0) return 1.0;
   float w = 20.0;                                                 // width in half pixels
-  for (int i = f + 1; i <= HN; i++) if (same(nc, N[HN + dir * i])) { w = float(i - f); break; }   // our own face comes back behind it
-  for (int i = 1; i <= 10; i++) if (!same(nc, N[HN - dir * i])) {  // we are the sliver: the same face on both sides of us
-    if (N[HN + dir * f].a > 0.5 && same(N[HN + dir * f], N[HN - dir * i])) w = min(w, float(f + i - 1));
-    break;
+  for (int i = 1; i <= HN; i++) {
+    if (i <= f) continue;
+    if (same(nc, textureLod(tNormal, wUv + hstep * (dir * float(i)), 0.0))) { w = float(i - f); break; }   // our own face comes back behind it
+  }
+  for (int i = 1; i <= 10; i++) {                                 // we are the sliver: the same face on both sides of us
+    vec4 s = textureLod(tNormal, wUv - hstep * (dir * float(i)), 0.0);
+    if (!same(nc, s)) {
+      if (nf.a > 0.5 && same(nf, s)) w = min(w, float(f + i - 1));
+      break;
+    }
   }
   return smoothstep(1.0, 5.0, 0.5 * w);
 }
@@ -206,8 +216,8 @@ void main() {
         float k1 = crease(n0, P0, zc, wUv - o, z1) * ch, k2 = crease(n0, P0, zc, wUv + o, z2) * ch;
         if (max(k1, k2) > eN) {
           if (g1 < 0.0) {
-            for (int i = -HN; i <= HN; i++) N[HN + i] = textureLod(tNormal, wUv + 0.5 * STEP[a] * texel * float(i), 0.0);
-            g1 = sliver(-1, nc); g2 = sliver(1, nc);
+            vec2 hstep = 0.5 * STEP[a] * texel;
+            g1 = sliver(wUv, hstep, -1.0, nc); g2 = sliver(wUv, hstep, 1.0, nc);
           }
           eN = max(eN, max(k1 * g1, k2 * g2));
         }

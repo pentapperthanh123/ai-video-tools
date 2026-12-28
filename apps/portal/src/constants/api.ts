@@ -1,6 +1,7 @@
 export const API_ENDPOINTS = {
   OVERVIEW: "/api/overview",
   CATALOG: "/api/catalog",
+  PACK_DEMO: (id: string) => `/api/packs/${encodeURIComponent(id)}/demo`,
   CATEGORIES: "/api/categories",
   CATEGORY_BY_ID: (id: string) => `/api/categories/${encodeURIComponent(id)}`,
   CATEGORY_EPISODES: (id: string) => `/api/categories/${encodeURIComponent(id)}/episodes`,
@@ -8,6 +9,9 @@ export const API_ENDPOINTS = {
   PROJECTS: "/api/projects",
   PROJECT_BY_ID: (slug: string) => `/api/projects/${encodeURIComponent(slug)}`,
   PROJECT_WATERMARK_IMAGE: (slug: string) => `/api/projects/${encodeURIComponent(slug)}/watermark-image`,
+  PROJECT_BGM: (slug: string) => `/api/projects/${encodeURIComponent(slug)}/bgm`,
+  PROJECT_BGM_UPLOAD: (slug: string, filename: string) => `/api/projects/${encodeURIComponent(slug)}/bgm/upload?filename=${encodeURIComponent(filename)}`,
+  PROJECT_BGM_FILE: (slug: string, relPath: string) => `/api/projects/${encodeURIComponent(slug)}/bgm/file/${relPath.split("/").map(encodeURIComponent).join("/")}`,
   PROJECT_EPISODES: (slug: string) => `/api/projects/${encodeURIComponent(slug)}/episodes`,
   PROJECT_EPISODE_DETAIL: (slug: string, ep: string) => `/api/projects/${encodeURIComponent(slug)}/episodes/${encodeURIComponent(ep)}`,
   PROJECT_EPISODE_FILE: (slug: string, ep: string) => `/api/projects/${encodeURIComponent(slug)}/episodes/${encodeURIComponent(ep)}/file`,

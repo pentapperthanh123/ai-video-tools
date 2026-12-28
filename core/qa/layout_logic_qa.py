@@ -241,7 +241,10 @@ def audit_scene(
 
     warnings: list[dict[str, Any]] = []
 
-    if not sc.get("has_header", False):
+    # Untagged scene (3D episode): only its text boxes are known. Overlap, frame, caption and rail rules apply;
+    # header, landmark, mascot and empty-space rules need layer tags or a still of that very frame.
+    untagged = bool(sc.get("untagged"))
+    if not untagged and not sc.get("has_header", False):
         fail("L5/L7", "missing_header", "Missing consistent top header container.")
 
     # 1) span_support (spanning structures must connect edge-to-edge proportionally)
@@ -416,7 +419,7 @@ def audit_scene(
                 continue
             area_a = ab["w"] * ab["h"]
             area_b = b["bbox"]["w"] * b["bbox"]["h"]
-            if ia < 0.85 * min(area_a, area_b):
+            if untagged or ia < 0.85 * min(area_a, area_b):
                 overlap_count += 1
                 fail("L6", "ui_card_overlap", f"UI '{a['id']}' overlaps '{b['id']}' ({ia} px^2).")
 
@@ -444,7 +447,7 @@ def audit_scene(
 
     # 5) empty_ratio (raster analysis dynamically anchored to DOM panel_box)
     raster: dict[str, Any] = {}
-    if png_dir is not None:
+    if png_dir is not None and not untagged:
         png_path = resolve_png_for_still(sid, png_dir)
         if png_path is None:
             fail("L5", "missing_png", f"Rendered PNG missing for '{sid}' in {png_dir}.")
@@ -533,7 +536,12 @@ def main() -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    sampled = {sc["id"] for sc in geom_data.get("scenes", []) if sc.get("untagged")}
+    if sampled:
+        print(f"{len(sampled)} sampled frames of untagged scenes: text boxes only, passing frames are not listed.")
     for r in results:
+        if r["id"] in sampled and not r["violations"] and not r["warnings"]:
+            continue
         ds = f"{r['dead_space_pct']}%" if r["dead_space_pct"] is not None else "n/a"
         print(
             f"{r['verdict']:4}  {r['id']:22}  span_w={r['bridge_width_ratio']}  "

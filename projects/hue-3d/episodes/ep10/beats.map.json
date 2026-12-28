@@ -218,8 +218,8 @@
   {
     "key": "c5_thao",
     "scene": "ep10-c5-mong",
-    "at": "tháo ra",
-    "what": "tháo ra"
+    "at": "gỡ ra",
+    "what": "gỡ ra"
   },
   {
     "key": "c5_rap",
@@ -242,8 +242,8 @@
   {
     "key": "c5_suon",
     "scene": "ep10-c5-doi",
-    "at": "bộ khung gỗ",
-    "what": "bộ khung gỗ"
+    "at": "phần khung gỗ",
+    "what": "phần khung gỗ"
   },
   {
     "key": "c5_vao",
@@ -266,8 +266,8 @@
   {
     "key": "c5_doicho",
     "scene": "ep10-c5-nen",
-    "at": "dời đi",
-    "what": "dời đi"
+    "at": "dời ra",
+    "what": "dời ra"
   },
   {
     "key": "c5_nen",

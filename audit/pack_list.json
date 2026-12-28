@@ -4,9 +4,19 @@
   ],
   "packs": [
     {
+      "id": "audio-visualizer",
+      "const": "AUDIO_VISUALIZER",
+      "status": "active"
+    },
+    {
+      "id": "cartoon-3d-story",
+      "const": "CARTOON_3D_STORY",
+      "status": "active"
+    },
+    {
       "id": "code-walkthrough",
       "const": "CODE_WALKTHROUGH",
-      "status": "stub"
+      "status": "active"
     },
     {
       "id": "comic-explainer",
@@ -19,6 +29,11 @@
       "status": "active"
     },
     {
+      "id": "kinetic-captions",
+      "const": "KINETIC_CAPTIONS",
+      "status": "active"
+    },
+    {
       "id": "map-story",
       "const": "MAP_STORY",
       "status": "active"
@@ -26,7 +41,12 @@
     {
       "id": "three-showcase",
       "const": "THREE_SHOWCASE",
-      "status": "stub"
+      "status": "active"
+    },
+    {
+      "id": "transitions-kit",
+      "const": "TRANSITIONS_KIT",
+      "status": "active"
     }
   ],
   "project_packs": {

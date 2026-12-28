@@ -90,6 +90,7 @@
   },
   "episode_overrides": {
     "ep01": {
+      "description": "Vì sao chỉ thấy 6 vòm thép mà vẫn gọi 6 vài, 12 nhịp? Tách hông cầu, lần theo ca dao và trận bão năm Thìn 1904 để đếm cho ra.",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [
@@ -153,6 +154,7 @@
       }
     },
     "ep02": {
+      "description": "Từ xưởng đúc tiền năm 1776 đến bảng sắt đợt sửa 1991–1995: vì sao một đầu cầu Trường Tiền vẫn treo song song hai tên gọi.",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [
@@ -216,6 +218,7 @@
       }
     },
     "ep03": {
+      "description": "Thiết kế năm 1900 chỉ rộng 6 m. Đợt đại tu 1937–1939 đã dời hai lối đi bộ ra ngoài vòm thép và gắn thêm 10 bao lơn ngắm sông.",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [
@@ -263,6 +266,7 @@
       }
     },
     "ep04": {
+      "description": "Bão Giáp Thìn 1904, biến cố 1946 và Tết Mậu Thân 1968: ba lần cầu Trường Tiền gãy sập đều rơi vào nửa bờ bắc sông Hương.",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [
@@ -310,6 +314,7 @@
       }
     },
     "ep05": {
+      "description": "Xây sau cầu phao năm 1968, khánh thành năm 1970 với tên gốc Sông Hương rồi đổi thành Phú Xuân — sao người Huế vẫn gọi Cầu Mới?",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [
@@ -357,6 +362,7 @@
       }
     },
     "ep06": {
+      "description": "Cầu sắt 1908, cầu gỗ sông Kẻ Vạn và cầu đường bộ 2012 từng hoán đổi tên gọi. Mẹo phân biệt nhanh Bạch Hổ, Dã Viên và Kim Long.",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [
@@ -404,6 +410,7 @@
       }
     },
     "ep07": {
+      "description": "Dưới mặt cầu 571 m của đập Thảo Long là 15 cánh cửa thép ngăn mặn, thoát lũ. Công trình vận hành từ 2008 và bắt đầu đại tu cuối 2025.",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [
@@ -451,6 +458,7 @@
       }
     },
     "ep08": {
+      "description": "Cầu Nguyễn Hoàng hình vòm hạc đèn lọng vàng (2025) và cầu Cửa Thuận băng qua cửa biển Thuận An (2026) thay hơn 100 năm đi đò.",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [
@@ -472,6 +480,7 @@
       }
     },
     "ep09": {
+      "description": "Năm 1862, vua Tự Đức kiêng chữ Thiên nên đổi thành Linh Mụ suốt 7 năm. Còn Ô châu cận lục 1555 lại chép về chùa sớm hơn 46 năm.",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [
@@ -493,6 +502,7 @@
       }
     },
     "ep10": {
+      "description": "Đình Hương Nguyện dựng trước tháp Phước Duyên năm 1844, sập trong bão 1904 rồi được gỡ mộng dựng lại thành điện Địa Tạng phía sau chùa.",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [
@@ -511,17 +521,44 @@
         "y": 0.088,
         "scale": 1.72,
         "opacity": 1
+      },
+      "publish_kit": {
+        "title": "",
+        "description": "",
+        "pinned_comment": "",
+        "append_hashtags_on_copy": true,
+        "platforms": {
+          "yt": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "tt": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          },
+          "fb": {
+            "status": "published",
+            "scheduled_at": "",
+            "url": "",
+            "pinned_done": false
+          }
+        }
       }
     },
     "ep11": {
+      "description": "Cầu thang xoắn trong tháp Phước Duyên chỉ tới tầng 6, lên tầng 7 phải bắc thang rời. Tư liệu kể: xưa ba nơi cùng giữ chìa và thang.",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [
         "huecuatui",
         "hue",
         "chuathienmu",
-        "daihongchung",
-        "dba599",
+        "thapphuocduyen",
+        "lichsuhue",
         "disanhue"
       ],
       "watermark": {
@@ -535,6 +572,7 @@
       }
     },
     "ep12": {
+      "description": "Hai nhà nghiên cứu Hồ Vĩnh và Phan Thuận An đều bác bỏ lời đồn chia tay. Thực tế chùa từng làm lễ hằng thuận và thỉnh 108 tiếng chuông.",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [
@@ -556,6 +594,7 @@
       }
     },
     "bonus_dau_thau_eiffel": {
+      "description": "Năm 1897, hãng Eiffel từng dự thầu xây cầu Trường Tiền nhưng trượt. Phải 40 năm sau hãng mới quay lại đại tu cùng thợ rèn Việt.",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [

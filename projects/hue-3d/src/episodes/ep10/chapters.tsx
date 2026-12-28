@@ -70,7 +70,7 @@ const Joint: React.FC<{ at: number; until: number }> = ({ at, until }) => {
         <path d="M 150 6 H 256 V 82 H 150 Z M 150 138 H 256 V 230 H 150 Z" fill={dark} />
         {out ? null : <path d="M 150 82 H 256 V 138 H 150 Z" fill={dark} />}
       </svg>
-      <div style={{ ...display(60, t >= T_JOINT[1] ? GREEN : t >= T_JOINT[0] ? RED : INK), marginTop: 8 }}>{t >= T_JOINT[1] ? "RÁP LẠI ĐƯỢC" : t >= T_JOINT[0] ? "THÁO RA ĐƯỢC" : "RÁP BẰNG MỘNG"}</div>
+      <div style={{ ...display(60, t >= T_JOINT[1] ? GREEN : t >= T_JOINT[0] ? RED : INK), marginTop: 8 }}>{t >= T_JOINT[1] ? "RÁP LẠI ĐƯỢC" : t >= T_JOINT[0] ? "GỠ RA ĐƯỢC" : "RÁP BẰNG MỘNG"}</div>
     </Put>
   );
 };
@@ -96,13 +96,13 @@ const Stop: React.FC<{ n: number; at: number; until: number; world: V3; dx: numb
 );
 
 const Chapter1: React.FC = () => {
-  const a = shotOf("c1a"), b = shotOf("c1b"), { end } = CH.c1, ask = say("Giờ nó") - 0.08;
+  const a = shotOf("c1a"), b = shotOf("c1b"), { end } = CH.c1, ask = say("Thế cả") - 0.08;
   return (
     <>
       <Finder until={B.c1_dung - 0.2} />
       <Big at={B.c1_dung - 0.1} until={B.c1_nen - 0.06} y={330} size={104} color={PAPER} r={-2}>BẠN ĐANG ĐỨNG…</Big>
       <Floor id="c1a" at={B.c1_nen - 0.05} until={a.b + 1}>NỀN ĐÌNH</Floor>
-      <Big at={B.c1_dinh} until={a.b} y={330} size={96} color={GOLD} r={-2}>CỦA MỘT NGÔI ĐÌNH</Big>
+      <Big at={B.c1_dinh} until={a.b} y={330} size={88} color={GOLD} r={-2}>CỦA MỘT NGÔI ĐÌNH</Big>
       <Tag shot={b} at={B.c1_banhxe} until={B.c1_quay - 0.32} world={WHEEL} size={58} far={96}>CÓ BÁNH XE</Tag>
       <Wind at={B.c1_quay - 0.4} until={ask + 0.2} y={760} />
       <Tag shot={b} at={B.c1_quay - 0.3} until={ask} world={WHEEL} size={58} far={96} bg={TEAL} fg={PAPER}>GIÓ THỔI LÀ QUAY</Tag>
@@ -180,8 +180,8 @@ const Chapter5: React.FC = () => {
       <Joint at={shotOf("c5b").a + 0.1} until={shotOf("c5b").b} />
       <Big at={c.a + 0.1} until={c.b} y={384} size={206} color={GOLD} r={-3}>1907</Big>
       <Pill x={W / 2} y={532} at={say("vua Thành Thái")} until={c.b} size={50} bg={RED}>Vua Thành Thái cho sửa chùa</Pill>
-      <Tag shot={d} at={B.c5_suon} until={T_FRAME[1] - 0.1} world={(q) => { const p = framePos(clamp01((q - T_FRAME[0]) / (T_FRAME[1] - T_FRAME[0]))); return [p[0], p[1] + 8.6, p[2]]; }} size={56} far={90}>BỘ KHUNG GỖ</Tag>
-      <Tag shot={d} at={B.c5_diatang - 0.05} until={B.c5_khong - 0.5} world={[0, 19.6, TM.DIATANG[2]]} size={62} far={120} bg={RED} fg={PAPER}>NƠI THỜ ĐỊA TẠNG</Tag>
+      <Tag shot={d} at={B.c5_suon} until={T_FRAME[1] - 0.1} world={(q) => { const p = framePos(clamp01((q - T_FRAME[0]) / (T_FRAME[1] - T_FRAME[0]))); return [p[0], p[1] + 9.2, p[2]]; }} size={56} far={115}>BỘ KHUNG GỖ</Tag>
+      <Tag shot={d} at={B.c5_diatang - 0.05} until={B.c5_khong - 0.5} world={[0, 19.6, TM.DIATANG[2]]} size={62} far={120} bg={RED} fg={PAPER}>ĐIỆN ĐỊA TẠNG</Tag>
       <Stamp x={W / 2} y={372} at={B.c5_khong - 0.05} until={B.c5_doicho - 0.12} size={118} color={GREEN} r={-3}>KHÔNG MẤT!</Stamp>
       <Big at={B.c5_doicho - 0.06} until={d.b} y={372} size={116} color={GOLD} r={-2}>CHỈ DỜI CHỖ</Big>
       <Floor id="c5e" at={B.c5_nen - 0.08} until={e.b + 1}>NỀN ĐÌNH</Floor>
@@ -190,7 +190,7 @@ const Chapter5: React.FC = () => {
       <Stop n={1} at={B.c5_quathap} until={g.b} world={[0, 31, TM.TOWER[2]]} dx={190}>THÁP</Stop>
       <Stop n={2} at={B.c5_dien + 0.05} until={g.b} world={[2.4, 20.2, TM.HALL[2]]} dx={230}>CHÍNH ĐIỆN</Stop>
       <Stop n={3} at={B.c5_sau - 0.05} until={g.b} world={[0, 19.6, TM.DIATANG[2]]} dx={-60} bg={RED}>ĐIỆN ĐỊA TẠNG</Stop>
-      <Tag shot={h} at={B.c5_bosuon} until={end} world={[1.3, 13.4, -107.4]} size={60} dir="down" far={500} dx={60} bg={GOLD}>BỘ KHUNG NĂM XƯA</Tag>
+      <Tag shot={h} at={B.c5_bosuon} until={end} world={[1.3, 13.4, -107.4]} size={54} dir="down" far={430} dx={135} bg={GOLD}>BỘ KHUNG NĂM XƯA</Tag>
       <Pill x={W / 2} y={318} at={h.a + 0.1} until={end} size={48} bg={GREEN}>Điện Địa Tạng, phía sau chính điện</Pill>
     </>
   );

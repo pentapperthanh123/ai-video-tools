@@ -14,12 +14,28 @@
 import { Effect, EffectAttribute, BlendFunction } from "postprocessing";
 import { Uniform } from "three";
 
-const frag = /* glsl */ `
+const GOLDEN = 2.39996323;
+
+/** Precompute unit Vogel-disc sample table `(dx, dy, r)` as GLSL `const vec3[]` so the fragment shader
+ *  never executes 112 sqrt/cos/sin calls per pixel (exact same tap coordinates, zero quality loss). */
+const vogelTable = (name: string, n: number, rot: number): string => {
+  if (n <= 0) return "";
+  const items: string[] = [];
+  for (let i = 0; i < n; i++) {
+    const r = Math.sqrt((i + 0.5) / n);
+    const a = i * GOLDEN + rot;
+    items.push(`vec3(${(Math.cos(a) * r).toFixed(7)},${(Math.sin(a) * r).toFixed(7)},${r.toFixed(7)})`);
+  }
+  return `const vec3 ${name}[${n}] = vec3[${n}](${items.join(",")});`;
+};
+
+const makeFrag = (stage: Stage) => /* glsl */ `
 uniform float focus;      // focus distance along the view axis (m)
 uniform float cInf;       // blur-disc radius (px at 1080x1920) of things at infinity; 0 = off
 uniform float nearScale;  // extra blur for things in front of the focus plane
 uniform float maxCoC;     // px at 1080x1920
-#define GOLDEN 2.39996323
+${vogelTable("VOGEL_MAIN", stage.taps, stage.rot)}
+${vogelTable("VOGEL_NEAR", stage.nearTaps, 1.0)}
 
 float cocAt(float d, float s) {               // signed CoC radius in output px
   float c = cInf * s * (1.0 - focus / max(d, 1e-3));
@@ -37,9 +53,9 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   vec3 acc = inputColor.rgb; float wsum = 1.0;
   if (R > 0.5) {
     for (int i = 0; i < TAPS; i++) {
-      float rr = sqrt((float(i) + 0.5) / float(TAPS)) * R;
-      float a = float(i) * GOLDEN + ROT;
-      vec2 suv = uv + vec2(cos(a), sin(a)) * rr * texelSize;
+      vec3 v = VOGEL_MAIN[i];
+      float rr = v.z * R;
+      vec2 suv = uv + v.xy * R * texelSize;
       float ds = distAt(suv);
       float rs = abs(cocAt(ds, s)) * SPREAD;
       if (ds > d0) rs = min(rs, R);            // background never bleeds over a nearer pixel
@@ -52,10 +68,10 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   float M = maxCoC * s;
   vec3 fg = vec3(0.0); float fw = 0.0, cov = 0.0;
   for (int i = 0; i < NEAR_TAPS; i++) {
-    float rr = sqrt((float(i) + 0.5) / float(NEAR_TAPS)) * M;
+    vec3 v = VOGEL_NEAR[i];
+    float rr = v.z * M;
     if (rr <= R) continue;                      // already covered by the disc gather
-    float a = float(i) * GOLDEN + 1.0;
-    vec2 suv = uv + vec2(cos(a), sin(a)) * rr * texelSize;
+    vec2 suv = uv + v.xy * M * texelSize;
     float ds = distAt(suv);
     if (ds >= d0 * 0.97) continue;              // only things in front of us
     float rs = abs(cocAt(ds, s));
@@ -74,7 +90,7 @@ const MAIN: Stage = { taps: 64, spread: 0.958, nearTaps: 32, rot: 0 };
 
 export class LensBlurEffect extends Effect {
   constructor({ maxCoC = 24, nearScale = 1.2, stage = MAIN }: { maxCoC?: number; nearScale?: number; stage?: Stage } = {}) {
-    super("LensBlurEffect", frag, {
+    super("LensBlurEffect", makeFrag(stage), {
       blendFunction: BlendFunction.NORMAL,
       attributes: EffectAttribute.DEPTH | EffectAttribute.CONVOLUTION,
       defines: new Map<string, string>([

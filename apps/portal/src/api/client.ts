@@ -2,6 +2,7 @@ import { API_ENDPOINTS } from "../constants/api";
 import type {
   AgentPromptEntry,
   AgentProviderInfo,
+  BgmTrackInfo,
   CatalogData,
   ContentStage,
   EpisodeFullDetail,
@@ -204,6 +205,20 @@ export const api = {
 
   mediaUrl: (slug: string, relPath: string, download = false) =>
     `${API_ENDPOINTS.MEDIA(slug, relPath)}${download ? "?download=1" : ""}`,
+
+  getProjectBgmTracks: (slug: string) =>
+    request<{ tracks: BgmTrackInfo[] }>(API_ENDPOINTS.PROJECT_BGM(slug)),
+  uploadProjectBgm: async (slug: string, file: File): Promise<BgmTrackInfo> => {
+    const res = await fetch(API_ENDPOINTS.PROJECT_BGM_UPLOAD(slug, file.name), {
+      method: "POST",
+      headers: { "Content-Type": file.type || "application/octet-stream" },
+      body: file,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error((data as { error?: string }).error || `HTTP ${res.status}`);
+    return (data as { track: BgmTrackInfo }).track;
+  },
+  bgmFileUrl: (slug: string, relPath: string) => API_ENDPOINTS.PROJECT_BGM_FILE(slug, relPath),
 };
 
 export const formatBytes = (bytes: number): string => {

@@ -1,9 +1,9 @@
 {
   "_doc": [
-    "EP11 v4 (25/12/2026): mở bằng lỗi cân/kg, bỏ số đo bia đang lệch giữa các nguồn, gọi rõ chiếc xe gắn với Hòa thượng Thích Quảng Đức."
+    "EP11 v5 (28/12/2026): cắt lớp bên trong tháp Phước Duyên — cầu thang xoắn dừng ở tầng 6, lên tầng 7 phải bắc thang gỗ rời, và quy chế 'ổ khóa 3 nơi' thời Nguyễn. Giọng Huế nhẹ (Level 2). Không nhắc 'thọ 80 tuổi', giữ rõ 'tương truyền'/'nghe tư liệu kể lại'. Bản sửa 28/12/2026: không nói năm đổi tên, không nói tầng 7 thờ vị nào hay mỗi tầng một vị, không nói 'lệnh vua' (chưa có nguồn chắc, xem facts_lock ep11_lock)."
   ],
   "ep": "ep11",
-  "version": 4,
+  "version": 5,
   "engine": "vieneu",
   "voice": "hai-dang",
   "tempo": 1.0,
@@ -15,60 +15,61 @@
   "chapters": [
     {
       "id": "c1",
-      "title": "3.285 cân hay kg?"
+      "title": "Dừng ở tầng 6?"
     },
     {
       "id": "c2",
-      "title": "Đại Hồng Chung 1710"
+      "title": "Từ Nhân → Phước Duyên"
     },
     {
       "id": "c3",
-      "title": "Rùa cõng bia 1715"
+      "title": "Quá Khứ Thất Phật"
     },
     {
       "id": "c4",
-      "title": "Chiếc xe DBA 599"
+      "title": "Ổ khóa 3 nơi"
     },
     {
       "id": "c5",
-      "title": "Đi thêm vài bước"
+      "title": "Đứng ngoài nhìn lên"
     }
   ],
   "scenes": [
     {
       "id": "ep11-c1-hook",
       "chapter": "c1",
-      "displayText": "Có nơi viết chuông chùa Thiên Mụ nặng 3.285 kg. Sai mất hơn một tấn!",
-      "spokenText": "Có nơi viết chuông chùa Thiên Mụ nặng ba nghìn hai trăm tám mươi lăm ki lô gam. Sai mất hơn một tấn!",
-      "text": "Có nơi viết chuông chùa Thiên Mụ nặng ba nghìn hai trăm tám mươi lăm ki lô gam. Sai mất hơn một tấn!",
+      "displayText": "Tháp Phước Duyên có tới bảy tầng, nhưng cầu thang bên trong chỉ xây tới tầng sáu. Lên tầng bảy phải bắc thang rời!",
+      "spokenText": "Tháp Phước Duyên có tới bảy tầng, nhưng cầu thang bên trong chỉ xây tới tầng sáu. Lên tầng bảy phải bắc thang rời!",
+      "text": "Tháp Phước Duyên có tới bảy tầng, nhưng cầu thang bên trong chỉ xây tới tầng sáu. Lên tầng bảy phải bắc thang rời!",
       "captions": [
-        "Có nơi viết chuông chùa Thiên Mụ",
-        "nặng 3.285 kg.",
-        "Sai mất hơn một tấn!"
+        "Tháp Phước Duyên có tới bảy tầng,",
+        "nhưng cầu thang bên trong",
+        "chỉ xây tới tầng sáu.",
+        "Lên tầng bảy phải bắc thang rời!"
       ],
       "phrases": [
         {
-          "say": "Có nơi viết chuông chùa Thiên Mụ nặng ba nghìn hai trăm tám mươi lăm ki lô gam.",
-          "pause": 0.26,
+          "say": "Tháp Phước Duyên có tới bảy tầng, nhưng cầu thang bên trong chỉ xây tới tầng sáu.",
+          "pause": 0.28,
           "comma": 0.18,
-          "temperature": 0.87,
+          "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.03,
+          "pause_scale": 0.96,
+          "speed": 1.04,
           "take": 1,
           "delivery": {
             "style": "mo_dau",
             "energy": 3,
-            "why": "Nêu con số quen tai"
+            "why": "Mở đầu bằng chi tiết lạ trong lòng tháp"
           }
         },
         {
-          "say": "Sai mất hơn một tấn!",
+          "say": "Lên tầng bảy phải bắc thang rời!",
           "pause": 0.0,
           "comma": 0.18,
-          "temperature": 0.87,
+          "temperature": 0.88,
           "top_k": 28,
           "top_p": 0.95,
           "repetition_penalty": 1.2,
@@ -78,253 +79,204 @@
           "delivery": {
             "style": "bat_ngo",
             "energy": 3,
-            "why": "Bác ngay"
+            "why": "Chốt cú hook"
           }
         }
       ],
       "gap_after_sec": 0.26
     },
     {
-      "id": "ep11-c1-can",
+      "id": "ep11-c1-hoi",
       "chapter": "c1",
-      "displayText": "Con số đó khắc trên chuông, nhưng tính bằng cân thời xưa. Đổi ra chỉ khoảng 1.986 kg.",
-      "spokenText": "Con số đó khắc trên chuông, nhưng tính bằng cân thời xưa. Đổi ra chỉ khoảng một nghìn chín trăm tám mươi sáu ki lô gam.",
-      "text": "Con số đó khắc trên chuông, nhưng tính bằng cân thời xưa. Đổi ra chỉ khoảng một nghìn chín trăm tám mươi sáu ki lô gam.",
+      "displayText": "Xây cả ngọn tháp cao 21 m, răng lại chừa đúng một tầng cuối không có thang rứa?",
+      "spokenText": "Xây cả ngọn tháp cao hai mươi mốt mét, răng lại chừa đúng một tầng cuối không có thang rứa?",
+      "text": "Xây cả ngọn tháp cao hai mươi mốt mét, răng lại chừa đúng một tầng cuối không có thang rứa?",
       "captions": [
-        "Con số đó khắc trên chuông,",
-        "nhưng tính bằng cân thời xưa.",
-        "Đổi ra chỉ khoảng 1.986 kg."
+        "Xây cả ngọn tháp cao 21 m,",
+        "răng lại chừa đúng một tầng cuối",
+        "không có thang rứa?"
       ],
       "phrases": [
         {
-          "say": "Con số đó khắc trên chuông, nhưng tính bằng cân thời xưa.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 25,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "giai_thich",
-            "energy": 2,
-            "why": "Vì sao sai"
-          }
-        },
-        {
-          "say": "Đổi ra chỉ khoảng một nghìn chín trăm tám mươi sáu ki lô gam.",
+          "say": "Xây cả ngọn tháp cao hai mươi mốt mét, răng lại chừa đúng một tầng cuối không có thang rứa?",
           "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.84,
-          "top_k": 27,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 2,
-          "delivery": {
-            "style": "nhan",
-            "energy": 2,
-            "why": "Số đúng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.42
-    },
-    {
-      "id": "ep11-c2-chuong",
-      "chapter": "c2",
-      "displayText": "Đây là Đại Hồng Chung, do chúa Nguyễn Phúc Chu cho đúc năm 1710. Người ta kể, lúc đúc chuông, dân chúng đem vàng bạc, của quý thả vào vạc đồng đang sôi. Chuông cao hơn đầu người, miệng rộng 1,4 m. Giờ chuông chỉ được giữ làm pháp khí, không đánh nữa.",
-      "spokenText": "Đây là Đại Hồng Chung, do chúa Nguyễn Phúc Chu cho đúc năm một nghìn bảy trăm mười. Người ta kể, lúc đúc chuông, dân chúng đem vàng bạc, của quý thả vào vạc đồng đang sôi. Chuông cao hơn đầu người, miệng rộng một phẩy bốn mét. Giờ chuông chỉ được giữ làm pháp khí, không đánh nữa.",
-      "text": "Đây là Đại Hồng Chung, do chúa Nguyễn Phúc Chu cho đúc năm một nghìn bảy trăm mười. Người ta kể, lúc đúc chuông, dân chúng đem vàng bạc, của quý thả vào vạc đồng đang sôi. Chuông cao hơn đầu người, miệng rộng một phẩy bốn mét. Giờ chuông chỉ được giữ làm pháp khí, không đánh nữa.",
-      "captions": [
-        "Đây là Đại Hồng Chung,",
-        "do chúa Nguyễn Phúc Chu cho đúc năm 1710.",
-        "Người ta kể, lúc đúc chuông,",
-        "dân chúng đem vàng bạc, của quý",
-        "thả vào vạc đồng đang sôi.",
-        "Chuông cao hơn đầu người,",
-        "miệng rộng 1,4 m.",
-        "Giờ chuông chỉ được giữ làm pháp khí,",
-        "không đánh nữa."
-      ],
-      "phrases": [
-        {
-          "say": "Đây là Đại Hồng Chung, do chúa Nguyễn Phúc Chu cho đúc năm một nghìn bảy trăm mười.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 26,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "Tên và gốc tích"
-          }
-        },
-        {
-          "say": "Người ta kể, lúc đúc chuông, dân chúng đem vàng bạc, của quý thả vào vạc đồng đang sôi.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 26,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "Truyền thuyết đúc chuông"
-          }
-        },
-        {
-          "say": "Chuông cao hơn đầu người, miệng rộng một phẩy bốn mét.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 26,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "Cho dễ hình dung"
-          }
-        },
-        {
-          "say": "Giờ chuông chỉ được giữ làm pháp khí, không đánh nữa.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.84,
-          "top_k": 27,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "nhan",
-            "energy": 2,
-            "why": "Chi tiết ít người biết"
-          }
-        }
-      ],
-      "gap_after_sec": 0.42
-    },
-    {
-      "id": "ep11-c3-bia",
-      "chapter": "c3",
-      "displayText": "Bảo vật thứ hai là một con rùa đá dài hơn 2 m, trên lưng cõng tấm bia dựng năm 1715. Bia khắc 1.250 chữ Hán. Cả chuông lẫn bia đều là Bảo vật quốc gia.",
-      "spokenText": "Bảo vật thứ hai là một con rùa đá dài hơn hai mét, trên lưng cõng tấm bia dựng năm một nghìn bảy trăm mười lăm. Bia khắc một nghìn hai trăm năm mươi chữ Hán. Cả chuông lẫn bia đều là Bảo vật quốc gia.",
-      "text": "Bảo vật thứ hai là một con rùa đá dài hơn hai mét, trên lưng cõng tấm bia dựng năm một nghìn bảy trăm mười lăm. Bia khắc một nghìn hai trăm năm mươi chữ Hán. Cả chuông lẫn bia đều là Bảo vật quốc gia.",
-      "captions": [
-        "Bảo vật thứ hai",
-        "là một con rùa đá dài hơn 2 m,",
-        "trên lưng cõng tấm bia dựng năm 1715.",
-        "Bia khắc 1.250 chữ Hán.",
-        "Cả chuông lẫn bia đều là Bảo vật quốc gia."
-      ],
-      "phrases": [
-        {
-          "say": "Bảo vật thứ hai là một con rùa đá dài hơn hai mét, trên lưng cõng tấm bia dựng năm một nghìn bảy trăm mười lăm.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 26,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "Rùa cõng bia"
-          }
-        },
-        {
-          "say": "Bia khắc một nghìn hai trăm năm mươi chữ Hán.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.8,
-          "top_k": 25,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 4,
-          "delivery": {
-            "style": "giai_thich",
-            "energy": 2,
-            "why": "Con số"
-          }
-        },
-        {
-          "say": "Cả chuông lẫn bia đều là Bảo vật quốc gia.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.84,
-          "top_k": 27,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.01,
-          "take": 1,
-          "delivery": {
-            "style": "nhan",
-            "energy": 2,
-            "why": "Giá trị"
-          }
-        }
-      ],
-      "gap_after_sec": 0.42
-    },
-    {
-      "id": "ep11-c4-xe",
-      "chapter": "c4",
-      "displayText": "Thứ ba thì không ai ngờ lại nằm trong chùa: một chiếc ô tô. Đó là chiếc Austin màu xanh nhạt, biển số DBA 599.",
-      "spokenText": "Thứ ba thì không ai ngờ lại nằm trong chùa: một chiếc ô tô. Đó là chiếc Austin màu xanh nhạt, biển số đê bê a năm chín chín.",
-      "text": "Thứ ba thì không ai ngờ lại nằm trong chùa: một chiếc ô tô. Đó là chiếc Austin màu xanh nhạt, biển số đê bê a năm chín chín.",
-      "captions": [
-        "Thứ ba thì không ai ngờ lại nằm trong chùa:",
-        "một chiếc ô tô.",
-        "Đó là chiếc Austin màu xanh nhạt,",
-        "biển số DBA 599."
-      ],
-      "phrases": [
-        {
-          "say": "Thứ ba thì không ai ngờ lại nằm trong chùa: một chiếc ô tô.",
-          "pause": 0.28,
-          "comma": 0.18,
-          "temperature": 0.87,
-          "top_k": 28,
+          "comma": 0.2,
+          "temperature": 0.9,
+          "top_k": 30,
           "top_p": 0.95,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 0.99,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 3,
+            "why": "Câu hỏi Huế nhẹ giữ người xem"
+          }
+        }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep11-c2-ten",
+      "chapter": "c2",
+      "displayText": "Ngọn tháp ni vua Thiệu Trị cho dựng năm 1844, tên đầu tiên là Từ Nhân. Về sau mới đổi thành Phước Duyên. Tháp hình bát giác, càng lên cao càng thu nhỏ lại.",
+      "spokenText": "Ngọn tháp ni vua Thiệu Trị cho dựng năm một nghìn tám trăm bốn mươi bốn, tên đầu tiên là Từ Nhân. Về sau mới đổi thành Phước Duyên. Tháp hình bát giác, càng lên cao càng thu nhỏ lại.",
+      "text": "Ngọn tháp ni vua Thiệu Trị cho dựng năm một nghìn tám trăm bốn mươi bốn, tên đầu tiên là Từ Nhân. Về sau mới đổi thành Phước Duyên. Tháp hình bát giác, càng lên cao càng thu nhỏ lại.",
+      "captions": [
+        "Ngọn tháp ni vua Thiệu Trị",
+        "cho dựng năm 1844,",
+        "tên đầu tiên là Từ Nhân.",
+        "Về sau mới đổi thành Phước Duyên.",
+        "Tháp hình bát giác,",
+        "càng lên cao càng thu nhỏ lại."
+      ],
+      "phrases": [
+        {
+          "say": "Ngọn tháp ni vua Thiệu Trị cho dựng năm một nghìn tám trăm bốn mươi bốn, tên đầu tiên là Từ Nhân.",
+          "pause": 0.3,
+          "comma": 0.18,
+          "temperature": 0.82,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Lùi về năm dựng và tên gốc"
+          }
+        },
+        {
+          "say": "Về sau mới đổi thành Phước Duyên.",
+          "pause": 0.3,
+          "comma": 0.18,
+          "temperature": 0.82,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Tên gọi về sau, không nói năm đổi tên"
+          }
+        },
+        {
+          "say": "Tháp hình bát giác, càng lên cao càng thu nhỏ lại.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.82,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Hình dáng kiến trúc"
+          }
+        }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep11-c3-phat",
+      "chapter": "c3",
+      "displayText": "Theo văn bia lập năm 1846, tháp thờ Quá Khứ Thất Phật, tức là bảy vị Phật thời quá khứ. Riêng tầng cao nhất, tương truyền xưa kia có pho tượng Phật quý bằng vàng.",
+      "spokenText": "Theo văn bia lập năm một nghìn tám trăm bốn mươi sáu, tháp thờ Quá Khứ Thất Phật, tức là bảy vị Phật thời quá khứ. Riêng tầng cao nhất, tương truyền xưa kia có pho tượng Phật quý bằng vàng.",
+      "text": "Theo văn bia lập năm một nghìn tám trăm bốn mươi sáu, tháp thờ Quá Khứ Thất Phật, tức là bảy vị Phật thời quá khứ. Riêng tầng cao nhất, tương truyền xưa kia có pho tượng Phật quý bằng vàng.",
+      "captions": [
+        "Theo văn bia lập năm 1846,",
+        "tháp thờ Quá Khứ Thất Phật,",
+        "tức là bảy vị Phật thời quá khứ.",
+        "Riêng tầng cao nhất,",
+        "tương truyền xưa kia",
+        "có pho tượng Phật quý bằng vàng."
+      ],
+      "phrases": [
+        {
+          "say": "Theo văn bia lập năm một nghìn tám trăm bốn mươi sáu, tháp thờ Quá Khứ Thất Phật, tức là bảy vị Phật thời quá khứ.",
+          "pause": 0.3,
+          "comma": 0.18,
+          "temperature": 0.82,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "giai_thich",
+            "energy": 2,
+            "why": "Văn bia và bảy vị Phật"
+          }
+        },
+        {
+          "say": "Riêng tầng cao nhất, tương truyền xưa kia có pho tượng Phật quý bằng vàng.",
+          "pause": 0.0,
+          "comma": 0.2,
+          "temperature": 0.84,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 0.99,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 2,
+            "why": "Giữ rõ chữ tương truyền, không nói tượng vị nào"
+          }
+        }
+      ],
+      "gap_after_sec": 0.42
+    },
+    {
+      "id": "ep11-c4-khoa",
+      "chapter": "c4",
+      "displayText": "Nghe tư liệu kể lại, cũng vì giữ chỗ thờ tối cao và phòng kẻ gian, triều Nguyễn giữ tháp kỹ lắm nghen. Chìa khóa tầng một do Chánh tổng giữ. Khóa tầng bảy giao cho Bộ Lễ. Còn chiếc thang gỗ bắc lên tầng cuối, phải do Bộ Công cất riêng.",
+      "spokenText": "Nghe tư liệu kể lại, cũng vì giữ chỗ thờ tối cao và phòng kẻ gian, triều Nguyễn giữ tháp kỹ lắm nghen. Chìa khóa tầng một do Chánh tổng giữ. Khóa tầng bảy giao cho Bộ Lễ. Còn chiếc thang gỗ bắc lên tầng cuối, phải do Bộ Công cất riêng.",
+      "text": "Nghe tư liệu kể lại, cũng vì giữ chỗ thờ tối cao và phòng kẻ gian, triều Nguyễn giữ tháp kỹ lắm nghen. Chìa khóa tầng một do Chánh tổng giữ. Khóa tầng bảy giao cho Bộ Lễ. Còn chiếc thang gỗ bắc lên tầng cuối, phải do Bộ Công cất riêng.",
+      "captions": [
+        "Nghe tư liệu kể lại,",
+        "cũng vì giữ chỗ thờ tối cao",
+        "và phòng kẻ gian,",
+        "triều Nguyễn giữ tháp kỹ lắm nghen.",
+        "Chìa khóa tầng một do Chánh tổng giữ.",
+        "Khóa tầng bảy giao cho Bộ Lễ.",
+        "Còn chiếc thang gỗ bắc lên tầng cuối,",
+        "phải do Bộ Công cất riêng."
+      ],
+      "phrases": [
+        {
+          "say": "Nghe tư liệu kể lại, cũng vì giữ chỗ thờ tối cao và phòng kẻ gian, triều Nguyễn giữ tháp kỹ lắm nghen.",
+          "pause": 0.3,
+          "comma": 0.18,
+          "temperature": 0.85,
+          "top_k": 27,
+          "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
           "speed": 1.02,
           "take": 1,
           "delivery": {
-            "style": "bat_ngo",
+            "style": "ke",
             "energy": 3,
-            "why": "Bất ngờ"
+            "why": "Mở cú lật 'ổ khóa 3 nơi'"
           }
         },
         {
-          "say": "Đó là chiếc Austin màu xanh nhạt, biển số đê bê a năm chín chín.",
-          "pause": 0.0,
+          "say": "Chìa khóa tầng một do Chánh tổng giữ.",
+          "pause": 0.24,
           "comma": 0.18,
-          "temperature": 0.8,
+          "temperature": 0.84,
           "top_k": 26,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
@@ -332,113 +284,131 @@
           "speed": 1.01,
           "take": 1,
           "delivery": {
-            "style": "ke",
+            "style": "nhan",
             "energy": 2,
-            "why": "Nhận dạng xe"
-          }
-        }
-      ],
-      "gap_after_sec": 0.26
-    },
-    {
-      "id": "ep11-c4-m1963",
-      "chapter": "c4",
-      "displayText": "Năm 1963, chiếc xe này đưa Hòa thượng Thích Quảng Đức đi, trong ngày ngài vị pháp thiêu thân. Một năm sau, xe được đưa về Huế.",
-      "spokenText": "Năm một nghìn chín trăm sáu mươi ba, chiếc xe này đưa Hòa thượng Thích Quảng Đức đi, trong ngày ngài vị pháp thiêu thân. Một năm sau, xe được đưa về Huế.",
-      "text": "Năm một nghìn chín trăm sáu mươi ba, chiếc xe này đưa Hòa thượng Thích Quảng Đức đi, trong ngày ngài vị pháp thiêu thân. Một năm sau, xe được đưa về Huế.",
-      "captions": [
-        "Năm 1963, chiếc xe này",
-        "đưa Hòa thượng Thích Quảng Đức đi,",
-        "trong ngày ngài vị pháp thiêu thân.",
-        "Một năm sau,",
-        "xe được đưa về Huế."
-      ],
-      "phrases": [
-        {
-          "say": "Năm một nghìn chín trăm sáu mươi ba, chiếc xe này đưa Hòa thượng Thích Quảng Đức đi, trong ngày ngài vị pháp thiêu thân.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.75,
-          "top_k": 26,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 0.99,
-          "take": 2,
-          "delivery": {
-            "style": "ke",
-            "energy": 1,
-            "why": "Trầm, tôn kính"
+            "why": "Lớp 1"
           }
         },
         {
-          "say": "Một năm sau, xe được đưa về Huế.",
-          "pause": 0.0,
+          "say": "Khóa tầng bảy giao cho Bộ Lễ.",
+          "pause": 0.26,
           "comma": 0.18,
-          "temperature": 0.75,
+          "temperature": 0.84,
           "top_k": 26,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 0.99,
+          "speed": 1.01,
           "take": 1,
           "delivery": {
-            "style": "ke",
-            "energy": 1,
-            "why": "Trầm"
+            "style": "nhan",
+            "energy": 2,
+            "why": "Lớp 2"
+          }
+        },
+        {
+          "say": "Còn chiếc thang gỗ bắc lên tầng cuối, phải do Bộ Công cất riêng.",
+          "pause": 0.0,
+          "comma": 0.2,
+          "temperature": 0.88,
+          "top_k": 28,
+          "top_p": 0.95,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Lớp 3 — lý giải chiếc thang rời"
           }
         }
       ],
-      "gap_after_sec": 0.42
+      "gap_after_sec": 0.34
+    },
+    {
+      "id": "ep11-c4-baben",
+      "chapter": "c4",
+      "displayText": "Cũng theo lời kể, muốn lên đỉnh tháp phải đủ cả ba bên, người mang chìa, người mang thang tới mở cửa.",
+      "spokenText": "Cũng theo lời kể, muốn lên đỉnh tháp phải đủ cả ba bên, người mang chìa, người mang thang tới mở cửa.",
+      "text": "Cũng theo lời kể, muốn lên đỉnh tháp phải đủ cả ba bên, người mang chìa, người mang thang tới mở cửa.",
+      "captions": [
+        "Cũng theo lời kể,",
+        "muốn lên đỉnh tháp",
+        "phải đủ cả ba bên,",
+        "người mang chìa, người mang thang",
+        "tới mở cửa."
+      ],
+      "phrases": [
+        {
+          "say": "Cũng theo lời kể, muốn lên đỉnh tháp phải đủ cả ba bên, người mang chìa, người mang thang tới mở cửa.",
+          "pause": 0.0,
+          "comma": 0.2,
+          "temperature": 0.8,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.02,
+          "speed": 0.98,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 2,
+            "why": "Đủ ba bên mới mở được, giữ rõ là lời kể"
+          }
+        }
+      ],
+      "gap_after_sec": 0.44
     },
     {
       "id": "ep11-c5-chot",
       "chapter": "c5",
-      "displayText": "Cả ba đều nằm phía sau ngọn tháp. Nên chụp hình với tháp xong, bạn nhớ đi thêm vài chục bước.",
-      "spokenText": "Cả ba đều nằm phía sau ngọn tháp. Nên chụp hình với tháp xong, bạn nhớ đi thêm vài chục bước.",
-      "text": "Cả ba đều nằm phía sau ngọn tháp. Nên chụp hình với tháp xong, bạn nhớ đi thêm vài chục bước.",
+      "displayText": "Lần tới đứng trước tháp Phước Duyên, bạn ngước lên tầng bảy thử xem nha. Không phải thợ xây thiếu một đoạn thang đâu, là cả một ổ khóa ba tầng của người xưa đó.",
+      "spokenText": "Lần tới đứng trước tháp Phước Duyên, bạn ngước lên tầng bảy thử xem nha. Không phải thợ xây thiếu một đoạn thang đâu, là cả một ổ khóa ba tầng của người xưa đó.",
+      "text": "Lần tới đứng trước tháp Phước Duyên, bạn ngước lên tầng bảy thử xem nha. Không phải thợ xây thiếu một đoạn thang đâu, là cả một ổ khóa ba tầng của người xưa đó.",
       "captions": [
-        "Cả ba đều nằm phía sau ngọn tháp.",
-        "Nên chụp hình với tháp xong,",
-        "bạn nhớ đi thêm vài chục bước."
+        "Lần tới đứng trước tháp Phước Duyên,",
+        "bạn ngước lên tầng bảy thử xem nha.",
+        "Không phải thợ xây thiếu một đoạn thang đâu,",
+        "là cả một ổ khóa ba tầng của người xưa đó."
       ],
       "phrases": [
         {
-          "say": "Cả ba đều nằm phía sau ngọn tháp.",
-          "pause": 0.28,
-          "comma": 0.18,
-          "temperature": 0.83,
-          "top_k": 27,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 2,
-          "delivery": {
-            "style": "chot",
-            "energy": 2,
-            "why": "Gom ba di vật"
-          }
-        },
-        {
-          "say": "Nên chụp hình với tháp xong, bạn nhớ đi thêm vài chục bước.",
-          "pause": 0.0,
+          "say": "Lần tới đứng trước tháp Phước Duyên, bạn ngước lên tầng bảy thử xem nha.",
+          "pause": 0.3,
           "comma": 0.18,
           "temperature": 0.84,
           "top_k": 27,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.01,
           "take": 1,
           "delivery": {
             "style": "chot",
-            "energy": 3,
-            "why": "Rủ đi tiếp"
+            "energy": 2,
+            "why": "Khép vòng nhẹ nhàng"
+          }
+        },
+        {
+          "say": "Không phải thợ xây thiếu một đoạn thang đâu, là cả một ổ khóa ba tầng của người xưa đó.",
+          "pause": 0.0,
+          "comma": 0.2,
+          "temperature": 0.8,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.04,
+          "speed": 0.97,
+          "take": 1,
+          "delivery": {
+            "style": "chot",
+            "energy": 2,
+            "why": "Câu chốt đắt"
           }
         }
       ],
-      "gap_after_sec": 0.26
+      "gap_after_sec": 0.2
     }
   ]
 }

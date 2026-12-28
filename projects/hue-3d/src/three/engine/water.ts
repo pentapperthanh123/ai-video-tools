@@ -141,6 +141,16 @@ export class River {
   private drawn = -1;
   private size = new THREE.Vector2();
   private clearCol = new THREE.Color();
+  private frustum = new THREE.Frustum();
+  private projScreenM = new THREE.Matrix4();
+  private riverBox = new THREE.Box3();
+  private eyeV = new THREE.Vector3();
+  private dirV = new THREE.Vector3();
+  private upV = new THREE.Vector3();
+  private clipPlane = new THREE.Plane();
+  private clipNormal = new THREE.Vector3(0, 1, 0);
+  private clipC = new THREE.Vector4();
+  private clipQ = new THREE.Vector4();
 
   constructor() {
     const col = () => ({ value: new THREE.Color() });
@@ -185,15 +195,62 @@ export class River {
     this.stamp++;
   }
 
+  /** Exact clip-space Sutherland-Hodgman visibility test for a flat horizontal quad against all 6 frustum planes.
+   *  Unlike Box3-vs-Frustum (which has false positives for 3.2 km wide river quads straddling the frustum planes),
+   *  this returns false iff zero pixels of the quad can intersect the camera view volume. */
+  private quadInFrustum(box: THREE.Box3, mvp: THREE.Matrix4): boolean {
+    const e = mvp.elements, y = (box.min.y + box.max.y) * 0.5;
+    const pts: Array<[number, number, number, number]> = [
+      [box.min.x, y, box.min.z], [box.max.x, y, box.min.z], [box.max.x, y, box.max.z], [box.min.x, y, box.max.z],
+    ].map(([px, py, pz]) => [
+      e[0] * px + e[4] * py + e[8] * pz + e[12],
+      e[1] * px + e[5] * py + e[9] * pz + e[13],
+      e[2] * px + e[6] * py + e[10] * pz + e[14],
+      e[3] * px + e[7] * py + e[11] * pz + e[15],
+    ]);
+    let poly = pts;
+    const evalPlane = (v: [number, number, number, number], p: number) =>
+      p === 0 ? v[0] + v[3] : p === 1 ? -v[0] + v[3] : p === 2 ? v[1] + v[3] : p === 3 ? -v[1] + v[3] : p === 4 ? v[2] + v[3] : -v[2] + v[3];
+    for (let plane = 0; plane < 6; plane++) {
+      const next: Array<[number, number, number, number]> = [];
+      const n = poly.length;
+      if (n === 0) return false;
+      for (let i = 0; i < n; i++) {
+        const a = poly[i], b = poly[(i + 1) % n];
+        const da = evalPlane(a, plane), db = evalPlane(b, plane);
+        if (da >= 0) next.push(a);
+        if ((da >= 0) !== (db >= 0)) {
+          const t = da / (da - db);
+          next.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t]);
+        }
+      }
+      poly = next;
+    }
+    return poly.length > 0;
+  }
+
   /** draws the world from below the water plane, the first time the river itself is about to be drawn in this frame */
   private mirror(renderer: THREE.WebGLRenderer, scene: THREE.Scene, main: THREE.PerspectiveCamera, river: THREE.Mesh) {
     if (this.drawn === this.stamp) return; // the ink pass draws the river a second time
     this.drawn = this.stamp;
+    // Exact frustum cull for wide river quads: skip the off-screen MSAA-4 reflection pass when zero pixels of the
+    // river lie inside the camera frustum (e.g. ep11 looking away from the Hương river) — zero visual difference.
+    if (!river.geometry.boundingBox) river.geometry.computeBoundingBox();
+    if (river.geometry.boundingBox) {
+      this.riverBox.copy(river.geometry.boundingBox).applyMatrix4(river.matrixWorld);
+      this.projScreenM.multiplyMatrices(main.projectionMatrix, main.matrixWorldInverse);
+      if (Math.abs(this.riverBox.max.y - this.riverBox.min.y) < 0.05) {
+        if (!this.quadInFrustum(this.riverBox, this.projScreenM)) return;
+      } else {
+        this.frustum.setFromProjectionMatrix(this.projScreenM);
+        if (!this.frustum.intersectsBox(this.riverBox)) return;
+      }
+    }
     const y = river.matrixWorld.elements[13], cam = this.cam;
-    const eye = new THREE.Vector3().setFromMatrixPosition(main.matrixWorld);
+    const eye = this.eyeV.setFromMatrixPosition(main.matrixWorld);
     this.U.wMirOn.value = eye.y > y + 0.05 ? 1 : 0;
     if (!this.U.wMirOn.value) return;
-    const dir = new THREE.Vector3(0, 0, -1).transformDirection(main.matrixWorld), up = new THREE.Vector3(0, 1, 0).transformDirection(main.matrixWorld);
+    const dir = this.dirV.set(0, 0, -1).transformDirection(main.matrixWorld), up = this.upV.set(0, 1, 0).transformDirection(main.matrixWorld);
     cam.position.set(eye.x, 2 * y - eye.y, eye.z);
     cam.up.set(up.x, -up.y, up.z);
     cam.lookAt(eye.x + dir.x, 2 * y - eye.y - dir.y, eye.z + dir.z);
@@ -204,9 +261,9 @@ export class River {
     (this.U.wMirM.value as THREE.Matrix4).set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1)
       .multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
     // near plane = the water plane, so nothing below the surface shows up in the reflection (Lengyel's oblique frustum)
-    const pl = new THREE.Plane(new THREE.Vector3(0, 1, 0), -y).applyMatrix4(cam.matrixWorldInverse), P = cam.projectionMatrix.elements;
-    const c = new THREE.Vector4(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant);
-    const qv = new THREE.Vector4((Math.sign(c.x) + P[8]) / P[0], (Math.sign(c.y) + P[9]) / P[5], -1, (1 + P[10]) / P[14]);
+    const pl = this.clipPlane.set(this.clipNormal, -y).applyMatrix4(cam.matrixWorldInverse), P = cam.projectionMatrix.elements;
+    const c = this.clipC.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant);
+    const qv = this.clipQ.set((Math.sign(c.x) + P[8]) / P[0], (Math.sign(c.y) + P[9]) / P[5], -1, (1 + P[10]) / P[14]);
     c.multiplyScalar(2 / c.dot(qv));
     P[2] = c.x; P[6] = c.y; P[10] = c.z + 1; P[14] = c.w;
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();

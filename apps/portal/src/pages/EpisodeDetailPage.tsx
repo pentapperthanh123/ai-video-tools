@@ -10,6 +10,7 @@ import {
   Hash,
   Image as ImageIcon,
   Mic,
+  Music,
   Play,
   RefreshCw,
   Save,
@@ -25,6 +26,7 @@ import { CollapsibleSection } from "../components/CollapsibleSection";
 import { EpisodePreviewPlayer } from "../components/EpisodePreviewPlayer";
 import { EpisodePublishKitPanel } from "../components/EpisodePublishKitPanel";
 import { EpisodeVoiceoverPanel } from "../components/EpisodeVoiceoverPanel";
+import { EpisodeBgmPanel } from "../components/EpisodeBgmPanel";
 import { EpisodeWatermarkPanel } from "../components/EpisodeWatermarkPanel";
 import { DEFAULT_PUBLISH_KIT, JOB_STATUS, CAPTION_BOX_MODE_OPTIONS, DEFAULT_SUBTITLE_PRESET, EPISODE_FILE_TYPE, EPISODE_QUICK_PROMPTS, SUBTITLE_EFFECT_OPTIONS } from "../constants/studio";
 import { useEpisodeAgent } from "../hooks/useEpisodeAgent";
@@ -44,7 +46,7 @@ type EpisodeDetailPageProps = {
   onToast: (msg: string) => void;
 };
 
-type StudioTab = "output" | "customize" | "publish_kit" | "voiceover" | "watermark" | "subtitles" | "code";
+type StudioTab = "output" | "customize" | "publish_kit" | "voiceover" | "bgm" | "watermark" | "subtitles" | "code";
 
 export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
   projectSlug,
@@ -67,7 +69,7 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
 
   const [tabRaw, setTabRaw] = useUrlSearchParam("tab", "customize");
   const tab: StudioTab =
-    tabRaw === "output" || tabRaw === "publish_kit" || tabRaw === "voiceover" || tabRaw === "watermark" || tabRaw === "subtitles" || tabRaw === "code"
+    tabRaw === "output" || tabRaw === "publish_kit" || tabRaw === "voiceover" || tabRaw === "bgm" || tabRaw === "watermark" || tabRaw === "subtitles" || tabRaw === "code"
       ? tabRaw
       : "customize";
   const setTab = (next: StudioTab) => setTabRaw(next);
@@ -85,6 +87,7 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
 
   // Per-episode custom config state
   const [epTitle, setEpTitle] = useState("");
+  const [epDescription, setEpDescription] = useState("");
   const [qaProfile, setQaProfile] = useState("");
   const [cueSheetName, setCueSheetName] = useState("");
   const [note, setNote] = useState("");
@@ -108,6 +111,7 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
   useEffect(() => {
     if (!detail) return;
     setEpTitle(detail.episode.title);
+    setEpDescription(detail.override.description || detail.episode.description || "");
     setQaProfile(detail.override.qa_profile || detail.project.defaultProfile);
     setCueSheetName(detail.override.cue_sheet || detail.episode.cueSheetFile || "audio_cue_sheet.json");
     setNote(detail.override.note || "");
@@ -152,6 +156,7 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
 
   const buildEpisodePatch = () => ({
     title: epTitle,
+    description: epDescription.trim(),
     qa_profile: qaProfile !== project.defaultProfile ? qaProfile : "",
     cue_sheet: cueSheetName !== "audio_cue_sheet.json" ? cueSheetName : "",
     note,
@@ -290,6 +295,10 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
               <Mic size={12} style={{ verticalAlign: "middle", marginRight: 4 }} />
               Giọng đọc
             </button>
+            <button type="button" className={`tab-btn ${tab === "bgm" ? "active" : ""}`} onClick={() => setTab("bgm")}>
+              <Music size={12} style={{ verticalAlign: "middle", marginRight: 4 }} />
+              Nhạc nền (BGM)
+            </button>
             <button type="button" className={`tab-btn ${tab === "watermark" ? "active" : ""}`} onClick={() => setTab("watermark")}>
               <Stamp size={12} style={{ verticalAlign: "middle", marginRight: 4 }} />
               Watermark
@@ -309,6 +318,21 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
                 <label className="field">
                   <span className="field-label">Tiêu đề tập (`title` trong {files.index.path})</span>
                   <input className="input" value={epTitle} onChange={(e) => setEpTitle(e.target.value)} />
+                </label>
+
+                <label className="field">
+                  <span className="field-label row-between">
+                    <span>Mô tả ngắn (`episode_overrides.description`)</span>
+                    <span className="mono subtle">{epDescription.trim().length} ký tự</span>
+                  </span>
+                  <textarea
+                    className="input"
+                    rows={2}
+                    value={epDescription}
+                    placeholder="Tóm tắt ngắn 1–2 câu đi kèm tiêu đề video..."
+                    onChange={(e) => setEpDescription(e.target.value)}
+                    style={{ resize: "vertical", minHeight: 54 }}
+                  />
                 </label>
 
                 <div className="grid-2">
@@ -747,6 +771,26 @@ export const EpisodeDetailPage: React.FC<EpisodeDetailPageProps> = ({
                 refresh();
                 onToast(`Đã sinh xong giọng đọc mới cho ${episode.short.toUpperCase()}`);
               }}
+            />
+          ) : null}
+
+          {tab === "bgm" ? (
+            <EpisodeBgmPanel
+              detail={detail}
+              busy={saving}
+              onSave={async (bgm) => {
+                try {
+                  await saveConfig({ bgm });
+                  onToast(bgm ? (bgm.mode === "off" ? "Đã tắt nhạc nền cho tập này" : "Đã lưu cấu hình nhạc nền") : "Đã chuyển về nhạc nền theo series");
+                  return true;
+                } catch {
+                  return false;
+                }
+              }}
+              onMix={() => {
+                void onEnqueueJob({ action: "mix", project: project.slug, ep: episode.short });
+              }}
+              onToast={onToast}
             />
           ) : null}
 

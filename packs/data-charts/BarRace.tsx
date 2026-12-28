@@ -14,7 +14,7 @@ const Row: React.FC<{ readonly t: ThemeTokens; readonly row: BarRow; readonly to
       <div style={{ width: "33%", textAlign: "right", fontFamily: f.body, fontWeight: 800, fontSize: size * 0.82, lineHeight: 1.1, color: t.palette.ink, whiteSpace: "nowrap" }}>{row.label}</div>
       <div style={{ position: "relative", flex: 1, height: size * 1.5 }}>
         <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${share * 100}%`, minWidth: t.stroke.main * 2.5, background: row.color ?? t.palette.secondary, border: `${t.stroke.mid}px solid ${t.palette.ink}`, borderRadius: t.radius.chip * 0.5, boxSizing: "border-box" }} />
-        <div style={{ position: "absolute", top: 0, bottom: 0, display: "flex", alignItems: "center", ...(inside ? { left: 0, width: `${share * 100}%`, justifyContent: "center" } : { left: `calc(${share * 100}% + ${size * 0.45}px)` }), fontFamily: f.display, fontWeight: 800, fontSize: size * (row.strong ? 1.25 : 1), color: row.strong ? t.palette.primary : t.palette.ink, whiteSpace: "nowrap", opacity: k }}>{row.text}</div>
+        <div style={{ position: "absolute", top: 0, bottom: 0, display: "flex", alignItems: "center", ...(inside ? { left: 0, width: `${share * 100}%`, justifyContent: "center" } : { left: `calc(${share * 100}% + ${size * 0.45}px)` }), fontFamily: f.display, fontWeight: 800, fontSize: size * (row.strong ? 1.25 : 1), color: inside ? "#FFFFFF" : row.strong ? t.palette.primary : t.palette.ink, textShadow: inside ? `0 2px 0 ${t.palette.ink}` : undefined, whiteSpace: "nowrap", opacity: k }}>{row.text}</div>
       </div>
     </div>
   );

@@ -15,10 +15,10 @@ export const Ep11Cover: React.FC = () => {
       <Stage3D ep={STAGE} stillAt={0} showChip={false} />
       <ClockProvider value={0.5}>
         <Sheet u={width / REF_W}>
-          <Put x={W / 2} y={295} style={{ ...body(38, PAPER), background: INK, border: `5px solid ${INK}`, borderRadius: 18, padding: "8px 28px" }}><span style={{ color: GOLD }}>TẬP 11</span>&nbsp;&nbsp;HUẾ CỦA TUI</Put>
-          <Put x={W / 2} y={432} r={-3}><Ink size={112} color={PAPER}>CHUÔNG THIÊN MỤ</Ink></Put>
-          <Put x={W / 2} y={588} r={2}><Ink size={176} color={GOLD}>3.285 KG?</Ink></Put>
-          <Stamp x={W / 2} y={752} at={0} until={99} size={72} color={RED} r={-3}>SAI HƠN 1 TẤN</Stamp>
+          <Put x={W / 2} y={276} style={{ ...body(38, PAPER), background: INK, border: `5px solid ${INK}`, borderRadius: 18, padding: "8px 28px" }}><span style={{ color: GOLD }}>TẬP 11</span>&nbsp;&nbsp;HUẾ CỦA TUI</Put>
+          <Put x={W / 2} y={426} r={-3}><Ink size={132} color={PAPER}>THÁP 7 TẦNG</Ink></Put>
+          <Put x={W / 2} y={568} r={2}><Ink size={92} color={GOLD}>THANG DỪNG TẦNG 6?</Ink></Put>
+          <Stamp x={W / 2} y={704} at={0} until={99} size={66} color={RED} r={-3}>CHÙA THIÊN MỤ</Stamp>
         </Sheet>
       </ClockProvider>
     </AbsoluteFill>

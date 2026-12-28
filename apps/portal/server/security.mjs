@@ -41,6 +41,15 @@ export const resolveProjectMedia = (projectSlug, relPath) => {
   return candidate;
 };
 
+/** Resolve an existing pack demo video at packs/<packId>/demo.mp4 safely. */
+export const resolvePackDemo = (packId) => {
+  if (!isSafeSlug(packId)) return null;
+  const packsDir = path.join(STUDIO_ROOT, "packs");
+  const candidate = safeResolveUnder(packsDir, `${packId}/demo.mp4`);
+  if (!candidate || !fs.existsSync(candidate) || !fs.statSync(candidate).isFile()) return null;
+  return candidate;
+};
+
 export const readJsonBody = (req, maxBytes = 1024 * 1024) =>
   new Promise((resolve, reject) => {
     let size = 0;

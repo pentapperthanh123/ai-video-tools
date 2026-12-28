@@ -1,22 +1,21 @@
-# Pack `three-showcase` (STUB)
+# Pack `three-showcase`
 
-Trình diễn 3D bằng @remotion/three + React Three Fiber (ThreeCanvas, useCurrentFrame).
+Trình diễn 3D bằng `@remotion/three` + React Three Fiber (`ThreeCanvas`, `useCurrentFrame`).
 
-Trạng thái hiện tại là **stub**: pack mới có hợp đồng (`pack.contract.ts`) và README này, chưa có component chạy được và chưa cài dependency nặng nào. `PackRegistry.require()` sẽ từ chối các pack đang ở trạng thái stub.
+Trạng thái: **active** (`v1.0.0`) — dùng các dependency đã pin sẵn trong `video/package.json` (`three`, `@remotion/three`, `@react-three/fiber`).
 
-| Thành phần dự kiến | Lớp QA | Mô tả |
+| Thành phần | Lớp QA | Mô tả |
 |---|---|---|
-| `TurntableStage` | `stage` | Bàn xoay sản phẩm/mô hình |
-| `OrbitCamera` | `camera` | Camera quay theo frame |
-| `ModelLoader` | `asset` | Nạp glTF/GLB tĩnh |
+| `TurntableStage` | `stage` | Bàn xoay sản phẩm/mô hình 3D trong `<ThreeCanvas>` |
+| `OrbitCamera` | `camera` | Camera quay quanh mục tiêu theo `useCurrentFrame()` (không dùng `useFrame()`) |
+| `ModelLoader` | `asset` | Nạp glTF/GLB tĩnh bằng `GLTFLoader` + `delayRender`/`continueRender` |
 
-**Dependency dự kiến** (chỉ cài khi bắt tay làm pack; pin đúng version, không dùng `^`):
-- (không cần thêm)
+**Cách dùng:**
+```ts
+import { TurntableStage, OrbitCamera, ModelLoader } from "@packs/three-showcase";
+```
 
-**Quy tắc** (giống mọi pack):
+**Quy tắc:**
 - Chỉ import từ `core/`.
-- Không chứa tên riêng hay dữ kiện.
-- Vị trí tính theo tỉ lệ 0..1, màu và font lấy từ theme.
-- Chuyển động tính từ `useCurrentFrame()`.
-
-Skill tham khảo: `threejs-react-three-fiber`.
+- Mọi chuyển động 3D điều khiển bởi `useCurrentFrame()`; cấm `useFrame()`.
+- Mọi `<Sequence>` bên trong `<ThreeCanvas>` phải truyền `layout="none"`.

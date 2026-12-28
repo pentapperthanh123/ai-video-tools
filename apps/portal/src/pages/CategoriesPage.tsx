@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, FolderPlus, Pencil, Plus, Trash2 } from "lucide-react";
 import { api } from "../api/client";
 import { FilterBar } from "../components/FilterBar";
@@ -304,65 +304,71 @@ export const CategoriesPage: React.FC<CategoriesPageProps> = ({ categories, cata
   };
 
   return (
-    <>
-      <FilterBar
-        searchValue={query}
-        onSearchChange={setQuery}
-        searchPlaceholder="Tìm danh mục, id, mô tả..."
-        filters={[
-          {
-            key: "level",
-            value: levelFilter,
-            onChange: setLevelFilter,
-            options: CATEGORY_LEVEL_OPTIONS,
-          },
-          {
-            key: "profile",
-            value: profileFilter,
-            onChange: setProfileFilter,
-            options: [{ value: "all", label: "Mọi profile" }, ...catalog.profiles.map((p) => ({ value: p.id, label: p.id }))],
-          },
-          {
-            key: "theme",
-            value: themeFilter,
-            onChange: setThemeFilter,
-            options: [{ value: "all", label: "Mọi theme" }, ...catalog.themes.map((t) => ({ value: t.id, label: t.id }))],
-          },
-        ]}
-        onReset={() => {
-          setQuery("");
-          setLevelFilter("all");
-          setProfileFilter("all");
-          setThemeFilter("all");
-        }}
-        rightSlot={
-          <button type="button" className="btn btn-sm btn-primary" onClick={() => openNew()}>
-            <Plus size={14} /> Thêm danh mục
-          </button>
-        }
-      />
+    <div className="list-page-shell">
+      <div className="list-page-filter">
+        <FilterBar
+          searchValue={query}
+          onSearchChange={setQuery}
+          searchPlaceholder="Tìm danh mục, id, mô tả..."
+          filters={[
+            {
+              key: "level",
+              value: levelFilter,
+              onChange: setLevelFilter,
+              options: CATEGORY_LEVEL_OPTIONS,
+            },
+            {
+              key: "profile",
+              value: profileFilter,
+              onChange: setProfileFilter,
+              options: [{ value: "all", label: "Mọi profile" }, ...catalog.profiles.map((p) => ({ value: p.id, label: p.id }))],
+            },
+            {
+              key: "theme",
+              value: themeFilter,
+              onChange: setThemeFilter,
+              options: [{ value: "all", label: "Mọi theme" }, ...catalog.themes.map((t) => ({ value: t.id, label: t.id }))],
+            },
+          ]}
+          onReset={() => {
+            setQuery("");
+            setLevelFilter("all");
+            setProfileFilter("all");
+            setThemeFilter("all");
+          }}
+          rightSlot={
+            <button type="button" className="btn btn-sm btn-primary" onClick={() => openNew()}>
+              <Plus size={14} /> Thêm danh mục
+            </button>
+          }
+        />
+      </div>
 
-      {pagedCategories.length === 0 ? (
-        <div className="card empty-state">Không tìm thấy danh mục nào khớp bộ lọc.</div>
-      ) : hasActiveFilters ? (
-        <div className="stack" style={{ gap: 5 }}>
-          {pagedCategories.map((cat) => (
-            <React.Fragment key={cat.id}>{renderNode(cat, cat.depth ?? 0, false, false)}</React.Fragment>
-          ))}
-        </div>
-      ) : (
-        <div className="stack" style={{ gap: 5 }}>
-          {renderTree(null, 0)}
-        </div>
-      )}
+      <div className="list-page-scroll">
+        {pagedCategories.length === 0 ? (
+          <div className="card empty-state">Không tìm thấy danh mục nào khớp bộ lọc.</div>
+        ) : hasActiveFilters ? (
+          <div className="stack" style={{ gap: 5 }}>
+            {pagedCategories.map((cat) => (
+              <React.Fragment key={cat.id}>{renderNode(cat, cat.depth ?? 0, false, false)}</React.Fragment>
+            ))}
+          </div>
+        ) : (
+          <div className="stack" style={{ gap: 5 }}>
+            {renderTree(null, 0)}
+          </div>
+        )}
+      </div>
 
-      <PaginationBar
-        pagination={pagination}
-        onPageChange={setPage}
-        onPageSizeChange={setPageSize}
-        pageSizeOptions={[...PAGE_SIZE_OPTIONS.CATEGORIES]}
-        itemLabel="danh mục"
-      />
+      <div className="list-page-footer">
+        <PaginationBar
+          pagination={pagination}
+          onPageChange={setPage}
+          onPageSizeChange={setPageSize}
+          pageSizeOptions={[...PAGE_SIZE_OPTIONS.CATEGORIES]}
+          itemLabel="danh mục"
+        />
+      </div>
 
       {editing ? (
         <Modal title={isNew ? "Tạo danh mục video mới" : `Chỉnh sửa danh mục: ${editing.id}`} onClose={() => setEditing(null)}>
@@ -480,6 +486,6 @@ export const CategoriesPage: React.FC<CategoriesPageProps> = ({ categories, cata
           </form>
         </Modal>
       ) : null}
-    </>
+    </div>
   );
 };

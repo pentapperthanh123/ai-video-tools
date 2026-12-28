@@ -3,14 +3,14 @@ import type { Timing } from "@core/engine/types";
 
 export const TIMING: Timing = {
   fps: 30,
-  durationSec: 53.67,
+  durationSec: 53.615,
   scenes: [
-    { id: "ep11-c1-hook", start: 0.0, end: 4.775 },
-    { id: "ep11-c1-can", start: 4.775, end: 10.5 },
-    { id: "ep11-c2-chuong", start: 10.5, end: 24.125 },
-    { id: "ep11-c3-bia", start: 24.125, end: 33.975 },
-    { id: "ep11-c4-xe", start: 33.975, end: 40.56 },
-    { id: "ep11-c4-m1963", start: 40.56, end: 48.17 },
-    { id: "ep11-c5-chot", start: 48.17, end: 53.67 },
+    { id: "ep11-c1-hook", start: 0.0, end: 5.46 },
+    { id: "ep11-c1-hoi", start: 5.46, end: 9.865 },
+    { id: "ep11-c2-ten", start: 9.865, end: 18.85 },
+    { id: "ep11-c3-phat", start: 18.85, end: 28.015 },
+    { id: "ep11-c4-khoa", start: 28.015, end: 39.9 },
+    { id: "ep11-c4-baben", start: 39.9, end: 45.005 },
+    { id: "ep11-c5-chot", start: 45.005, end: 53.615 },
   ],
 };

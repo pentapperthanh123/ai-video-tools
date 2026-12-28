@@ -89,10 +89,10 @@
     {
       "id": "ep11_lock",
       "episode": "ep11",
-      "claim": "Đại Hồng Chung (1710), QĐ 2599/QĐ-TTg (30/12/2013): cao 240 cm, miệng 140 cm, **3.285 cân ≈ 1.985,8 kg** (không phải 3.285 kg). Bia “Ngự kiến Thiên Mụ tự” (1715), **QĐ 88/QĐ-TTg (15/01/2020)**: 3,89 × 1,68 × 0,25 m, rùa 2,24 m, 1.250 chữ Hán, ấn 9 chữ đóng đè lên chữ “Thiên Mụ”. Xe Austin A95 Westminster xanh nhạt, biển `DBA 599` (1963, đưa về Huế 1964)",
-      "source": ".agents/skills/genre-comic-hue/references/qa_checklist.md#fact-lock-micro",
+      "claim": "Tháp Phước Duyên (chùa Thiên Mụ): dựng từ năm 1844 thời Thiệu Trị, tên đầu Từ Nhân, sau đổi thành Phước Duyên; 7 tầng bát giác, cao 21 m đo từ mặt đế. Cầu thang xoắn bên trong hết ở tầng 6, lên tầng 7 dùng thang gỗ rời. Bia “Ngự chế Thiên Mụ tự Phước Duyên bảo tháp” dựng năm 1846. Chỉ nói theo lối “tư liệu kể lại”: Chánh tổng giữ khóa tầng 1, Bộ Lễ giữ khóa tầng 7, Bộ Công cất thang. Chỉ nói “tương truyền”: xưa tượng Phật ở tầng cao nhất bằng vàng",
+      "source": "projects/hue-3d/episodes/ep11/sources.facts.json",
       "verified": true,
-      "notes": "Khóa nguyên văn từ bảng fact lock của brief micro-episode."
+      "notes": "Thay nội dung cũ (Đại Hồng Chung, bia 1715, xe Austin) vì tập 11 đổi đề tài; nội dung cũ còn ở qa_checklist.md#fact-lock-micro. Đối chiếu ngày 28/12/2026 với bài “Leo tháp Phước Duyên” (Phanxipăng) và Wikipedia tiếng Việt. [CẦN XÁC MINH], tập 11 đã bỏ cả ba ý này khỏi lời đọc và chữ trên hình: (1) năm 1845 hoàn thành và đổi tên: hai nguồn trên không ghi năm; (2) tầng cao nhất thờ Thích Ca, mỗi tầng một vị: Phanxipăng hiểu văn bia theo thứ tự ngược (Thích Ca ở tầng trệt) và đếm vốn có 10 pho tượng; (3) “chỉ khi có lệnh vua” ba bên mới cùng mở: không thấy trong hai nguồn. Nguồn lệch nhau: Wikipedia nói cầu thang lên tới tầng trên cùng; Bửu Kế nói Bộ Công giữ khóa tầng 7; Phanxipăng nghi ngờ chuyện chìa khóa và tượng vàng. Không nói bà nội vua thọ 80 tuổi."
     },
     {
       "id": "ep12_lock",

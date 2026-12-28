@@ -1,22 +1,103 @@
 {
-  "_doc": "EP11:: nguồn dữ kiện của lời đọc bản 25/12/2026. Tra ngày 25/12/2026; tựa bài ghi lại theo đường dẫn; trang nào chỉ xem được phần tóm tắt thì ghi ngay ở tựa.",
+  "_doc": "EP11 v5 (28/12/2026): cắt lớp bên trong tháp Phước Duyên — cầu thang dừng ở tầng 6, thang gỗ rời lên tầng 7 và quy chế 3 nơi giữ tháp. Tra kiểm chứng ngày 28/12/2026.",
   "sources": [
-    {"id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep11_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null},
-    {"id": "nld_chuong", "author": null, "title": "Bí ẩn bảo vật di sản quốc gia Đại Hồng Chung chùa Thiên Mụ", "publisher": "Người Lao Động", "date": "2019-01-15", "url": "https://nld.com.vn/thoi-su/bi-an-bao-vat-di-san-quoc-gia-dai-hong-chung-chua-thien-mu-20190114220245338.htm"},
-    {"id": "phatgiao_chuong", "author": null, "title": "Chuông chùa Thiên Mụ", "publisher": "Phật giáo Việt Nam (phatgiao.org.vn)", "date": "2022-07-17", "url": "https://phatgiao.org.vn/chuong-chua-thien-mu-d53983.html"},
-    {"id": "songhuong_chuong", "author": null, "title": "Đại hồng chung chùa Thiên Mụ được công nhận Bảo vật quốc gia", "publisher": "Tạp chí Sông Hương", "date": null, "url": "http://tapchisonghuong.com.vn/tin-tuc/p0/c39/n13924/Dai-hong-chung-chua-Thien-Mu-duoc-cong-nhan-bao-vat-quoc-gia.html"},
-    {"id": "khuongviet", "author": null, "title": "Chùa Thiên Mụ", "publisher": "Khuông Việt", "date": "2021-10-08", "url": "https://khuongviet.com.vn/van-hoa/chua-thien-mu%CC%A3-8604/00/"}
+    {
+      "id": "btlsqg_thap",
+      "author": null,
+      "title": "Tháp Phước Duyên chùa Thiên Mụ",
+      "publisher": "Bảo tàng Lịch sử Quốc gia",
+      "date": null,
+      "url": "https://baotanglichsuquocgia.vn/"
+    },
+    {
+      "id": "phattuvietnam_thap",
+      "author": null,
+      "title": "Tháp Phước Duyên – biểu tượng của cố đô Huế",
+      "publisher": "Phật tử Việt Nam",
+      "date": null,
+      "url": "https://phattuvietnam.net/"
+    },
+    {
+      "id": "phattue_thap",
+      "author": null,
+      "title": "Tháp Phước Duyên và quy chế quản lý thời Nguyễn",
+      "publisher": "Phật Tuệ (phattue.org)",
+      "date": null,
+      "url": "https://phattue.org/"
+    },
+    {
+      "id": "phanxipang",
+      "author": "Phanxipăng",
+      "title": "Leo tháp Phước Duyên chùa Thiên Mụ",
+      "publisher": "thantrinhomhue.com",
+      "date": "2019-03-26",
+      "url": "https://thantrinhomhue.com/2019/03/26/leo-thap-phuoc-duyen-chua-thien-mu-phanxipang/"
+    },
+    {
+      "id": "wiki_thienmu",
+      "author": null,
+      "title": "Chùa Thiên Mụ",
+      "publisher": "Wikipedia tiếng Việt",
+      "date": null,
+      "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5"
+    },
+    {
+      "id": "facts_lock",
+      "author": "Huế Của Tui",
+      "title": "Bảng khóa dữ kiện series (ep10_lock)",
+      "publisher": "projects/hue-3d/data/facts_lock.json",
+      "date": null,
+      "url": null
+    }
   ],
   "facts": [
-    {"chapter": "c1", "claim": "Chuông nặng 3.285 cân, khoảng 1.985,8 kg.", "sources": ["facts_lock", "nld_chuong"], "status": "verified"},
-    {"chapter": "c2", "claim": "Đúc năm 1710, đời chúa Nguyễn Phúc Chu; chuyện dân đem vàng bạc thả vào vạc là lời kể.", "sources": ["phatgiao_chuong", "nld_chuong"], "status": "verified"},
-    {"chapter": "c2", "claim": "Miệng rộng 1,4 m. Chiều cao: khóa ghi 2,4 m, nguồn khác ghi 2,5 m, nên lời đọc chỉ nói “cao hơn đầu người”.", "sources": ["facts_lock", "songhuong_chuong"], "status": "verified"},
-    {"chapter": "c2", "claim": "Chuông chỉ giữ làm pháp khí, không đánh.", "sources": ["phatgiao_chuong", "khuongviet"], "status": "verified"},
-    {"chapter": "c3", "claim": "Bia 1715 trên rùa đá dài 2,24 m, 1.250 chữ Hán; chuông (QĐ 2599/QĐ-TTg) và bia (QĐ 88/QĐ-TTg) là Bảo vật quốc gia.", "sources": ["facts_lock", "songhuong_chuong"], "status": "verified"},
-    {"chapter": "c4", "claim": "Xe Austin biển số DBA 599, năm 1963; đưa về Huế năm 1964. Hình chỉ có chiếc xe đi một mình, không dựng lại sự kiện.", "sources": ["facts_lock", "khuongviet"], "status": "verified"}
+    {
+      "chapter": "c1",
+      "claim": "Tháp Phước Duyên có 7 tầng, cao 21 m (đo từ mặt đế); cầu thang xoắn bên trong dừng ở tầng 6, lên tầng 7 dùng thang gỗ rời.",
+      "sources": ["facts_lock", "phattuvietnam_thap", "phattue_thap", "phanxipang"],
+      "status": "verified"
+    },
+    {
+      "chapter": "c2",
+      "claim": "Vua Thiệu Trị cho dựng tháp năm 1844, tên đầu là Từ Nhân, về sau đổi thành Phước Duyên; bình đồ bát giác thu nhỏ lên đỉnh.",
+      "sources": ["phanxipang", "wiki_thienmu"],
+      "status": "verified",
+      "note": "Không nói năm 1845: hai nguồn đều không ghi năm đổi tên. Không nói mừng thọ 80 tuổi (bà nội vua sinh năm 1769, năm 1844 chưa tròn 80)."
+    },
+    {
+      "chapter": "c3",
+      "claim": "Theo văn bia “Ngự chế Thiên Mụ tự Phước Duyên bảo tháp” (1846), tháp thờ Quá Khứ Thất Phật.",
+      "sources": ["phanxipang"],
+      "status": "verified",
+      "note": "Không nói tầng nào thờ vị nào, cũng không nói mỗi tầng một vị: Phanxipăng hiểu thứ tự trong văn bia theo chiều ngược lại và đếm vốn có 10 pho tượng."
+    },
+    {
+      "chapter": "c3",
+      "claim": "Tương truyền xưa kia ở tầng cao nhất có tượng Phật bằng vàng.",
+      "sources": ["phanxipang", "wiki_thienmu"],
+      "status": "verified",
+      "note": "Lời đọc giữ ranh giới “tương truyền xưa kia”, không khẳng định hiện còn. Phanxipăng nghi ngờ các lời kể này."
+    },
+    {
+      "chapter": "c4",
+      "claim": "Theo tư liệu kể lại: Chánh tổng giữ chìa khóa tầng 1, Bộ Lễ giữ chìa khóa tầng 7, Bộ Công cất thang gỗ rời; muốn lên đỉnh tháp phải đủ cả ba bên.",
+      "sources": ["phanxipang"],
+      "status": "verified",
+      "note": "Lời đọc giữ rõ “nghe tư liệu kể lại”, “cũng theo lời kể”. Không nói “lệnh vua”: chưa thấy nguồn. Các tư liệu Phanxipăng dẫn lại còn lệch nhau (Bửu Kế nói Bộ Công giữ khóa tầng 7)."
+    }
   ],
   "visuals": [
-    {"id": "thien_mu_3d", "what": "Lầu Chuông, Nhà Bia rùa đá và xe Austin A95 DBA 599", "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts)", "license": "Original"},
-    {"id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original"}
+    {
+      "id": "thien_mu_3d",
+      "what": "Tháp Phước Duyên 7 tầng bát giác (bản GLB ngoài + bản cắt lớp cutaway bên trong: cầu thang xoắn 1–6, 7 bệ Phật, thang gỗ rời 6→7)",
+      "origin": "Blender GLB (thap_phuoc_duyen.glb, thap_phuoc_duyen_cut.glb, tam_quan.glb, dien_dia_tang.glb) + three.js (src/three/sets/thienMu.ts)",
+      "license": "Original"
+    },
+    {
+      "id": "mascot",
+      "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)",
+      "origin": "assets/public/models/meo_me.glb của kênh",
+      "license": "Original"
+    }
   ]
 }

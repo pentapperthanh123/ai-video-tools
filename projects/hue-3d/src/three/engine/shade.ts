@@ -72,11 +72,17 @@ const neutral = (c: number[]) => {
   const d = 1 - S, np = 1 - (d * d) / (peak + d - S), g = 1 - 1 / (0.15 * (peak - np) + 1);
   return v.map((k) => (k * np) / peak * (1 - g) + np * g);
 };
+const UNTONE_CACHE = new Map<string, readonly [number, number, number]>();
 /** linear input that the Neutral tone map turns into the given on-screen colour (hex or THREE.Color, sRGB target) */
 export const untone = (target: THREE.ColorRepresentation, out = new THREE.Color()) => {
+  if (typeof target === "string") {
+    const hit = UNTONE_CACHE.get(target);
+    if (hit) return out.setRGB(hit[0], hit[1], hit[2]);
+  }
   const t = new THREE.Color(target); // linear working space
   const tt = [t.r, t.g, t.b].map((k) => Math.min(k, 0.985));
   let c = tt.slice();
   for (let i = 0; i < 60; i++) { const y = neutral(c); c = c.map((k, j) => Math.max(0, k + (tt[j] - y[j]))); }
+  if (typeof target === "string") UNTONE_CACHE.set(target, [c[0], c[1], c[2]]);
   return out.setRGB(c[0], c[1], c[2]);
 };

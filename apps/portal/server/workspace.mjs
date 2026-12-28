@@ -343,6 +343,7 @@ const inspectEpisode = (projectDir, cfg, epDirName, distVideos) => {
     id: epDirName,
     short,
     title: srcMeta.title ?? epDirName,
+    description: String(override?.description ?? "").trim(),
     compName: srcMeta.compName,
     isStub: srcMeta.isStub,
     durationSec: srcMeta.durationSec !== null ? Number((srcMeta.durationSec + (cfg.intro_sec ?? 0) + (cfg.outro_sec ?? 0)).toFixed(1)) : null,
@@ -500,6 +501,7 @@ const parsePackContract = (packDir) => {
     status: statusMatch?.[1] ?? "unknown",
     description: descMatch?.[1] ?? "",
     hasReadme: fs.existsSync(readmePath),
+    hasDemo: fs.existsSync(path.join(path.dirname(readmePath), "demo.mp4")),
     components: compMatches.map((m) => ({ name: m[1], layer: m[2], description: m[3] })),
   };
 };

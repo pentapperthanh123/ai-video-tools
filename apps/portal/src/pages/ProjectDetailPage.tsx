@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   Sliders,
   Sparkles,
+  Stamp,
   Volume2,
 } from "lucide-react";
 import { api, formatBytes, formatTime } from "../api/client";
@@ -77,6 +78,9 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
   const [renderModalEp, setRenderModalEp] = useState<EpisodeInfo | null>(null);
   const [renderProfile, setRenderProfile] = useState("");
   const [renderConcurrency, setRenderConcurrency] = useState(4);
+
+  // Watermark Modal state
+  const [showWatermarkModal, setShowWatermarkModal] = useState(false);
 
   // Metadata Modal state
   const [editingMeta, setEditingMeta] = useState(false);
@@ -228,6 +232,9 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           <button type="button" className="btn btn-sm" onClick={() => setEditingMeta(true)}>
             <Save size={13} /> Metadata
           </button>
+          <button type="button" className="btn btn-sm" onClick={() => setShowWatermarkModal(true)}>
+            <Stamp size={13} /> Watermark
+          </button>
           <button type="button" className="btn btn-sm" onClick={() => onEnqueueJob({ action: "audit", project: project.slug })}>
             <ShieldCheck size={13} /> Audit
           </button>
@@ -309,59 +316,63 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         </div>
       </div>
 
-      <CollapsibleSection
-        sectionKey={`proj:${project.slug}:episodes`}
-        title={`Danh sách tập & Output (${epPagination.total}/${project.episodes.length})`}
-        subtitle="Click trực tiếp vào thumbnail để xem trước output hoặc bấm Tuỳ chỉnh để chỉnh chi tiết + prompt Agent"
-        rightSlot={
-          <div className="row" style={{ gap: 4 }}>
-            <button
-              type="button"
-              className={`btn btn-sm ${viewMode === "grid" ? "btn-primary" : ""}`}
-              onClick={() => setViewMode("grid")}
-              title="Xem dạng Lưới Thumbnail"
-            >
-              <LayoutGrid size={14} /> Lưới
-            </button>
-            <button
-              type="button"
-              className={`btn btn-sm ${viewMode === "table" ? "btn-primary" : ""}`}
-              onClick={() => setViewMode("table")}
-              title="Xem dạng Bảng"
-            >
-              <List size={14} /> Bảng
-            </button>
+      <div className="project-episodes-shell">
+        <CollapsibleSection
+          sectionKey={`proj:${project.slug}:episodes`}
+          title={`Danh sách tập & Output (${epPagination.total}/${project.episodes.length})`}
+          subtitle="Click trực tiếp vào thumbnail để xem trước output hoặc bấm Tuỳ chỉnh để chỉnh chi tiết + prompt Agent"
+          rightSlot={
+            <div className="row" style={{ gap: 4 }}>
+              <button
+                type="button"
+                className={`btn btn-sm ${viewMode === "grid" ? "btn-primary" : ""}`}
+                onClick={() => setViewMode("grid")}
+                title="Xem dạng Lưới Thumbnail"
+              >
+                <LayoutGrid size={14} /> Lưới
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${viewMode === "table" ? "btn-primary" : ""}`}
+                onClick={() => setViewMode("table")}
+                title="Xem dạng Bảng"
+              >
+                <List size={14} /> Bảng
+              </button>
+            </div>
+          }
+        >
+          <div className="episodes-filter-sticky">
+            <FilterBar
+              searchValue={epQuery}
+              onSearchChange={setEpQuery}
+              searchPlaceholder="Tìm mã tập, tên tập..."
+              filters={[
+                {
+                  key: "filter",
+                  value: epFilter,
+                  onChange: (v) => setEpFilter(v as EpFilter),
+                  options: EPISODE_FILTER_OPTIONS,
+                  ariaLabel: "Lọc tiến độ video",
+                },
+                {
+                  key: "publishFilter",
+                  value: publishFilter,
+                  onChange: setPublishFilter,
+                  options: PUBLISH_FILTER_OPTIONS,
+                  ariaLabel: "Lọc trạng thái đăng bài",
+                },
+              ]}
+              onReset={() => {
+                setEpQuery("");
+                setEpFilter("all");
+                setPublishFilter("all");
+              }}
+            />
           </div>
-        }
-      >
-        <FilterBar
-          searchValue={epQuery}
-          onSearchChange={setEpQuery}
-          searchPlaceholder="Tìm mã tập, tên tập..."
-          filters={[
-            {
-              key: "filter",
-              value: epFilter,
-              onChange: (v) => setEpFilter(v as EpFilter),
-              options: EPISODE_FILTER_OPTIONS,
-              ariaLabel: "Lọc tiến độ video",
-            },
-            {
-              key: "publishFilter",
-              value: publishFilter,
-              onChange: setPublishFilter,
-              options: PUBLISH_FILTER_OPTIONS,
-              ariaLabel: "Lọc trạng thái đăng bài",
-            },
-          ]}
-          onReset={() => {
-            setEpQuery("");
-            setEpFilter("all");
-            setPublishFilter("all");
-          }}
-        />
 
-        {pagedEpisodes.length === 0 ? (
+          <div className="episodes-scroll-pane">
+            {pagedEpisodes.length === 0 ? (
           <div className="empty-state">Không có tập nào khớp bộ lọc.</div>
         ) : viewMode === "grid" ? (
           <div className="ep-grid">
@@ -419,6 +430,11 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                       <div className="ep-title" title={ep.title}>
                         {ep.title}
                       </div>
+                      {ep.description ? (
+                        <div className="ep-desc" title={ep.description}>
+                          {ep.description}
+                        </div>
+                      ) : null}
                     </div>
 
                     <div className="row-between">
@@ -514,6 +530,11 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                         <span style={{ fontWeight: 700 }}>{ep.title}</span>
                         {ep.isStub ? <span className="badge badge-warning">Stub</span> : null}
                       </div>
+                      {ep.description ? (
+                        <div className="ep-desc ep-desc-table" title={ep.description}>
+                          {ep.description}
+                        </div>
+                      ) : null}
                       <div className="small subtle mono">
                         {ep.id} {ep.durationSec !== null ? `· ${ep.durationSec}s` : ""} · {ep.qaProfile}
                       </div>
@@ -579,19 +600,30 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             </table>
           </div>
         )}
+          </div>
 
-        <PaginationBar
-          pagination={epPagination}
-          onPageChange={setEpPage}
-          onPageSizeChange={setEpPageSize}
-          pageSizeOptions={[...PAGE_SIZE_OPTIONS.EPISODES]}
-          itemLabel="tập"
-        />
-      </CollapsibleSection>
+          <div className="episodes-pagination-pinned">
+            <PaginationBar
+              pagination={epPagination}
+              onPageChange={setEpPage}
+              onPageSizeChange={setEpPageSize}
+              pageSizeOptions={[...PAGE_SIZE_OPTIONS.EPISODES]}
+              itemLabel="tập"
+            />
+          </div>
+        </CollapsibleSection>
+      </div>
 
-      <CollapsibleSection sectionKey={`proj:${project.slug}:watermark`} title="Watermark" subtitle="Dấu tên kênh hoặc logo trên mọi video; từng tập có thể đặt riêng hoặc tắt">
-        <ProjectWatermarkPanel project={project} profile={catalog.profiles.find((p) => p.id === project.defaultProfile)} onPatch={updateProject} onToast={onToast} />
-      </CollapsibleSection>
+      {showWatermarkModal ? (
+        <Modal title={`Watermark · ${project.slug}`} wide onClose={() => setShowWatermarkModal(false)}>
+          <ProjectWatermarkPanel
+            project={project}
+            profile={catalog.profiles.find((p) => p.id === project.defaultProfile)}
+            onPatch={updateProject}
+            onToast={onToast}
+          />
+        </Modal>
+      ) : null}
 
       {project.distVideos.length > 0 ? (
         <CollapsibleSection

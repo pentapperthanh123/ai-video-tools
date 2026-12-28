@@ -1,10 +1,10 @@
-// EP11: moments shared by the picture (shots.ts, chapters.tsx) and the sound (tools/build_cues.py).
+// EP11 v5: moments shared by the picture (shots.ts, chapters.tsx) and the sound (tools/build_cues.py).
 import { BEATS as B, CHAPTERS } from "./beats";
 
-/** gold and silver thrown into the vat, one piece each */
-export const T_TOSS = Array.from({ length: 14 }, (_, i) => B.c2_vac - 0.05 + i * 0.15);
-/** the 25 columns of the stele light up: start, end */
-export const T_CHARS = [B.c3_1250 - 0.05, B.c3_1250 + 1.05];
-/** the lens finds the car */
-export const T_CAR = [B.c4_oto - 0.55];
+/** 7 floors of the tower lighting up one by one (Quá Khứ Thất Phật) */
+export const T_TIERS = Array.from({ length: 7 }, (_, i) => B.c3_thatphat - 0.1 + i * 0.24);
+/** the removable wooden ladder drops into place in c1 and again in c4 */
+export const T_LADDER = [B.c1_thang - 0.25, B.c4_bocong + 0.15, B.c4_mocua - 0.45] as const;
+/** the 3 locks (Chánh tổng, Bộ Lễ, Bộ Công) light up */
+export const T_LOCKS = [B.c4_chanhtong, B.c4_bole, B.c4_bocong] as const;
 export const T_END = CHAPTERS[CHAPTERS.length - 1].end;

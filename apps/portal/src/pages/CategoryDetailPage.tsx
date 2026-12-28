@@ -341,7 +341,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
 
       {/* Tab 1: Episodes in this category */}
       {activeTab === "episodes" ? (
-        <section className="card stack">
+        <section className="card stack tab-list-shell">
           {epError ? (
           <div className="alert alert-danger row-between">
             <span>Lỗi tải danh sách tập: {epError}</span>
@@ -433,6 +433,11 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
                     <div className="ep-title" title={ep.title}>
                       {ep.title}
                     </div>
+                    {ep.description ? (
+                      <div className="ep-desc" title={ep.description}>
+                        {ep.description}
+                      </div>
+                    ) : null}
                     <div className="ep-actions">
                       <div className="row" style={{ gap: 4 }}>
                         <button type="button" className="btn btn-sm" onClick={() => onOpenEpisode(pSlug, ep.id)}>
@@ -484,19 +489,21 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
           </div>
         )}
 
-        <PaginationBar
-          pagination={epPagination}
-          onPageChange={setEpPage}
-          onPageSizeChange={setEpPageSize}
-          pageSizeOptions={[...PAGE_SIZE_OPTIONS.EPISODES]}
-          itemLabel="tập"
-        />
+        <div className="tab-list-footer">
+          <PaginationBar
+            pagination={epPagination}
+            onPageChange={setEpPage}
+            onPageSizeChange={setEpPageSize}
+            pageSizeOptions={[...PAGE_SIZE_OPTIONS.EPISODES]}
+            itemLabel="tập"
+          />
+        </div>
         </section>
       ) : null}
 
       {/* Tab 2: Projects in this category */}
       {activeTab === "projects" ? (
-        <section className="card stack">
+        <section className="card stack tab-list-shell">
           <div className="row-between" style={{ flexWrap: "wrap", gap: 8 }}>
             <div>
               <h3 className="card-title">Dự án / Kênh trong danh mục ({projPagination.total})</h3>
@@ -604,13 +611,15 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
           </div>
         )}
 
-        <PaginationBar
-          pagination={projPagination}
-          onPageChange={setProjPage}
-          onPageSizeChange={setProjPageSize}
-          pageSizeOptions={[10, 20, 50]}
-          itemLabel="dự án"
-        />
+        <div className="tab-list-footer">
+          <PaginationBar
+            pagination={projPagination}
+            onPageChange={setProjPage}
+            onPageSizeChange={setProjPageSize}
+            pageSizeOptions={[10, 20, 50]}
+            itemLabel="dự án"
+          />
+        </div>
         </section>
       ) : null}
 

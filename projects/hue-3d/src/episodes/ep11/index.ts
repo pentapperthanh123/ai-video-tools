@@ -8,8 +8,8 @@ import { TIMING } from "./timing";
 
 const base = makeEpisode3D({
   ep: "ep11",
-  name: "EP11-Chuong-Bia-Xe-DBA599",
-  title: "Chuông Thiên Mụ không nặng 3.285 kg, và phía sau tháp còn một chiếc ô tô",
+  name: "EP11-Thap-Phuoc-Duyen-Tang-6",
+  title: "Tháp Phước Duyên có 7 tầng, nhưng cầu thang bên trong dừng ở tầng 6!",
   timing: TIMING,
   body: { sets: SETS, shots: SHOTS, overlays: [] },
   cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },

@@ -1,40 +1,37 @@
 // Tự sinh từ episodes/ep11/vo.json bằng episodes/ep11/tools/build_vo.py. Không sửa tay.
 /** Giây tính từ đầu thân tập, khớp đúng tiếng được đọc (episodes/ep11/beats.map.json). */
 export const BEATS = {
-  c1_3285: 1.568, // 3.285 kg?
-  c1_sai: 3.634, // SAI
-  c1_tan: 4.018, // Lệch hơn 1 tấn
-  c1_khac: 5.411, // Dòng chữ khắc trên chuông
-  c1_can: 6.878, // Đơn vị: CÂN thời xưa
-  c1_1986: 8.497, // ≈ 1.986 kg
-  c2_ten: 11.073, // Tên ĐẠI HỒNG CHUNG
-  c2_1710: 13.538, // Đúc năm 1710
-  c2_vac: 16.607, // Vàng bạc thả vào vạc đồng
-  c2_soi: 18.327, // Vạc đồng đang sôi
-  c2_cao: 19.245, // So với người đứng cạnh
-  c2_rong: 20.55, // Miệng rộng 1,4 m
-  c2_khongdanh: 23.288, // Không đánh nữa
-  c3_rua: 25.467, // Rùa đá dài hơn 2 m
-  c3_bia: 27.245, // Tấm bia trên lưng rùa
-  c3_1715: 28.675, // Dựng năm 1715
-  c3_1250: 29.721, // 1.250 chữ Hán
-  c3_bvqg: 32.856, // BẢO VẬT QUỐC GIA
-  c4_ngo: 34.758, // Mèo Mệ ngạc nhiên
-  c4_oto: 36.263, // Chiếc ô tô trong chùa
-  c4_austin: 37.877, // AUSTIN xanh nhạt
-  c4_bien: 39.263, // Biển số DBA 599
-  c4_1963: 41.526, // Năm 1963
-  c4_ngai: 43.29, // Hòa thượng Thích Quảng Đức
-  c4_1964: 47.233, // Đưa về Huế năm 1964
-  c5_ba: 48.395, // Ba di vật
-  c5_sau: 49.114, // Phía sau ngọn tháp
-  c5_buoc: 52.311, // Đi thêm vài chục bước
+  c1_bay: 0.995, // Tháp 7 tầng
+  c1_cut: 1.743, // Cắt lớp lộ cầu thang xoắn
+  c1_sau: 3.11, // Dừng ở tầng 6
+  c1_thang: 4.673, // Thang gỗ rời lên tầng 7
+  c1_21m: 6.595, // Cao 21 m
+  c1_hoi: 8.876, // Mèo Mệ hỏi
+  c2_1844: 12.158, // Năm 1844
+  c2_tunhan: 13.878, // Tên gốc Từ Nhân
+  c2_vesau: 14.56, // Về sau đổi tên
+  c2_phuocduyen: 15.571, // Đổi tên Phước Duyên
+  c2_batgiac: 16.759, // Bình đồ 8 mặt
+  c2_thunho: 18.03, // Thượng thu hạ thách
+  c3_bia: 19.254, // Văn bia 1846
+  c3_thatphat: 21.674, // 7 tầng sáng lần lượt
+  c3_tang7: 24.689, // Zoom tầng 7
+  c3_tuong: 26.5, // Pho tượng ở tầng cao nhất
+  c3_vang: 27.342, // Tương truyền tượng vàng
+  c4_giu: 31.849, // 3 lớp bảo vệ
+  c4_chanhtong: 33.567, // Chìa 1: Chánh tổng
+  c4_bole: 35.24, // Chìa 2: Bộ Lễ
+  c4_bocong: 37.016, // Thang rời: Bộ Công
+  c4_baben: 41.869, // Phải đủ cả ba bên
+  c4_mocua: 44.391, // Cả 3 khớp mở cửa tầng 7
+  c5_nguoc: 47.009, // Đóng vỏ tháp nhìn từ ngoài
+  c5_okhoa: 51.279, // Chốt ổ khóa 3 tầng
 } as const;
 
 export const CHAPTERS = [
-  { id: "c1", title: "3.285 cân hay kg?", start: 0.0, end: 10.5 },
-  { id: "c2", title: "Đại Hồng Chung 1710", start: 10.5, end: 24.125 },
-  { id: "c3", title: "Rùa cõng bia 1715", start: 24.125, end: 33.975 },
-  { id: "c4", title: "Chiếc xe DBA 599", start: 33.975, end: 48.17 },
-  { id: "c5", title: "Đi thêm vài bước", start: 48.17, end: 53.67 },
+  { id: "c1", title: "Dừng ở tầng 6?", start: 0.0, end: 9.865 },
+  { id: "c2", title: "Từ Nhân → Phước Duyên", start: 9.865, end: 18.85 },
+  { id: "c3", title: "Quá Khứ Thất Phật", start: 18.85, end: 28.015 },
+  { id: "c4", title: "Ổ khóa 3 nơi", start: 28.015, end: 45.005 },
+  { id: "c5", title: "Đứng ngoài nhìn lên", start: 45.005, end: 53.615 },
 ] as const;

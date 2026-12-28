@@ -1,14 +1,10 @@
 import type { PackManifest } from "@core/engine/PackRegistry";
 
-/**
- * STUB pack: contract only (no runtime components, no heavy dependencies installed).
- * Implement components in packs/three-showcase/ when a project needs them, then flip status to "active"
- * and pin any new dependency EXACTLY in video/package.json.
- */
+/** three-showcase: 3D turntable stage, frame-driven orbit camera, and static glTF/GLB loader. Depends on core only. */
 export const THREE_SHOWCASE: PackManifest = {
   id: "three-showcase",
-  version: "0.0.0",
-  status: "stub",
+  version: "1.0.0",
+  status: "active",
   description: "Trình diễn 3D bằng @remotion/three + React Three Fiber (ThreeCanvas, useCurrentFrame).",
   components: [
     { name: "TurntableStage", layer: "stage", description: "Bàn xoay sản phẩm/mô hình" },

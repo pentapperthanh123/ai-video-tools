@@ -182,7 +182,7 @@
     {
       "id": "thien_mu_3d",
       "what": "Tháp Phước Duyên 7 tầng bát giác và đình Hương Nguyện (có Pháp luân)",
-      "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts)",
+      "origin": "Dựng bằng Blender GLB (thap_phuoc_duyen.glb, tam_quan.glb, dinh_huong_nguyen.glb) + three.js (src/three/sets/thienMu.ts)",
       "license": "Original"
     },
     {

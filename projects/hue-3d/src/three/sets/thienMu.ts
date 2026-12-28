@@ -7,6 +7,7 @@
 import * as THREE from "three";
 import { staticFile } from "remotion";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { grassHD, stoneHD } from "../engine/paint";
 import { NOINK } from "../engine/ink";
 import { twoTone } from "../engine/shade";
@@ -47,6 +48,14 @@ export type ThienMuParams = {
   readonly towerLit?: number;
   /** the tower opened toward the river: stairs, shrines, ladder */
   readonly cut?: boolean;
+  /** 0..1 removable wooden ladder between tier 6 and tier 7 inside cutTower (default 1) */
+  readonly cutLadder?: number;
+  /** 0..7 how many tiers inside cutTower have lit lamps/halos (default 7) */
+  readonly cutLit?: number;
+  /** 0..1 golden glow behind tier 7 Buddha inside cutTower (default 0) */
+  readonly cutTopGlow?: number;
+  /** 0..1 glowing dots climbing the spiral stairs 1→6 inside cutTower (default 0) */
+  readonly cutStairGlow?: number;
   /** 0..1 đình Hương Nguyện goes down in the storm of 1904 */
   readonly dinhFall?: number;
   /** false: leave the đình out of a cut-away view of the tower */
@@ -143,27 +152,35 @@ const routeBand = (w: number, lift: number, grow: number, color: THREE.ColorRepr
   return { m, pose };
 };
 const THAP_GLB = "models/thap_phuoc_duyen.glb";
+const THAP_CUT_GLB = "models/thap_phuoc_duyen_cut.glb";
 const TAMQUAN_GLB = "models/tam_quan.glb";
 const DINH_GLB = "models/dinh_huong_nguyen.glb";
+const DIATANG_GLB = "models/dien_dia_tang.glb";
 
-let tmModelsPromise: Promise<[GLTF, GLTF, GLTF]> | null = null;
+let tmModelsPromise: Promise<[GLTF, GLTF, GLTF, GLTF, GLTF]> | null = null;
 let loadedThap: GLTF | null = null;
+let loadedThapCut: GLTF | null = null;
 let loadedTamQuan: GLTF | null = null;
 let loadedDinh: GLTF | null = null;
+let loadedDiaTang: GLTF | null = null;
 
 /** Preload Blender-crafted hero Thiên Mụ landmarks once before building the set. */
-export const loadThienMuModels = (): Promise<[GLTF, GLTF, GLTF]> => {
+export const loadThienMuModels = (): Promise<[GLTF, GLTF, GLTF, GLTF, GLTF]> => {
   if (!tmModelsPromise) {
     const loader = new GLTFLoader();
     tmModelsPromise = Promise.all([
       loader.loadAsync(staticFile(THAP_GLB)),
+      loader.loadAsync(staticFile(THAP_CUT_GLB)),
       loader.loadAsync(staticFile(TAMQUAN_GLB)),
       loader.loadAsync(staticFile(DINH_GLB)),
-    ]).then(([t, q, d]) => {
+      loader.loadAsync(staticFile(DIATANG_GLB)),
+    ]).then(([t, tc, q, d, dt]) => {
       loadedThap = t;
+      loadedThapCut = tc;
       loadedTamQuan = q;
       loadedDinh = d;
-      return [t, q, d] as [GLTF, GLTF, GLTF];
+      loadedDiaTang = dt;
+      return [t, tc, q, d, dt] as [GLTF, GLTF, GLTF, GLTF, GLTF];
     });
   }
   return tmModelsPromise;
@@ -180,9 +197,11 @@ const convertTmMesh = (obj: THREE.Object3D) => {
       const key = std.name || "default";
       let cached = TM_MAT_CACHE.get(key);
       if (!cached) {
-        if (key === "TM_LitGlow") {
+        if (key === "TM_LitGlow" || key === "TM_LitGlowAura") {
           cached = glow("#ffc862", 1.55);
-        } else if (key.includes("Gold") || key.includes("Brass")) {
+        } else if (key === "TM_StopRed") {
+          cached = glow("#e64539", 1.35);
+        } else if (key.includes("Gold") || key.includes("Brass") || key.includes("Bronze")) {
           cached = twoTone(new THREE.MeshPhongMaterial({ color: std.color ? std.color.clone() : new THREE.Color("#f2be35"), specular: "#a89870", shininess: 50 }), 0.25);
         } else {
           cached = twoTone(new THREE.MeshLambertMaterial({ color: std.color ? std.color.clone() : new THREE.Color("#d4cbbd") }), 1.0);
@@ -198,27 +217,230 @@ const convertTmMesh = (obj: THREE.Object3D) => {
   });
 };
 
+const normalizeGeomForMerge = (g: THREE.BufferGeometry): THREE.BufferGeometry => {
+  const n = g.index ? g.toNonIndexed() : g.clone();
+  if (!n.getAttribute("normal")) n.computeVertexNormals();
+  if (!n.getAttribute("uv")) n.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(n.getAttribute("position").count * 2), 2));
+  for (const k of Object.keys(n.attributes)) {
+    if (k !== "position" && k !== "normal" && k !== "uv") n.deleteAttribute(k);
+  }
+  return n;
+};
+
+/** Merge static single-material meshes under `root` by (material, castShadow, receiveShadow) into 1 draw call each.
+ *  Any node inside `exclude` (or its descendants) is left completely untouched. Zero visual/normal/shadow change. */
+const mergeStaticByMaterial = (root: THREE.Object3D, exclude?: ReadonlySet<THREE.Object3D>): void => {
+  root.updateMatrixWorld(true);
+  const invRoot = root.matrixWorld.clone().invert();
+  const isExcluded = (o: THREE.Object3D): boolean => {
+    if (!exclude || exclude.size === 0) return false;
+    let cur: THREE.Object3D | null = o;
+    while (cur) {
+      if (exclude.has(cur)) return true;
+      if (cur === root) break;
+      cur = cur.parent;
+    }
+    return false;
+  };
+  type Bucket = { mat: THREE.Material; cast: boolean; receive: boolean; meshes: THREE.Mesh[] };
+  const buckets = new Map<string, Bucket>();
+  const matIds = new Map<THREE.Material, number>();
+  let nextMatId = 1;
+  root.traverse((child) => {
+    const m = child as THREE.Mesh;
+    if (!m.isMesh || !m.visible || Array.isArray(m.material) || m.layers.mask !== 1) return;
+    if (isExcluded(m)) return;
+    let mid = matIds.get(m.material);
+    if (!mid) { mid = nextMatId++; matIds.set(m.material, mid); }
+    const key = `${mid}|${m.castShadow ? 1 : 0}|${m.receiveShadow ? 1 : 0}`;
+    let b = buckets.get(key);
+    if (!b) { b = { mat: m.material, cast: m.castShadow, receive: m.receiveShadow, meshes: [] }; buckets.set(key, b); }
+    b.meshes.push(m);
+  });
+  const rel = new THREE.Matrix4();
+  for (const b of buckets.values()) {
+    if (b.meshes.length < 2) continue;
+    const geoms: THREE.BufferGeometry[] = [];
+    for (const m of b.meshes) {
+      rel.multiplyMatrices(invRoot, m.matrixWorld);
+      const g = normalizeGeomForMerge(m.geometry);
+      g.applyMatrix4(rel);
+      geoms.push(g);
+    }
+    const merged = mergeGeometries(geoms, false);
+    for (const g of geoms) g.dispose();
+    if (!merged) continue;
+    const out = new THREE.Mesh(merged, b.mat);
+    out.castShadow = b.cast;
+    out.receiveShadow = b.receive;
+    root.add(out);
+    for (const m of b.meshes) m.parent?.remove(m);
+  }
+};
+
 const towerFromGlb = () => {
   if (!loadedThap) return tower();
   const root = loadedThap.scene.clone(true);
   convertTmMesh(root);
-  const tiers: Array<{ g: THREE.Object3D; lit: THREE.Object3D | null; y: number }> = [];
+  const tiers: Array<{ g: THREE.Object3D; lit: THREE.Object3D | null; staticMeshes: THREE.Object3D[]; y: number }> = [];
+  const lits = new Set<THREE.Object3D>();
   for (let i = 1; i <= 7; i++) {
     const tag = String(i).padStart(2, "0");
     const g = root.getObjectByName(`Tier_${tag}`);
     if (!g) continue;
     const lit = g.getObjectByName(`Tier_${tag}_Lit`) ?? null;
-    tiers.push({ g, lit, y: g.position.y });
+    if (lit) lits.add(lit);
+    const staticMeshes: THREE.Object3D[] = [];
+    g.traverse((c) => {
+      if ((c as THREE.Mesh).isMesh && c !== lit && !(lit && c.parent === lit)) staticMeshes.push(c);
+    });
+    tiers.push({ g, lit, staticMeshes, y: g.position.y });
   }
   if (tiers.length !== 7) return tower();
+  // Build a merged static shell for build >= 0.999 (all of ep11/ep09/ep12): 105 draw calls -> ~15 draw calls!
+  const baseObj = root.getObjectByName("Base") ?? null;
+  const mergedShell = new THREE.Group();
+  const shellSrc = root.clone(true);
+  const shellExclude = new Set<THREE.Object3D>();
+  for (let i = 1; i <= 7; i++) {
+    const tl = shellSrc.getObjectByName(`Tier_${String(i).padStart(2, "0")}_Lit`);
+    if (tl) shellExclude.add(tl);
+  }
+  mergeStaticByMaterial(shellSrc, shellExclude);
+  for (const c of [...shellSrc.children]) {
+    // Keep only the merged static meshes (skip excluded Tier_XX groups that only have Lit children left)
+    if ((c as THREE.Mesh).isMesh) mergedShell.add(c);
+    else {
+      c.traverse((sub) => {
+        if ((sub as THREE.Mesh).isMesh) {
+          let inLit = false;
+          let cur: THREE.Object3D | null = sub;
+          while (cur) { if (shellExclude.has(cur)) { inLit = true; break; } cur = cur.parent; }
+          if (!inLit) {
+            sub.updateMatrixWorld(true);
+            const g = normalizeGeomForMerge((sub as THREE.Mesh).geometry);
+            g.applyMatrix4(sub.matrixWorld);
+            const m = new THREE.Mesh(g, (sub as THREE.Mesh).material);
+            m.castShadow = sub.castShadow; m.receiveShadow = sub.receiveShadow;
+            mergedShell.add(m);
+          }
+        }
+      });
+    }
+  }
+  root.add(mergedShell);
   return {
     group: root,
-    pose: (build: number, lit: number) => tiers.forEach((q, i) => {
-      const k = clamp01(build * 7 - i), e = smoother(k);
-      q.g.visible = k > 0.001;
-      q.g.position.y = q.y + (1 - e) * 5;
-      if (q.lit) q.lit.visible = lit > i + 0.02;
-    }),
+    pose: (build: number, lit: number) => {
+      const rigid = build >= 0.999;
+      mergedShell.visible = rigid;
+      if (baseObj) baseObj.visible = !rigid;
+      tiers.forEach((q, i) => {
+        if (rigid) {
+          q.g.visible = true;
+          q.g.position.y = q.y;
+          q.g.scale.set(1, 1, 1);
+          for (const sm of q.staticMeshes) sm.visible = false;
+          if (q.lit) q.lit.visible = lit > i + 0.02;
+        } else {
+          const k = clamp01(build * 7 - i), e = smoother(k);
+          q.g.visible = k > 0.001;
+          q.g.position.y = q.y;
+          const sxz = 0.9 + 0.1 * e;
+          const sy = Math.max(0.01, e);
+          q.g.scale.set(sxz, sy, sxz);
+          for (const sm of q.staticMeshes) sm.visible = true;
+          if (q.lit) q.lit.visible = lit > i + 0.02;
+        }
+      });
+    },
+  };
+};
+
+const noInkTree = (obj: THREE.Object3D | null) => {
+  if (!obj) return;
+  obj.traverse((c) => {
+    const m = c as THREE.Mesh;
+    if (m.isMesh) {
+      m.layers.set(NOINK);
+      m.castShadow = false;
+      m.receiveShadow = false;
+    }
+  });
+};
+
+const cutTowerFromGlb = () => {
+  if (!loadedThapCut) return cutTower();
+  const root = loadedThapCut.scene.clone(true);
+  convertTmMesh(root);
+  const ladder = root.getObjectByName("Ladder_6_7") ?? null;
+  const ladderBasePos = ladder ? ladder.position.clone() : new THREE.Vector3();
+  const stopMark = root.getObjectByName("StopMark_T6") ?? null;
+  noInkTree(stopMark);
+  const topAura = root.getObjectByName("Tier_07_Aura") ?? null;
+  noInkTree(topAura);
+  let auraMat: THREE.MeshBasicMaterial | null = null;
+  if (topAura) {
+    auraMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffcf5a").multiplyScalar(1.45), transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide });
+    topAura.traverse((c) => {
+      const m = c as THREE.Mesh;
+      if (m.isMesh) m.material = auraMat!;
+    });
+  }
+  const tierLits: Array<THREE.Object3D | null> = [];
+  const tierHalos: Array<THREE.Object3D | null> = [];
+  for (let i = 1; i <= 7; i++) {
+    const tag = String(i).padStart(2, "0");
+    const tl = root.getObjectByName(`Tier_${tag}_Lit`) ?? null;
+    const th = root.getObjectByName(`Tier_${tag}_Halo`) ?? null;
+    noInkTree(th);
+    tierLits.push(tl);
+    tierHalos.push(th);
+  }
+  const dots: THREE.Object3D[] = [];
+  for (let i = 1; i <= 24; i++) {
+    const d = root.getObjectByName(`Stair_Dot_${String(i).padStart(2, "0")}`);
+    if (!d) break;
+    noInkTree(d);
+    dots.push(d);
+  }
+  // Merge all static cutaway parts (Base, Int_CutBody, Shrine_T1..T7) by material: ~80 draw calls -> ~15 draw calls.
+  const dynSet = new Set<THREE.Object3D>();
+  if (ladder) dynSet.add(ladder);
+  if (stopMark) dynSet.add(stopMark);
+  if (topAura) dynSet.add(topAura);
+  for (const x of tierLits) if (x) dynSet.add(x);
+  for (const x of tierHalos) if (x) dynSet.add(x);
+  for (const x of dots) dynSet.add(x);
+  mergeStaticByMaterial(root, dynSet);
+  return {
+    group: root,
+    pose: (opts?: { ladder?: number; lit?: number; topGlow?: number; stairGlow?: number }) => {
+      const lad = clamp01(opts?.ladder ?? 1);
+      if (ladder) {
+        const eLad = smoother(lad);
+        ladder.visible = lad > 0.01;
+        ladder.position.set(ladderBasePos.x, ladderBasePos.y + (1 - eLad) * 1.8, ladderBasePos.z + (1 - eLad) * 1.4);
+      }
+      const lit = opts?.lit ?? 7;
+      for (let i = 0; i < 7; i++) {
+        const on = lit > i + 0.05;
+        if (tierLits[i]) tierLits[i]!.visible = on;
+        if (tierHalos[i]) tierHalos[i]!.visible = lit < 7 ? on : false;
+      }
+      const sg = clamp01(opts?.stairGlow ?? 0);
+      dots.forEach((dm, idx) => {
+        const threshold = (idx + 0.3) / Math.max(1, dots.length);
+        dm.visible = sg > threshold;
+      });
+      if (stopMark) stopMark.visible = sg > 0.88;
+      const tg = clamp01(opts?.topGlow ?? 0);
+      if (topAura && auraMat) {
+        topAura.visible = tg > 0.02;
+        auraMat.opacity = 0.48 * tg;
+        topAura.scale.setScalar(0.82 + 0.3 * tg);
+      }
+    },
   };
 };
 
@@ -229,6 +451,7 @@ const tamQuanFromGlb = () => {
   const gate = gateSrc.clone(true);
   gate.position.set(0, 0, 0);
   convertTmMesh(gate);
+  mergeStaticByMaterial(gate);
   return gate;
 };
 
@@ -366,7 +589,7 @@ export const THIEN_MU: SetDef = {
     const steles46 = grp(); for (const s of [-1, 1]) place(steleHouse(), [s * 17.5, Y, -6], 0, steles46);
 
     // ---- Tháp Phước Duyên (Blender GLB hero), whole and cut open
-    const tw = towerFromGlb(), cut = cutTower(); place(tw.group, TM.TOWER); place(cut, TM.TOWER);
+    const tw = towerFromGlb(), cut = cutTowerFromGlb(); place(tw.group, TM.TOWER); place(cut.group, TM.TOWER);
 
     const siteAll = grp(); mk((b) => { // 1844: stacks of brick, a heap of sand
       for (const [x, z, n] of [[-9.6, -1.5, 3], [9.4, -2.6, 4], [8.2, 1.2, 2], [-10.4, -8, 4]] as const) for (let k = 0; k < n; k++) b.add(boxC(x + (k % 2) * 0.12, Y + 0.38 + k * 0.62, z, 2.5 - k * 0.28, 0.6, 1.5, 1.4), brick());
@@ -430,12 +653,19 @@ export const THIEN_MU: SetDef = {
     const F = dinhFromGlb(), frameG = grp(); F.group.scale.setScalar(0.98); frameG.add(F.group); F.pose(0, 0, true); F.base.visible = false;
     const daG = grp(), daShell = new THREE.Group(), [dx, , dz] = TM.DIATANG;
     mk((b) => b.add(boxC(dx, Y + 0.38, dz, 13.6, 0.78, 11.6, 3), S).add(boxC(dx, Y + 0.2, dz + 6.2, 6, 0.4, 0.9, 3), S), daG);
-    mk((b, l) => {
-      b.add(box(-5.6, 0.78, -4.6, 5.6, 5.0, -4.3), flat("#f0d9a2")); for (const s of [-1, 1]) b.add(box(Math.min(s * 5.6, s * 5.3), 0.78, -4.6, Math.max(s * 5.6, s * 5.3), 5.0, 2.4), flat("#ecd9ae")).add(rod([s * 5.6, 0.78, 4.6], [s * 5.6, 5.0, 4.6], 0.22, 10), lacquer()).add(rod([s * 1.9, 0.78, 4.6], [s * 1.9, 5.0, 4.6], 0.22, 10), lacquer());
-      b.add(boxC(0, 4.92, 4.6, 12, 0.32, 0.32), woodD()); tileRoof(b, 16.4, 13.8, 9.6, 4.9, 5.0, tileY()); ridgeSet(b, 9.6, 9.86);
-      b.add(boxC(0, 1.45, -3.2, 3.4, 1.35, 1.3), lacquer()).add(boxC(0, 2.16, -3.2, 3.7, 0.1, 1.5), gold()); buddha(b, at(0, 2.2, -3.2), 1.7); // seated golden figure on the altar
-      for (const s of [-1, 1]) { b.add(rod([s * 1.35, 2.2, -2.75], [s * 1.35, 2.75, -2.75], 0.06, 8), gold()); l.add(new THREE.SphereGeometry(0.11, 10, 8).translate(s * 1.35, 2.88, -2.75), glow("#ffd27a", 2.6)); }
-    }, daShell);
+    if (loadedDiaTang) {
+      const hero = loadedDiaTang.scene.clone(true);
+      convertTmMesh(hero);
+      mergeStaticByMaterial(hero);
+      daShell.add(hero);
+    } else {
+      mk((b, l) => {
+        b.add(box(-5.6, 0.78, -4.6, 5.6, 5.0, -4.3), flat("#f0d9a2")); for (const s of [-1, 1]) b.add(box(Math.min(s * 5.6, s * 5.3), 0.78, -4.6, Math.max(s * 5.6, s * 5.3), 5.0, 2.4), flat("#ecd9ae")).add(rod([s * 5.6, 0.78, 4.6], [s * 5.6, 5.0, 4.6], 0.22, 10), lacquer()).add(rod([s * 1.9, 0.78, 4.6], [s * 1.9, 5.0, 4.6], 0.22, 10), lacquer());
+        b.add(boxC(0, 4.92, 4.6, 12, 0.32, 0.32), woodD()); tileRoof(b, 16.4, 13.8, 9.6, 4.9, 5.0, tileY()); ridgeSet(b, 9.6, 9.86);
+        b.add(boxC(0, 1.45, -3.2, 3.4, 1.35, 1.3), lacquer()).add(boxC(0, 2.16, -3.2, 3.7, 0.1, 1.5), gold()); buddha(b, at(0, 2.2, -3.2), 1.7); // seated golden figure on the altar
+        for (const s of [-1, 1]) { b.add(rod([s * 1.35, 2.2, -2.75], [s * 1.35, 2.75, -2.75], 0.06, 8), gold()); l.add(new THREE.SphereGeometry(0.11, 10, 8).translate(s * 1.35, 2.88, -2.75), glow("#ffd27a", 2.6)); }
+      }, daShell);
+    }
     daShell.position.set(dx, Y, dz); daG.add(daShell);
 
     // ---- the Austin in its shelter
@@ -507,12 +737,32 @@ export const THIEN_MU: SetDef = {
     return {
       group: G,
       fogScale: 3.2,
+      shadowKey: (_t: number, p: SetParams, _light, sb) => {
+        const q = p as ThienMuParams, era = q.era ?? "now", built = era === "1844" || era === "now";
+        const dinhVisible = era === "1844" && q.carry === undefined && q.dinh !== false;
+        const boatsVisible = q.boats ?? built;
+        // Any time-driven shadow-caster visible inside or near the shadow frustum forces dynamic shadow updates.
+        if (
+          dinhVisible ||
+          q.village ||
+          q.vat ||
+          q.bamboo ||
+          (q.fleet && q.fleet.length > 0) ||
+          (q.strokes && q.strokes.length > 0) ||
+          (boatsVisible && sb.c.z + sb.r + 8 >= 48)
+        ) {
+          return null;
+        }
+        const lad = q.cut ? clamp01(q.cutLadder ?? 1).toFixed(4) : "0";
+        const sh = q.shrine === false ? "0" : q.shrine ? `${q.shrine.x},${q.shrine.z},${q.shrine.s}` : "1";
+        return `${era}|${q.cut ? 1 : 0}|${(q.tower ?? 1).toFixed(4)}|${lad}|${q.mainHall !== false ? 1 : 0}|${q.nen ? 1 : 0}|${(q.diaTang ?? -1).toFixed(4)}|${q.carry !== undefined ? q.carry.toFixed(4) : "x"}|${(q.burst ?? 0).toFixed(4)}|${(q.log ?? 0.7).toFixed(4)}|${q.wedding ? 1 : 0}|${q.altar ? 1 : 0}|${(q.temple ?? 1).toFixed(4)}|${sh}`;
+      },
       update: (t: number, p: SetParams, cam, light) => {
         const q = p as ThienMuParams, era = q.era ?? "now", built = era === "1844" || era === "now";
         wildG.visible = !built; shrineG.visible = era === "hill" || (era === "old" && (q.temple ?? 1) < 0.02); if (q.shrine === false) shrineG.visible = false; else { const k = q.shrine ?? { x: -9.5, z: -13, s: 1 }; shrineG.scale.setScalar(k.s); shrineG.position.set(k.x + 9.5 * k.s, (Y - 0.05) * (1 - k.s), k.z + 13 * k.s); } oldG.visible = era === "old"; if (oldG.visible) { const k = smoother(clamp01(q.temple ?? 1)); oldG.scale.set(1, Math.max(0.02, k), 1); oldG.position.y = Y * (1 - Math.max(0.02, k)); oldG.visible = k > 0.01; }
         baseG.visible = xixG.visible = built; hallG.visible = q.mainHall !== false; relicG.visible = built; b15.visible = built; steles46.visible = era === "now";
         // tower
-        const tk = q.tower ?? 1; tw.group.visible = built && !q.cut; cut.visible = built && !!q.cut; if (tw.group.visible) tw.pose(tk, q.towerLit ?? 0); siteAll.visible = built && tk < 0.999;
+        const tk = q.tower ?? 1; tw.group.visible = built && !q.cut; cut.group.visible = built && !!q.cut; if (tw.group.visible) tw.pose(tk, q.towerLit ?? 0); if (cut.group.visible) cut.pose({ ladder: q.cutLadder, lit: q.cutLit, topGlow: q.cutTopGlow, stairGlow: q.cutStairGlow }); siteAll.visible = built && tk < 0.999;
         if (siteAll.visible) { const grow = (g: THREE.Object3D, k: number) => { g.visible = k > 0.01; g.scale.y = Math.max(0.01, k); g.position.y = Y * (1 - g.scale.y); }; grow(siteAll, 1 - smoother(clamp01(tk * 7 - 6))); grow(ladderG, smoother(clamp01(tk * 7 - 1))); if (siteAll.scale.y < 0.02) siteAll.visible = false; }
         const rt = clamp01(q.route ?? 0); routeG.visible = rt > 0.004; if (routeG.visible) for (const s of routes) s.pose(rt);
         // đình: standing until 1904, an outline today

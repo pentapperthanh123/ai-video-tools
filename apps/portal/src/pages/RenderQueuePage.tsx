@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { RefreshCw, RotateCcw, Square, Terminal } from "lucide-react";
 import { api, formatTime } from "../api/client";
 import { FilterBar } from "../components/FilterBar";
@@ -64,58 +64,61 @@ export const RenderQueuePage: React.FC<RenderQueuePageProps> = ({ jobs, projects
   }, [pagedJobs, selectedId]);
 
   return (
-    <div className="stack" style={{ gap: 10 }}>
-      <FilterBar
-        searchValue={query}
-        onSearchChange={setQuery}
-        searchPlaceholder="Tìm job, tập, profile..."
-        filters={[
-          {
-            key: "status",
-            value: statusFilter,
-            onChange: setStatusFilter,
-            options: [
-              { value: "all", label: "Mọi trạng thái" },
-              ...(Object.entries(JOB_STATUS_META) as Array<[JobStatus, { label: string }]>).map(([value, meta]) => ({
-                value,
-                label: meta.label,
-              })),
-            ],
-          },
-          {
-            key: "project",
-            value: projectFilter,
-            onChange: setProjectFilter,
-            options: [{ value: "all", label: "Mọi dự án" }, ...projects.map((p) => ({ value: p.slug, label: p.slug }))],
-          },
-          {
-            key: "action",
-            value: actionFilter,
-            onChange: setActionFilter,
-            options: [{ value: "all", label: "Mọi lệnh" }, ...actionOptions.map((a) => ({ value: a, label: a }))],
-          },
-        ]}
-        onReset={() => {
-          setQuery("");
-          setStatusFilter("all");
-          setProjectFilter("all");
-          setActionFilter("all");
-        }}
-        rightSlot={
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={() => {
-              onRefresh();
-              refreshPaged();
-            }}
-          >
-            <RefreshCw size={13} /> Làm mới
-          </button>
-        }
-      />
+    <div className="list-page-shell">
+      <div className="list-page-filter">
+        <FilterBar
+          searchValue={query}
+          onSearchChange={setQuery}
+          searchPlaceholder="Tìm job, tập, profile..."
+          filters={[
+            {
+              key: "status",
+              value: statusFilter,
+              onChange: setStatusFilter,
+              options: [
+                { value: "all", label: "Mọi trạng thái" },
+                ...(Object.entries(JOB_STATUS_META) as Array<[JobStatus, { label: string }]>).map(([value, meta]) => ({
+                  value,
+                  label: meta.label,
+                })),
+              ],
+            },
+            {
+              key: "project",
+              value: projectFilter,
+              onChange: setProjectFilter,
+              options: [{ value: "all", label: "Mọi dự án" }, ...projects.map((p) => ({ value: p.slug, label: p.slug }))],
+            },
+            {
+              key: "action",
+              value: actionFilter,
+              onChange: setActionFilter,
+              options: [{ value: "all", label: "Mọi lệnh" }, ...actionOptions.map((a) => ({ value: a, label: a }))],
+            },
+          ]}
+          onReset={() => {
+            setQuery("");
+            setStatusFilter("all");
+            setProjectFilter("all");
+            setActionFilter("all");
+          }}
+          rightSlot={
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => {
+                onRefresh();
+                refreshPaged();
+              }}
+            >
+              <RefreshCw size={13} /> Làm mới
+            </button>
+          }
+        />
+      </div>
 
-      <div className="grid-2" style={{ gridTemplateColumns: "1.1fr 0.9fr", alignItems: "start" }}>
+      <div className="list-page-scroll">
+        <div className="grid-2" style={{ gridTemplateColumns: "1.1fr 0.9fr", alignItems: "start" }}>
         <section className="card">
           <div className="card-header">
             <div>
@@ -191,15 +194,18 @@ export const RenderQueuePage: React.FC<RenderQueuePageProps> = ({ jobs, projects
             <div className="empty-state">Chọn một job để xem log stdout/stderr.</div>
           )}
         </section>
+        </div>
       </div>
 
-      <PaginationBar
-        pagination={pagination}
-        onPageChange={setPage}
-        onPageSizeChange={setPageSize}
-        pageSizeOptions={[...PAGE_SIZE_OPTIONS.JOBS]}
-        itemLabel="job"
-      />
+      <div className="list-page-footer">
+        <PaginationBar
+          pagination={pagination}
+          onPageChange={setPage}
+          onPageSizeChange={setPageSize}
+          pageSizeOptions={[...PAGE_SIZE_OPTIONS.JOBS]}
+          itemLabel="job"
+        />
+      </div>
     </div>
   );
 };

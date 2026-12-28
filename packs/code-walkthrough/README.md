@@ -1,20 +1,22 @@
-# Pack `code-walkthrough` (STUB)
+# Pack `code-walkthrough`
 
-Giải thích code: khối code highlight, con trỏ dòng, diff.
+Giải thích code: khối code highlight (`CodeBlock`), con trỏ/pill làm nổi dòng (`LineFocus`), và so sánh diff (`DiffView`).
 
-Trạng thái hiện tại là **stub**: pack mới có hợp đồng (`pack.contract.ts`) và README này, chưa có component chạy được và chưa cài dependency nặng nào. `PackRegistry.require()` sẽ từ chối các pack đang ở trạng thái stub.
+Trạng thái: **active** (`v1.0.0`) — không cần cài thêm dependency ngoài (dùng tokenizer TypeScript đồng bộ theo frame).
 
-| Thành phần dự kiến | Lớp QA | Mô tả |
+| Thành phần | Lớp QA | Mô tả |
 |---|---|---|
-| `CodeBlock` | `ui_card` | Khối code có highlight |
-| `LineFocus` | `ui_pill` | Làm nổi dòng |
-| `DiffView` | `ui_card` | So sánh trước/sau |
+| `CodeBlock` | `ui_card` | Khối code có tô màu cú pháp, số dòng, highlight dòng, hiệu ứng gõ chữ |
+| `LineFocus` | `ui_pill` | Pill/con trỏ làm nổi dòng hoặc hàm đang được VO giải thích |
+| `DiffView` | `ui_card` | So sánh code trước/sau (`remove` / `add` / `context`) hiện dần theo frame |
 
-**Dependency dự kiến** (chỉ cài khi bắt tay làm pack; pin đúng version, không dùng `^`):
-- shiki (chưa cài)
+**Cách dùng:**
+```ts
+import { CodeBlock, LineFocus, DiffView } from "@packs/code-walkthrough";
+```
 
-**Quy tắc** (giống mọi pack):
+**Quy tắc:**
 - Chỉ import từ `core/`.
 - Không chứa tên riêng hay dữ kiện.
-- Vị trí tính theo tỉ lệ 0..1, màu và font lấy từ theme.
+- Màu và font lấy từ `ThemeTokens`.
 - Chuyển động tính từ `useCurrentFrame()`.

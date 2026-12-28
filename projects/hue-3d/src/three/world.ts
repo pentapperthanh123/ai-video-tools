@@ -44,6 +44,17 @@ export class HueWorld {
   private sets = new Map<string, SetInstance>();
   private cast: Cast;
   private ctx: SetCtx;
+  private noInkDirty = true;
+  private lastLight: string | null = null;
+  private lastShadowShot: string | null = null;
+  /** Deterministic shadow-map state key from the last update(); `null` = dynamic shadow-casters moved, must re-render shadowMap. */
+  shadowStateKey: string | null = null;
+
+  consumeNoInkCheck(): boolean {
+    if (!this.noInkDirty) return false;
+    this.noInkDirty = false;
+    return true;
+  }
 
   constructor(private defs: Readonly<Record<string, SetDef>>, mascotGltf: GLTF) {
     const R = this.root;
@@ -100,6 +111,7 @@ export class HueWorld {
       s.group.visible = false;
       this.root.add(s.group);
       this.sets.set(id, s);
+      this.noInkDirty = true;
     }
     return s;
   }
@@ -147,20 +159,27 @@ export class HueWorld {
     }
     const Rr = sb.r;
     void dist;
-    this.sun.position.copy(sb.c).addScaledVector(sunDir, 500); this.sun.target.position.copy(sb.c);
-    const sc = this.sun.shadow.camera;
-    sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 50; sc.far = 1100; sc.updateProjectionMatrix();
-    this.sun.shadow.bias = L.bias; this.sun.shadow.normalBias = L.normalBias * (Rr / 12);
+    if (this.lastShadowShot !== shot.id) {
+      this.lastShadowShot = shot.id;
+      this.sun.position.copy(sb.c).addScaledVector(sunDir, 500); this.sun.target.position.copy(sb.c);
+      const sc = this.sun.shadow.camera;
+      sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 50; sc.far = 1100; sc.updateProjectionMatrix();
+      this.sun.shadow.bias = L.bias; this.sun.shadow.normalBias = L.normalBias * (Rr / 12);
+    }
     TONE.uLitCol.value.set(...L.lit); TONE.uShadeCol.value.set(...L.shade); TONE.uShadeLift.value.set(...L.lift);
     TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...K.bounce); TONE.uSat.value = K.sat;
     FIGURE.uLitCol.value.set(...K.figure.lit); FIGURE.uShadeCol.value.set(...K.figure.shade); FIGURE.uShadeLift.value.set(...K.figure.lift);
     CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
     // ---- sky, fog, sun disc, clouds ----
-    const su = this.skyMat.uniforms;
-    K.sky.c.forEach((h, i) => untone(h, su["c" + i].value));
-    const e = K.sky.e.map((deg) => THREE.MathUtils.degToRad(deg));
-    su.e.value.set(e[1], e[2], e[3], e[4]);
+    const lightChanged = this.lastLight !== shot.light;
+    if (lightChanged) {
+      this.lastLight = shot.light;
+      const su = this.skyMat.uniforms;
+      K.sky.c.forEach((h, i) => untone(h, su["c" + i].value));
+      const e = K.sky.e.map((deg) => THREE.MathUtils.degToRad(deg));
+      su.e.value.set(e[1], e[2], e[3], e[4]);
+    }
     this.sky.position.copy(cam.position);
     const set = this.set(shot.set), fogK = set.fogScale ?? 1;
     untone(L.fog, this.fog.color); this.fog.near = L.fogNear * fogK; this.fog.far = L.fogFar * fogK;
@@ -173,20 +192,24 @@ export class HueWorld {
       this.sunHalo.position.copy(this.sunDisc.position); this.sunHalo.scale.setScalar(2 * 1800 * Math.tan(THREE.MathUtils.degToRad(24)));
       (this.sunHalo.material as THREE.SpriteMaterial).color.set(L.sunDisc).multiplyScalar(1.3);
     }
+    const cloudVisible = shot.light !== "night";
     for (let i = 0; i < this.clouds.length; i++) {
-      const m = this.clouds[i], mat = m.material as THREE.MeshBasicMaterial;
-      m.position.x += 0; // static clouds; they face the camera
-      m.lookAt(cam.position.x, m.position.y, cam.position.z);
-      mat.map = this.cloudMaps[shot.light][i % 4];
-      m.visible = shot.light !== "night";
+      const m = this.clouds[i];
+      if (lightChanged) (m.material as THREE.MeshBasicMaterial).map = this.cloudMaps[shot.light][i % 4];
+      m.visible = cloudVisible;
+      if (cloudVisible) m.lookAt(cam.position.x, m.position.y, cam.position.z);
     }
     // ---- water ----
     this.river.update(K.water, t, sunDir, cam);
     // ---- sets ----
     for (const [id, s] of this.sets) s.group.visible = id === shot.set;
-    set.update?.(t, shot.params ? shot.params(t) : {}, cam, shot.light);
+    const params = shot.params ? shot.params(t) : {};
+    set.update?.(t, params, cam, shot.light);
     // ---- cast ----
-    this.cast.update(t, shot.cast ?? [], shot.fx ?? [], cam);
+    const castRes = this.cast.update(t, shot.cast ?? [], shot.fx ?? [], cam);
+    if (castRes.spawned) this.noInkDirty = true;
+    const setShadowKey = castRes.hasShadowCaster ? null : (set.shadowKey?.(t, params, shot.light, sb) ?? null);
+    this.shadowStateKey = setShadowKey !== null ? `${shot.id}|${shot.set}|${setShadowKey}` : null;
     return c.look;
   }
 }

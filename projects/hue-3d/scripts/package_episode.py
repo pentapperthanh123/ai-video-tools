@@ -128,7 +128,7 @@ def used_audio() -> list[dict]:
     known |= {a["path"]: a for a in load(PROJECT / "assets/audio/sources_audio.json")["assets"]}
     rows, lost = [], []
     if SCORE in used:  # nhạc nền là bản ghép: ghi công đúng các bản gốc đã dùng
-        used = (used - {SCORE}) | {p["path"] for p in load(EP / "sfx/score.json")["parts"]}
+        used = (used - {SCORE}) | {p["path"] for p in load(EP / "sfx/score.json").get("parts", [])}
     for path in sorted(used):
         if path.startswith(f"episodes/{NAME}/sfx/"):
             rows.append({"path": path, "license": "Original", "source": "Tổng hợp bằng tools/synth_sfx.py, không dùng mẫu ghi âm"})

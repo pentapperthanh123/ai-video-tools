@@ -138,8 +138,8 @@ def check_episode(ep: str, safe_zones: dict[str, tuple[float, float, float, floa
                 if cid.startswith("C") and "." not in cid:
                     cid = cid.replace("C", "CH.c")
                 for field in [f.strip() for f in m_destr.group(1).split(",")]:
-                    if f in {"start", "end"} and f"{cid}.{f}" in env:
-                        local_env[f] = env[f"{cid}.{f}"]
+                    if field in {"start", "end"} and f"{cid}.{field}" in env:
+                        local_env[field] = env[f"{cid}.{field}"]
             for m_assign in re.finditer(r"(?:const|let)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*([^,;]+)", line):
                 lhs, rhs = m_assign.group(1), m_assign.group(2).strip()
                 if lhs in {"start", "end"} or lhs.startswith("cut") or re.match(r"^[tc]\d+$", lhs):

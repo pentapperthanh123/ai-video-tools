@@ -11,7 +11,10 @@
       "default_profile": "tiktok_9x16",
       "default_theme": "neo-brutalist-paper",
       "default_packs": [
-        "three-showcase"
+        "cartoon-3d-story",
+        "three-showcase",
+        "kinetic-captions",
+        "transitions-kit"
       ],
       "default_tts_voice": "hai-dang",
       "order": 1,
@@ -58,7 +61,10 @@
       "default_profile": "tiktok_9x16",
       "default_theme": "neo-brutalist-paper",
       "default_packs": [
-        "three-showcase"
+        "cartoon-3d-story",
+        "three-showcase",
+        "kinetic-captions",
+        "transitions-kit"
       ],
       "order": 2,
       "blueprintPath": "blueprints/3d-showcase",
@@ -101,9 +107,11 @@
       "color": "#8b5cf6",
       "icon": "code",
       "default_profile": "youtube_16x9",
-      "default_theme": "editorial-light",
+      "default_theme": "dark-tech",
       "default_packs": [
-        "code-walkthrough"
+        "code-walkthrough",
+        "kinetic-captions",
+        "transitions-kit"
       ],
       "order": 5,
       "blueprintPath": "blueprints/generic-explainer",

@@ -141,7 +141,10 @@ export class Cast {
   }
   private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
 
-  update(t: number, actors: readonly ActorSpec[], fx: readonly FxSpec[], cam: THREE.Camera) {
+  update(t: number, actors: readonly ActorSpec[], fx: readonly FxSpec[], cam: THREE.Camera): { readonly hasShadowCaster: boolean; readonly spawned: boolean } {
+    const prevMascots = this.mascots.length, prevFxs = this.fxs.length;
+    let prevFolks = 0;
+    for (const l of this.folks.values()) prevFolks += l.length;
     let im = 0, ifx = 0;
     const C = cam.position, used = new Map<number, number>();
     const blob = (x: number, y: number, z: number, w: number) => {
@@ -196,5 +199,11 @@ export class Cast {
     for (let i = ifx; i < this.fxs.length; i++) this.fxs[i].mesh.visible = false;
     this.pool.flush();
     for (let i = 0; i < ifx; i++) this.fxs[i].bind();
+    let curFolks = 0;
+    for (const l of this.folks.values()) curFolks += l.length;
+    return {
+      hasShadowCaster: im > 0 || used.size > 0,
+      spawned: this.mascots.length !== prevMascots || this.fxs.length !== prevFxs || curFolks !== prevFolks,
+    };
   }
 }

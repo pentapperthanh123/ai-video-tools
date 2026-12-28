@@ -48,10 +48,29 @@ declare global {
 const ep = EPISODES.find((e) => e.ep === ${JSON.stringify(epModule)});
 if (!ep) throw new Error("Episode not found: " + ${JSON.stringify(epModule)});
 
-export const rendered = ep.stills.map((s) => {
-  const Comp = s.component;
-  const html = ReactDOMServer.renderToStaticMarkup(React.createElement(Comp));
-  return { id: s.id, label: s.label, html };
+const markup = (Comp: React.FC, frame?: number) => {
+  (globalThis as any).__QA_FRAME__ = frame;
+  return ReactDOMServer.renderToStaticMarkup(React.createElement(Comp));
+};
+const textOf = (html: string) => html.replace(/<[^>]+>/g, "|").replace(/[|\\s]+/g, " ").trim();
+const STEP = 10;
+
+export const rendered = ep.stills.flatMap((s) => {
+  const html = markup(s.component);
+  if (html.includes("data-layer-type")) return [{ id: s.id, label: s.label, html }];
+  // Untagged scene (3D episodes): its text comes and goes inside one long still, so sample the whole window and keep
+  // the first, middle and last sample of every distinct set of texts.
+  const shot = ep.timeline?.find((q) => q.id === s.id);
+  if (!shot || shot.dur <= 1) return [{ id: s.id, label: s.label, html: markup(s.component, 0), untagged: true }];
+  const runs: Array<{ key: string; items: Array<{ frame: number; html: string }> }> = [];
+  for (let f = 1; f < shot.dur; f += STEP) {
+    const h = markup(s.component, f), key = textOf(h), last = runs[runs.length - 1];
+    if (last && last.key === key) last.items.push({ frame: f, html: h });
+    else runs.push({ key, items: [{ frame: f, html: h }] });
+  }
+  return runs.flatMap(({ items }) => [...new Set([0, items.length >> 1, items.length - 1])].map((i) => ({
+    id: s.id + "@" + items[i].frame, label: s.label + " · " + (items[i].frame / PROJECT.fps).toFixed(1) + " s", html: items[i].html, untagged: true,
+  })));
 });
 `;
   fs.writeFileSync(entryTsx, code, "utf8");
@@ -66,13 +85,16 @@ export const rendered = ep.stills.map((s) => {
         namespace: "google-fonts-stub",
       }));
       build.onLoad({ filter: /.*/, namespace: "google-fonts-stub" }, (args) => {
-        const fam = args.path.includes("Baloo2") ? "Baloo 2, sans-serif" : args.path.includes("Lora") ? "Lora, serif" : args.path.includes("Inter") ? "Inter, sans-serif" : "Be Vietnam Pro, sans-serif";
+        const fam = args.path.includes("Baloo2") ? '"Baloo 2", sans-serif' : args.path.includes("Lora") ? "Lora, serif" : args.path.includes("Inter") ? "Inter, sans-serif" : '"Be Vietnam Pro", sans-serif';
         return {
           contents: `export const loadFont = () => ({ fontFamily: ${JSON.stringify(fam)} });
 export const getInfo = () => ({ fontFamily: ${JSON.stringify(fam)}, subsets: ["latin", "latin-ext", "vietnamese"], fonts: { normal: Object.fromEntries(["100","200","300","400","500","600","700","800","900"].map((w) => [w, {}])) } });`,
           loader: "js",
         };
       });
+      // WebGL never runs here: the canvas is an empty box, only the HTML layer over it is measured.
+      build.onResolve({ filter: /^@remotion\/three$/ }, () => ({ path: "@remotion/three", namespace: "three-canvas-stub" }));
+      build.onLoad({ filter: /.*/, namespace: "three-canvas-stub" }, () => ({ contents: "export const ThreeCanvas = () => null;", loader: "js" }));
       build.onResolve({ filter: /^remotion$/ }, () => ({
         path: "remotion",
         namespace: "remotion-stub",
@@ -84,9 +106,13 @@ import React from "react";
 export const AbsoluteFill = ({ children, style, ...rest }) => React.createElement("div", { style: { position: "absolute", inset: 0, ...style }, ...rest }, children);
 export const Img = ({ src, style, ...rest }) => React.createElement("img", { src, style, ...rest });
 export const staticFile = (p) => p;
-export const useCurrentFrame = () => 99999;
+export const useCurrentFrame = () => globalThis.__QA_FRAME__ ?? 99999;
 export const useVideoConfig = () => ({ fps: 30, width: globalThis.__QA_W__ ?? 1080, height: globalThis.__QA_H__ ?? 1920, durationInFrames: 1800 });
 export const useDelayRender = () => ({ delayRender: () => 0, continueRender: () => undefined, cancelRender: () => undefined });
+export const delayRender = () => 0;
+export const continueRender = () => undefined;
+export const cancelRender = (e) => { throw e; };
+export const Html5Audio = () => null;
 export const Sequence = ({ children }) => React.createElement(React.Fragment, null, children);
 export const getRemotionEnvironment = () => ({ isStudio: false, isRendering: true });
 export const interpolate = (v, i, o) => o[o.length - 1];
@@ -112,9 +138,16 @@ export const Easing = { out: () => (x) => x, cubic: (x) => x };
     logLevel: "silent",
   });
 
+  // 3D modules paint canvas textures while they load; nothing of it is measured, so any call on this document is a no-op.
+  const inert = new Proxy(function () {}, { get: (_, k) => (k === Symbol.toPrimitive ? () => 0 : k === Symbol.iterator ? undefined : inert), apply: () => inert, construct: () => inert, set: () => true });
+  globalThis.document ??= inert;
   const mod = require(outJs);
   const stills = mod.rendered;
   const SIZE = mod.SIZE;
+
+  // Untagged scenes are judged on text boxes alone, so they need the real glyph widths.
+  const FONT_LINK = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Be+Vietnam+Pro:wght@700;800&display=block" />';
+  let fontsMissing = false;
 
   const browser = await openBrowser("chrome");
   const results = [];
@@ -133,6 +166,7 @@ export const Easing = { out: () => (x) => x, cubic: (x) => x };
 <html>
 <head>
 <meta charset="utf-8" />
+${st.untagged ? FONT_LINK : ""}
 <style>
   html, body { margin: 0; padding: 0; width: ${SIZE.w}px; height: ${SIZE.h}px; overflow: hidden; background: #F5EFE6; font-family: "Be Vietnam Pro", "Segoe UI", sans-serif; }
   * { box-sizing: border-box; }
@@ -148,6 +182,39 @@ export const Easing = { out: () => (x) => x, cubic: (x) => x };
         document.close();
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       }, htmlDoc);
+
+      if (st.untagged) {
+        const loaded = await page.evaluate(async () => {
+          const link = document.querySelector('link[rel="stylesheet"]');
+          const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+          if (link && !link.sheet) await Promise.race([new Promise((r) => { link.onload = r; link.onerror = r; }), wait(8000)]);
+          const got = await Promise.race([Promise.all(['800 40px "Baloo 2"', '800 40px "Be Vietnam Pro"'].map((f) => document.fonts.load(f, "Ổ khóa"))), wait(8000)]).catch(() => null);
+          return Boolean(got && got.every((g) => g.length > 0));
+        });
+        fontsMissing ||= !loaded;
+        const elements = await page.evaluate((SIZE) => {
+          const text = (el) => (el.textContent || "").replace(/\s+/g, " ").trim();
+          const abs = Array.from(document.querySelectorAll("#root div")).filter((el) => el.style.position === "absolute");
+          const blocks = abs.filter((el) => text(el) && !abs.some((o) => o !== el && el.contains(o) && text(o)));
+          // thin bars (progress line) carry no text but labels must not touch them
+          const bars = abs.filter((el) => !text(el) && el.offsetHeight <= 24 && el.offsetWidth > 100 && !blocks.some((b) => b.contains(el)) && !abs.some((o) => o !== el && o.contains(el) && o.offsetHeight <= 24));
+          const seen = (el) => { let o = 1; for (let e = el; e && e.id !== "root"; e = e.parentElement) o *= Number(getComputedStyle(e).opacity); return o > 0.5; };
+          // text painted onto a surface of the 3D scene (perspective transform) belongs to the picture, not to the UI
+          const flat = (el) => { for (let e = el; e && e.id !== "root"; e = e.parentElement) if (!new DOMMatrix(getComputedStyle(e).transform).is2D) return false; return true; };
+          return [...blocks, ...bars].filter((el) => seen(el) && flat(el)).map((el, i) => {
+            // size without the tilt: a rotated label's bounding rect is taller than the label itself
+            const r = el.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(el).transform), k = Math.hypot(m.a, m.b) || 1;
+            const w = el.offsetWidth * k, h = el.offsetHeight * k, t = text(el);
+            return {
+              layer_type: "ui_pill", id: t ? t.slice(0, 40) : `bar-${i}`, parent_id: null, text_excerpt: t.slice(0, 200),
+              text_overflow: Boolean(t) && el.scrollWidth > el.clientWidth + 4, citation: null,
+              bbox: { x: Math.round((r.left + r.right - w) / 2), y: Math.round((r.top + r.bottom - h) / 2), w: Math.round(w), h: Math.round(h) },
+            };
+          }).filter((e) => e.bbox.w > 0 && e.bbox.h > 0 && e.bbox.w < SIZE.w * 1.5);
+        }, SIZE);
+        results.push({ id: st.id, label: st.label, untagged: true, has_header: false, canvas_size: SIZE, panel_box: { x: 0, y: 0, ...SIZE }, elements, raw_bridges: [] });
+        continue;
+      }
 
       const geom = await page.evaluate((SIZE) => {
         const panel = document.querySelector('[data-panel-root="true"]');
@@ -291,6 +358,7 @@ export const Easing = { out: () => (x) => x, cubic: (x) => x };
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 
+  if (fontsMissing) console.warn("WARN: web fonts did not load, text widths are approximate.");
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   fs.writeFileSync(OUT_PATH, JSON.stringify({ project: PROJECT, ep: EP_FILTER, canvas_size: SIZE, scenes: results }, null, 2) + "\n", "utf8");
   console.log(`Inspected ${results.length} scenes -> ${OUT_PATH}`);
