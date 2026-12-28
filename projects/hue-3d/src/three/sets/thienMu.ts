@@ -369,6 +369,31 @@ const noInkTree = (obj: THREE.Object3D | null) => {
   });
 };
 
+let SOFT_DISC: THREE.CanvasTexture | null = null;
+/** round glow that fades to nothing at its rim */
+const softDisc = () => {
+  if (SOFT_DISC) return SOFT_DISC;
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const g = c.getContext("2d")!, r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.45, "rgba(255,255,255,0.62)"); r.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+  return (SOFT_DISC = new THREE.CanvasTexture(c));
+};
+
+/** paints every step of the stairs in one of two light tones and the pillar in brick: in one colour the flight reads as a lump */
+const paintSteps = (g: THREE.BufferGeometry) => {
+  const p = g.getAttribute("position"), ix = g.index!, ids = new Map<string, number>(), par: number[] = [], id: number[] = [];
+  const find = (x: number): number => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
+  for (let i = 0; i < p.count; i++) { const k = `${p.getX(i).toFixed(3)},${p.getY(i).toFixed(3)},${p.getZ(i).toFixed(3)}`; let q = ids.get(k); if (q === undefined) { q = par.length; ids.set(k, q); par.push(q); } id.push(q); }
+  for (let i = 0; i < ix.count; i += 3) { const a = find(id[ix.getX(i)]); par[find(id[ix.getX(i + 1)])] = a; par[find(id[ix.getX(i + 2)])] = a; }
+  const parts = new Map<number, { lo: number; hi: number }>();
+  for (let i = 0; i < p.count; i++) { const k = find(id[i]), y = p.getY(i), q = parts.get(k); if (q) { q.lo = Math.min(q.lo, y); q.hi = Math.max(q.hi, y); } else parts.set(k, { lo: y, hi: y }); }
+  const steps = [...parts].filter(([, q]) => q.hi - q.lo < 1).sort((a, b) => a[1].lo - b[1].lo).map(([k]) => k);
+  const tone = new Map(steps.map((k, i) => [k, new THREE.Color(i % 2 ? "#dc9a62" : "#f6cfa0")])), pillar = new THREE.Color("#bf5230"), col = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) (tone.get(find(id[i])) ?? pillar).toArray(col, 3 * i);
+  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+};
+
 const cutTowerFromGlb = () => {
   if (!loadedThapCut) return cutTower();
   const root = loadedThapCut.scene.clone(true);
@@ -379,14 +404,25 @@ const cutTowerFromGlb = () => {
   noInkTree(stopMark);
   const topAura = root.getObjectByName("Tier_07_Aura") ?? null;
   noInkTree(topAura);
-  let auraMat: THREE.MeshBasicMaterial | null = null;
-  if (topAura) {
-    auraMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffcf5a").multiplyScalar(1.45), transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide });
-    topAura.traverse((c) => {
-      const m = c as THREE.Mesh;
-      if (m.isMesh) m.material = auraMat!;
-    });
-  }
+  // the disc of the model has its origin at the foot of the tower, so scaling it moves it through the floors: a soft glow
+  // on its own plane takes its place, right behind the statue of the 7th storey
+  if (topAura) topAura.visible = false;
+  const auraMat = new THREE.MeshBasicMaterial({ map: softDisc(), color: new THREE.Color("#ffc94a").multiplyScalar(1.5), transparent: true, opacity: 0, depthWrite: false });
+  const aura = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), auraMat);
+  aura.position.set(0.24, 18.72, -1.0); aura.layers.set(NOINK);
+  // the gilded parts stand in the shade of the rooms: light of their own keeps them gold instead of brown
+  const gilt = twoTone(new THREE.MeshPhongMaterial({ color: "#f6b52c", specular: "#c9a860", shininess: 40, emissive: "#8a4f08" }), 0.25);
+  // the rows of roof tiles throw a ragged saw-tooth shadow on the stairs and their pillar: they take none
+  const stairs: THREE.Mesh[] = [], stepM = twoTone(new THREE.MeshLambertMaterial({ vertexColors: true }), 1.0), treadM = twoTone(new THREE.MeshLambertMaterial({ color: "#7d3f1d" }), 1.0);
+  const plain = new Set(["TM_Brick", "TM_BrickStair", "TM_WoodTread"].map((k) => TM_MAT_CACHE.get(k)));
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || Array.isArray(m.material)) return;
+    if (plain.has(m.material)) m.receiveShadow = false;
+    if (m.material === TM_MAT_CACHE.get("TM_BrickStair") && m.geometry.index) { m.geometry = m.geometry.clone(); paintSteps(m.geometry); m.material = stepM; stairs.push(m); }
+    else if (m.material === TM_MAT_CACHE.get("TM_WoodTread")) m.material = treadM;
+    if (m.material === TM_MAT_CACHE.get("TM_Gold")) m.material = gilt;
+  });
   const tierLits: Array<THREE.Object3D | null> = [];
   const tierHalos: Array<THREE.Object3D | null> = [];
   for (let i = 1; i <= 7; i++) {
@@ -406,6 +442,7 @@ const cutTowerFromGlb = () => {
   }
   // Merge all static cutaway parts (Base, Int_CutBody, Shrine_T1..T7) by material: ~80 draw calls -> ~15 draw calls.
   const dynSet = new Set<THREE.Object3D>();
+  for (const x of stairs) dynSet.add(x); // the merge drops vertex colours
   if (ladder) dynSet.add(ladder);
   if (stopMark) dynSet.add(stopMark);
   if (topAura) dynSet.add(topAura);
@@ -413,6 +450,7 @@ const cutTowerFromGlb = () => {
   for (const x of tierHalos) if (x) dynSet.add(x);
   for (const x of dots) dynSet.add(x);
   mergeStaticByMaterial(root, dynSet);
+  root.add(aura);
   return {
     group: root,
     pose: (opts?: { ladder?: number; lit?: number; topGlow?: number; stairGlow?: number }) => {
@@ -429,17 +467,13 @@ const cutTowerFromGlb = () => {
         if (tierHalos[i]) tierHalos[i]!.visible = lit < 7 ? on : false;
       }
       const sg = clamp01(opts?.stairGlow ?? 0);
-      dots.forEach((dm, idx) => {
-        const threshold = (idx + 0.3) / Math.max(1, dots.length);
-        dm.visible = sg > threshold;
-      });
+      // a light runs up the stairs and is gone when it reaches the 6th storey; dots that stay read as stray blobs
+      dots.forEach((dm, idx) => { const q = sg * (dots.length + 2) - idx; dm.visible = q > 0 && q < 2.4 && sg < 0.999; });
       if (stopMark) stopMark.visible = sg > 0.88;
       const tg = clamp01(opts?.topGlow ?? 0);
-      if (topAura && auraMat) {
-        topAura.visible = tg > 0.02;
-        auraMat.opacity = 0.48 * tg;
-        topAura.scale.setScalar(0.82 + 0.3 * tg);
-      }
+      aura.visible = tg > 0.02;
+      auraMat.opacity = 0.9 * tg;
+      aura.scale.setScalar(2.2 + 0.7 * tg);
     },
   };
 };

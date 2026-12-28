@@ -20,7 +20,7 @@ const K_CHOT = say("Không phải") - 0.1;
 
 export const SHOTS: readonly ShotSpec[] = [
   { // 1. exterior hero establishing shot of Tháp Phước Duyên (spire clear below title)
-    id: "c1a", a: 0, b: K_CUT, set: S, light: "day", sunAz: -142, sunEl: 26,
+    id: "c1a", a: 0, b: K_CUT, set: S, light: "day", sunAz: -142, sunEl: 26, blur: 0,
     params: () => P({ era: "now", dinh: false }),
     cast: [meo(0, K_CUT, CAT, [[0, "pointing"], [B.c1_bay - 0.1, "surprised"]], { turn: 0.25, h: 2.6 })],
     cam: [
@@ -29,7 +29,7 @@ export const SHOTS: readonly ShotSpec[] = [
     ],
   },
   { // 2. cutaway reveal: spiral stairs climb 1→6 and stop, ladder drops in on beat
-    id: "c1b", a: K_CUT, b: K_HOI, set: S, light: "day", sunAz: -146, sunEl: 24, focus: [0, 22.8, -8],
+    id: "c1b", a: K_CUT, b: K_HOI, set: S, light: "day", sunAz: -146, sunEl: 24, blur: 0, focus: [0, 22.8, -8],
     params: (t) => P({
       era: "now",
       dinh: false,
@@ -47,16 +47,16 @@ export const SHOTS: readonly ShotSpec[] = [
     ],
   },
   { // 3. Mèo Mệ asks why tier 7 has no fixed staircase (21 m height line, entire tower clear below title!)
-    id: "c1c", a: K_HOI, b: C1.end, set: S, light: "day", sunAz: -140, sunEl: 24,
+    id: "c1c", a: K_HOI, b: C1.end, set: S, light: "day", sunAz: -140, sunEl: 24, blur: 0,
     params: () => P({ era: "now", dinh: false, cut: true, cutLadder: 0, cutStairGlow: 1, cutLit: 7, cutTopGlow: 0.35 }),
     cast: [meo(K_HOI, C1.end, CAT, [[0, "neutral"], [B.c1_hoi - 0.12, "shrug_question"]], { turn: 0.2, h: 2.6 })],
     cam: [
-      { t: K_HOI, pos: [2.4, 18.4, 32.8], look: [0, 23.5, -8], fov: 50 },
-      { t: C1.end, pos: [3.2, 18.8, 31.8], look: [0, 23.4, -8], fov: 50 },
+      { t: K_HOI, pos: [2.4, 18.6, 30.8], look: [0, 23.9, -8], fov: 50 },
+      { t: C1.end, pos: [3.0, 18.9, 30.2], look: [0, 23.9, -8], fov: 50 },
     ],
   },
   { // 4. 1844 Từ Nhân, later renamed Phước Duyên, orbiting the 8-sided exterior GLB tower (clean sky headroom)
-    id: "c2a", a: C2.start, b: C2.end, set: S, light: "golden", sunAz: 132, sunEl: 22,
+    id: "c2a", a: C2.start, b: C2.end, set: S, light: "golden", sunAz: 132, sunEl: 22, blur: 0,
     params: (t) => P({ era: "now", dinh: false, towerLit: clamp01((t - B.c2_vesau) / 1.0) * 7 }),
     cam: [
       { t: C2.start, pos: [-17.2, 19.5, 21.5], look: [0, 25.4, -8], fov: 54 },
@@ -66,7 +66,7 @@ export const SHOTS: readonly ShotSpec[] = [
     ],
   },
   { // 5. cutaway tiers 1→7 lighting up one by one (Quá Khứ Thất Phật)
-    id: "c3a", a: C3.start, b: K_T7, set: S, light: "golden", sunAz: -146, sunEl: 22, focus: [0, 20, -8],
+    id: "c3a", a: C3.start, b: K_T7, set: S, light: "golden", sunAz: -146, sunEl: 22, blur: 0, focus: [0, 20, -8],
     params: (t) => P({
       era: "now",
       dinh: false,
@@ -83,7 +83,7 @@ export const SHOTS: readonly ShotSpec[] = [
     ],
   },
   { // 6. tight heroic push-in on tier 7 (the golden statue of the legend — crown clear below title!)
-    id: "c3b", a: K_T7, b: C3.end, set: S, light: "golden", sunAz: -148, sunEl: 20, focus: [0, 27.3, -8.8],
+    id: "c3b", a: K_T7, b: C3.end, set: S, light: "golden", sunAz: -148, sunEl: 20, blur: 0, focus: [0, 27.3, -8.8],
     params: (t) => P({
       era: "now",
       dinh: false,
@@ -98,7 +98,7 @@ export const SHOTS: readonly ShotSpec[] = [
     ],
   },
   { // 7. wide cutaway diagram: 3-party security (Chánh tổng T1, Bộ Lễ T7, Bộ Công ladder 6→7)
-    id: "c4a", a: C4.start, b: K_LV, set: S, light: "day", sunAz: -144, sunEl: 26,
+    id: "c4a", a: C4.start, b: K_LV, set: S, light: "day", sunAz: -144, sunEl: 26, blur: 0,
     params: (t) => P({
       era: "now",
       dinh: false,
@@ -120,13 +120,13 @@ export const SHOTS: readonly ShotSpec[] = [
     ],
   },
   { // 8. all three sides present: ladder locks cleanly into tier 6→7, golden sanctuary opens (spire clear below title!)
-    id: "c4b", a: K_LV, b: C4.end, set: S, light: "golden", sunAz: -146, sunEl: 24, focus: [0, 26.2, -8.5],
+    id: "c4b", a: K_LV, b: C4.end, set: S, light: "golden", sunAz: -146, sunEl: 24, blur: 0, focus: [0, 26.2, -8.5],
     params: (t) => P({
       era: "now",
       dinh: false,
       cut: true,
       cutLit: 7,
-      cutStairGlow: 1,
+      cutStairGlow: 0,
       cutLadder: clamp01((t - T_LADDER[2]) / 0.55),
       cutTopGlow: 0.25 + 0.75 * ramp(t, B.c4_mocua - 0.35, 0.7),
     }),
@@ -137,16 +137,16 @@ export const SHOTS: readonly ShotSpec[] = [
     ],
   },
   { // 9. closing shot part 1: outer shell closed again, looking up at tier 7
-    id: "c5a", a: C5.start, b: K_CHOT, set: S, light: "day", sunAz: -140, sunEl: 28,
-    params: () => P({ era: "now", dinh: false, towerLit: 7 }),
+    id: "c5a", a: C5.start, b: K_CHOT, set: S, light: "day", sunAz: -140, sunEl: 28, blur: 0,
+    params: () => P({ era: "now", dinh: false }),
     cam: [
       { t: C5.start, pos: [3.2, 14.6, 22.8], look: [0, 23.0, -8], fov: 50 },
       { t: K_CHOT, pos: [2.8, 16.2, 25.8], look: [0, 24.2, -8], fov: 49 },
     ],
   },
   { // 10. closing payoff: Mèo Mệ waves in front of the full tower (spire clear below text!)
-    id: "c5b", a: K_CHOT, b: END, set: S, light: "day", sunAz: -140, sunEl: 26,
-    params: () => P({ era: "now", dinh: false, towerLit: 7 }),
+    id: "c5b", a: K_CHOT, b: END, set: S, light: "day", sunAz: -140, sunEl: 26, blur: 0,
+    params: () => P({ era: "now", dinh: false }),
     cast: [meo(K_CHOT, END, CAT, [[0, "pointing"], [B.c5_okhoa, "neutral"]], { turn: 0.25, h: 2.6 })],
     cam: [
       { t: K_CHOT, pos: [3.6, 17.6, 31.5], look: [0, 24.0, -8], fov: 50 },

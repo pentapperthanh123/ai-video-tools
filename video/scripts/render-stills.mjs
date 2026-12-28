@@ -16,6 +16,9 @@ import { ENTRY_POINT, STUDIO_ROOT, makeArg, projectConfig, projectId, projectPat
 const args = process.argv.slice(2);
 const arg = makeArg(args);
 const PROJECT = projectId(arg("project"));
+// --scale 2 draws a still at twice the size (then shrink it: smoother ink lines); default 1.
+const SCALE = Number(arg("scale") ?? 1);
+if (!(SCALE > 0 && SCALE <= 4)) throw new Error(`--scale must be between 0 and 4: ${arg("scale")}`);
 
 const resolveFromCwd = (p) => (p ? path.resolve(process.cwd(), p) : null);
 
@@ -101,6 +104,7 @@ const main = async () => {
         output: path.resolve(job.out),
         frame: job.frame ?? 0,
         imageFormat: "png",
+        scale: SCALE,
         overwrite: true,
         chromiumOptions: { gl: "angle" },
         timeoutInMilliseconds: 120000,

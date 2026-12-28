@@ -16,10 +16,10 @@ const Chapter1: React.FC = () => {
     <>
       <Big at={say("tới bảy tầng") - 0.05} until={a.b} y={322} size={112} color={GOLD} r={-2}>THÁP 7 TẦNG</Big>
       <Tag shot={b} at={B.c1_sau - 0.05} until={b.b} world={[-0.9, 24.4, -8]} size={46} bg={RED} fg={PAPER} dir="up" far={30} dx={-320}>DỪNG Ở TẦNG 6</Tag>
-      <Tag shot={b} at={say("phải bắc thang") - 0.05} until={b.b} world={[-0.8, 25.8, -7.8]} size={46} bg={GOLD} fg={INK} dir="down" far={-55} dx={330}>BẮC THANG RỜI!</Tag>
+      <Tag shot={b} at={say("phải bắc thang") - 0.05} until={b.b} world={[-0.8, 25.9, -7.8]} size={38} bg={GOLD} fg={INK} dir="up" far={105} dx={-300}>BẮC THANG RỜI!</Tag>
       <Pill x={W / 2} y={ROW1} at={B.c1_21m - 0.2} until={end} size={44} bg={INK}>Cao 21 mét</Pill>
       <Dim shot={c} a={[5.8, 10.5, -8]} b={[5.8, 31.8, -8]} at={B.c1_21m - 0.1} until={end} color={GOLD} width={9} />
-      <Stamp x={W / 2} y={416} at={say("răng lại chừa") - 0.1} until={end} size={58} color={RED} r={-2}>VÌ SAO CHỪA TẦNG CUỐI?</Stamp>
+      <Stamp x={W / 2} y={416} at={say("sao lại chừa") - 0.1} until={end} size={58} color={RED} r={-2}>VÌ SAO CHỪA TẦNG CUỐI?</Stamp>
     </>
   );
 };
@@ -68,8 +68,8 @@ const Chapter4: React.FC = () => {
       {!isLv ? (
         <>
           <Tag shot={a} at={B.c4_chanhtong - 0.15} until={a.b} world={[0, 12.2, -5.0]} size={42} bg={GOLD} fg={INK} dir="up" far={70} dx={-250}>① Chánh tổng — Khóa tầng 1</Tag>
-          <Tag shot={a} at={B.c4_bole - 0.15} until={a.b} world={[1.45, 27.0, -7.8]} size={40} bg={BLUE} fg={PAPER} dir="up" far={70} dx={320}>② Bộ Lễ — Khóa tầng 7</Tag>
-          <Tag shot={a} at={B.c4_bocong - 0.15} until={a.b} world={[-1.0, 25.4, -7.6]} size={36} bg={GREEN} fg={PAPER} dir="up" far={-30} dx={-360}>③ Bộ Công — Thang gỗ</Tag>
+          <Tag shot={a} at={B.c4_bole - 0.15} until={a.b} world={[1.45, 27.0, -7.8]} size={38} bg={BLUE} fg={PAPER} dir="up" far={215} dx={250}>② Bộ Lễ — Khóa tầng 7</Tag>
+          <Tag shot={a} at={B.c4_bocong - 0.15} until={a.b} world={[-1.0, 25.4, -7.6]} size={36} bg={GREEN} fg={PAPER} dir="up" far={-30} dx={-330}>③ Bộ Công — Thang</Tag>
         </>
       ) : null}
       <Big at={B.c4_baben - 0.15} until={end} y={306} size={74} color={GOLD} r={-2}>PHẢI ĐỦ CẢ BA BÊN</Big>
@@ -84,7 +84,7 @@ const Chapter5: React.FC = () => {
     <>
       <Pill x={W / 2} y={ROW1} at={say("Lần tới đứng") + 0.35} until={B.c5_okhoa - 0.25} size={44} bg={INK}>Lần tới ghé tháp Phước Duyên</Pill>
       <Big at={B.c5_okhoa - 0.25} until={end} y={322} size={102} color={GOLD} r={-2}>Ổ KHÓA 3 TẦNG</Big>
-      <Pill x={W / 2} y={454} at={say("của người xưa") - 0.05} until={end} size={44} bg={RED}>Của người xưa đó nha</Pill>
+      <Pill x={W / 2} y={454} at={say("của người xưa") - 0.05} until={end} size={44} bg={RED}>Của người xưa</Pill>
     </>
   );
 };

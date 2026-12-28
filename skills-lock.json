@@ -193,6 +193,12 @@
       "sourceType": "github",
       "skillPath": "skills/translationese-cleaner-vi/SKILL.md",
       "computedHash": "76630a210b37828c2fce6012ec82e1842ef865f5a335699244cdd43039fa6e7e"
+    },
+    "watch": {
+      "source": "oxbshw/watch-skill",
+      "sourceType": "github",
+      "skillPath": "skills/watch/SKILL.md",
+      "computedHash": "f48c33110541e25575d53fea08fe60c07145b7499d7e04d23f278aecfa013ac5"
     }
   }
 }
