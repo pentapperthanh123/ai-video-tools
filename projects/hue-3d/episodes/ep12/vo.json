@@ -1,9 +1,9 @@
 {
   "_doc": [
-    "EP12 v4 (25/12/2026): kể ngắn chuyện tình trong lời đồn, thêm ý kiến Phan Thuận An (VTC News 2018), giờ thỉnh chuông (Khuông Việt 2021, Người Lao Động 2019), bỏ câu 'đã nhắc ở tập trước'."
+    "EP12 v6 (29/12/2026): bản mở rộng ~2 phút giải mã toàn tập lời đồn chia tay khi đi chùa Thiên Mụ (6 hồi: hook nghịch lý Chùa Hà vs Thiên Mụ & đám cưới trong chùa -> tích cũ bến sông -> NNC Hồ Vĩnh & Lễ hằng thuận -> NNC Phan Thuận An & mẹo cảnh giác chốn cây rậm xưa -> tâm lý học thiên kiến xác nhận & tự ám thị -> 2 quả chuông 1710/1815, phép toán 6x3x2x3=108 phiền não & thơ vua Thiệu Trị). Giọng toàn dân (Level 1) đồng nhất với ep11."
   ],
   "ep": "ep12",
-  "version": 5,
+  "version": 6,
   "engine": "vieneu",
   "voice": "hai-dang",
   "tempo": 1.0,
@@ -15,22 +15,26 @@
   "chapters": [
     {
       "id": "c1",
-      "title": "Lời nguyền chia tay?"
+      "title": "Đồn chia tay?"
     },
     {
       "id": "c2",
-      "title": "Chuyện tình dang dở"
+      "title": "Tích cũ bến sông"
     },
     {
       "id": "c3",
-      "title": "Chỉ là lời đồn"
+      "title": "Lễ Hằng Thuận"
     },
     {
       "id": "c4",
-      "title": "Quả chuông 1815"
+      "title": "Mẹo của người xưa"
     },
     {
       "id": "c5",
+      "title": "Sao vẫn chia tay?"
+    },
+    {
+      "id": "c6",
       "title": "108 tiếng chuông"
     }
   ],
@@ -38,47 +42,51 @@
     {
       "id": "ep12-c1-hook",
       "chapter": "c1",
-      "displayText": "Đang yêu thì đừng dắt nhau lên chùa Thiên Mụ, kẻo chia tay! Câu này chắc bạn nghe rồi.",
-      "spokenText": "Đang yêu thì đừng dắt nhau lên chùa Thiên Mụ, kẻo chia tay! Câu này chắc bạn nghe rồi.",
-      "text": "Đang yêu thì đừng dắt nhau lên chùa Thiên Mụ, kẻo chia tay! Câu này chắc bạn nghe rồi.",
+      "displayText": "Trên mạng hay đùa nhau: \"Muốn có người yêu đi chùa Hà, muốn chia tay cứ lên chùa Thiên Mụ!\" Nhưng có một nghịch lý ít ai ngờ: chính tại ngôi chùa bị đồn chia rẽ tình duyên này, lại từng diễn ra lễ Hằng Thuận, nghi lễ cầu phúc kết duyên của nhà Phật!",
+      "spokenText": "Trên mạng hay đùa nhau: muốn có người yêu đi chùa Hà, muốn chia tay cứ lên chùa Thiên Mụ! Nhưng có một nghịch lý ít ai ngờ: chính tại ngôi chùa bị đồn chia rẽ tình duyên này, lại từng diễn ra lễ Hằng Thuận, nghi lễ cầu phúc kết duyên của nhà Phật!",
+      "text": "Trên mạng hay đùa nhau: muốn có người yêu đi chùa Hà, muốn chia tay cứ lên chùa Thiên Mụ! Nhưng có một nghịch lý ít ai ngờ: chính tại ngôi chùa bị đồn chia rẽ tình duyên này, lại từng diễn ra lễ Hằng Thuận, nghi lễ cầu phúc kết duyên của nhà Phật!",
       "captions": [
-        "Đang yêu thì đừng dắt nhau",
-        "lên chùa Thiên Mụ, kẻo chia tay!",
-        "Câu này chắc bạn nghe rồi."
+        "Trên mạng hay đùa nhau: \"Muốn có người",
+        "yêu đi chùa Hà, muốn chia tay cứ lên",
+        "chùa Thiên Mụ!\" Nhưng có một nghịch lý",
+        "ít ai ngờ: chính tại ngôi chùa bị đồn",
+        "chia rẽ tình duyên này, lại từng diễn ra",
+        "lễ Hằng Thuận, nghi lễ cầu phúc kết",
+        "duyên của nhà Phật!"
       ],
       "phrases": [
         {
-          "say": "Đang yêu thì đừng dắt nhau lên chùa Thiên Mụ, kẻo chia tay!",
+          "say": "Trên mạng hay đùa nhau: muốn có người yêu đi chùa Hà, muốn chia tay cứ lên chùa Thiên Mụ!",
           "pause": 0.26,
           "comma": 0.18,
-          "temperature": 0.87,
+          "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.04,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "Mở bằng câu đùa viral 2 ngôi chùa"
+          }
+        },
+        {
+          "say": "Nhưng có một nghịch lý ít ai ngờ: chính tại ngôi chùa bị đồn chia rẽ tình duyên này, lại từng diễn ra lễ Hằng Thuận, nghi lễ cầu phúc kết duyên của nhà Phật!",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.88,
+          "top_k": 28,
+          "top_p": 0.95,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
           "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "mo_dau",
+            "style": "bat_ngo",
             "energy": 3,
-            "why": "Nhại lời đồn, tinh nghịch"
-          }
-        },
-        {
-          "say": "Câu này chắc bạn nghe rồi.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.88,
-          "top_k": 30,
-          "top_p": 0.95,
-          "repetition_penalty": 1.18,
-          "pause_scale": 1.0,
-          "speed": 1.02,
-          "take": 1,
-          "delivery": {
-            "style": "vui",
-            "energy": 2,
-            "why": "Bắt chuyện"
+            "why": "Lật kèo chuẩn xác bằng lễ Hằng Thuận"
           }
         }
       ],
@@ -87,55 +95,73 @@
     {
       "id": "ep12-c2-chuyen",
       "chapter": "c2",
-      "displayText": "Chuyện kể rằng có đôi trai gái thương nhau mà bị gia đình ngăn cấm. Chàng trai mất, cô gái bị ép lấy người khác. Từ đó, linh hồn chàng ở lại chùa, chia rẽ những đôi yêu nhau tới đây.",
-      "spokenText": "Chuyện kể rằng có đôi trai gái thương nhau mà bị gia đình ngăn cấm. Chàng trai mất, cô gái bị ép lấy người khác. Từ đó, linh hồn chàng ở lại chùa, chia rẽ những đôi yêu nhau tới đây.",
-      "text": "Chuyện kể rằng có đôi trai gái thương nhau mà bị gia đình ngăn cấm. Chàng trai mất, cô gái bị ép lấy người khác. Từ đó, linh hồn chàng ở lại chùa, chia rẽ những đôi yêu nhau tới đây.",
+      "displayText": "Lời đồn này từ đâu ra? Dân gian kể tích xưa: đôi trai gái thương nhau bị gia đình cấm cản vì môn đăng hộ đối, hẹn ra bến sông trước chùa quyên sinh. Chàng trai mất, cô gái được cứu rồi bị ép gả đi. Từ đó, người ta thêu dệt oan hồn chàng vất vưởng nơi cửa chùa, chia rẽ mọi đôi yêu nhau tới đây.",
+      "spokenText": "Lời đồn này từ đâu ra? Dân gian kể tích xưa: đôi trai gái thương nhau bị gia đình cấm cản vì môn đăng hộ đối, hẹn ra bến sông trước chùa quyên sinh. Chàng trai mất, cô gái được cứu rồi bị ép gả đi. Từ đó, người ta thêu dệt oan hồn chàng vất vưởng nơi cửa chùa, chia rẽ mọi đôi yêu nhau tới đây.",
+      "text": "Lời đồn này từ đâu ra? Dân gian kể tích xưa: đôi trai gái thương nhau bị gia đình cấm cản vì môn đăng hộ đối, hẹn ra bến sông trước chùa quyên sinh. Chàng trai mất, cô gái được cứu rồi bị ép gả đi. Từ đó, người ta thêu dệt oan hồn chàng vất vưởng nơi cửa chùa, chia rẽ mọi đôi yêu nhau tới đây.",
       "captions": [
-        "Chuyện kể rằng có đôi trai gái thương nhau",
-        "mà bị gia đình ngăn cấm.",
-        "Chàng trai mất,",
-        "cô gái bị ép lấy người khác.",
-        "Từ đó,",
-        "linh hồn chàng ở lại chùa,",
-        "chia rẽ những đôi yêu nhau tới đây."
+        "Lời đồn này từ đâu ra? Dân gian kể tích",
+        "xưa: đôi trai gái thương nhau bị gia",
+        "đình cấm cản vì môn đăng hộ đối, hẹn ra",
+        "bến sông trước chùa quyên sinh. Chàng",
+        "trai mất, cô gái được cứu rồi bị ép gả",
+        "đi. Từ đó, người ta thêu dệt oan hồn",
+        "chàng vất vưởng nơi cửa chùa, chia rẽ",
+        "mọi đôi yêu nhau tới đây."
       ],
       "phrases": [
         {
-          "say": "Chuyện kể rằng có đôi trai gái thương nhau mà bị gia đình ngăn cấm.",
+          "say": "Lời đồn này từ đâu ra?",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "Đặt câu hỏi mở hồi 2"
+          }
+        },
+        {
+          "say": "Dân gian kể tích xưa: đôi trai gái thương nhau bị gia đình cấm cản vì môn đăng hộ đối, hẹn ra bến sông trước chùa quyên sinh.",
           "pause": 0.26,
           "comma": 0.18,
-          "temperature": 0.8,
+          "temperature": 0.79,
           "top_k": 26,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.01,
+          "speed": 1.02,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "Kể chuyện"
+            "why": "Kể gọn giai thoại truyền miệng"
           }
         },
         {
-          "say": "Chàng trai mất, cô gái bị ép lấy người khác.",
+          "say": "Chàng trai mất, cô gái được cứu rồi bị ép gả đi.",
           "pause": 0.26,
           "comma": 0.18,
           "temperature": 0.75,
-          "top_k": 26,
+          "top_k": 25,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 0.99,
+          "speed": 1.0,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 1,
-            "why": "Trầm xuống"
+            "why": "Trầm giọng đoạn bi kịch"
           }
         },
         {
-          "say": "Từ đó, linh hồn chàng ở lại chùa, chia rẽ những đôi yêu nhau tới đây.",
+          "say": "Từ đó, người ta thêu dệt oan hồn chàng vất vưởng nơi cửa chùa, chia rẽ mọi đôi yêu nhau tới đây.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.8,
@@ -143,55 +169,77 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.01,
+          "speed": 1.02,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "Lời đồn"
+            "why": "Chốt lời đồn"
           }
         }
       ],
       "gap_after_sec": 0.42
     },
     {
-      "id": "ep12-c3-don",
+      "id": "ep12-c3-cuoi",
       "chapter": "c3",
-      "displayText": "Nghe buồn thật, nhưng nhà nghiên cứu Hồ Vĩnh khẳng định chuyện đó không có thật. Nhà nghiên cứu Phan Thuận An cũng nói đó chỉ là lời đồn để cảnh giác, nhắc người ta giữ ý ở chốn trang nghiêm.",
-      "spokenText": "Nghe buồn thật, nhưng nhà nghiên cứu Hồ Vĩnh khẳng định chuyện đó không có thật. Nhà nghiên cứu Phan Thuận An cũng nói đó chỉ là lời đồn để cảnh giác, nhắc người ta giữ ý ở chốn trang nghiêm.",
-      "text": "Nghe buồn thật, nhưng nhà nghiên cứu Hồ Vĩnh khẳng định chuyện đó không có thật. Nhà nghiên cứu Phan Thuận An cũng nói đó chỉ là lời đồn để cảnh giác, nhắc người ta giữ ý ở chốn trang nghiêm.",
+      "displayText": "Nhưng theo nhà nghiên cứu Hồ Vĩnh, đó chỉ là chuyện dân gian đồn thổi, không có thật. Bằng chứng rõ nhất nằm ngay trong chùa: chùa Thiên Mụ từng tổ chức lễ Hằng Thuận, nghi lễ cầu phúc hôn nhân theo truyền thống nhà Phật. \"Hằng\" là bền lâu, \"thuận\" là hòa hợp; đôi trẻ nhận lời chúc phúc từ chư Tăng, học đạo vợ chồng và chữ nhẫn. Một nơi chúc phúc cho hôn nhân bền chặt như vậy thì lấy đâu ra lời nguyền chia tay?",
+      "spokenText": "Nhưng theo nhà nghiên cứu Hồ Vĩnh, đó chỉ là chuyện dân gian đồn thổi, không có thật. Bằng chứng rõ nhất nằm ngay trong chùa: chùa Thiên Mụ từng tổ chức lễ Hằng Thuận, nghi lễ cầu phúc hôn nhân theo truyền thống nhà Phật. Hằng là bền lâu, thuận là hòa hợp, đôi trẻ nhận lời chúc phúc từ chư Tăng, học đạo vợ chồng và chữ nhẫn. Một nơi chúc phúc cho hôn nhân bền chặt như vậy thì lấy đâu ra lời nguyền chia tay?",
+      "text": "Nhưng theo nhà nghiên cứu Hồ Vĩnh, đó chỉ là chuyện dân gian đồn thổi, không có thật. Bằng chứng rõ nhất nằm ngay trong chùa: chùa Thiên Mụ từng tổ chức lễ Hằng Thuận, nghi lễ cầu phúc hôn nhân theo truyền thống nhà Phật. Hằng là bền lâu, thuận là hòa hợp, đôi trẻ nhận lời chúc phúc từ chư Tăng, học đạo vợ chồng và chữ nhẫn. Một nơi chúc phúc cho hôn nhân bền chặt như vậy thì lấy đâu ra lời nguyền chia tay?",
       "captions": [
-        "Nghe buồn thật,",
-        "nhưng nhà nghiên cứu Hồ Vĩnh khẳng định",
-        "chuyện đó không có thật.",
-        "Nhà nghiên cứu Phan Thuận An cũng nói",
-        "đó chỉ là lời đồn để cảnh giác,",
-        "nhắc người ta giữ ý ở chốn trang nghiêm."
+        "Nhưng theo nhà nghiên cứu Hồ Vĩnh, đó chỉ",
+        "là chuyện dân gian đồn thổi, không có thật.",
+        "Bằng chứng rõ nhất nằm ngay trong chùa: chùa",
+        "Thiên Mụ từng tổ chức lễ Hằng Thuận,",
+        "nghi lễ cầu phúc hôn nhân theo truyền",
+        "thống nhà Phật. \"Hằng\" là bền lâu,",
+        "\"thuận\" là hòa hợp; đôi trẻ nhận lời",
+        "chúc phúc từ chư Tăng, học đạo vợ chồng",
+        "và chữ nhẫn. Một nơi chúc phúc cho hôn",
+        "nhân bền chặt như vậy thì lấy đâu ra lời",
+        "nguyền chia tay?"
       ],
       "phrases": [
         {
-          "say": "Nghe buồn thật, nhưng nhà nghiên cứu Hồ Vĩnh khẳng định chuyện đó không có thật.",
-          "pause": 0.26,
+          "say": "Nhưng theo nhà nghiên cứu Hồ Vĩnh, đó chỉ là chuyện dân gian đồn thổi, không có thật.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.85,
           "top_k": 27,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.01,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "nhan",
             "energy": 3,
-            "why": "Bác lời đồn"
+            "why": "Bác bỏ dứt khoát"
           }
         },
         {
-          "say": "Nhà nghiên cứu Phan Thuận An cũng nói đó chỉ là lời đồn để cảnh giác, nhắc người ta giữ ý ở chốn trang nghiêm.",
-          "pause": 0.0,
+          "say": "Bằng chứng rõ nhất nằm ngay trong chùa: chùa Thiên Mụ từng tổ chức lễ Hằng Thuận, nghi lễ cầu phúc hôn nhân theo truyền thống nhà Phật.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.85,
+          "top_k": 27,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Bằng chứng lễ Hằng Thuận"
+          }
+        },
+        {
+          "say": "Hằng là bền lâu, thuận là hòa hợp, đôi trẻ nhận lời chúc phúc từ chư Tăng, học đạo vợ chồng và chữ nhẫn.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.8,
-          "top_k": 25,
+          "top_k": 26,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
@@ -200,26 +248,11 @@
           "delivery": {
             "style": "giai_thich",
             "energy": 2,
-            "why": "Giải thích"
+            "why": "Giải nghĩa 2 chữ Hằng Thuận"
           }
-        }
-      ],
-      "gap_after_sec": 0.26
-    },
-    {
-      "id": "ep12-c3-hang",
-      "chapter": "c3",
-      "displayText": "Thực tế còn ngược lại: chùa từng tổ chức lễ hằng thuận, tức là lễ cưới theo nghi thức nhà Phật.",
-      "spokenText": "Thực tế còn ngược lại: chùa từng tổ chức lễ hằng thuận, tức là lễ cưới theo nghi thức nhà Phật.",
-      "text": "Thực tế còn ngược lại: chùa từng tổ chức lễ hằng thuận, tức là lễ cưới theo nghi thức nhà Phật.",
-      "captions": [
-        "Thực tế còn ngược lại:",
-        "chùa từng tổ chức lễ hằng thuận,",
-        "tức là lễ cưới theo nghi thức nhà Phật."
-      ],
-      "phrases": [
+        },
         {
-          "say": "Thực tế còn ngược lại: chùa từng tổ chức lễ hằng thuận, tức là lễ cưới theo nghi thức nhà Phật.",
+          "say": "Một nơi chúc phúc cho hôn nhân bền chặt như vậy thì lấy đâu ra lời nguyền chia tay?",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.87,
@@ -230,66 +263,265 @@
           "speed": 1.02,
           "take": 1,
           "delivery": {
-            "style": "bat_ngo",
+            "style": "hoi",
             "energy": 3,
-            "why": "Lật ngược"
+            "why": "Câu hỏi phản biện chốt hồi 3"
           }
         }
       ],
       "gap_after_sec": 0.42
     },
     {
-      "id": "ep12-c4-chuong",
+      "id": "ep12-c4-meo",
       "chapter": "c4",
-      "displayText": "Thứ nên nhớ ở Thiên Mụ là tiếng chuông. Gió đưa cành trúc la đà, tiếng chuông Thiên Mụ, canh gà Thọ Xương. Quả chuông vẫn vang lên mỗi ngày không phải Đại Hồng Chung, mà là quả đúc năm 1815, đời vua Gia Long.",
-      "spokenText": "Thứ nên nhớ ở Thiên Mụ là tiếng chuông. Gió đưa cành trúc la đà, tiếng chuông Thiên Mụ, canh gà Thọ Xương. Quả chuông vẫn vang lên mỗi ngày không phải Đại Hồng Chung, mà là quả đúc năm một nghìn tám trăm mười lăm, đời vua Gia Long.",
-      "text": "Thứ nên nhớ ở Thiên Mụ là tiếng chuông. Gió đưa cành trúc la đà, tiếng chuông Thiên Mụ, canh gà Thọ Xương. Quả chuông vẫn vang lên mỗi ngày không phải Đại Hồng Chung, mà là quả đúc năm một nghìn tám trăm mười lăm, đời vua Gia Long.",
+      "displayText": "Vậy vì sao lời đồn vẫn xuất hiện? Nhà nghiên cứu Phan Thuận An giải thích cực khéo: đó là một \"lời đồn để cảnh giác\". Còn theo lời một nhà sư, xưa khuôn viên chùa trên đồi Hà Khê rộng lớn, thông mọc rậm rạp và vắng vẻ. Các đôi trẻ hay lên hẹn hò, đôi khi thân mật quá đà nơi cửa Phật. Người xưa mới mượn chuyện kiêng kỵ để nhắc khéo: vào chốn trang nghiêm nhớ giữ ý tứ.",
+      "spokenText": "Vậy vì sao lời đồn vẫn xuất hiện? Nhà nghiên cứu Phan Thuận An giải thích cực khéo: đó là một lời đồn để cảnh giác. Còn theo lời một nhà sư, xưa khuôn viên chùa trên đồi Hà Khê rộng lớn, thông mọc rậm rạp và vắng vẻ. Các đôi trẻ hay lên hẹn hò, đôi khi thân mật quá đà nơi cửa Phật. Người xưa mới mượn chuyện kiêng kỵ để nhắc khéo: vào chốn trang nghiêm nhớ giữ ý tứ.",
+      "text": "Vậy vì sao lời đồn vẫn xuất hiện? Nhà nghiên cứu Phan Thuận An giải thích cực khéo: đó là một lời đồn để cảnh giác. Còn theo lời một nhà sư, xưa khuôn viên chùa trên đồi Hà Khê rộng lớn, thông mọc rậm rạp và vắng vẻ. Các đôi trẻ hay lên hẹn hò, đôi khi thân mật quá đà nơi cửa Phật. Người xưa mới mượn chuyện kiêng kỵ để nhắc khéo: vào chốn trang nghiêm nhớ giữ ý tứ.",
       "captions": [
-        "Thứ nên nhớ ở Thiên Mụ là tiếng chuông.",
-        "Gió đưa cành trúc la đà,",
-        "tiếng chuông Thiên Mụ, canh gà Thọ Xương.",
-        "Quả chuông vẫn vang lên mỗi ngày",
-        "không phải Đại Hồng Chung,",
-        "mà là quả đúc năm 1815,",
-        "đời vua Gia Long."
+        "Vậy vì sao lời đồn vẫn xuất hiện? Nhà",
+        "nghiên cứu Phan Thuận An giải thích cực",
+        "khéo: đó là một \"lời đồn để cảnh giác\".",
+        "Còn theo lời một nhà sư, xưa khuôn viên",
+        "chùa trên đồi Hà Khê rộng lớn, thông mọc",
+        "rậm rạp và vắng vẻ. Các",
+        "đôi trẻ hay lên hẹn hò, đôi khi thân mật",
+        "quá đà nơi cửa Phật. Người xưa mới mượn",
+        "chuyện kiêng kỵ để nhắc khéo: vào chốn",
+        "trang nghiêm nhớ giữ ý tứ."
       ],
       "phrases": [
         {
-          "say": "Thứ nên nhớ ở Thiên Mụ là tiếng chuông.",
-          "pause": 0.26,
+          "say": "Vậy vì sao lời đồn vẫn xuất hiện?",
+          "pause": 0.24,
           "comma": 0.18,
-          "temperature": 0.84,
-          "top_k": 27,
+          "temperature": 0.86,
+          "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.01,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "nhan",
+            "style": "hoi",
             "energy": 2,
-            "why": "Chuyển ý"
+            "why": "Mở hồi 4"
           }
         },
         {
-          "say": "Gió đưa cành trúc la đà, tiếng chuông Thiên Mụ, canh gà Thọ Xương.",
-          "pause": 0.26,
+          "say": "Nhà nghiên cứu Phan Thuận An giải thích cực khéo: đó là một lời đồn để cảnh giác.",
+          "pause": 0.24,
           "comma": 0.18,
-          "temperature": 0.75,
+          "temperature": 0.84,
           "top_k": 26,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 0.99,
+          "speed": 1.02,
           "take": 1,
           "delivery": {
-            "style": "ke",
-            "energy": 1,
-            "why": "Ngâm nhẹ câu ca dao"
+            "style": "nhan",
+            "energy": 3,
+            "why": "Nhấn mạnh cụm lời đồn để cảnh giác"
           }
         },
         {
-          "say": "Quả chuông vẫn vang lên mỗi ngày không phải Đại Hồng Chung, mà là quả đúc năm một nghìn tám trăm mười lăm, đời vua Gia Long.",
+          "say": "Còn theo lời một nhà sư, xưa khuôn viên chùa trên đồi Hà Khê rộng lớn, thông mọc rậm rạp và vắng vẻ. Các đôi trẻ hay lên hẹn hò, đôi khi thân mật quá đà nơi cửa Phật.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "giai_thich",
+            "energy": 2,
+            "why": "Bối cảnh thực tế ngày xưa"
+          }
+        },
+        {
+          "say": "Người xưa mới mượn chuyện kiêng kỵ để nhắc khéo: vào chốn trang nghiêm nhớ giữ ý tứ.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.82,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "chot",
+            "energy": 2,
+            "why": "Chốt ý mẹo tâm lý người xưa"
+          }
+        }
+      ],
+      "gap_after_sec": 0.42
+    },
+    {
+      "id": "ep12-c5-tamly",
+      "chapter": "c5",
+      "displayText": "Khoan đã, vậy sao ngoài đời vẫn có đôi đi về là chia tay thật? Tâm lý học giải thích bằng hai hiệu ứng: thiên kiến xác nhận và tự ám thị. Hàng vạn đôi đi về vẫn cưới nhau thì ít ai kể; chỉ vài đôi vốn đã lục đục từ trước, chia tay xong liền đổ cho chùa cho nhẹ lòng. Thêm tâm lý vừa đi vừa lo, dễ cáu gắt, nên chuyện nhỏ hóa to thật!",
+      "spokenText": "Khoan đã, vậy sao ngoài đời vẫn có đôi đi về là chia tay thật? Tâm lý học giải thích bằng hai hiệu ứng: thiên kiến xác nhận và tự ám thị. Hàng vạn đôi đi về vẫn cưới nhau thì ít ai kể, chỉ vài đôi vốn đã lục đục từ trước, chia tay xong liền đổ cho chùa cho nhẹ lòng. Thêm tâm lý vừa đi vừa lo, dễ cáu gắt, nên chuyện nhỏ hóa to thật!",
+      "text": "Khoan đã, vậy sao ngoài đời vẫn có đôi đi về là chia tay thật? Tâm lý học giải thích bằng hai hiệu ứng: thiên kiến xác nhận và tự ám thị. Hàng vạn đôi đi về vẫn cưới nhau thì ít ai kể, chỉ vài đôi vốn đã lục đục từ trước, chia tay xong liền đổ cho chùa cho nhẹ lòng. Thêm tâm lý vừa đi vừa lo, dễ cáu gắt, nên chuyện nhỏ hóa to thật!",
+      "captions": [
+        "Khoan đã, vậy sao ngoài đời vẫn có đôi",
+        "đi về là chia tay thật? Tâm lý học giải",
+        "thích bằng hai hiệu ứng: thiên kiến xác",
+        "nhận và tự ám thị. Hàng vạn đôi đi về",
+        "vẫn cưới nhau thì ít ai kể; chỉ vài đôi",
+        "vốn đã lục đục từ trước, chia tay xong",
+        "liền đổ cho chùa cho nhẹ lòng. Thêm tâm",
+        "lý vừa đi vừa lo, dễ cáu gắt, nên chuyện",
+        "nhỏ hóa to thật!"
+      ],
+      "phrases": [
+        {
+          "say": "Khoan đã, vậy sao ngoài đời vẫn có đôi đi về là chia tay thật?",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.88,
+          "top_k": 29,
+          "top_p": 0.95,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.04,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 3,
+            "why": "Bắt đúng thắc mắc người xem"
+          }
+        },
+        {
+          "say": "Tâm lý học giải thích bằng hai hiệu ứng: thiên kiến xác nhận và tự ám thị.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.83,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 3,
+            "why": "Nêu tên 2 hiệu ứng rõ ràng"
+          }
+        },
+        {
+          "say": "Hàng vạn đôi đi về vẫn cưới nhau thì ít ai kể, chỉ vài đôi vốn đã lục đục từ trước, chia tay xong liền đổ cho chùa cho nhẹ lòng.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.82,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.04,
+          "take": 1,
+          "delivery": {
+            "style": "giai_thich",
+            "energy": 2,
+            "why": "Giải thích bình dân dễ gật gù"
+          }
+        },
+        {
+          "say": "Thêm tâm lý vừa đi vừa lo, dễ cáu gắt, nên chuyện nhỏ hóa to thật!",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "vui",
+            "energy": 3,
+            "why": "Chốt ý tự ám thị nhẹ nhàng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.42
+    },
+    {
+      "id": "ep12-c6-chuong",
+      "chapter": "c6",
+      "displayText": "Thực ra, thứ chùa Thiên Mụ muốn gửi lại là tiếng chuông. Quả Đại Hồng Chung năm 1710 nặng gần hai tấn nay là Bảo vật quốc gia nên chỉ trưng bày; quả vẫn vang lúc 3 giờ 30 sáng và 7 giờ 30 tối là quả đúc năm 1815 đời Gia Long. Mỗi thời đánh đúng 108 tiếng, tương ứng 108 phiền não của con người: 6 giác quan nhân 3 cảm giác, nhân 2 trạng thái, nhân 3 thời quá khứ, hiện tại, tương lai.",
+      "spokenText": "Thực ra, thứ chùa Thiên Mụ muốn gửi lại là tiếng chuông. Quả Đại Hồng Chung năm một nghìn bảy trăm mười nặng gần hai tấn nay là Bảo vật quốc gia nên chỉ trưng bày, quả vẫn vang lúc ba giờ rưỡi sáng và bảy giờ rưỡi tối là quả đúc năm một nghìn tám trăm mười lăm đời Gia Long. Mỗi thời đánh đúng một trăm linh tám tiếng, tương ứng một trăm linh tám phiền não của con người: sáu giác quan nhân ba cảm giác, nhân hai trạng thái, nhân ba thời quá khứ, hiện tại, tương lai.",
+      "text": "Thực ra, thứ chùa Thiên Mụ muốn gửi lại là tiếng chuông. Quả Đại Hồng Chung năm một nghìn bảy trăm mười nặng gần hai tấn nay là Bảo vật quốc gia nên chỉ trưng bày, quả vẫn vang lúc ba giờ rưỡi sáng và bảy giờ rưỡi tối là quả đúc năm một nghìn tám trăm mười lăm đời Gia Long. Mỗi thời đánh đúng một trăm linh tám tiếng, tương ứng một trăm linh tám phiền não của con người: sáu giác quan nhân ba cảm giác, nhân hai trạng thái, nhân ba thời quá khứ, hiện tại, tương lai.",
+      "captions": [
+        "Thực ra, thứ chùa Thiên Mụ muốn gửi lại",
+        "là tiếng chuông. Quả Đại Hồng Chung năm",
+        "1710 nặng gần hai tấn nay là Bảo vật",
+        "quốc gia nên chỉ trưng bày; quả vẫn vang",
+        "lúc 3 giờ 30 sáng và 7 giờ 30 tối là quả",
+        "đúc năm 1815 đời Gia Long. Mỗi thời đánh",
+        "đúng 108 tiếng, tương ứng 108 phiền não",
+        "của con người: 6 giác quan nhân 3 cảm",
+        "giác, nhân 2 trạng thái, nhân 3 thời quá",
+        "khứ, hiện tại, tương lai."
+      ],
+      "phrases": [
+        {
+          "say": "Thực ra, thứ chùa Thiên Mụ muốn gửi lại là tiếng chuông.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.82,
+          "top_k": 26,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "nhan",
+            "energy": 2,
+            "why": "Chuyển mạch êm sang hồi kết di sản"
+          }
+        },
+        {
+          "say": "Quả Đại Hồng Chung năm một nghìn bảy trăm mười nặng gần hai tấn nay là Bảo vật quốc gia nên chỉ trưng bày,",
+          "pause": 0.2,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "giai_thich",
+            "energy": 2,
+            "why": "Phân biệt chuông 1710 bảo vật"
+          }
+        },
+        {
+          "say": "quả vẫn vang lúc ba giờ rưỡi sáng và bảy giờ rưỡi tối là quả đúc năm một nghìn tám trăm mười lăm đời Gia Long.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.8,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "giai_thich",
+            "energy": 2,
+            "why": "Giới thiệu chuông 1815 và giờ đánh"
+          }
+        },
+        {
+          "say": "Mỗi thời đánh đúng một trăm linh tám tiếng, tương ứng một trăm linh tám phiền não của con người: sáu giác quan nhân ba cảm giác, nhân hai trạng thái, nhân ba thời quá khứ, hiện tại, tương lai.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.8,
@@ -297,34 +529,56 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.01,
+          "speed": 1.02,
           "take": 1,
           "delivery": {
             "style": "giai_thich",
             "energy": 2,
-            "why": "Phân biệt hai chuông"
+            "why": "Phép toán 108 phiền não rõ từng vế"
           }
         }
       ],
-      "gap_after_sec": 0.42
+      "gap_after_sec": 0.28
     },
     {
-      "id": "ep12-c5-m108",
-      "chapter": "c5",
-      "displayText": "3 giờ rưỡi sáng và 7 giờ rưỡi tối, chuông đánh 108 tiếng, để xóa đi 108 phiền não.",
-      "spokenText": "Ba giờ rưỡi sáng và bảy giờ rưỡi tối, chuông đánh một trăm linh tám tiếng, để xóa đi một trăm linh tám phiền não.",
-      "text": "Ba giờ rưỡi sáng và bảy giờ rưỡi tối, chuông đánh một trăm linh tám tiếng, để xóa đi một trăm linh tám phiền não.",
+      "id": "ep12-c6-chot",
+      "chapter": "c6",
+      "displayText": "Vua Thiệu Trị xưa từng viết: \"Bách bát hồng thanh tiêu bách kết\", tức 108 tiếng chuông tháo gỡ trăm mối oan kết. Nên hai bạn cứ nắm tay lên chùa, giữ chút ý tứ là được. Nghe tiếng chuông ngân, có giận gì chắc cũng nguôi. Có bạn nào đi chùa Thiên Mụ với người yêu mà giờ cưới luôn rồi không?",
+      "spokenText": "Vua Thiệu Trị xưa từng viết: bách bát hồng thanh tiêu bách kết, tức một trăm linh tám tiếng chuông tháo gỡ trăm mối oan kết. Nên hai bạn cứ nắm tay lên chùa, giữ chút ý tứ là được. Nghe tiếng chuông ngân, có giận gì chắc cũng nguôi. Có bạn nào đi chùa Thiên Mụ với người yêu mà giờ cưới luôn rồi không?",
+      "text": "Vua Thiệu Trị xưa từng viết: bách bát hồng thanh tiêu bách kết, tức một trăm linh tám tiếng chuông tháo gỡ trăm mối oan kết. Nên hai bạn cứ nắm tay lên chùa, giữ chút ý tứ là được. Nghe tiếng chuông ngân, có giận gì chắc cũng nguôi. Có bạn nào đi chùa Thiên Mụ với người yêu mà giờ cưới luôn rồi không?",
       "captions": [
-        "3 giờ rưỡi sáng và 7 giờ rưỡi tối,",
-        "chuông đánh 108 tiếng,",
-        "để xóa đi 108 phiền não."
+        "Vua Thiệu Trị xưa từng viết: \"Bách bát",
+        "hồng thanh tiêu bách kết\", tức 108 tiếng",
+        "chuông tháo gỡ trăm mối oan kết. Nên hai",
+        "bạn cứ nắm tay lên chùa, giữ chút ý tứ",
+        "là được. Nghe tiếng chuông ngân, có giận",
+        "gì chắc cũng nguôi. Có bạn nào đi chùa",
+        "Thiên Mụ với người yêu mà giờ cưới luôn",
+        "rồi không?"
       ],
       "phrases": [
         {
-          "say": "Ba giờ rưỡi sáng và bảy giờ rưỡi tối, chuông đánh một trăm linh tám tiếng, để xóa đi một trăm linh tám phiền não.",
-          "pause": 0.0,
+          "say": "Vua Thiệu Trị xưa từng viết: bách bát hồng thanh tiêu bách kết, tức một trăm linh tám tiếng chuông tháo gỡ trăm mối oan kết.",
+          "pause": 0.28,
           "comma": 0.18,
-          "temperature": 0.8,
+          "temperature": 0.78,
+          "top_k": 25,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Trích câu thơ vua Thiệu Trị trang trọng, ấm"
+          }
+        },
+        {
+          "say": "Nên hai bạn cứ nắm tay lên chùa, giữ chút ý tứ là được. Nghe tiếng chuông ngân, có giận gì chắc cũng nguôi.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.82,
           "top_k": 26,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
@@ -332,58 +586,26 @@
           "speed": 1.01,
           "take": 1,
           "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "Giờ chuông, chậm rãi"
-          }
-        }
-      ],
-      "gap_after_sec": 0.26
-    },
-    {
-      "id": "ep12-c5-chot",
-      "chapter": "c5",
-      "displayText": "Vậy nên hai bạn cứ nắm tay nhau mà lên chùa. Nghe hết 108 tiếng chuông, có giận gì chắc cũng nguôi.",
-      "spokenText": "Vậy nên hai bạn cứ nắm tay nhau mà lên chùa. Nghe hết một trăm linh tám tiếng chuông, có giận gì chắc cũng nguôi.",
-      "text": "Vậy nên hai bạn cứ nắm tay nhau mà lên chùa. Nghe hết một trăm linh tám tiếng chuông, có giận gì chắc cũng nguôi.",
-      "captions": [
-        "Vậy nên hai bạn cứ nắm tay nhau mà lên chùa.",
-        "Nghe hết 108 tiếng chuông,",
-        "có giận gì chắc cũng nguôi."
-      ],
-      "phrases": [
-        {
-          "say": "Vậy nên hai bạn cứ nắm tay nhau mà lên chùa.",
-          "pause": 0.28,
-          "comma": 0.18,
-          "temperature": 0.83,
-          "top_k": 27,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
             "style": "chot",
             "energy": 2,
-            "why": "Trấn an"
+            "why": "Trấn an dịu dàng"
           }
         },
         {
-          "say": "Nghe hết một trăm linh tám tiếng chuông, có giận gì chắc cũng nguôi.",
+          "say": "Có bạn nào đi chùa Thiên Mụ với người yêu mà giờ cưới luôn rồi không?",
           "pause": 0.0,
           "comma": 0.18,
-          "temperature": 0.84,
-          "top_k": 27,
-          "top_p": 0.94,
+          "temperature": 0.87,
+          "top_k": 28,
+          "top_p": 0.95,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 4,
+          "speed": 1.02,
+          "take": 1,
           "delivery": {
-            "style": "chot",
+            "style": "hoi",
             "energy": 3,
-            "why": "Câu chốt duyên dáng"
+            "why": "Câu hỏi mở tự nhiên kéo bình luận"
           }
         }
       ],

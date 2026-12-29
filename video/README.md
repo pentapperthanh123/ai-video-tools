@@ -1,54 +1,21 @@
-# Remotion video
+# `video/` — engine host Remotion
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Nơi duy nhất cài và ghim phiên bản Remotion. Thư mục này không chứa mã của kênh: mã nằm ở `core/`, `packs/`, `themes/`, `projects/<kênh>/src/`, và được nạp qua `scripts/studio-env.mjs`.
 
-Welcome to your Remotion project!
+| Đường dẫn | Vai trò |
+| :--- | :--- |
+| `src/index.ts`, `src/Root.tsx` | Entry và danh sách composition |
+| `src/projects.generated.ts`, `src/packs.generated.ts` | Sinh bằng `python scripts/studio.py build-pack-list`, không sửa tay |
+| `src/pack-demos/` | Composition demo của từng pack |
+| `scripts/render-*.mjs` | Render still, video, job, demo pack (thường gọi qua `studio.py`) |
+| `scripts/golden-frames.mjs` | Xuất khung PNG để soi hoặc so sánh |
+| `scripts/inspect-geometry.mjs` | Đo hình học DOM cho QA layout |
+| `scripts/verify-fonts.mjs` | Kiểm font tiếng Việt (`pnpm check:fonts`) |
 
-## Commands
-
-**Install Dependencies**
-
-```console
-npm i --loglevel=error
+```powershell
+pnpm studio -- hue-3d       # mở Remotion Studio, chạy từ root
+pnpm video:typecheck
 ```
 
-**Start Preview**
-
-```console
-npm run dev
-```
-
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+- Mỗi kênh có thư mục public riêng (`projects/<kênh>/assets/public/`); không có `video/public/`. Chọn kênh bằng `--project` hoặc biến `STUDIO_PROJECT`.
+- Mọi gói `remotion`, `@remotion/*` ghim cùng một phiên bản chính xác, kiểm bằng `pnpm check:versions`.

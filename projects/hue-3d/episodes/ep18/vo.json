@@ -1,0 +1,393 @@
+{
+  "_doc": [
+    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep18-bun-bo-hue-cua-ai/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
+    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md.",
+    "Phiên âm cần nghe lại: Acecook đọc là Ây-cúc; logo đọc là lô-gô."
+  ],
+  "ep": "ep18",
+  "version": 0,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
+  "ref_audio": "",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Phải xin phép không?"
+    },
+    {
+      "id": "c2",
+      "title": "Khóa logo, không khóa"
+    },
+    {
+      "id": "c3",
+      "title": "Chuyện nóng trở lại"
+    },
+    {
+      "id": "c4",
+      "title": "Có từ bao giờ?"
+    },
+    {
+      "id": "c5",
+      "title": "Tên Huế đi xa"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep18-c1-s1",
+      "chapter": "c1",
+      "displayText": "Mở quán, treo biển Bún bò Huế, có phải xin phép Huế không?",
+      "spokenText": "Mở quán, treo biển Bún bò Huế, có phải xin phép Huế không?",
+      "text": "Mở quán, treo biển Bún bò Huế, có phải xin phép Huế không?",
+      "captions": [
+        "Mở quán, treo biển Bún bò Huế,",
+        "có phải xin phép Huế không?"
+      ],
+      "phrases": [
+        {
+          "say": "Mở quán, treo biển Bún bò Huế, có phải xin phép Huế không?",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep18-c2-s2",
+      "chapter": "c2",
+      "displayText": "Năm 2016, chuyện này từng ồn ào khắp mặt báo. Tỉnh đăng ký nhãn hiệu chứng nhận Bún bò Huế, nhiều người lo từ nay bán bún cũng phải xin.",
+      "spokenText": "Năm hai nghìn không trăm mười sáu, chuyện này từng ồn ào khắp mặt báo. Tỉnh đăng ký nhãn hiệu chứng nhận Bún bò Huế, nhiều người lo từ nay bán bún cũng phải xin.",
+      "text": "Năm hai nghìn không trăm mười sáu, chuyện này từng ồn ào khắp mặt báo. Tỉnh đăng ký nhãn hiệu chứng nhận Bún bò Huế, nhiều người lo từ nay bán bún cũng phải xin.",
+      "captions": [
+        "Năm 2016,",
+        "chuyện này từng ồn ào khắp mặt báo.",
+        "Tỉnh đăng ký nhãn hiệu",
+        "chứng nhận Bún bò Huế,",
+        "nhiều người lo từ nay",
+        "bán bún cũng phải xin."
+      ],
+      "phrases": [
+        {
+          "say": "Năm hai nghìn không trăm mười sáu, chuyện này từng ồn ào khắp mặt báo.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Tỉnh đăng ký nhãn hiệu chứng nhận Bún bò Huế, nhiều người lo từ nay bán bún cũng phải xin.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep18-c2-s3",
+      "chapter": "c2",
+      "displayText": "Thật ra, thứ được bảo hộ là cái logo. Còn tên món, ai bán cũng ghi được, miễn đừng tự ý gắn logo đó lên.",
+      "spokenText": "Thật ra, thứ được bảo hộ là cái lô-gô. Còn tên món, ai bán cũng ghi được, miễn đừng tự ý gắn lô-gô đó lên.",
+      "text": "Thật ra, thứ được bảo hộ là cái lô-gô. Còn tên món, ai bán cũng ghi được, miễn đừng tự ý gắn lô-gô đó lên.",
+      "captions": [
+        "Thật ra, thứ được bảo hộ là cái logo.",
+        "Còn tên món, ai bán cũng ghi được,",
+        "miễn đừng tự ý gắn logo đó lên."
+      ],
+      "phrases": [
+        {
+          "say": "Thật ra, thứ được bảo hộ là cái lô-gô.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Còn tên món, ai bán cũng ghi được, miễn đừng tự ý gắn lô-gô đó lên.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep18-c3-s4",
+      "chapter": "c3",
+      "displayText": "Chín năm sau, chuyện nóng trở lại. Tháng 6 năm 2025, tri thức nấu bún bò Huế thành di sản quốc gia.",
+      "spokenText": "Chín năm sau, chuyện nóng trở lại. Tháng sáu năm hai nghìn không trăm hai mươi lăm, tri thức nấu bún bò Huế thành di sản quốc gia.",
+      "text": "Chín năm sau, chuyện nóng trở lại. Tháng sáu năm hai nghìn không trăm hai mươi lăm, tri thức nấu bún bò Huế thành di sản quốc gia.",
+      "captions": [
+        "Chín năm sau, chuyện nóng trở lại.",
+        "Tháng 6 năm 2025,",
+        "tri thức nấu bún bò Huế",
+        "thành di sản quốc gia."
+      ],
+      "phrases": [
+        {
+          "say": "Chín năm sau, chuyện nóng trở lại.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Tháng sáu năm hai nghìn không trăm hai mươi lăm, tri thức nấu bún bò Huế thành di sản quốc gia.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep18-c3-s5",
+      "chapter": "c3",
+      "displayText": "Tới tháng 9, hãng mì Acecook Việt Nam đề nghị được ghi tên Bún bò Huế lên sản phẩm. Thành phố nói hoan nghênh, nhưng phải đúng quy định về di sản, chất lượng và nguồn gốc.",
+      "spokenText": "Tới tháng chín, hãng mì Ây-cúc Việt Nam đề nghị được ghi tên Bún bò Huế lên sản phẩm. Thành phố nói hoan nghênh, nhưng phải đúng quy định về di sản, chất lượng và nguồn gốc.",
+      "text": "Tới tháng chín, hãng mì Ây-cúc Việt Nam đề nghị được ghi tên Bún bò Huế lên sản phẩm. Thành phố nói hoan nghênh, nhưng phải đúng quy định về di sản, chất lượng và nguồn gốc.",
+      "captions": [
+        "Tới tháng 9,",
+        "hãng mì Acecook Việt Nam đề nghị",
+        "được ghi tên Bún bò Huế lên sản phẩm.",
+        "Thành phố nói hoan nghênh,",
+        "nhưng phải đúng quy định về di sản,",
+        "chất lượng và nguồn gốc."
+      ],
+      "phrases": [
+        {
+          "say": "Tới tháng chín, hãng mì Ây-cúc Việt Nam đề nghị được ghi tên Bún bò Huế lên sản phẩm.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Thành phố nói hoan nghênh, nhưng phải đúng quy định về di sản, chất lượng và nguồn gốc.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep18-c4-s6",
+      "chapter": "c4",
+      "displayText": "Mà món này có từ bao giờ? Tác giả Trịnh Bách viết trên Tuổi Trẻ, ngay người Huế cũng ít ai biết rõ. Ông ngờ ban đầu nó là bún giò heo, thịt bò thêm vào sau.",
+      "spokenText": "Mà món này có từ bao giờ? Tác giả Trịnh Bách viết trên Tuổi Trẻ, ngay người Huế cũng ít ai biết rõ. Ông ngờ ban đầu nó là bún giò heo, thịt bò thêm vào sau.",
+      "text": "Mà món này có từ bao giờ? Tác giả Trịnh Bách viết trên Tuổi Trẻ, ngay người Huế cũng ít ai biết rõ. Ông ngờ ban đầu nó là bún giò heo, thịt bò thêm vào sau.",
+      "captions": [
+        "Mà món này có từ bao giờ?",
+        "Tác giả Trịnh Bách viết trên Tuổi Trẻ,",
+        "ngay người Huế cũng ít ai biết rõ.",
+        "Ông ngờ ban đầu nó là bún giò heo,",
+        "thịt bò thêm vào sau."
+      ],
+      "phrases": [
+        {
+          "say": "Mà món này có từ bao giờ?",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Tác giả Trịnh Bách viết trên Tuổi Trẻ, ngay người Huế cũng ít ai biết rõ.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Ông ngờ ban đầu nó là bún giò heo, thịt bò thêm vào sau.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep18-c5-s7",
+      "chapter": "c5",
+      "displayText": "Vậy là món ăn mang tên Huế, nhưng ai cũng được nấu, được gọi. Có lẽ nhờ vậy mà nó mới đi xa được tới vậy.",
+      "spokenText": "Vậy là món ăn mang tên Huế, nhưng ai cũng được nấu, được gọi. Có lẽ nhờ vậy mà nó mới đi xa được tới vậy.",
+      "text": "Vậy là món ăn mang tên Huế, nhưng ai cũng được nấu, được gọi. Có lẽ nhờ vậy mà nó mới đi xa được tới vậy.",
+      "captions": [
+        "Vậy là món ăn mang tên Huế,",
+        "nhưng ai cũng được nấu, được gọi.",
+        "Có lẽ nhờ vậy mà nó",
+        "mới đi xa được tới vậy."
+      ],
+      "phrases": [
+        {
+          "say": "Vậy là món ăn mang tên Huế, nhưng ai cũng được nấu, được gọi.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Có lẽ nhờ vậy mà nó mới đi xa được tới vậy.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    }
+  ]
+}

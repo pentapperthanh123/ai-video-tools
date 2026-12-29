@@ -1,0 +1,122 @@
+[
+  {
+    "key": "c1_chin_khau_sung",
+    "scene": "ep20-c1-s1",
+    "at": "chín khẩu súng",
+    "what": "chữ lớn: THƯỢNG TƯỚNG QUÂN"
+  },
+  {
+    "key": "c1_chua_ra_tran",
+    "scene": "ep20-c1-s1",
+    "at": "chưa ra trận",
+    "what": "con dấu: 0 TRẬN"
+  },
+  {
+    "key": "c2_tam_tram_linh_ba",
+    "scene": "ep20-c2-s2",
+    "at": "tám trăm linh ba",
+    "what": "chữ lớn: 1803"
+  },
+  {
+    "key": "c2_cua_nha_tay_son",
+    "scene": "ep20-c2-s2",
+    "at": "của nhà tây sơn",
+    "what": "nhãn: Đồng thu của nhà Tây Sơn"
+  },
+  {
+    "key": "c2_thanh_chin_khau",
+    "scene": "ep20-c2-s2",
+    "at": "thành chín khẩu",
+    "what": "con dấu: ĐÚC THÀNH 9 KHẨU"
+  },
+  {
+    "key": "c2_bon_mua",
+    "scene": "ep20-c2-s3",
+    "at": "bốn mùa",
+    "what": "nhãn: Xuân · Hạ · Thu · Đông"
+  },
+  {
+    "key": "c2_ngu_hanh",
+    "scene": "ep20-c2-s3",
+    "at": "ngũ hành",
+    "what": "nhãn: Kim · Mộc · Thủy · Hỏa · Thổ"
+  },
+  {
+    "key": "c2_khoang_muoi_tan",
+    "scene": "ep20-c2-s3",
+    "at": "khoảng mười tấn",
+    "what": "chữ lớn: ≈ 10 TẤN MỖI KHẨU"
+  },
+  {
+    "key": "c3_tam_tram_muoi_sau",
+    "scene": "ep20-c3-s4",
+    "at": "tám trăm mười sáu",
+    "what": "chữ lớn: 1816"
+  },
+  {
+    "key": "c3_than_oai_vo_dich",
+    "scene": "ep20-c3-s4",
+    "at": "thần oai vô địch",
+    "what": "nhãn: Thần oai vô địch"
+  },
+  {
+    "key": "c3_bo_non_cui_chao",
+    "scene": "ep20-c3-s4",
+    "at": "bỏ nón cúi chào",
+    "what": "con dấu: BỎ NÓN CÚI CHÀO"
+  },
+  {
+    "key": "c4_giai_thoai_ke",
+    "scene": "ep20-c4-s5",
+    "at": "giai thoại kể",
+    "what": "con dấu: GIAI THOẠI"
+  },
+  {
+    "key": "c4_danh_truong",
+    "scene": "ep20-c4-s5",
+    "at": "đánh trượng",
+    "what": "chữ lớn: DỌA ĐÁNH TRƯỢNG"
+  },
+  {
+    "key": "c4_sung_lan_banh",
+    "scene": "ep20-c4-s5",
+    "at": "súng lăn bánh",
+    "what": "nhãn: Súng lăn bánh liền"
+  },
+  {
+    "key": "c5_tam_tram_tam_muoi_lam",
+    "scene": "ep20-c5-s6",
+    "at": "tám trăm tám mươi lăm",
+    "what": "chữ lớn: 1885"
+  },
+  {
+    "key": "c5_nau_thanh_tien",
+    "scene": "ep20-c5-s6",
+    "at": "nấu thành tiền",
+    "what": "con dấu: SUÝT BỊ NẤU THÀNH TIỀN"
+  },
+  {
+    "key": "c5_moi_duoc_tra",
+    "scene": "ep20-c5-s6",
+    "at": "mới được trả",
+    "what": "nhãn: 1888 mới được trả"
+  },
+  {
+    "key": "c5_cua_nguoi_thua",
+    "scene": "ep20-c5-s7",
+    "at": "của người thua",
+    "what": "nhãn: Đúc từ đồng của người thua"
+  },
+  {
+    "key": "c5_dem_nau_chay",
+    "scene": "ep20-c5-s7",
+    "at": "đem nấu chảy",
+    "what": "nhãn: Suýt bị người thắng nấu chảy"
+  },
+  {
+    "key": "c5_hai_lan_thang_thua",
+    "scene": "ep20-c5-s7",
+    "at": "hai lần thắng thua",
+    "what": "con dấu: NẾM ĐỦ HAI LẦN"
+  }
+]

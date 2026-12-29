@@ -24,24 +24,15 @@
   },
   "parts": {
     "coreSkills": {
-      "skills": [
-        "video-core-qa",
-        "video-audio-5layer",
-        "video-reference-deconstructor"
+      "skillPacks": [
+        "core"
       ]
     },
     "categorySkills": {
-      "skills": [
-        "tiktok-hook-deconstructor",
-        "humanizer-vi",
-        "style-guide-vi",
-        "grammar-checker-vi",
-        "translationese-cleaner-vi",
-        "remotion-best-practices",
-        "remotion-markup",
-        "remotion-captions",
-        "remotion-maps",
-        "remotion-render"
+      "skillPacks": [
+        "research",
+        "editorial-vi",
+        "remotion"
       ],
       "frameworks": [
         "blueprints/heritage-reup/skills/reup-adapter.framework.md"

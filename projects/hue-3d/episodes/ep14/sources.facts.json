@@ -1,0 +1,70 @@
+{
+  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "sources": [
+    {
+      "id": "s1",
+      "author": "",
+      "title": "",
+      "publisher": "Tuổi Trẻ, 30/8/2025",
+      "date": "",
+      "url": "https://tuoitre.vn/tim-lai-cau-noi-noi-tieng-cua-vua-bao-dai-80-nam-truoc-20250830100125154.htm"
+    },
+    {
+      "id": "s2",
+      "author": "",
+      "title": "",
+      "publisher": "Nhân Dân",
+      "date": "",
+      "url": "https://nhandan.vn/ocop/ngay-3081945-vua-bao-dai-thoai-vi-post902540.html"
+    }
+  ],
+  "facts": [
+    {
+      "chapter": "",
+      "claim": "Câu nói nằm trong chiếu 17/8/1945 và chiếu gửi hoàng tộc 25/8/1945, không có trong chiếu đọc ngày 30/8; lời Cù Huy Cận năm 2000",
+      "sources": [
+        "s1"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Lễ thoái vị ở Ngọ Môn, trao ấn kiếm, hàng vạn người",
+      "sources": [
+        "s2"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Nguyên văn hai chiếu 17/8 và 25/8 ở bản scan (Trung tâm Lưu trữ quốc gia III)",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Huy Cận có trong phái đoàn nhận ấn kiếm: cần thêm một nguồn trích rõ danh sách",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Giờ làm lễ: có báo ghi 16 giờ, có báo ghi 13 giờ, lời đọc chỉ nói “chiều”",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "khung_ep14",
+      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
+      "origin": "Dựng bằng mã three.js (src/episodes/ep14/set.ts, src/three/sets/blockout.ts)",
+      "license": "Original"
+    }
+  ]
+}

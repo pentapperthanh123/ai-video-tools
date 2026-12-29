@@ -44,6 +44,18 @@
     "ep10",
     "ep11",
     "ep12",
+    "ep13",
+    "ep14",
+    "ep15",
+    "ep16",
+    "ep17",
+    "ep18",
+    "ep19",
+    "ep20",
+    "ep21",
+    "ep22",
+    "ep23",
+    "ep24",
     "bonus_dau_thau_eiffel"
   ],
   "episode_aliases": {
@@ -572,16 +584,15 @@
       }
     },
     "ep12": {
-      "description": "Hai nhà nghiên cứu Hồ Vĩnh và Phan Thuận An đều bác bỏ lời đồn chia tay. Thực tế chùa từng làm lễ hằng thuận và thỉnh 108 tiếng chuông.",
+      "description": "Đồn đi chùa Thiên Mụ về là chia tay, nhưng chính chùa từng tổ chức lễ Hằng Thuận cầu phúc cho các đôi. Vậy lời đồn từ đâu ra?",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [
         "huecuatui",
         "hue",
         "chuathienmu",
-        "loinguyenchiatay",
-        "108tiengchuong",
-        "vanhoahue"
+        "lehangthuan",
+        "lichsuhue"
       ],
       "watermark": {
         "enabled": true,
@@ -591,6 +602,9 @@
         "y": 0.088,
         "scale": 1.72,
         "opacity": 1
+      },
+      "publish_kit": {
+        "title": "Đi chùa Thiên Mụ về là chia tay? Lời đồn này từ đâu ra?"
       }
     },
     "bonus_dau_thau_eiffel": {
@@ -615,6 +629,294 @@
         "opacity": 1
       },
       "note": "Tập phụ 3D cut 55-65 s theo data/facts_lock.json#bonus_lock."
+    },
+    "ep13": {
+      "description": "Trưa 24/5/2025, tay ngai triều Nguyễn gãy thành 14 mảnh. Hơn một năm sau ngai thật mới trở lại điện Thái Hòa, vá bằng sơn ta và vàng.",
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "hue",
+        "dainoi",
+        "dienthaihoa",
+        "lichsuhue",
+        "huecuatui"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "Ngai vua ở điện Thái Hòa từng vỡ 14 mảnh, vì một vị khách"
+      }
+    },
+    "ep14": {
+      "description": "“Làm dân một nước độc lập hơn làm vua một nước nô lệ”: câu có thật, vua Bảo Đại nói thật, nhưng không phải trong lễ thoái vị ở Ngọ Môn.",
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "hue",
+        "ngomon",
+        "baodai",
+        "lichsuhue",
+        "huecuatui"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "Câu nổi tiếng nhất lễ thoái vị, vua Bảo Đại không hề đọc?"
+      }
+    },
+    "ep15": {
+      "description": "Đúc năm 1823, rời Huế năm 1945, bị chôn, đào lên, sang Pháp rồi về nước với giá 6,1 triệu euro. Nhưng ấn đang ở Bắc Ninh, không ở Huế.",
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "hue",
+        "hoangdechibao",
+        "trieunguyen",
+        "lichsuhue",
+        "huecuatui"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "Ấn vàng của vua Nguyễn, sao không nằm ở Huế?"
+      }
+    },
+    "ep16": {
+      "description": "Lời đồn kể 200 người khiêng quan tài vua Tự Đức bị xử tử để giữ bí mật ngôi mộ thật. Chuyện này có bằng chứng không, và vì sao sống dai?",
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "hue",
+        "langtuduc",
+        "khiemlang",
+        "lichsuhue",
+        "huecuatui"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "Mộ vua Tự Đức là mộ giả? Lời đồn 200 người từ đâu ra"
+      }
+    },
+    "ep17": {
+      "description": "Hổ Quyền xây năm 1830, hay được ví như đấu trường La Mã. Nhưng theo lời kể, con hổ đã bị bẻ nanh, tuốt móng trước khi ra sân đấu với voi.",
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "hue",
+        "hoquyen",
+        "vuaminhmang",
+        "lichsuhue",
+        "huecuatui"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "Đấu trường voi và hổ ở Huế: trận nào cũng biết trước kết quả"
+      }
+    },
+    "ep18": {
+      "description": "Năm 2016 cãi nhau vì cái logo, năm 2025 hãng mì gói xin dùng tên. Ba chữ bún bò Huế thuộc về ai, và món này có thật từ lâu lắm không?",
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "hue",
+        "bunbohue",
+        "amthuchue",
+        "monanhue",
+        "huecuatui"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "Bán bún bò Huế có phải xin phép Huế không?"
+      }
+    },
+    "ep19": {
+      "description": "Lăng nhỏ mà tốn kém, xây 11 năm, vua mất rồi vẫn chưa xong. Bị chê lai Tây, bị trách tăng thuế, giờ khách lại xếp hàng mua vé vào xem.",
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "hue",
+        "langkhaidinh",
+        "unglang",
+        "lichsuhue",
+        "huecuatui"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "Lăng Khải Định: phung phí hay kiệt tác?"
+      }
+    },
+    "ep20": {
+      "description": "Đúc từ đồ đồng thu của nhà Tây Sơn, nặng khoảng 10 tấn mỗi khẩu, có bàn thờ và lính canh. Vậy mà 9 vị tướng quân này chưa bắn trận nào.",
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "hue",
+        "cuuvithancong",
+        "vuagialong",
+        "lichsuhue",
+        "huecuatui"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "9 khẩu súng được phong tướng, mà chưa từng ra trận"
+      }
+    },
+    "ep21": {
+      "description": "Trong vườn chùa Từ Hiếu có khu mộ thái giám triều Nguyễn. Cả đời hầu vua, họ chỉ sợ một điều: chết rồi không ai cúng giỗ cho mình.",
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "hue",
+        "chuatuhieu",
+        "thaigiam",
+        "lichsuhue",
+        "huecuatui"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "Khu mộ thái giám ở Huế, có 2 ngôi không người nằm"
+      }
+    },
+    "ep22": {
+      "description": "Năm 1744 chúa Nguyễn đổi trang phục ở Phú Xuân. Những năm 1930, họa sĩ ở Hà Nội cắt lại dáng áo. Vậy áo dài là của Huế hay của Hà Nội?",
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "hue",
+        "aodai",
+        "aonguthan",
+        "lichsuhue",
+        "huecuatui"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "Áo dài ra đời ở Huế hay Hà Nội?"
+      }
+    },
+    "ep23": {
+      "description": "Công viên nước 70 tỷ vắng khách rồi bỏ hoang, bỗng lên báo Mỹ. Năm Giáp Thìn, con rồng 20 m suýt bị đập. Vì sao giờ nó vẫn còn đó?",
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "hue",
+        "hothuytien",
+        "congvienbohoang",
+        "dulichhue",
+        "huecuatui"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "Con rồng ở Huế nổi tiếng thế giới nhờ bị bỏ hoang"
+      }
+    },
+    "ep24": {
+      "description": "Từ 23 tháng 5 âm lịch, nhiều nhà ở Huế bày mâm trước cửa: cháo loãng, nước chè, một đống lửa. Họ cúng những người mất năm 1885.",
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "hue",
+        "cungamhon",
+        "thatthukinhdo",
+        "lichsuhue",
+        "huecuatui"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "Ngày người Huế cúng giỗ những người mình không quen"
+      }
     }
   }
 }

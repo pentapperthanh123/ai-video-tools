@@ -13,27 +13,21 @@ description: >-
 
 # Hue Reup Adapter
 
-Chuyển thể cấu trúc nội dung thành kịch bản quay/dựng mang bản sắc Huế, đảm bảo không sao chép câu chữ nguồn và không bịa dữ kiện thực địa.
+Mở rộng framework chung cho bối cảnh Huế. **Đọc trước** [reup-adapter.framework.md](../../../blueprints/heritage-reup/skills/reup-adapter.framework.md): quy trình 5 bước, Fact Gate, bảng kịch bản 4 cột và anti-goals nằm ở đó. File này chỉ ghi giá trị và luật riêng của Huế; khi khác nhau thì file này thắng.
 
-## Quy trình
+## Giá trị cho placeholder
 
-1. **Đọc Brief & Blueprint nguồn:** Xác định trụ cột nội dung Huế (Ẩm thực hẻm, Cà phê/Góc chill, Di sản/Kể chuyện, Đời sống mùa mưa-nắng, Mẹo đi Huế) và đối tượng người xem (người Huế tại chỗ, sinh viên/người sống ở Huế, hay khách du lịch). Tham khảo [hue-context-guide.md](references/hue-context-guide.md).
-2. **Kiểm tra biên bản dữ kiện (Fact Gate):**
-   - Liệt kê các thông tin thực địa có trong brief: tên quán, đường/phường, giá, giờ mở bán, trải nghiệm thật.
-   - Tuyệt đối không tự điền quán ăn, số nhà, giá tiền hoặc chi tiết trải nghiệm không có trong brief hay `references/hue-places-glossary.md`. Mọi chỗ thiếu phải đặt placeholder `[CẦN XÁC MINH: ...]` để người sản xuất điền sau khi khảo sát thực tế.
-3. **Thiết kế lại Hook & Góc nhìn Huế:**
-   - Giữ cơ chế tò mò/nhịp của blueprint gốc, nhưng viết mới hoàn toàn theo ngữ cảnh Huế.
-   - Tránh mở bài công thức kiểu *"Chào mừng mọi người đến với Huế mộng mơ"* hoặc *"Top 5 quán ngon nhất Huế"*.
-4. **Lập bảng Kịch bản 4 cột:**
-   - Metadata: Chủ đề, Blueprint tham khảo, Thời lượng, Mức giọng (`Level 1/2/3`), Danh sách `[CẦN XÁC MINH]`.
-   - Bảng Beat: `Mốc thời gian` | `Visual / B-roll` | `Text on screen` | `Voice-over (VO)`.
-   - Giữ mỗi câu `[VO]` ngắn 8–18 từ để đọc tự nhiên trong 1 hơi.
-5. **Chuyển bước chuẩn hóa giọng & kiểm lỗi:**
-   - Đẩy phần `[VO]` và `Caption` qua `hue-voice-localizer` + `humanizer-vi` để gọt giọng tự nhiên.
-   - Kiểm tra tên địa danh, món ăn và chính tả bằng `style-guide-vi` + `grammar-checker-vi` (nếu nguồn gốc tiếng Anh, chạy qua `translationese-cleaner-vi` trước).
+| Placeholder | Giá trị |
+| :--- | :--- |
+| `{{REGION}}` | Huế |
+| `{{KNOWLEDGE_INDEX}}` | `knowledge/vn-hue-heritage/INDEX.md` |
+| `{{CONTENT_PILLARS}}` | [hue-context-guide.md](references/hue-context-guide.md) |
+| `{{VOICE_LEVEL}}` | Theo `voice.level` của kênh và brief (`Level 1/2/3`) |
 
-## Anti-goals
+## Phần riêng của Huế
 
-- Không copy nguyên văn câu hook hay lời bình từ kênh tham khảo.
-- Không bịa đánh giá cảm quan (*"ngon xuất sắc", "đông nghẹt khách"*) khi chưa có dữ liệu kiểm chứng.
-- Không biến nội dung đời thường thành lời quảng cáo rập khuôn nếu brief không phải bài PR/booking.
+1. **Trụ cột nội dung:** Ẩm thực hẻm, Cà phê/Góc chill, Di sản/Kể chuyện, Đời sống mùa mưa-nắng, Mẹo đi Huế.
+2. **Người xem:** người Huế tại chỗ, sinh viên/người sống ở Huế, hoặc khách du lịch. Chốt một nhóm trước khi viết.
+3. **Fact Gate:** ngoài brief, chỉ lấy tên và chính tả từ `knowledge/vn-hue-heritage/places-glossary.md`. Quán ăn, số nhà, giá tiền, trải nghiệm không có nguồn thì đặt `[CẦN XÁC MINH: ...]` để người sản xuất điền sau khi khảo sát.
+4. **Mở bài phải tránh:** *"Chào mừng mọi người đến với Huế mộng mơ"*, *"Top 5 quán ngon nhất Huế"*.
+5. **Chuyển bước:** VO và caption qua skill `hue-voice-localizer` (thay cho framework `voice-localizer`) + `humanizer-vi`.

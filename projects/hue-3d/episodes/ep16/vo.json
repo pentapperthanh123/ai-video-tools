@@ -1,0 +1,512 @@
+{
+  "_doc": [
+    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep16-mo-vua-tu-duc-loi-don-200-nguoi/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
+    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md."
+  ],
+  "ep": "ep16",
+  "version": 0,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
+  "ref_audio": "",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Lời đồn"
+    },
+    {
+      "id": "c2",
+      "title": "Có bằng chứng không?"
+    },
+    {
+      "id": "c3",
+      "title": "Vì sao đồn dai?"
+    },
+    {
+      "id": "c4",
+      "title": "Mộ thật ở đâu?"
+    },
+    {
+      "id": "c5",
+      "title": "Con số 200"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep16-c1-s1",
+      "chapter": "c1",
+      "displayText": "Có lời đồn thế này: dưới ngôi mộ vua Tự Đức, không có vua Tự Đức.",
+      "spokenText": "Có lời đồn thế này: dưới ngôi mộ vua Tự Đức, không có vua Tự Đức.",
+      "text": "Có lời đồn thế này: dưới ngôi mộ vua Tự Đức, không có vua Tự Đức.",
+      "captions": [
+        "Có lời đồn thế này:",
+        "dưới ngôi mộ vua Tự Đức,",
+        "không có vua Tự Đức."
+      ],
+      "phrases": [
+        {
+          "say": "Có lời đồn thế này: dưới ngôi mộ vua Tự Đức, không có vua Tự Đức.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep16-c1-s2",
+      "chapter": "c1",
+      "displayText": "Người ta kể, vua được chôn ở một chỗ khác. Khoảng 200 người khiêng quan tài bị xử tử, để không ai lộ chỗ chôn.",
+      "spokenText": "Người ta kể, vua được chôn ở một chỗ khác. Khoảng hai trăm người khiêng quan tài bị xử tử, để không ai lộ chỗ chôn.",
+      "text": "Người ta kể, vua được chôn ở một chỗ khác. Khoảng hai trăm người khiêng quan tài bị xử tử, để không ai lộ chỗ chôn.",
+      "captions": [
+        "Người ta kể,",
+        "vua được chôn ở một chỗ khác.",
+        "Khoảng 200 người khiêng",
+        "quan tài bị xử tử,",
+        "để không ai lộ chỗ chôn."
+      ],
+      "phrases": [
+        {
+          "say": "Người ta kể, vua được chôn ở một chỗ khác.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Khoảng hai trăm người khiêng quan tài bị xử tử, để không ai lộ chỗ chôn.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep16-c2-s3",
+      "chapter": "c2",
+      "displayText": "Nghe rợn người. Nhưng tới giờ, chuyện đó chưa từng được chứng minh. Mình tìm cũng chưa thấy sử liệu nào ghi con số 200.",
+      "spokenText": "Nghe rợn người. Nhưng tới giờ, chuyện đó chưa từng được chứng minh. Mình tìm cũng chưa thấy sử liệu nào ghi con số hai trăm.",
+      "text": "Nghe rợn người. Nhưng tới giờ, chuyện đó chưa từng được chứng minh. Mình tìm cũng chưa thấy sử liệu nào ghi con số hai trăm.",
+      "captions": [
+        "Nghe rợn người.",
+        "Nhưng tới giờ,",
+        "chuyện đó chưa từng được chứng minh.",
+        "Mình tìm cũng chưa thấy",
+        "sử liệu nào ghi con số 200."
+      ],
+      "phrases": [
+        {
+          "say": "Nghe rợn người.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Nhưng tới giờ, chuyện đó chưa từng được chứng minh.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Mình tìm cũng chưa thấy sử liệu nào ghi con số hai trăm.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep16-c3-s4",
+      "chapter": "c3",
+      "displayText": "Vậy sao lời đồn sống dai? Trước hết vì nơi này lạ. Lăng xây từ lúc vua còn sống. Ông lui tới nghỉ ngơi ở đây nhiều năm, rồi mới mất năm 1883.",
+      "spokenText": "Vậy sao lời đồn sống dai? Trước hết vì nơi này lạ. Lăng xây từ lúc vua còn sống. Ông lui tới nghỉ ngơi ở đây nhiều năm, rồi mới mất năm một nghìn tám trăm tám mươi ba.",
+      "text": "Vậy sao lời đồn sống dai? Trước hết vì nơi này lạ. Lăng xây từ lúc vua còn sống. Ông lui tới nghỉ ngơi ở đây nhiều năm, rồi mới mất năm một nghìn tám trăm tám mươi ba.",
+      "captions": [
+        "Vậy sao lời đồn sống dai?",
+        "Trước hết vì nơi này lạ.",
+        "Lăng xây từ lúc vua còn sống.",
+        "Ông lui tới nghỉ ngơi ở đây nhiều năm,",
+        "rồi mới mất năm 1883."
+      ],
+      "phrases": [
+        {
+          "say": "Vậy sao lời đồn sống dai?",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Trước hết vì nơi này lạ.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Lăng xây từ lúc vua còn sống.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Ông lui tới nghỉ ngơi ở đây nhiều năm, rồi mới mất năm một nghìn tám trăm tám mươi ba.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep16-c3-s5",
+      "chapter": "c3",
+      "displayText": "Thứ hai, chuyện dân phu khổ là có thật. Năm 1866, thợ xây lăng nổi dậy, dùng cả chày giã vôi làm vũ khí. Sử gọi là loạn Chày Vôi.",
+      "spokenText": "Thứ hai, chuyện dân phu khổ là có thật. Năm một nghìn tám trăm sáu mươi sáu, thợ xây lăng nổi dậy, dùng cả chày giã vôi làm vũ khí. Sử gọi là loạn Chày Vôi.",
+      "text": "Thứ hai, chuyện dân phu khổ là có thật. Năm một nghìn tám trăm sáu mươi sáu, thợ xây lăng nổi dậy, dùng cả chày giã vôi làm vũ khí. Sử gọi là loạn Chày Vôi.",
+      "captions": [
+        "Thứ hai,",
+        "chuyện dân phu khổ là có thật.",
+        "Năm 1866, thợ xây lăng nổi dậy,",
+        "dùng cả chày giã vôi làm vũ khí.",
+        "Sử gọi là loạn Chày Vôi."
+      ],
+      "phrases": [
+        {
+          "say": "Thứ hai, chuyện dân phu khổ là có thật.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Năm một nghìn tám trăm sáu mươi sáu, thợ xây lăng nổi dậy, dùng cả chày giã vôi làm vũ khí.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Sử gọi là loạn Chày Vôi.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep16-c3-s6",
+      "chapter": "c3",
+      "displayText": "Có thể ký ức đó đã nuôi lớn lời đồn về sau. Khúc này là mình đoán, không phải sử ghi.",
+      "spokenText": "Có thể ký ức đó đã nuôi lớn lời đồn về sau. Khúc này là mình đoán, không phải sử ghi.",
+      "text": "Có thể ký ức đó đã nuôi lớn lời đồn về sau. Khúc này là mình đoán, không phải sử ghi.",
+      "captions": [
+        "Có thể ký ức đó đã nuôi",
+        "lớn lời đồn về sau.",
+        "Khúc này là mình đoán,",
+        "không phải sử ghi."
+      ],
+      "phrases": [
+        {
+          "say": "Có thể ký ức đó đã nuôi lớn lời đồn về sau.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Khúc này là mình đoán, không phải sử ghi.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep16-c4-s7",
+      "chapter": "c4",
+      "displayText": "Còn mộ giả hay mộ thật? Có bài viết ngờ đây chỉ là mộ nghi trang. Nhưng không bài nào chỉ ra được mộ thật nằm ở đâu.",
+      "spokenText": "Còn mộ giả hay mộ thật? Có bài viết ngờ đây chỉ là mộ nghi trang. Nhưng không bài nào chỉ ra được mộ thật nằm ở đâu.",
+      "text": "Còn mộ giả hay mộ thật? Có bài viết ngờ đây chỉ là mộ nghi trang. Nhưng không bài nào chỉ ra được mộ thật nằm ở đâu.",
+      "captions": [
+        "Còn mộ giả hay mộ thật?",
+        "Có bài viết ngờ đây",
+        "chỉ là mộ nghi trang.",
+        "Nhưng không bài nào chỉ",
+        "ra được mộ thật nằm ở đâu."
+      ],
+      "phrases": [
+        {
+          "say": "Còn mộ giả hay mộ thật?",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Có bài viết ngờ đây chỉ là mộ nghi trang.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Nhưng không bài nào chỉ ra được mộ thật nằm ở đâu.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep16-c5-s8",
+      "chapter": "c5",
+      "displayText": "Thành ra điều khó hiểu nhất ở đây chưa hẳn là ngôi mộ. Mà là con số 200: ai cũng kể, không ai biết từ đâu ra.",
+      "spokenText": "Thành ra điều khó hiểu nhất ở đây chưa hẳn là ngôi mộ. Mà là con số hai trăm: ai cũng kể, không ai biết từ đâu ra.",
+      "text": "Thành ra điều khó hiểu nhất ở đây chưa hẳn là ngôi mộ. Mà là con số hai trăm: ai cũng kể, không ai biết từ đâu ra.",
+      "captions": [
+        "Thành ra điều khó hiểu nhất",
+        "ở đây chưa hẳn là ngôi mộ.",
+        "Mà là con số 200: ai cũng kể,",
+        "không ai biết từ đâu ra."
+      ],
+      "phrases": [
+        {
+          "say": "Thành ra điều khó hiểu nhất ở đây chưa hẳn là ngôi mộ.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Mà là con số hai trăm: ai cũng kể, không ai biết từ đâu ra.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "key": "c1_voi_dau_voi_ho",
+    "scene": "ep17-c1-s1",
+    "at": "voi đấu với hổ",
+    "what": "chữ lớn: VOI ĐẤU HỔ"
+  },
+  {
+    "key": "c1_duoc_dinh_san",
+    "scene": "ep17-c1-s1",
+    "at": "được định sẵn",
+    "what": "con dấu: ĐỊNH SẴN TỪ TRƯỚC"
+  },
+  {
+    "key": "c1_con_da_vien",
+    "scene": "ep17-c1-s2",
+    "at": "cồn dã viên",
+    "what": "nhãn: Cồn Dã Viên, giữa sông Hương"
+  },
+  {
+    "key": "c1_tam_tram_hai_muoi_chin",
+    "scene": "ep17-c1-s2",
+    "at": "tám trăm hai mươi chín",
+    "what": "chữ lớn: 1829"
+  },
+  {
+    "key": "c1_boi_thang_ve_phia",
+    "scene": "ep17-c1-s2",
+    "at": "bơi thẳng về phía",
+    "what": "con dấu: HỔ BƠI TỚI THUYỀN VUA"
+  },
+  {
+    "key": "c2_xay_ho_quyen",
+    "scene": "ep17-c2-s3",
+    "at": "xây hổ quyền",
+    "what": "chữ lớn: HỔ QUYỀN · 1830"
+  },
+  {
+    "key": "c2_bon_muoi_bon_met",
+    "scene": "ep17-c2-s3",
+    "at": "bốn mươi bốn mét",
+    "what": "nhãn: Lòng sân rộng 44 m"
+  },
+  {
+    "key": "c2_nam_chuong",
+    "scene": "ep17-c2-s3",
+    "at": "năm chuồng",
+    "what": "nhãn: 5 chuồng nhốt hổ"
+  },
+  {
+    "key": "c3_thi_khong_can",
+    "scene": "ep17-c3-s4",
+    "at": "thì không cân",
+    "what": "con dấu: TRẬN ĐẤU KHÔNG CÂN"
+  },
+  {
+    "key": "c3_bi_bo_doi",
+    "scene": "ep17-c3-s4",
+    "at": "bị bỏ đói",
+    "what": "nhãn: Bị bỏ đói"
+  },
+  {
+    "key": "c3_be_nanh_tuot_mong",
+    "scene": "ep17-c3-s4",
+    "at": "bẻ nanh tuốt móng",
+    "what": "nhãn: Bị bẻ nanh, tuốt móng"
+  },
+  {
+    "key": "c3_su_lieu_goc",
+    "scene": "ep17-c3-s5",
+    "at": "sử liệu gốc",
+    "what": "nhãn: Chưa tìm được sử liệu gốc"
+  },
+  {
+    "key": "c3_la_loi_ke",
+    "scene": "ep17-c3-s5",
+    "at": "là lời kể",
+    "what": "con dấu: NGHE LÀ LỜI KỂ"
+  },
+  {
+    "key": "c4_sao_phai_ep",
+    "scene": "ep17-c4-s6",
+    "at": "sao phải ép",
+    "what": "chữ lớn: SAO ÉP HỔ THUA?"
+  },
+  {
+    "key": "c4_voi_la_suc_manh",
+    "scene": "ep17-c4-s6",
+    "at": "voi là sức mạnh",
+    "what": "nhãn: Voi = sức mạnh nhà vua"
+  },
+  {
+    "key": "c4_ho_la_cai_ac",
+    "scene": "ep17-c4-s6",
+    "at": "hổ là cái ác",
+    "what": "nhãn: Hổ = cái ác"
+  },
+  {
+    "key": "c5_tran_cuoi_cung",
+    "scene": "ep17-c5-s7",
+    "at": "trận cuối cùng",
+    "what": "chữ lớn: TRẬN CUỐI: 1904"
+  },
+  {
+    "key": "c5_voi_van_thang",
+    "scene": "ep17-c5-s7",
+    "at": "voi vẫn thắng",
+    "what": "con dấu: VOI VẪN THẮNG"
+  },
+  {
+    "key": "c5_dau_truong_la_ma",
+    "scene": "ep17-c5-s8",
+    "at": "đấu trường la mã",
+    "what": "nhãn: “Đấu trường La Mã” của Việt Nam?"
+  },
+  {
+    "key": "c5_la_da_thua_roi",
+    "scene": "ep17-c5-s8",
+    "at": "là đã thua rồi",
+    "what": "con dấu: BƯỚC RA LÀ ĐÃ THUA"
+  }
+]

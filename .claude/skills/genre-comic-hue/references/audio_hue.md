@@ -26,7 +26,7 @@ Thời điểm cue **lấy theo beat của lời đọc** (`projects/hue-history
 ## Quy trình
 
 1. **Thư viện âm thanh.**
-   - **Nguồn A (DSP offline, luôn có):** `python projects/hue-history/scripts/synth_ui_sfx.py` dựng toàn bộ thư viện. `--only count_pop` chỉ ghi những file có tiền tố đó, không đụng file khác.
+   - **Nguồn A (DSP offline, luôn có):** `synth_ui_sfx.py` dựng toàn bộ thư viện (đã gỡ cùng project, đọc lại bằng `git show 79ef9ba:projects/hue-history/scripts/synth_ui_sfx.py`). `--only count_pop` chỉ ghi những file có tiền tố đó, không đụng file khác.
    - **Nguồn B (CC0 / Mixkit):**
      - Freesound: cần `FREESOUND_API_KEY` trong `.env`. Chạy `python scripts/fetch_cc_sfx.py --project hue-history [--queries projects/hue-history/episodes/<ep>/cc_queries.json]`; script lọc `license:"Creative Commons 0"`.
      - Mixkit: không có API, tải tay trên mixkit.co rồi đăng ký bằng `python scripts/fetch_cc_sfx.py mixkit --id … --file … --url … --used-in …` (Mixkit Sound Effects Free License).

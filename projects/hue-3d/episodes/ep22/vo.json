@@ -1,0 +1,446 @@
+{
+  "_doc": [
+    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep22-ao-dai-hue-hay-ha-noi/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
+    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md.",
+    "Phiên âm cần nghe lại: Lemur đọc là Lơ-muya."
+  ],
+  "ep": "ep22",
+  "version": 0,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
+  "ref_audio": "",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Huế hay Hà Nội?"
+    },
+    {
+      "id": "c2",
+      "title": "Phe Huế"
+    },
+    {
+      "id": "c3",
+      "title": "Phe Hà Nội"
+    },
+    {
+      "id": "c4",
+      "title": "Mốc chính xác?"
+    },
+    {
+      "id": "c5",
+      "title": "Mặc cả hai"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep22-c1-s1",
+      "chapter": "c1",
+      "displayText": "Áo dài ra đời ở Huế hay Hà Nội? Cãi chuyện này, bên nào cũng có lý.",
+      "spokenText": "Áo dài ra đời ở Huế hay Hà Nội? Cãi chuyện này, bên nào cũng có lý.",
+      "text": "Áo dài ra đời ở Huế hay Hà Nội? Cãi chuyện này, bên nào cũng có lý.",
+      "captions": [
+        "Áo dài ra đời ở Huế hay Hà Nội?",
+        "Cãi chuyện này, bên nào cũng có lý."
+      ],
+      "phrases": [
+        {
+          "say": "Áo dài ra đời ở Huế hay Hà Nội?",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Cãi chuyện này, bên nào cũng có lý.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep22-c2-s2",
+      "chapter": "c2",
+      "displayText": "Phe Huế nói trước. Năm 1744, chúa Nguyễn Phúc Khoát ở Phú Xuân ra lệnh đổi trang phục. Áo cài khuy, mặc với quần. Một lý do hay được nhắc là để Đàng Trong khác hẳn Đàng Ngoài.",
+      "spokenText": "Phe Huế nói trước. Năm một nghìn bảy trăm bốn mươi bốn, chúa Nguyễn Phúc Khoát ở Phú Xuân ra lệnh đổi trang phục. Áo cài khuy, mặc với quần. Một lý do hay được nhắc là để Đàng Trong khác hẳn Đàng Ngoài.",
+      "text": "Phe Huế nói trước. Năm một nghìn bảy trăm bốn mươi bốn, chúa Nguyễn Phúc Khoát ở Phú Xuân ra lệnh đổi trang phục. Áo cài khuy, mặc với quần. Một lý do hay được nhắc là để Đàng Trong khác hẳn Đàng Ngoài.",
+      "captions": [
+        "Phe Huế nói trước.",
+        "Năm 1744,",
+        "chúa Nguyễn Phúc Khoát ở Phú",
+        "Xuân ra lệnh đổi trang phục.",
+        "Áo cài khuy, mặc với quần.",
+        "Một lý do hay được nhắc là để",
+        "Đàng Trong khác hẳn Đàng Ngoài."
+      ],
+      "phrases": [
+        {
+          "say": "Phe Huế nói trước.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Năm một nghìn bảy trăm bốn mươi bốn, chúa Nguyễn Phúc Khoát ở Phú Xuân ra lệnh đổi trang phục.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Áo cài khuy, mặc với quần.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Một lý do hay được nhắc là để Đàng Trong khác hẳn Đàng Ngoài.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep22-c2-s3",
+      "chapter": "c2",
+      "displayText": "Đó là áo năm thân, được xem là tiền thân của áo dài.",
+      "spokenText": "Đó là áo năm thân, được xem là tiền thân của áo dài.",
+      "text": "Đó là áo năm thân, được xem là tiền thân của áo dài.",
+      "captions": [
+        "Đó là áo năm thân,",
+        "được xem là tiền thân của áo dài."
+      ],
+      "phrases": [
+        {
+          "say": "Đó là áo năm thân, được xem là tiền thân của áo dài.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep22-c2-s4",
+      "chapter": "c2",
+      "displayText": "Tới thời Minh Mạng, lệnh ra tới cả nước. Năm 1828, vua cấm phụ nữ mặc váy. Dân ngoài Bắc đặt luôn câu ca: “Tháng tám có chiếu vua ra, cấm quần không đáy, người ta hãi hùng.”",
+      "spokenText": "Tới thời Minh Mạng, lệnh ra tới cả nước. Năm một nghìn tám trăm hai mươi tám, vua cấm phụ nữ mặc váy. Dân ngoài Bắc đặt luôn câu ca: Tháng tám có chiếu vua ra, cấm quần không đáy, người ta hãi hùng.",
+      "text": "Tới thời Minh Mạng, lệnh ra tới cả nước. Năm một nghìn tám trăm hai mươi tám, vua cấm phụ nữ mặc váy. Dân ngoài Bắc đặt luôn câu ca: Tháng tám có chiếu vua ra, cấm quần không đáy, người ta hãi hùng.",
+      "captions": [
+        "Tới thời Minh Mạng,",
+        "lệnh ra tới cả nước.",
+        "Năm 1828, vua cấm phụ nữ mặc váy.",
+        "Dân ngoài Bắc đặt luôn câu ca:",
+        "“Tháng tám có chiếu vua ra,",
+        "cấm quần không đáy,",
+        "người ta hãi hùng.”"
+      ],
+      "phrases": [
+        {
+          "say": "Tới thời Minh Mạng, lệnh ra tới cả nước.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Năm một nghìn tám trăm hai mươi tám, vua cấm phụ nữ mặc váy.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Dân ngoài Bắc đặt luôn câu ca: Tháng tám có chiếu vua ra, cấm quần không đáy, người ta hãi hùng.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep22-c3-s5",
+      "chapter": "c3",
+      "displayText": "Giờ tới phe Hà Nội. Những năm 1930, họa sĩ Cát Tường, ký tên Lemur, cắt lại chiếc áo cho ôm người. Dáng áo mình mặc bây giờ gần với đợt cải tiến đó.",
+      "spokenText": "Giờ tới phe Hà Nội. Những năm một nghìn chín trăm ba mươi, họa sĩ Cát Tường, ký tên Lơ-muya, cắt lại chiếc áo cho ôm người. Dáng áo mình mặc bây giờ gần với đợt cải tiến đó.",
+      "text": "Giờ tới phe Hà Nội. Những năm một nghìn chín trăm ba mươi, họa sĩ Cát Tường, ký tên Lơ-muya, cắt lại chiếc áo cho ôm người. Dáng áo mình mặc bây giờ gần với đợt cải tiến đó.",
+      "captions": [
+        "Giờ tới phe Hà Nội.",
+        "Những năm 1930, họa sĩ Cát Tường,",
+        "ký tên Lemur,",
+        "cắt lại chiếc áo cho ôm người.",
+        "Dáng áo mình mặc bây giờ",
+        "gần với đợt cải tiến đó."
+      ],
+      "phrases": [
+        {
+          "say": "Giờ tới phe Hà Nội.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Những năm một nghìn chín trăm ba mươi, họa sĩ Cát Tường, ký tên Lơ-muya, cắt lại chiếc áo cho ôm người.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Dáng áo mình mặc bây giờ gần với đợt cải tiến đó.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep22-c4-s6",
+      "chapter": "c4",
+      "displayText": "Còn hỏi chính xác áo dài ra đời ngày nào, thì có nghiên cứu nói thẳng: tới nay vẫn chưa xác định được.",
+      "spokenText": "Còn hỏi chính xác áo dài ra đời ngày nào, thì có nghiên cứu nói thẳng: tới nay vẫn chưa xác định được.",
+      "text": "Còn hỏi chính xác áo dài ra đời ngày nào, thì có nghiên cứu nói thẳng: tới nay vẫn chưa xác định được.",
+      "captions": [
+        "Còn hỏi chính xác áo",
+        "dài ra đời ngày nào,",
+        "thì có nghiên cứu nói thẳng:",
+        "tới nay vẫn chưa xác định được."
+      ],
+      "phrases": [
+        {
+          "say": "Còn hỏi chính xác áo dài ra đời ngày nào, thì có nghiên cứu nói thẳng: tới nay vẫn chưa xác định được.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep22-c5-s7",
+      "chapter": "c5",
+      "displayText": "Vậy nói về gốc, Huế có lý. Nói về dáng, Hà Nội có lý. Mặc áo dài lên người, là bạn đang mặc cả hai.",
+      "spokenText": "Vậy nói về gốc, Huế có lý. Nói về dáng, Hà Nội có lý. Mặc áo dài lên người, là bạn đang mặc cả hai.",
+      "text": "Vậy nói về gốc, Huế có lý. Nói về dáng, Hà Nội có lý. Mặc áo dài lên người, là bạn đang mặc cả hai.",
+      "captions": [
+        "Vậy nói về gốc, Huế có lý.",
+        "Nói về dáng, Hà Nội có lý.",
+        "Mặc áo dài lên người,",
+        "là bạn đang mặc cả hai."
+      ],
+      "phrases": [
+        {
+          "say": "Vậy nói về gốc, Huế có lý.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Nói về dáng, Hà Nội có lý.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Mặc áo dài lên người, là bạn đang mặc cả hai.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "key": "c1_lam_dan",
+    "scene": "ep14-c1-s1",
+    "at": "làm dân",
+    "what": "chữ lớn: LÀM DÂN, HƠN LÀM VUA?"
+  },
+  {
+    "key": "c1_le_thoai_vi",
+    "scene": "ep14-c1-s1",
+    "at": "lễ thoái vị",
+    "what": "nhãn: Lễ thoái vị của vua Bảo Đại"
+  },
+  {
+    "key": "c1_khong_he_doc",
+    "scene": "ep14-c1-s1",
+    "at": "không hề đọc",
+    "what": "con dấu: HÔM ĐÓ KHÔNG ĐỌC"
+  },
+  {
+    "key": "c1_ba_muoi_thang_tam",
+    "scene": "ep14-c1-s2",
+    "at": "ba mươi tháng tám",
+    "what": "chữ lớn: 30/8/1945"
+  },
+  {
+    "key": "c1_truoc_ngo_mon",
+    "scene": "ep14-c1-s2",
+    "at": "trước ngọ môn",
+    "what": "nhãn: Trước Ngọ Môn"
+  },
+  {
+    "key": "c1_trao_an_va_kiem",
+    "scene": "ep14-c1-s2",
+    "at": "trao ấn và kiếm",
+    "what": "nhãn: Trao ấn và kiếm"
+  },
+  {
+    "key": "c2_do_lai",
+    "scene": "ep14-c2-s3",
+    "at": "dò lại",
+    "what": "nhãn: Tuổi Trẻ dò lại, 2025"
+  },
+  {
+    "key": "c2_khong_co_cau_nay",
+    "scene": "ep14-c2-s3",
+    "at": "không có câu này",
+    "what": "con dấu: KHÔNG CÓ CÂU NÀY"
+  },
+  {
+    "key": "c2_huy_can",
+    "scene": "ep14-c2-s4",
+    "at": "huy cận",
+    "what": "chữ lớn: CÙ HUY CẬN"
+  },
+  {
+    "key": "c2_phai_doan",
+    "scene": "ep14-c2-s4",
+    "at": "phái đoàn",
+    "what": "nhãn: Trong phái đoàn nhận ấn kiếm"
+  },
+  {
+    "key": "c2_khong_co_cau_ay",
+    "scene": "ep14-c2-s4",
+    "at": "không có câu ấy",
+    "what": "con dấu: CŨNG NÓI: KHÔNG CÓ"
+  },
+  {
+    "key": "c3_vay_no_o_dau_ra",
+    "scene": "ep14-c3-s5",
+    "at": "vậy nó ở đâu ra",
+    "what": "chữ lớn: VẬY Ở ĐÂU RA?"
+  },
+  {
+    "key": "c3_chi_la_som_hon",
+    "scene": "ep14-c3-s5",
+    "at": "chỉ là sớm hơn",
+    "what": "nhãn: Có thật, chỉ là sớm hơn"
+  },
+  {
+    "key": "c3_muoi_bay_thang_tam",
+    "scene": "ep14-c3-s6",
+    "at": "mười bảy tháng tám",
+    "what": "chữ lớn: 17/8"
+  },
+  {
+    "key": "c3_chieu_gui_quoc_dan",
+    "scene": "ep14-c3-s6",
+    "at": "chiếu gửi quốc dân",
+    "what": "nhãn: Chiếu gửi quốc dân"
+  },
+  {
+    "key": "c3_chieu_gui_hoang_toc",
+    "scene": "ep14-c3-s6",
+    "at": "chiếu gửi hoàng tộc",
+    "what": "nhãn: 25/8 · Chiếu gửi hoàng tộc"
+  },
+  {
+    "key": "c4_muoi_ba_ngay",
+    "scene": "ep14-c4-s7",
+    "at": "mười ba ngày",
+    "what": "chữ lớn: SỚM HƠN 13 NGÀY"
+  },
+  {
+    "key": "c4_ghep_vao_khung_canh",
+    "scene": "ep14-c4-s7",
+    "at": "ghép vào khung cảnh",
+    "what": "nhãn: Người đời sau ghép vào"
+  },
+  {
+    "key": "c5_cau_noi_la_that",
+    "scene": "ep14-c5-s8",
+    "at": "câu nói là thật",
+    "what": "chữ lớn: CÂU THẬT"
+  },
+  {
+    "key": "c5_duoc_ghep_vao_sau",
+    "scene": "ep14-c5-s8",
+    "at": "được ghép vào sau",
+    "what": "con dấu: CẢNH GHÉP"
+  }
+]

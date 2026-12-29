@@ -161,7 +161,7 @@ Chỉ lấy dữ kiện từ bảng dữ kiện khóa của tập (brief micro, 
 
 ## Phong cách 3D toon (tùy chọn)
 
-- [cartoon3d_hue.md](references/cartoon3d_hue.md): cách dùng skill ngoài `cartoon-3d-short` cho tập Huế, gồm các luật thay thế (tiếng Việt, phụ đề, −16 LUFS, intro/outro, khóa dữ kiện), chỗ đặt code và phụ thuộc cần thêm. Chỉ dùng khi người dùng chọn làm bản thử 3D.
+- [cartoon3d_hue.md](../hue-3d-short/references/cartoon3d_hue.md): cách dùng skill ngoài `cartoon-3d-short` cho tập Huế, gồm các luật thay thế (tiếng Việt, phụ đề, −16 LUFS, intro/outro, khóa dữ kiện), chỗ đặt code và phụ thuộc cần thêm. Chỉ dùng khi người dùng chọn làm bản thử 3D.
 
 ## Âm thanh riêng của series
 

@@ -1,0 +1,116 @@
+[
+  {
+    "key": "c1_khu_mo_thai_giam",
+    "scene": "ep21-c1-s1",
+    "at": "khu mộ thái giám",
+    "what": "chữ lớn: KHU MỘ THÁI GIÁM"
+  },
+  {
+    "key": "c1_khong_co_ai",
+    "scene": "ep21-c1-s1",
+    "at": "không có ai",
+    "what": "con dấu: 2 NGÔI KHÔNG AI NẰM"
+  },
+  {
+    "key": "c2_ca_doi_trong_cung",
+    "scene": "ep21-c2-s2",
+    "at": "cả đời trong cung",
+    "what": "chữ lớn: CẢ ĐỜI TRONG CUNG"
+  },
+  {
+    "key": "c2_khong_vo",
+    "scene": "ep21-c2-s2",
+    "at": "không vợ",
+    "what": "nhãn: Không vợ, không con"
+  },
+  {
+    "key": "c2_khong_ai_cung_gio",
+    "scene": "ep21-c2-s2",
+    "at": "không ai cúng giỗ",
+    "what": "con dấu: SỢ KHÔNG AI CÚNG GIỖ"
+  },
+  {
+    "key": "c3_tam_tram_bon_muoi_tam",
+    "scene": "ep21-c3-s3",
+    "at": "tám trăm bốn mươi tám",
+    "what": "nhãn: Khoảng năm 1848"
+  },
+  {
+    "key": "c3_chau_phuoc_nang",
+    "scene": "ep21-c3-s3",
+    "at": "châu phước năng",
+    "what": "chữ lớn: CHÂU PHƯỚC NĂNG"
+  },
+  {
+    "key": "c3_gop_tien_gop_dat",
+    "scene": "ep21-c3-s3",
+    "at": "góp tiền góp đất",
+    "what": "nhãn: Góp tiền, góp đất"
+  },
+  {
+    "key": "c3_vua_tu_duc_dat_ten",
+    "scene": "ep21-c3-s4",
+    "at": "vua tự đức đặt tên",
+    "what": "nhãn: Vua Tự Đức đặt tên"
+  },
+  {
+    "key": "c3_la_tu_hieu",
+    "scene": "ep21-c3-s4",
+    "at": "là từ hiếu",
+    "what": "chữ lớn: CHÙA TỪ HIẾU"
+  },
+  {
+    "key": "c4_mot_nghin_chin_tram_linh_mot",
+    "scene": "ep21-c4-s5",
+    "at": "một nghìn chín trăm linh một",
+    "what": "nhãn: Văn bia 1901"
+  },
+  {
+    "key": "c4_biet_nuong_nho",
+    "scene": "ep21-c4-s5",
+    "at": "biết nương nhờ",
+    "what": "con dấu: BIẾT NƯƠNG NHỜ VÀO ĐÂU?"
+  },
+  {
+    "key": "c4_chung_hai_muoi_lam",
+    "scene": "ep21-c4-s6",
+    "at": "chừng hai mươi lăm",
+    "what": "chữ lớn: CHỪNG 25 NGÔI"
+  },
+  {
+    "key": "c4_ba_bac_theo",
+    "scene": "ep21-c4-s6",
+    "at": "ba bậc theo",
+    "what": "nhãn: Ba bậc theo vai vế"
+  },
+  {
+    "key": "c4_la_mo_gio",
+    "scene": "ep21-c4-s6",
+    "at": "là mộ gió",
+    "what": "nhãn: 2 ngôi trống: mộ gió"
+  },
+  {
+    "key": "c5_ram_thang_muoi_mot",
+    "scene": "ep21-c5-s7",
+    "at": "rằm tháng mười một",
+    "what": "chữ lớn: RẰM THÁNG 11"
+  },
+  {
+    "key": "c5_le_gio_chung",
+    "scene": "ep21-c5-s7",
+    "at": "lễ giỗ chung",
+    "what": "nhãn: Lễ giỗ chung (âm lịch)"
+  },
+  {
+    "key": "c5_tung_so_khong_ai",
+    "scene": "ep21-c5-s8",
+    "at": "từng sợ không ai",
+    "what": "nhãn: Từng sợ không ai cúng"
+  },
+  {
+    "key": "c5_hon_mot_tram_nam",
+    "scene": "ep21-c5-s8",
+    "at": "hơn một trăm năm",
+    "what": "chữ lớn: HƠN 100 NĂM HƯƠNG KHÓI"
+  }
+]

@@ -16,7 +16,7 @@ import bmesh
 from mathutils import Vector, Matrix, Euler
 
 
-PROJECT_ROOT = r"D:\ai-video-tools\projects\hue-3d"
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))  # projects/hue-3d
 BLEND_OUT = os.path.join(PROJECT_ROOT, "assets", "src", "blender", "thap_phuoc_duyen.blend")
 GLB_OUT = os.path.join(PROJECT_ROOT, "assets", "public", "models", "thap_phuoc_duyen.glb")
 os.makedirs(os.path.dirname(GLB_OUT), exist_ok=True)

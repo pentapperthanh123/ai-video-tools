@@ -422,7 +422,10 @@ def register_skill(name: str) -> None:
     reg = read_json(REGISTRY)
     skills = reg.setdefault("skills", {})
     if name not in skills:
-        skills[name] = {"group": "reference", "tasks": ["research", "script", "visual", "audio"]}
+        skills[name] = {"tasks": ["research", "script", "visual", "audio"]}
+        pack = reg.setdefault("skillPacks", {}).setdefault("reference", {"title": "Khuôn cấu trúc sinh từ video tham chiếu", "skills": []})
+        if name not in pack["skills"]:
+            pack["skills"].append(name)
         write_json(REGISTRY, reg)
 
 
@@ -478,7 +481,7 @@ def cmd_to_skill(ref: Ref, args: argparse.Namespace) -> int:
     print("  + origin.lock.json")
     if scope == "shared":
         register_skill(name)
-        print(f"  ~ {rel(REGISTRY)} (+skills.{name})")
+        print(f"  ~ {rel(REGISTRY)} (+skills.{name}, +skillPacks.reference)")
         res = run_script(["scripts/validate_workspace.py", "--sync"])
         print("  validate_workspace --sync: " + ("OK" if res.returncode == 0 else f"FAIL\n{res.stdout}{res.stderr}"))
         if res.returncode != 0:

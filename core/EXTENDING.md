@@ -58,7 +58,7 @@ Kịch bản cũ (`vo.json`, cue sheet) được nâng cấp trong bộ nhớ b�
 
 | Việc | Đã có | Còn thiếu, cần lưu ý |
 | :--- | :--- | :--- |
-| Xuất `.otio` | `job.final.json` có đủ mốc thời gian | Trình xuất. Chữ và hình vẽ phải render thành clip trong suốt. Xem skill `remotion-render` (`opentimeline.md`) |
+| Xuất `.otio` | `job.final.json` có đủ mốc thời gian | Trình xuất. Chữ và hình vẽ phải render thành clip trong suốt. Xem skill `remotion-best-practices` (`remotion-render/opentimeline.md`) |
 | Overlay trong suốt | `render-job.mjs` dùng renderer API | Đang cố định H.264. Preset cần thêm: WebM `vp8`/`vp9` + ảnh PNG + `yuva420p`; ProRes `4444` + ảnh PNG + `yuva444p10le` |
 | Content Matrix (cắt một video thành nhiều bản) | `beat.standalone`, `chapterTitle`, `extractableHook`, `extends` | Bộ sinh job con |
 | Đa ngôn ngữ | Cảnh tự giãn theo lời đọc; stem `me_no_vo.wav` | Cue dùng mốc tuyệt đối (`atMs`): lời dài hơn thì phải canh lại cue và trộn lại. Chỉ ghép thẳng `me_no_vo.wav` khi mốc cảnh không đổi |

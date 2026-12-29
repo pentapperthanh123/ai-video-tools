@@ -1,0 +1,97 @@
+{
+  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "sources": [
+    {
+      "id": "s1",
+      "author": "",
+      "title": "",
+      "publisher": "VnExpress, 3/2/2024",
+      "date": "",
+      "url": "https://vnexpress.net/ly-do-tuong-rong-khong-lo-o-ho-thuy-tien-bi-dap-bo-4708329.html"
+    },
+    {
+      "id": "s2",
+      "author": "",
+      "title": "",
+      "publisher": "Báo Văn Hóa, 16/4/2025",
+      "date": "",
+      "url": "https://baovanhoa.vn/du-lich/bi-bo-hoang-ho-thuy-tien-dang-thanh-diem-den-cong-dong-128024.html"
+    },
+    {
+      "id": "s3",
+      "author": "",
+      "title": "",
+      "publisher": "VietNamNet",
+      "date": "",
+      "url": "https://vietnamnet.vn/rong-khong-lo-o-cong-vien-kinh-di-hue-bi-pha-bo-du-khach-tiec-nuoi-2245056.html"
+    },
+    {
+      "id": "s4",
+      "author": "",
+      "title": "",
+      "publisher": "Tiền Phong",
+      "date": "",
+      "url": "https://tienphong.vn/cong-vien-noi-tieng-ma-mi-o-hue-gio-ra-sao-post1779033.tpo"
+    }
+  ],
+  "facts": [
+    {
+      "chapter": "",
+      "claim": "Khởi công 2001, 70 tỷ, xong 2004, ít khách, rồng cao 20 m dài 50 m, báo Mỹ, dự định đập sau Tết Giáp Thìn",
+      "sources": [
+        "s1"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Thỏa thuận giữ lại con rồng, sửa sang giai đoạn 1",
+      "sources": [
+        "s2"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Du khách tiếc nuối",
+      "sources": [
+        "s3"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Tình trạng gần đây",
+      "sources": [
+        "s4"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Tình trạng con rồng đúng tuần đăng bài: còn không, có cho vào trong không, còn miễn phí không",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Mốc bắt đầu bỏ hoang để giữ chữ “gần 20 năm”",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "khung_ep23",
+      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
+      "origin": "Dựng bằng mã three.js (src/episodes/ep23/set.ts, src/three/sets/blockout.ts)",
+      "license": "Original"
+    }
+  ]
+}

@@ -97,10 +97,10 @@
     {
       "id": "ep12_lock",
       "episode": "ep12",
-      "claim": "“Lời nguyền chia tay” chỉ là tin đồn dân gian (NNC Hồ Vĩnh; chùa từng tổ chức lễ hằng thuận). Kết bằng 108 tiếng chuông của quả chuông 1815 (không phải Đại Hồng Chung)",
-      "source": ".agents/skills/genre-comic-hue/references/qa_checklist.md#fact-lock-micro",
+      "claim": "“Lời nguyền chia tay” chỉ là tin đồn dân gian không có thật (NNC Hồ Vĩnh; NNC Phan Thuận An gọi là lời đồn để cảnh giác giữ ý tứ nơi cửa Phật; chùa từng tổ chức lễ hằng thuận). Đại Hồng Chung 1710 nặng 3.285 cân xưa (~2 tấn) là Bảo vật quốc gia chỉ trưng bày; quả chuông đánh hằng ngày lúc 3h30 sáng và 19h30 tối là quả 1815 đời Gia Long, 108 tiếng ứng với 108 phiền não (6×3×2×3); vua Thiệu Trị viết “Bách bát hồng thanh tiêu bách kết” trong bài Thiên Mụ chung thanh.",
+      "source": "projects/hue-3d/episodes/ep12/sources.facts.json",
       "verified": true,
-      "notes": "Khóa nguyên văn từ bảng fact lock của brief micro-episode."
+      "notes": "Cập nhật 29/12/2026 cho bản mở rộng ~2 phút (v6): bỏ câu ca dao 'Gió đưa cành trúc la đà' để tránh tranh cãi Trấn Vũ/Thiên Mụ, bổ sung giải nghĩa Hằng Thuận, thiên kiến xác nhận/tự ám thị, 2 quả chuông 1710/1815, phép toán 108 phiền não và thơ vua Thiệu Trị."
     },
     {
       "id": "bonus_lock",

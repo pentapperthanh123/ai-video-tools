@@ -1,0 +1,98 @@
+[
+  {
+    "key": "c1_cao_hai_muoi_met",
+    "scene": "ep23-c1-s1",
+    "at": "cao hai mươi mét",
+    "what": "chữ lớn: RỒNG CAO 20 M"
+  },
+  {
+    "key": "c1_nho_bi_bo_hoang",
+    "scene": "ep23-c1-s1",
+    "at": "nhờ bị bỏ hoang",
+    "what": "con dấu: NỔI TIẾNG VÌ BỎ HOANG"
+  },
+  {
+    "key": "c2_khong_tram_linh_mot",
+    "scene": "ep23-c2-s2",
+    "at": "không trăm linh một",
+    "what": "chữ lớn: 2001 · 70 TỶ"
+  },
+  {
+    "key": "c2_nhung_it_khach",
+    "scene": "ep23-c2-s2",
+    "at": "nhưng ít khách",
+    "what": "nhãn: 2004 xong, nhưng ít khách"
+  },
+  {
+    "key": "c2_roi_bo_khong",
+    "scene": "ep23-c2-s2",
+    "at": "rồi bỏ không",
+    "what": "con dấu: RỒI BỎ KHÔNG"
+  },
+  {
+    "key": "c2_bao_nuoc_ngoai",
+    "scene": "ep23-c2-s3",
+    "at": "báo nước ngoài",
+    "what": "nhãn: Báo nước ngoài viết bài"
+  },
+  {
+    "key": "c2_khach_tay_tim_toi",
+    "scene": "ep23-c2-s3",
+    "at": "khách tây tìm tới",
+    "what": "chữ lớn: KHÁCH TÂY TÌM TỚI"
+  },
+  {
+    "key": "c3_nam_giap_thin",
+    "scene": "ep23-c3-s4",
+    "at": "năm giáp thìn",
+    "what": "chữ lớn: NĂM GIÁP THÌN 2024"
+  },
+  {
+    "key": "c3_dap_con_rong",
+    "scene": "ep23-c3-s4",
+    "at": "đập con rồng",
+    "what": "con dấu: SẼ ĐẬP CON RỒNG"
+  },
+  {
+    "key": "c3_nhieu_nguoi_tiec",
+    "scene": "ep23-c3-s5",
+    "at": "nhiều người tiếc",
+    "what": "nhãn: Nhiều người tiếc"
+  },
+  {
+    "key": "c3_thoa_thuan_giu_lai",
+    "scene": "ep23-c3-s5",
+    "at": "thỏa thuận giữ lại",
+    "what": "chữ lớn: GIỮ LẠI"
+  },
+  {
+    "key": "c4_vao_cua_mien_phi",
+    "scene": "ep23-c4-s6",
+    "at": "vào cửa miễn phí",
+    "what": "chữ lớn: VÀO CỬA MIỄN PHÍ"
+  },
+  {
+    "key": "c4_khong_duoc_leo",
+    "scene": "ep23-c4-s6",
+    "at": "không được leo",
+    "what": "con dấu: KHÔNG LEO LÊN RỒNG"
+  },
+  {
+    "key": "c5_khong_keo_duoc_khach",
+    "scene": "ep23-c5-s7",
+    "at": "không kéo được khách",
+    "what": "nhãn: 70 tỷ: không kéo được khách"
+  },
+  {
+    "key": "c5_bo_hoang_gan",
+    "scene": "ep23-c5-s7",
+    "at": "bỏ hoang gần",
+    "what": "chữ lớn: BỎ HOANG GẦN 20 NĂM"
+  },
+  {
+    "key": "c5_lai_tim_toi",
+    "scene": "ep23-c5-s7",
+    "at": "lại tìm tới",
+    "what": "con dấu: KHÁCH LẠI TÌM TỚI"
+  }
+]

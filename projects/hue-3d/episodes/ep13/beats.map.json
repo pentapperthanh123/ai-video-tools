@@ -1,0 +1,128 @@
+[
+  {
+    "key": "c1_tay_ngai_vua",
+    "scene": "ep13-c1-s1",
+    "at": "tay ngai vua",
+    "what": "chữ lớn: TAY NGAI"
+  },
+  {
+    "key": "c1_muoi_bon_manh",
+    "scene": "ep13-c1-s1",
+    "at": "mười bốn mảnh",
+    "what": "con dấu: VỠ 14 MẢNH"
+  },
+  {
+    "key": "c1_khong_phai_vi_chien_tranh",
+    "scene": "ep13-c1-s1",
+    "at": "không phải vì chiến tranh",
+    "what": "nhãn: Không phải vì chiến tranh"
+  },
+  {
+    "key": "c1_hai_muoi_bon_thang_nam",
+    "scene": "ep13-c1-s2",
+    "at": "hai mươi bốn tháng năm",
+    "what": "chữ lớn: 24/5/2025"
+  },
+  {
+    "key": "c1_leo_len_ngai",
+    "scene": "ep13-c1-s2",
+    "at": "leo lên ngai",
+    "what": "nhãn: Leo lên ngai"
+  },
+  {
+    "key": "c1_be_gay",
+    "scene": "ep13-c1-s2",
+    "at": "bẻ gãy",
+    "what": "con dấu: GÃY TAY NGAI TRÁI"
+  },
+  {
+    "key": "c2_bao_vat_quoc_gia",
+    "scene": "ep13-c2-s3",
+    "at": "bảo vật quốc gia",
+    "what": "chữ lớn: BẢO VẬT QUỐC GIA"
+  },
+  {
+    "key": "c2_ngai_vang_duy_nhat",
+    "scene": "ep13-c2-s3",
+    "at": "ngai vàng duy nhất",
+    "what": "nhãn: Ngai duy nhất còn nguyên vẹn"
+  },
+  {
+    "key": "c2_khoi_to",
+    "scene": "ep13-c2-s4",
+    "at": "khởi tố",
+    "what": "nhãn: Bị khởi tố, tạm giam"
+  },
+  {
+    "key": "c2_sao_khach_leo_len",
+    "scene": "ep13-c2-s4",
+    "at": "sao khách leo lên",
+    "what": "con dấu: SAO LEO LÊN ĐƯỢC?"
+  },
+  {
+    "key": "c3_dua_ve_bao_tang",
+    "scene": "ep13-c3-s5",
+    "at": "đưa về bảo tàng",
+    "what": "nhãn: Ngai thật → bảo tàng"
+  },
+  {
+    "key": "c3_mot_ban_sao",
+    "scene": "ep13-c3-s5",
+    "at": "một bản sao",
+    "what": "chữ lớn: BẢN SAO 1:1"
+  },
+  {
+    "key": "c3_chup_hinh_voi",
+    "scene": "ep13-c3-s5",
+    "at": "chụp hình với",
+    "what": "nhãn: Bạn từng chụp hình với nó?"
+  },
+  {
+    "key": "c4_thang_tu",
+    "scene": "ep13-c4-s6",
+    "at": "tháng tư",
+    "what": "nhãn: Tháng 4/2026"
+  },
+  {
+    "key": "c4_go_cung_chat",
+    "scene": "ep13-c4-s6",
+    "at": "gỗ cùng chất",
+    "what": "chữ lớn: GỖ CÙNG CHẤT"
+  },
+  {
+    "key": "c4_son_ta_va_vang",
+    "scene": "ep13-c4-s6",
+    "at": "sơn ta và vàng",
+    "what": "con dấu: SƠN TA + VÀNG THẬT"
+  },
+  {
+    "key": "c4_hoi_dong_chuyen_mon",
+    "scene": "ep13-c4-s7",
+    "at": "hội đồng chuyên môn",
+    "what": "nhãn: Không làm sai yếu tố gốc"
+  },
+  {
+    "key": "c4_bon_thang_sau",
+    "scene": "ep13-c4-s7",
+    "at": "bốn tháng sáu",
+    "what": "chữ lớn: 4/6/2026"
+  },
+  {
+    "key": "c5_mot_vet_seo",
+    "scene": "ep13-c5-s8",
+    "at": "một vết sẹo",
+    "what": "chữ lớn: MỘT VẾT SẸO"
+  },
+  {
+    "key": "c5_nen_giau_di",
+    "scene": "ep13-c5-s8",
+    "at": "nên giấu đi",
+    "what": "con dấu: GIẤU ĐI?"
+  },
+  {
+    "key": "c5_ghi_ro_cho",
+    "scene": "ep13-c5-s8",
+    "at": "ghi rõ cho",
+    "what": "nhãn: Hay ghi rõ cho người xem?"
+  }
+]

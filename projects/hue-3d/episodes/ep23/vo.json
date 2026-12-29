@@ -1,0 +1,464 @@
+{
+  "_doc": [
+    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep23-con-rong-ho-thuy-tien/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
+    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md."
+  ],
+  "ep": "ep23",
+  "version": 0,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
+  "ref_audio": "",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Nổi tiếng vì bỏ hoang"
+    },
+    {
+      "id": "c2",
+      "title": "Công viên 70 tỷ"
+    },
+    {
+      "id": "c3",
+      "title": "Suýt bị đập"
+    },
+    {
+      "id": "c4",
+      "title": "Giờ ra sao?"
+    },
+    {
+      "id": "c5",
+      "title": "Nghĩ cũng lạ"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep23-c1-s1",
+      "chapter": "c1",
+      "displayText": "Con rồng bê tông này cao 20 mét, nằm giữa hồ Thủy Tiên ở Huế. Nó nổi tiếng thế giới, nhờ bị bỏ hoang.",
+      "spokenText": "Con rồng bê tông này cao hai mươi mét, nằm giữa hồ Thủy Tiên ở Huế. Nó nổi tiếng thế giới, nhờ bị bỏ hoang.",
+      "text": "Con rồng bê tông này cao hai mươi mét, nằm giữa hồ Thủy Tiên ở Huế. Nó nổi tiếng thế giới, nhờ bị bỏ hoang.",
+      "captions": [
+        "Con rồng bê tông này cao 20 mét,",
+        "nằm giữa hồ Thủy Tiên ở Huế.",
+        "Nó nổi tiếng thế giới,",
+        "nhờ bị bỏ hoang."
+      ],
+      "phrases": [
+        {
+          "say": "Con rồng bê tông này cao hai mươi mét, nằm giữa hồ Thủy Tiên ở Huế.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Nó nổi tiếng thế giới, nhờ bị bỏ hoang.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep23-c2-s2",
+      "chapter": "c2",
+      "displayText": "Năm 2001, người ta khởi công ở đây một công viên nước, vốn 70 tỷ đồng. Năm 2004 xong, nhưng ít khách. Rồi đổi chủ, rồi bỏ không.",
+      "spokenText": "Năm hai nghìn không trăm linh một, người ta khởi công ở đây một công viên nước, vốn bảy mươi tỷ đồng. Năm hai nghìn không trăm linh bốn xong, nhưng ít khách. Rồi đổi chủ, rồi bỏ không.",
+      "text": "Năm hai nghìn không trăm linh một, người ta khởi công ở đây một công viên nước, vốn bảy mươi tỷ đồng. Năm hai nghìn không trăm linh bốn xong, nhưng ít khách. Rồi đổi chủ, rồi bỏ không.",
+      "captions": [
+        "Năm 2001,",
+        "người ta khởi công ở",
+        "đây một công viên nước,",
+        "vốn 70 tỷ đồng.",
+        "Năm 2004 xong, nhưng ít khách.",
+        "Rồi đổi chủ, rồi bỏ không."
+      ],
+      "phrases": [
+        {
+          "say": "Năm hai nghìn không trăm linh một, người ta khởi công ở đây một công viên nước, vốn bảy mươi tỷ đồng.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Năm hai nghìn không trăm linh bốn xong, nhưng ít khách.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Rồi đổi chủ, rồi bỏ không.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep23-c2-s3",
+      "chapter": "c2",
+      "displayText": "Cỏ mọc, rêu phủ. Ở nhà gần như quên nó, thì báo nước ngoài lại viết. Khách Tây tìm tới, chui vào bụng rồng chụp hình.",
+      "spokenText": "Cỏ mọc, rêu phủ. Ở nhà gần như quên nó, thì báo nước ngoài lại viết. Khách Tây tìm tới, chui vào bụng rồng chụp hình.",
+      "text": "Cỏ mọc, rêu phủ. Ở nhà gần như quên nó, thì báo nước ngoài lại viết. Khách Tây tìm tới, chui vào bụng rồng chụp hình.",
+      "captions": [
+        "Cỏ mọc, rêu phủ.",
+        "Ở nhà gần như quên nó,",
+        "thì báo nước ngoài lại viết.",
+        "Khách Tây tìm tới,",
+        "chui vào bụng rồng chụp hình."
+      ],
+      "phrases": [
+        {
+          "say": "Cỏ mọc, rêu phủ.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Ở nhà gần như quên nó, thì báo nước ngoài lại viết.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Khách Tây tìm tới, chui vào bụng rồng chụp hình.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep23-c3-s4",
+      "chapter": "c3",
+      "displayText": "Đầu năm 2024, đơn vị mua lại tài sản báo sẽ đập con rồng sau Tết. Trớ trêu, năm đó đúng là năm Giáp Thìn, năm con rồng.",
+      "spokenText": "Đầu năm hai nghìn không trăm hai mươi bốn, đơn vị mua lại tài sản báo sẽ đập con rồng sau Tết. Trớ trêu, năm đó đúng là năm Giáp Thìn, năm con rồng.",
+      "text": "Đầu năm hai nghìn không trăm hai mươi bốn, đơn vị mua lại tài sản báo sẽ đập con rồng sau Tết. Trớ trêu, năm đó đúng là năm Giáp Thìn, năm con rồng.",
+      "captions": [
+        "Đầu năm 2024,",
+        "đơn vị mua lại tài sản báo",
+        "sẽ đập con rồng sau Tết.",
+        "Trớ trêu,",
+        "năm đó đúng là năm Giáp Thìn,",
+        "năm con rồng."
+      ],
+      "phrases": [
+        {
+          "say": "Đầu năm hai nghìn không trăm hai mươi bốn, đơn vị mua lại tài sản báo sẽ đập con rồng sau Tết.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Trớ trêu, năm đó đúng là năm Giáp Thìn, năm con rồng.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep23-c3-s5",
+      "chapter": "c3",
+      "displayText": "Nhiều người tiếc. Cuối cùng, thành phố thỏa thuận giữ lại. Mấy khối nhà khác thì dỡ đi.",
+      "spokenText": "Nhiều người tiếc. Cuối cùng, thành phố thỏa thuận giữ lại. Mấy khối nhà khác thì dỡ đi.",
+      "text": "Nhiều người tiếc. Cuối cùng, thành phố thỏa thuận giữ lại. Mấy khối nhà khác thì dỡ đi.",
+      "captions": [
+        "Nhiều người tiếc.",
+        "Cuối cùng,",
+        "thành phố thỏa thuận giữ lại.",
+        "Mấy khối nhà khác thì dỡ đi."
+      ],
+      "phrases": [
+        {
+          "say": "Nhiều người tiếc.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Cuối cùng, thành phố thỏa thuận giữ lại.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Mấy khối nhà khác thì dỡ đi.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep23-c4-s6",
+      "chapter": "c4",
+      "displayText": "Giờ quanh hồ đã thành công viên, vào cửa miễn phí. Rồng thì đứng ngắm thôi, không được leo.",
+      "spokenText": "Giờ quanh hồ đã thành công viên, vào cửa miễn phí. Rồng thì đứng ngắm thôi, không được leo.",
+      "text": "Giờ quanh hồ đã thành công viên, vào cửa miễn phí. Rồng thì đứng ngắm thôi, không được leo.",
+      "captions": [
+        "Giờ quanh hồ đã thành công viên,",
+        "vào cửa miễn phí.",
+        "Rồng thì đứng ngắm thôi,",
+        "không được leo."
+      ],
+      "phrases": [
+        {
+          "say": "Giờ quanh hồ đã thành công viên, vào cửa miễn phí.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Rồng thì đứng ngắm thôi, không được leo.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep23-c5-s7",
+      "chapter": "c5",
+      "displayText": "Nghĩ cũng lạ. 70 tỷ không kéo được khách. Bỏ hoang gần 20 năm, thì khách từ nửa vòng trái đất lại tìm tới.",
+      "spokenText": "Nghĩ cũng lạ. Bảy mươi tỷ không kéo được khách. Bỏ hoang gần hai mươi năm, thì khách từ nửa vòng trái đất lại tìm tới.",
+      "text": "Nghĩ cũng lạ. Bảy mươi tỷ không kéo được khách. Bỏ hoang gần hai mươi năm, thì khách từ nửa vòng trái đất lại tìm tới.",
+      "captions": [
+        "Nghĩ cũng lạ.",
+        "70 tỷ không kéo được khách.",
+        "Bỏ hoang gần 20 năm,",
+        "thì khách từ nửa vòng",
+        "trái đất lại tìm tới."
+      ],
+      "phrases": [
+        {
+          "say": "Nghĩ cũng lạ.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Bảy mươi tỷ không kéo được khách.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Bỏ hoang gần hai mươi năm, thì khách từ nửa vòng trái đất lại tìm tới.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    }
+  ]
+}

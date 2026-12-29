@@ -1,0 +1,63 @@
+{
+  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "sources": [
+    {
+      "id": "s1",
+      "author": "",
+      "title": "",
+      "publisher": "Tạp chí Nghiên cứu và Phát triển",
+      "date": "",
+      "url": "https://vjol.info.vn/ncpt-hue/article/download/54491/45113/"
+    },
+    {
+      "id": "s2",
+      "author": "",
+      "title": "",
+      "publisher": "Kiến Thức, 30/6/2020",
+      "date": "",
+      "url": "https://kienthuc.net.vn/kho-tri-thuc/giai-thoai-ky-bi-ve-cuu-vi-than-cong-o-hue-1402655.html"
+    }
+  ],
+  "facts": [
+    {
+      "chapter": "",
+      "claim": "Đúc 1803 từ đồ đồng thu của Tây Sơn, trọng lượng từng khẩu, phong 1816, thờ cúng, bỏ nón, thu giữ 1885, trả 1888 (dẫn Đại Nam thực lục, BAVH 1914)",
+      "sources": [
+        "s1"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Giai thoại lá thư; “chưa một lần tham chiến”",
+      "sources": [
+        "s2"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Quy đổi cân ta sang tấn (khoảng 0,6 kg một cân) cho ra khoảng 10,3 đến 11,1 tấn",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Vị trí đặt súng hiện nay để dựng cảnh cuối",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "khung_ep20",
+      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
+      "origin": "Dựng bằng mã three.js (src/episodes/ep20/set.ts, src/three/sets/blockout.ts)",
+      "license": "Original"
+    }
+  ]
+}

@@ -1,0 +1,511 @@
+{
+  "_doc": [
+    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep15-an-vang-vua-nguyen-o-bac-ninh/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
+    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md.",
+    "Phiên âm cần nghe lại: Paris đọc là Pa-ri; euro đọc là ơ-rô."
+  ],
+  "ep": "ep15",
+  "version": 0,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
+  "ref_audio": "",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Không ở Huế"
+    },
+    {
+      "id": "c2",
+      "title": "Dưới nền nhà đổ"
+    },
+    {
+      "id": "c3",
+      "title": "6,1 triệu euro"
+    },
+    {
+      "id": "c4",
+      "title": "Hai bên đều có lý"
+    },
+    {
+      "id": "c5",
+      "title": "Còn một quãng nữa?"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep15-c1-s1",
+      "chapter": "c1",
+      "displayText": "Chiếc ấn vàng nặng hơn 10 ký của vua Nguyễn không nằm ở Huế. Nó đang ở Bắc Ninh, trong một bảo tàng tư nhân.",
+      "spokenText": "Chiếc ấn vàng nặng hơn mười ký của vua Nguyễn không nằm ở Huế. Nó đang ở Bắc Ninh, trong một bảo tàng tư nhân.",
+      "text": "Chiếc ấn vàng nặng hơn mười ký của vua Nguyễn không nằm ở Huế. Nó đang ở Bắc Ninh, trong một bảo tàng tư nhân.",
+      "captions": [
+        "Chiếc ấn vàng nặng hơn 10 ký",
+        "của vua Nguyễn không nằm ở Huế.",
+        "Nó đang ở Bắc Ninh,",
+        "trong một bảo tàng tư nhân."
+      ],
+      "phrases": [
+        {
+          "say": "Chiếc ấn vàng nặng hơn mười ký của vua Nguyễn không nằm ở Huế.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Nó đang ở Bắc Ninh, trong một bảo tàng tư nhân.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep15-c1-s2",
+      "chapter": "c1",
+      "displayText": "Ấn tên là Hoàng đế chi bảo, đúc năm 1823, thời vua Minh Mạng. Năm 1945, vua Bảo Đại trao ấn ở Ngọ Môn. Từ đó, nó bắt đầu lưu lạc.",
+      "spokenText": "Ấn tên là Hoàng đế chi bảo, đúc năm một nghìn tám trăm hai mươi ba, thời vua Minh Mạng. Năm một nghìn chín trăm bốn mươi lăm, vua Bảo Đại trao ấn ở Ngọ Môn. Từ đó, nó bắt đầu lưu lạc.",
+      "text": "Ấn tên là Hoàng đế chi bảo, đúc năm một nghìn tám trăm hai mươi ba, thời vua Minh Mạng. Năm một nghìn chín trăm bốn mươi lăm, vua Bảo Đại trao ấn ở Ngọ Môn. Từ đó, nó bắt đầu lưu lạc.",
+      "captions": [
+        "Ấn tên là Hoàng đế chi bảo,",
+        "đúc năm 1823, thời vua Minh Mạng.",
+        "Năm 1945,",
+        "vua Bảo Đại trao ấn ở Ngọ Môn.",
+        "Từ đó, nó bắt đầu lưu lạc."
+      ],
+      "phrases": [
+        {
+          "say": "Ấn tên là Hoàng đế chi bảo, đúc năm một nghìn tám trăm hai mươi ba, thời vua Minh Mạng.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Năm một nghìn chín trăm bốn mươi lăm, vua Bảo Đại trao ấn ở Ngọ Môn.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Từ đó, nó bắt đầu lưu lạc.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep15-c2-s3",
+      "chapter": "c2",
+      "displayText": "Năm 1952, lính Pháp đào nền một ngôi nhà đổ ở Nghĩa Đô, Hà Nội. Dưới đất là hai chiếc hộp, bên trong có ấn và kiếm.",
+      "spokenText": "Năm một nghìn chín trăm năm mươi hai, lính Pháp đào nền một ngôi nhà đổ ở Nghĩa Đô, Hà Nội. Dưới đất là hai chiếc hộp, bên trong có ấn và kiếm.",
+      "text": "Năm một nghìn chín trăm năm mươi hai, lính Pháp đào nền một ngôi nhà đổ ở Nghĩa Đô, Hà Nội. Dưới đất là hai chiếc hộp, bên trong có ấn và kiếm.",
+      "captions": [
+        "Năm 1952,",
+        "lính Pháp đào nền một",
+        "ngôi nhà đổ ở Nghĩa Đô, Hà Nội.",
+        "Dưới đất là hai chiếc hộp,",
+        "bên trong có ấn và kiếm."
+      ],
+      "phrases": [
+        {
+          "say": "Năm một nghìn chín trăm năm mươi hai, lính Pháp đào nền một ngôi nhà đổ ở Nghĩa Đô, Hà Nội.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Dưới đất là hai chiếc hộp, bên trong có ấn và kiếm.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep15-c2-s4",
+      "chapter": "c2",
+      "displayText": "Ấn được giao lại cho phía Bảo Đại. Năm sau, thứ phi Mộng Điệp mang cả hai sang Pháp.",
+      "spokenText": "Ấn được giao lại cho phía Bảo Đại. Năm sau, thứ phi Mộng Điệp mang cả hai sang Pháp.",
+      "text": "Ấn được giao lại cho phía Bảo Đại. Năm sau, thứ phi Mộng Điệp mang cả hai sang Pháp.",
+      "captions": [
+        "Ấn được giao lại cho phía Bảo Đại.",
+        "Năm sau,",
+        "thứ phi Mộng Điệp mang cả hai sang Pháp."
+      ],
+      "phrases": [
+        {
+          "say": "Ấn được giao lại cho phía Bảo Đại.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Năm sau, thứ phi Mộng Điệp mang cả hai sang Pháp.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep15-c3-s5",
+      "chapter": "c3",
+      "displayText": "Gần 70 năm sau, ấn suýt lên sàn đấu giá ở Paris. Phiên đấu dừng lại để Việt Nam thương lượng.",
+      "spokenText": "Gần bảy mươi năm sau, ấn suýt lên sàn đấu giá ở Pa-ri. Phiên đấu dừng lại để Việt Nam thương lượng.",
+      "text": "Gần bảy mươi năm sau, ấn suýt lên sàn đấu giá ở Pa-ri. Phiên đấu dừng lại để Việt Nam thương lượng.",
+      "captions": [
+        "Gần 70 năm sau,",
+        "ấn suýt lên sàn đấu giá ở Paris.",
+        "Phiên đấu dừng lại để",
+        "Việt Nam thương lượng."
+      ],
+      "phrases": [
+        {
+          "say": "Gần bảy mươi năm sau, ấn suýt lên sàn đấu giá ở Pa-ri.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Phiên đấu dừng lại để Việt Nam thương lượng.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep15-c3-s6",
+      "chapter": "c3",
+      "displayText": "Người bỏ tiền là một nhà sưu tập ở Bắc Ninh. Tổng cộng 6,1 triệu euro, hơn 153 tỷ đồng. Cuối năm 2024, ấn được công nhận bảo vật quốc gia.",
+      "spokenText": "Người bỏ tiền là một nhà sưu tập ở Bắc Ninh. Tổng cộng sáu phẩy một triệu ơ-rô, hơn một trăm năm mươi ba tỷ đồng. Cuối năm hai nghìn không trăm hai mươi bốn, ấn được công nhận bảo vật quốc gia.",
+      "text": "Người bỏ tiền là một nhà sưu tập ở Bắc Ninh. Tổng cộng sáu phẩy một triệu ơ-rô, hơn một trăm năm mươi ba tỷ đồng. Cuối năm hai nghìn không trăm hai mươi bốn, ấn được công nhận bảo vật quốc gia.",
+      "captions": [
+        "Người bỏ tiền là một",
+        "nhà sưu tập ở Bắc Ninh.",
+        "Tổng cộng 6,1 triệu euro,",
+        "hơn 153 tỷ đồng.",
+        "Cuối năm 2024,",
+        "ấn được công nhận bảo vật quốc gia."
+      ],
+      "phrases": [
+        {
+          "say": "Người bỏ tiền là một nhà sưu tập ở Bắc Ninh.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Tổng cộng sáu phẩy một triệu ơ-rô, hơn một trăm năm mươi ba tỷ đồng.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Cuối năm hai nghìn không trăm hai mươi bốn, ấn được công nhận bảo vật quốc gia.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep15-c4-s7",
+      "chapter": "c4",
+      "displayText": "Có thể nói, ấn của vua thì nên về lại chỗ vua dùng. Cũng có thể nói, không ai bỏ tiền thì chưa chắc ấn đã về nước.",
+      "spokenText": "Có thể nói, ấn của vua thì nên về lại chỗ vua dùng. Cũng có thể nói, không ai bỏ tiền thì chưa chắc ấn đã về nước.",
+      "text": "Có thể nói, ấn của vua thì nên về lại chỗ vua dùng. Cũng có thể nói, không ai bỏ tiền thì chưa chắc ấn đã về nước.",
+      "captions": [
+        "Có thể nói,",
+        "ấn của vua thì nên về lại chỗ vua dùng.",
+        "Cũng có thể nói,",
+        "không ai bỏ tiền thì",
+        "chưa chắc ấn đã về nước."
+      ],
+      "phrases": [
+        {
+          "say": "Có thể nói, ấn của vua thì nên về lại chỗ vua dùng.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Cũng có thể nói, không ai bỏ tiền thì chưa chắc ấn đã về nước.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep15-c4-s8",
+      "chapter": "c4",
+      "displayText": "Theo thỏa thuận, khi chủ sở hữu không giữ nữa, ấn chỉ được chuyển cho Nhà nước.",
+      "spokenText": "Theo thỏa thuận, khi chủ sở hữu không giữ nữa, ấn chỉ được chuyển cho Nhà nước.",
+      "text": "Theo thỏa thuận, khi chủ sở hữu không giữ nữa, ấn chỉ được chuyển cho Nhà nước.",
+      "captions": [
+        "Theo thỏa thuận,",
+        "khi chủ sở hữu không giữ nữa,",
+        "ấn chỉ được chuyển cho Nhà nước."
+      ],
+      "phrases": [
+        {
+          "say": "Theo thỏa thuận, khi chủ sở hữu không giữ nữa, ấn chỉ được chuyển cho Nhà nước.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep15-c5-s9",
+      "chapter": "c5",
+      "displayText": "Từ Paris, ấn đã về tới Việt Nam. Theo bạn, nó có nên đi thêm một quãng nữa, về tới Huế?",
+      "spokenText": "Từ Pa-ri, ấn đã về tới Việt Nam. Theo bạn, nó có nên đi thêm một quãng nữa, về tới Huế?",
+      "text": "Từ Pa-ri, ấn đã về tới Việt Nam. Theo bạn, nó có nên đi thêm một quãng nữa, về tới Huế?",
+      "captions": [
+        "Từ Paris, ấn đã về tới Việt Nam.",
+        "Theo bạn,",
+        "nó có nên đi thêm một quãng nữa,",
+        "về tới Huế?"
+      ],
+      "phrases": [
+        {
+          "say": "Từ Pa-ri, ấn đã về tới Việt Nam.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Theo bạn, nó có nên đi thêm một quãng nữa, về tới Huế?",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    }
+  ]
+}

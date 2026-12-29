@@ -1,0 +1,77 @@
+{
+  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "sources": [
+    {
+      "id": "s1",
+      "author": "",
+      "title": "",
+      "publisher": "Pháp Luật Việt Nam, 11/8/2015",
+      "date": "",
+      "url": "https://baophapluat.vn/bi-an-ve-khu-lang-mo-cua-cac-thai-giam-post201590.html"
+    },
+    {
+      "id": "s2",
+      "author": "",
+      "title": "",
+      "publisher": "VietNamNet, 21/10/2011",
+      "date": "",
+      "url": "https://vietnamnet.vn/nghia-trang-hoan-quan-duy-nhat-o-viet-nam-44585.html"
+    }
+  ],
+  "facts": [
+    {
+      "chapter": "",
+      "claim": "25 ngôi, 2 mộ gió, ba bậc, Châu Phước Năng, câu văn bia, lễ hằng năm",
+      "sources": [
+        "s1"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Bia 1901 do Cao Xuân Dục soạn; góp tiền, góp đất; nỗi lo không người thờ tự",
+      "sources": [
+        "s2"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Số mộ: có bài đếm 25 kể cả 2 mộ gió, có bài đếm 23 cộng 2",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Mộ gió lập cho ai, vì sao: nguồn chỉ nói không có hài cốt",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Ngày lễ rằm tháng 11 âm lịch: hỏi lại nhà chùa",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Tên thảo am: Thảo Am đường hay An Dưỡng am",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "khung_ep21",
+      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
+      "origin": "Dựng bằng mã three.js (src/episodes/ep21/set.ts, src/three/sets/blockout.ts)",
+      "license": "Original"
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "_doc": [
+    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep20-cuu-vi-than-cong-tuong-quan-chua-ra-tran/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
+    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md."
+  ],
+  "ep": "ep20",
+  "version": 0,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
+  "ref_audio": "",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Tướng quân 0 trận"
+    },
+    {
+      "id": "c2",
+      "title": "Đúc từ đồng Tây Sơn"
+    },
+    {
+      "id": "c3",
+      "title": "Thượng tướng quân"
+    },
+    {
+      "id": "c4",
+      "title": "Lá thư dọa súng"
+    },
+    {
+      "id": "c5",
+      "title": "Hai lần thắng thua"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep20-c1-s1",
+      "chapter": "c1",
+      "displayText": "Chín khẩu súng khổng lồ này được phong tới Thượng tướng quân. Vậy mà chưa ra trận lần nào.",
+      "spokenText": "Chín khẩu súng khổng lồ này được phong tới Thượng tướng quân. Vậy mà chưa ra trận lần nào.",
+      "text": "Chín khẩu súng khổng lồ này được phong tới Thượng tướng quân. Vậy mà chưa ra trận lần nào.",
+      "captions": [
+        "Chín khẩu súng khổng lồ này được",
+        "phong tới Thượng tướng quân.",
+        "Vậy mà chưa ra trận lần nào."
+      ],
+      "phrases": [
+        {
+          "say": "Chín khẩu súng khổng lồ này được phong tới Thượng tướng quân.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Vậy mà chưa ra trận lần nào.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep20-c2-s2",
+      "chapter": "c2",
+      "displayText": "Năm 1803, vua Gia Long gom đồ đồng thu của nhà Tây Sơn, nấu chảy, đúc thành chín khẩu.",
+      "spokenText": "Năm một nghìn tám trăm linh ba, vua Gia Long gom đồ đồng thu của nhà Tây Sơn, nấu chảy, đúc thành chín khẩu.",
+      "text": "Năm một nghìn tám trăm linh ba, vua Gia Long gom đồ đồng thu của nhà Tây Sơn, nấu chảy, đúc thành chín khẩu.",
+      "captions": [
+        "Năm 1803,",
+        "vua Gia Long gom đồ đồng",
+        "thu của nhà Tây Sơn, nấu chảy,",
+        "đúc thành chín khẩu."
+      ],
+      "phrases": [
+        {
+          "say": "Năm một nghìn tám trăm linh ba, vua Gia Long gom đồ đồng thu của nhà Tây Sơn, nấu chảy, đúc thành chín khẩu.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep20-c2-s3",
+      "chapter": "c2",
+      "displayText": "Bốn khẩu mang tên bốn mùa, năm khẩu mang tên ngũ hành. Mỗi khẩu nặng hơn 17 nghìn cân ta, tính ra khoảng 10 tấn.",
+      "spokenText": "Bốn khẩu mang tên bốn mùa, năm khẩu mang tên ngũ hành. Mỗi khẩu nặng hơn mười bảy nghìn cân ta, tính ra khoảng mười tấn.",
+      "text": "Bốn khẩu mang tên bốn mùa, năm khẩu mang tên ngũ hành. Mỗi khẩu nặng hơn mười bảy nghìn cân ta, tính ra khoảng mười tấn.",
+      "captions": [
+        "Bốn khẩu mang tên bốn mùa,",
+        "năm khẩu mang tên ngũ hành.",
+        "Mỗi khẩu nặng hơn 17 nghìn cân ta,",
+        "tính ra khoảng 10 tấn."
+      ],
+      "phrases": [
+        {
+          "say": "Bốn khẩu mang tên bốn mùa, năm khẩu mang tên ngũ hành.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Mỗi khẩu nặng hơn mười bảy nghìn cân ta, tính ra khoảng mười tấn.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep20-c3-s4",
+      "chapter": "c3",
+      "displayText": "Năm 1816, vua phong cả chín là Thần oai vô địch Thượng tướng quân. Súng có bàn thờ, có lính canh. Ai đi ngang cũng phải bỏ nón cúi chào.",
+      "spokenText": "Năm một nghìn tám trăm mười sáu, vua phong cả chín là Thần oai vô địch Thượng tướng quân. Súng có bàn thờ, có lính canh. Ai đi ngang cũng phải bỏ nón cúi chào.",
+      "text": "Năm một nghìn tám trăm mười sáu, vua phong cả chín là Thần oai vô địch Thượng tướng quân. Súng có bàn thờ, có lính canh. Ai đi ngang cũng phải bỏ nón cúi chào.",
+      "captions": [
+        "Năm 1816,",
+        "vua phong cả chín là Thần",
+        "oai vô địch Thượng tướng quân.",
+        "Súng có bàn thờ, có lính canh.",
+        "Ai đi ngang cũng phải bỏ nón cúi chào."
+      ],
+      "phrases": [
+        {
+          "say": "Năm một nghìn tám trăm mười sáu, vua phong cả chín là Thần oai vô địch Thượng tướng quân.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Súng có bàn thờ, có lính canh.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Ai đi ngang cũng phải bỏ nón cúi chào.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep20-c4-s5",
+      "chapter": "c4",
+      "displayText": "Giai thoại kể, vua Tự Đức muốn đưa súng ra trận mà ngựa kéo không nổi. Vua viết thư dọa: không đi thì đánh trượng, cách hết chức. Đọc xong thư, súng lăn bánh liền.",
+      "spokenText": "Giai thoại kể, vua Tự Đức muốn đưa súng ra trận mà ngựa kéo không nổi. Vua viết thư dọa: không đi thì đánh trượng, cách hết chức. Đọc xong thư, súng lăn bánh liền.",
+      "text": "Giai thoại kể, vua Tự Đức muốn đưa súng ra trận mà ngựa kéo không nổi. Vua viết thư dọa: không đi thì đánh trượng, cách hết chức. Đọc xong thư, súng lăn bánh liền.",
+      "captions": [
+        "Giai thoại kể,",
+        "vua Tự Đức muốn đưa súng ra",
+        "trận mà ngựa kéo không nổi.",
+        "Vua viết thư dọa:",
+        "không đi thì đánh trượng,",
+        "cách hết chức.",
+        "Đọc xong thư, súng lăn bánh liền."
+      ],
+      "phrases": [
+        {
+          "say": "Giai thoại kể, vua Tự Đức muốn đưa súng ra trận mà ngựa kéo không nổi.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Vua viết thư dọa: không đi thì đánh trượng, cách hết chức.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Đọc xong thư, súng lăn bánh liền.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep20-c5-s6",
+      "chapter": "c5",
+      "displayText": "Chuyện đó để vui thôi. Chuyện thật là năm 1885, kinh đô thất thủ, quân Pháp giữ luôn chín khẩu. Súng đồng cả nước khi ấy bị tính đem nấu thành tiền. Triều đình phải xin, tới 1888 mới được trả.",
+      "spokenText": "Chuyện đó để vui thôi. Chuyện thật là năm một nghìn tám trăm tám mươi lăm, kinh đô thất thủ, quân Pháp giữ luôn chín khẩu. Súng đồng cả nước khi ấy bị tính đem nấu thành tiền. Triều đình phải xin, tới một nghìn tám trăm tám mươi tám mới được trả.",
+      "text": "Chuyện đó để vui thôi. Chuyện thật là năm một nghìn tám trăm tám mươi lăm, kinh đô thất thủ, quân Pháp giữ luôn chín khẩu. Súng đồng cả nước khi ấy bị tính đem nấu thành tiền. Triều đình phải xin, tới một nghìn tám trăm tám mươi tám mới được trả.",
+      "captions": [
+        "Chuyện đó để vui thôi.",
+        "Chuyện thật là năm 1885,",
+        "kinh đô thất thủ,",
+        "quân Pháp giữ luôn chín khẩu.",
+        "Súng đồng cả nước khi ấy",
+        "bị tính đem nấu thành tiền.",
+        "Triều đình phải xin,",
+        "tới 1888 mới được trả."
+      ],
+      "phrases": [
+        {
+          "say": "Chuyện đó để vui thôi.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Chuyện thật là năm một nghìn tám trăm tám mươi lăm, kinh đô thất thủ, quân Pháp giữ luôn chín khẩu.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Súng đồng cả nước khi ấy bị tính đem nấu thành tiền.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Triều đình phải xin, tới một nghìn tám trăm tám mươi tám mới được trả.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep20-c5-s7",
+      "chapter": "c5",
+      "displayText": "Đúc từ đồ đồng của người thua, rồi suýt bị người thắng sau đem nấu chảy. Chưa bắn trận nào, mà chín vị tướng quân đã nếm đủ hai lần thắng thua.",
+      "spokenText": "Đúc từ đồ đồng của người thua, rồi suýt bị người thắng sau đem nấu chảy. Chưa bắn trận nào, mà chín vị tướng quân đã nếm đủ hai lần thắng thua.",
+      "text": "Đúc từ đồ đồng của người thua, rồi suýt bị người thắng sau đem nấu chảy. Chưa bắn trận nào, mà chín vị tướng quân đã nếm đủ hai lần thắng thua.",
+      "captions": [
+        "Đúc từ đồ đồng của người thua,",
+        "rồi suýt bị người thắng",
+        "sau đem nấu chảy.",
+        "Chưa bắn trận nào,",
+        "mà chín vị tướng quân đã",
+        "nếm đủ hai lần thắng thua."
+      ],
+      "phrases": [
+        {
+          "say": "Đúc từ đồ đồng của người thua, rồi suýt bị người thắng sau đem nấu chảy.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Chưa bắn trận nào, mà chín vị tướng quân đã nếm đủ hai lần thắng thua.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    }
+  ]
+}

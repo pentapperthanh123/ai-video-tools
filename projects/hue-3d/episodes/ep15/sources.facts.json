@@ -1,0 +1,114 @@
+{
+  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "sources": [
+    {
+      "id": "s1",
+      "author": "",
+      "title": "",
+      "publisher": "Công an Nhân dân; VietNamNet",
+      "date": "",
+      "url": "https://cand.com.vn/kinh-te-van-hoa-the-thao/ve-so-phan-ly-ky-cua-kim-an-hoang-de-chi-bao-i672664/"
+    },
+    {
+      "id": "s2",
+      "author": "",
+      "title": "",
+      "publisher": "VietNamNet",
+      "date": "",
+      "url": "https://vietnamnet.vn/bo-an-kiem-quy-gia-tung-khien-vua-bao-dai-va-con-trai-kien-nhau-734609.html"
+    },
+    {
+      "id": "s3",
+      "author": "",
+      "title": "",
+      "publisher": "VietNamNet",
+      "date": "",
+      "url": "https://vietnamnet.vn/vi-sao-dai-gia-bac-ninh-lai-chi-hon-153-ty-dong-hoi-huong-an-vang-2217641.html"
+    },
+    {
+      "id": "s4",
+      "author": "",
+      "title": "",
+      "publisher": "Pháp Luật Việt Nam",
+      "date": "",
+      "url": "https://baophapluat.vn/chang-duong-an-vang-hoang-de-chi-bao-hoi-huong-post495910.html"
+    },
+    {
+      "id": "s5",
+      "author": "",
+      "title": "",
+      "publisher": "Dân trí",
+      "date": "",
+      "url": "https://dantri.com.vn/giai-tri/an-vang-hoang-de-chi-bao-duoc-cong-nhan-la-bao-vat-quoc-gia-20250103131433108.htm"
+    }
+  ],
+  "facts": [
+    {
+      "chapter": "",
+      "claim": "Đúc 15/3/1823, nặng 280 lạng 9 chỉ 2 phân (khoảng 10,7 kg); 28/2/1952 lính Pháp tìm thấy ở Nghĩa Đô; 1953 bà Mộng Điệp mang sang Pháp",
+      "sources": [
+        "s1"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Hành trình lưu lạc của ấn kiếm",
+      "sources": [
+        "s2"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "6,1 triệu euro, hơn 153 tỷ đồng; điều kiện chỉ bán lại cho Nhà nước",
+      "sources": [
+        "s3"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Dừng đấu giá 11/2022, chuyển giao 16/11/2023",
+      "sources": [
+        "s4"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Bảo vật quốc gia theo QĐ 1712/QĐ-TTg ngày 31/12/2024",
+      "sources": [
+        "s5"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Ấn đã từng được mượn về Huế trưng bày chưa. Nếu có, phải sửa câu kết",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Hai câu “có thể nói” là lập luận của kênh, chưa dẫn ý kiến chuyên gia nào",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "khung_ep15",
+      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
+      "origin": "Dựng bằng mã three.js (src/episodes/ep15/set.ts, src/three/sets/blockout.ts)",
+      "license": "Original"
+    }
+  ]
+}

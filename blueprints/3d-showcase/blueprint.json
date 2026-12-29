@@ -22,32 +22,22 @@
   },
   "parts": {
     "coreSkills": {
-      "skills": [
-        "video-core-qa",
-        "video-audio-5layer",
-        "video-reference-deconstructor"
+      "skillPacks": [
+        "core"
       ]
     },
     "categorySkills": {
-      "skills": [
-        "cartoon-3d-short",
-        "remotion-best-practices",
-        "remotion-markup",
-        "remotion-captions",
-        "remotion-render",
-        "threejs-fundamentals",
-        "threejs-react-three-fiber",
-        "threejs-geometry",
-        "threejs-materials",
-        "threejs-lighting",
-        "threejs-shaders",
-        "threejs-textures",
-        "threejs-postprocessing",
-        "threejs-performance",
-        "humanizer-vi",
-        "style-guide-vi",
-        "grammar-checker-vi"
+      "skillPacks": [
+        "research",
+        "threejs",
+        "remotion",
+        "editorial-vi"
       ],
+      "skills": {
+        "$remove": [
+          "translationese-cleaner-vi"
+        ]
+      },
       "frameworks": [
         "blueprints/3d-showcase/skills/3d-scene.framework.md"
       ]

@@ -9,6 +9,8 @@ paths:
 
 # Quy tắc giọng văn Local Huế
 
+**Ngoại lệ `hue-3d`:** lời đọc dùng từ toàn dân, không dùng `chi, ni, rứa, mô`; từ địa phương chỉ giữ khi nó là nội dung đang kể (skill `hue-3d-short`, mục 3). Các mức dưới đây áp dụng cho kênh Huế khác, caption và bình luận.
+
 1. Chọn 1 mức giọng rõ ràng trước khi viết (mặc định **Level 2 — Huế nhẹ**):
    - **Level 1 (Phổ thông ấm áp)**: Hầu như toàn dân, chỉ giữ nhịp kể chậm rãi, gần gũi; dùng cho tin tức/di sản/explainer cần tiếp cận rộng.
    - **Level 2 (Huế nhẹ — Mặc định TikTok)**: Giữ từ toàn dân làm nền, điểm xuyết tự nhiên các tiểu từ cuối câu (`nha`, `nghen`, `hỉ`, `lận`) và một số từ quen thuộc (`ni`, `rứa`, `ghé thử`, `dễ thương`, `mộc mạc`).

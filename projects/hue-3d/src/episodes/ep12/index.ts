@@ -9,7 +9,7 @@ import { TIMING } from "./timing";
 const base = makeEpisode3D({
   ep: "ep12",
   name: "EP12-Loi-Nguyen-Thien-Mu",
-  title: "Đang yêu lên chùa Thiên Mụ là chia tay? Nhà nghiên cứu nói sao",
+  title: "Đi chùa Thiên Mụ về là chia tay? Lời đồn này từ đâu ra?",
   timing: TIMING,
   body: { sets: SETS, shots: SHOTS, overlays: [] },
   cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },

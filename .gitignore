@@ -1,6 +1,7 @@
 # Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .venv/
 venv/
 
@@ -25,16 +26,37 @@ apps/portal/dist/
 audit/portal_jobs.json
 audit/agent_prompts/
 .remotion/
+*.tsbuildinfo
+
+# Bản lưu tự động của Blender (.blend1, .blend2…)
+*.blend[0-9]*
 
 # Temp & OS
 tmp/
 _archive_*/
 .DS_Store
 Thumbs.db
+
+# Secret và biến môi trường. Sửa ở đây thì sửa cả permissions.deny trong .claude/settings.json
 .env
-.env.local
+.env.*
+!.env.example
 # API key của các nhà cung cấp AI (Portal ghi vào đây)
 config/*.local.json
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+client_secret*.json
+service-account*.json
+cookies*.txt
+
+# Cấu hình riêng từng máy
+.claude/settings.local.json
+CLAUDE.local.md
+.vscode/
+.idea/
 
 # cartoon-3d-short: khung hình tham chiếu của kênh khác — chỉ học phong cách, không commit/đăng
 .agents/skills/cartoon-3d-short/references/frames/
@@ -54,6 +76,10 @@ audit/runs/
 audit/archive/
 *.log
 *.tmp
+*.bak
+*.orig
+*.part
+.qa_tmp/
 !audit/gates/**/*.log
 !audit/refactor_golden_after/**/*.log
 
@@ -64,17 +90,10 @@ apps/voice/data/
 projects/*/out/
 projects/*/assets/public/jobs/
 
-# Video QA (core/qa/video_qa_probe.py): khung hình trích từ video; giữ contact sheet, qa_metrics.json, qa_report.md
-audit/video_qa/*/frames/
-audit/video_qa/*/safe_zone_overlay.png
-projects/*/audit/video_qa/*/frames/
-projects/*/audit/video_qa/*/safe_zone_overlay.png
-
-
-# Output t?p hue-3d: gi? master mp3 (nh?), v?n b? video v� wav
+# Output tập hue-3d: giữ master mp3 (nhẹ), vẫn bỏ video và wav
 !projects/hue-3d/episodes/*/out/*.mp3
 
-# File t? sinh khi render (d?ng l?i du?c t? script/job): kh�ng commit
+# File tự sinh khi render (dựng lại được từ script/job): không commit
 projects/*/episodes/*/out/*
 !projects/*/episodes/*/out/vo_timing.json
 !projects/*/episodes/*/out/*.srt
@@ -82,7 +101,7 @@ projects/*/episodes/*/dist_final/
 projects/*/audit/video_qa/
 audit/video_qa/
 
-# T�i s?n audio ngu?n c?a hue-3d (d?u v�o render, kh�ng t? sinh l?i du?c r?): gi? trong git
+# Tài sản audio nguồn của hue-3d (đầu vào render, không tự sinh lại được): giữ trong git
 !projects/hue-3d/assets/audio/**/*.mp3
 !projects/hue-3d/assets/audio/**/*.wav
 !projects/hue-3d/assets/public/audio/**/*.mp3

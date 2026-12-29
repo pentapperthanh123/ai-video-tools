@@ -15,4 +15,4 @@ Bản đồ kể chuyện: đường đi, ghim địa điểm, zoom theo VO. B�
 - Kích thước tính theo tỉ lệ của khung chứa; màu và font lấy từ theme.
 - Chuyển động tính từ `useCurrentFrame()` (qua `useReveal`), nên cần `<RevealProvider>` để hiện theo lời đọc.
 
-Đang dùng ở: `projects/hue-3d/src/episodes/ep09/`. Cần tile bản đồ thật thì xem skill `remotion-maps`.
+Đang dùng ở: `projects/hue-3d/src/episodes/ep09/`. Cần tile bản đồ thật thì xem `remotion-maps/REFERENCE.md` trong skill `remotion-best-practices`.

@@ -48,9 +48,9 @@
 | ep04 | `bgm_investigative_hue` → `bgm_tension_storm` ở cảnh sập | `hue_rain_light_loop` | `storm_1904_rumble` vào mốc 1904, `distant_boom_1946` vào mốc 1946 |
 | ep09–ep12 | `bgm_warm_heritage` | `temple_bell_1815_tail` ở mốc có chuông | Tĩnh, chuông chùa. ep12 kết bằng 108 tiếng chuông, không chồng quá 2 tiếng lớn |
 
-## 6. Họ âm thanh round-robin (`synth_ui_sfx.py`)
+## 6. Họ âm thanh round-robin
 
 - `timeline_tick_01..06`: tick gỗ, cao độ tăng dần (820 → 1380 Hz), dùng cho dải năm hoặc đếm nhanh.
-- `count_pop_01..06`: tiếng pop đếm số theo ngũ cung C5 D5 E5 G5 A5 C6 (tăng dần), dùng khi số 1→6 bật lên. Tạo riêng bằng `python scripts/synth_ui_sfx.py --only count_pop`.
+- `count_pop_01..06`: tiếng pop đếm số theo ngũ cung C5 D5 E5 G5 A5 C6 (tăng dần), dùng khi số 1→6 bật lên. Script tổng hợp gốc đã gỡ cùng project, đọc lại bằng `git show 79ef9ba:projects/hue-history/scripts/synth_ui_sfx.py`.
 - `dossier_tap_01..03`, `rivet_hammer_hit_01..03`, `paintbrush_silver_swish_01..02`.
 - Âm intro/outro dùng chung: `whoosh_in` + `rubber_stamp_slam` + `stamp_sub_thump` (mộc TẬP 0X), `mascot_pop`, `paper_card_slide`, `outro_pop`, `glass_glint`.

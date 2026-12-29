@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import shutil
 import sys
+from urllib.parse import unquote
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -24,14 +25,13 @@ CUSTOM_SKILLS = (
     "tiktok-hook-deconstructor",
     "hue-reup-adapter",
     "hue-voice-localizer",
-    "hue-story-audio-designer",
-    "hue-story-illustrator",
+    "hue-3d-short",
     "video-core-qa",
     "video-audio-5layer",
     "genre-comic-hue",
     "video-reference-deconstructor",
     "repo-hygiene",
-    "_legacy_redirects",
+    "threejs",
 )
 REQUIRED_ROOT_FILES = (
     "AGENTS.md",
@@ -48,6 +48,32 @@ REQUIRED_CLAUDE_RULES = (
     ".claude/rules/channel-hue-history.md",
     ".claude/rules/threejs-only.md",
 )
+# Muc duoc phep o root (bang "Cay thu muc" trong docs/architecture.md). Muc khac -> WARN.
+ROOT_ENTRIES = frozenset(
+    (
+        ".agents .claude .git .gitattributes .github .gitignore .env .env.example .npmrc .vscode .idea node_modules "
+        "AGENTS.md CLAUDE.md GEMINI.md README.md package.json pnpm-lock.yaml pnpm-workspace.yaml skills-lock.json "
+        "apps audit blueprints channels config content core docs knowledge packs projects references scripts themes video"
+    ).split()
+)
+# Tai lieu duoc kiem link tuong doi (khong gom skill cai ngoai va khuon mau content-templates/).
+DOC_GLOBS = (
+    "*.md",
+    "docs/**/*.md",
+    "scripts/*.md",
+    "video/*.md",
+    "core/*.md",
+    "apps/*/README.md",
+    "blueprints/*.md",
+    "blueprints/*/skills/*.md",
+    "knowledge/**/*.md",
+    "packs/*/README.md",
+    "projects/*/README.md",
+    "projects/*/docs/**/*.md",
+    "references/**/*.md",
+    ".claude/rules/*.md",
+)
+MD_LINK_RE = re.compile(r"\[[^\]]*\]\(<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\)")
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
@@ -135,7 +161,7 @@ def validate_skill_dir(base_dir: Path, label: str, errors: list[str]) -> set[str
     for skill_dir in sorted(p for p in base_dir.iterdir() if p.is_dir()):
         found.add(skill_dir.name)
         if skill_dir.name.startswith("_"):
-            continue  # "_"-prefixed folders are docs (e.g. _legacy_redirects), synced but not skills
+            continue  # "_"-prefixed folders are docs , synced but not skills
         skill_md = skill_dir / "SKILL.md"
         if not skill_md.is_file():
             errors.append(f"[{label}] Thieu SKILL.md trong {skill_dir.name}")
@@ -217,6 +243,51 @@ def check_channels(errors: list[str]) -> list[str]:
     return doc_warnings
 
 
+def check_root_entries(root: Path = ROOT) -> list[str]:
+    """Files or folders at the workspace root that docs/architecture.md does not list (warnings only)."""
+    return [
+        f"'{p.name}' khong nam trong cau truc root; chuyen theo bang 'Dat file o dau' cua docs/architecture.md"
+        for p in sorted(root.iterdir())
+        if p.name not in ROOT_ENTRIES
+    ]
+
+
+def markdown_text(path: Path) -> str:
+    """Markdown without fenced code blocks and inline code, which may hold sample links and '#' comments."""
+    text = path.read_text(encoding="utf-8")
+    return re.sub(r"^(```|~~~).*?^\1", "", text, flags=re.M | re.S)
+
+
+def heading_anchors(path: Path) -> set[str]:
+    """GitHub-style anchors of the headings in a Markdown file."""
+    anchors: set[str] = set()
+    for title in re.findall(r"^#{1,6}\s+(.+?)\s*$", markdown_text(path), flags=re.M):
+        slug = re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
+        anchor, n = slug, 0
+        while anchor in anchors:
+            n += 1
+            anchor = f"{slug}-{n}"
+        anchors.add(anchor)
+    return anchors
+
+
+def check_doc_links(root: Path = ROOT) -> list[str]:
+    """Relative links (and #anchors into Markdown files) in the main docs must resolve."""
+    errors: list[str] = []
+    for doc in sorted({p for pattern in DOC_GLOBS for p in root.glob(pattern)}):
+        for link in MD_LINK_RE.findall(re.sub(r"`[^`\n]*`", "", markdown_text(doc))):
+            if re.match(r"[a-z][a-z0-9+.\-]*:", link, flags=re.I):
+                continue
+            rel, _, anchor = unquote(link).partition("#")
+            target = (doc.parent / rel) if rel else doc
+            where = doc.relative_to(root).as_posix()
+            if not target.exists():
+                errors.append(f"[docs] {where}: link gay '{link}'")
+            elif anchor and target.suffix == ".md" and anchor.lower() not in heading_anchors(target):
+                errors.append(f"[docs] {where}: khong co de muc '#{anchor}' trong {target.name}")
+    return errors
+
+
 def check_hygiene() -> list[str]:
     """Artifact hygiene of audit/ (warnings only, never fails the build)."""
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -264,6 +335,13 @@ def validate_workspace() -> tuple[list[str], int]:
         if hash_tree(AGENTS_SKILLS_DIR / shared) != hash_tree(CLAUDE_SKILLS_DIR / shared):
             errors.append(f"Skill '{shared}' bi lech noi dung giua .agents/skills/ va .claude/skills/")
 
+    from bundle_skills import BUNDLES, members
+
+    loose = [m.name for b in BUNDLES for m in members(AGENTS_SKILLS_DIR, b)]
+    if loose:
+        errors.append(f"Skill chua goi vao bundle (chay python scripts/bundle_skills.py): {', '.join(loose)}")
+
+    errors.extend(check_doc_links())
     check_core_imports(errors)
     check_lock_integrity(errors)
     return errors, len(agents_skills)
@@ -283,6 +361,8 @@ def main() -> int:
     warnings = [] if args.skip_channels else check_channels(errors)
     for warn in warnings:
         print(f"  WARN [doctor] {warn}")
+    for warn in check_root_entries():
+        print(f"  WARN [root] {warn}")
     for warn in check_hygiene():
         print(f"  WARN [hygiene] {warn}")
     if errors:

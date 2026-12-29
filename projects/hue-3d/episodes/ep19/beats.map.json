@@ -1,0 +1,104 @@
+[
+  {
+    "key": "c1_thuoc_loai_nho_nhat",
+    "scene": "ep19-c1-s1",
+    "at": "thuộc loại nhỏ nhất",
+    "what": "chữ lớn: NHỎ NHẤT"
+  },
+  {
+    "key": "c1_ton_kem_nhat",
+    "scene": "ep19-c1-s1",
+    "at": "tốn kém nhất",
+    "what": "con dấu: MÀ TỐN KÉM NHẤT"
+  },
+  {
+    "key": "c1_chin_tram_hai_muoi",
+    "scene": "ep19-c1-s2",
+    "at": "chín trăm hai mươi",
+    "what": "chữ lớn: 1920 → 1931"
+  },
+  {
+    "key": "c1_vua_mat",
+    "scene": "ep19-c1-s2",
+    "at": "vua mất",
+    "what": "nhãn: 1925: vua mất, lăng dở dang"
+  },
+  {
+    "key": "c1_ba_muoi_mot",
+    "scene": "ep19-c1-s2",
+    "at": "ba mươi mốt",
+    "what": "nhãn: 11 năm mới xong"
+  },
+  {
+    "key": "c2_tang_thue_dat",
+    "scene": "ep19-c2-s3",
+    "at": "tăng thuế đất",
+    "what": "chữ lớn: TĂNG THUẾ 30%?"
+  },
+  {
+    "key": "c2_chua_thay_van_ban_goc",
+    "scene": "ep19-c2-s3",
+    "at": "chưa thấy văn bản gốc",
+    "what": "con dấu: CHƯA THẤY VĂN BẢN GỐC"
+  },
+  {
+    "key": "c2_sat_thep_xi_mang",
+    "scene": "ep19-c2-s4",
+    "at": "sắt thép xi măng",
+    "what": "nhãn: Sắt, thép, xi măng: Pháp"
+  },
+  {
+    "key": "c2_do_su",
+    "scene": "ep19-c2-s4",
+    "at": "đồ sứ",
+    "what": "nhãn: Sứ, thủy tinh: Trung Quốc, Nhật"
+  },
+  {
+    "key": "c3_lay_tung_manh",
+    "scene": "ep19-c3-s5",
+    "at": "lấy từng mảnh",
+    "what": "chữ lớn: TỪNG MẢNH MỘT"
+  },
+  {
+    "key": "c3_thanh_rong",
+    "scene": "ep19-c3-s5",
+    "at": "thành rồng",
+    "what": "nhãn: Ghép thành rồng, thành hoa"
+  },
+  {
+    "key": "c4_nguoi_che_noi",
+    "scene": "ep19-c4-s6",
+    "at": "người chê nói",
+    "what": "nhãn: Chê: dân khổ, nửa ta nửa Tây"
+  },
+  {
+    "key": "c4_nguoi_khen_noi",
+    "scene": "ep19-c4-s6",
+    "at": "người khen nói",
+    "what": "nhãn: Khen: tay nghề hiếm có"
+  },
+  {
+    "key": "c4_gan_mot_tram_nam",
+    "scene": "ep19-c4-s7",
+    "at": "gần một trăm năm",
+    "what": "nhãn: Gần 100 năm sau"
+  },
+  {
+    "key": "c4_xep_hang_mua_ve",
+    "scene": "ep19-c4-s7",
+    "at": "xếp hàng mua vé",
+    "what": "chữ lớn: XẾP HÀNG MUA VÉ"
+  },
+  {
+    "key": "c5_la_kiet_tac",
+    "scene": "ep19-c5-s8",
+    "at": "là kiệt tác",
+    "what": "chữ lớn: CÔNG CỦA AI?"
+  },
+  {
+    "key": "c5_cua_ong_vua",
+    "scene": "ep19-c5-s8",
+    "at": "của ông vua",
+    "what": "nhãn: Vua · thợ · dân đóng thuế"
+  }
+]

@@ -1,0 +1,405 @@
+{
+  "_doc": [
+    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep21-nghia-trang-thai-giam-chua-tu-hieu/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
+    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md."
+  ],
+  "ep": "ep21",
+  "version": 0,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
+  "ref_audio": "",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "2 ngôi không người"
+    },
+    {
+      "id": "c2",
+      "title": "Sợ không ai giỗ"
+    },
+    {
+      "id": "c3",
+      "title": "Góp tiền dựng chùa"
+    },
+    {
+      "id": "c4",
+      "title": "Văn bia 1901"
+    },
+    {
+      "id": "c5",
+      "title": "Hơn trăm năm hương"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep21-c1-s1",
+      "chapter": "c1",
+      "displayText": "Trong vườn chùa Từ Hiếu có một khu mộ thái giám triều Nguyễn. Hai ngôi trong số đó, bên dưới không có ai.",
+      "spokenText": "Trong vườn chùa Từ Hiếu có một khu mộ thái giám triều Nguyễn. Hai ngôi trong số đó, bên dưới không có ai.",
+      "text": "Trong vườn chùa Từ Hiếu có một khu mộ thái giám triều Nguyễn. Hai ngôi trong số đó, bên dưới không có ai.",
+      "captions": [
+        "Trong vườn chùa Từ Hiếu có một",
+        "khu mộ thái giám triều Nguyễn.",
+        "Hai ngôi trong số đó,",
+        "bên dưới không có ai."
+      ],
+      "phrases": [
+        {
+          "say": "Trong vườn chùa Từ Hiếu có một khu mộ thái giám triều Nguyễn.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Hai ngôi trong số đó, bên dưới không có ai.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep21-c2-s2",
+      "chapter": "c2",
+      "displayText": "Thái giám sống cả đời trong cung, hầu vua, hầu hoàng hậu. Không vợ, không con. Nên điều họ sợ nhất là chết rồi, không ai cúng giỗ.",
+      "spokenText": "Thái giám sống cả đời trong cung, hầu vua, hầu hoàng hậu. Không vợ, không con. Nên điều họ sợ nhất là chết rồi, không ai cúng giỗ.",
+      "text": "Thái giám sống cả đời trong cung, hầu vua, hầu hoàng hậu. Không vợ, không con. Nên điều họ sợ nhất là chết rồi, không ai cúng giỗ.",
+      "captions": [
+        "Thái giám sống cả đời trong cung,",
+        "hầu vua, hầu hoàng hậu.",
+        "Không vợ, không con.",
+        "Nên điều họ sợ nhất là chết rồi,",
+        "không ai cúng giỗ."
+      ],
+      "phrases": [
+        {
+          "say": "Thái giám sống cả đời trong cung, hầu vua, hầu hoàng hậu.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Không vợ, không con.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Nên điều họ sợ nhất là chết rồi, không ai cúng giỗ.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep21-c3-s3",
+      "chapter": "c3",
+      "displayText": "Khoảng năm 1848, thái giám Châu Phước Năng giúp mở rộng một thảo am ngoài kinh thành. Nhiều thái giám khác cũng góp tiền, góp đất.",
+      "spokenText": "Khoảng năm một nghìn tám trăm bốn mươi tám, thái giám Châu Phước Năng giúp mở rộng một thảo am ngoài kinh thành. Nhiều thái giám khác cũng góp tiền, góp đất.",
+      "text": "Khoảng năm một nghìn tám trăm bốn mươi tám, thái giám Châu Phước Năng giúp mở rộng một thảo am ngoài kinh thành. Nhiều thái giám khác cũng góp tiền, góp đất.",
+      "captions": [
+        "Khoảng năm 1848,",
+        "thái giám Châu Phước Năng giúp mở",
+        "rộng một thảo am ngoài kinh thành.",
+        "Nhiều thái giám khác cũng góp tiền,",
+        "góp đất."
+      ],
+      "phrases": [
+        {
+          "say": "Khoảng năm một nghìn tám trăm bốn mươi tám, thái giám Châu Phước Năng giúp mở rộng một thảo am ngoài kinh thành.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Nhiều thái giám khác cũng góp tiền, góp đất.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep21-c3-s4",
+      "chapter": "c3",
+      "displayText": "Vua Tự Đức đặt tên chùa là Từ Hiếu. Từ đó, đây thành chỗ họ gửi thân lúc nằm xuống.",
+      "spokenText": "Vua Tự Đức đặt tên chùa là Từ Hiếu. Từ đó, đây thành chỗ họ gửi thân lúc nằm xuống.",
+      "text": "Vua Tự Đức đặt tên chùa là Từ Hiếu. Từ đó, đây thành chỗ họ gửi thân lúc nằm xuống.",
+      "captions": [
+        "Vua Tự Đức đặt tên chùa là Từ Hiếu.",
+        "Từ đó,",
+        "đây thành chỗ họ gửi thân lúc nằm xuống."
+      ],
+      "phrases": [
+        {
+          "say": "Vua Tự Đức đặt tên chùa là Từ Hiếu.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Từ đó, đây thành chỗ họ gửi thân lúc nằm xuống.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep21-c4-s5",
+      "chapter": "c4",
+      "displayText": "Tấm bia năm 1901 ở đây có câu: “Khi còn sống chúng tôi nương nhờ cửa Phật, mà khi chết thì biết nương nhờ vào đâu?”",
+      "spokenText": "Tấm bia năm một nghìn chín trăm linh một ở đây có câu: Khi còn sống chúng tôi nương nhờ cửa Phật, mà khi chết thì biết nương nhờ vào đâu?",
+      "text": "Tấm bia năm một nghìn chín trăm linh một ở đây có câu: Khi còn sống chúng tôi nương nhờ cửa Phật, mà khi chết thì biết nương nhờ vào đâu?",
+      "captions": [
+        "Tấm bia năm 1901 ở đây có câu:",
+        "“Khi còn sống chúng",
+        "tôi nương nhờ cửa Phật,",
+        "mà khi chết thì biết nương nhờ vào đâu?”"
+      ],
+      "phrases": [
+        {
+          "say": "Tấm bia năm một nghìn chín trăm linh một ở đây có câu: Khi còn sống chúng tôi nương nhờ cửa Phật, mà khi chết thì biết nương nhờ vào đâu?",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep21-c4-s6",
+      "chapter": "c4",
+      "displayText": "Khu mộ có chừng 25 ngôi, chia làm ba bậc theo vai vế. Hai ngôi trống là mộ gió, bên trong không có hài cốt.",
+      "spokenText": "Khu mộ có chừng hai mươi lăm ngôi, chia làm ba bậc theo vai vế. Hai ngôi trống là mộ gió, bên trong không có hài cốt.",
+      "text": "Khu mộ có chừng hai mươi lăm ngôi, chia làm ba bậc theo vai vế. Hai ngôi trống là mộ gió, bên trong không có hài cốt.",
+      "captions": [
+        "Khu mộ có chừng 25 ngôi,",
+        "chia làm ba bậc theo vai vế.",
+        "Hai ngôi trống là mộ gió,",
+        "bên trong không có hài cốt."
+      ],
+      "phrases": [
+        {
+          "say": "Khu mộ có chừng hai mươi lăm ngôi, chia làm ba bậc theo vai vế.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Hai ngôi trống là mộ gió, bên trong không có hài cốt.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep21-c5-s7",
+      "chapter": "c5",
+      "displayText": "Hằng năm, vào rằm tháng 11 âm lịch, ở đây vẫn có một lễ giỗ chung.",
+      "spokenText": "Hằng năm, vào rằm tháng mười một âm lịch, ở đây vẫn có một lễ giỗ chung.",
+      "text": "Hằng năm, vào rằm tháng mười một âm lịch, ở đây vẫn có một lễ giỗ chung.",
+      "captions": [
+        "Hằng năm, vào rằm tháng 11 âm lịch,",
+        "ở đây vẫn có một lễ giỗ chung."
+      ],
+      "phrases": [
+        {
+          "say": "Hằng năm, vào rằm tháng mười một âm lịch, ở đây vẫn có một lễ giỗ chung.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep21-c5-s8",
+      "chapter": "c5",
+      "displayText": "Những người từng sợ không ai cúng giỗ cho mình, tới giờ đã có người thắp hương hơn một trăm năm.",
+      "spokenText": "Những người từng sợ không ai cúng giỗ cho mình, tới giờ đã có người thắp hương hơn một trăm năm.",
+      "text": "Những người từng sợ không ai cúng giỗ cho mình, tới giờ đã có người thắp hương hơn một trăm năm.",
+      "captions": [
+        "Những người từng sợ không",
+        "ai cúng giỗ cho mình,",
+        "tới giờ đã có người thắp",
+        "hương hơn một trăm năm."
+      ],
+      "phrases": [
+        {
+          "say": "Những người từng sợ không ai cúng giỗ cho mình, tới giờ đã có người thắp hương hơn một trăm năm.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    }
+  ]
+}

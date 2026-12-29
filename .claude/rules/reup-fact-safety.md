@@ -9,5 +9,5 @@ paths:
 2. **Bảo toàn sự thật thực địa ở Huế**:
    - Không tự bịa địa chỉ, tên quán, đường phố, giá món, khung giờ mở bán, hay câu chuyện cá nhân chưa có trong nguồn/brief.
    - Nếu tác giả chưa cung cấp thông tin thực tế, giữ placeholder rõ ràng dạng `[ĐỊA CHỈ CẦN XÁC MINH]` hoặc `[GIÁ CẦN XÁC MINH]`.
-3. **Tên riêng & chính tả Huế**: Viết hoa đúng tên đường, cầu, di tích, phường/xã và món ăn Huế theo `references/hue-places-glossary.md` và `style-guide-vi`.
+3. **Tên riêng & chính tả Huế**: Viết hoa đúng tên đường, cầu, di tích, phường/xã và món ăn Huế theo `knowledge/vn-hue-heritage/places-glossary.md` và `style-guide-vi`.
 4. **Không bịa lời kêu gọi/cam kết**: Không tự thêm khuyến mãi, "bao ngon", "chuẩn vị nhất Huế" nếu bản gốc không nói.

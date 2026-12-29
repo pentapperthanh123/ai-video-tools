@@ -1,0 +1,87 @@
+{
+  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "sources": [
+    {
+      "id": "s1",
+      "author": "",
+      "title": "",
+      "publisher": "vietnamtourism.com",
+      "date": "",
+      "url": "https://www.vietnamtourism.com/vi/lang-khai-dinh-o-hue-lich-su-huong-dan-tham-quan-va-danh-gia"
+    },
+    {
+      "id": "s2",
+      "author": "",
+      "title": "",
+      "publisher": "vietnamdiscovery.com",
+      "date": "",
+      "url": "https://vietnamdiscovery.com/vi/hue/attractions/khai-dinh-tomb/"
+    },
+    {
+      "id": "s3",
+      "author": "",
+      "title": "",
+      "publisher": "Tuổi Trẻ, 14/8/2025",
+      "date": "",
+      "url": "https://tuoitre.vn/ve-tham-quan-di-san-hue-dat-hay-xung-dang-tung-dong-20250814155742411.htm"
+    }
+  ],
+  "facts": [
+    {
+      "chapter": "",
+      "claim": "Xây 4/9/1920 đến 1931; vua mất 6/11/1925; vật liệu; con số 30% “được báo cáo rộng rãi hơn là được ghi chép chính xác”",
+      "sources": [
+        "s1"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Nhỏ nhất nhưng tốn kém nhất",
+      "sources": [
+        "s2"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Khách xếp hàng mua vé",
+      "sources": [
+        "s3"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Văn bản gốc về thuế 30%",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "“Nhỏ nhất, tốn nhất” mới có nguồn du lịch, cần nguồn Trung tâm Bảo tồn",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Câu khen, câu chê là tóm ý, chưa dẫn tên người nói",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "khung_ep19",
+      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
+      "origin": "Dựng bằng mã three.js (src/episodes/ep19/set.ts, src/three/sets/blockout.ts)",
+      "license": "Original"
+    }
+  ]
+}

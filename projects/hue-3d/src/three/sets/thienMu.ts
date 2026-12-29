@@ -108,7 +108,15 @@ export type ThienMuParams = {
   readonly shrine?: false | { readonly x: number; readonly z: number; readonly s: number };
   /** a small altar with incense before the main hall (1862) */
   readonly altar?: boolean;
+  /** the dense pine grove that once covered the west side of the grounds, with a clearing at PINE_CLEARING */
+  readonly pines?: boolean;
+  /** false: no car shelter behind the bell of 1815 */
+  readonly car?: boolean;
+  /** a conical hat: centre of its brim and rotation (rad), e.g. on somebody's back or adrift on the river */
+  readonly hat?: { readonly pos: V3; readonly rot: V3; readonly s?: number };
 };
+/** open ground inside the grove of `pines`; people stand here */
+export const PINE_CLEARING: V3 = [-18.4, 9, -10.6];
 export const BOAT_Y = 0.5;
 
 const ss = (a: number, b: number, x: number) => { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
@@ -655,7 +663,7 @@ export const THIEN_MU: SetDef = {
     }, b15);
     const B2 = bell(1.9, 0.52, "#93703c"), swing = new THREE.Group(), logG = new THREE.Group();
     swing.position.set(bx - 0.9, bf + 3.95, bz); B2.group.position.y = -3.3; swing.add(B2.group); b15.add(swing); mk((b) => { b.add(rod([0, -1.62, 0], [0, 0, 0], 0.05, 6), flat("#5a4636")); }, new THREE.Group()).children.forEach((m) => swing.add(m.clone()));
-    mk((b) => { const yy = -2.95; b.add(rod([-1.1, yy, 0], [1.1, yy, 0], 0.16, 14), flat("#a8733f")).add(rod([-1.13, yy, 0], [-0.95, yy, 0], 0.175, 14), lacquer()); for (const x of [-0.7, 0.7]) b.add(rod([x, yy, 0], [x, 0, 0], 0.03, 6), flat("#5a4636")); }, logG);
+    mk((b) => { const yy = -2.95; b.add(rod([-1.1, yy, 0], [1.22, yy, 0], 0.16, 14), flat("#a8733f")).add(rod([-1.13, yy, 0], [-0.95, yy, 0], 0.175, 14), lacquer()); for (const x of [-0.7, 0.7]) b.add(rod([x, yy, 0], [x, 0, 0], 0.03, 6), flat("#5a4636")); }, logG);
     logG.position.set(bx + 0.72, bf + 3.95, bz); b15.add(logG);
 
     // ---- đình Hương Nguyện (Blender GLB hero), its outline, its frame on the move, and the hall that stands on that frame today
@@ -721,39 +729,91 @@ export const THIEN_MU: SetDef = {
       m.castShadow = true; m.visible = false; vatG.add(m); return m;
     });
 
-    // ---- wedding before the main hall
+    // ---- solemn Buddhist Lễ Hằng Thuận ceremony before the main hall (red-gold runner, lotus vases,
+    //      prayer mats, Buddhist 5-color flags, hanging temple lanterns — paired with altarG incense table)
     const wedG = grp(), [, , hz] = TM.HALL, wz = hz + 15.5;
+    const lotusVase = (b: Batch, x: number, y: number, z: number, s = 1) => {
+      b.add(new THREE.LatheGeometry([[0.001, 0], [0.22, 0], [0.28, 0.22], [0.26, 0.48], [0.16, 0.62], [0.21, 0.72]].map(([rx, ry]) => new THREE.Vector2(rx * s, ry * s)), 16).translate(x, y, z), flat("#9e6238"));
+      // Lotus leaves + 3 stylized pink/cream lotus blossoms
+      for (const [dx, dy, dz, col] of [[-0.14, 0.92, 0.05, "#e87898"], [0.0, 1.08, -0.02, "#f29ab4"], [0.15, 0.90, 0.06, "#e87898"]] as const) {
+        b.add(rod([x, y + 0.65 * s, z], [x + dx * s, y + dy * s, z + dz * s], 0.022 * s, 6), flat("#4d8a44"));
+        b.add(new THREE.ConeGeometry(0.14 * s, 0.18 * s, 8).rotateX(Math.PI).translate(x + dx * s, y + (dy + 0.04) * s, z + dz * s), flat(col));
+        b.add(new THREE.SphereGeometry(0.08 * s, 8, 6).translate(x + dx * s, y + (dy + 0.10) * s, z + dz * s), flat("#ffe07d"));
+      }
+      for (const [dx, dz] of [[-0.22, -0.1], [0.22, -0.08]] as const) {
+        b.add(rod([x, y + 0.64 * s, z], [x + dx * s, y + 0.84 * s, z + dz * s], 0.02 * s, 6), flat("#3f7a38"));
+        b.add(new THREE.CylinderGeometry(0.16 * s, 0.14 * s, 0.025 * s, 10).translate(x + dx * s, y + 0.85 * s, z + dz * s), flat("#4d8a44"));
+      }
+    };
     mk((b) => {
-      b.add(boxC(0, Y + 0.12, wz + 3, 3, 0.08, 17), flat("#c2362f")).add(boxC(-1.42, Y + 0.13, wz + 3, 0.16, 0.09, 17), gold()).add(boxC(1.42, Y + 0.13, wz + 3, 0.16, 0.09, 17), gold());
-      b.add(new THREE.TorusGeometry(2.7, 0.14, 8, 30, Math.PI).translate(0, Y + 2.0, wz - 1.6), flat("#f3ead8")); for (const s of [-1, 1]) b.add(rod([s * 2.7, Y, wz - 1.6], [s * 2.7, Y + 2.0, wz - 1.6], 0.14, 8), flat("#f3ead8"));
-      const fl = ["#f7a8bd", "#fff3ea", "#ef6f8d", "#ffd27a"];
-      for (let i = 0; i < 44; i++) { const u = i / 43, a = Math.PI * u, x = i < 6 ? -2.7 : i > 37 ? 2.7 : Math.cos(Math.PI - a) * 2.7, y = i < 6 ? 0.5 + i * 0.3 : i > 37 ? 0.5 + (43 - i) * 0.3 : 2.0 + Math.sin(a) * 2.7; b.add(new THREE.SphereGeometry(0.26 + (i % 3) * 0.05, 9, 7).translate(x + (r() - 0.5) * 0.3, Y + y, wz - 1.6 + (r() - 0.5) * 0.3), flat(i % 5 === 4 ? "#6fae5a" : fl[i % 4])); }
-      for (const s of [-1, 1]) for (let k = 0; k < 4; k++) { const z = wz + 9 - k * 3; b.add(new THREE.CylinderGeometry(0.34, 0.26, 0.55, 12).translate(s * 2.15, Y + 0.3, z), flat("#8f4a33")); for (let q = 0; q < 5; q++) b.add(new THREE.SphereGeometry(0.2, 8, 6).translate(s * 2.15 + Math.cos(q * 1.26) * 0.2, Y + 0.72 + (q % 2) * 0.14, z + Math.sin(q * 1.26) * 0.2), flat(fl[q % 4])); }
+      // Solemn red-gold ceremonial carpet leading toward the main hall & incense altar
+      b.add(boxC(0, Y + 0.11, wz + 2.5, 3.8, 0.06, 15.5), flat("#a62b26"))
+        .add(boxC(-1.82, Y + 0.12, wz + 2.5, 0.14, 0.07, 15.5), gold())
+        .add(boxC(1.82, Y + 0.12, wz + 2.5, 0.14, 0.07, 15.5), gold());
+      // Two prayer mats / cushions (bồ đoàn) in front of the incense altar (z = -64) with open center sightline to the monk & censer
+      for (const sx of [-0.78, 0.78]) {
+        b.add(boxC(sx, Y + 0.16, wz + 4.4, 0.86, 0.09, 0.86), flat("#7d4b2a"))
+          .add(boxC(sx, Y + 0.21, wz + 4.4, 0.70, 0.05, 0.70), flat("#d4a448"));
+      }
+      // Ceremonial lotus vases lining both sides of the temple hall approach
+      for (const s of [-1, 1]) {
+        for (const z of [wz + 0.2, wz + 3.4, wz + 6.6]) lotusVase(b, s * 2.35, Y + 0.08, z, 1.08);
+      }
+      // Two pairs of Buddhist 5-color flags (Cờ Phật giáo: lam, vàng, đỏ, trắng, cam) flanking the hall courtyard
+      const stripes = ["#1e4ca1", "#f4c430", "#d1342c", "#f7f3e8", "#e87e24"];
+      for (const s of [-1, 1]) {
+        for (const z of [wz + 0.5, wz + 6.8]) {
+          const fx = s * 3.85;
+          b.add(boxC(fx, Y + 0.22, z, 0.55, 0.44, 0.55), S)
+            .add(rod([fx, Y + 0.4, z], [fx, Y + 4.6, z], 0.065, 8), woodD())
+            .add(new THREE.SphereGeometry(0.11, 10, 8).translate(fx, Y + 4.66, z), gold());
+          stripes.forEach((col, idx) => {
+            b.add(boxC(fx - s * 0.58, Y + 4.42 - idx * 0.19, z, 1.05, 0.19, 0.04), flat(col));
+          });
+        }
+      }
     }, wedG);
-    for (const s of [-1, 1]) wedG.add(lanternString([s * 3.0, Y + 6.4, wz + 11], [s * 7.2, Y + 5.6, hz + 9], 7, { r: 0.34, sag: 0.8, lit: false }));
-    wedG.add(lanternString([-7.2, Y + 5.6, hz + 9.2], [7.2, Y + 5.6, hz + 9.2], 9, { r: 0.34, sag: 0.9, lit: false }));
-    mk((b) => { for (const s of [-1, 1]) b.add(rod([s * 3.0, Y, wz + 11], [s * 3.0, Y + 6.5, wz + 11], 0.1, 8), flat("#c89a55")); }, wedG);
+    // Warm traditional temple lantern strings hung neatly under the eaves (no street-party poles)
+    wedG.add(lanternString([-7.6, Y + 5.5, hz + 9.2], [7.6, Y + 5.5, hz + 9.2], 9, { r: 0.32, sag: 0.75, lit: true }));
+    for (const s of [-1, 1]) wedG.add(lanternString([s * 3.85, Y + 4.5, wz + 6.8], [s * 7.2, Y + 5.4, hz + 9.2], 6, { r: 0.28, sag: 0.55, lit: true }));
 
     // ---- boats at the landing, rain
     const boatsG = grp(), boats = [[-19, 53, 1.35], [21, 54.5, -1.7]].map(([x, z, yaw]) => { const s = sampan({ L: 11 }); s.position.set(x, 0, z); s.rotation.y = yaw; boatsG.add(s); return s; });
     const fleetG = grp(), fleet = Array.from({ length: 4 }, (_, i) => { const s = sampan({ L: 11 }), pb = new Batch(), pg = new THREE.Group(); s.visible = false; fleetG.add(s);
       pb.add(rod([0, 0.4, -4.3], [0, 4.6, -4.3], 0.06, 7), flat("#6b4630")).add(new THREE.ConeGeometry(0.75, 2.1, 3).rotateZ(Math.PI / 2).scale(1, 1, 0.06).rotateY(Math.PI / 2).translate(0, 3.9, -5.35), flat(i % 2 ? "#d9a441" : "#c0353a")); pb.build(pg); s.add(pg); return { s, pg }; });
+    // ---- the old pine grove (EP12). Fixed places, no r(): the random numbers of everything built later stay the same
+    const pinesG = mk((b) => {
+      for (const [x, z, s] of [
+        [-32, -21, 1.35], [-28.4, -19.4, 1.2], [-25, -21.6, 1.4], [-21.6, -19.6, 1.25], [-18.2, -21.4, 1.4], [-14.8, -19.8, 1.2], [-11.4, -21.2, 1.3],
+        [-30.2, -15.4, 1.15], [-26.6, -16, 1.3], [-23, -15.2, 1.1], [-19.6, -16.4, 1.2], [-15.8, -15.6, 1.1], [-12.4, -16.4, 1.2],
+        [-27.6, -10.8, 1.2], [-24, -11.6, 1.05], [-13, -11.4, 1.0], [-24.6, -6.4, 1.1],
+      ] as const) tree(b, x, hillY(x, z) - 0.12, z, { kind: "pine", s, seed: Math.round(x * 5 + z * 3) });
+      for (const [x, z, s] of [[-22.4, -12.8, 1.1], [-20.9, -14.2, 0.9], [-17, -14.4, 1.1], [-14.6, -12.8, 1.0], [-25.4, -13.6, 1.2], [-22.2, -9.2, 0.8], [-14.8, -9.4, 0.7]] as const) tree(b, x, hillY(x, z) - 0.1, z, { kind: "bush", s, seed: Math.round(x * 3 - z * 5) });
+    });
+    const hatG = mk((b) => {
+      b.add(new THREE.ConeGeometry(0.42, 0.27, 30).translate(0, 0.135, 0), flat("#e3bb62")).add(new THREE.TorusGeometry(0.42, 0.014, 6, 30).rotateX(Math.PI / 2), flat("#b98a3c"));
+      for (const k of [0.35, 0.68]) b.add(new THREE.TorusGeometry(0.42 * (1 - k) + 0.006, 0.007, 6, 28).rotateX(Math.PI / 2).translate(0, 0.27 * k, 0), flat("#c79c4c"));
+    });
     const altarZ = TM.HALL[2] + 16;
     const altarG = mk((b) => {
-      b.add(boxC(0, Y + 0.62, altarZ, 2.6, 0.12, 1.0), lacquer()).add(boxC(0, Y + 0.34, altarZ, 2.2, 0.5, 0.8), flat("#7f2a24"));
+      b.add(boxC(0, Y + 0.62, altarZ, 2.8, 0.12, 1.05), lacquer())
+        .add(boxC(0, Y + 0.34, altarZ, 2.35, 0.52, 0.84), flat("#7f2a24"))
+        .add(boxC(0, Y + 0.58, altarZ + 0.44, 2.4, 0.08, 0.04), gold());
       // bronze censer: belly, neck, lip, two ears, three feet, ash inside
       b.add(new THREE.LatheGeometry([[0.001, 0.07], [0.13, 0.075], [0.215, 0.14], [0.225, 0.21], [0.17, 0.27], [0.165, 0.3], [0.215, 0.325], [0.215, 0.35], [0.17, 0.35]].map(([r0, y]) => new THREE.Vector2(r0, y)), 28, Math.PI).translate(0, Y + 0.68, altarZ), gold())
         .add(new THREE.CylinderGeometry(0.172, 0.172, 0.02, 24).translate(0, Y + 1.01, altarZ), flat("#cdc4b4"));
       for (const s of [-1, 1]) b.add(new THREE.TorusGeometry(0.06, 0.018, 8, 18).translate(s * 0.235, Y + 1.03, altarZ), gold());
       for (const a of [0.5, 2.6, 4.7]) b.add(rod([0.14 * Math.sin(a), Y + 0.68, altarZ + 0.14 * Math.cos(a)], [0.13 * Math.sin(a), Y + 0.8, altarZ + 0.13 * Math.cos(a)], 0.03, 8), gold());
-      for (const s of [-1, 1]) b.add(rod([s * 0.95, Y + 0.68, altarZ], [s * 0.95, Y + 1.12, altarZ], 0.06, 8), flat("#d8453a"));
+      for (const s of [-1, 1]) b.add(rod([s * 0.68, Y + 0.68, altarZ], [s * 0.68, Y + 1.12, altarZ], 0.055, 8), flat("#d8453a"));
+      // Pair of offering lotus vases on both ends of the incense altar
+      for (const s of [-1, 1]) lotusVase(b, s * 1.12, Y + 0.68, altarZ, 0.52);
     });
     // joss sticks, flames and smoke on the NOINK layer: at this size an ink line would turn them into black needles
     const altarJoss = jossSticks(0.46, 0.012); altarJoss.position.set(0, Y + 1.03, altarZ); altarG.add(altarJoss);
     const altarSmoke = new IncenseSmoke(0.95, 18, 0.11); altarSmoke.group.position.set(0, Y + 1.5, altarZ); altarG.add(altarSmoke.group);
     const flames = [-1, 1].map((s) => {
       const fl = new THREE.Mesh(new THREE.LatheGeometry([[0.001, 0], [0.034, 0.03], [0.046, 0.07], [0.036, 0.12], [0.016, 0.175], [0.001, 0.22]].map(([r0, y]) => new THREE.Vector2(r0, y)), 14), glow("#ffc45a", 1.9));
-      fl.position.set(s * 0.95, Y + 1.13, altarZ); fl.layers.set(NOINK); altarG.add(fl); return fl;
+      fl.position.set(s * 0.68, Y + 1.13, altarZ); fl.layers.set(NOINK); altarG.add(fl); return fl;
     });
     const trucG = grp(), culms = [0, 1, 2].map((g) => mk((b) => { // three groups of culms, swayed one after the other
       for (let i = g; i < 9; i += 3) {
@@ -781,6 +841,7 @@ export const THIEN_MU: SetDef = {
           q.village ||
           q.vat ||
           q.bamboo ||
+          q.hat ||
           (q.fleet && q.fleet.length > 0) ||
           (q.strokes && q.strokes.length > 0) ||
           (boatsVisible && sb.c.z + sb.r + 8 >= 48)
@@ -789,7 +850,7 @@ export const THIEN_MU: SetDef = {
         }
         const lad = q.cut ? clamp01(q.cutLadder ?? 1).toFixed(4) : "0";
         const sh = q.shrine === false ? "0" : q.shrine ? `${q.shrine.x},${q.shrine.z},${q.shrine.s}` : "1";
-        return `${era}|${q.cut ? 1 : 0}|${(q.tower ?? 1).toFixed(4)}|${lad}|${q.mainHall !== false ? 1 : 0}|${q.nen ? 1 : 0}|${(q.diaTang ?? -1).toFixed(4)}|${q.carry !== undefined ? q.carry.toFixed(4) : "x"}|${(q.burst ?? 0).toFixed(4)}|${(q.log ?? 0.7).toFixed(4)}|${q.wedding ? 1 : 0}|${q.altar ? 1 : 0}|${(q.temple ?? 1).toFixed(4)}|${sh}`;
+        return `${era}|${q.cut ? 1 : 0}|${(q.tower ?? 1).toFixed(4)}|${lad}|${q.mainHall !== false ? 1 : 0}|${q.nen ? 1 : 0}|${(q.diaTang ?? -1).toFixed(4)}|${q.carry !== undefined ? q.carry.toFixed(4) : "x"}|${(q.burst ?? 0).toFixed(4)}|${(q.log ?? 0.7).toFixed(4)}|${q.wedding ? 1 : 0}|${q.altar ? 1 : 0}|${(q.temple ?? 1).toFixed(4)}|${sh}|${q.pines ? 1 : 0}|${q.car !== false ? 1 : 0}`;
       },
       update: (t: number, p: SetParams, cam, light) => {
         const q = p as ThienMuParams, era = q.era ?? "now", built = era === "1844" || era === "now";
@@ -811,8 +872,10 @@ export const THIEN_MU: SetDef = {
         daG.visible = era === "now" || da > 0.01 || c !== undefined; daShell.visible = da > 0.01; if (daShell.visible) { const k = smoother(da); daShell.position.y = Y + (1 - k) * 7; daShell.scale.set(1, 0.6 + 0.4 * k, 1); }
         // relics
         B1.ink(q.bellInk ?? 0); tur.chars(q.chars ?? 0);
-        const lg = q.log ?? 0.7; logG.rotation.z = -0.24 * lg; let tr = 0; for (const s of q.strokes ?? []) if (t >= s && t < s + 2.4) tr = 0.045 * Math.exp(-(t - s) * 1.7) * Math.sin((t - s) * 11); swing.rotation.z = -tr;
-        carG.visible = era === "now";
+        // Positive +0.20*lg swings the hanging wooden striker BACK (+x, away from the bell) when drawn back (lg=1) and kisses the bell rim at lg=0
+        const lg = q.log ?? 0.7; logG.rotation.z = 0.20 * lg; let tr = 0; for (const s of q.strokes ?? []) if (t >= s && t < s + 2.4) tr = 0.045 * Math.exp(-(t - s) * 1.7) * Math.sin((t - s) * 11); swing.rotation.z = -tr;
+        carG.visible = era === "now" && q.car !== false; pinesG.visible = !!q.pines;
+        hatG.visible = !!q.hat; if (q.hat) { hatG.position.set(...q.hat.pos); hatG.rotation.set(...q.hat.rot); hatG.scale.setScalar(q.hat.s ?? 1); }
         // casting
         vatG.visible = !!q.vat;
         if (vatG.visible) {

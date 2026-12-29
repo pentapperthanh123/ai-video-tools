@@ -1,0 +1,110 @@
+[
+  {
+    "key": "c1_ao_dai_ra_doi",
+    "scene": "ep22-c1-s1",
+    "at": "áo dài ra đời",
+    "what": "chữ lớn: HUẾ HAY HÀ NỘI?"
+  },
+  {
+    "key": "c1_cung_co_ly",
+    "scene": "ep22-c1-s1",
+    "at": "cũng có lý",
+    "what": "con dấu: BÊN NÀO CŨNG CÓ LÝ"
+  },
+  {
+    "key": "c2_phe_hue_noi_truoc",
+    "scene": "ep22-c2-s2",
+    "at": "phe huế nói trước",
+    "what": "nhãn: Phe Huế nói trước"
+  },
+  {
+    "key": "c2_bay_tram_bon_muoi_bon",
+    "scene": "ep22-c2-s2",
+    "at": "bảy trăm bốn mươi bốn",
+    "what": "chữ lớn: 1744 · PHÚ XUÂN"
+  },
+  {
+    "key": "c2_cai_khuy",
+    "scene": "ep22-c2-s2",
+    "at": "cài khuy",
+    "what": "nhãn: Áo cài khuy, mặc với quần"
+  },
+  {
+    "key": "c2_ao_nam_than",
+    "scene": "ep22-c2-s3",
+    "at": "áo năm thân",
+    "what": "chữ lớn: ÁO NĂM THÂN"
+  },
+  {
+    "key": "c2_tien_than_cua_ao_dai",
+    "scene": "ep22-c2-s3",
+    "at": "tiền thân của áo dài",
+    "what": "nhãn: Tiền thân của áo dài"
+  },
+  {
+    "key": "c2_tam_tram_hai_muoi_tam",
+    "scene": "ep22-c2-s4",
+    "at": "tám trăm hai mươi tám",
+    "what": "chữ lớn: 1828 · CẤM VÁY"
+  },
+  {
+    "key": "c2_dat_luon_cau_ca",
+    "scene": "ep22-c2-s4",
+    "at": "đặt luôn câu ca",
+    "what": "nhãn: Dân đặt luôn câu ca"
+  },
+  {
+    "key": "c2_cam_quan_khong_day",
+    "scene": "ep22-c2-s4",
+    "at": "cấm quần không đáy",
+    "what": "con dấu: QUẦN KHÔNG ĐÁY = VÁY"
+  },
+  {
+    "key": "c3_phe_ha_noi",
+    "scene": "ep22-c3-s5",
+    "at": "phe hà nội",
+    "what": "nhãn: Phe Hà Nội"
+  },
+  {
+    "key": "c3_cat_tuong",
+    "scene": "ep22-c3-s5",
+    "at": "cát tường",
+    "what": "chữ lớn: CÁT TƯỜNG · LEMUR"
+  },
+  {
+    "key": "c3_cho_om_nguoi",
+    "scene": "ep22-c3-s5",
+    "at": "cho ôm người",
+    "what": "nhãn: Những năm 1930, cắt áo ôm người"
+  },
+  {
+    "key": "c4_ra_doi_ngay_nao",
+    "scene": "ep22-c4-s6",
+    "at": "ra đời ngày nào",
+    "what": "nhãn: Mốc chính xác?"
+  },
+  {
+    "key": "c4_chua_xac_dinh_duoc",
+    "scene": "ep22-c4-s6",
+    "at": "chưa xác định được",
+    "what": "con dấu: CHƯA XÁC ĐỊNH ĐƯỢC"
+  },
+  {
+    "key": "c5_noi_ve_goc",
+    "scene": "ep22-c5-s7",
+    "at": "nói về gốc",
+    "what": "nhãn: Gốc: Huế có lý"
+  },
+  {
+    "key": "c5_noi_ve_dang",
+    "scene": "ep22-c5-s7",
+    "at": "nói về dáng",
+    "what": "nhãn: Dáng: Hà Nội có lý"
+  },
+  {
+    "key": "c5_mac_ca_hai",
+    "scene": "ep22-c5-s7",
+    "at": "mặc cả hai",
+    "what": "con dấu: MẶC CẢ HAI"
+  }
+]

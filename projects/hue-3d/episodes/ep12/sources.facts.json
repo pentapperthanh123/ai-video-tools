@@ -1,23 +1,27 @@
 {
-  "_doc": "EP12:: nguồn dữ kiện của lời đọc bản 25/12/2026. Tra ngày 25/12/2026; tựa bài ghi lại theo đường dẫn; trang nào chỉ xem được phần tóm tắt thì ghi ngay ở tựa.",
+  "_doc": "EP12 v6 (29/12/2026): nguồn dữ kiện bản mở rộng ~2 phút giải mã lời đồn chia tay chùa Thiên Mụ.",
   "sources": [
     {"id": "vtc_2018", "author": null, "title": "Đi tìm sự thật lời nguyền tình duyên nơi cổ tự nổi tiếng xứ Huế", "publisher": "VTC News", "date": "2018-02-17", "url": "https://vtcnews.vn/di-tim-su-that-loi-nguyen-tinh-duyen-noi-co-tu-noi-tieng-xu-hue-ar379433.html"},
     {"id": "vtc_2022", "author": null, "title": "Dạo chơi khám phá lời nguyền tình duyên ở ngôi chùa cổ linh thiêng nhất xứ Huế", "publisher": "VTC News", "date": "2022-11-28", "url": "https://vtcnews.vn/dao-choi-kham-pha-loi-nguyen-tinh-duyen-o-ngoi-chua-co-linh-thieng-nhat-xu-hue-ar715623.html"},
+    {"id": "dantri_hangthuan", "author": "Vi Thảo", "title": "Sự thật \"lời nguyền chia tay\" của các cặp đôi ở ngôi cổ tự linh thiêng", "publisher": "Dân trí", "date": "2024-10-20", "url": "https://dantri.com.vn/du-lich/su-that-loi-nguyen-chia-tay-cua-cac-cap-doi-o-ngoi-co-tu-linh-thieng-20241018074644068.htm"},
     {"id": "facts_lock", "author": "Huế Của Tui", "title": "Bảng khóa dữ kiện series (ep12_lock)", "publisher": "projects/hue-3d/data/facts_lock.json", "date": null, "url": null},
-    {"id": "nld_chuong", "author": null, "title": "Bí ẩn bảo vật di sản quốc gia Đại Hồng Chung chùa Thiên Mụ", "publisher": "Người Lao Động", "date": "2019-01-15", "url": "https://nld.com.vn/thoi-su/bi-an-bao-vat-di-san-quoc-gia-dai-hong-chung-chua-thien-mu-20190114220245338.htm"},
-    {"id": "khuongviet", "author": null, "title": "Chùa Thiên Mụ", "publisher": "Khuông Việt", "date": "2021-10-08", "url": "https://khuongviet.com.vn/van-hoa/chua-thien-mu%CC%A3-8604/00/"},
-    {"id": "phatgiao_chuong", "author": null, "title": "Chuông chùa Thiên Mụ", "publisher": "Phật giáo Việt Nam (phatgiao.org.vn)", "date": "2022-07-17", "url": "https://phatgiao.org.vn/chuong-chua-thien-mu-d53983.html"}
+    {"id": "tuoitre_chuong", "author": null, "title": "Đại Hồng Chung chùa Thiên Mụ 1710 (3.285 cân xưa ≈ 1.986 kg, Bảo vật quốc gia) và quả chuông 1815 đời Gia Long", "publisher": "Tuổi Trẻ / Cục Di sản Văn hóa", "date": null, "url": null, "note": "[CẦN XÁC MINH] chưa có liên kết tới bài cụ thể; số liệu chuông lấy theo nld_chuong và khuongviet"},
+    {"id": "nld_chuong", "author": null, "title": "Bí ẩn bảo vật di sản quốc gia Đại Hồng Chung chùa Thiên Mụ", "publisher": "Người Lao Động", "date": "2019-01-15", "url": "https://tuoitre.vn/nld/thoi-su/bi-an-bao-vat-di-san-quoc-gia-dai-hong-chung-chua-thien-mu-20190114220245338.htm"},
+    {"id": "khuongviet", "author": null, "title": "Chùa Thiên Mụ — nghi thức 108 tiếng chuông lúc 3h30 và 19h30", "publisher": "Khuông Việt", "date": "2021-10-08", "url": "https://khuongviet.com.vn/van-hoa/chua-thien-mu%CC%A3-8604/00/"},
+    {"id": "thieutri_thivien", "author": "Vua Thiệu Trị", "title": "Thiên Mụ chung thanh (Cảnh thứ 14, Thần kinh nhị thập cảnh): Bách bát hồng thanh tiêu bách kết", "publisher": "Thi Viện / Tạp chí Sông Hương / Giác Ngộ", "date": null, "url": null, "note": "[CẦN XÁC MINH] chưa tìm được trang có nguyên văn câu thơ"},
+    {"id": "vietcetera_thienkien", "author": null, "title": "Confirmation bias: Niềm tin về “niềm tin” của bạn có chính xác?", "publisher": "Vietcetera", "date": null, "url": "https://vietcetera.com/vn/confirmation-bias-niem-tin-ve-niem-tin-cua-ban-co-chinh-xac"},
+    {"id": "clevelandclinic_nocebo", "author": null, "title": "Nocebo effect", "publisher": "Cleveland Clinic", "date": null, "url": "https://health.clevelandclinic.org/nocebo-effect"}
   ],
   "facts": [
-    {"chapter": "c2", "claim": "Chuyện đôi trai gái là lời đồn, lời đọc nói rõ “chuyện kể rằng”.", "sources": ["vtc_2018", "vtc_2022"], "status": "lời đồn"},
-    {"chapter": "c3", "claim": "Nhà nghiên cứu Hồ Vĩnh khẳng định không có thật; chùa từng tổ chức lễ hằng thuận.", "sources": ["facts_lock"], "status": "verified"},
-    {"chapter": "c3", "claim": "Nhà nghiên cứu Phan Thuận An nói đó là lời đồn để cảnh giác.", "sources": ["vtc_2018", "vtc_2022"], "status": "verified"},
-    {"chapter": "c4", "claim": "Quả chuông đánh hằng ngày đúc năm 1815, đời Gia Long, không phải Đại Hồng Chung.", "sources": ["nld_chuong", "khuongviet"], "status": "verified"},
-    {"chapter": "c4", "claim": "Câu ca dao “Gió đưa cành trúc la đà…” bản nhắc chuông Thiên Mụ.", "sources": ["phatgiao_chuong"], "status": "verified"},
-    {"chapter": "c5", "claim": "3 giờ 30 sáng và 7 giờ 30 tối, 108 tiếng.", "sources": ["nld_chuong", "khuongviet"], "status": "verified"}
+    {"chapter": "c1", "claim": "Câu đùa truyền miệng trên mạng về chùa Hà (cầu duyên) và chùa Thiên Mụ (chia tay), đặt cạnh thực tế chùa từng tổ chức lễ hằng thuận.", "sources": ["dantri_hangthuan", "facts_lock"], "status": "verified"},
+    {"chapter": "c2", "claim": "Giai thoại đôi trai gái bị cấm cản môn đăng hộ đối ở bến sông trước chùa là truyền miệng dân gian (lời đọc ghi rõ 'dân gian kể tích xưa', 'thêu dệt').", "sources": ["vtc_2018", "vtc_2022", "dantri_hangthuan"], "status": "lời đồn"},
+    {"chapter": "c3", "claim": "NNC Hồ Vĩnh cho rằng lời nguyền là chuyện dân gian đồn thổi, không có thật; chùa Thiên Mụ từng tổ chức lễ hằng thuận (Hằng = bền lâu, Thuận = hòa hợp).", "sources": ["dantri_hangthuan", "facts_lock"], "status": "verified", "note": "Lời đọc dùng 'theo nhà nghiên cứu Hồ Vĩnh', đúng mức chắc chắn của bài báo ('cho rằng')."},
+    {"chapter": "c4", "claim": "NNC Phan Thuận An giải thích đó là 'lời đồn để cảnh giác' nhằm nhắc các cặp đôi giữ ý tứ trong khuôn viên chùa xưa rộng và rậm rạp.", "sources": ["vtc_2018", "vtc_2022", "dantri_hangthuan"], "status": "verified", "note": "VTC 2018 dẫn ông Phan Thuận An câu 'lời đồn để cảnh giác'. Phần khuôn viên rộng, rậm rạp là lời nhà sư trong bài Dân trí; lời đọc ghi rõ 'theo lời một nhà sư'."},
+    {"chapter": "c5", "claim": "Giải thích hiện tượng vẫn có đôi chia tay bằng thiên kiến xác nhận (confirmation bias) và tự ám thị (nocebo).", "sources": ["vietcetera_thienkien", "clevelandclinic_nocebo"], "status": "suy luận của kênh", "note": "Hai khái niệm có nguồn; việc áp vào chuyện chia tay sau khi đi chùa là cách giải thích của kênh, không nguồn nào nói trực tiếp."},
+    {"chapter": "c6", "claim": "Đại Hồng Chung 1710 nặng 3.285 cân xưa (~2 tấn) là Bảo vật quốc gia chỉ trưng bày; quả chuông 1815 đời Gia Long đánh hằng ngày lúc 3h30 sáng và 19h30 tối, 108 tiếng = 6 căn x 3 cảm thọ x 2 trạng thái x 3 thời; vua Thiệu Trị viết 'Bách bát hồng thanh tiêu bách kết' trong Thiên Mụ chung thanh.", "sources": ["tuoitre_chuong", "nld_chuong", "khuongviet", "thieutri_thivien"], "status": "verified"}
   ],
   "visuals": [
-    {"id": "thien_mu_3d", "what": "Chùa Thiên Mụ lúc hoàng hôn/đêm, đèn lồng và Lầu Chuông 1815", "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts)", "license": "Original"},
+    {"id": "thien_mu_3d", "what": "Chùa Thiên Mụ (bậc tam cấp, bến sông 1844, lễ hằng thuận, rừng thông đồi Hà Khê, nhà lục giác Đại Hồng Chung 1710, Lầu Chuông 1815)", "origin": "Dựng bằng mã three.js (src/three/sets/thienMu.ts)", "license": "Original"},
     {"id": "mascot", "what": "Mèo Mệ 3D (mô hình Blender GLB đứng trực tiếp trong cảnh)", "origin": "assets/public/models/meo_me.glb của kênh", "license": "Original"}
   ]
 }

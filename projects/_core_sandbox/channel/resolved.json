@@ -36,18 +36,15 @@
       ]
     },
     "categorySkills": {
+      "frameworks": [
+        "blueprints/generic-explainer/skills/explainer.framework.md"
+      ],
       "skills": [
         "remotion-best-practices",
-        "remotion-markup",
-        "remotion-captions",
-        "remotion-render",
         "humanizer-vi",
         "style-guide-vi",
         "grammar-checker-vi",
         "translationese-cleaner-vi"
-      ],
-      "frameworks": [
-        "blueprints/generic-explainer/skills/explainer.framework.md"
       ]
     },
     "visualTheme": {
@@ -123,9 +120,6 @@
     "grammar-checker-vi",
     "humanizer-vi",
     "remotion-best-practices",
-    "remotion-captions",
-    "remotion-markup",
-    "remotion-render",
     "style-guide-vi",
     "translationese-cleaner-vi",
     "video-audio-5layer",

@@ -1,0 +1,70 @@
+{
+  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "sources": [
+    {
+      "id": "s1",
+      "author": "",
+      "title": "",
+      "publisher": "vietnamtourism.com (trang du lịch thương mại, nguồn yếu)",
+      "date": "",
+      "url": "https://www.vietnamtourism.com/vi/lang-tu-duc-o-hue-lich-su-lo-trinh-tham-quan-ve-va-nhung-loi"
+    },
+    {
+      "id": "s2",
+      "author": "",
+      "title": "",
+      "publisher": "Diễn Đàn",
+      "date": "",
+      "url": "https://www.diendan.org/phe-binh-nghien-cuu/doan-trung-thu-linh-cuoc-noi-day-chay-voi/Doan%20Trung%20thu%20%20linh%20cuoc%20noi%20day%20Chay%20Voi.pdf"
+    }
+  ],
+  "facts": [
+    {
+      "chapter": "",
+      "claim": "Chuyện khoảng 200 người bị giết “chưa bao giờ được chứng minh”; nghi mộ nghi trang; nổi dậy Chày Vôi 1866; vua mất 1883",
+      "sources": [
+        "s1"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Thợ, phu xây Khiêm Lăng tham gia cuộc nổi dậy",
+      "sources": [
+        "s2"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Cần ít nhất một nguồn nghiên cứu (Phan Thuận An, Trung tâm Bảo tồn Di tích) nói về lời đồn, vì nguồn hiện có là trang du lịch",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Chi tiết dùng chày vôi làm vũ khí: đối chiếu Đại Nam thực lục",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Năm khởi công: nguồn ghi 1863 và 1864, lời đọc đã tránh nói năm",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "khung_ep16",
+      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
+      "origin": "Dựng bằng mã three.js (src/episodes/ep16/set.ts, src/three/sets/blockout.ts)",
+      "license": "Original"
+    }
+  ]
+}

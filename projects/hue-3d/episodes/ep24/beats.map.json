@@ -1,0 +1,110 @@
+[
+  {
+    "key": "c1_nha_nay_noi_nha_kia",
+    "scene": "ep24-c1-s1",
+    "at": "nhà này nối nhà kia",
+    "what": "chữ lớn: NHÀ NỐI NHÀ BÀY MÂM"
+  },
+  {
+    "key": "c1_nhung_nguoi_khong_quen",
+    "scene": "ep24-c1-s1",
+    "at": "những người không quen",
+    "what": "con dấu: GIỖ NGƯỜI KHÔNG QUEN"
+  },
+  {
+    "key": "c2_thang_bay_nam",
+    "scene": "ep24-c2-s2",
+    "at": "tháng bảy năm",
+    "what": "chữ lớn: THÁNG 7/1885"
+  },
+  {
+    "key": "c2_kinh_do_that_thu",
+    "scene": "ep24-c2-s2",
+    "at": "kinh đô thất thủ",
+    "what": "con dấu: KINH ĐÔ THẤT THỦ"
+  },
+  {
+    "key": "c2_co_nguon_ghi",
+    "scene": "ep24-c2-s3",
+    "at": "có nguồn ghi",
+    "what": "nhãn: Có nguồn ghi khoảng 1.200 người"
+  },
+  {
+    "key": "c2_nhieu_ngan",
+    "scene": "ep24-c2-s3",
+    "at": "nhiều ngàn",
+    "what": "nhãn: Có nơi viết nhiều ngàn"
+  },
+  {
+    "key": "c2_chua_co_con_so",
+    "scene": "ep24-c2-s3",
+    "at": "chưa có con số",
+    "what": "con dấu: CHƯA CÓ CON SỐ CHẮC"
+  },
+  {
+    "key": "c3_hai_muoi_ba_thang_nam",
+    "scene": "ep24-c3-s4",
+    "at": "hai mươi ba tháng năm",
+    "what": "chữ lớn: 23 THÁNG 5 ÂM LỊCH"
+  },
+  {
+    "key": "c3_toi_cuoi_thang",
+    "scene": "ep24-c3-s4",
+    "at": "tới cuối tháng",
+    "what": "nhãn: Cúng tới cuối tháng"
+  },
+  {
+    "key": "c4_chao_loang",
+    "scene": "ep24-c4-s5",
+    "at": "cháo loãng",
+    "what": "nhãn: Cháo loãng, cơm nắm, muối"
+  },
+  {
+    "key": "c4_nuoc_trong",
+    "scene": "ep24-c4-s5",
+    "at": "nước trong",
+    "what": "nhãn: Nước trong, nước chè"
+  },
+  {
+    "key": "c4_cho_nguoi_chet_khat",
+    "scene": "ep24-c4-s5",
+    "at": "cho người chết khát",
+    "what": "con dấu: CHO NGƯỜI ĐÓI, NGƯỜI KHÁT"
+  },
+  {
+    "key": "c4_mot_dong_lua",
+    "scene": "ep24-c4-s6",
+    "at": "một đống lửa",
+    "what": "chữ lớn: MỘT ĐỐNG LỬA"
+  },
+  {
+    "key": "c4_toi_suoi",
+    "scene": "ep24-c4-s6",
+    "at": "tới sưởi",
+    "what": "nhãn: Cho người chết dưới nước"
+  },
+  {
+    "key": "c5_tam_tram_chin_muoi_bon",
+    "scene": "ep24-c5-s7",
+    "at": "tám trăm chín mươi bốn",
+    "what": "chữ lớn: 1894"
+  },
+  {
+    "key": "c5_dan_am_hon",
+    "scene": "ep24-c5-s7",
+    "at": "đàn âm hồn",
+    "what": "nhãn: Lập đàn Âm Hồn"
+  },
+  {
+    "key": "c5_hon_mot_tram_bon_muoi",
+    "scene": "ep24-c5-s8",
+    "at": "hơn một trăm bốn mươi",
+    "what": "chữ lớn: HƠN 140 NĂM"
+  },
+  {
+    "key": "c5_them_cui",
+    "scene": "ep24-c5-s8",
+    "at": "thêm củi",
+    "what": "nhãn: Đống lửa vẫn có người thêm củi"
+  }
+]

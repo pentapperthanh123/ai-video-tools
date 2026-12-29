@@ -1,0 +1,438 @@
+{
+  "_doc": [
+    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep24-gio-chung-23-thang-5/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
+    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md."
+  ],
+  "ep": "ep24",
+  "version": 0,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
+  "ref_audio": "",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Giỗ người không quen"
+    },
+    {
+      "id": "c2",
+      "title": "Đêm kinh đô thất thủ"
+    },
+    {
+      "id": "c3",
+      "title": "23 tháng 5 âm lịch"
+    },
+    {
+      "id": "c4",
+      "title": "Mâm cúng"
+    },
+    {
+      "id": "c5",
+      "title": "Hơn 140 năm"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep24-c1-s1",
+      "chapter": "c1",
+      "displayText": "Ở Huế có những ngày, nhà này nối nhà kia bày mâm cúng ra trước cửa. Không phải giỗ ông bà mình, mà giỗ những người không quen.",
+      "spokenText": "Ở Huế có những ngày, nhà này nối nhà kia bày mâm cúng ra trước cửa. Không phải giỗ ông bà mình, mà giỗ những người không quen.",
+      "text": "Ở Huế có những ngày, nhà này nối nhà kia bày mâm cúng ra trước cửa. Không phải giỗ ông bà mình, mà giỗ những người không quen.",
+      "captions": [
+        "Ở Huế có những ngày,",
+        "nhà này nối nhà kia bày",
+        "mâm cúng ra trước cửa.",
+        "Không phải giỗ ông bà mình,",
+        "mà giỗ những người không quen."
+      ],
+      "phrases": [
+        {
+          "say": "Ở Huế có những ngày, nhà này nối nhà kia bày mâm cúng ra trước cửa.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Không phải giỗ ông bà mình, mà giỗ những người không quen.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep24-c2-s2",
+      "chapter": "c2",
+      "displayText": "Tháng 7 năm 1885, quân triều đình đánh quân Pháp ngay trong đêm, rồi thua. Kinh đô thất thủ. Lính chết, dân chạy loạn cũng chết.",
+      "spokenText": "Tháng bảy năm một nghìn tám trăm tám mươi lăm, quân triều đình đánh quân Pháp ngay trong đêm, rồi thua. Kinh đô thất thủ. Lính chết, dân chạy loạn cũng chết.",
+      "text": "Tháng bảy năm một nghìn tám trăm tám mươi lăm, quân triều đình đánh quân Pháp ngay trong đêm, rồi thua. Kinh đô thất thủ. Lính chết, dân chạy loạn cũng chết.",
+      "captions": [
+        "Tháng 7 năm 1885,",
+        "quân triều đình đánh",
+        "quân Pháp ngay trong đêm, rồi thua.",
+        "Kinh đô thất thủ.",
+        "Lính chết, dân chạy loạn cũng chết."
+      ],
+      "phrases": [
+        {
+          "say": "Tháng bảy năm một nghìn tám trăm tám mươi lăm, quân triều đình đánh quân Pháp ngay trong đêm, rồi thua.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Kinh đô thất thủ.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Lính chết, dân chạy loạn cũng chết.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep24-c2-s3",
+      "chapter": "c2",
+      "displayText": "Có nguồn ghi khoảng 1200 người, có nơi viết nhiều ngàn. Tới giờ vẫn chưa có con số chắc chắn.",
+      "spokenText": "Có nguồn ghi khoảng một nghìn hai trăm người, có nơi viết nhiều ngàn. Tới giờ vẫn chưa có con số chắc chắn.",
+      "text": "Có nguồn ghi khoảng một nghìn hai trăm người, có nơi viết nhiều ngàn. Tới giờ vẫn chưa có con số chắc chắn.",
+      "captions": [
+        "Có nguồn ghi khoảng 1200 người,",
+        "có nơi viết nhiều ngàn.",
+        "Tới giờ vẫn chưa có con số chắc chắn."
+      ],
+      "phrases": [
+        {
+          "say": "Có nguồn ghi khoảng một nghìn hai trăm người, có nơi viết nhiều ngàn.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Tới giờ vẫn chưa có con số chắc chắn.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep24-c3-s4",
+      "chapter": "c3",
+      "displayText": "Hôm đó là 23 tháng 5 âm lịch. Từ ngày này tới cuối tháng, người Huế cúng âm hồn.",
+      "spokenText": "Hôm đó là hai mươi ba tháng năm âm lịch. Từ ngày này tới cuối tháng, người Huế cúng âm hồn.",
+      "text": "Hôm đó là hai mươi ba tháng năm âm lịch. Từ ngày này tới cuối tháng, người Huế cúng âm hồn.",
+      "captions": [
+        "Hôm đó là 23 tháng 5 âm lịch.",
+        "Từ ngày này tới cuối tháng,",
+        "người Huế cúng âm hồn."
+      ],
+      "phrases": [
+        {
+          "say": "Hôm đó là hai mươi ba tháng năm âm lịch.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Từ ngày này tới cuối tháng, người Huế cúng âm hồn.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep24-c4-s5",
+      "chapter": "c4",
+      "displayText": "Nhìn mâm cúng mới thấy thương. Cháo loãng, cơm nắm với muối, cho người chết đói. Nước trong, nước chè, cho người chết khát.",
+      "spokenText": "Nhìn mâm cúng mới thấy thương. Cháo loãng, cơm nắm với muối, cho người chết đói. Nước trong, nước chè, cho người chết khát.",
+      "text": "Nhìn mâm cúng mới thấy thương. Cháo loãng, cơm nắm với muối, cho người chết đói. Nước trong, nước chè, cho người chết khát.",
+      "captions": [
+        "Nhìn mâm cúng mới thấy thương.",
+        "Cháo loãng, cơm nắm với muối,",
+        "cho người chết đói.",
+        "Nước trong, nước chè,",
+        "cho người chết khát."
+      ],
+      "phrases": [
+        {
+          "say": "Nhìn mâm cúng mới thấy thương.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Cháo loãng, cơm nắm với muối, cho người chết đói.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Nước trong, nước chè, cho người chết khát.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep24-c4-s6",
+      "chapter": "c4",
+      "displayText": "Rồi người ta đốt một đống lửa, cho những người chết dưới nước tới sưởi.",
+      "spokenText": "Rồi người ta đốt một đống lửa, cho những người chết dưới nước tới sưởi.",
+      "text": "Rồi người ta đốt một đống lửa, cho những người chết dưới nước tới sưởi.",
+      "captions": [
+        "Rồi người ta đốt một đống lửa,",
+        "cho những người chết dưới nước tới sưởi."
+      ],
+      "phrases": [
+        {
+          "say": "Rồi người ta đốt một đống lửa, cho những người chết dưới nước tới sưởi.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep24-c5-s7",
+      "chapter": "c5",
+      "displayText": "Năm 1894, triều vua Thành Thái lập đàn Âm Hồn, để triều đình cũng cúng.",
+      "spokenText": "Năm một nghìn tám trăm chín mươi bốn, triều vua Thành Thái lập đàn Âm Hồn, để triều đình cũng cúng.",
+      "text": "Năm một nghìn tám trăm chín mươi bốn, triều vua Thành Thái lập đàn Âm Hồn, để triều đình cũng cúng.",
+      "captions": [
+        "Năm 1894,",
+        "triều vua Thành Thái lập đàn Âm Hồn,",
+        "để triều đình cũng cúng."
+      ],
+      "phrases": [
+        {
+          "say": "Năm một nghìn tám trăm chín mươi bốn, triều vua Thành Thái lập đàn Âm Hồn, để triều đình cũng cúng.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep24-c5-s8",
+      "chapter": "c5",
+      "displayText": "Hơn 140 năm rồi, không còn ai nhớ mặt họ nữa. Mà mâm cơm vẫn dọn ra, đống lửa vẫn có người thêm củi.",
+      "spokenText": "Hơn một trăm bốn mươi năm rồi, không còn ai nhớ mặt họ nữa. Mà mâm cơm vẫn dọn ra, đống lửa vẫn có người thêm củi.",
+      "text": "Hơn một trăm bốn mươi năm rồi, không còn ai nhớ mặt họ nữa. Mà mâm cơm vẫn dọn ra, đống lửa vẫn có người thêm củi.",
+      "captions": [
+        "Hơn 140 năm rồi,",
+        "không còn ai nhớ mặt họ nữa.",
+        "Mà mâm cơm vẫn dọn ra,",
+        "đống lửa vẫn có người thêm củi."
+      ],
+      "phrases": [
+        {
+          "say": "Hơn một trăm bốn mươi năm rồi, không còn ai nhớ mặt họ nữa.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Mà mâm cơm vẫn dọn ra, đống lửa vẫn có người thêm củi.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    }
+  ]
+}

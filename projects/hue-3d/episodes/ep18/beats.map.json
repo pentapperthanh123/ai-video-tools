@@ -1,0 +1,104 @@
+[
+  {
+    "key": "c1_bun_bo_hue",
+    "scene": "ep18-c1-s1",
+    "at": "bún bò huế",
+    "what": "chữ lớn: BÚN BÒ HUẾ"
+  },
+  {
+    "key": "c1_co_phai_xin_phep",
+    "scene": "ep18-c1-s1",
+    "at": "có phải xin phép",
+    "what": "con dấu: PHẢI XIN PHÉP HUẾ?"
+  },
+  {
+    "key": "c2_hai_nghin_khong_tram_muoi_sau",
+    "scene": "ep18-c2-s2",
+    "at": "hai nghìn không trăm mười sáu",
+    "what": "chữ lớn: 2016"
+  },
+  {
+    "key": "c2_nhan_hieu_chung_nhan",
+    "scene": "ep18-c2-s2",
+    "at": "nhãn hiệu chứng nhận",
+    "what": "nhãn: Nhãn hiệu chứng nhận"
+  },
+  {
+    "key": "c2_cung_phai_xin",
+    "scene": "ep18-c2-s2",
+    "at": "cũng phải xin",
+    "what": "con dấu: BÁN BÚN CŨNG PHẢI XIN?"
+  },
+  {
+    "key": "c2_la_cai_lo_go",
+    "scene": "ep18-c2-s3",
+    "at": "là cái lô-gô",
+    "what": "con dấu: KHÓA: CÁI LOGO"
+  },
+  {
+    "key": "c2_ai_ban_cung_ghi",
+    "scene": "ep18-c2-s3",
+    "at": "ai bán cũng ghi",
+    "what": "chữ lớn: TÊN MÓN: TỰ DO"
+  },
+  {
+    "key": "c3_thang_sau_nam",
+    "scene": "ep18-c3-s4",
+    "at": "tháng sáu năm",
+    "what": "nhãn: Tháng 6/2025"
+  },
+  {
+    "key": "c3_thanh_di_san_quoc_gia",
+    "scene": "ep18-c3-s4",
+    "at": "thành di sản quốc gia",
+    "what": "chữ lớn: DI SẢN QUỐC GIA"
+  },
+  {
+    "key": "c3_hang_mi",
+    "scene": "ep18-c3-s5",
+    "at": "hãng mì",
+    "what": "nhãn: Tháng 9/2025 · hãng mì gói"
+  },
+  {
+    "key": "c3_duoc_ghi_ten",
+    "scene": "ep18-c3-s5",
+    "at": "được ghi tên",
+    "what": "chữ lớn: XIN GHI TÊN"
+  },
+  {
+    "key": "c3_hoan_nghenh",
+    "scene": "ep18-c3-s5",
+    "at": "hoan nghênh",
+    "what": "nhãn: Hoan nghênh, có điều kiện"
+  },
+  {
+    "key": "c4_co_tu_bao_gio",
+    "scene": "ep18-c4-s6",
+    "at": "có từ bao giờ",
+    "what": "chữ lớn: CÓ TỪ BAO GIỜ?"
+  },
+  {
+    "key": "c4_bun_gio_heo",
+    "scene": "ep18-c4-s6",
+    "at": "bún giò heo",
+    "what": "nhãn: Ban đầu là bún giò heo?"
+  },
+  {
+    "key": "c4_thit_bo_them_vao",
+    "scene": "ep18-c4-s6",
+    "at": "thịt bò thêm vào",
+    "what": "nhãn: Thịt bò thêm vào sau?"
+  },
+  {
+    "key": "c5_mang_ten_hue",
+    "scene": "ep18-c5-s7",
+    "at": "mang tên huế",
+    "what": "chữ lớn: MANG TÊN HUẾ"
+  },
+  {
+    "key": "c5_di_xa_duoc",
+    "scene": "ep18-c5-s7",
+    "at": "đi xa được",
+    "what": "con dấu: NHỜ VẬY MỚI ĐI XA"
+  }
+]

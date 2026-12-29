@@ -1,0 +1,63 @@
+{
+  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "sources": [
+    {
+      "id": "s1",
+      "author": "",
+      "title": "",
+      "publisher": "Bài nghiên cứu, Trường ĐH KHXH&NV TP.HCM (dẫn Trần Quang Đức, Ngàn năm áo mũ)",
+      "date": "",
+      "url": "https://hcmussh.edu.vn/static/document/13110.pdf"
+    },
+    {
+      "id": "s2",
+      "author": "",
+      "title": "",
+      "publisher": "Wikipedia tiếng Anh",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/%C3%81o_d%C3%A0i"
+    }
+  ],
+  "facts": [
+    {
+      "chapter": "",
+      "claim": "Chưa xác định nguồn gốc; áo năm thân đặt định năm 1744; Minh Mạng cấm váy 1828; câu ca; Lemur, Lê Phổ",
+      "sources": [
+        "s1"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "1744, phân biệt Đàng Trong và Đàng Ngoài; Nguyễn Cát Tường",
+      "sources": [
+        "s2"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Lệnh 1744: đối chiếu Đại Nam thực lục tiền biên hoặc Phủ biên tạp lục",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Lemur và Lê Phổ: ai định hình dáng áo hiện nay, giới nghiên cứu còn ý kiến khác nhau",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "khung_ep22",
+      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
+      "origin": "Dựng bằng mã three.js (src/episodes/ep22/set.ts, src/three/sets/blockout.ts)",
+      "license": "Original"
+    }
+  ]
+}

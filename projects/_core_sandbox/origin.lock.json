@@ -12,7 +12,7 @@
     "categorySkills": {
       "mode": "link",
       "source": "blueprint:generic-explainer",
-      "sha256": "ac1fbdda31d472701e04d87bc7b62888448a031ff6de13525ab8b80cbb9574ae",
+      "sha256": "add3b313e482fa3d08bcf4a6a436dfc47d9e8268909b34f0d8d315538d44a360",
       "files": {
         "blueprints/generic-explainer/skills/explainer.framework.md": "33076b44e78df4cd5d9e5f332587b0dad10281c81a5902a81795ea2190f9bc34"
       }
@@ -42,7 +42,7 @@
       "source": "blueprint:generic-explainer",
       "sha256": "a2974390a359710c44067a2b15fc2147dc73738c9ab014796218919aa864da50",
       "files": {
-        "config/qa_profiles.json": "f9a85b5ecc8be0530bd285f1f04afedc952fa368c4277b685580b1ae65548b18"
+        "config/qa_profiles.json": "a7e1d2db2995e8527b3fca28819b2872c8974c50e08a304e9c840efb8abc0751"
       }
     },
     "qaRules": {
@@ -69,6 +69,6 @@
     }
   },
   "generated": {
-    "channel/resolved.json": "836143f0826748da16e4edf8d76e1bc58c07348d8651f2266ea5931e81d40a90"
+    "channel/resolved.json": "a2148c53f05e896966458ec41cd38d3697a51f3a525eac5b3c21e6446492f333"
   }
 }

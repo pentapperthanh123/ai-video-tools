@@ -1,18 +1,18 @@
 ---
 name: hue-3d-short
-description: Quy trình hợp nhất có chọn lọc cho video 3D toon series Huế (project hue-3d, Remotion + Three.js, 9:16). Kết hợp phần kỹ thuật từ cartoon-3d-short, nhóm threejs-* lõi cho hình khối procedural, remotion-markup/captions/render, nhân vật Mèo Mệ 3D, lời đọc tiếng Việt toàn dân và âm thanh 5-bus 3D; loại bỏ các luật xung đột (English-only, bỏ phụ đề, foley giấy 2D, Kenney CC0). Dùng cho task visual, 3d, audio, qa của kênh 3D Huế.
+description: Quy trình hợp nhất có chọn lọc cho video 3D toon series Huế (project hue-3d, Remotion + Three.js, 9:16). Kết hợp phần kỹ thuật từ cartoon-3d-short, skill threejs cho hình khối procedural, remotion-best-practices, nhân vật Mèo Mệ 3D, lời đọc tiếng Việt toàn dân và âm thanh 5-bus 3D; loại bỏ các luật xung đột (English-only, bỏ phụ đề, foley giấy 2D, Kenney CC0). Dùng cho task visual, 3d, audio, qa của kênh 3D Huế.
 ---
 
 # Hue 3D Short (hue-3d)
 
-Skill điều phối riêng cho kênh `hue-3d` (Remotion + `@remotion/three`, `1080×1920 @ 30fps`, `packs: []` với engine 3D nằm trong `projects/hue-3d/src/three/`). Khi quy tắc của `cartoon-3d-short` (English-only, 2K, mix +3 dB, `bridge-stills.mjs`) hoặc `genre-comic-hue` (2D SVG, foley giấy) khác với tài liệu này, **tài liệu này thắng**. Mặc định `hue-3d` **tắt phụ đề đáy** (`show_subtitles: false`, `srtPath: ""`, không vẽ `<Captions />`), chỉ dùng chữ/thẻ lớn trên hình để tránh trùng nội dung và đè UI TikTok.
+Skill điều phối riêng cho kênh `hue-3d` (Remotion + `@remotion/three`, `1080×1920 @ 30fps`, `packs: []` với engine 3D nằm trong `projects/hue-3d/src/three/`). Skill này **mở rộng** framework chung `3d-scene.framework.md` và chỉ giữ phần riêng của kênh. Khi quy tắc của `cartoon-3d-short` (English-only, 2K, mix +3 dB, `bridge-stills.mjs`) hoặc `genre-comic-hue` (2D SVG, foley giấy) khác với tài liệu này, **tài liệu này thắng**. Mặc định `hue-3d` **tắt phụ đề đáy** (`show_subtitles: false`, `srtPath: ""`, không vẽ `<Captions />`), chỉ dùng chữ/thẻ lớn trên hình để tránh trùng nội dung và đè UI TikTok.
 
 ## 1. Kiến trúc dựng hình kết hợp (3D Stage + 2D Poster Sheet)
 
 - **Lớp 3D (`src/three/Stage3D.tsx`, `world.ts`, `sets/*.ts`):**
   - Bắt buộc `<ThreeCanvas width={width} height={height}>`; mọi chuyển động lấy từ `useCurrentFrame()` (cấm `useFrame()`), mọi `<Sequence>` trong canvas truyền `layout="none"`.
   - Chuỗi hậu kỳ (`EffectComposer multisampling={4}`): `InkPass` → `LensBlur` → `BloomEffect` (emissive HDR) → `ToneMappingMode.NEUTRAL` → `GradeEffect`. Sky, mây và viền mực của nhân vật thuộc layer `NOINK`.
-  - Cầu, sông, đô thị sinh procedural bằng code (`src/three/sets/` + `engine/paint.ts`). Model ngoài duy nhất là Mèo Mệ (`assets/public/models/meo_me.glb`, nạp trong `three/mascot3d.ts`; cách dựng ở `projects/hue-3d/docs/MEO_ME_3D_PIPELINE.md`). Nguồn gốc ghi ở `assets/sources.json`.
+  - Cầu, sông, đô thị sinh procedural bằng code (`src/three/sets/` + `engine/paint.ts`). Model `.glb` ở `assets/public/models/` (Mèo Mệ, tháp Phước Duyên, tam quan, đình Hương Nguyện, bàn sách, đạo cụ) dựng bằng Blender, script ở `assets/src/blender/`; riêng `dien_dia_tang.glb` chưa có script trong repo. Mèo Mệ nạp trong `three/mascot3d.ts`, cách dựng ở `projects/hue-3d/docs/MEO_ME_3D_PIPELINE.md`. Nguồn gốc ghi ở `assets/sources.json`.
 - **Lớp 2D trên hình (`src/episodes/<ep>/ui.tsx`, `chapter*.tsx`):**
   - Đặt trong `<Sheet u={width / REF_W}>` (tọa độ chuẩn 1080 px, chữ mặc định `FONT_BODY`) bọc ngoài bởi tỷ lệ nghịch `steady` để triệt tiêu zoom chuyển cảnh của engine, giúp nhãn, thẻ ca dao và nhân vật giữ đúng vị trí.
   - Mặc định **không gắn subtitle đáy**; vẫn giữ file `.srt` để Portal/tool âm thanh tham chiếu thời lượng và bật lại khi cần.
@@ -20,12 +20,14 @@ Skill điều phối riêng cho kênh `hue-3d` (Remotion + `@remotion/three`, `1
   - Không in dòng nguồn lên hình. Nguồn nằm ở `sources.facts.json` và `dist_final/sources.json`.
 - **Mở và kết:** không intro, không outro, không thẻ hay câu mời xem tập khác. `project.config.json` đặt `intro_sec: 0`, `outro_sec: 0`, `end_fade_sec: 0.6`. Tập kết ngay sau câu chốt nội dung, không đọc lại tóm tắt. Từ ep03: `vo.json` đặt `tail_sec: 0.7`, `index.ts` đặt `endFade: false`, thẻ chữ cuối ở lại tới khung cuối và shot cuối kéo tới `C5.end + 1` để camera còn chuyển động. Ep01, ep02 giữ `tail_sec: 1.2` và hình tắt dần 0,6 s.
 
-## 2. Luật thị giác & không gian bắt buộc (từ bài học EP01)
+## 2. Luật thị giác & không gian riêng của kênh
 
-1. **Lấy nét vào nhân vật:** `focusAt()` ưu tiên nhân vật đầu tiên đang hiện trong shot; ghi đè bằng `ShotSpec.focus` khi cần khóa vào chi tiết cầu.
-2. **Bóng đổ & mặt trời cố định theo shot:** Tính hộp bóng đổ một lần cho đường camera của shot; không bám camera từng khung để tránh răng cưa/nhấp nháy.
-3. **Chuyển động mượt (`camEase`):** Dùng ease sin; mỗi shot có chuyển động rõ (đẩy vào, lùi ra hoặc lia), không giữ tĩnh ≥ 4 frame để tránh lỗi `FREEZE` khi QA.
-4. **Khung dọc 9:16 (góc ngang ~23° ở FOV 40):** Đặt camera chéo dọc trục cầu để các nhịp lùi vào chiều sâu; nhân vật cách tâm không quá `~0.6` nửa bề ngang.
+Luật chung (lấy nét, bóng đổ, camera, khung 9:16, z-fighting, nhãn phối cảnh, che khuất) nằm ở [3d-scene.framework.md](../../../blueprints/3d-showcase/skills/3d-scene.framework.md): **đọc file đó trước**. Dưới đây chỉ có tên hàm và luật riêng của `hue-3d`.
+
+1. **Lấy nét:** `focusAt()` đã làm theo luật chung; ghi đè bằng `ShotSpec.focus` khi cần khóa vào chi tiết cầu.
+2. **Bóng đổ, mặt trời:** `world.ts` tính theo từng shot.
+3. **Camera:** ease sin là `camEase`.
+4. **Khung dọc:** với cầu, đặt camera chéo dọc trục cầu để các nhịp lùi vào chiều sâu.
 5. **Trục thế giới Huế:** `+x` = Bắc, `+y` = Lên, `+z` = Đông (sông Hương chảy tây → đông, thượng nguồn `-z`). Kỳ Đài và Phu Văn Lâu nằm ở bờ bắc phía `-z` (góc trên bên trái khi đứng từ bờ nam nhìn sang).
 6. **Nhân vật là 3D ở mọi tập, không dùng thẻ ảnh phẳng** (Mèo Mệ `three/mascot3d.ts`, người `three/folk3d.ts`), khai báo trong `cast` của từng shot (`src/episodes/<ep>/shots.ts`): `{ kind: "mascot", pos, h, yaw | turn, pose, talk: SPOKEN }`.
    - `pos` là chỗ đặt chân. Lấy cao độ từ set (`MINT.Y`, mặt cầu, mặt bàn), không gõ ước chừng để khỏi lún hay lơ lửng.
@@ -35,15 +37,10 @@ Skill điều phối riêng cho kênh `hue-3d` (Remotion + `@remotion/three`, `1
 7. **Ánh sáng riêng cho nhân vật:** hai tông `LOOK.<ánh sáng>.figure` (`three/engine/lights.ts`) giữ mặt nhân vật sáng và ấm khi ngược nắng, ban đêm và trong bão. Vật liệu trên người nhân vật tạo bằng `figure()` (`three/kit.ts`), không dùng `flat()` hay `lam()`.
 8. **Khóa dữ kiện & thời kỳ:** Chỉ dùng số liệu trong `data/facts_lock.json` và cờ/kiến trúc đúng mốc trong `data/era_rules.json`. Không gắn nhãn tên công trình nếu kịch bản không gọi tên.
 
-9. **Chữ đi theo lời:** nhãn, con số, dấu nhấn chỉ hiện đúng lúc đọc tới từ gọi tên nó, không sớm hơn. Mốc chỉ hình cần thì lấy bằng `say("cụm chữ được đọc")` (`sheet/plus.tsx`), mốc cả tiếng cũng cần thì đặt trong `beats.map.json` hoặc xuất `T_*` ở `counts.ts`.
-10. **Nắng và góc máy (soi ảnh thử nhiều lần mới rút ra):** Mèo Mệ đội nón nên để `|sunAz|` 130–150 và `sunEl` 20–28, nắng cao hơn thì mặt chìm trong bóng nón. `golden` nhuộm cam mọi thứ: cảnh cần thấy đúng màu (sách, xe, mặt tiền) thì dùng `day`. Tư thế `pointing` duỗi tay về bên phải khung, nên Mèo Mệ đứng trái, vật được chỉ ở bên phải. Nửa bề ngang khung ≈ khoảng cách × tan(fov/2) × 0,5625: tính trước để không ai bị cắt nửa người.
+9. **Chữ đi theo lời:** mốc chỉ hình cần thì lấy bằng `say("cụm chữ được đọc")` (`sheet/plus.tsx`), mốc cả tiếng cũng cần thì đặt trong `beats.map.json` hoặc xuất `T_*` ở `counts.ts`.
+10. **Nắng và góc máy (soi ảnh thử nhiều lần mới rút ra):** Mèo Mệ đội nón nên để `|sunAz|` 130–150 và `sunEl` 20–28, nắng cao hơn thì mặt chìm trong bóng nón. `golden` nhuộm cam mọi thứ: cảnh cần thấy đúng màu (sách, xe, mặt tiền) thì dùng `day`. Tư thế `pointing` duỗi tay về bên phải khung, nên Mèo Mệ đứng trái, vật được chỉ ở bên phải.
 11. **Đồ dùng chung từ ep05:** `sheet/plus.tsx` (`Big`, `Tag`, `Card`, `NameBoard`, `Bars`, `Bubble`, `Way`…), `three/props.ts` (cây, ghe, tàu, xe chạy, đèn lồng), `three/actors.ts` (`meoWith`, `nguoi`). `Stamp` dài quá khoảng 13 ký tự thì cỡ chữ không quá 92, nếu không sẽ xuống dòng.
-12. **Bài học dựng cận cảnh & nhãn phối cảnh (từ EP07):**
-    - **Không dùng model traffic tầm xa (`bikeGeo`, `carGeo`) cho shot cận cảnh:** phải dựng hero model riêng (khớp cổ–vai–khuỷu–gối nối liền, không để đầu/tay rời hay khối hộp thô). Sọc/viền trên mũ hoặc thân xe dùng `TorusGeometry` hoặc tách bán kính rõ để không z-fighting. Canh góc máy tránh cột đèn/cột biển báo cắt dọc đỉnh đầu nhân vật vào thẻ chữ.
-    - **Tách lớp tránh z-fighting trên mô hình mặt cắt:** các lớp `ExtrudeGeometry`/`box` chồng nhau (đất, cát, bê tông, mặt nước) **phải** lệch `x0`/`y`/`z` tối thiểu `0.01–0.02 m` thay vì cùng nằm tại `x = 0`.
-    - **Nhãn đếm theo phối cảnh 3D (như `BayNumbers`):** chiếu vị trí trực tiếp từ tọa độ 3D của từng khoang/mốc (không trộn tọa độ chiếu với độ lệch pixel cố định); cỡ nút và độ dày viền co giãn mượt theo bề rộng khoang chiếu trên màn hình, căn giữa bằng flex; pop-in ngắn với `s` bắt đầu từ `~0.7` để số mới bật ra không bị nhỏ bất thường cạnh số trước.
-    - **Thứ tự chiều sâu / che khuất (occlusion):** vật ở phía trước (gần camera hơn) **phải** hiển thị trước, không được để vật phía sau đè lên (kiểm tra `depthWrite`, `renderOrder`, thứ tự vẽ transparent/2D overlay và độ lệch `x`/`y`/`z` giữa các lớp).
-    - **Giữ Mèo Mệ & chữ trong khung:** rút ngắn `to` của Mèo Mệ trước khi camera lia/kéo xa (tránh `MASCOT_OFFSCREEN`), giữ `<Big>` gọn trong vùng an toàn `1004 px` ngang.
+12. **Cận cảnh & nhãn phối cảnh (từ EP07):** model tầm xa không dùng cho cận cảnh là `bikeGeo`, `carGeo`. Mẫu nhãn đếm chiếu từ tọa độ 3D là `BayNumbers`. Rút ngắn `to` của Mèo Mệ trước khi camera lia/kéo xa (tránh `MASCOT_OFFSCREEN`), giữ `<Big>` gọn trong vùng an toàn `1004 px` ngang.
 
 ## 3. Lời đọc và âm thanh 5 lớp riêng cho 3D (không dùng foley giấy 2D)
 
@@ -73,4 +70,4 @@ Bất kỳ lúc nào sửa lời đọc `episodes/<ep>/vo.json` hoặc thời l�
 
 Sửa mã dùng chung (`src/three/`, `src/sheet/`, `core/engine/`) thì mọi tập phải render lại; `package_episode.py` tự báo tập nào có bản render cũ hơn mã.
 
-Chi tiết tham số look (luma, ink px, DOF, grade) xem [cartoon3d_hue.md](../genre-comic-hue/references/cartoon3d_hue.md) và `cartoon-3d-short`.
+Chi tiết tham số look (luma, ink px, DOF, grade) xem [cartoon3d_hue.md](references/cartoon3d_hue.md) và `cartoon-3d-short`.

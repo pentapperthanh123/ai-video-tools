@@ -1,0 +1,459 @@
+{
+  "_doc": [
+    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep14-cau-noi-bao-dai-khong-doc-o-ngo-mon/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
+    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md."
+  ],
+  "ep": "ep14",
+  "version": 0,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
+  "ref_audio": "",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Câu nói nổi tiếng"
+    },
+    {
+      "id": "c2",
+      "title": "Dò lại bản chiếu"
+    },
+    {
+      "id": "c3",
+      "title": "Vậy ở đâu ra?"
+    },
+    {
+      "id": "c4",
+      "title": "Sớm hơn 13 ngày"
+    },
+    {
+      "id": "c5",
+      "title": "Câu thật, cảnh ghép"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep14-c1-s1",
+      "chapter": "c1",
+      "displayText": "“Làm dân một nước độc lập, hơn làm vua một nước nô lệ.” Câu này hay được gắn với lễ thoái vị của vua Bảo Đại. Nhưng hôm đó, ông không hề đọc nó.",
+      "spokenText": "Làm dân một nước độc lập, hơn làm vua một nước nô lệ. Câu này hay được gắn với lễ thoái vị của vua Bảo Đại. Nhưng hôm đó, ông không hề đọc nó.",
+      "text": "Làm dân một nước độc lập, hơn làm vua một nước nô lệ. Câu này hay được gắn với lễ thoái vị của vua Bảo Đại. Nhưng hôm đó, ông không hề đọc nó.",
+      "captions": [
+        "“Làm dân một nước độc lập,",
+        "hơn làm vua một nước nô lệ.”",
+        "Câu này hay được gắn với",
+        "lễ thoái vị của vua Bảo Đại.",
+        "Nhưng hôm đó, ông không hề đọc nó."
+      ],
+      "phrases": [
+        {
+          "say": "Làm dân một nước độc lập, hơn làm vua một nước nô lệ.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Câu này hay được gắn với lễ thoái vị của vua Bảo Đại.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Nhưng hôm đó, ông không hề đọc nó.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep14-c1-s2",
+      "chapter": "c1",
+      "displayText": "Chiều 30 tháng 8 năm 1945, trước Ngọ Môn có hàng vạn người. Vua Bảo Đại đọc chiếu thoái vị, rồi trao ấn và kiếm.",
+      "spokenText": "Chiều ba mươi tháng tám năm một nghìn chín trăm bốn mươi lăm, trước Ngọ Môn có hàng vạn người. Vua Bảo Đại đọc chiếu thoái vị, rồi trao ấn và kiếm.",
+      "text": "Chiều ba mươi tháng tám năm một nghìn chín trăm bốn mươi lăm, trước Ngọ Môn có hàng vạn người. Vua Bảo Đại đọc chiếu thoái vị, rồi trao ấn và kiếm.",
+      "captions": [
+        "Chiều 30 tháng 8 năm 1945,",
+        "trước Ngọ Môn có hàng vạn người.",
+        "Vua Bảo Đại đọc chiếu thoái vị,",
+        "rồi trao ấn và kiếm."
+      ],
+      "phrases": [
+        {
+          "say": "Chiều ba mươi tháng tám năm một nghìn chín trăm bốn mươi lăm, trước Ngọ Môn có hàng vạn người.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Vua Bảo Đại đọc chiếu thoái vị, rồi trao ấn và kiếm.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep14-c2-s3",
+      "chapter": "c2",
+      "displayText": "Năm 2025, báo Tuổi Trẻ dò lại các văn bản cũ. Trong bản chiếu đọc hôm đó, không có câu này.",
+      "spokenText": "Năm hai nghìn không trăm hai mươi lăm, báo Tuổi Trẻ dò lại các văn bản cũ. Trong bản chiếu đọc hôm đó, không có câu này.",
+      "text": "Năm hai nghìn không trăm hai mươi lăm, báo Tuổi Trẻ dò lại các văn bản cũ. Trong bản chiếu đọc hôm đó, không có câu này.",
+      "captions": [
+        "Năm 2025,",
+        "báo Tuổi Trẻ dò lại các văn bản cũ.",
+        "Trong bản chiếu đọc hôm đó,",
+        "không có câu này."
+      ],
+      "phrases": [
+        {
+          "say": "Năm hai nghìn không trăm hai mươi lăm, báo Tuổi Trẻ dò lại các văn bản cũ.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Trong bản chiếu đọc hôm đó, không có câu này.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep14-c2-s4",
+      "chapter": "c2",
+      "displayText": "Nhà thơ Huy Cận có mặt trong phái đoàn nhận ấn kiếm. Sau này ông cũng nói, trong lễ không có câu ấy.",
+      "spokenText": "Nhà thơ Huy Cận có mặt trong phái đoàn nhận ấn kiếm. Sau này ông cũng nói, trong lễ không có câu ấy.",
+      "text": "Nhà thơ Huy Cận có mặt trong phái đoàn nhận ấn kiếm. Sau này ông cũng nói, trong lễ không có câu ấy.",
+      "captions": [
+        "Nhà thơ Huy Cận có mặt trong",
+        "phái đoàn nhận ấn kiếm.",
+        "Sau này ông cũng nói,",
+        "trong lễ không có câu ấy."
+      ],
+      "phrases": [
+        {
+          "say": "Nhà thơ Huy Cận có mặt trong phái đoàn nhận ấn kiếm.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Sau này ông cũng nói, trong lễ không có câu ấy.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep14-c3-s5",
+      "chapter": "c3",
+      "displayText": "Vậy nó ở đâu ra? Câu nói có thật, chỉ là sớm hơn.",
+      "spokenText": "Vậy nó ở đâu ra? Câu nói có thật, chỉ là sớm hơn.",
+      "text": "Vậy nó ở đâu ra? Câu nói có thật, chỉ là sớm hơn.",
+      "captions": [
+        "Vậy nó ở đâu ra?",
+        "Câu nói có thật, chỉ là sớm hơn."
+      ],
+      "phrases": [
+        {
+          "say": "Vậy nó ở đâu ra?",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Câu nói có thật, chỉ là sớm hơn.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep14-c3-s6",
+      "chapter": "c3",
+      "displayText": "Ngày 17 tháng 8, trong chiếu gửi quốc dân, Bảo Đại viết: “Trẫm ưng làm dân một nước độc lập hơn làm vua một nước nô lệ”. Tới 25 tháng 8, câu này có mặt lần nữa, trong chiếu gửi hoàng tộc.",
+      "spokenText": "Ngày mười bảy tháng tám, trong chiếu gửi quốc dân, Bảo Đại viết: Trẫm ưng làm dân một nước độc lập hơn làm vua một nước nô lệ. Tới hai mươi lăm tháng tám, câu này có mặt lần nữa, trong chiếu gửi hoàng tộc.",
+      "text": "Ngày mười bảy tháng tám, trong chiếu gửi quốc dân, Bảo Đại viết: Trẫm ưng làm dân một nước độc lập hơn làm vua một nước nô lệ. Tới hai mươi lăm tháng tám, câu này có mặt lần nữa, trong chiếu gửi hoàng tộc.",
+      "captions": [
+        "Ngày 17 tháng 8,",
+        "trong chiếu gửi quốc dân,",
+        "Bảo Đại viết:",
+        "“Trẫm ưng làm dân một nước độc",
+        "lập hơn làm vua một nước nô lệ”.",
+        "Tới 25 tháng 8,",
+        "câu này có mặt lần nữa,",
+        "trong chiếu gửi hoàng tộc."
+      ],
+      "phrases": [
+        {
+          "say": "Ngày mười bảy tháng tám, trong chiếu gửi quốc dân, Bảo Đại viết: Trẫm ưng làm dân một nước độc lập hơn làm vua một nước nô lệ.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Tới hai mươi lăm tháng tám, câu này có mặt lần nữa, trong chiếu gửi hoàng tộc.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep14-c4-s7",
+      "chapter": "c4",
+      "displayText": "Tức là ông đã viết ra từ 13 ngày trước buổi lễ. Người đời sau nhớ câu hay, rồi ghép vào khung cảnh lớn nhất.",
+      "spokenText": "Tức là ông đã viết ra từ mười ba ngày trước buổi lễ. Người đời sau nhớ câu hay, rồi ghép vào khung cảnh lớn nhất.",
+      "text": "Tức là ông đã viết ra từ mười ba ngày trước buổi lễ. Người đời sau nhớ câu hay, rồi ghép vào khung cảnh lớn nhất.",
+      "captions": [
+        "Tức là ông đã viết ra",
+        "từ 13 ngày trước buổi lễ.",
+        "Người đời sau nhớ câu hay,",
+        "rồi ghép vào khung cảnh lớn nhất."
+      ],
+      "phrases": [
+        {
+          "say": "Tức là ông đã viết ra từ mười ba ngày trước buổi lễ.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Người đời sau nhớ câu hay, rồi ghép vào khung cảnh lớn nhất.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep14-c5-s8",
+      "chapter": "c5",
+      "displayText": "Câu nói là thật, người nói cũng thật. Chỉ có khung cảnh là được ghép vào sau này.",
+      "spokenText": "Câu nói là thật, người nói cũng thật. Chỉ có khung cảnh là được ghép vào sau này.",
+      "text": "Câu nói là thật, người nói cũng thật. Chỉ có khung cảnh là được ghép vào sau này.",
+      "captions": [
+        "Câu nói là thật, người nói cũng thật.",
+        "Chỉ có khung cảnh là",
+        "được ghép vào sau này."
+      ],
+      "phrases": [
+        {
+          "say": "Câu nói là thật, người nói cũng thật.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Chỉ có khung cảnh là được ghép vào sau này.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    }
+  ]
+}

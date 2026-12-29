@@ -164,9 +164,9 @@ export class Cast {
         const i = used.get(a.v) ?? 0, f = this.folk(a.v, i), s = a.scale ?? 1;
         used.set(a.v, i + 1);
         f.group.position.set(x, y, z); f.group.rotation.set(0, face, 0); f.group.scale.setScalar(s);
-        f.pose({ t, mode: a.mode ?? "stand", expr: a.expr ?? "neutral", walking: onWay && !a.carried, ...(a.hammer ? { strike: strike(t, a.hammer) } : {}) });
+        f.pose({ t, mode: a.mode ?? "stand", expr: a.expr ?? "neutral", walking: onWay && !a.carried, ...(a.hammer ? { strike: strike(t, a.hammer) } : {}), ...(a.bell ? { bell: a.bell(t) } : {}) });
         f.group.visible = true;
-        blob(x, y, z, 0.9 * s);
+        if (!a.path && y > 0.25) blob(x, y, z, 0.9 * s);
         continue;
       }
       const c = this.mascot(im++), h = a.h ?? 2.6, G = c.m.group, riding = a.ride === "kite";

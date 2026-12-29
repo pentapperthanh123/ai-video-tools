@@ -1,0 +1,97 @@
+{
+  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "sources": [
+    {
+      "id": "s1",
+      "author": "",
+      "title": "",
+      "publisher": "CafeF dẫn Pháp Luật TP.HCM, 8/8/2016",
+      "date": "",
+      "url": "https://cafef.vn/vu-bun-bo-hue-hue-chi-doc-quyen-cai-logo-20160808092521066.chn"
+    },
+    {
+      "id": "s2",
+      "author": "",
+      "title": "",
+      "publisher": "VnEconomy",
+      "date": "",
+      "url": "https://vneconomy.vn/hue-xem-xet-de-xuat-cua-acecook-dua-bun-bo-hue-len-san-pham.htm"
+    },
+    {
+      "id": "s3",
+      "author": "",
+      "title": "",
+      "publisher": "Tiền Phong",
+      "date": "",
+      "url": "https://tienphong.vn/tri-thuc-dan-gian-bun-bo-hue-tro-thanh-di-san-van-hoa-phi-vat-the-quoc-gia-post1757722.tpo"
+    },
+    {
+      "id": "s4",
+      "author": "",
+      "title": "",
+      "publisher": "Tuổi Trẻ, Trịnh Bách, 2014",
+      "date": "",
+      "url": "https://tuoitre.vn/bun-bo-gio-heo-mon-ngon-nay-co-tu-bao-gio-591826.htm"
+    }
+  ],
+  "facts": [
+    {
+      "chapter": "",
+      "claim": "Chỉ bảo hộ logo, tên món ai cũng dùng được; tranh cãi 2016",
+      "sources": [
+        "s1"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Acecook đề nghị ngày 24/9/2025, thành phố hoan nghênh kèm điều kiện",
+      "sources": [
+        "s2"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Di sản quốc gia theo QĐ 2203 ngày 27/6/2025",
+      "sources": [
+        "s3"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Ý kiến về gốc món ăn (bài quan điểm)",
+      "sources": [
+        "s4"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Kết quả cuối của đề nghị Acecook sau 9/2025",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Quy chế logo còn hiệu lực sau khi tỉnh thành thành phố trực thuộc trung ương",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "khung_ep18",
+      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
+      "origin": "Dựng bằng mã three.js (src/episodes/ep18/set.ts, src/three/sets/blockout.ts)",
+      "license": "Original"
+    }
+  ]
+}

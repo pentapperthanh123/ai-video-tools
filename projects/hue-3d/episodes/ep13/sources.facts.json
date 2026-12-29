@@ -1,0 +1,97 @@
+{
+  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "sources": [
+    {
+      "id": "s1",
+      "author": "",
+      "title": "",
+      "publisher": "VnExpress",
+      "date": "",
+      "url": "https://vnexpress.net/hoan-thanh-phuc-che-ngai-vang-trieu-nguyen-sau-khi-bi-pha-hoai-5081649.html"
+    },
+    {
+      "id": "s2",
+      "author": "",
+      "title": "",
+      "publisher": "VTV",
+      "date": "",
+      "url": "https://vtv.vn/hoan-thanh-phuc-che-ngai-vua-trieu-nguyen-100260604120012456.htm"
+    },
+    {
+      "id": "s3",
+      "author": "",
+      "title": "",
+      "publisher": "Tiền Phong",
+      "date": "",
+      "url": "https://tienphong.vn/truoc-khi-bi-be-gay-ngai-vua-trieu-nguyen-la-ngai-vang-duy-nhat-duoc-bao-ton-nguyen-ven-o-viet-nam-post1745430.tpo"
+    },
+    {
+      "id": "s4",
+      "author": "",
+      "title": "",
+      "publisher": "Tuổi Trẻ",
+      "date": "",
+      "url": "https://tuoitre.vn/ngai-vang-trieu-nguyen-bi-be-gay-hu-hong-bao-vat-moi-lo-rut-kinh-nghiem-20250526075007553.htm"
+    }
+  ],
+  "facts": [
+    {
+      "chapter": "",
+      "claim": "Tay ngai gãy tách thành 14 mảnh; khởi tố, tạm giam; có bản phục chế 1:1 đặt tại điện; phục chế 22/4–4/5/2026; vật liệu",
+      "sources": [
+        "s1"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Trưng bày lại 4/6/2026",
+      "sources": [
+        "s2"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Ngai vàng duy nhất còn nguyên vẹn trước vụ việc",
+      "sources": [
+        "s3"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Câu hỏi về trách nhiệm bảo vệ",
+      "sources": [
+        "s4"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Cách bảo vệ ngai hiện nay (tủ kính, khoảng cách) để vẽ cảnh cuối cho đúng",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Năm công nhận bảo vật quốc gia: báo ghi 2015 và 2016, lời đọc đã tránh nói năm",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "khung_ep13",
+      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
+      "origin": "Dựng bằng mã three.js (src/episodes/ep13/set.ts, src/three/sets/blockout.ts)",
+      "license": "Original"
+    }
+  ]
+}

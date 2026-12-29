@@ -32,7 +32,7 @@
     "check:versions": "python scripts/check_versions.py",
     "check:schemas": "python -m core.contracts.export_schemas --check",
     "check:fonts": "node video/scripts/verify-fonts.mjs",
-    "test:core": "python -m unittest core.tests.test_extensions core.tests.test_io_audio core.tests.test_voice core.tests.test_jobs core.tests.test_boundary scripts.tests.test_cleanup_workspace && node scripts/test_core_seams.mjs && node scripts/export_zod_schemas.mjs --check",
+    "test:core": "python -m unittest core.tests.test_extensions core.tests.test_io_audio core.tests.test_voice core.tests.test_jobs core.tests.test_boundary scripts.tests.test_cleanup_workspace scripts.tests.test_skill_packs scripts.tests.test_workspace_docs && node scripts/test_core_seams.mjs && node scripts/export_zod_schemas.mjs --check",
     "check:workspace": "python scripts/validate_workspace.py",
     "clean:scan": "python scripts/cleanup_workspace.py scan",
     "clean:quarantine": "python scripts/cleanup_workspace.py apply --plan audit/reports/cleanup_plan_latest.json --mode quarantine",

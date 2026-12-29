@@ -191,7 +191,43 @@ def require_slug(value: str, label: str) -> str:
 
 
 def load_registry() -> dict:
-    return read_json(REGISTRY_PATH)
+    """Registry with every skill entry completed from its pack (pack id + domainKnowledge declared once per pack)."""
+    registry = read_json(REGISTRY_PATH)
+    skills = registry.setdefault("skills", {})
+    for pack_id, pack in registry.setdefault("skillPacks", {}).items():
+        for name in pack.get("skills", []):
+            spec = skills.get(name)
+            if spec is None:
+                continue  # reported by doctor_packs()
+            spec.setdefault("pack", pack_id)
+            if pack.get("domainKnowledge"):
+                spec.setdefault("domainKnowledge", pack["domainKnowledge"])
+    return registry
+
+
+def pack_skills(pack_ids: Iterable[str]) -> list[str]:
+    """Skills of the given packs, in declaration order, without duplicates."""
+    packs = load_registry()["skillPacks"]
+    out: list[str] = []
+    for pack_id in pack_ids:
+        if pack_id not in packs:
+            raise CtlError(f"Gói skill '{pack_id}' không có trong {rel(REGISTRY_PATH)} (skillPacks). Có: {', '.join(packs) or '(trống)'}")
+        out.extend(s for s in packs[pack_id].get("skills", []) if s not in out)
+    return out
+
+
+def expand_packs(payload: Any) -> Any:
+    """Replace `skillPacks` by the skills it stands for; `skills` then adds to them (list) or edits them ($append/$remove)."""
+    if not isinstance(payload, dict) or "skillPacks" not in payload:
+        return payload
+    out = {k: v for k, v in payload.items() if k != "skillPacks"}
+    extra = out.get("skills", [])
+    out["skills"] = deep_merge(pack_skills(payload["skillPacks"]), {"$append": extra} if isinstance(extra, list) else extra)
+    return out
+
+
+def kb_skills(kb: dict) -> list[str]:
+    return expand_packs({"skillPacks": kb.get("skillPacks", []), "skills": kb.get("skills", [])})["skills"]
 
 
 def list_blueprint_ids() -> list[str]:
@@ -283,7 +319,7 @@ def source_payload(source: str, part: str, stack: tuple[str, ...]) -> dict:
         parts = load_blueprint(ident).get("parts", {})
         if part not in parts:
             raise CtlError(f"Blueprint '{ident}' không khai báo part '{part}'")
-        return copy.deepcopy(parts[part])
+        return expand_packs(copy.deepcopy(parts[part]))
     if ident in stack:
         raise CtlError(f"Vòng lặp nguồn: {' -> '.join(stack + (ident,))}")
     return effective_part(ident, part, stack)
@@ -296,11 +332,14 @@ def effective_part(cid: str, part: str, stack: tuple[str, ...] = ()) -> dict:
     mode = spec.get("mode", "link")
     if mode == "fork":
         fork_rel = spec.get("fork") or f"channel/forks/{part}.json"
-        return read_json(root / fork_rel)
+        return expand_packs(read_json(root / fork_rel))
     base = source_payload(spec["source"], part, stack + (cid,))
     if mode == "extend":
         ov_path = root / (spec.get("override") or f"channel/overrides/{part}.json")
-        return deep_merge(base, read_json(ov_path) if ov_path.is_file() else {})
+        override = read_json(ov_path) if ov_path.is_file() else {}
+        if "skillPacks" in override:  # packs the channel adds; its own `skills` edits apply afterwards
+            base = expand_packs({**base, "skillPacks": [], "skills": base.get("skills", []) + pack_skills(override.pop("skillPacks"))})
+        return deep_merge(base, override)
     return base
 
 
@@ -324,7 +363,7 @@ def resolve_channel(cid: str) -> dict:
                 "kind": kb.get("kind"),
                 "index": f"{mount['path']}/{kb.get('index', 'INDEX.md')}",
                 "tasks": kb.get("tasks", []),
-                "skills": kb.get("skills", []),
+                "skills": kb_skills(kb),
                 "voice": kb.get("voice", {}),
                 "broken": not kb,
             }
@@ -872,18 +911,14 @@ def build_context(cid: str, task: str) -> dict:
     resolved = resolve_channel(cid)
     registry = load_registry()
     reg_skills = registry.get("skills", {})
-    groups = {reg_skills.get(s, {}).get("group") for s in resolved["skills"]}
+    packs = {reg_skills.get(s, {}).get("pack") for s in resolved["skills"]}
     mounted = {k["id"] for k in resolved["knowledge"]}
 
-    skills = []
-    for s in resolved["skills"]:
-        spec = reg_skills.get(s, {})
-        if task not in spec.get("tasks", []):
-            continue
-        bp_filter = spec.get("blueprints")
-        if bp_filter and resolved["blueprint"] not in bp_filter:
-            continue
-        skills.append(s)
+    def applies(spec: dict) -> bool:
+        return task in spec.get("tasks", []) and resolved["blueprint"] in spec.get("blueprints", [resolved["blueprint"]])
+
+    skills = [s for s in resolved["skills"] if applies(reg_skills.get(s, {}))]
+    modules = {s: [m for m, spec in reg_skills[s]["modules"].items() if applies(spec)] for s in skills if reg_skills[s].get("modules")}
     unregistered = [s for s in resolved["skills"] if s not in reg_skills]
 
     knowledge = [k["index"] for k in resolved["knowledge"] if task in k["tasks"]]
@@ -902,6 +937,10 @@ def build_context(cid: str, task: str) -> dict:
         for ref in refs:
             if task in fw_tasks.get(Path(ref).name, []) and ref not in frameworks:
                 frameworks.append(ref)
+    for s in skills:  # a skill that extends a framework only holds the differences: the framework must be read with it
+        for ref in reg_skills[s].get("extends", []):
+            if task in fw_tasks.get(Path(ref).name, []) and ref not in frameworks:
+                frameworks.append(ref)
 
     rules = []
     for rule_path, spec in registry.get("rules", {}).items():
@@ -911,7 +950,7 @@ def build_context(cid: str, task: str) -> dict:
             continue
         if spec.get("domainKnowledge") and spec["domainKnowledge"] not in mounted:
             continue
-        if spec.get("requiresSkillGroup") and spec["requiresSkillGroup"] not in groups:
+        if spec.get("requiresSkillPack") and spec["requiresSkillPack"] not in packs:
             continue
         rules.append(rule_path)
 
@@ -937,6 +976,7 @@ def build_context(cid: str, task: str) -> dict:
         "skillsTotalInstalled": len(installed_skills()),
         "skillsChannel": len(resolved["skills"]),
         "skills": skills,
+        "modules": modules,
         "knowledge": knowledge,
         "voiceDocs": voice_docs,
         "frameworks": frameworks,
@@ -959,7 +999,8 @@ def cmd_load_context(args: argparse.Namespace) -> int:
         print("  (kênh lưu trữ: projects/<id>/ không còn trong working tree; chỉ dùng làm nguồn clone)")
     print(f"skills ({len(ctx['skills'])} cho task / {ctx['skillsChannel']} của kênh / {ctx['skillsTotalInstalled']} đã cài):")
     for s in ctx["skills"]:
-        print(f"  - {s}")
+        mods = ctx["modules"].get(s)
+        print(f"  - {s}" + (f" → đọc <module>/REFERENCE.md: {', '.join(mods)}" if mods else ""))
     for label, key in (("knowledge", "knowledge"), ("voice", "voiceDocs"), ("frameworks", "frameworks"), ("rules", "rules"), ("data", "data")):
         if ctx[key]:
             print(f"{label}:")
@@ -1017,11 +1058,43 @@ def doctor_skills(errors: list[str], warnings: list[str]) -> None:
         if len(desc) > SKILL_MAX_DESC:
             sink.append(f"[skills] {tag} '{name}': description {len(desc)} ký tự > {SKILL_MAX_DESC}")
         if name not in registry:
-            warnings.append(f"[skills] '{name}' chưa có trong blueprints/_shared/context-registry.json (load-context sẽ bỏ qua)")
+            errors.append(f"[skills] '{name}' chưa có trong blueprints/_shared/context-registry.json (thêm vào skills và một gói trong skillPacks)")
     for name in sorted(lock_names - installed):
         errors.append(f"[skills] skills-lock.json khóa '{name}' nhưng .agents/skills/{name}/SKILL.md không tồn tại")
     for name in sorted(set(registry) - installed):
         errors.append(f"[registry] skill '{name}' có trong context-registry nhưng chưa cài")
+
+
+def doctor_packs(errors: list[str], warnings: list[str]) -> None:
+    """Every registered skill sits in exactly one pack; `extends` points at a framework the SKILL.md really links to."""
+    registry = load_registry()
+    skills = registry["skills"]
+    owner: dict[str, str] = {}
+    for pack_id, pack in registry["skillPacks"].items():
+        for name in pack.get("skills", []):
+            if name not in skills:
+                errors.append(f"[packs] gói '{pack_id}' chứa skill '{name}' không có trong registry")
+            if name in owner:
+                errors.append(f"[packs] skill '{name}' nằm trong hơn một gói: '{owner[name]}' và '{pack_id}'")
+            owner.setdefault(name, pack_id)
+    for name, spec in skills.items():
+        if name not in owner:
+            errors.append(f"[packs] skill '{name}' không thuộc gói nào (thêm vào skillPacks)")
+        for module in spec.get("modules", {}):
+            if not (AGENTS_SKILLS_DIR / name / module / "REFERENCE.md").is_file():
+                errors.append(f"[packs] skill '{name}' module '{module}' thiếu {name}/{module}/REFERENCE.md")
+        for ref in spec.get("extends", []):
+            if not (ROOT / ref).is_file():
+                errors.append(f"[packs] skill '{name}' extends '{ref}' không tồn tại")
+                continue
+            if Path(ref).name not in registry.get("frameworks", {}):
+                errors.append(f"[packs] skill '{name}' extends '{ref}' chưa khai báo tác vụ trong frameworks")
+            skill_md = AGENTS_SKILLS_DIR / name / "SKILL.md"
+            if skill_md.is_file() and Path(ref).name not in skill_md.read_text(encoding="utf-8"):
+                errors.append(f"[packs] skill '{name}' extends '{ref}' nhưng SKILL.md không dẫn tới file đó")
+    for rule, spec in registry.get("rules", {}).items():
+        if spec.get("requiresSkillPack") and spec["requiresSkillPack"] not in registry["skillPacks"]:
+            errors.append(f"[packs] rule '{rule}' cần gói '{spec['requiresSkillPack']}' không tồn tại")
 
 
 def doctor_registry(errors: list[str], warnings: list[str]) -> None:
@@ -1065,7 +1138,12 @@ def doctor_knowledge(errors: list[str], warnings: list[str]) -> None:
         for t in kb.get("tasks", []):
             if t not in TASKS:
                 errors.append(f"[knowledge] {kb_rel}: task '{t}' không hợp lệ")
-        for s in kb.get("skills", []):
+        try:
+            provided = kb_skills(kb)
+        except CtlError as exc:
+            errors.append(f"[knowledge] {kb_rel}: {exc}")
+            provided = []
+        for s in provided:
             if not (AGENTS_SKILLS_DIR / s / "SKILL.md").is_file():
                 errors.append(f"[knowledge] {kb_rel}: cung cấp skill '{s}' nhưng skill chưa cài")
             elif registry.get(s, {}).get("domainKnowledge") != kb["id"]:
@@ -1129,6 +1207,16 @@ def doctor_blueprints(errors: list[str], warnings: list[str]) -> None:
             if p not in parts:
                 errors.append(f"[blueprints] {bp_id}: thiếu part '{p}'")
         for p, payload in parts.items():
+            edits = payload.get("skills") if isinstance(payload, dict) else None
+            try:
+                payload = expand_packs(payload)
+            except CtlError as exc:
+                errors.append(f"[blueprints] {bp_id}.{p}: {exc}")
+                continue
+            if isinstance(edits, dict):
+                unused = sorted(set(edits.get("$remove", [])) - set(pack_skills(parts[p].get("skillPacks", []))))
+                if unused:
+                    errors.append(f"[blueprints] {bp_id}.{p}: $remove skill không nằm trong gói đã chọn: {', '.join(unused)}")
             for s in payload.get("skills", []) if isinstance(payload, dict) else []:
                 if s not in registry:
                     errors.append(f"[blueprints] {bp_id}.{p}: skill '{s}' không có trong registry")
@@ -1206,8 +1294,6 @@ def doctor_channel(cid: str, errors: list[str], warnings: list[str]) -> None:
         dk = registry.get(s, {}).get("domainKnowledge")
         if dk and dk not in mounted:
             errors.append(f"{tag} TRỘN CHÉO: dùng skill domain '{s}' nhưng không mount kho '{dk}'")
-        if registry.get(s, {}).get("group") == "deprecated":
-            warnings.append(f"{tag} dùng skill stub '{s}' (chuyển sang '{registry[s].get('redirect')}')")
     for part, payload in resolved["parts"].items():
         for s in walk_strings(payload):
             for m in PROJECT_REF_RE.finditer(s):
@@ -1254,7 +1340,7 @@ def doctor_channel(cid: str, errors: list[str], warnings: list[str]) -> None:
 def run_doctor() -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
-    for fn in (doctor_skills, doctor_registry, doctor_knowledge, doctor_blueprints):
+    for fn in (doctor_skills, doctor_packs, doctor_registry, doctor_knowledge, doctor_blueprints):
         try:
             fn(errors, warnings)
         except CtlError as exc:

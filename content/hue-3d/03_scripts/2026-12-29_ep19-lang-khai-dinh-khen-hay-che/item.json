@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "itemId": "2026-12-29_ep19-lang-khai-dinh-khen-hay-che",
+  "channel": "hue-3d",
+  "blueprint": "3d-showcase",
+  "stage": "03_scripts",
+  "targetProject": "hue-3d",
+  "targetEpisodesDir": "projects/hue-3d/episodes/",
+  "knowledge": [
+    "vn-hue-heritage",
+    "shared-production"
+  ],
+  "createdOn": "2026-12-29",
+  "_doc": "Di chuyển thư mục qua 02_research → 03_scripts → 04_ready; từ 04_ready dựng tập trong targetEpisodesDir.",
+  "targetEpisode": "ep19"
+}

@@ -1,0 +1,457 @@
+{
+  "_doc": [
+    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep17-ho-quyen-tran-dau-dinh-san/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
+    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md."
+  ],
+  "ep": "ep17",
+  "version": 0,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
+  "ref_audio": "",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Voi đấu hổ"
+    },
+    {
+      "id": "c2",
+      "title": "Xây Hổ Quyền"
+    },
+    {
+      "id": "c3",
+      "title": "Trận đấu không cân"
+    },
+    {
+      "id": "c4",
+      "title": "Vì sao ép hổ thua?"
+    },
+    {
+      "id": "c5",
+      "title": "Trận cuối 1904"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep17-c1-s1",
+      "chapter": "c1",
+      "displayText": "Huế có một đấu trường, nơi voi đấu với hổ. Và kết quả gần như được định sẵn, từ trước khi mở cổng.",
+      "spokenText": "Huế có một đấu trường, nơi voi đấu với hổ. Và kết quả gần như được định sẵn, từ trước khi mở cổng.",
+      "text": "Huế có một đấu trường, nơi voi đấu với hổ. Và kết quả gần như được định sẵn, từ trước khi mở cổng.",
+      "captions": [
+        "Huế có một đấu trường,",
+        "nơi voi đấu với hổ.",
+        "Và kết quả gần như được định sẵn,",
+        "từ trước khi mở cổng."
+      ],
+      "phrases": [
+        {
+          "say": "Huế có một đấu trường, nơi voi đấu với hổ.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Và kết quả gần như được định sẵn, từ trước khi mở cổng.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep17-c1-s2",
+      "chapter": "c1",
+      "displayText": "Ban đầu, họ đấu ngay trên cồn Dã Viên, giữa sông Hương. Theo lời kể, năm 1829, một con hổ nhảy xuống nước, bơi thẳng về phía thuyền vua Minh Mạng.",
+      "spokenText": "Ban đầu, họ đấu ngay trên cồn Dã Viên, giữa sông Hương. Theo lời kể, năm một nghìn tám trăm hai mươi chín, một con hổ nhảy xuống nước, bơi thẳng về phía thuyền vua Minh Mạng.",
+      "text": "Ban đầu, họ đấu ngay trên cồn Dã Viên, giữa sông Hương. Theo lời kể, năm một nghìn tám trăm hai mươi chín, một con hổ nhảy xuống nước, bơi thẳng về phía thuyền vua Minh Mạng.",
+      "captions": [
+        "Ban đầu, họ đấu ngay trên cồn Dã Viên,",
+        "giữa sông Hương.",
+        "Theo lời kể, năm 1829,",
+        "một con hổ nhảy xuống nước,",
+        "bơi thẳng về phía thuyền vua Minh Mạng."
+      ],
+      "phrases": [
+        {
+          "say": "Ban đầu, họ đấu ngay trên cồn Dã Viên, giữa sông Hương.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Theo lời kể, năm một nghìn tám trăm hai mươi chín, một con hổ nhảy xuống nước, bơi thẳng về phía thuyền vua Minh Mạng.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep17-c2-s3",
+      "chapter": "c2",
+      "displayText": "Năm sau, vua cho xây Hổ Quyền. Tường tròn, lòng sân rộng 44 mét, có 5 chuồng nhốt hổ.",
+      "spokenText": "Năm sau, vua cho xây Hổ Quyền. Tường tròn, lòng sân rộng bốn mươi bốn mét, có năm chuồng nhốt hổ.",
+      "text": "Năm sau, vua cho xây Hổ Quyền. Tường tròn, lòng sân rộng bốn mươi bốn mét, có năm chuồng nhốt hổ.",
+      "captions": [
+        "Năm sau, vua cho xây Hổ Quyền.",
+        "Tường tròn, lòng sân rộng 44 mét,",
+        "có 5 chuồng nhốt hổ."
+      ],
+      "phrases": [
+        {
+          "say": "Năm sau, vua cho xây Hổ Quyền.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Tường tròn, lòng sân rộng bốn mươi bốn mét, có năm chuồng nhốt hổ.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep17-c3-s4",
+      "chapter": "c3",
+      "displayText": "Tường xây chắc rồi, nhưng trận đấu thì không cân. Báo chí kể lại, trước trận, hổ bị bỏ đói, bị bẻ nanh, tuốt móng.",
+      "spokenText": "Tường xây chắc rồi, nhưng trận đấu thì không cân. Báo chí kể lại, trước trận, hổ bị bỏ đói, bị bẻ nanh, tuốt móng.",
+      "text": "Tường xây chắc rồi, nhưng trận đấu thì không cân. Báo chí kể lại, trước trận, hổ bị bỏ đói, bị bẻ nanh, tuốt móng.",
+      "captions": [
+        "Tường xây chắc rồi,",
+        "nhưng trận đấu thì không cân.",
+        "Báo chí kể lại, trước trận,",
+        "hổ bị bỏ đói, bị bẻ nanh, tuốt móng."
+      ],
+      "phrases": [
+        {
+          "say": "Tường xây chắc rồi, nhưng trận đấu thì không cân.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Báo chí kể lại, trước trận, hổ bị bỏ đói, bị bẻ nanh, tuốt móng.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep17-c3-s5",
+      "chapter": "c3",
+      "displayText": "Chuyện này nhiều bài viết nhắc giống nhau. Mình chưa tìm được sử liệu gốc, nên bạn cứ nghe là lời kể.",
+      "spokenText": "Chuyện này nhiều bài viết nhắc giống nhau. Mình chưa tìm được sử liệu gốc, nên bạn cứ nghe là lời kể.",
+      "text": "Chuyện này nhiều bài viết nhắc giống nhau. Mình chưa tìm được sử liệu gốc, nên bạn cứ nghe là lời kể.",
+      "captions": [
+        "Chuyện này nhiều bài",
+        "viết nhắc giống nhau.",
+        "Mình chưa tìm được sử liệu gốc,",
+        "nên bạn cứ nghe là lời kể."
+      ],
+      "phrases": [
+        {
+          "say": "Chuyện này nhiều bài viết nhắc giống nhau.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Mình chưa tìm được sử liệu gốc, nên bạn cứ nghe là lời kể.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep17-c4-s6",
+      "chapter": "c4",
+      "displayText": "Sao phải ép hổ thua? Theo quan niệm được kể ở di tích, voi là sức mạnh của nhà vua, hổ là cái ác. Voi mà thua thì khó coi lắm.",
+      "spokenText": "Sao phải ép hổ thua? Theo quan niệm được kể ở di tích, voi là sức mạnh của nhà vua, hổ là cái ác. Voi mà thua thì khó coi lắm.",
+      "text": "Sao phải ép hổ thua? Theo quan niệm được kể ở di tích, voi là sức mạnh của nhà vua, hổ là cái ác. Voi mà thua thì khó coi lắm.",
+      "captions": [
+        "Sao phải ép hổ thua?",
+        "Theo quan niệm được kể ở di tích,",
+        "voi là sức mạnh của nhà vua,",
+        "hổ là cái ác.",
+        "Voi mà thua thì khó coi lắm."
+      ],
+      "phrases": [
+        {
+          "say": "Sao phải ép hổ thua?",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Theo quan niệm được kể ở di tích, voi là sức mạnh của nhà vua, hổ là cái ác.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Voi mà thua thì khó coi lắm.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep17-c5-s7",
+      "chapter": "c5",
+      "displayText": "Trận cuối cùng diễn ra năm 1904, thời vua Thành Thái. Voi vẫn thắng.",
+      "spokenText": "Trận cuối cùng diễn ra năm một nghìn chín trăm linh bốn, thời vua Thành Thái. Voi vẫn thắng.",
+      "text": "Trận cuối cùng diễn ra năm một nghìn chín trăm linh bốn, thời vua Thành Thái. Voi vẫn thắng.",
+      "captions": [
+        "Trận cuối cùng diễn ra năm 1904,",
+        "thời vua Thành Thái.",
+        "Voi vẫn thắng."
+      ],
+      "phrases": [
+        {
+          "say": "Trận cuối cùng diễn ra năm một nghìn chín trăm linh bốn, thời vua Thành Thái.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Voi vẫn thắng.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep17-c5-s8",
+      "chapter": "c5",
+      "displayText": "Nhiều người gọi đây là đấu trường La Mã của Việt Nam. Nhưng ở đây, con hổ vừa bước ra sân là đã thua rồi.",
+      "spokenText": "Nhiều người gọi đây là đấu trường La Mã của Việt Nam. Nhưng ở đây, con hổ vừa bước ra sân là đã thua rồi.",
+      "text": "Nhiều người gọi đây là đấu trường La Mã của Việt Nam. Nhưng ở đây, con hổ vừa bước ra sân là đã thua rồi.",
+      "captions": [
+        "Nhiều người gọi đây là đấu",
+        "trường La Mã của Việt Nam.",
+        "Nhưng ở đây,",
+        "con hổ vừa bước ra sân là đã thua rồi."
+      ],
+      "phrases": [
+        {
+          "say": "Nhiều người gọi đây là đấu trường La Mã của Việt Nam.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Nhưng ở đây, con hổ vừa bước ra sân là đã thua rồi.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    }
+  ]
+}

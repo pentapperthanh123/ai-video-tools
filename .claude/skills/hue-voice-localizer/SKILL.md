@@ -13,24 +13,20 @@ description: >-
 
 # Hue Voice Localizer
 
-Bản địa hóa nhịp nói và lớp từ địa phương Huế cho kịch bản video ngắn và bài mạng xã hội, giữ tiêu chuẩn tự nhiên và bảo toàn dữ kiện của `humanizer-vi`.
+Mở rộng framework chung cho giọng Huế. **Đọc trước** [voice-localizer.framework.md](../../../blueprints/heritage-reup/skills/voice-localizer.framework.md): quy trình 4 bước, bước đọc thành tiếng và anti-goals nằm ở đó. File này chỉ ghi giá trị và luật riêng của Huế; khi khác nhau thì file này thắng.
 
-## Quy trình
+## Giá trị cho placeholder
 
-1. **Xác định mức giọng & vai nói:**
-   - Mặc định dùng **Level 2 (Huế nhẹ dễ nghe toàn quốc)** trừ khi người dùng chọn **Level 1 (Phổ thông ấm áp)** hoặc **Level 3 (Huế đậm)**. Xem chi tiết tại [voice-levels.md](references/voice-levels.md).
-   - Chốt cố định 1 cặp xưng hô xuyên suốt (`mình – mọi người`, `tui – mấy bạn`, `em – anh chị`) phù hợp nhân vật dẫn.
-2. **Đọc phối hợp với `humanizer-vi`:**
-   - Áp dụng quy tắc kịch bản nói (`conversational.md`) và mạng xã hội (`social-writing.md`) của `humanizer-vi`: tháo câu dài, bỏ sáo ngữ AI, giữ nhịp bồi cuối câu tự nhiên, không xóa tiểu từ vùng miền.
-3. **Điểm xuyết từ ngữ Huế có kiểm soát:**
-   - Tra [hue-lexicon.md](references/hue-lexicon.md) để chọn từ đúng sắc thái (hỏi nhẹ, nhấn mức độ, rủ rê, cảm thán).
-   - Chỉ đặt 1–2 dấu ấn Huế trong một cụm 2–3 câu; tránh nhồi dày đặc `mô, tê, răng, rứa` trong cùng một câu làm nghe như diễn kịch.
-4. **Kiểm tra đọc thành tiếng (Read-aloud check):**
-   - Đọc thử toàn bộ phần `[VO]`: mỗi câu có trôi trong một hơi không? Người nghe ở Hà Nội hay TP.HCM nghe một lần có hiểu ngay không?
-   - Đối chiếu lại các con số, tên quán, địa chỉ, giá tiền và phủ định để chắc chắn không bị lệch nghĩa sau khi đổi giọng.
+| Placeholder | Giá trị |
+| :--- | :--- |
+| `{{REGION}}` | Huế |
+| `{{VOICE_LEVEL}}` | Mặc định **Level 2 (Huế nhẹ dễ nghe toàn quốc)**; Level 1 (Phổ thông ấm áp) hoặc Level 3 (Huế đậm) khi người dùng chọn |
+| `{{PRONOUNS}}` | Một cặp hợp nhân vật dẫn: `mình – mọi người`, `tui – mấy bạn`, `em – anh chị` |
+| `{{DIALECT_DOCS}}` | [voice-levels.md](references/voice-levels.md), [hue-lexicon.md](references/hue-lexicon.md) |
 
-## Anti-goals
+## Phần riêng của Huế
 
-- Không tự biến văn bản nghiêm túc (thông báo sự cố, trích dẫn lịch sử trang trọng) thành giọng đùa cợt.
-- Không nhồi phương ngữ gượng gạo hoặc giả giọng sai ngữ cảnh (`"rứa mô răng"` ghép bừa).
-- Không tự thêm lời kêu gọi tương tác rập khuôn ở cuối video.
+1. **Chọn từ:** tra [hue-lexicon.md](references/hue-lexicon.md) theo sắc thái (hỏi nhẹ, nhấn mức độ, rủ rê, cảm thán).
+2. **Không nhồi:** tránh dồn `mô, tê, răng, rứa` trong cùng một câu, nghe như diễn kịch. Không ghép bừa kiểu `"rứa mô răng"`.
+3. **Đọc thử:** người nghe ở Hà Nội hay TP.HCM nghe một lần phải hiểu ngay.
+4. **Kênh `hue-3d`:** lời đọc dùng từ toàn dân, không dùng `chi, ni, rứa, mô`, theo mục 3 của skill `hue-3d-short`. Luật của kênh thắng Level 2 mặc định.

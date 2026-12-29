@@ -1,0 +1,110 @@
+[
+  {
+    "key": "c1_co_loi_don",
+    "scene": "ep16-c1-s1",
+    "at": "có lời đồn",
+    "what": "chữ lớn: CÓ LỜI ĐỒN"
+  },
+  {
+    "key": "c1_khong_co_vua",
+    "scene": "ep16-c1-s1",
+    "at": "không có vua",
+    "what": "con dấu: DƯỚI MỘ KHÔNG CÓ VUA?"
+  },
+  {
+    "key": "c1_mot_cho_khac",
+    "scene": "ep16-c1-s2",
+    "at": "một chỗ khác",
+    "what": "nhãn: Chôn ở một chỗ khác?"
+  },
+  {
+    "key": "c1_hai_tram_nguoi",
+    "scene": "ep16-c1-s2",
+    "at": "hai trăm người",
+    "what": "chữ lớn: 200 NGƯỜI"
+  },
+  {
+    "key": "c1_khong_ai_lo",
+    "scene": "ep16-c1-s2",
+    "at": "không ai lộ",
+    "what": "con dấu: CHỈ LÀ LỜI ĐỒN"
+  },
+  {
+    "key": "c2_chua_tung_duoc_chung_minh",
+    "scene": "ep16-c2-s3",
+    "at": "chưa từng được chứng minh",
+    "what": "con dấu: CHƯA CÓ BẰNG CHỨNG"
+  },
+  {
+    "key": "c2_chua_thay_su_lieu",
+    "scene": "ep16-c2-s3",
+    "at": "chưa thấy sử liệu",
+    "what": "nhãn: Chưa thấy sử liệu ghi số 200"
+  },
+  {
+    "key": "c3_tu_luc_vua_con_song",
+    "scene": "ep16-c3-s4",
+    "at": "từ lúc vua còn sống",
+    "what": "nhãn: Xây lúc vua còn sống"
+  },
+  {
+    "key": "c3_nghi_ngoi_o_day",
+    "scene": "ep16-c3-s4",
+    "at": "nghỉ ngơi ở đây",
+    "what": "chữ lớn: NƠI NGHỈ NGƠI"
+  },
+  {
+    "key": "c3_tam_tram_tam_muoi_ba",
+    "scene": "ep16-c3-s4",
+    "at": "tám trăm tám mươi ba",
+    "what": "nhãn: Vua mất năm 1883"
+  },
+  {
+    "key": "c3_tam_tram_sau_muoi_sau",
+    "scene": "ep16-c3-s5",
+    "at": "tám trăm sáu mươi sáu",
+    "what": "chữ lớn: 1866"
+  },
+  {
+    "key": "c3_loan_chay_voi",
+    "scene": "ep16-c3-s5",
+    "at": "loạn chày vôi",
+    "what": "con dấu: LOẠN CHÀY VÔI"
+  },
+  {
+    "key": "c3_co_the_ky_uc",
+    "scene": "ep16-c3-s6",
+    "at": "có thể ký ức",
+    "what": "nhãn: Ký ức nuôi lời đồn?"
+  },
+  {
+    "key": "c3_la_minh_doan",
+    "scene": "ep16-c3-s6",
+    "at": "là mình đoán",
+    "what": "con dấu: MÌNH ĐOÁN THÔI"
+  },
+  {
+    "key": "c4_mo_nghi_trang",
+    "scene": "ep16-c4-s7",
+    "at": "mộ nghi trang",
+    "what": "nhãn: Mộ nghi trang?"
+  },
+  {
+    "key": "c4_mo_that_nam_o_dau",
+    "scene": "ep16-c4-s7",
+    "at": "mộ thật nằm ở đâu",
+    "what": "con dấu: KHÔNG AI CHỈ RA ĐƯỢC"
+  },
+  {
+    "key": "c5_con_so_hai_tram",
+    "scene": "ep16-c5-s8",
+    "at": "con số hai trăm",
+    "what": "chữ lớn: CON SỐ 200"
+  },
+  {
+    "key": "c5_khong_ai_biet_tu_dau",
+    "scene": "ep16-c5-s8",
+    "at": "không ai biết từ đâu",
+    "what": "nhãn: Ai cũng kể, từ đâu ra?"
+  }
+]

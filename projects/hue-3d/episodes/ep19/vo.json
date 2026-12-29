@@ -1,0 +1,406 @@
+{
+  "_doc": [
+    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep19-lang-khai-dinh-khen-hay-che/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
+    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md."
+  ],
+  "ep": "ep19",
+  "version": 0,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.0,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.7,
+  "comma_sec": 0.2,
+  "ref_audio": "",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Nhỏ mà tốn kém"
+    },
+    {
+      "id": "c2",
+      "title": "Tiền ở đâu ra?"
+    },
+    {
+      "id": "c3",
+      "title": "Đập ra, ghép lại"
+    },
+    {
+      "id": "c4",
+      "title": "Chê và khen"
+    },
+    {
+      "id": "c5",
+      "title": "Công của ai?"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep19-c1-s1",
+      "chapter": "c1",
+      "displayText": "Lăng Khải Định thuộc loại nhỏ nhất trong các lăng vua Nguyễn, mà lại nổi tiếng tốn kém nhất.",
+      "spokenText": "Lăng Khải Định thuộc loại nhỏ nhất trong các lăng vua Nguyễn, mà lại nổi tiếng tốn kém nhất.",
+      "text": "Lăng Khải Định thuộc loại nhỏ nhất trong các lăng vua Nguyễn, mà lại nổi tiếng tốn kém nhất.",
+      "captions": [
+        "Lăng Khải Định thuộc loại nhỏ",
+        "nhất trong các lăng vua Nguyễn,",
+        "mà lại nổi tiếng tốn kém nhất."
+      ],
+      "phrases": [
+        {
+          "say": "Lăng Khải Định thuộc loại nhỏ nhất trong các lăng vua Nguyễn, mà lại nổi tiếng tốn kém nhất.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep19-c1-s2",
+      "chapter": "c1",
+      "displayText": "Lăng khởi công năm 1920. Năm 1925 vua mất, công trình vẫn dở dang. Mãi tới 1931, thời vua Bảo Đại, mới xong.",
+      "spokenText": "Lăng khởi công năm một nghìn chín trăm hai mươi. Năm một nghìn chín trăm hai mươi lăm vua mất, công trình vẫn dở dang. Mãi tới một nghìn chín trăm ba mươi mốt, thời vua Bảo Đại, mới xong.",
+      "text": "Lăng khởi công năm một nghìn chín trăm hai mươi. Năm một nghìn chín trăm hai mươi lăm vua mất, công trình vẫn dở dang. Mãi tới một nghìn chín trăm ba mươi mốt, thời vua Bảo Đại, mới xong.",
+      "captions": [
+        "Lăng khởi công năm 1920.",
+        "Năm 1925 vua mất,",
+        "công trình vẫn dở dang.",
+        "Mãi tới 1931, thời vua Bảo Đại,",
+        "mới xong."
+      ],
+      "phrases": [
+        {
+          "say": "Lăng khởi công năm một nghìn chín trăm hai mươi.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Năm một nghìn chín trăm hai mươi lăm vua mất, công trình vẫn dở dang.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Mãi tới một nghìn chín trăm ba mươi mốt, thời vua Bảo Đại, mới xong.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep19-c2-s3",
+      "chapter": "c2",
+      "displayText": "Tiền ở đâu ra? Con số hay được nhắc là tăng thuế đất 30 phần trăm. Chép lại thì nhiều, nhưng mình chưa thấy văn bản gốc nào.",
+      "spokenText": "Tiền ở đâu ra? Con số hay được nhắc là tăng thuế đất ba mươi phần trăm. Chép lại thì nhiều, nhưng mình chưa thấy văn bản gốc nào.",
+      "text": "Tiền ở đâu ra? Con số hay được nhắc là tăng thuế đất ba mươi phần trăm. Chép lại thì nhiều, nhưng mình chưa thấy văn bản gốc nào.",
+      "captions": [
+        "Tiền ở đâu ra?",
+        "Con số hay được nhắc là",
+        "tăng thuế đất 30 phần trăm.",
+        "Chép lại thì nhiều,",
+        "nhưng mình chưa thấy văn bản gốc nào."
+      ],
+      "phrases": [
+        {
+          "say": "Tiền ở đâu ra?",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Con số hay được nhắc là tăng thuế đất ba mươi phần trăm.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Chép lại thì nhiều, nhưng mình chưa thấy văn bản gốc nào.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep19-c2-s4",
+      "chapter": "c2",
+      "displayText": "Sắt, thép, xi măng chở từ Pháp. Đồ sứ, thủy tinh màu lấy từ Trung Quốc và Nhật Bản.",
+      "spokenText": "Sắt, thép, xi măng chở từ Pháp. Đồ sứ, thủy tinh màu lấy từ Trung Quốc và Nhật Bản.",
+      "text": "Sắt, thép, xi măng chở từ Pháp. Đồ sứ, thủy tinh màu lấy từ Trung Quốc và Nhật Bản.",
+      "captions": [
+        "Sắt, thép, xi măng chở từ Pháp.",
+        "Đồ sứ,",
+        "thủy tinh màu lấy từ",
+        "Trung Quốc và Nhật Bản."
+      ],
+      "phrases": [
+        {
+          "say": "Sắt, thép, xi măng chở từ Pháp.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Đồ sứ, thủy tinh màu lấy từ Trung Quốc và Nhật Bản.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep19-c3-s5",
+      "chapter": "c3",
+      "displayText": "Thợ lấy từng mảnh sành sứ, ghép thành rồng, thành hoa, phủ kín tường trong cung.",
+      "spokenText": "Thợ lấy từng mảnh sành sứ, ghép thành rồng, thành hoa, phủ kín tường trong cung.",
+      "text": "Thợ lấy từng mảnh sành sứ, ghép thành rồng, thành hoa, phủ kín tường trong cung.",
+      "captions": [
+        "Thợ lấy từng mảnh sành sứ,",
+        "ghép thành rồng, thành hoa,",
+        "phủ kín tường trong cung."
+      ],
+      "phrases": [
+        {
+          "say": "Thợ lấy từng mảnh sành sứ, ghép thành rồng, thành hoa, phủ kín tường trong cung.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep19-c4-s6",
+      "chapter": "c4",
+      "displayText": "Người chê nói: dân đang khổ, vua lại xây lăng, mà kiến trúc nửa ta nửa Tây. Người khen nói: tay nghề ghép sành sứ như vầy, khó tìm được nơi thứ hai.",
+      "spokenText": "Người chê nói: dân đang khổ, vua lại xây lăng, mà kiến trúc nửa ta nửa Tây. Người khen nói: tay nghề ghép sành sứ như vầy, khó tìm được nơi thứ hai.",
+      "text": "Người chê nói: dân đang khổ, vua lại xây lăng, mà kiến trúc nửa ta nửa Tây. Người khen nói: tay nghề ghép sành sứ như vầy, khó tìm được nơi thứ hai.",
+      "captions": [
+        "Người chê nói: dân đang khổ,",
+        "vua lại xây lăng,",
+        "mà kiến trúc nửa ta nửa Tây.",
+        "Người khen nói:",
+        "tay nghề ghép sành sứ như vầy,",
+        "khó tìm được nơi thứ hai."
+      ],
+      "phrases": [
+        {
+          "say": "Người chê nói: dân đang khổ, vua lại xây lăng, mà kiến trúc nửa ta nửa Tây.",
+          "pause": 0.26,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        },
+        {
+          "say": "Người khen nói: tay nghề ghép sành sứ như vầy, khó tìm được nơi thứ hai.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep19-c4-s7",
+      "chapter": "c4",
+      "displayText": "Gần một trăm năm sau, khách lại xếp hàng mua vé vào xem.",
+      "spokenText": "Gần một trăm năm sau, khách lại xếp hàng mua vé vào xem.",
+      "text": "Gần một trăm năm sau, khách lại xếp hàng mua vé vào xem.",
+      "captions": [
+        "Gần một trăm năm sau,",
+        "khách lại xếp hàng mua vé vào xem."
+      ],
+      "phrases": [
+        {
+          "say": "Gần một trăm năm sau, khách lại xếp hàng mua vé vào xem.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.32
+    },
+    {
+      "id": "ep19-c5-s8",
+      "chapter": "c5",
+      "displayText": "Nếu gọi đây là kiệt tác, thì công lớn nhất là của ông vua, của người thợ, hay của những người đóng thuế?",
+      "spokenText": "Nếu gọi đây là kiệt tác, thì công lớn nhất là của ông vua, của người thợ, hay của những người đóng thuế?",
+      "text": "Nếu gọi đây là kiệt tác, thì công lớn nhất là của ông vua, của người thợ, hay của những người đóng thuế?",
+      "captions": [
+        "Nếu gọi đây là kiệt tác,",
+        "thì công lớn nhất là của ông vua,",
+        "của người thợ,",
+        "hay của những người đóng thuế?"
+      ],
+      "phrases": [
+        {
+          "say": "Nếu gọi đây là kiệt tác, thì công lớn nhất là của ông vua, của người thợ, hay của những người đóng thuế?",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.0,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 2,
+            "why": "nháp, chỉnh khi thu giọng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    }
+  ]
+}

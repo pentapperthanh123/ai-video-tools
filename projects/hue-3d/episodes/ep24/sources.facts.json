@@ -1,0 +1,80 @@
+{
+  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "sources": [
+    {
+      "id": "s1",
+      "author": "",
+      "title": "",
+      "publisher": "Tuổi Trẻ, Thái Lộc, 30/5/2025",
+      "date": "",
+      "url": "https://tuoitre.vn/chuyen-la-kinh-thanh-hue-ky-7-mua-cung-am-hon-o-co-do-20250530101204225.htm"
+    },
+    {
+      "id": "s2",
+      "author": "",
+      "title": "",
+      "publisher": "SGGP",
+      "date": "",
+      "url": "https://www.sggp.org.vn/lan-dau-to-chuc-dai-le-cau-sieu-o-dan-am-hon-post438230.html"
+    },
+    {
+      "id": "s3",
+      "author": "",
+      "title": "",
+      "publisher": "VOV",
+      "date": "",
+      "url": "https://english.vov.vn/en/society/hue-remembers-those-killed-in-1885-french-massacre-378742.vov"
+    }
+  ],
+  "facts": [
+    {
+      "chapter": "",
+      "claim": "Mâm cúng, ý nghĩa cháo, nước, lửa; mùa cúng từ 23 tới cuối tháng 5 âm lịch; chưa có con số người chết",
+      "sources": [
+        "s1"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Đàn Âm Hồn lập 1894 thời Thành Thái",
+      "sources": [
+        "s2"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Khoảng 1.200 người",
+      "sources": [
+        "s3"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Ngày dương của 23/5 âm lịch 2027",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Con số 1.200 là chỉ dân, chỉ lính hay cả hai",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "khung_ep24",
+      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
+      "origin": "Dựng bằng mã three.js (src/episodes/ep24/set.ts, src/three/sets/blockout.ts)",
+      "license": "Original"
+    }
+  ]
+}

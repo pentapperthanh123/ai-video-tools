@@ -1,0 +1,97 @@
+{
+  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "sources": [
+    {
+      "id": "s1",
+      "author": "",
+      "title": "",
+      "publisher": "Báo Văn Hóa",
+      "date": "",
+      "url": "https://baovanhoa.vn/doi-song-van-hoa/dau-truong-doc-dao-giua-voi-va-ho-duoi-trieu-nguyen-80717.html"
+    },
+    {
+      "id": "s2",
+      "author": "",
+      "title": "",
+      "publisher": "Đại Đoàn Kết",
+      "date": "",
+      "url": "https://daidoanket.vn/dau-truong-ho-quyen-10219567.html"
+    },
+    {
+      "id": "s3",
+      "author": "",
+      "title": "",
+      "publisher": "VTC News",
+      "date": "",
+      "url": "https://vtcnews.vn/ho-quyen-dau-truong-doc-nhat-vo-nhi-ar659127.html"
+    },
+    {
+      "id": "s4",
+      "author": "",
+      "title": "",
+      "publisher": "Saigoneer",
+      "date": "",
+      "url": "https://saigoneer.com/vietnam-heritage/3041-hu-citadel-s-colosseum-where-tigers-and-elephants-battled-to-the-death"
+    }
+  ],
+  "facts": [
+    {
+      "chapter": "",
+      "claim": "Xây 1830, lòng sân 44 m, trận cuối thời Thành Thái",
+      "sources": [
+        "s1"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Sự cố 1829, trận cuối 1904",
+      "sources": [
+        "s2"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Bỏ đói, bẻ nanh, tuốt móng; voi là sức mạnh nhà vua; 5 chuồng hổ",
+      "sources": [
+        "s3"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Hổ bị bỏ nanh và móng trước trận",
+      "sources": [
+        "s4"
+      ],
+      "status": "cần đối chiếu",
+      "note": ""
+    },
+    {
+      "chapter": "",
+      "claim": "Nguồn gốc của chi tiết bẻ nanh, tuốt móng (BAVH, du ký phương Tây)",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    },
+    {
+      "chapter": "",
+      "claim": "Kết quả trận năm 1904",
+      "sources": [],
+      "status": "cần xác minh",
+      "note": "[CẦN XÁC MINH]"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "khung_ep17",
+      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
+      "origin": "Dựng bằng mã three.js (src/episodes/ep17/set.ts, src/three/sets/blockout.ts)",
+      "license": "Original"
+    }
+  ]
+}

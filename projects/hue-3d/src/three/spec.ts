@@ -47,6 +47,8 @@ export type ActorSpec =
       readonly v: number; // outfit variant (toon.ts hueFolk; CREW ids from 100 up, CAST ids from 110 up)
       readonly pos: V3;
       readonly walkTo?: V3;
+      /** feet position as a function of t, in place of pos -> walkTo (e.g. leaping off a quay or rising spirit) */
+      readonly path?: (t: number) => V3;
       readonly yaw?: Yaw; // default: toward the camera, or the walking direction with walkTo
       readonly mode?: FolkMode;
       readonly expr?: FolkExpr;
@@ -57,6 +59,8 @@ export type ActorSpec =
       readonly carried?: boolean;
       /** body seconds at which a sledgehammer comes down (the character holds one) */
       readonly hammer?: readonly number[];
+      /** synchronized bell-striking log pullback 0 (impact) .. 1 (drawn back): monk grips and swings the wooden striker */
+      readonly bell?: (t: number) => number;
     };
 
 export type FxKind = "burst" | "stars" | "ring" | "puff" | "splash";
@@ -186,7 +190,7 @@ export const poseAt = (pose: Extract<ActorSpec, { kind: "mascot" }>["pose"], t: 
 /** Where an actor is at t: feet position and the 0..1 share of its way (null = off stage). */
 export const actorAt = (a: ActorSpec, t: number): { readonly p: V3; readonly k: number } | null => {
   if ((a.from !== undefined && t < a.from) || (a.to !== undefined && t >= a.to)) return null;
-  if (a.kind === "mascot" && a.path) return { p: a.path(t), k: 0 };
+  if (a.path) return { p: a.path(t), k: 0 };
   if (!a.walkTo || a.from === undefined || a.to === undefined) return { p: a.pos, k: 0 };
   const k = camEase(clamp01((t - a.from) / (a.to - a.from)));
   return { p: lerp3(a.pos, a.walkTo, k), k };

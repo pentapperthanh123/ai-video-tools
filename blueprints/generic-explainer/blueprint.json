@@ -25,22 +25,14 @@
   },
   "parts": {
     "coreSkills": {
-      "skills": [
-        "video-core-qa",
-        "video-audio-5layer",
-        "video-reference-deconstructor"
+      "skillPacks": [
+        "core"
       ]
     },
     "categorySkills": {
-      "skills": [
-        "remotion-best-practices",
-        "remotion-markup",
-        "remotion-captions",
-        "remotion-render",
-        "humanizer-vi",
-        "style-guide-vi",
-        "grammar-checker-vi",
-        "translationese-cleaner-vi"
+      "skillPacks": [
+        "remotion",
+        "editorial-vi"
       ],
       "frameworks": [
         "blueprints/generic-explainer/skills/explainer.framework.md"

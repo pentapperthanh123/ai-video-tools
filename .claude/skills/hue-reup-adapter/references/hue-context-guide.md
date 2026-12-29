@@ -12,4 +12,4 @@
 
 - Tôn trọng cách xưng hô và văn hóa ứng xử ở Huế, đặc biệt khi quay người bán hàng lớn tuổi (`o`, `mệ`, `dì`, `chú`, `bác`) hoặc tại không gian tâm linh, lăng tẩm, đền chùa.
 - Không giật tít xúc phạm địa phương hoặc chế giễu giọng Huế để câu view rẻ tiền.
-- Tên địa danh và món ăn viết đúng chính tả phổ biến theo `references/hue-places-glossary.md` (ví dụ: `cầu Trường Tiền` / `Tràng Tiền` thống nhất theo ngữ cảnh, `Đông Ba`, `Kim Long`, `Vỹ Dạ`).
+- Tên địa danh và món ăn viết đúng chính tả phổ biến theo `knowledge/vn-hue-heritage/places-glossary.md` (ví dụ: `cầu Trường Tiền` / `Tràng Tiền` thống nhất theo ngữ cảnh, `Đông Ba`, `Kim Long`, `Vỹ Dạ`).
