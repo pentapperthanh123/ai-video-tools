@@ -243,25 +243,54 @@ def build_all():
     add_3d_text_mesh("Gate_TitleTop", "TRUNG TÂM VUI CHƠI GIẢI TRÍ", 0.42, 0.08, (0.0, -0.66, 5.02), m_cream_dk, gate_grp)
     add_3d_text_mesh("Gate_TitleMain", "HỒ THỦY T  ÊN", 0.92, 0.14, (0.0, -0.68, 4.30), m_letter_blue, gate_grp)
 
-    # Single clean hinged red-and-white boom barrier arm + pivot box closing cleanly across entrance in s04!
+    # AUTHENTIC DOUBLE SWINGING RUSTED-IRON PARK GATES (`Gate_LeafL` + `Gate_LeafR`) that swing shut
+    # cleanly from open (±1.35 rad) to closed (0 rad) meeting flush at X = -0.46 right under "HỒ THỦY T ÊN"!
     bm_bl = bmesh.new()
-    add_box(bm_bl, (0.0, -0.35, 0.72), (0.36, 0.36, 1.44), I_STL, bevel=0.03)
-    for k in range(8):
-        add_box(bm_bl, (0.45 + k * 0.76, -0.35, 1.24), (0.76, 0.12, 0.16), I_TR if k % 2 == 0 else I_TW)
-    finish_obj("Gate_LeafL", bm_bl, mats, gate_grp, loc=(-3.45, 0.0, 0.0))
+    leaf_w = 3.12
+    add_box(bm_bl, (leaf_w * 0.5, 0.0, 2.32), (leaf_w, 0.12, 0.14), I_RST, bevel=0.015)
+    add_box(bm_bl, (leaf_w * 0.5, 0.0, 0.28), (leaf_w, 0.12, 0.14), I_RST, bevel=0.015)
+    add_box(bm_bl, (leaf_w * 0.5, 0.0, 1.32), (leaf_w, 0.10, 0.12), I_RST, bevel=0.01)
+    add_box(bm_bl, (0.08, 0.0, 1.30), (0.14, 0.14, 2.22), I_RST, bevel=0.015)
+    add_box(bm_bl, (leaf_w - 0.06, 0.0, 1.30), (0.12, 0.14, 2.22), I_RST, bevel=0.015)
+    for k in range(10):
+        px = 0.28 + k * 0.285
+        add_cyl(bm_bl, (px, 0.0, 1.32), 0.032, 0.032, 2.15, 6, I_RST)
+        add_cyl(bm_bl, (px, 0.0, 2.48), 0.055, 0.008, 0.22, 6, I_STL)
+    for k in range(4):
+        add_box(bm_bl, (0.42 + k * 0.72, -0.08, 1.32), (0.72, 0.06, 0.22), I_TR if k % 2 == 0 else I_TW)
+    finish_obj("Gate_LeafL", bm_bl, mats, gate_grp, loc=(-3.62, -0.15, 0.0))
 
-    # Empty subtle pivot placeholder (removes ugly overlapping second bar sticking through right sawhorse!)
     bm_br = bmesh.new()
-    add_box(bm_br, (0.0, -0.35, 0.62), (0.28, 0.28, 1.24), I_STL, bevel=0.02)
-    finish_obj("Gate_LeafR", bm_br, mats, gate_grp, loc=(2.62, 0.0, 0.0))
+    add_box(bm_br, (-leaf_w * 0.5, 0.0, 2.32), (leaf_w, 0.12, 0.14), I_RST, bevel=0.015)
+    add_box(bm_br, (-leaf_w * 0.5, 0.0, 0.28), (leaf_w, 0.12, 0.14), I_RST, bevel=0.015)
+    add_box(bm_br, (-leaf_w * 0.5, 0.0, 1.32), (leaf_w, 0.10, 0.12), I_RST, bevel=0.01)
+    add_box(bm_br, (-0.08, 0.0, 1.30), (0.14, 0.14, 2.22), I_RST, bevel=0.015)
+    add_box(bm_br, (-leaf_w + 0.06, 0.0, 1.30), (0.12, 0.14, 2.22), I_RST, bevel=0.015)
+    for k in range(10):
+        px = -0.28 - k * 0.285
+        add_cyl(bm_br, (px, 0.0, 1.32), 0.032, 0.032, 2.15, 6, I_RST)
+        add_cyl(bm_br, (px, 0.0, 2.48), 0.055, 0.008, 0.22, 6, I_STL)
+    for k in range(4):
+        add_box(bm_br, (-0.42 - k * 0.72, -0.08, 1.32), (0.72, 0.06, 0.22), I_TW if k % 2 == 0 else I_TR)
+    finish_obj("Gate_LeafR", bm_br, mats, gate_grp, loc=(2.70, -0.15, 0.0))
 
+    # HEAVY STEEL CHAIN + BRASS PADLOCK + BOLD RED CLOSURE SIGN + TWIN BARRICADES snapping onto closed gate!
     bm_ch = bmesh.new()
-    for sx in (-1.6, 1.4):
-        add_box(bm_ch, (sx, -0.85, 0.65), (1.3, 0.14, 0.24), I_TR)
-        add_box(bm_ch, (sx, -0.85, 0.95), (1.3, 0.14, 0.24), I_TW)
-        for lx in (-0.52, 0.52):
-            add_rod(bm_ch, (sx + lx, -0.85, 1.1), (sx + lx, -1.15, 0.0), 0.05, 0.04, 6, I_RST)
-            add_rod(bm_ch, (sx + lx, -0.85, 1.1), (sx + lx, -0.55, 0.0), 0.05, 0.04, 6, I_RST)
+    cx_lock = -0.46
+    for k in range(7):
+        add_box(bm_ch, (cx_lock - 0.36 + k * 0.12, -0.26, 1.32 + (k % 2) * 0.04), (0.16, 0.10, 0.14), I_STL, rot=Euler((0, 0.4 * (k % 2), 0)))
+    add_box(bm_ch, (cx_lock, -0.32, 1.05), (0.34, 0.16, 0.38), I_CRN, bevel=0.04)
+    add_cyl(bm_ch, (cx_lock - 0.09, -0.32, 1.30), 0.04, 0.04, 0.22, 6, I_STL)
+    add_cyl(bm_ch, (cx_lock + 0.09, -0.32, 1.30), 0.04, 0.04, 0.22, 6, I_STL)
+    add_box(bm_ch, (cx_lock, -0.32, 1.40), (0.22, 0.08, 0.07), I_STL)
+    add_box(bm_ch, (cx_lock, -0.30, 1.88), (2.25, 0.08, 0.68), I_TW, bevel=0.02)
+    add_box(bm_ch, (cx_lock, -0.34, 1.88), (2.06, 0.05, 0.50), I_TR, bevel=0.015)
+    for sx in (-1.95, 1.05):
+        add_box(bm_ch, (sx, -1.25, 0.62), (1.35, 0.12, 0.22), I_TR)
+        add_box(bm_ch, (sx, -1.25, 0.90), (1.35, 0.12, 0.22), I_TW)
+        for lx in (-0.54, 0.54):
+            add_rod(bm_ch, (sx + lx, -1.25, 1.05), (sx + lx, -1.52, 0.0), 0.045, 0.04, 6, I_RST)
+            add_rod(bm_ch, (sx + lx, -1.25, 1.05), (sx + lx, -0.98, 0.0), 0.045, 0.04, 6, I_RST)
     finish_obj("Gate_Chain", bm_ch, mats, gate_grp)
 
     # ------------------------------------------------------------------

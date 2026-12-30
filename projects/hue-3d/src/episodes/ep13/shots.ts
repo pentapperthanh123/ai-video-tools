@@ -111,11 +111,11 @@ export const SHOTS: readonly ShotSpec[] = [
     at: [-47.0, 4.2, 2.0], from: [28.0, 96, 25], to: [24.0, 74, 22], fov: 50,
     params: () => HT({ era: "abandoned", fountains: 0, mist: 0.55 }),
   }),
-  // 08 (22.5 -> 26.16s): REAL CREAM-YELLOW ENTRANCE PORTAL matching commons_02.jpg ("TRUNG TÂM VUI CHƠI GIẢI TRÍ / HỒ THỦY T_ÊN")!
+  // 08 (22.5 -> 26.16s): REAL CREAM-YELLOW ENTRANCE PORTAL (`commons_02.jpg`) WITH DOUBLE IRON GATES SWINGING SHUT + CHAIN & PADLOCK!
   cut({
     id: "s4b", a: 22.5, b: W4.end, light: "storm",
-    at: [-23.4, 4.4, 45.0], from: [19.8, -6, 5], to: [17.8, 4, 5], fov: 49,
-    params: (t) => HT({ era: "abandoned", gateClose: clamp01((t - 22.8) / 2.2), mist: 0.35 }),
+    at: [-23.4, 5.5, 45.0], from: [21.5, -5, 5], to: [18.8, 4, 5], fov: 49,
+    params: (t) => HT({ era: "abandoned", gateClose: clamp01((t - 22.65) / 1.45), mist: 0.30 }),
     kicks: [{ at: B.c2_dong_cua_2011, amp: 0.85, frames: 7 }],
   }),
 

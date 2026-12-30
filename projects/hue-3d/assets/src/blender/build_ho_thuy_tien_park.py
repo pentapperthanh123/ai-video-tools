@@ -370,7 +370,7 @@ def add_sculpted_crocodile(bm_org, bm_det, pos, yaw, scale, i_skin, i_dark, i_be
         add_sphere(bm_det, sp + up * (0.16 * scale), 0.08 * scale, i_dark, scale=(0.42, 1.30, 1.0), segs=7, rings=5)
 
 
-def finish_obj(name: str, bm, mats, parent=None, subsurf: int = 0):
+def finish_obj(name: str, bm, mats, parent=None, subsurf: int = 0, loc=(0.0, 0.0, 0.0)):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
@@ -378,6 +378,7 @@ def finish_obj(name: str, bm, mats, parent=None, subsurf: int = 0):
     for m in mats:
         mesh.materials.append(m)
     obj = bpy.data.objects.new(name, mesh)
+    obj.location = Vector(loc)
     bpy.context.collection.objects.link(obj)
     if subsurf > 0:
         mod = obj.modifiers.new("Subsurf", "SUBSURF")
@@ -542,21 +543,54 @@ def build_all():
     add_swept_tube_uv(bm_s, arch_pts, [(0.34, 0.46)] * len(arch_pts), 10, I_CN, smooth=True)
     finish_obj("Stage_2500Seats", bm_s, mats, root)
 
-    # Clean sparkling turquoise musical fountain pool surface (ONLY visible in era === "2004" — ZERO mud!)
+    # Clean sparkling turquoise musical fountain pool + central stone fountain pedestal (ONLY visible in era === "2004"!)
     bm_sc = bmesh.new()
-    add_cyl(bm_sc, (scx + 3.8, scy, scz + 0.62), 4.52, 4.52, 0.12, 28, I_MOS_CLN, smooth=False, uv_scale=0.18)
+    add_cyl(bm_sc, (scx + 3.8, scy, scz + 0.60), 4.52, 4.52, 0.10, 28, I_MOS_CLN, smooth=False, uv_scale=0.18)
+    add_cyl(bm_sc, (scx + 3.8, scy, scz + 0.72), 4.48, 4.48, 0.06, 28, I_PWAT, smooth=False)
+    # Sculpted 2-tier central stone fountain nozzle pedestal rising out of the sparkling pool!
+    add_cyl(bm_sc, (scx + 3.8, scy, scz + 0.88), 0.95, 0.72, 0.42, 16, I_CN, smooth=True)
+    add_cyl(bm_sc, (scx + 3.8, scy, scz + 1.24), 0.48, 0.30, 0.38, 14, I_CN, smooth=True)
     finish_obj("Stage_BasinClean2004", bm_sc, mats, root)
 
+    # REAL PARABOLIC MUSICAL FOUNTAIN JETS pivoted AT THE WATER SURFACE (scx+3.8, scy, scz+0.74)!
+    # Scaling scale.y grows cleanly upward from the water surface (NEVER sinks underground!),
+    # and every water arc curves gracefully ALL THE WAY BACK DOWN into white splash foam rings on the pool!
     bm_j = bmesh.new()
-    for ring_r, count, h_j in ((3.2, 10, 5.0), (1.5, 6, 6.8)):
-        for k in range(count):
-            a = (k / count) * math.tau
-            p0 = Vector((scx + 3.8 + math.cos(a) * ring_r, scy + math.sin(a) * ring_r, scz + 0.6))
-            p1 = Vector((scx + 3.8 + math.cos(a) * (ring_r * 0.65), scy + math.sin(a) * (ring_r * 0.65), scz + h_j * 0.72))
-            p2 = Vector((scx + 3.8 + math.cos(a) * (ring_r * 0.25), scy + math.sin(a) * (ring_r * 0.25), scz + h_j))
-            p3 = Vector((scx + 3.8, scy, scz + h_j * 0.65))
-            add_swept_tube_uv(bm_j, [p0, p1, p2, p3], [0.16, 0.13, 0.09, 0.04], 7, I_JET, smooth=True)
-    finish_obj("Fountain_Jets", bm_j, mats, root)
+    # 1. Central tall geyser column + crowning spray plume
+    add_swept_tube_uv(bm_j, [Vector((0, 0, 0.45)), Vector((0, 0, 2.8)), Vector((0, 0, 5.2)), Vector((0, 0, 6.4))], [0.22, 0.16, 0.11, 0.04], 10, I_JET, smooth=True)
+    add_sphere(bm_j, (0, 0, 6.25), 0.42, I_JET, scale=(1.2, 1.2, 0.65), segs=10, rings=6)
+    # 2. Inner ring (8 graceful parabolic arcs springing from central nozzle -> splashing down at r=2.0m!)
+    for k in range(8):
+        a = (k / 8) * math.tau
+        ca, sa = math.cos(a), math.sin(a)
+        arc_pts = [
+            Vector((ca * 0.25, sa * 0.25, 0.50)),
+            Vector((ca * 0.65, sa * 0.65, 3.15)),
+            Vector((ca * 1.15, sa * 1.15, 4.35)),
+            Vector((ca * 1.65, sa * 1.65, 2.85)),
+            Vector((ca * 2.05, sa * 2.05, 0.04)),
+        ]
+        add_swept_tube_uv(bm_j, catmull_rom(arc_pts, 2), interp_list([0.11, 0.09, 0.08, 0.07, 0.05], 9), 7, I_JET, smooth=True)
+        # White splash foam puff right where arc hits the water!
+        add_sphere(bm_j, (ca * 2.05, sa * 2.05, 0.08), 0.26, I_JET, scale=(1.25, 1.25, 0.35), segs=8, rings=5)
+    # 3. Outer ring (12 graceful inward parabolic arcs springing from pool rim r=3.7m -> splashing down at r=1.4m!)
+    for k in range(12):
+        a = (k / 12) * math.tau + 0.13
+        ca, sa = math.cos(a), math.sin(a)
+        arc_pts = [
+            Vector((ca * 3.70, sa * 3.70, 0.04)),
+            Vector((ca * 3.10, sa * 3.10, 2.25)),
+            Vector((ca * 2.45, sa * 2.45, 3.15)),
+            Vector((ca * 1.85, sa * 1.85, 1.95)),
+            Vector((ca * 1.38, sa * 1.38, 0.04)),
+        ]
+        add_swept_tube_uv(bm_j, catmull_rom(arc_pts, 2), interp_list([0.095, 0.08, 0.07, 0.06, 0.045], 9), 6, I_JET, smooth=True)
+        add_sphere(bm_j, (ca * 1.38, sa * 1.38, 0.07), 0.22, I_JET, scale=(1.2, 1.2, 0.32), segs=8, rings=5)
+    # Concentric frothy water rings at the base of the nozzles
+    for rr in (0.95, 2.05, 3.70):
+        ring_p = [Vector((math.cos((k / 24) * math.tau) * rr, math.sin((k / 24) * math.tau) * rr, 0.04)) for k in range(25)]
+        add_swept_tube_uv(bm_j, ring_p, 0.085, 6, I_JET, smooth=True, cap=False)
+    finish_obj("Fountain_Jets", bm_j, mats, root, loc=(scx + 3.8, scy, scz + 0.74))
 
     # ------------------------------------------------------------------
     # 5. SNAKING HALF-PIPE WATER SLIDES + CRACKED BLUE-MOSAIC POOL + 2004 WATER!

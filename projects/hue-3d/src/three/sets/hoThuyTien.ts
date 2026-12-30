@@ -367,13 +367,13 @@ export const HO_THUY_TIEN: SetDef = {
         if (glassIntact) glassIntact.visible = era === "2004" && cut < 0.15;
         if (glassBroken) glassBroken.visible = (era === "abandoned" || era === "2024") && cut < 0.15;
 
-        // Fountains (s03)
+        // Fountains (s03): pivoted directly at water surface -> grows smoothly upward with pulsing spray!
         const fj = clamp01(q.fountains ?? (era === "2004" ? 1 : 0));
         if (fountains) {
           fountains.visible = fj > 0.02;
           if (fountains.visible) {
-            const pulse = 0.92 + 0.12 * Math.sin(t * 5.2);
-            fountains.scale.set(1, fj * pulse, 1);
+            const pulse = 0.90 + 0.12 * Math.sin(t * 5.8);
+            fountains.scale.set(1, (0.28 + 0.72 * fj) * pulse, 1);
           }
         }
 

@@ -787,14 +787,6 @@ def build_all():
     for cz, rad_s in ((11.35, 0.56), (13.65, 0.52)):
         for sx in (-1.18, -0.45, 0.45, 1.18):
             add_sphere(bm_org, (sx * 0.88, -1.02, cz), rad_s, I_DO, scale=(1.12, 0.72, 0.78), segs=10, rings=7, uv_scale=0.30)
-    # Broad ochre throat-scale chest apron hugging down the upper-left curve of the dome!
-    apron_pts = catmull_rom([
-        Vector((-4.2, -1.4, 8.8)),
-        Vector((-2.6, -1.35, 10.9)),
-        Vector((-1.2, -1.15, 12.8)),
-        Vector((-0.1, -0.95, 14.1)),
-    ], 3)
-    add_swept_tube_uv(bm_org, apron_pts, [(1.45, 0.72), (1.42, 0.70), (1.38, 0.68), (1.32, 0.65), (1.28, 0.62), (1.25, 0.60), (1.22, 0.58), (1.18, 0.55), (1.14, 0.52), (1.10, 0.50)], 12, I_DO, uv_u_rep=1.1, uv_v_per_m=0.30)
 
     # D. POWERFUL SCULPTED FORELEG sweeping cleanly down from the crouching shoulder & CLUTCHING the cloud parapet (`bvh_04.jpg` + `real_ref_02.jpg`!)
     leg_ctrl = [
