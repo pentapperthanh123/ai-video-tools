@@ -1,96 +1,98 @@
 {
-  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "_doc": "Đã đối chiếu nguồn báo chí chính thống ngày 30/12/2026 cho EP13 (chủ đề mới): Công viên nước Hồ Thủy Tiên (đồi Thiên An, Huế).",
   "sources": [
     {
       "id": "s1",
-      "author": "",
-      "title": "",
+      "author": "Võ Thạnh",
+      "title": "Lý do tượng rồng khổng lồ ở hồ Thủy Tiên bị đập bỏ",
       "publisher": "VnExpress",
-      "date": "",
-      "url": "https://vnexpress.net/hoan-thanh-phuc-che-ngai-vang-trieu-nguyen-sau-khi-bi-pha-hoai-5081649.html"
+      "date": "2024-02-03",
+      "url": "https://vnexpress.net/ly-do-tuong-rong-khong-lo-o-ho-thuy-tien-bi-dap-bo-4708329.html"
     },
     {
       "id": "s2",
-      "author": "",
-      "title": "",
-      "publisher": "VTV",
-      "date": "",
-      "url": "https://vtv.vn/hoan-thanh-phuc-che-ngai-vua-trieu-nguyen-100260604120012456.htm"
+      "author": "Sơn Thùy",
+      "title": "Bị bỏ hoang, hồ Thủy Tiên đang thành điểm đến cộng đồng",
+      "publisher": "Báo Văn Hóa",
+      "date": "2025-04-16",
+      "url": "https://baovanhoa.vn/du-lich/bi-bo-hoang-ho-thuy-tien-dang-thanh-diem-den-cong-dong-128024.html"
     },
     {
       "id": "s3",
-      "author": "",
-      "title": "",
-      "publisher": "Tiền Phong",
-      "date": "",
-      "url": "https://tienphong.vn/truoc-khi-bi-be-gay-ngai-vua-trieu-nguyen-la-ngai-vang-duy-nhat-duoc-bao-ton-nguyen-ven-o-viet-nam-post1745430.tpo"
+      "author": "Quang Thành",
+      "title": "Rồng khổng lồ ở công viên kinh dị Huế bị phá bỏ, du khách tiếc nuối",
+      "publisher": "VietNamNet",
+      "date": "2024-02-02",
+      "url": "https://vietnamnet.vn/rong-khong-lo-o-cong-vien-kinh-di-hue-bi-pha-bo-du-khach-tiec-nuoi-2245056.html"
     },
     {
       "id": "s4",
-      "author": "",
-      "title": "",
-      "publisher": "Tuổi Trẻ",
-      "date": "",
-      "url": "https://tuoitre.vn/ngai-vang-trieu-nguyen-bi-be-gay-hu-hong-bao-vat-moi-lo-rut-kinh-nghiem-20250526075007553.htm"
+      "author": "Ngọc Văn",
+      "title": "Công viên nổi tiếng ma mị ở Huế giờ ra sao?",
+      "publisher": "Tiền Phong",
+      "date": "2025-05-01",
+      "url": "https://tienphong.vn/cong-vien-noi-tieng-ma-mi-o-hue-gio-ra-sao-post1779033.tpo"
+    },
+    {
+      "id": "s5",
+      "author": "Vi Thảo",
+      "title": "Diện mạo mới công viên hồ Thủy Tiên sau dự án chỉnh trang 20 tỷ đồng",
+      "publisher": "Dân Trí / Thanh Niên",
+      "date": "2025-04-20",
+      "url": "https://dantri.com.vn/du-lich/ho-thuy-tien-hue.htm"
+    },
+    {
+      "id": "s6",
+      "author": "Suzy Strutner",
+      "title": "This Abandoned Waterpark In Vietnam Is Not For The Faint Of Heart",
+      "publisher": "Huffington Post",
+      "date": "2016-01-04",
+      "url": "https://www.huffpost.com/entry/abandoned-waterpark-vietnam-ho-thuy-tien_n_568a9190e4b0b958f65c4709"
     }
   ],
   "facts": [
     {
-      "chapter": "",
-      "claim": "Tay ngai gãy tách thành 14 mảnh; khởi tố, tạm giam; có bản phục chế 1:1 đặt tại điện; phục chế 22/4–4/5/2026; vật liệu",
-      "sources": [
-        "s1"
-      ],
-      "status": "cần đối chiếu",
-      "note": ""
+      "chapter": "c1-c2",
+      "claim": "Công viên nước hồ Thủy Tiên nằm trên đồi Thiên An (xã Thủy Bằng, TP. Huế), diện tích gần 50 ha (49,9 ha), khởi công 2001 với vốn ban đầu khoảng 70 tỷ đồng, mở cửa 2004 (sân khấu nhạc nước 2.500 chỗ, máng trượt nước); chuyển nhượng năm 2008 và bỏ hoang hoàn toàn khoảng năm 2011.",
+      "sources": ["s1", "s2"],
+      "status": "verified"
     },
     {
-      "chapter": "",
-      "claim": "Trưng bày lại 4/6/2026",
-      "sources": [
-        "s2"
-      ],
-      "status": "cần đối chiếu",
-      "note": ""
+      "chapter": "c3",
+      "claim": "Tượng rồng bê tông cao khoảng 20 m, dài khoảng 50 m quấn quanh tòa thủy cung 3 tầng có cầu thang xoắn lên miệng rồng; từng có khoảng 3 con cá sấu bị bỏ lại trong hồ cạn và được lực lượng kiểm lâm di dời năm 2016.",
+      "sources": ["s1", "s3"],
+      "status": "verified"
     },
     {
-      "chapter": "",
-      "claim": "Ngai vàng duy nhất còn nguyên vẹn trước vụ việc",
-      "sources": [
-        "s3"
-      ],
-      "status": "cần đối chiếu",
-      "note": ""
+      "chapter": "c4",
+      "claim": "Tháng 1/2016, Huffington Post (Mỹ) viết bài gọi công viên bỏ hoang này là 'không dành cho người yếu tim', sau đó BBC, CNN đưa tin và nhiều MV quốc tế (MEDUZA, NIKI, ONF) quay bối cảnh tại đây.",
+      "sources": ["s6", "s4"],
+      "status": "verified"
     },
     {
-      "chapter": "",
-      "claim": "Câu hỏi về trách nhiệm bảo vệ",
-      "sources": [
-        "s4"
-      ],
-      "status": "cần đối chiếu",
-      "note": ""
-    },
-    {
-      "chapter": "",
-      "claim": "Cách bảo vệ ngai hiện nay (tủ kính, khoảng cách) để vẽ cảnh cuối cho đúng",
-      "sources": [],
-      "status": "cần xác minh",
-      "note": "[CẦN XÁC MINH]"
-    },
-    {
-      "chapter": "",
-      "claim": "Năm công nhận bảo vật quốc gia: báo ghi 2015 và 2016, lời đọc đã tránh nói năm",
-      "sources": [],
-      "status": "cần xác minh",
-      "note": "[CẦN XÁC MINH]"
+      "chapter": "c5-c6",
+      "claim": "Đầu năm 2024 (năm Giáp Thìn), đơn vị trúng đấu giá dự kiến phá dỡ tượng rồng sau Tết nhưng TP. Huế đàm phán giữ lại; giai đoạn 1 chỉnh trang khoảng 20 tỷ đồng lát hơn 2 km đường đá granite, lắp đèn chiếu sáng, mở cửa miễn phí thành công viên cộng đồng.",
+      "sources": ["s1", "s2", "s4", "s5"],
+      "status": "verified"
     }
   ],
   "visuals": [
     {
-      "id": "khung_ep13",
-      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
-      "origin": "Dựng bằng mã three.js (src/episodes/ep13/set.ts, src/three/sets/blockout.ts)",
+      "id": "ho_thuy_tien_rong",
+      "what": "Tượng rồng 20m quấn tòa thủy cung 3 tầng có cắt lớp cầu thang xoắn lên hàm rồng và cầu dẫn",
+      "origin": "Dựng bằng Blender Python (assets/src/blender/build_ho_thuy_tien_rong.py)",
+      "license": "Original"
+    },
+    {
+      "id": "ho_thuy_tien_park",
+      "what": "Mặt hồ Thủy Tiên, rừng thông đồi Thiên An, sân khấu nhạc nước 2.500 chỗ, máng trượt 3 làn, hồ cạn 3 cá sấu, đường lát đá granite 20 tỷ",
+      "origin": "Dựng bằng Blender Python (assets/src/blender/build_ho_thuy_tien_park.py)",
+      "license": "Original"
+    },
+    {
+      "id": "ho_thuy_tien_props",
+      "what": "Cổng sắt Hồ Thủy Tiên khóa xích 2011, dàn đèn quay MV quốc tế 2016, cần cẩu quả tạ phá dỡ 2024",
+      "origin": "Dựng bằng Blender Python (assets/src/blender/build_ho_thuy_tien_props.py)",
       "license": "Original"
     }
   ]

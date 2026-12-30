@@ -64,7 +64,7 @@ PLAN: dict[str, tuple[tuple[str, str, int], ...]] = {
     "ep10": (("c1", "điện ảnh", 0), ("c5", "nhịp tươi", 0)),
     "ep11": (("c1", "bóng xưa", 1),),
     "ep12": (("c1", "thành cổ", 0), ("c3", "bờ cỏ", 0)),
-    "ep13": (("c1", "bóng xưa", 0),),
+    "ep13": (("c1", "điện ảnh", 0),),
     "ep14": (("c1", "thành cổ", 0),),
     "ep15": (("c1", "điều tra huế", 0),),
     "ep16": (("c1", "bóng xưa", 0),),

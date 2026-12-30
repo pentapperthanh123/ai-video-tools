@@ -1,0 +1,22 @@
+[
+  {"key": "c1_cao_20m", "scene": "ep13-c1-s1", "t": 0.873, "what": "nhãn: Cao 20m · Dài 50m"},
+  {"key": "c1_bo_hoang", "scene": "ep13-c1-s1", "t": 6.075, "what": "con dấu: NỔI TIẾNG NHỜ BỎ HOANG"},
+  {"key": "c2_70_ty", "scene": "ep13-c2-s2", "t": 11.977, "what": "chữ lớn: 70 TỶ ĐỒNG"},
+  {"key": "c2_mo_cua_2004", "scene": "ep13-c2-s3", "t": 15.661, "what": "chữ lớn: NĂM 2004"},
+  {"key": "c2_san_khau", "scene": "ep13-c2-s3", "t": 16.931, "what": "nhãn: Sân khấu 2.500 chỗ · Máng trượt"},
+  {"key": "c2_dong_cua_2011", "scene": "ep13-c2-s4", "t": 23.962, "what": "chữ lớn: 2011 · BỎ HOANG"},
+  {"key": "c3_thuy_cung", "scene": "ep13-c3-s5", "t": 27.96, "what": "chữ lớn: THỦY CUNG 3 TẦNG"},
+  {"key": "c3_ham_rang", "scene": "ep13-c3-s5", "t": 31.469, "what": "nhãn: Cầu thang xoắn lên miệng rồng"},
+  {"key": "c3_ba_ca_sau", "scene": "ep13-c3-s6", "t": 36.744, "what": "con dấu: 3 CON CÁ SẤU"},
+  {"key": "c4_bao_my_2016", "scene": "ep13-c4-s7", "t": 42.383, "what": "chữ lớn: BÁO MỸ 2016"},
+  {"key": "c4_yeu_tim", "scene": "ep13-c4-s7", "t": 46.017, "what": "nhãn: \"Không dành cho người yếu tim\""},
+  {"key": "c4_mv_quoc_te", "scene": "ep13-c4-s8", "t": 49.558, "what": "chữ lớn: MV QUỐC TẾ"},
+  {"key": "c5_pha_do_2024", "scene": "ep13-c5-s9", "t": 55.941, "what": "chữ lớn: ĐẦU NĂM 2024"},
+  {"key": "c5_nam_giap_thin", "scene": "ep13-c5-s9", "t": 58.396, "what": "con dấu: SUÝT ĐẬP NĂM RỒNG"},
+  {"key": "c5_giu_lai", "scene": "ep13-c5-s9", "t": 61.323, "what": "nhãn: TP. Huế thỏa thuận giữ lại"},
+  {"key": "c6_20_ty", "scene": "ep13-c6-s10", "t": 63.726, "what": "chữ lớn: CHỈNH TRANG 20 TỶ"},
+  {"key": "c6_mien_phi", "scene": "ep13-c6-s10", "t": 68.431, "what": "nhãn: >2km đá granite · Miễn phí"},
+  {"key": "c6_khong_leo", "scene": "ep13-c6-s11", "t": 71.299, "what": "nhãn: Chỉ đứng ngắm, không leo rồng"},
+  {"key": "c6_nghi_cung_la", "scene": "ep13-c6-s12", "t": 74.756, "what": "chữ lớn: 70 TỶ → VẮNG TANH"},
+  {"key": "c6_nua_vong", "scene": "ep13-c6-s12", "t": 77.299, "what": "nhãn: Rêu phong hay sáng đẹp?"}
+]

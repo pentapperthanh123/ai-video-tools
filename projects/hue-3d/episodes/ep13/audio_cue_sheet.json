@@ -1,0 +1,232 @@
+{
+ "_doc": "EP13: cue 3D chuẩn 5-bus (Công viên Hồ Thủy Tiên, đồi Thiên An)",
+ "episode_id": "ep13",
+ "ducking": {
+  "threshold": 0.003,
+  "ratio": 1.5,
+  "attack_ms": 150,
+  "release_ms": 600
+ },
+ "bus1_vo": {
+  "asset": "episodes/ep13/out/ep13_vo.wav",
+  "start_s": 0.0,
+  "gain_db": 0.0
+ },
+ "bus2_hero_sfx": [
+  {
+   "id": "c1_bo_hoang_whoosh",
+   "time_s": 5.905,
+   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "x": 540,
+   "gain_db": -18.5,
+   "group": "c1_bo_hoang",
+   "extensions": {
+    "voiceGuardDb": -3.0
+   }
+  },
+  {
+   "id": "c1_bo_hoang_slam",
+   "time_s": 6.054,
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "x": 540,
+   "gain_db": -15.0,
+   "group": "c1_bo_hoang",
+   "extensions": {
+    "voiceGuardDb": -4.5
+   }
+  },
+  {
+   "id": "c1_bo_hoang_sub",
+   "time_s": 6.055,
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "x": 540,
+   "gain_db": -11.5,
+   "group": "c1_bo_hoang"
+  },
+  {
+   "id": "c2_gate_shut",
+   "time_s": 23.902,
+   "asset": "assets/audio/library/impact/rivet_hammer_hit_01.wav",
+   "x": 540,
+   "gain_db": -12.0
+  },
+  {
+   "id": "c3_ba_ca_sau_whoosh",
+   "time_s": 36.574,
+   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "x": 540,
+   "gain_db": -15.5,
+   "group": "c3_ba_ca_sau"
+  },
+  {
+   "id": "c3_ba_ca_sau_slam",
+   "time_s": 36.723,
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "x": 540,
+   "gain_db": -10.5,
+   "group": "c3_ba_ca_sau"
+  },
+  {
+   "id": "c3_ba_ca_sau_sub",
+   "time_s": 36.724,
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "x": 540,
+   "gain_db": -11.5,
+   "group": "c3_ba_ca_sau"
+  },
+  {
+   "id": "c5_wreck_stop",
+   "time_s": 55.901,
+   "asset": "assets/audio/library/impact/rivet_hammer_hit_01.wav",
+   "x": 540,
+   "gain_db": -11.5
+  },
+  {
+   "id": "c5_giap_thin_whoosh",
+   "time_s": 58.226,
+   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "x": 540,
+   "gain_db": -15.5,
+   "group": "c5_giap_thin"
+  },
+  {
+   "id": "c5_giap_thin_slam",
+   "time_s": 58.375,
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "x": 540,
+   "gain_db": -10.5,
+   "group": "c5_giap_thin"
+  },
+  {
+   "id": "c5_giap_thin_sub",
+   "time_s": 58.376,
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "x": 540,
+   "gain_db": -11.5,
+   "group": "c5_giap_thin"
+  }
+ ],
+ "bus3_ui_sfx": [
+  {
+   "id": "c2_in",
+   "time_s": 6.206,
+   "asset": "assets/audio/library/ui/cam_glide_01.wav",
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "c2_70_ty_pop",
+   "time_s": 11.923,
+   "asset": "assets/audio/library/ui/count_pop_02.wav",
+   "x": 540,
+   "gain_db": -15.0
+  },
+  {
+   "id": "c3_in",
+   "time_s": 25.677,
+   "asset": "assets/audio/library/ui/cam_glide_02.wav",
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "c3_cutaway_open",
+   "time_s": 27.781,
+   "asset": "assets/audio/library/ui/cloth_swish_01.wav",
+   "x": 540,
+   "gain_db": -13.5
+  },
+  {
+   "id": "c4_in",
+   "time_s": 39.568,
+   "asset": "assets/audio/library/ui/cam_glide_03.wav",
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "c4_bao_my_glint",
+   "time_s": 42.328,
+   "asset": "assets/audio/library/ui/glass_glint.wav",
+   "x": 540,
+   "gain_db": -12.5
+  },
+  {
+   "id": "c4_mv_spot",
+   "time_s": 49.389,
+   "asset": "assets/audio/library/ui/cloth_swish_02.wav",
+   "x": 540,
+   "gain_db": -13.5
+  },
+  {
+   "id": "c5_in",
+   "time_s": 52.283,
+   "asset": "assets/audio/library/ui/cam_glide_01.wav",
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "c6_in",
+   "time_s": 62.562,
+   "asset": "assets/audio/library/ui/cam_glide_02.wav",
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "c6_20_ty_shine",
+   "time_s": 63.671,
+   "asset": "assets/audio/library/ui/glass_glint.wav",
+   "x": 540,
+   "gain_db": -12.5
+  },
+  {
+   "id": "c6_finale_glint",
+   "time_s": 77.244,
+   "asset": "assets/audio/library/ui/glass_glint.wav",
+   "x": 540,
+   "gain_db": -13.5
+  }
+ ],
+ "bus4_ambience": [
+  {
+   "id": "amb_day_1",
+   "anchor": "abs",
+   "start_s": 0.0,
+   "end_s": 26.157,
+   "asset": "assets/audio/library/ambience/day_river_birds_loop.wav",
+   "gain_db": -17.5,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.6
+  },
+  {
+   "id": "amb_eerie",
+   "anchor": "abs",
+   "start_s": 26.157,
+   "end_s": 63.042,
+   "asset": "assets/audio/library/ambience/wind_golden_loop.wav",
+   "gain_db": -17.0,
+   "fade_in_s": 0.6,
+   "fade_out_s": 0.6
+  },
+  {
+   "id": "amb_day_2",
+   "anchor": "abs",
+   "start_s": 63.042,
+   "end_s": "auto",
+   "asset": "assets/audio/library/ambience/day_river_birds_loop.wav",
+   "gain_db": -17.5,
+   "fade_in_s": 0.6,
+   "fade_out_s": 0.9
+  }
+ ],
+ "bus5_bgm": [
+  {
+   "id": "bgm_score",
+   "anchor": "abs",
+   "start_s": 0.0,
+   "end_s": "auto",
+   "asset": "episodes/ep13/sfx/score.wav",
+   "gain_db": 0.0,
+   "fade_in_s": 0.0,
+   "fade_out_s": 0.0
+  }
+ ]
+}

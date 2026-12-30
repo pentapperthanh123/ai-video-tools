@@ -1,58 +1,61 @@
 {
   "_doc": [
-    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep13-ngai-vua-gay-14-manh/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
-    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md."
+    "EP13 v2.1 (30/12/2026): Công viên nước Hồ Thủy Tiên (đồi Thiên An, Huế), 12 cảnh, 6 chương (~85-89s — vượt 1 phút và đạt chuẩn micro_length <=90s). Đã đối chiếu VnExpress, Báo Văn Hóa, VietNamNet, Dân Trí, Tiền Phong, Huffington Post (1/2016)."
   ],
   "ep": "ep13",
-  "version": 0,
+  "version": 2,
   "engine": "vieneu",
   "voice": "hai-dang",
-  "tempo": 1.0,
-  "gap_sec": 0.12,
+  "tempo": 1.05,
+  "gap_sec": 0.1,
   "lead_in_sec": 0.05,
   "tail_sec": 0.7,
-  "comma_sec": 0.2,
+  "comma_sec": 0.18,
   "ref_audio": "",
   "chapters": [
     {
       "id": "c1",
-      "title": "Vỡ thành 14 mảnh"
+      "title": "Nổi tiếng vì bỏ hoang"
     },
     {
       "id": "c2",
-      "title": "Bảo vật quốc gia"
+      "title": "Công viên 70 tỷ"
     },
     {
       "id": "c3",
-      "title": "Bản sao trong điện"
+      "title": "Bên trong bụng rồng"
     },
     {
       "id": "c4",
-      "title": "Vá bằng sơn và vàng"
+      "title": "Báo Mỹ & MV quốc tế"
     },
     {
       "id": "c5",
-      "title": "Vết sẹo"
+      "title": "Suýt bị đập năm Rồng"
+    },
+    {
+      "id": "c6",
+      "title": "Lột xác 20 tỷ"
     }
   ],
   "scenes": [
     {
       "id": "ep13-c1-s1",
       "chapter": "c1",
-      "displayText": "Tay ngai vua trong điện Thái Hòa từng vỡ thành 14 mảnh. Không phải vì chiến tranh, mà vì một vị khách.",
-      "spokenText": "Tay ngai vua trong điện Thái Hòa từng vỡ thành mười bốn mảnh. Không phải vì chiến tranh, mà vì một vị khách.",
-      "text": "Tay ngai vua trong điện Thái Hòa từng vỡ thành mười bốn mảnh. Không phải vì chiến tranh, mà vì một vị khách.",
+      "displayText": "Con rồng bê tông cao 20 mét, dài 50 mét này nằm giữa đồi thông ở Huế. Ngược đời là: nó nổi tiếng thế giới, chỉ vì bị bỏ hoang.",
+      "spokenText": "Con rồng bê tông cao hai mươi mét, dài năm mươi mét này nằm giữa đồi thông ở Huế. Ngược đời là: nó nổi tiếng thế giới, chỉ vì bị bỏ hoang.",
+      "text": "Con rồng bê tông cao hai mươi mét, dài năm mươi mét này nằm giữa đồi thông ở Huế. Ngược đời là: nó nổi tiếng thế giới, chỉ vì bị bỏ hoang.",
       "captions": [
-        "Tay ngai vua trong điện Thái",
-        "Hòa từng vỡ thành 14 mảnh.",
-        "Không phải vì chiến tranh,",
-        "mà vì một vị khách."
+        "Con rồng bê tông cao 20 mét, dài 50",
+        "mét này nằm giữa đồi thông ở Huế.",
+        "Ngược đời là: nó nổi tiếng thế giới,",
+        "chỉ vì bị bỏ hoang."
       ],
       "phrases": [
         {
-          "say": "Tay ngai vua trong điện Thái Hòa từng vỡ thành mười bốn mảnh.",
-          "pause": 0.26,
-          "comma": 0.18,
+          "say": "Con rồng bê tông cao hai mươi mét, dài năm mươi mét này nằm giữa đồi thông ở Huế.",
+          "pause": 0.22,
+          "comma": 0.16,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
@@ -63,13 +66,311 @@
           "delivery": {
             "style": "mo_dau",
             "energy": 3,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "Hook kích thước khổng lồ"
           }
         },
         {
-          "say": "Không phải vì chiến tranh, mà vì một vị khách.",
+          "say": "Ngược đời là: nó nổi tiếng thế giới, chỉ vì bị bỏ hoang.",
           "pause": 0.0,
           "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Chốt nghịch lý mở đầu"
+          }
+        }
+      ],
+      "gap_after_sec": 0.26
+    },
+    {
+      "id": "ep13-c2-s2",
+      "chapter": "c2",
+      "displayText": "Đây là công viên nước hồ Thủy Tiên trên đồi Thiên An, rộng gần 50 héc-ta. Năm 2001, người ta đổ 70 tỷ đồng xây khu vui chơi hiện đại bậc nhất Huế.",
+      "spokenText": "Đây là công viên nước hồ Thủy Tiên trên đồi Thiên An, rộng gần năm mươi héc-ta. Năm hai nghìn không trăm linh một, người ta đổ bảy mươi tỷ đồng xây khu vui chơi hiện đại bậc nhất Huế.",
+      "text": "Đây là công viên nước hồ Thủy Tiên trên đồi Thiên An, rộng gần năm mươi héc-ta. Năm hai nghìn không trăm linh một, người ta đổ bảy mươi tỷ đồng xây khu vui chơi hiện đại bậc nhất Huế.",
+      "captions": [
+        "Đây là công viên nước hồ Thủy Tiên",
+        "trên đồi Thiên An, rộng gần 50 héc-ta.",
+        "Năm 2001, người ta đổ 70 tỷ đồng xây",
+        "khu vui chơi hiện đại bậc nhất Huế."
+      ],
+      "phrases": [
+        {
+          "say": "Đây là công viên nước hồ Thủy Tiên trên đồi Thiên An, rộng gần năm mươi héc-ta.",
+          "pause": 0.2,
+          "comma": 0.15,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Địa danh và diện tích"
+          }
+        },
+        {
+          "say": "Năm hai nghìn không trăm linh một, người ta đổ bảy mươi tỷ đồng xây khu vui chơi hiện đại bậc nhất Huế.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Vốn đầu tư 70 tỷ"
+          }
+        }
+      ],
+      "gap_after_sec": 0.18
+    },
+    {
+      "id": "ep13-c2-s3",
+      "chapter": "c2",
+      "displayText": "Năm 2004 mở cửa, có sân khấu nhạc nước 2.500 chỗ cùng khu máng trượt nước hoành tráng.",
+      "spokenText": "Năm hai nghìn không trăm linh bốn mở cửa, có sân khấu nhạc nước hai nghìn rưỡi chỗ cùng khu máng trượt nước hoành tráng.",
+      "text": "Năm hai nghìn không trăm linh bốn mở cửa, có sân khấu nhạc nước hai nghìn rưỡi chỗ cùng khu máng trượt nước hoành tráng.",
+      "captions": [
+        "Năm 2004 mở cửa, có sân khấu nhạc nước",
+        "2.500 chỗ cùng khu máng trượt nước",
+        "hoành tráng."
+      ],
+      "phrases": [
+        {
+          "say": "Năm hai nghìn không trăm linh bốn mở cửa, có sân khấu nhạc nước hai nghìn rưỡi chỗ cùng khu máng trượt nước hoành tráng.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "Thời hoàng kim 2004"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep13-c2-s4",
+      "chapter": "c2",
+      "displayText": "Nhưng xa trung tâm nên khách thưa dần, lỗ nặng. Công viên đổi chủ năm 2008, rồi tới năm 2011 thì đóng cửa bỏ hoang.",
+      "spokenText": "Nhưng xa trung tâm nên khách thưa dần, lỗ nặng. Công viên đổi chủ năm hai nghìn không trăm linh tám, rồi tới năm hai nghìn không trăm mười một thì đóng cửa bỏ hoang.",
+      "text": "Nhưng xa trung tâm nên khách thưa dần, lỗ nặng. Công viên đổi chủ năm hai nghìn không trăm linh tám, rồi tới năm hai nghìn không trăm mười một thì đóng cửa bỏ hoang.",
+      "captions": [
+        "Nhưng xa trung tâm nên khách thưa dần,",
+        "lỗ nặng. Công viên đổi chủ năm 2008,",
+        "rồi tới năm 2011 thì đóng cửa bỏ",
+        "hoang."
+      ],
+      "phrases": [
+        {
+          "say": "Nhưng xa trung tâm nên khách thưa dần, lỗ nặng.",
+          "pause": 0.2,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "tram",
+            "energy": 2,
+            "why": "Hạ tông"
+          }
+        },
+        {
+          "say": "Công viên đổi chủ năm hai nghìn không trăm linh tám, rồi tới năm hai nghìn không trăm mười một thì đóng cửa bỏ hoang.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "tram",
+            "energy": 2,
+            "why": "Mốc 2011"
+          }
+        }
+      ],
+      "gap_after_sec": 0.26
+    },
+    {
+      "id": "ep13-c3-s5",
+      "chapter": "c3",
+      "displayText": "Ít người biết, con rồng này là một tòa thủy cung ba tầng. Bạn có thể đi cầu thang xoắn trong bụng rồng, leo thẳng lên hàm răng mở toang nhìn ra mặt hồ.",
+      "spokenText": "Ít người biết, con rồng này là một tòa thủy cung ba tầng. Bạn có thể đi cầu thang xoắn trong bụng rồng, leo thẳng lên hàm răng mở toang nhìn ra mặt hồ.",
+      "text": "Ít người biết, con rồng này là một tòa thủy cung ba tầng. Bạn có thể đi cầu thang xoắn trong bụng rồng, leo thẳng lên hàm răng mở toang nhìn ra mặt hồ.",
+      "captions": [
+        "Ít người biết, con rồng này là một tòa",
+        "thủy cung ba tầng. Bạn có thể đi cầu",
+        "thang xoắn trong bụng rồng, leo thẳng",
+        "lên hàm răng mở toang nhìn ra mặt hồ."
+      ],
+      "phrases": [
+        {
+          "say": "Ít người biết, con rồng này là một tòa thủy cung ba tầng.",
+          "pause": 0.2,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Cutaway thủy cung 3 tầng"
+          }
+        },
+        {
+          "say": "Bạn có thể đi cầu thang xoắn trong bụng rồng, leo thẳng lên hàm răng mở toang nhìn ra mặt hồ.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Dẫn mắt dọc cầu thang"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep13-c3-s6",
+      "chapter": "c3",
+      "displayText": "Hơn chục năm bỏ không, rễ cây phủ kín máng trượt, kính vỡ vụn. Từng có ba con cá sấu bị bỏ lại trong hồ cạn, kiểm lâm phải vào di dời.",
+      "spokenText": "Hơn chục năm bỏ không, rễ cây phủ kín máng trượt, kính vỡ vụn. Từng có ba con cá sấu bị bỏ lại trong hồ cạn, kiểm lâm phải vào di dời.",
+      "text": "Hơn chục năm bỏ không, rễ cây phủ kín máng trượt, kính vỡ vụn. Từng có ba con cá sấu bị bỏ lại trong hồ cạn, kiểm lâm phải vào di dời.",
+      "captions": [
+        "Hơn chục năm bỏ không, rễ cây phủ kín",
+        "máng trượt, kính vỡ vụn. Từng có ba",
+        "con cá sấu bị bỏ lại trong hồ cạn,",
+        "kiểm lâm phải vào di dời."
+      ],
+      "phrases": [
+        {
+          "say": "Hơn chục năm bỏ không, rễ cây phủ kín máng trượt, kính vỡ vụn.",
+          "pause": 0.2,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "tram",
+            "energy": 2,
+            "why": "Hoang phế"
+          }
+        },
+        {
+          "say": "Từng có ba con cá sấu bị bỏ lại trong hồ cạn, kiểm lâm phải vào di dời.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Twist 3 con cá sấu"
+          }
+        }
+      ],
+      "gap_after_sec": 0.26
+    },
+    {
+      "id": "ep13-c4-s7",
+      "chapter": "c4",
+      "displayText": "Trong nước tưởng đã quên, thì tháng 1 năm 2016, báo Mỹ Huffington Post gọi đây là công viên bỏ hoang không dành cho người yếu tim.",
+      "spokenText": "Trong nước tưởng đã quên, thì tháng một năm hai nghìn không trăm mười sáu, báo Mỹ Hắp-phinh-tơn Pốt gọi đây là công viên bỏ hoang không dành cho người yếu tim.",
+      "text": "Trong nước tưởng đã quên, thì tháng một năm hai nghìn không trăm mười sáu, báo Mỹ Hắp-phinh-tơn Pốt gọi đây là công viên bỏ hoang không dành cho người yếu tim.",
+      "captions": [
+        "Trong nước tưởng đã quên, thì tháng 1",
+        "năm 2016, báo Mỹ Huffington Post gọi",
+        "đây là công viên bỏ hoang không dành",
+        "cho người yếu tim."
+      ],
+      "phrases": [
+        {
+          "say": "Trong nước tưởng đã quên, thì tháng một năm hai nghìn không trăm mười sáu, báo Mỹ Hắp-phinh-tơn Pốt gọi đây là công viên bỏ hoang không dành cho người yếu tim.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Báo Mỹ gọi tên 2016"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep13-c4-s8",
+      "chapter": "c4",
+      "displayText": "BBC, CNN lập tức đưa tin. Nhiều MV nhạc quốc tế cũng bay sang Huế, chọn chính con rồng rêu phong này làm bối cảnh.",
+      "spokenText": "Bê Bê Xê, Xê En En lập tức đưa tin. Nhiều em-vi ca nhạc quốc tế cũng bay sang Huế, chọn chính con rồng rêu phong này làm bối cảnh.",
+      "text": "Bê Bê Xê, Xê En En lập tức đưa tin. Nhiều em-vi ca nhạc quốc tế cũng bay sang Huế, chọn chính con rồng rêu phong này làm bối cảnh.",
+      "captions": [
+        "BBC, CNN lập tức đưa tin. Nhiều MV",
+        "nhạc quốc tế cũng bay sang Huế, chọn",
+        "chính con rồng rêu phong này làm bối",
+        "cảnh."
+      ],
+      "phrases": [
+        {
+          "say": "Bê Bê Xê, Xê En En lập tức đưa tin.",
+          "pause": 0.18,
+          "comma": 0.15,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
@@ -80,365 +381,180 @@
           "delivery": {
             "style": "ke",
             "energy": 3,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.2
-    },
-    {
-      "id": "ep13-c1-s2",
-      "chapter": "c1",
-      "displayText": "Đó là trưa 24/5/2025. Một người đàn ông leo lên ngai triều Nguyễn, bẻ gãy tay ngai bên trái.",
-      "spokenText": "Đó là trưa hai mươi bốn tháng năm năm hai nghìn không trăm hai mươi lăm. Một người đàn ông leo lên ngai triều Nguyễn, bẻ gãy tay ngai bên trái.",
-      "text": "Đó là trưa hai mươi bốn tháng năm năm hai nghìn không trăm hai mươi lăm. Một người đàn ông leo lên ngai triều Nguyễn, bẻ gãy tay ngai bên trái.",
-      "captions": [
-        "Đó là trưa 24/5/2025.",
-        "Một người đàn ông leo",
-        "lên ngai triều Nguyễn,",
-        "bẻ gãy tay ngai bên trái."
-      ],
-      "phrases": [
-        {
-          "say": "Đó là trưa hai mươi bốn tháng năm năm hai nghìn không trăm hai mươi lăm.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "Nhịp lên cao"
           }
         },
         {
-          "say": "Một người đàn ông leo lên ngai triều Nguyễn, bẻ gãy tay ngai bên trái.",
+          "say": "Nhiều em-vi ca nhạc quốc tế cũng bay sang Huế, chọn chính con rồng rêu phong này làm bối cảnh.",
           "pause": 0.0,
-          "comma": 0.18,
+          "comma": 0.16,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.02,
           "take": 1,
           "delivery": {
             "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "energy": 3,
+            "why": "MV quốc tế"
           }
         }
       ],
-      "gap_after_sec": 0.32
+      "gap_after_sec": 0.26
     },
     {
-      "id": "ep13-c2-s3",
-      "chapter": "c2",
-      "displayText": "Đây là bảo vật quốc gia. Theo báo Tiền Phong, trước hôm đó, nó là ngai vàng duy nhất ở Việt Nam còn nguyên vẹn.",
-      "spokenText": "Đây là bảo vật quốc gia. Theo báo Tiền Phong, trước hôm đó, nó là ngai vàng duy nhất ở Việt Nam còn nguyên vẹn.",
-      "text": "Đây là bảo vật quốc gia. Theo báo Tiền Phong, trước hôm đó, nó là ngai vàng duy nhất ở Việt Nam còn nguyên vẹn.",
-      "captions": [
-        "Đây là bảo vật quốc gia.",
-        "Theo báo Tiền Phong, trước hôm đó,",
-        "nó là ngai vàng duy nhất",
-        "ở Việt Nam còn nguyên vẹn."
-      ],
-      "phrases": [
-        {
-          "say": "Đây là bảo vật quốc gia.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Theo báo Tiền Phong, trước hôm đó, nó là ngai vàng duy nhất ở Việt Nam còn nguyên vẹn.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.2
-    },
-    {
-      "id": "ep13-c2-s4",
-      "chapter": "c2",
-      "displayText": "Người gây ra bị khởi tố, bắt tạm giam. Nhưng còn một câu hỏi khó hơn: bảo vật như vậy, sao khách leo lên được?",
-      "spokenText": "Người gây ra bị khởi tố, bắt tạm giam. Nhưng còn một câu hỏi khó hơn: bảo vật như vậy, sao khách leo lên được?",
-      "text": "Người gây ra bị khởi tố, bắt tạm giam. Nhưng còn một câu hỏi khó hơn: bảo vật như vậy, sao khách leo lên được?",
-      "captions": [
-        "Người gây ra bị khởi tố, bắt tạm giam.",
-        "Nhưng còn một câu hỏi khó hơn:",
-        "bảo vật như vậy,",
-        "sao khách leo lên được?"
-      ],
-      "phrases": [
-        {
-          "say": "Người gây ra bị khởi tố, bắt tạm giam.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Nhưng còn một câu hỏi khó hơn: bảo vật như vậy, sao khách leo lên được?",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "hoi",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.32
-    },
-    {
-      "id": "ep13-c3-s5",
-      "chapter": "c3",
-      "displayText": "Ngai thật được đưa về bảo tàng. Thế chỗ trong điện là một bản sao, kích thước y hệt. Ai ghé Đại Nội dạo đó, rất có thể đã chụp hình với bản sao.",
-      "spokenText": "Ngai thật được đưa về bảo tàng. Thế chỗ trong điện là một bản sao, kích thước y hệt. Ai ghé Đại Nội dạo đó, rất có thể đã chụp hình với bản sao.",
-      "text": "Ngai thật được đưa về bảo tàng. Thế chỗ trong điện là một bản sao, kích thước y hệt. Ai ghé Đại Nội dạo đó, rất có thể đã chụp hình với bản sao.",
-      "captions": [
-        "Ngai thật được đưa về bảo tàng.",
-        "Thế chỗ trong điện là một bản sao,",
-        "kích thước y hệt.",
-        "Ai ghé Đại Nội dạo đó,",
-        "rất có thể đã chụp hình với bản sao."
-      ],
-      "phrases": [
-        {
-          "say": "Ngai thật được đưa về bảo tàng.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Thế chỗ trong điện là một bản sao, kích thước y hệt.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Ai ghé Đại Nội dạo đó, rất có thể đã chụp hình với bản sao.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.32
-    },
-    {
-      "id": "ep13-c4-s6",
-      "chapter": "c4",
-      "displayText": "Tháng 4 năm 2026, thợ bắt đầu vá ngai. Mảnh vỡ gắn lại bằng gỗ cùng chất, với bột gỗ trộn sơn sống. Ngoài cùng là sơn ta và vàng thật.",
-      "spokenText": "Tháng tư năm hai nghìn không trăm hai mươi sáu, thợ bắt đầu vá ngai. Mảnh vỡ gắn lại bằng gỗ cùng chất, với bột gỗ trộn sơn sống. Ngoài cùng là sơn ta và vàng thật.",
-      "text": "Tháng tư năm hai nghìn không trăm hai mươi sáu, thợ bắt đầu vá ngai. Mảnh vỡ gắn lại bằng gỗ cùng chất, với bột gỗ trộn sơn sống. Ngoài cùng là sơn ta và vàng thật.",
-      "captions": [
-        "Tháng 4 năm 2026, thợ bắt đầu vá ngai.",
-        "Mảnh vỡ gắn lại bằng gỗ cùng chất,",
-        "với bột gỗ trộn sơn sống.",
-        "Ngoài cùng là sơn ta và vàng thật."
-      ],
-      "phrases": [
-        {
-          "say": "Tháng tư năm hai nghìn không trăm hai mươi sáu, thợ bắt đầu vá ngai.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Mảnh vỡ gắn lại bằng gỗ cùng chất, với bột gỗ trộn sơn sống.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Ngoài cùng là sơn ta và vàng thật.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.2
-    },
-    {
-      "id": "ep13-c4-s7",
-      "chapter": "c4",
-      "displayText": "Hội đồng chuyên môn đánh giá, bản vá không làm sai yếu tố gốc. Sáng 4 tháng 6 năm 2026, ngai thật trở lại điện Thái Hòa.",
-      "spokenText": "Hội đồng chuyên môn đánh giá, bản vá không làm sai yếu tố gốc. Sáng bốn tháng sáu năm hai nghìn không trăm hai mươi sáu, ngai thật trở lại điện Thái Hòa.",
-      "text": "Hội đồng chuyên môn đánh giá, bản vá không làm sai yếu tố gốc. Sáng bốn tháng sáu năm hai nghìn không trăm hai mươi sáu, ngai thật trở lại điện Thái Hòa.",
-      "captions": [
-        "Hội đồng chuyên môn đánh giá,",
-        "bản vá không làm sai yếu tố gốc.",
-        "Sáng 4 tháng 6 năm 2026,",
-        "ngai thật trở lại điện Thái Hòa."
-      ],
-      "phrases": [
-        {
-          "say": "Hội đồng chuyên môn đánh giá, bản vá không làm sai yếu tố gốc.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Sáng bốn tháng sáu năm hai nghìn không trăm hai mươi sáu, ngai thật trở lại điện Thái Hòa.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.32
-    },
-    {
-      "id": "ep13-c5-s8",
+      "id": "ep13-c5-s9",
       "chapter": "c5",
-      "displayText": "Vá khéo tới đâu, chiếc ngai cũng mang thêm một vết sẹo của thời mình. Vết đó nên giấu đi, hay nên ghi rõ cho người xem biết?",
-      "spokenText": "Vá khéo tới đâu, chiếc ngai cũng mang thêm một vết sẹo của thời mình. Vết đó nên giấu đi, hay nên ghi rõ cho người xem biết?",
-      "text": "Vá khéo tới đâu, chiếc ngai cũng mang thêm một vết sẹo của thời mình. Vết đó nên giấu đi, hay nên ghi rõ cho người xem biết?",
+      "displayText": "Đầu năm 2024, đơn vị trúng đấu giá báo sẽ phá dỡ con rồng sau Tết. Trớ trêu là năm đó đúng năm Giáp Thìn, năm con rồng. Dân tiếc quá, cuối cùng Huế đàm phán giữ lại rồng, chỉ dỡ các nhà cũ.",
+      "spokenText": "Đầu năm hai nghìn không trăm hai mươi bốn, đơn vị trúng đấu giá báo sẽ phá dỡ con rồng sau Tết. Trớ trêu là năm đó đúng năm Giáp Thìn, năm con rồng. Dân tiếc quá, cuối cùng Huế đàm phán giữ lại rồng, chỉ dỡ các nhà cũ.",
+      "text": "Đầu năm hai nghìn không trăm hai mươi bốn, đơn vị trúng đấu giá báo sẽ phá dỡ con rồng sau Tết. Trớ trêu là năm đó đúng năm Giáp Thìn, năm con rồng. Dân tiếc quá, cuối cùng Huế đàm phán giữ lại rồng, chỉ dỡ các nhà cũ.",
       "captions": [
-        "Vá khéo tới đâu,",
-        "chiếc ngai cũng mang thêm",
-        "một vết sẹo của thời mình.",
-        "Vết đó nên giấu đi,",
-        "hay nên ghi rõ cho người xem biết?"
+        "Đầu năm 2024, đơn vị trúng đấu giá báo",
+        "sẽ phá dỡ con rồng sau Tết. Trớ trêu",
+        "là năm đó đúng năm Giáp Thìn, năm con",
+        "rồng. Dân tiếc quá, cuối cùng Huế đàm",
+        "phán giữ lại rồng, chỉ dỡ các nhà cũ."
       ],
       "phrases": [
         {
-          "say": "Vá khéo tới đâu, chiếc ngai cũng mang thêm một vết sẹo của thời mình.",
-          "pause": 0.26,
-          "comma": 0.18,
+          "say": "Đầu năm hai nghìn không trăm hai mươi bốn, đơn vị trúng đấu giá báo sẽ phá dỡ con rồng sau Tết.",
+          "pause": 0.2,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Kịch tính 2024"
+          }
+        },
+        {
+          "say": "Trớ trêu là năm đó đúng năm Giáp Thìn, năm con rồng.",
+          "pause": 0.2,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Cú nhấn Giáp Thìn"
+          }
+        },
+        {
+          "say": "Dân tiếc quá, cuối cùng Huế đàm phán giữ lại rồng, chỉ dỡ các nhà cũ.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Giữ lại con rồng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.26
+    },
+    {
+      "id": "ep13-c6-s10",
+      "chapter": "c6",
+      "displayText": "Huế chi khoảng 20 tỷ đồng chỉnh trang giai đoạn đầu: lát hơn hai cây số đường đá hoa cương quanh hồ, lắp đèn, mở cửa miễn phí cho cộng đồng.",
+      "spokenText": "Huế chi khoảng hai mươi tỷ đồng chỉnh trang giai đoạn đầu: lát hơn hai cây số đường đá hoa cương quanh hồ, lắp đèn, mở cửa miễn phí cho cộng đồng.",
+      "text": "Huế chi khoảng hai mươi tỷ đồng chỉnh trang giai đoạn đầu: lát hơn hai cây số đường đá hoa cương quanh hồ, lắp đèn, mở cửa miễn phí cho cộng đồng.",
+      "captions": [
+        "Huế chi khoảng 20 tỷ đồng chỉnh trang",
+        "giai đoạn đầu: lát hơn hai cây số",
+        "đường đá hoa cương quanh hồ, lắp đèn,",
+        "mở cửa miễn phí cho cộng đồng."
+      ],
+      "phrases": [
+        {
+          "say": "Huế chi khoảng hai mươi tỷ đồng chỉnh trang giai đoạn đầu: lát hơn hai cây số đường đá hoa cương quanh hồ, lắp đèn, mở cửa miễn phí cho cộng đồng.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "Lột xác 20 tỷ"
+          }
+        }
+      ],
+      "gap_after_sec": 0.18
+    },
+    {
+      "id": "ep13-c6-s11",
+      "chapter": "c6",
+      "displayText": "Ghé chơi thì dạo quanh hồ chụp ảnh thôi, đừng leo trèo vào thân rồng cũ để giữ an toàn nhé.",
+      "spokenText": "Ghé chơi thì dạo quanh hồ chụp ảnh thôi, đừng leo trèo vào thân rồng cũ để giữ an toàn nhé.",
+      "text": "Ghé chơi thì dạo quanh hồ chụp ảnh thôi, đừng leo trèo vào thân rồng cũ để giữ an toàn nhé.",
+      "captions": [
+        "Ghé chơi thì dạo quanh hồ chụp ảnh",
+        "thôi, đừng leo trèo vào thân rồng cũ",
+        "để giữ an toàn nhé."
+      ],
+      "phrases": [
+        {
+          "say": "Ghé chơi thì dạo quanh hồ chụp ảnh thôi, đừng leo trèo vào thân rồng cũ để giữ an toàn nhé.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Nhắc an toàn gần gũi"
+          }
+        }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep13-c6-s12",
+      "chapter": "c6",
+      "displayText": "Nghĩ cũng lạ. Đổ 70 tỷ thì vắng tanh, bỏ hoang hơn chục năm lại kéo khách nửa vòng trái đất tìm tới. Bạn thích Hồ Thủy Tiên rêu phong hay sáng đẹp như bây giờ?",
+      "spokenText": "Nghĩ cũng lạ. Đổ bảy mươi tỷ thì vắng tanh, bỏ hoang hơn chục năm lại kéo khách nửa vòng trái đất tìm tới. Bạn thích Hồ Thủy Tiên rêu phong hay sáng đẹp như bây giờ?",
+      "text": "Nghĩ cũng lạ. Đổ bảy mươi tỷ thì vắng tanh, bỏ hoang hơn chục năm lại kéo khách nửa vòng trái đất tìm tới. Bạn thích Hồ Thủy Tiên rêu phong hay sáng đẹp như bây giờ?",
+      "captions": [
+        "Nghĩ cũng lạ. Đổ 70 tỷ thì vắng tanh,",
+        "bỏ hoang hơn chục năm lại kéo khách",
+        "nửa vòng trái đất tìm tới. Bạn thích",
+        "Hồ Thủy Tiên rêu phong hay sáng đẹp",
+        "như bây giờ?"
+      ],
+      "phrases": [
+        {
+          "say": "Nghĩ cũng lạ.",
+          "pause": 0.2,
+          "comma": 0.16,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
@@ -449,13 +565,30 @@
           "delivery": {
             "style": "ket",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "Mở câu chốt"
           }
         },
         {
-          "say": "Vết đó nên giấu đi, hay nên ghi rõ cho người xem biết?",
+          "say": "Đổ bảy mươi tỷ thì vắng tanh, bỏ hoang hơn chục năm lại kéo khách nửa vòng trái đất tìm tới.",
+          "pause": 0.22,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "Nghịch lý kết"
+          }
+        },
+        {
+          "say": "Bạn thích Hồ Thủy Tiên rêu phong hay sáng đẹp như bây giờ?",
           "pause": 0.0,
-          "comma": 0.18,
+          "comma": 0.16,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
@@ -464,13 +597,13 @@
           "speed": 1.0,
           "take": 1,
           "delivery": {
-            "style": "hoi",
+            "style": "ket",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "Câu hỏi kéo bình luận"
           }
         }
       ],
-      "gap_after_sec": 0.2
+      "gap_after_sec": 0.18
     }
   ]
 }

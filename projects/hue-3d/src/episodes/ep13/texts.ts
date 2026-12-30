@@ -1,4 +1,4 @@
-// EP13 (bản khung): chữ trên hình, hiện đúng tiếng đọc trong beats.map.json và tắt ở cuối đoạn.
+// EP13 (Hồ Thủy Tiên): bảng mốc chữ đồng bộ beats.map.json (không dùng cho render chính — render qua chapters.tsx).
 import type { Line } from "../draft";
 import { BEATS as B } from "./beats";
 import { TIMING } from "./timing";
@@ -6,25 +6,18 @@ import { TIMING } from "./timing";
 const end = (i: number) => TIMING.scenes[i].end + (i === TIMING.scenes.length - 1 ? 1 : -0.12);
 
 export const LINES: readonly Line[] = [
-  { at: B.c1_tay_ngai_vua, until: end(0), row: 0, kind: "big", text: "TAY NGAI" },
-  { at: B.c1_muoi_bon_manh, until: end(0), row: 1, kind: "stamp", text: "VỠ 14 MẢNH" },
-  { at: B.c1_khong_phai_vi_chien_tranh, until: end(0), row: 2, kind: "pill", text: "Không phải vì chiến tranh" },
-  { at: B.c1_hai_muoi_bon_thang_nam, until: end(1), row: 0, kind: "big", text: "24/5/2025" },
-  { at: B.c1_leo_len_ngai, until: end(1), row: 1, kind: "pill", text: "Leo lên ngai" },
-  { at: B.c1_be_gay, until: end(1), row: 2, kind: "stamp", text: "GÃY TAY NGAI TRÁI" },
-  { at: B.c2_bao_vat_quoc_gia, until: end(2), row: 0, kind: "big", text: "BẢO VẬT QUỐC GIA" },
-  { at: B.c2_ngai_vang_duy_nhat, until: end(2), row: 1, kind: "pill", text: "Ngai duy nhất còn nguyên vẹn" },
-  { at: B.c2_khoi_to, until: end(3), row: 0, kind: "pill", text: "Bị khởi tố, tạm giam" },
-  { at: B.c2_sao_khach_leo_len, until: end(3), row: 1, kind: "stamp", text: "SAO LEO LÊN ĐƯỢC?" },
-  { at: B.c3_dua_ve_bao_tang, until: end(4), row: 0, kind: "pill", text: "Ngai thật → bảo tàng" },
-  { at: B.c3_mot_ban_sao, until: end(4), row: 1, kind: "big", text: "BẢN SAO 1:1" },
-  { at: B.c3_chup_hinh_voi, until: end(4), row: 2, kind: "pill", text: "Bạn từng chụp hình với nó?" },
-  { at: B.c4_thang_tu, until: end(5), row: 0, kind: "pill", text: "Tháng 4/2026" },
-  { at: B.c4_go_cung_chat, until: end(5), row: 1, kind: "big", text: "GỖ CÙNG CHẤT" },
-  { at: B.c4_son_ta_va_vang, until: end(5), row: 2, kind: "stamp", text: "SƠN TA + VÀNG THẬT" },
-  { at: B.c4_hoi_dong_chuyen_mon, until: end(6), row: 0, kind: "pill", text: "Không làm sai yếu tố gốc" },
-  { at: B.c4_bon_thang_sau, until: end(6), row: 1, kind: "big", text: "4/6/2026" },
-  { at: B.c5_mot_vet_seo, until: end(7), row: 0, kind: "big", text: "MỘT VẾT SẸO" },
-  { at: B.c5_nen_giau_di, until: end(7), row: 1, kind: "stamp", text: "GIẤU ĐI?" },
-  { at: B.c5_ghi_ro_cho, until: end(7), row: 2, kind: "pill", text: "Hay ghi rõ cho người xem?" },
+  { at: B.c1_cao_20m, until: end(0), row: 0, kind: "pill", text: "Cao 20m · Dài 50m · Đồi Thiên An" },
+  { at: B.c1_bo_hoang, until: end(0), row: 1, kind: "stamp", text: "NỔI TIẾNG NHỜ BỎ HOANG" },
+  { at: B.c2_70_ty, until: end(1), row: 0, kind: "big", text: "70 TỶ ĐỒNG" },
+  { at: B.c2_mo_cua_2004, until: end(2), row: 0, kind: "big", text: "NĂM 2004" },
+  { at: B.c2_dong_cua_2011, until: end(3), row: 0, kind: "big", text: "2011 · BỎ HOANG" },
+  { at: B.c3_thuy_cung, until: end(4), row: 0, kind: "big", text: "THỦY CUNG 3 TẦNG" },
+  { at: B.c3_ba_ca_sau, until: end(5), row: 0, kind: "stamp", text: "3 CON CÁ SẤU" },
+  { at: B.c4_bao_my_2016, until: end(6), row: 0, kind: "big", text: "BÁO MỸ 2016" },
+  { at: B.c4_mv_quoc_te, until: end(7), row: 0, kind: "big", text: "MV QUỐC TẾ" },
+  { at: B.c5_pha_do_2024, until: end(8), row: 0, kind: "big", text: "ĐẦU NĂM 2024" },
+  { at: B.c5_nam_giap_thin, until: end(8), row: 1, kind: "stamp", text: "SUÝT ĐẬP NĂM RỒNG" },
+  { at: B.c6_20_ty, until: end(9), row: 0, kind: "big", text: "CHỈNH TRANG 20 TỶ" },
+  { at: B.c6_khong_leo, until: end(10), row: 0, kind: "pill", text: "Chỉ đứng ngắm, không leo rồng" },
+  { at: B.c6_nghi_cung_la, until: end(11), row: 0, kind: "big", text: "70 TỶ → VẮNG TANH" },
 ];
