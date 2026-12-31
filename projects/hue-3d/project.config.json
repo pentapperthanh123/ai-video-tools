@@ -63,6 +63,14 @@
     "bonus_dau_thau_eiffel": "bonus"
   },
   "tts_voice": "hai-dang",
+  "bgm": {
+    "mode": "library",
+    "file": "bgm_silent_clouds.wav",
+    "gain_db": -15.5,
+    "fade_in": 0.8,
+    "fade_out": 1.4,
+    "start_sec": 0.0
+  },
   "subtitle": {
     "effect": "pill_classic",
     "boxMode": "auto",
@@ -667,14 +675,6 @@
       "description": "Mồng 1 tháng Chạp, vua Nguyễn lên lầu Ngọ Môn ban lịch năm mới. Cổng này có 5 lối, ai đi lối nào? Và vì sao có viên quan bị đề nghị phạt 11 roi?",
       "show_subtitles": false,
       "audio_enabled": true,
-      "bgm": {
-        "mode": "custom",
-        "file": "custom/bgm_ep13_silent_clouds.wav",
-        "gain_db": -15.5,
-        "fade_in": 0.8,
-        "fade_out": 1.4,
-        "start_sec": 0.0
-      },
       "hashtags": [
         "hue",
         "ngomon",

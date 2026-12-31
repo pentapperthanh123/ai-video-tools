@@ -48,6 +48,7 @@ TRACKS = {
     "hồ sen": Track("bgm_lotus_pond", 2.5000, (60.0, 90.0), -5.0, -2.5),
     "điều tra huế": Track("bgm_investigative_hue_3d", 2.4000, (60.0, 90.0), -4.0, -2.0),
     "di sản ấm": Track("bgm_warm_heritage_3d", 2.4000, (60.0, 90.0), -4.0, -2.0),
+    "silent clouds": Track("bgm_silent_clouds", 2.4000, (90.0, 120.0), -5.0, -2.0),
 }
 
 # tập: ((từ chương nào, bản nào, dừng ở chỗ thứ mấy trong Track.ends), …)
@@ -94,7 +95,7 @@ def _load_bgm_override(m: Marks) -> dict | None:
     except Exception:
         return None
     ov = (cfg.get("episode_overrides") or {}).get(m.ep) or {}
-    bgm = ov.get("bgm")
+    bgm = ov.get("bgm") or cfg.get("bgm")
     return bgm if isinstance(bgm, dict) else None
 
 

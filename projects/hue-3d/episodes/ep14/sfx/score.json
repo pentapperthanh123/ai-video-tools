@@ -1,6 +1,6 @@
 {
-  "mode": "custom",
-  "source": "bgm_ep13_silent_clouds.wav",
+  "mode": "library",
+  "source": "bgm_silent_clouds.wav",
   "duration_s": 108.715,
   "total_sec": 108.715,
   "gain_db": -15.5,
