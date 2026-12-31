@@ -2,14 +2,12 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { TopBar } from "../../sheet/chrome";
 import { ClockProvider, Sheet } from "../../sheet/kit";
-import { PageWipe } from "../../sheet/wipes";
 import { Episode3D, Stage3D } from "../../three/Stage3D";
 import { REF_W } from "../../tokens";
 import { CHAPTERS } from "./beats";
 import { Chapters } from "./chapters";
 import { SETS } from "./set";
 import { SHOTS } from "./shots";
-import { CH } from "./ui";
 
 export { SETS };
 const COVER = "covers/ep14.png";
@@ -25,9 +23,6 @@ export const Ep14Body: React.FC = () => {
       <ClockProvider value={t}>
         <Sheet u={width / REF_W}>
           <Chapters />
-          <PageWipe at={CH.c2.start} />
-          <PageWipe at={CH.c5.start} />
-          <PageWipe at={CH.c8.start} />
           <TopBar tag="TẬP 14" chapters={CHAPTERS} />
         </Sheet>
       </ClockProvider>

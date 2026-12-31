@@ -1,5 +1,5 @@
 {
-  "_doc": "BẢN KHUNG 31/12/2026: chưa khóa vào data/facts_lock.json. Các ý đã đọc bài gốc ngày 31/12/2026.",
+  "_doc": "Cập nhật 31/12/2026: đối chiếu bản kịch bản 8 chương (108.7s) với Trung tâm Lưu trữ quốc gia I (Châu bản triều Nguyễn), Phan Thanh Hải, Tuổi Trẻ, Phụ Nữ TP.HCM, Cổng TTĐT TP. Huế.",
   "sources": [
     {
       "id": "s1",
@@ -54,6 +54,24 @@
     },
     {
       "chapter": "c2",
+      "claim": "Khâm Thiên Giám soạn lịch từ tháng 2, khắc ván tháng 5 (in mỗi lần 1 tờ), tháng 9 nhận giấy vàng làm bìa, tháng 10 đóng dấu đóng quyển; năm 1809 Bắc Thành in 20.000 cuốn, Gia Định Thành in 13.001 cuốn",
+      "sources": [
+        "s1"
+      ],
+      "status": "verified",
+      "note": "Theo Châu bản triều Nguyễn & tài liệu lịch Hiệp Kỷ lưu trữ tại Trung tâm Lưu trữ quốc gia I (Gia Long thứ 8, 1809)."
+    },
+    {
+      "chapter": "c3",
+      "claim": "Lịch ghi tháng đủ/thiếu, ngày tốt/xấu, ngày kỵ cấm hát xướng tiệc tùng; năm 1842 thợ khắc được thưởng 3 tháng lương, năm 1849 lịch sai tháng 7-8 phải dâng sớ nhận tội",
+      "sources": [
+        "s1"
+      ],
+      "status": "verified",
+      "note": "Đối chiếu Châu bản triều Nguyễn lưu trữ tại Trung tâm Lưu trữ quốc gia I."
+    },
+    {
+      "chapter": "c4",
       "claim": "Ngọ Môn có 5 lối: giữa cho vua; Tả, Hữu Giáp môn cho quan văn, quan võ; hai cửa ngoài cho binh lính và voi ngựa",
       "sources": [
         "s2"
@@ -62,26 +80,17 @@
       "note": "Đã đọc bài gốc. Quy chế này áp dụng vào ngày lễ."
     },
     {
-      "chapter": "c3",
-      "claim": "Khâm Thiên Giám dâng lịch; lễ vào mồng 1 tháng Chạp; chuông trống trên lầu đổ hồi, vua lên lầu Ngũ Phụng ngồi",
-      "sources": [
-        "s1"
-      ],
-      "status": "verified",
-      "note": "Đã đọc bài gốc. Có năm lùi ngày hoặc giảm nghi thức (nhật thực 1879, quốc tang 1906), nên lời đọc nói \"theo lệ\"."
-    },
-    {
-      "chapter": "c3",
-      "claim": "Các quan lĩnh lịch của hạt mình, cấp phát cho xã dân",
+      "chapter": "c5",
+      "claim": "Khâm Thiên Giám dâng lịch; lễ vào mồng 1 tháng Chạp; chuông trống trên lầu đổ hồi, vua lên lầu Ngũ Phụng ngồi; đại thần quỳ xin, cả sân lạy 5 lạy; chia lịch theo bậc (quan lớn nhất 25 cuốn, mỗi làng 1 cuốn)",
       "sources": [
         "s1",
         "s3"
       ],
       "status": "verified",
-      "note": "Đã đọc bài gốc."
+      "note": "Đã đọc bài gốc. Có năm lùi ngày hoặc giảm nghi thức (nhật thực 1879, quốc tang 1906), nên lời đọc nói \"theo lệ\"."
     },
     {
-      "chapter": "c4",
+      "chapter": "c6",
       "claim": "Trước đó lễ làm ở điện Thái Hòa; tháng 12 năm Minh Mạng thứ 21 (1840) dời ra Ngọ Môn; lịch ban tới cả thần dân",
       "sources": [
         "s1",
@@ -91,8 +100,8 @@
       "note": "Bài Tuổi Trẻ ghi Tân Sửu 1841 vì đó là năm của cuốn lịch; lễ làm tháng Chạp trước đó."
     },
     {
-      "chapter": "c5",
-      "claim": "Năm 1889 (Thành Thái thứ nhất), các viên quan phụ trách bị xin phạt 11 roi vì binh lính đứng, đi lại lẫn lộn trong lễ Ban Sóc",
+      "chapter": "c7",
+      "claim": "Năm 1879 nhật thực mồng 1 nên dời sang mồng 2; năm 1889 (Thành Thái thứ nhất), các viên quan phụ trách bị đề nghị phạt 11 roi và 1 tháng lương vì binh lính đi lại lộn xộn trong lễ Ban Sóc",
       "sources": [
         "s1"
       ],
@@ -100,8 +109,8 @@
       "note": "Đã đọc bài gốc. Bản tấu là lời đề nghị, chưa rõ có thi hành, nên lời đọc nói \"bị đề nghị\"."
     },
     {
-      "chapter": "c6",
-      "claim": "Những năm gần đây lễ được tái hiện trước Ngọ Môn dịp đầu năm mới",
+      "chapter": "c8",
+      "claim": "Lễ Ban Sóc duy trì tới hết triều Nguyễn (1945); những năm gần đây lễ được tái hiện trước Ngọ Môn dịp đầu năm mới (2021, 2026)",
       "sources": [
         "s1",
         "s3",
@@ -121,8 +130,8 @@
     },
     {
       "id": "ban_soc_props",
-      "what": "Án vàng, bàn vàng, hòm lịch vẽ rồng, kiệu vua, voi ngự, ngựa ngự, chuông trống Lầu Ngũ Phụng, hoàng đế nhìn từ sau lưng, bàn soạn lịch, điện thoại, tấu sớ 1889",
-      "origin": "Dựng bằng Blender Python (assets/src/blender/build_ban_soc_props.py)",
+      "what": "Bộ đạo cụ hero dựng bằng Blender 5.3.1: hòm lịch chạm rồng nổi 3D (nắp bản lề), kiệu vua 2 tầng mái cong, án vàng phủ gấm, khay 3 nén bạc 1842, ấn rồng kim bảo, mộc bản khắc chữ, chuông đồng & trống đại Lầu Ngũ Phụng, điện thoại cầm tay và khung lịch 1945",
+      "origin": "Dựng bằng Blender Python (assets/src/blender/build_ban_soc_props.py -> models/ban_soc_props.glb)",
       "license": "Original"
     },
     {

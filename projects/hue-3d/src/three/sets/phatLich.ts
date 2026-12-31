@@ -2,7 +2,10 @@
 // green) with its upper pavilion; `kham`: the calendar office; `lang`: a village yard; `phong`: a room of today; `sach`: a table
 // top with one big calendar. People and actions are in phatLichStory.ts. World: front of the gate = +z, middle way at x = 0.
 import * as THREE from "three";
+import { staticFile } from "remotion";
+import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { ctex, stoneHD } from "../engine/paint";
+import { twoTone } from "../engine/shade";
 import { Batch, box, boxC, flat, glow, lam, rod } from "../kit";
 import { grove, tree } from "../props";
 import type { SetParams } from "../spec";
@@ -10,6 +13,79 @@ import { boardTex, C, CLOTH, clothTable, officeTex, panelTex, parapetTex, roof, 
 import { buildPhatLichStory, type PhatLichParams } from "./phatLichStory";
 import { THAI_HOA } from "./thaiHoa";
 import type { SetCtx, SetDef, SetInstance } from "./types";
+
+const BAN_SOC_GLB = "models/ban_soc_props.glb";
+let banSocPromise: Promise<GLTF> | null = null;
+let loadedBanSoc: GLTF | null = null;
+
+export const loadBanSocPropsModel = (): Promise<GLTF> => {
+  if (!banSocPromise) {
+    banSocPromise = new GLTFLoader().loadAsync(staticFile(BAN_SOC_GLB)).then((g) => {
+      loadedBanSoc = g;
+      return g;
+    });
+  }
+  return banSocPromise;
+};
+
+const BS_MAT_CACHE = new Map<string, THREE.Material>();
+const BS_COLORS: Readonly<Record<string, { color: string; phong?: boolean; spec?: string }>> = {
+  BS_Gold: { color: "#f2bd35", phong: true, spec: "#ffe494" },
+  BS_GoldBright: { color: "#ffd44f", phong: true, spec: "#fff2bd" },
+  BS_SilkYellow: { color: "#f5c93f" },
+  BS_Crimson: { color: "#c5342b" },
+  BS_CrimsonDark: { color: "#7a231f" },
+  BS_WoodDark: { color: "#6b3a22" },
+  BS_WoodCarve: { color: "#a3562e" },
+  BS_Bronze: { color: "#b98f3c", phong: true, spec: "#e6cf8b" },
+  BS_Silver: { color: "#dce4f0", phong: true, spec: "#ffffff" },
+  BS_SilverBright: { color: "#f2f6fc", phong: true, spec: "#ffffff" },
+  BS_DrumSkin: { color: "#fbeecb" },
+  BS_Paper: { color: "#fff6e0" },
+  BS_Porcelain: { color: "#e8f4ee", phong: true, spec: "#ffffff" },
+  BS_Bamboo: { color: "#dfb458" },
+  BS_Ink: { color: "#241c22" },
+  BS_PhoneBody: { color: "#282c38", phong: true, spec: "#808ca6" },
+  BS_Skin: { color: "#f7cfa9" },
+  BS_TealAccent: { color: "#2d8a82" },
+};
+
+const convertBanSocProp = (obj: THREE.Object3D) => {
+  obj.traverse((child) => {
+    const m = child as THREE.Mesh;
+    if (!m.isMesh) return;
+    const orig = Array.isArray(m.material) ? m.material : [m.material];
+    const next = orig.map((raw) => {
+      const std = raw as THREE.MeshStandardMaterial;
+      const key = std.name || "BS_Gold";
+      let cached = BS_MAT_CACHE.get(key);
+      if (!cached) {
+        const spec = BS_COLORS[key];
+        const col = spec ? new THREE.Color(spec.color) : std.color ? std.color.clone() : new THREE.Color("#f2bd35");
+        cached = spec?.phong
+          ? twoTone(new THREE.MeshPhongMaterial({ color: col, specular: spec.spec ?? "#e8d6a0", shininess: 48 }), 0.35)
+          : twoTone(new THREE.MeshLambertMaterial({ color: col }), 0.9);
+        BS_MAT_CACHE.set(key, cached);
+      }
+      return cached;
+    });
+    m.material = Array.isArray(m.material) ? next : next[0];
+    m.castShadow = true;
+    m.receiveShadow = true;
+  });
+};
+
+export const cloneBanSocProp = (name: string): THREE.Object3D | null => {
+  if (!loadedBanSoc) return null;
+  const src = loadedBanSoc.scene.getObjectByName(name);
+  if (!src) return null;
+  const copy = src.clone(true);
+  copy.position.set(0, 0, 0);
+  copy.rotation.set(0, 0, 0);
+  copy.scale.set(1, 1, 1);
+  convertBanSocProp(copy);
+  return copy;
+};
 
 /** measures other files stand things on */
 export const NM = { DECK: 5.6, SIDE: 4.7, ARM_X: 9.5, ARM_Z: 10, ARCH_Z: 5.2 } as const;
@@ -153,6 +229,7 @@ const table = (G: THREE.Group) => {
 
 export const PHAT_LICH: SetDef = {
   id: "phatLich",
+  preload: loadBanSocPropsModel,
   build: (ctx: SetCtx): SetInstance => {
     const G = new THREE.Group(), st = { cong: new THREE.Group(), kham: new THREE.Group(), lang: new THREE.Group(), phong: new THREE.Group(), sach: new THREE.Group() };
     for (const g of Object.values(st)) G.add(g);
@@ -175,7 +252,7 @@ export const PHAT_LICH: SetDef = {
 /** Điện Thái Hòa with the court of EP14 in it (the throne hall itself is the set of EP12) */
 export const THAI_HOA_LE: SetDef = {
   id: "thaiHoaLe",
-  preload: THAI_HOA.preload,
+  preload: () => Promise.all([THAI_HOA.preload?.(), loadBanSocPropsModel()]).then(() => undefined),
   build: (ctx) => {
     const base = THAI_HOA.build(ctx), G = new THREE.Group(), here = new THREE.Group(); G.add(base.group, here);
     const story = buildPhatLichStory({ cong: here, kham: here, lang: here, phong: here, sach: here }, true);
