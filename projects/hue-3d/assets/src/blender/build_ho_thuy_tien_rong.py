@@ -565,24 +565,24 @@ def build_all():
     finish_obj("Island_Base", bm, mats, root)
 
     # ------------------------------------------------------------------
-    # 2. BRIDGE_CAUSEWAY: 3 RADIAL BRIDGES (Y-layout)
+    # 2. BRIDGE_CAUSEWAY: 3 RADIAL BRIDGES (Y-layout) — extended to r=35.5 so all 3 connect flush onto the shore embankment & promenade!
     # ------------------------------------------------------------------
     bm = bmesh.new()
     for ang in BRIDGE_ANGLES:
-        add_straight_bridge(bm, ang, 8.2, 32.5, 1.48, I_CL, I_CM, I_CD, I_DCLD)
+        add_straight_bridge(bm, ang, 8.2, 35.5, 1.48, I_CL, I_CM, I_CD, I_DCLD)
     finish_obj("Bridge_Causeway", bm, mats, root)
 
     # ------------------------------------------------------------------
-    # 3. SAFETY_SIGN (2025-2026 bridge safety barrier)
+    # 3. SAFETY_SIGN (2025-2026 bridge safety barrier at shore entrance of South bridge)
     # ------------------------------------------------------------------
     bm = bmesh.new()
     for sx in (-1.25, 0.0, 1.25):
-        add_cyl(bm, (sx, -31.2, 2.02), 0.07, 0.07, 1.10, 10, I_RL)
-    add_rod(bm, (-1.25, -31.2, 2.38), (1.25, -31.2, 2.38), 0.055, 0.055, 8, I_SY)
-    add_cyl(bm, (1.95, -30.8, 2.55), 0.08, 0.08, 2.3, 10, I_RL)
-    add_box(bm, (1.95, -30.8, 3.45), (1.50, 0.14, 0.98), I_SY, bevel=0.03)
-    add_box(bm, (1.95, -30.87, 3.62), (1.28, 0.06, 0.34), I_SR, bevel=0.01)
-    add_box(bm, (1.95, -30.87, 3.22), (1.12, 0.05, 0.12), I_CD)
+        add_cyl(bm, (sx, -34.2, 2.02), 0.07, 0.07, 1.10, 10, I_RL)
+    add_rod(bm, (-1.25, -34.2, 2.38), (1.25, -34.2, 2.38), 0.055, 0.055, 8, I_SY)
+    add_cyl(bm, (1.95, -33.8, 2.55), 0.08, 0.08, 2.3, 10, I_RL)
+    add_box(bm, (1.95, -33.8, 3.45), (1.50, 0.14, 0.98), I_SY, bevel=0.03)
+    add_box(bm, (1.95, -33.87, 3.62), (1.28, 0.06, 0.34), I_SR, bevel=0.01)
+    add_box(bm, (1.95, -33.87, 3.22), (1.12, 0.05, 0.12), I_CD)
     finish_obj("Safety_Sign", bm, mats, root)
 
     # ------------------------------------------------------------------
@@ -633,18 +633,17 @@ def build_all():
         ph = (k / 7) * math.pi
         add_curved_shell_uv(bm, dome_c, 6.12, 6.29, ph - 0.026, ph + 0.026, 0.02, 1.48, 2, 10, I_CL, smooth=False)
 
-    # 3 Circular Interior Floor Slabs + Glowing Fish-Painted Aquarium Tanks
-    for fz, fr in ((1.65, 5.60), (5.05, 5.72), (7.95, 4.82)):
+    # 3 Circular Interior Floor Slabs + Glowing Fish-Painted Aquarium Tanks (kept strictly inside dome shell!)
+    for fz, fr, tr, th in ((1.65, 5.60, 4.88, 2.08), (5.05, 5.72, 4.95, 2.08), (7.95, 4.05, 2.75, 1.55)):
         add_cyl(bm, (0, 0, fz), fr, fr, 0.24, 32, I_CL, smooth=False)
         for tk in range(6):
             am = 0.25 + (tk / 5) * (math.pi - 0.50)
-            tr = fr - 0.72
             px, py = math.cos(am) * tr, math.sin(am) * tr
             rot_t = Euler((0, 0, am - math.pi / 2))
-            add_box(bm, (px, py, fz + 1.35), (1.56, 0.52, 2.08), I_CD, rot=rot_t, bevel=0.04)
-            tc = Vector((math.cos(am) * (tr - 0.27), math.sin(am) * (tr - 0.27), fz + 1.38))
+            add_box(bm, (px, py, fz + th * 0.65), (1.56 if tr > 3.5 else 1.18, 0.52, th), I_CD, rot=rot_t, bevel=0.04)
+            tc = Vector((math.cos(am) * (tr - 0.27), math.sin(am) * (tr - 0.27), fz + th * 0.66))
             rm = rot_t.to_matrix()
-            hw, hh = 0.68, 0.84
+            hw, hh = (0.68 if tr > 3.5 else 0.50), th * 0.40
             ft = bm.faces.new((
                 bm.verts.new(tc + rm @ Vector((-hw, 0, -hh))),
                 bm.verts.new(tc + rm @ Vector((hw, 0, -hh))),
@@ -745,12 +744,12 @@ def build_all():
         Vector((-5.5, 0.5, 7.6)),     # Broad muscular back pressed directly onto left dome slope!
         Vector((-4.0, 0.5, 10.1)),    # Thick arched upper back hugging dome tightly (ZERO gap!)
         Vector((-2.3, 0.6, 12.6)),    # Broad muscular neck curving cleanly behind jaw
-        Vector((-0.9, 0.65, 14.55)),  # Thick upper nape meeting rear skull seamlessly
-        HP(0.0, -1.15, 0.45),         # Monotonic entry directly inside cranium core!
+        Vector((-0.8, 0.60, 14.65)),  # Thick upper nape meeting rear skull seamlessly
+        HP(0.0, -0.35, 0.65),         # Sweep deep INSIDE cranium core so rear skull & nape are ONE continuous mesh!
     ]
-    # Broad, monumental sculptural proportions matching real_ref_02.jpg (much stockier & mightier than V3!)
-    ctrl_rx = [0.60, 0.95, 1.28, 1.48, 1.72, 2.28, 2.85, 2.55, 2.18, 1.88, 1.66, 1.54]
-    ctrl_ry = [0.62, 0.98, 1.22, 1.38, 1.62, 2.18, 2.72, 2.42, 2.08, 1.80, 1.60, 1.48]
+    # Broad, monumental sculptural proportions matching real_ref_02.jpg & overhead flycam photo!
+    ctrl_rx = [0.60, 0.95, 1.28, 1.48, 1.72, 2.28, 2.85, 2.55, 2.18, 1.92, 1.84, 1.78]
+    ctrl_ry = [0.62, 0.98, 1.22, 1.38, 1.62, 2.18, 2.72, 2.42, 2.08, 1.84, 1.74, 1.56]
 
     smooth_body = catmull_rom(ctrl_body, samples_per_seg=3)
     body_rx = interp_list(ctrl_rx, len(smooth_body))
@@ -774,19 +773,23 @@ def build_all():
     ):
         add_sphere(bm_org, (cx, cy, cz), 1.0, I_DCLD, scale=(rx, ry, rz), segs=14, rings=9, uv_scale=0.16)
 
-    # C. SOLID SCULPTED ANTIQUE-OCHRE CLOUD-SCROLL THROAT PEDESTAL sitting directly atop the dome apex (`Z = 11.0 .. 14.3`)!
-    #    Open arched relief columns + sculpted swirling cloud collar — cleanly concealing interior, matching bvh_04.jpg!
-    for sx in (-1.12, 1.12):
-        ped_pts = catmull_rom([
-            Vector((sx * 0.92, -0.55, 11.02)),
-            Vector((sx * 1.14, -0.95, 12.35)),
-            Vector((sx * 0.88, -0.98, 13.95)),
-        ], 3)
-        add_swept_tube_uv(bm_org, ped_pts, [(0.52, 0.54)] * len(ped_pts), 12, I_DO, uv_u_rep=1.0, uv_v_per_m=0.38)
-    # Sculpted cloud-scroll arch framing the open neck window (exact detail of bvh_04.jpg!)
-    for cz, rad_s in ((11.35, 0.56), (13.65, 0.52)):
-        for sx in (-1.18, -0.45, 0.45, 1.18):
-            add_sphere(bm_org, (sx * 0.88, -1.02, cz), rad_s, I_DO, scale=(1.12, 0.72, 0.78), segs=10, rings=7, uv_scale=0.30)
+    # C. BROAD SCULPTED STONE NECK & CLOUD-SCROLL THROAT COLUMN sealing the dome apex (`Z = 10.95 .. 15.6`)!
+    #    Completely encloses rear skull, jaw hinge & throat underside so NO joint gap is visible from overhead/rear/side flycam!
+    ped_pts = catmull_rom([
+        Vector((0.0, -0.05, 10.95)),
+        Vector((-0.08, 0.05, 12.60)),
+        Vector((-0.06, -0.02, 14.30)),
+        HP(0.0, -0.45, 0.15),
+    ], 3)
+    ped_rx = interp_list([1.52, 1.46, 1.42, 1.45], len(ped_pts))
+    ped_ry = interp_list([1.28, 1.24, 1.20, 1.22], len(ped_pts))
+    add_swept_tube_uv(bm_org, ped_pts, list(zip(ped_rx, ped_ry)), 16, I_DSC, m_belly=I_DO, uv_u_rep=1.1, uv_v_per_m=0.28)
+    for cz, rad_s in ((11.30, 0.62), (12.65, 0.56), (13.95, 0.58)):
+        for sx in (-0.88, 0.0, 0.88):
+            add_sphere(bm_org, (sx, -0.32, cz), rad_s, I_DCLD, scale=(1.18, 0.88, 0.78), segs=10, rings=7, uv_scale=0.30)
+    # Rear skull-to-neck transition bolster sealing any seam behind ears, horns & jaw hinge (kept behind fy=0.10!)
+    add_sphere(bm_org, HP(0.0, -0.95, 0.15), 1.0, I_DSC, scale=(1.88, 1.35, 1.55), segs=14, rings=10, uv_scale=0.20)
+    add_sphere(bm_org, HP(0.0, -0.85, -0.55), 1.0, I_DO, scale=(1.58, 1.00, 1.05), segs=12, rings=8, uv_scale=0.22)
 
     # D. POWERFUL SCULPTED FORELEG sweeping cleanly down from the crouching shoulder & CLUTCHING the cloud parapet (`bvh_04.jpg` + `real_ref_02.jpg`!)
     leg_ctrl = [
@@ -828,7 +831,7 @@ def build_all():
     sk_rad = list(zip(interp_list(skull_rx, len(sk_smooth)), interp_list(skull_ry, len(sk_smooth))))
     add_swept_tube_uv(
         bm_org, sk_smooth, sk_rad, segs=20, m_idx=I_DSC,
-        uv_u_rep=1.0, uv_v_per_m=0.22, smooth=True, sculpt_profile="muzzle",
+        uv_u_rep=1.0, uv_v_per_m=0.22, smooth=True, cap_start=False, sculpt_profile="muzzle",
     )
 
     # Sculpted flared nostrils, heavy arched stone brows & smooth eyelids (ALL unified silver-limestone harmony!)
@@ -863,24 +866,14 @@ def build_all():
             [0.15] * 5, 8, I_DCLD,
         )
 
-        # Carved cheek scroll behind jaw hinge
+        # Carved cheek scroll tucked cleanly behind jaw hinge
         cheek_pts = catmull_rom([
-            HP(s * 1.76, 0.46, 0.64),
-            HP(s * 2.02, -0.40, 0.92),
-            HP(s * 1.92, -1.10, 0.52),
-            HP(s * 1.65, -0.75, 0.18),
+            HP(s * 1.72, 0.46, 0.68),
+            HP(s * 1.94, -0.32, 0.92),
+            HP(s * 1.82, -0.92, 0.62),
+            HP(s * 1.52, -0.58, 0.46),
         ], 2)
-        add_swept_tube_uv(bm_org, cheek_pts, interp_list([0.30, 0.34, 0.26, 0.18], len(cheek_pts)), 9, I_DCLD)
-
-    # Graceful S-CURVED UPTURNED NOSE TENDRIL / WHISKER HORN (`bvh_04.jpg` + `real_ref_02.jpg`!)
-    nose_s = catmull_rom([
-        HP(0.0, 4.65, 1.58),
-        HP(0.0, 4.42, 2.18),
-        HP(0.0, 4.86, 2.75),
-        HP(0.0, 5.42, 2.88),
-        HP(0.0, 5.68, 2.58),
-    ], 3)
-    add_swept_tube_uv(bm_org, nose_s, interp_list([0.18, 0.14, 0.10, 0.065, 0.032], len(nose_s)), 8, I_DC)
+        add_swept_tube_uv(bm_org, cheek_pts, interp_list([0.28, 0.32, 0.25, 0.18], len(cheek_pts)), 9, I_DCLD)
 
     # WIDE OPEN SCULPTED LOWER JAW (built-in flat top floor + sculpted deep stone chin — ZERO glued-on bar!)
     jaw_ctrl = [
@@ -895,18 +888,17 @@ def build_all():
         interp_list([1.74, 1.56, 1.38, 1.14, 0.65], len(jaw_smooth)),
         interp_list([0.62, 0.56, 0.54, 0.48, 0.34], len(jaw_smooth)),
     ))
-    add_swept_tube_uv(bm_org, jaw_smooth, jaw_rad, 16, I_DSC, m_belly=I_DO, uv_u_rep=1.0, uv_v_per_m=0.28, sculpt_profile="lower_jaw")
+    add_swept_tube_uv(bm_org, jaw_smooth, jaw_rad, 16, I_DSC, m_belly=I_DO, uv_u_rep=1.0, uv_v_per_m=0.28, cap_start=False, sculpt_profile="lower_jaw")
 
     finish_obj("Dragon_OrganicSculpt", bm_org, mats, dragon_grp, subsurf=1)
 
     # ---- PART 6B: CRISP SCULPTED DETAILS (EYES, UNIFIED MANE COMB, CHIN FINS, TEETH, DORSAL & TAIL CRESTS) ----
     bm_det = bmesh.new()
 
-    # 1. Realistic shadowed concrete interior viewing balcony floor inside open jaws (`bvh_04.jpg`!)
+    # 1. Shadowed concrete interior mouth floor & recessed rear throat wall sealing mouth interior from all angles!
     yaw_head = math.atan2(fwd.y, fwd.x) + math.pi / 2
-    add_box(bm_det, HP(0.0, 2.02, -1.10), (2.35, 4.05, 0.24), I_DM, rot=Euler((0.02, 0, yaw_head)), bevel=0.03)
-    for sx in (-0.96, 0.96):
-        add_rod(bm_det, HP(sx, 0.40, -0.96), HP(sx, 3.60, -0.96), 0.042, 0.042, 6, I_RL)
+    add_box(bm_det, HP(0.0, 1.80, -1.33), (1.42, 3.00, 0.14), I_DM, rot=Euler((0.02, 0, yaw_head)), bevel=0.02)
+    add_box(bm_det, HP(0.0, 0.55, -0.28), (1.76, 0.90, 1.85), I_DM, rot=Euler((0.0, 0, yaw_head)), bevel=0.05)
 
     # 2. Refined Sculpted Dragon Eyes (subtle architectural golden-amber iris + dark slit pupil, NEVER neon!)
     for s in (-1.0, 1.0):
@@ -929,8 +921,17 @@ def build_all():
         ant_tine1 = catmull_rom([HP(s * 1.32, -0.65, 3.05), HP(s * 1.36, 0.08, 3.72), HP(s * 1.25, 0.42, 4.18)], 2)
         add_swept_tube_uv(bm_det, ant_tine1, interp_list([0.18, 0.12, 0.045], len(ant_tine1)), 8, I_DC)
 
-    # 3. MAJESTIC PARALLEL SWEEPING STONE FLAME MANE (18 rhythmic curved blades matching real_ref_02.jpg & bvh_04.jpg!)
-    #    Harmonious pale silver-stone (`I_DCLD` / `I_DSC`) with only soft weathered sandstone (`I_DO`) on lower-throat tips!
+    # Graceful S-curved upturned nose horn/tendril (in bm_det with subsurf=0 like antlers so it never pinches!)
+    nose_s = catmull_rom([
+        HP(0.0, 4.52, 1.44),
+        HP(0.0, 4.48, 1.98),
+        HP(0.0, 4.78, 2.46),
+        HP(0.0, 5.22, 2.66),
+        HP(0.0, 5.52, 2.44),
+    ], 3)
+    add_swept_tube_uv(bm_det, nose_s, interp_list([0.21, 0.16, 0.125, 0.09, 0.052], len(nose_s)), 10, I_DC)
+
+    # 3. MAJESTIC PARALLEL SWEEPING STONE FLAME MANE (dense center + nape mane blades sealing crown-to-spine!)
     mane_specs = [
         (0.00, 0.65, 2.22, 3.2, 1.30, 0.38, I_DCLD),
         (-0.98, 0.25, 2.14, 3.6, 1.25, 0.42, I_DCLD),
@@ -950,6 +951,9 @@ def build_all():
         (-1.55, -1.15, -0.52, 3.6, 0.30, 0.44, I_DCLD),
         (1.55, -1.15, -0.52, 3.6, 0.30, 0.44, I_DCLD),
         (0.00, -1.25, 1.92, 3.8, 0.95, 0.42, I_DCLD),
+        (-0.48, -1.38, 1.48, 3.4, 0.75, 0.42, I_DSC),
+        (0.48, -1.38, 1.48, 3.4, 0.75, 0.42, I_DSC),
+        (0.00, -1.68, 1.25, 3.0, 0.65, 0.44, I_DCLD),
     ]
     for rx0, fy0, uz0, mlen, lift, bw, m_i in mane_specs:
         sgn = 1.0 if rx0 >= 0 else -1.0
@@ -963,46 +967,80 @@ def build_all():
         ths = interp_list([0.16, 0.13, 0.08, 0.015], len(pts_m))
         add_sculpted_blade(bm_det, pts_m, ws, ths, right_h * sgn, m_i, smooth=True)
 
-    # 4. ICONIC SCULPTED CHIN BEARD BLADES (9 slender curved stone spikes emerging organically straight from jaw!)
+    # 4. ICONIC SCULPTED CHIN BEARD BLADES (9 slender curved stone spikes emerging cleanly from under-chin!)
     beard_specs = [
-        (0.00, 4.52, 1.70, 0.48, 0.25),
-        (-0.68, 4.12, 2.08, 0.65, 0.27),
-        (0.68, 4.12, 2.08, 0.65, 0.27),
-        (-1.02, 3.28, 2.75, 0.92, 0.31),
-        (1.02, 3.28, 2.75, 0.92, 0.31),
-        (-1.14, 2.38, 3.05, 1.12, 0.33),
-        (1.14, 2.38, 3.05, 1.12, 0.33),
-        (-1.16, 1.44, 2.52, 1.18, 0.28),
-        (1.16, 1.44, 2.52, 1.18, 0.28),
+        (0.00, 4.38, 1.45, 0.42, 0.22),
+        (-0.56, 3.96, 1.75, 0.56, 0.24),
+        (0.56, 3.96, 1.75, 0.56, 0.24),
+        (-0.84, 3.20, 2.15, 0.78, 0.26),
+        (0.84, 3.20, 2.15, 0.78, 0.26),
+        (-0.96, 2.36, 2.32, 0.92, 0.28),
+        (0.96, 2.36, 2.32, 0.92, 0.28),
+        (-0.98, 1.52, 1.98, 0.94, 0.24),
+        (0.98, 1.52, 1.98, 0.94, 0.24),
     ]
     for rx, fy, drop, sweep, bw in beard_specs:
         sgn = 1.0 if rx >= 0 else -1.0
         b_pts = catmull_rom([
-            HP(rx, fy, -1.48),
-            HP(rx * 1.02, fy - sweep * 0.28, -1.48 - drop * 0.42),
-            HP(rx * 0.97, fy - sweep * 0.72, -1.48 - drop * 0.78),
-            HP(rx * 0.88, fy - sweep, -1.48 - drop),
+            HP(rx, fy, -1.56),
+            HP(rx * 1.01, fy - sweep * 0.28, -1.56 - drop * 0.42),
+            HP(rx * 0.96, fy - sweep * 0.72, -1.56 - drop * 0.78),
+            HP(rx * 0.88, fy - sweep, -1.56 - drop),
         ], 2)
         ws = interp_list([bw, bw * 0.72, bw * 0.36, 0.02], len(b_pts))
-        ths = interp_list([0.12, 0.09, 0.055, 0.015], len(b_pts))
+        ths = interp_list([0.11, 0.085, 0.05, 0.015], len(b_pts))
         nh = right_h * sgn if abs(rx) > 0.1 else fwd
         add_sculpted_blade(bm_det, b_pts, ws, ths, nh, I_DCLD, smooth=True)
 
-    # 5. BOLD CLOSE-SET INTERLOCKING TEETH + 4 CURVED SABRE FANGS (`bvh_04.jpg`!)
+    # 5. BOLD CLOSE-SET INTERLOCKING TEETH + 4 CURVED SABRE FANGS EMBEDDED FLUSH INTO UPPER & LOWER JAWS!
+    def sample_jaw_curve(pts_list, rx_list, ry_list, fy_target: float):
+        for idx in range(len(pts_list) - 1):
+            y0, y1 = pts_list[idx][0], pts_list[idx + 1][0]
+            if (y0 <= fy_target <= y1) or (y1 <= fy_target <= y0):
+                u = (fy_target - y0) / (y1 - y0) if abs(y1 - y0) > 1e-6 else 0.0
+                return (
+                    pts_list[idx][1] + u * (pts_list[idx + 1][1] - pts_list[idx][1]),
+                    rx_list[idx] + u * (rx_list[idx + 1] - rx_list[idx]),
+                    ry_list[idx] + u * (ry_list[idx + 1] - ry_list[idx]),
+                )
+        return pts_list[-1][1], rx_list[-1], ry_list[-1]
+
+    sk_fy_z = [(-1.65, 0.55), (-0.30, 1.00), (1.10, 1.18), (2.35, 0.98), (3.65, 1.04), (4.55, 1.22), (4.95, 1.40)]
+    jw_fy_z = [(-1.00, -0.95), (0.78, -1.42), (2.60, -1.45), (4.18, -1.30), (4.78, -1.02)]
+    jw_rx = [1.74, 1.56, 1.38, 1.14, 0.65]
+    jw_ry = [0.62, 0.56, 0.54, 0.48, 0.34]
+
+    def upper_gum_at(fy_q: float):
+        zc, rx, ry = sample_jaw_curve(sk_fy_z, skull_rx, skull_ry, fy_q)
+        return (zc - 0.42 * ry + 0.36), rx * 0.70
+
+    def lower_gum_at(fy_q: float):
+        zc, rx, ry = sample_jaw_curve(jw_fy_z, jw_rx, jw_ry, fy_q)
+        return (zc + 0.36 * ry - 0.32), rx * 0.70
+
     for s in (-1.0, 1.0):
-        fu = catmull_rom([HP(s * 0.96, 4.22, 0.54), HP(s * 0.98, 4.32, 0.02), HP(s * 0.94, 4.18, -0.52)], 2)
-        add_swept_tube_uv(bm_det, fu, interp_list([0.26, 0.17, 0.035], len(fu)), 9, I_FG)
-        fl = catmull_rom([HP(s * 0.90, 3.94, -1.12), HP(s * 0.92, 4.00, -0.66), HP(s * 0.86, 3.90, -0.22)], 2)
-        add_swept_tube_uv(bm_det, fl, interp_list([0.22, 0.15, 0.035], len(fl)), 9, I_FG)
-        for k_t in range(7):
-            fy = 3.52 - k_t * 0.44
-            lat_u = 1.08 + k_t * 0.048
-            lat_l = 1.02 + k_t * 0.045
-            add_rod(bm_det, HP(s * lat_u, fy, 0.64), HP(s * (lat_u - 0.04), fy, 0.12), 0.175, 0.075, 7, I_FG, smooth=True)
-            add_rod(bm_det, HP(s * lat_l, fy - 0.14, -1.12), HP(s * (lat_l - 0.04), fy - 0.14, -0.66), 0.165, 0.070, 7, I_FG, smooth=True)
-    for rx in (-0.50, -0.17, 0.17, 0.50):
-        add_rod(bm_det, HP(rx, 4.52, 0.66), HP(rx, 4.56, 0.20), 0.15, 0.07, 6, I_FG, smooth=True)
-        add_rod(bm_det, HP(rx * 0.92, 4.30, -1.08), HP(rx * 0.92, 4.35, -0.66), 0.14, 0.065, 6, I_FG, smooth=True)
+        zu_f, rx_fu = upper_gum_at(4.02)
+        fu = catmull_rom([HP(s * (rx_fu * 0.96), 4.02, zu_f), HP(s * (rx_fu * 0.98), 4.10, 0.14), HP(s * (rx_fu * 0.93), 4.00, -0.44)], 2)
+        add_swept_tube_uv(bm_det, fu, interp_list([0.23, 0.15, 0.035], len(fu)), 9, I_FG)
+
+        zl_f, rx_fl = lower_gum_at(3.82)
+        fl = catmull_rom([HP(s * (rx_fl * 0.94), 3.82, zl_f), HP(s * (rx_fl * 0.95), 3.88, -0.72), HP(s * (rx_fl * 0.90), 3.78, -0.26)], 2)
+        add_swept_tube_uv(bm_det, fl, interp_list([0.20, 0.13, 0.035], len(fl)), 9, I_FG)
+
+        for k_t in range(5):
+            fy_u = 3.42 - k_t * 0.44
+            zu, lat_u = upper_gum_at(fy_u)
+            add_rod(bm_det, HP(s * lat_u, fy_u, zu), HP(s * (lat_u - 0.03), fy_u, 0.18), 0.150, 0.062, 7, I_FG, smooth=True)
+
+            fy_l = 3.24 - k_t * 0.43
+            zl, lat_l = lower_gum_at(fy_l)
+            add_rod(bm_det, HP(s * lat_l, fy_l, zl), HP(s * (lat_l - 0.03), fy_l, -0.76), 0.140, 0.058, 7, I_FG, smooth=True)
+
+    zu_inc, rx_iu = upper_gum_at(4.28)
+    zl_inc, rx_il = lower_gum_at(4.12)
+    for frac in (-0.52, -0.17, 0.17, 0.52):
+        add_rod(bm_det, HP(frac * rx_iu, 4.28, zu_inc), HP(frac * rx_iu, 4.34, 0.28), 0.135, 0.060, 6, I_FG, smooth=True)
+        add_rod(bm_det, HP(frac * rx_il, 4.12, zl_inc), HP(frac * rx_il, 4.18, -0.70), 0.125, 0.055, 6, I_FG, smooth=True)
 
     # 6. ELBOW FLAME TUFT + UNIFIED SWEEPING DORSAL SPINE FINS + DRAMATIC VERTICAL 7-FLAME TAIL FAN OVER GAZEBO (`real_ref_02.jpg`!)
     elbow = Vector((-5.9, -3.7, 3.8))
@@ -1023,9 +1061,9 @@ def build_all():
             side_d = Vector((0, 1, 0))
         side_d.normalize()
         up_d = side_d.cross(tan).normalized()
-        base_f = p + up_d * (body_ry[idx] * 0.85)
+        base_f = p + up_d * (body_ry[idx] * 0.62)
         u_prog = idx / n_sb
-        fh = 1.45 + 0.70 * math.sin(u_prog * math.pi)
+        fh = 1.65 + 0.75 * math.sin(u_prog * math.pi)
         fin_pts = catmull_rom([
             base_f,
             base_f + up_d * (fh * 0.55) - tan * (fh * 0.28),

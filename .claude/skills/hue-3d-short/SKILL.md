@@ -1,11 +1,29 @@
 ---
 name: hue-3d-short
-description: Quy trình hợp nhất có chọn lọc cho video 3D toon series Huế (project hue-3d, Remotion + Three.js, 9:16). Kết hợp phần kỹ thuật từ cartoon-3d-short, skill threejs cho hình khối procedural, remotion-best-practices, nhân vật Mèo Mệ 3D, lời đọc tiếng Việt toàn dân và âm thanh 5-bus 3D; loại bỏ các luật xung đột (English-only, bỏ phụ đề, foley giấy 2D, Kenney CC0). Dùng cho task visual, 3d, audio, qa của kênh 3D Huế.
+description: Quy trình hợp nhất có chọn lọc cho video 3D toon series Huế (project hue-3d, Remotion + Three.js, 9:16). Kết hợp phần kỹ thuật từ cartoon-3d-short, skill threejs cho hình khối procedural, remotion-best-practices, nhân vật Mèo Mệ 3D, lời đọc tiếng Việt toàn dân và âm thanh 5-bus 3D; loại bỏ các luật xung đột (English-only, bỏ phụ đề, foley giấy 2D, Kenney CC0). Phân cảnh phải diễn đúng việc trong lời đọc, không quay vòng quanh công trình. Dùng cho task visual, 3d, audio, qa của kênh 3D Huế, kể cả khi vẽ lại hoặc render lại một tập.
 ---
 
 # Hue 3D Short (hue-3d)
 
 Skill điều phối riêng cho kênh `hue-3d` (Remotion + `@remotion/three`, `1080×1920 @ 30fps`, `packs: []` với engine 3D nằm trong `projects/hue-3d/src/three/`). Skill này **mở rộng** framework chung `3d-scene.framework.md` và chỉ giữ phần riêng của kênh. Khi quy tắc của `cartoon-3d-short` (English-only, 2K, mix +3 dB, `bridge-stills.mjs`) hoặc `genre-comic-hue` (2D SVG, foley giấy) khác với tài liệu này, **tài liệu này thắng**. Mặc định `hue-3d` **tắt phụ đề đáy** (`show_subtitles: false`, `srtPath: ""`, không vẽ `<Captions />`), chỉ dùng chữ/thẻ lớn trên hình để tránh trùng nội dung và đè UI TikTok.
+
+## 0. Phân cảnh theo lời (làm trước khi viết `shots.ts`)
+
+**Bắt buộc đọc [phan-canh-theo-loi.md](references/phan-canh-theo-loi.md)** khi dựng mới, vẽ lại hoặc render lại hình của một tập. Tóm tắt:
+
+- Mỗi cụm lời có **một việc nhìn thấy được**, có người khi lời có người; động từ trong lời là động từ trên hình. Đổi góc quay quanh cùng một công trình không tính là cảnh mới.
+- Phân tích từng cụm lời rồi chọn kiểu diễn phù hợp (15 kiểu, ví dụ đo đếm, biến đổi, va chạm, bên trong, đông và vắng).
+- Hình cắt theo cụm từ (`say()`), cảnh thường dài 2–3,5 giây, hai cảnh liền nhau phải khác hẳn nhau.
+- Thử: tắt tiếng, che chữ mà vẫn đoán được câu đang kể gì. Không đạt thì vẽ lại, chưa render.
+
+**Quy trình bắt buộc** khi người dùng bảo dựng, vẽ lại, nâng cấp hay render lại một tập, dù họ không nhắc tới phân cảnh:
+
+1. **Phân tích:** `python projects/hue-3d/scripts/phan_canh.py <ep> --init`, chọn kiểu và điền việc cho từng cụm. Tập đã có `phan_canh.json` thì rà lại bảng cũ.
+2. **Chặn:** chạy `--check` tới khi ĐẠT.
+3. **Dựng:** viết người và việc ở `<địa danh>Story.ts`, `shots.ts` theo đúng `id` trong bảng, rồi `chapters.tsx`.
+4. **Soi:** ảnh thử lúc đầu cảnh và đúng đỉnh từng việc; sai thì về bước 3, việc không rõ thì về bước 1.
+5. **Tiếng, bìa, render, QA:** theo mục 4.
+6. **Báo:** số cảnh, các ngoại lệ, chỗ hình chưa bám được lời. Chỉ dừng hỏi giữa chừng khi thiếu dữ kiện hoặc phải đổi lời đọc.
 
 ## 1. Kiến trúc dựng hình kết hợp (3D Stage + 2D Poster Sheet)
 
@@ -58,8 +76,8 @@ Luật chung (lấy nét, bóng đổ, camera, khung 9:16, z-fighting, nhãn ph�
 Bất kỳ lúc nào sửa lời đọc `episodes/<ep>/vo.json` hoặc thời lượng/shot trong `src/episodes/<ep>/`, chạy lần lượt (thư mục tập phụ là `bonus_dau_thau_eiffel`, mã ngắn là `bonus`):
 
 1. **VO + Timing + Beats:** `python projects/hue-3d/episodes/<ep>/tools/build_vo.py` (kiểm trước bằng `--check`; cần `pnpm voice` đang chạy) để đồng bộ `out/vo_timing.json`, `assets/public/subtitles/<ep>.srt`, `src/episodes/<ep>/timing.ts`, `src/episodes/<ep>/beats.ts`.
-2. **Âm thanh:** `tools/synth_sfx.py` (khi đổi tiếng) → `tools/build_score.py` → `tools/build_cues.py` → `python scripts/studio.py mix --project hue-3d --ep <ep>` → `python scripts/studio.py qa-audio --project hue-3d --ep <ep>`. Bỏ bước này thì MP4 phát tiếng cũ, lệch thời lượng.
-3. **Soi khung trước render:** `node video/scripts/golden-frames.mjs` + `python projects/hue-3d/scripts/contact_sheet.py` kiểm tra vị trí camera, chữ, nhân vật; `python projects/hue-3d/scripts/qa_ui_chapters.py --ep <ep>` kiểm tràn chữ/safe-zone và `node --experimental-strip-types projects/hue-3d/scripts/qa_shots_proj.mjs --ep <ep>` kiểm `MASCOT_OFFSCREEN`. Khi sửa cảnh 3D hoặc nhãn động, render still ngay đúng giây có hiệu ứng/cận cảnh để soi z-fighting và phối cảnh.
+2. **Âm thanh:** `tools/synth_sfx.py` (khi đổi tiếng) → `tools/build_score.py` (bỏ qua nếu `sfx/score.json` ghi `"mode": "custom"`: nhạc do người dùng chọn) → `tools/build_cues.py` → `python scripts/studio.py mix --project hue-3d --ep <ep>` → `python scripts/studio.py qa-audio --project hue-3d --ep <ep>`. Bỏ bước này thì MP4 phát tiếng cũ, lệch thời lượng.
+3. **Soi khung trước render:** chạy `phan_canh.py <ep> --check` rồi qua hết mục "Điều kiện để render" của [phan-canh-theo-loi.md](references/phan-canh-theo-loi.md). Dựng ảnh thử (Git Bash, từ gốc repo): `STUDIO_PROJECT=hue-3d node video/scripts/golden-frames.mjs --entry video/src/index.ts --public projects/hue-3d/assets/public --composition <H3D-…> --frames <f1,f2,…> --out <thư mục tạm ngoài repo>`, rồi xem vị trí camera, chữ, nhân vật và việc đang diễn; `python projects/hue-3d/scripts/qa_ui_chapters.py --ep <ep>` kiểm tràn chữ/safe-zone và `node --experimental-strip-types projects/hue-3d/scripts/qa_shots_proj.mjs --ep <ep>` kiểm `MASCOT_OFFSCREEN`. Khi sửa cảnh 3D hoặc nhãn động, render still ngay đúng giây có hiệu ứng/cận cảnh để soi z-fighting và phối cảnh.
 4. **Bìa:** `python projects/hue-3d/scripts/make_cover.py <ep>` (bìa cũng là khung hình đầu của video, nên làm trước khi render).
 5. **Render & QA khép kín:**
    - `python scripts/studio.py render --project hue-3d --ep <ep>` (tự ghép tiếng từ `out/<ep>_master.wav` bằng `core/audio/remux_master.py`, đỉnh không vượt trần sau khi nén AAC)

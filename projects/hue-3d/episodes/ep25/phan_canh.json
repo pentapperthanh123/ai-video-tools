@@ -1,0 +1,453 @@
+{
+ "_doc": "Bảng phân cảnh 33 cảnh chi tiết của EP25 (Kinh thành Huế). Kiểm: python projects/hue-3d/scripts/phan_canh.py ep25 --check",
+ "canh": [
+  {
+   "id": "ngo_mon_nham",
+   "loi": "Rất nhiều người tưởng Ngọ Môn là cổng của Kinh thành Huế.",
+   "kieu": "doi_lap",
+   "viec": [
+    { "luc": "Ngọ Môn là cổng", "gi": "Con dấu đỏ và dấu gạch phủ nhận trước Ngọ Môn kèm lời thắc mắc của Mèo Mệ" }
+   ],
+   "nguoi": ["Mèo Mệ ngạc nhiên"],
+   "noi": "lầu Ngọ Môn",
+   "co": "can",
+   "anh_sang": "golden",
+   "tieng": "con dấu"
+  },
+  {
+   "id": "ba_vong",
+   "loi": "Thật ra Ngọ Môn chỉ là cổng vòng giữa, còn vòng ngoài có tới mười ba cửa.",
+   "kieu": "ben_trong",
+   "viec": [
+    { "luc": "vòng giữa", "gi": "Ba vòng thành tách tầng theo chiều cao kèm 3 nhãn chỉ lớp thành" },
+    { "luc": "mười ba cửa", "gi": "Mười ba chốt sáng bật lên quanh vòng ngoài" }
+   ],
+   "nguoi": ["Mèo Mệ cưỡi diều"],
+   "noi": "toàn Kinh thành",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "gió lướt"
+  },
+  {
+   "id": "mo_ke_trai_intro",
+   "loi": "Thậm chí có một cánh cửa vừa mới mở lại vào năm hai nghìn không trăm hai mươi sáu sau hơn một thế kỷ bị bịt kín.",
+   "kieu": "bien_doi",
+   "viec": [
+    { "luc": "mở lại vào năm", "gi": "Tường gạch chắn hạ xuống mở thông vòm cổng Kẻ Trài và bảng tên lật sang 2026" }
+   ],
+   "nguoi": ["Mèo Mệ chỉ tay", "người chạy xe máy"],
+   "noi": "cổng Kẻ Trài 1:1",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "ổ khóa sắt mở"
+  },
+  {
+   "id": "khoi_cong_1805",
+   "loi": "Khởi công năm một nghìn tám trăm linh năm thời vua Gia Long và hoàn chỉnh năm một nghìn tám trăm ba mươi hai thời Minh Mạng,",
+   "kieu": "bien_doi",
+   "viec": [
+    { "luc": "Khởi công", "gi": "Mô đất và tường thành mọc dần dọc bờ sông kèm bảng mốc Gia Long -> Minh Mạng" }
+   ],
+   "nguoi": ["nhóm dân phu"],
+   "noi": "công trường thành 1805",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "tiếng đầm đất"
+  },
+  {
+   "id": "dan_phu_1805",
+   "loi": "Kinh thành Huế là công trình quân sự lớn bậc nhất Việt Nam, huy động tới hàng vạn lượt binh lính và dân phu.",
+   "kieu": "dong_vang",
+   "viec": [
+    { "luc": "binh lính và dân phu", "gi": "8 dân phu khiêng đất bước lên bờ dốc và bậc đá tường thành 21m" }
+   ],
+   "nguoi": ["8 dân phu", "Mèo Mệ"],
+   "noi": "chân tường thành 1:1",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "bước chân thợ"
+  },
+  {
+   "id": "chu_vi_10km",
+   "loi": "Tổng chu vi thành dài khoảng mười cây số, ôm trọn năm trăm hai mươi héc-ta.",
+   "kieu": "do_dem",
+   "viec": [
+    { "luc": "mười cây số", "gi": "Vệt đo chu vi chạy khép trọn 4 mặt Kinh thành" }
+   ],
+   "nguoi": ["Mèo Mệ cưỡi diều"],
+   "noi": "bốn mặt Kinh thành",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "thước dây"
+  },
+  {
+   "id": "cat_lop_21m",
+   "loi": "Tường thành cao hơn sáu mét rưỡi nhưng dày tới hai mươi mốt mét, hai mặt xây gạch, ở giữa nện đất cực kỳ kiên cố.",
+   "kieu": "ben_trong",
+   "viec": [
+    { "luc": "dày tới hai mươi mốt mét", "gi": "Lõi đất nện phân tầng trượt tách khỏi hai vách gạch kèm thước đo 21m" }
+   ],
+   "nguoi": ["Mèo Mệ soi kính lúp"],
+   "noi": "mặt cắt tường 21m",
+   "co": "can",
+   "anh_sang": "golden",
+   "tieng": "đất trượt tách lớp"
+  },
+  {
+   "id": "phao_dai_24",
+   "loi": "Xây theo kiểu pháo đài Vô-băng, thân thành bẻ góc nhô ra tới hai mươi bốn pháo đài ngũ giác để đại bác bắn chéo không có góc chết.",
+   "kieu": "do_dem",
+   "viec": [
+    { "luc": "bắn chéo", "gi": "Các tia bắn chéo chữ X bật sáng giao nhau từ 24 mũi ngũ giác Vauban" }
+   ],
+   "nguoi": [],
+   "noi": "các mũi pháo đài Vauban",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "gió lướt",
+   "ly_do": "Sa bàn kỹ thuật nhìn từ trên cao minh họa tia bắn chéo của 24 pháo đài Vauban"
+  },
+  {
+   "id": "hao_nuoc",
+   "loi": "Bao bọc bên ngoài còn có vòng hào nước rộng ba mươi đến bốn mươi mét.",
+   "kieu": "dinh_vi",
+   "viec": [
+    { "luc": "hào nước rộng", "gi": "Thước đo căng ngang qua mặt Hộ Thành Hào 36m bên cầu đá" }
+   ],
+   "nguoi": ["Mèo Mệ đứng trên cầu"],
+   "noi": "hộ thành hào 1:1",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "nước vỗ hào"
+  },
+  {
+   "id": "ky_dai_phu_van_lau",
+   "loi": "Nhìn từ sông Hương vào là mặt tiền Kinh thành: chính giữa có Kỳ Đài ba tầng cao vút, phía trước là Phu Văn Lâu xây năm một nghìn tám trăm mười chín,",
+   "kieu": "dinh_vi",
+   "viec": [
+    { "luc": "Kỳ Đài ba tầng", "gi": "Nhãn Kỳ Đài 3 tầng bật sáng trên đỉnh cột cờ cao vút" },
+    { "luc": "Phu Văn Lâu", "gi": "Thẻ tên Phu Văn Lâu (1819) và 4 lính gác dựng bên bờ sông Hương" }
+   ],
+   "nguoi": ["4 lính gác", "Mèo Mệ chỉ tay"],
+   "noi": "quảng trường Kỳ Đài - Phu Văn Lâu 1:1",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "gió sông Hương"
+  },
+  {
+   "id": "cuu_vi_than_cong",
+   "loi": "hai bên đặt chín khẩu Cửu Vị Thần Công chia làm bốn mùa và ngũ hành.",
+   "kieu": "do_dem",
+   "viec": [
+    { "luc": "chín khẩu", "gi": "Nhóm 4 khẩu Tứ Thời và 5 khẩu Ngũ Hành hiện cận cảnh với 2 nhãn phân nhóm" }
+   ],
+   "nguoi": [],
+   "noi": "nhà súng Thần Công 1:1",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "tiếng đồng ngân",
+   "ly_do": "Cận cảnh đếm và phân nhóm 9 khẩu Cửu Vị Thần Công"
+  },
+  {
+   "id": "bon_cua_nam",
+   "loi": "Riêng mặt Nam trổ tới bốn cửa đường bộ. Kẹp hai bên Kỳ Đài là cửa Thể Nhơn và Quảng Đức, xưa dành cho hoàng gia.",
+   "kieu": "do_dem",
+   "viec": [
+    { "luc": "bốn cửa đường bộ", "gi": "Bốn cửa mặt Nam gắn nhãn thứ tự 1-4 dọc bờ nam" }
+   ],
+   "nguoi": [],
+   "noi": "toàn mặt Nam",
+   "co": "toan",
+   "anh_sang": "golden",
+   "tieng": "nhãn bật",
+   "ly_do": "Sa bàn đếm 4 cửa mặt Nam"
+  },
+  {
+   "id": "cua_ngan",
+   "loi": "Dân Huế gọi Thể Nhơn là Cửa Ngăn vì lính hay giăng dây ngăn dân mỗi khi vua đi qua.",
+   "kieu": "hanh_dong",
+   "viec": [
+    { "luc": "giăng dây ngăn dân", "gi": "Hai lính kéo dây chắn cổng cho kiệu vua qua trong khi nhóm người dân dừng chờ" }
+   ],
+   "nguoi": ["2 lính gác", "3 người dân chờ", "đoàn kiệu vua"],
+   "noi": "cổng Thể Nhơn 1:1",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "gỗ kẽo kẹt"
+  },
+  {
+   "id": "cua_sap_1953",
+   "loi": "Còn Quảng Đức bị trận lụt lớn năm một nghìn chín trăm năm mươi ba đánh sập vòm cửa, nên mang luôn tên Cửa Sập.",
+   "kieu": "va_cham",
+   "viec": [
+    { "luc": "đánh sập vòm cửa", "gi": "Nước lũ dâng cuộn và các mảng mái vọng lâu đổ ập xuống khi bảng tên lật thành Cửa Sập" }
+   ],
+   "nguoi": ["Mèo Mệ giật mình"],
+   "noi": "cổng Quảng Đức 1:1",
+   "co": "trung",
+   "anh_sang": "storm",
+   "tieng": "nước lũ và mái sập"
+  },
+  {
+   "id": "cua_nha_do",
+   "loi": "Hai cửa còn lại là Cửa Nhà Đồ gần kho binh khí,",
+   "kieu": "dinh_vi",
+   "viec": [
+    { "luc": "kho binh khí", "gi": "Nhãn kho binh khí bật sáng chỉ vào giá giáo mác đặt cạnh Cửa Nhà Đồ" }
+   ],
+   "nguoi": ["Mèo Mệ chỉ tay"],
+   "noi": "sân kho binh khí Nhà Đồ 1:1",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "tiếng gỗ đặt"
+  },
+  {
+   "id": "cua_thuong_tu",
+   "loi": "và Cửa Thượng Tứ sát nơi nuôi ngựa cho nhà vua.",
+   "kieu": "dinh_vi",
+   "viec": [
+    { "luc": "nuôi ngựa", "gi": "Ba con ngựa hoàng gia đứng ăn cạnh chuồng Thượng Tứ và thẻ tên bật lên" }
+   ],
+   "nguoi": ["3 ngựa vua", "Mèo Mệ chỉ ngựa"],
+   "noi": "chuồng ngựa Thượng Tứ 1:1",
+   "co": "can",
+   "anh_sang": "golden",
+   "tieng": "nhịp vó nhẹ"
+  },
+  {
+   "id": "cua_huu_1885",
+   "loi": "Vòng sang mặt Tây có ba cửa: Cửa Hữu nơi vua Hàm Nghi rút khỏi kinh thành năm một nghìn tám trăm tám mươi lăm phát chiếu Cần Vương,",
+   "kieu": "hanh_dong",
+   "viec": [
+    { "luc": "rút khỏi kinh thành", "gi": "Đoàn kiệu thắp đèn lồng lặng lẽ rời Cửa Hữu trong đêm 1885" },
+    { "luc": "chiếu Cần Vương", "gi": "Thẻ Chiếu Cần Vương bật sáng phía trên cổng đêm" }
+   ],
+   "nguoi": ["4 lính hộ giá", "kiệu rước"],
+   "noi": "cổng Cửa Hữu 1885",
+   "co": "trung",
+   "anh_sang": "night",
+   "tieng": "bước chân đêm"
+  },
+  {
+   "id": "chanh_tay_an_hoa",
+   "loi": "Cửa Chánh Tây ở giữa, và Cửa An Hòa hướng ra vùng chợ phía tây bắc.",
+   "kieu": "dinh_vi",
+   "viec": [
+    { "luc": "Cửa Chánh Tây", "gi": "Gắn thẻ chỉ Cửa Chánh Tây và hướng chợ An Hòa dọc tường phía Tây" }
+   ],
+   "nguoi": ["Mèo Mệ cưỡi diều"],
+   "noi": "cạnh Tây Kinh thành",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "gió lướt"
+  },
+  {
+   "id": "mat_bac_hau",
+   "loi": "Phía sau kinh thành là Cửa Hậu, đi kèm cửa phụ Trấn Bình Môn nối thẳng sang pháo đài Trấn Bình Đài.",
+   "kieu": "dinh_vi",
+   "viec": [
+    { "luc": "Trấn Bình Đài", "gi": "Đường mũi tên vàng nối Cửa Hậu - Trấn Bình Môn vượt hào sang Mang Cá" }
+   ],
+   "nguoi": [],
+   "noi": "góc Bắc - Đông Bắc",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "nhãn bật",
+   "ly_do": "Chuyển hướng sa bàn sang góc Đông Bắc"
+  },
+  {
+   "id": "dong_ba_ke_trai",
+   "loi": "Còn mặt Đông có Cửa Đông Ba sát chợ lớn nhất Huế, và Cửa Kẻ Trài gần khu đồn Mang Cá.",
+   "kieu": "dong_vang",
+   "viec": [
+    { "luc": "sát chợ lớn", "gi": "Nhãn Đông Ba và Kẻ Trài bật trên cổng bị đóng kín" }
+   ],
+   "nguoi": ["Mèo Mệ nhún vai"],
+   "noi": "cổng Kẻ Trài bị bít 1:1",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "nhịp phố Huế"
+  },
+  {
+   "id": "mo_ke_trai_2026",
+   "loi": "Bị đóng kín hơn một thế kỷ sau biến cố năm một nghìn tám trăm tám mươi lăm, mãi tới ngày ba mươi tháng năm năm hai nghìn không trăm hai mươi sáu cửa Kẻ Trài mới chính thức mở thông xe trở lại.",
+   "kieu": "bien_doi",
+   "viec": [
+    { "luc": "Bị đóng kín", "gi": "Tường chắn hạ xuống mở thông vòm cổng và bảng tên lật thành Mở thông xe 30/5/2026" },
+    { "luc": "mở thông xe", "gi": "Bốn xe máy nối đuôi chạy hai chiều qua cổng" }
+   ],
+   "nguoi": ["4 người chạy xe máy", "Mèo Mệ"],
+   "noi": "Cửa Kẻ Trài 2026",
+   "co": "can",
+   "anh_sang": "golden",
+   "tieng": "xe máy qua cổng"
+  },
+  {
+   "id": "hai_thuy_quan",
+   "loi": "Đủ mười cửa bộ và một cửa phụ rồi, nhưng Kinh thành vẫn còn hai cửa bí mật nằm ngay dưới mặt nước: Tây Thành Thủy Quan và Đông Thành Thủy Quan.",
+   "kieu": "ben_trong",
+   "viec": [
+    { "luc": "dưới mặt nước", "gi": "Cổng vòm đá bắc ngang kênh lộ rõ dưới ống kính lúp của Mèo Mệ" },
+    { "luc": "Đông Thành Thủy Quan", "gi": "Cánh cửa gỗ áp quan kéo nâng lên từ mặt nước" }
+   ],
+   "nguoi": ["Mèo Mệ đứng bờ kè"],
+   "noi": "vòm đá Thủy Quan",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "cửa gỗ kéo lên"
+  },
+  {
+   "id": "ngu_ha_thuyen",
+   "loi": "Hai cổng vòm đá lắp cửa gỗ này dẫn dòng sông Ngự Hà chảy xuyên giữa lòng kinh thành, vừa giúp thuyền chở lương vào nội đô, vừa chống ngập lụt và chặn đường thủy xâm nhập.",
+   "kieu": "hanh_dong",
+   "viec": [
+    { "luc": "thuyền chở lương", "gi": "Thuyền chở hàng lướt qua cổng vòm Thủy Quan kèm nhãn thuyền lương" },
+    { "luc": "chống ngập lụt", "gi": "Cửa gỗ áp quan hạ điều tiết mực nước dòng Ngự Hà" }
+   ],
+   "nguoi": [],
+   "noi": "sông Ngự Hà 1:1",
+   "co": "can",
+   "anh_sang": "golden",
+   "tieng": "tiếng mái chèo",
+   "ly_do": "Cận cảnh thuyền chở lương chạy minh họa giao thông và điều tiết nước Thủy Quan"
+  },
+  {
+   "id": "pho_xa_ngoai_thanh",
+   "loi": "Bước qua mười ba cửa ngoài mới chỉ vào tới phố xá quan dân ngày xưa.",
+   "kieu": "dong_vang",
+   "viec": [
+    { "luc": "phố xá quan dân", "gi": "Dân phố đi lại nhộn nhịp giữa khu nhà cửa vòng ngoài Kinh thành" }
+   ],
+   "nguoi": ["6 người dân đi bộ", "Mèo Mệ cưỡi diều"],
+   "noi": "phố xá vòng 1",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "nhịp phố Huế"
+  },
+  {
+   "id": "hoang_thanh_vong_2",
+   "loi": "Muốn tới nơi vua làm việc, phải đi tiếp vào vòng thứ hai là Hoàng thành, rộng hơn sáu trăm mét mỗi cạnh và chỉ có đúng bốn cửa.",
+   "kieu": "do_dem",
+   "viec": [
+    { "luc": "vòng thứ hai", "gi": "Lớp Hoàng thành nâng cao tách sáng trên sa bàn" },
+    { "luc": "đúng bốn cửa", "gi": "Bốn cửa Hoàng thành bật sáng trên các cạnh thành" }
+   ],
+   "nguoi": ["Mèo Mệ cưỡi diều"],
+   "noi": "vòng Hoàng thành",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "gió lướt"
+  },
+  {
+   "id": "ngo_mon_5_loi",
+   "loi": "Mặt Nam là Ngọ Môn dựng năm một nghìn tám trăm ba mươi ba, với năm lối đi phân cấp: lối giữa chỉ dành cho vua, hai lối bên cho quan văn võ, còn hai lối ngoài cùng cho binh lính và voi ngựa.",
+   "kieu": "ben_trong",
+   "viec": [
+    { "luc": "năm lối đi", "gi": "Kiệu vua ở giữa và quan văn võ tiến vào ba vòm chính Ngọ Môn" },
+    { "luc": "binh lính và voi ngựa", "gi": "Hai toán binh lính bước ra từ hai cổng cánh Tả Hữu Dịch Môn" }
+   ],
+   "nguoi": ["kiệu vua", "quan văn võ", "binh lính"],
+   "noi": "quảng trường Ngọ Môn 1:1",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "tiếng bước hành lễ"
+  },
+  {
+   "id": "hien_nhon_chuong_duc",
+   "loi": "Ba mặt còn lại chia vai rõ ràng: cửa Hiển Nhơn phía Đông cho quan văn và hoàng thân, cửa Chương Đức phía Tây cho quan võ, còn phía Bắc là cửa Hòa Bình.",
+   "kieu": "dinh_vi",
+   "viec": [
+    { "luc": "cửa Hiển Nhơn", "gi": "Mèo Mệ chỉ vào cổng tam quan khảm sành sứ Hiển Nhơn" },
+    { "luc": "cửa Chương Đức", "gi": "Bảng phân vai 3 mặt Đông Tây Bắc bật mở trên nền trời" }
+   ],
+   "nguoi": ["Mèo Mệ chỉ cổng"],
+   "noi": "cổng Hiển Nhơn 1:1",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "gió lướt"
+  },
+  {
+   "id": "thai_hoa_noi_that",
+   "loi": "Qua Điện Thái Hòa nơi thiết triều là chạm tới vòng thành trong cùng:",
+   "kieu": "ben_trong",
+   "viec": [
+    { "luc": "Điện Thái Hòa", "gi": "Ánh nắng rọi vào ngai vàng và bửu tán bên trong Điện Thái Hòa" }
+   ],
+   "nguoi": [],
+   "noi": "nội thất Điện Thái Hòa",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "gió nhẹ cung đình",
+   "ly_do": "Cảnh nội thất uy nghiêm chuyển vào Tử Cấm Thành"
+  },
+  {
+   "id": "tu_cam_thanh",
+   "loi": "Tử Cấm Thành, khu vực bất khả xâm phạm của vua và hậu cung, khép kín trong vòng tường cao hơn ba mét bảy.",
+   "kieu": "do_dem",
+   "viec": [
+    { "luc": "Tử Cấm Thành", "gi": "Vòng tường gạch son khép kín xuất hiện quanh Đại Cung Môn" },
+    { "luc": "ba mét bảy", "gi": "Thước đo dựng dọc bức tường gạch son cao đúng 3,72 m" }
+   ],
+   "nguoi": ["Mèo Mệ đứng đo tường"],
+   "noi": "tường Tử Cấm Thành 1:1",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "thước dây"
+  },
+  {
+   "id": "dai_cung_mon",
+   "loi": "Cửa chính Đại Cung Môn cùng nhiều cung điện bên trong từng bị tàn phá năm một nghìn chín trăm bốn mươi bảy, và hiện nay đang trong dự án nghiên cứu, phục dựng trở lại.",
+   "kieu": "bien_doi",
+   "viec": [
+    { "luc": "tàn phá", "gi": "Nền gạch đổ nát 1947 chuyển sang hệ khung cột kèo gỗ vàng phục dựng 2026" }
+   ],
+   "nguoi": [],
+   "noi": "nền Đại Cung Môn",
+   "co": "can",
+   "anh_sang": "storm",
+   "tieng": "gỗ dựng khung",
+   "ly_do": "Diễn biến kiến trúc Đại Cung Môn 1947 -> 2026"
+  },
+  {
+   "id": "di_dan_thuong_thanh",
+   "loi": "Sau khi được U-nét-cô công nhận di sản thế giới năm một nghìn chín trăm chín mươi ba, Huế bước vào cuộc di dân lịch sử từ năm hai nghìn không trăm mười chín để giải tỏa hàng nghìn hộ dân trên Thượng Thành và các Eo Bầu.",
+   "kieu": "dong_vang",
+   "viec": [
+    { "luc": "giải tỏa hàng nghìn hộ dân", "gi": "Các cụm nhà dân rút xuống khỏi Thượng Thành và biểu đồ 1993 - 2019 chạy lên" },
+    { "luc": "Thượng Thành và các Eo Bầu", "gi": "Dải công viên cỏ xanh mở ra trên đỉnh thành cổ" }
+   ],
+   "nguoi": ["Mèo Mệ cưỡi diều"],
+   "noi": "Thượng Thành và Eo Bầu",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "gió lướt"
+  },
+  {
+   "id": "ket_2026",
+   "loi": "Đến cuối năm hai nghìn không trăm hai mươi sáu, bờ thành cổ cùng những cánh cửa từng ngủ quên như Cửa Kẻ Trài đang dần trở lại.",
+   "kieu": "bien_doi",
+   "viec": [
+    { "luc": "bờ thành cổ", "gi": "Cổng Kẻ Trài sáng đèn nắng chiều kèm dấu mộc Thành cổ hồi sinh" },
+    { "luc": "đang dần trở lại", "gi": "Dòng xe cộ chạy qua vòm cổng Kẻ Trài vừa thông xe" }
+   ],
+   "nguoi": ["người đi xe máy", "Mèo Mệ"],
+   "noi": "Cửa Kẻ Trài hoàng hôn",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "xe qua cổng"
+  },
+  {
+   "id": "cau_hoi_ket",
+   "loi": "Lần tới tới Huế, bạn muốn đi qua Thượng Tứ, Đông Ba, Ngọ Môn, hay thử Cửa Kẻ Trài vừa mở?",
+   "kieu": "so_sanh",
+   "viec": [
+    { "luc": "Thượng Tứ, Đông Ba", "gi": "Bốn thẻ lựa chọn 4 cửa bật sáng trên toàn cảnh Kinh thành" }
+   ],
+   "nguoi": ["Mèo Mệ vẫy tay"],
+   "noi": "toàn cảnh Kinh thành hoàng hôn",
+   "co": "toan",
+   "anh_sang": "golden",
+   "tieng": "con dấu chốt"
+  }
+ ]
+}

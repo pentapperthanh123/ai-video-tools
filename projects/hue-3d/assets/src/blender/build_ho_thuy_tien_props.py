@@ -302,15 +302,13 @@ def build_all():
     mv_grp.parent = root
 
     bm_mv = bmesh.new()
-    # Aim twin golden cinema searchlights crisscrossing UP into the night sky behind/above the dragon (never washing out dragon face!)
+    # Cinema tripod lamps + dolly rig on South promenade (light cones omitted so night sky & dragon stay clean!)
     for sx, sy, yaw in ((-4.4, 0.4, -0.36), (4.6, 0.8, 0.34)):
         for a in (0, 2.09, 4.18):
             add_rod(bm_mv, (sx, sy, 1.5), (sx + math.cos(a) * 0.95, sy + math.sin(a) * 0.95, 0.0), 0.045, 0.038, 6, I_STL)
         add_cyl(bm_mv, (sx, sy, 2.3), 0.05, 0.045, 2.4, 8, I_STL)
         add_box(bm_mv, (sx, sy, 3.55), (0.82, 0.92, 0.72), I_STL, rot=Euler((0.56, 0, yaw)), bevel=0.04)
         add_box(bm_mv, (sx, sy + 0.46, 3.82), (0.64, 0.10, 0.56), I_SGL, rot=Euler((0.56, 0, yaw)))
-        beam_dir = Vector((-math.sin(yaw) * 0.82, math.cos(yaw) * 0.82, 0.57)).normalized()
-        add_rod(bm_mv, Vector((sx, sy, 3.72)) + beam_dir * 0.6, Vector((sx, sy, 3.72)) + beam_dir * 38.0, 0.34, 2.6, 16, I_SBM, smooth=True)
 
     for dy in (-0.50, 0.50):
         add_rod(bm_mv, (-2.0, dy, 0.06), (2.0, dy, 0.06), 0.045, 0.045, 6, I_STL)

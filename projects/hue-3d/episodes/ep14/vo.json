@@ -1,10 +1,10 @@
 {
   "_doc": [
-    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep14-cau-noi-bao-dai-khong-doc-o-ngo-mon/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
-    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md."
+    "EP14 (Lễ Ban Sóc ở Ngọ Môn): lời lấy từ content/hue-3d/03_scripts/2026-12-31_ep14-ngo-mon-vua-phat-lich/script.md, giọng hai-dang toàn dân.",
+    "Đã đối chiếu dữ kiện với data/facts_lock.json#ep14_lock."
   ],
   "ep": "ep14",
-  "version": 0,
+  "version": 2,
   "engine": "vieneu",
   "voice": "hai-dang",
   "tempo": 1.0,
@@ -16,43 +16,54 @@
   "chapters": [
     {
       "id": "c1",
-      "title": "Câu nói nổi tiếng"
+      "title": "Lễ phát lịch"
     },
     {
       "id": "c2",
-      "title": "Dò lại bản chiếu"
+      "title": "Làm ra cuốn lịch"
     },
     {
       "id": "c3",
-      "title": "Vậy ở đâu ra?"
+      "title": "Trong lịch có gì"
     },
     {
       "id": "c4",
-      "title": "Sớm hơn 13 ngày"
+      "title": "Năm lối đi"
     },
     {
       "id": "c5",
-      "title": "Câu thật, cảnh ghép"
+      "title": "Vua ban lịch"
+    },
+    {
+      "id": "c6",
+      "title": "Dời ra trước cổng"
+    },
+    {
+      "id": "c7",
+      "title": "Những năm trục trặc"
+    },
+    {
+      "id": "c8",
+      "title": "Bây giờ"
     }
   ],
   "scenes": [
     {
       "id": "ep14-c1-s1",
       "chapter": "c1",
-      "displayText": "“Làm dân một nước độc lập, hơn làm vua một nước nô lệ.” Câu này hay được gắn với lễ thoái vị của vua Bảo Đại. Nhưng hôm đó, ông không hề đọc nó.",
-      "spokenText": "Làm dân một nước độc lập, hơn làm vua một nước nô lệ. Câu này hay được gắn với lễ thoái vị của vua Bảo Đại. Nhưng hôm đó, ông không hề đọc nó.",
-      "text": "Làm dân một nước độc lập, hơn làm vua một nước nô lệ. Câu này hay được gắn với lễ thoái vị của vua Bảo Đại. Nhưng hôm đó, ông không hề đọc nó.",
+      "displayText": "Ngày xưa ở Huế, có hẳn một buổi lễ chỉ để phát lịch. Người ban lịch là vua. Nơi làm lễ chính là đây: cổng Ngọ Môn.",
+      "spokenText": "Ngày xưa ở Huế, có hẳn một buổi lễ chỉ để phát lịch. Người ban lịch là vua. Nơi làm lễ chính là đây: cổng Ngọ Môn.",
+      "text": "Ngày xưa ở Huế, có hẳn một buổi lễ chỉ để phát lịch. Người ban lịch là vua. Nơi làm lễ chính là đây: cổng Ngọ Môn.",
       "captions": [
-        "“Làm dân một nước độc lập,",
-        "hơn làm vua một nước nô lệ.”",
-        "Câu này hay được gắn với",
-        "lễ thoái vị của vua Bảo Đại.",
-        "Nhưng hôm đó, ông không hề đọc nó."
+        "Ngày xưa ở Huế,",
+        "có hẳn một buổi lễ chỉ để phát lịch.",
+        "Người ban lịch là vua.",
+        "Nơi làm lễ chính là đây: cổng Ngọ Môn."
       ],
       "phrases": [
         {
-          "say": "Làm dân một nước độc lập, hơn làm vua một nước nô lệ.",
-          "pause": 0.26,
+          "say": "Ngày xưa ở Huế, có hẳn một buổi lễ chỉ để phát lịch.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
@@ -64,12 +75,12 @@
           "delivery": {
             "style": "mo_dau",
             "energy": 3,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "kịch bản dài v2"
           }
         },
         {
-          "say": "Câu này hay được gắn với lễ thoái vị của vua Bảo Đại.",
-          "pause": 0.26,
+          "say": "Người ban lịch là vua.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
@@ -79,13 +90,13 @@
           "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "ke",
+            "style": "bat_ngo",
             "energy": 3,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "kịch bản dài v2"
           }
         },
         {
-          "say": "Nhưng hôm đó, ông không hề đọc nó.",
+          "say": "Nơi làm lễ chính là đây: cổng Ngọ Môn.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.86,
@@ -97,45 +108,45 @@
           "take": 1,
           "delivery": {
             "style": "ke",
-            "energy": 3,
-            "why": "nháp, chỉnh khi thu giọng"
+            "energy": 2,
+            "why": "kịch bản dài v2"
           }
         }
       ],
-      "gap_after_sec": 0.2
+      "gap_after_sec": 0.24
     },
     {
       "id": "ep14-c1-s2",
       "chapter": "c1",
-      "displayText": "Chiều 30 tháng 8 năm 1945, trước Ngọ Môn có hàng vạn người. Vua Bảo Đại đọc chiếu thoái vị, rồi trao ấn và kiếm.",
-      "spokenText": "Chiều ba mươi tháng tám năm một nghìn chín trăm bốn mươi lăm, trước Ngọ Môn có hàng vạn người. Vua Bảo Đại đọc chiếu thoái vị, rồi trao ấn và kiếm.",
-      "text": "Chiều ba mươi tháng tám năm một nghìn chín trăm bốn mươi lăm, trước Ngọ Môn có hàng vạn người. Vua Bảo Đại đọc chiếu thoái vị, rồi trao ấn và kiếm.",
+      "displayText": "Lịch mà sai, người làm lịch phải nhận tội. Buổi lễ mà lộn xộn, quan bị đề nghị phạt roi.",
+      "spokenText": "Lịch mà sai, người làm lịch phải nhận tội. Buổi lễ mà lộn xộn, quan bị đề nghị phạt roi.",
+      "text": "Lịch mà sai, người làm lịch phải nhận tội. Buổi lễ mà lộn xộn, quan bị đề nghị phạt roi.",
       "captions": [
-        "Chiều 30 tháng 8 năm 1945,",
-        "trước Ngọ Môn có hàng vạn người.",
-        "Vua Bảo Đại đọc chiếu thoái vị,",
-        "rồi trao ấn và kiếm."
+        "Lịch mà sai,",
+        "người làm lịch phải nhận tội.",
+        "Buổi lễ mà lộn xộn,",
+        "quan bị đề nghị phạt roi."
       ],
       "phrases": [
         {
-          "say": "Chiều ba mươi tháng tám năm một nghìn chín trăm bốn mươi lăm, trước Ngọ Môn có hàng vạn người.",
-          "pause": 0.26,
+          "say": "Lịch mà sai, người làm lịch phải nhận tội.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "kịch bản dài v2"
           }
         },
         {
-          "say": "Vua Bảo Đại đọc chiếu thoái vị, rồi trao ấn và kiếm.",
+          "say": "Buổi lễ mà lộn xộn, quan bị đề nghị phạt roi.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.86,
@@ -143,49 +154,68 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "kịch bản dài v2"
           }
         }
       ],
-      "gap_after_sec": 0.32
+      "gap_after_sec": 0.36
     },
     {
       "id": "ep14-c2-s3",
       "chapter": "c2",
-      "displayText": "Năm 2025, báo Tuổi Trẻ dò lại các văn bản cũ. Trong bản chiếu đọc hôm đó, không có câu này.",
-      "spokenText": "Năm hai nghìn không trăm hai mươi lăm, báo Tuổi Trẻ dò lại các văn bản cũ. Trong bản chiếu đọc hôm đó, không có câu này.",
-      "text": "Năm hai nghìn không trăm hai mươi lăm, báo Tuổi Trẻ dò lại các văn bản cũ. Trong bản chiếu đọc hôm đó, không có câu này.",
+      "displayText": "Muốn có cuốn lịch ấy, phải làm gần cả năm. Từ tháng Hai, Khâm Thiên Giám đã ngồi tính ngày tháng cho năm sau. Tháng Năm, thợ khắc chữ lên ván gỗ, rồi in, mỗi lần chỉ được một tờ.",
+      "spokenText": "Muốn có cuốn lịch ấy, phải làm gần cả năm. Từ tháng Hai, Khâm Thiên Giám đã ngồi tính ngày tháng cho năm sau. Tháng Năm, thợ khắc chữ lên ván gỗ, rồi in, mỗi lần chỉ được một tờ.",
+      "text": "Muốn có cuốn lịch ấy, phải làm gần cả năm. Từ tháng Hai, Khâm Thiên Giám đã ngồi tính ngày tháng cho năm sau. Tháng Năm, thợ khắc chữ lên ván gỗ, rồi in, mỗi lần chỉ được một tờ.",
       "captions": [
-        "Năm 2025,",
-        "báo Tuổi Trẻ dò lại các văn bản cũ.",
-        "Trong bản chiếu đọc hôm đó,",
-        "không có câu này."
+        "Muốn có cuốn lịch ấy,",
+        "phải làm gần cả năm.",
+        "Từ tháng Hai, Khâm Thiên Giám",
+        "đã ngồi tính ngày tháng cho năm sau.",
+        "Tháng Năm, thợ khắc chữ lên ván gỗ,",
+        "rồi in, mỗi lần chỉ được một tờ."
       ],
       "phrases": [
         {
-          "say": "Năm hai nghìn không trăm hai mươi lăm, báo Tuổi Trẻ dò lại các văn bản cũ.",
-          "pause": 0.26,
+          "say": "Muốn có cuốn lịch ấy, phải làm gần cả năm.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "kịch bản dài v2"
           }
         },
         {
-          "say": "Trong bản chiếu đọc hôm đó, không có câu này.",
+          "say": "Từ tháng Hai, Khâm Thiên Giám đã ngồi tính ngày tháng cho năm sau.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "kịch bản dài v2"
+          }
+        },
+        {
+          "say": "Tháng Năm, thợ khắc chữ lên ván gỗ, rồi in, mỗi lần chỉ được một tờ.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.86,
@@ -193,12 +223,12 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "kịch bản dài v2"
           }
         }
       ],
@@ -207,35 +237,53 @@
     {
       "id": "ep14-c2-s4",
       "chapter": "c2",
-      "displayText": "Nhà thơ Huy Cận có mặt trong phái đoàn nhận ấn kiếm. Sau này ông cũng nói, trong lễ không có câu ấy.",
-      "spokenText": "Nhà thơ Huy Cận có mặt trong phái đoàn nhận ấn kiếm. Sau này ông cũng nói, trong lễ không có câu ấy.",
-      "text": "Nhà thơ Huy Cận có mặt trong phái đoàn nhận ấn kiếm. Sau này ông cũng nói, trong lễ không có câu ấy.",
+      "displayText": "Tháng Chín, nhận giấy vàng làm bìa. Tháng Mười, đóng dấu rồi đóng thành quyển. Năm 1809, ngoài Bắc in 20.000 cuốn, trong Nam in 13.001 cuốn.",
+      "spokenText": "Tháng Chín, nhận giấy vàng làm bìa. Tháng Mười, đóng dấu rồi đóng thành quyển. Năm một nghìn tám trăm linh chín, ngoài Bắc in hai mươi nghìn cuốn, trong Nam in mười ba nghìn không trăm linh một cuốn.",
+      "text": "Tháng Chín, nhận giấy vàng làm bìa. Tháng Mười, đóng dấu rồi đóng thành quyển. Năm một nghìn tám trăm linh chín, ngoài Bắc in hai mươi nghìn cuốn, trong Nam in mười ba nghìn không trăm linh một cuốn.",
       "captions": [
-        "Nhà thơ Huy Cận có mặt trong",
-        "phái đoàn nhận ấn kiếm.",
-        "Sau này ông cũng nói,",
-        "trong lễ không có câu ấy."
+        "Tháng Chín, nhận giấy vàng làm bìa.",
+        "Tháng Mười, đóng dấu",
+        "rồi đóng thành quyển.",
+        "Năm 1809, ngoài Bắc in 20.000 cuốn,",
+        "trong Nam in 13.001 cuốn."
       ],
       "phrases": [
         {
-          "say": "Nhà thơ Huy Cận có mặt trong phái đoàn nhận ấn kiếm.",
-          "pause": 0.26,
+          "say": "Tháng Chín, nhận giấy vàng làm bìa.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "kịch bản dài v2"
           }
         },
         {
-          "say": "Sau này ông cũng nói, trong lễ không có câu ấy.",
+          "say": "Tháng Mười, đóng dấu rồi đóng thành quyển.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "kịch bản dài v2"
+          }
+        },
+        {
+          "say": "Năm một nghìn tám trăm linh chín, ngoài Bắc in hai mươi nghìn cuốn, trong Nam in mười ba nghìn không trăm linh một cuốn.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.86,
@@ -243,47 +291,67 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "kịch bản dài v2"
           }
         }
       ],
-      "gap_after_sec": 0.32
+      "gap_after_sec": 0.36
     },
     {
       "id": "ep14-c3-s5",
       "chapter": "c3",
-      "displayText": "Vậy nó ở đâu ra? Câu nói có thật, chỉ là sớm hơn.",
-      "spokenText": "Vậy nó ở đâu ra? Câu nói có thật, chỉ là sớm hơn.",
-      "text": "Vậy nó ở đâu ra? Câu nói có thật, chỉ là sớm hơn.",
+      "displayText": "Trong lịch có tháng đủ, tháng thiếu, ngày tốt, ngày xấu. Nhà nông xem đó mà lo việc đồng áng. Có thời, ngày nào cấm hát xướng, tiệc tùng thì lịch khoanh hẳn một vòng mực to.",
+      "spokenText": "Trong lịch có tháng đủ, tháng thiếu, ngày tốt, ngày xấu. Nhà nông xem đó mà lo việc đồng áng. Có thời, ngày nào cấm hát xướng, tiệc tùng thì lịch khoanh hẳn một vòng mực to.",
+      "text": "Trong lịch có tháng đủ, tháng thiếu, ngày tốt, ngày xấu. Nhà nông xem đó mà lo việc đồng áng. Có thời, ngày nào cấm hát xướng, tiệc tùng thì lịch khoanh hẳn một vòng mực to.",
       "captions": [
-        "Vậy nó ở đâu ra?",
-        "Câu nói có thật, chỉ là sớm hơn."
+        "Trong lịch có tháng đủ, tháng thiếu,",
+        "ngày tốt, ngày xấu.",
+        "Nhà nông xem đó mà lo việc đồng áng.",
+        "Có thời, ngày nào cấm hát xướng, tiệc tùng",
+        "thì lịch khoanh hẳn một vòng mực to."
       ],
       "phrases": [
         {
-          "say": "Vậy nó ở đâu ra?",
-          "pause": 0.26,
+          "say": "Trong lịch có tháng đủ, tháng thiếu, ngày tốt, ngày xấu.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "hoi",
+            "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "kịch bản dài v2"
           }
         },
         {
-          "say": "Câu nói có thật, chỉ là sớm hơn.",
+          "say": "Nhà nông xem đó mà lo việc đồng áng.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "kịch bản dài v2"
+          }
+        },
+        {
+          "say": "Có thời, ngày nào cấm hát xướng, tiệc tùng thì lịch khoanh hẳn một vòng mực to.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.86,
@@ -291,53 +359,68 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "kịch bản dài v2"
           }
         }
       ],
-      "gap_after_sec": 0.2
+      "gap_after_sec": 0.24
     },
     {
       "id": "ep14-c3-s6",
       "chapter": "c3",
-      "displayText": "Ngày 17 tháng 8, trong chiếu gửi quốc dân, Bảo Đại viết: “Trẫm ưng làm dân một nước độc lập hơn làm vua một nước nô lệ”. Tới 25 tháng 8, câu này có mặt lần nữa, trong chiếu gửi hoàng tộc.",
-      "spokenText": "Ngày mười bảy tháng tám, trong chiếu gửi quốc dân, Bảo Đại viết: Trẫm ưng làm dân một nước độc lập hơn làm vua một nước nô lệ. Tới hai mươi lăm tháng tám, câu này có mặt lần nữa, trong chiếu gửi hoàng tộc.",
-      "text": "Ngày mười bảy tháng tám, trong chiếu gửi quốc dân, Bảo Đại viết: Trẫm ưng làm dân một nước độc lập hơn làm vua một nước nô lệ. Tới hai mươi lăm tháng tám, câu này có mặt lần nữa, trong chiếu gửi hoàng tộc.",
+      "displayText": "Làm lịch tốt thì được thưởng. Năm 1842, thợ khắc được thưởng ba tháng lương. Còn năm 1849, lịch sai chỗ tháng Bảy, tháng Tám, người làm lịch phải dâng sớ nhận tội.",
+      "spokenText": "Làm lịch tốt thì được thưởng. Năm một nghìn tám trăm bốn mươi hai, thợ khắc được thưởng ba tháng lương. Còn năm một nghìn tám trăm bốn mươi chín, lịch sai chỗ tháng Bảy, tháng Tám, người làm lịch phải dâng sớ nhận tội.",
+      "text": "Làm lịch tốt thì được thưởng. Năm một nghìn tám trăm bốn mươi hai, thợ khắc được thưởng ba tháng lương. Còn năm một nghìn tám trăm bốn mươi chín, lịch sai chỗ tháng Bảy, tháng Tám, người làm lịch phải dâng sớ nhận tội.",
       "captions": [
-        "Ngày 17 tháng 8,",
-        "trong chiếu gửi quốc dân,",
-        "Bảo Đại viết:",
-        "“Trẫm ưng làm dân một nước độc",
-        "lập hơn làm vua một nước nô lệ”.",
-        "Tới 25 tháng 8,",
-        "câu này có mặt lần nữa,",
-        "trong chiếu gửi hoàng tộc."
+        "Làm lịch tốt thì được thưởng.",
+        "Năm 1842,",
+        "thợ khắc được thưởng ba tháng lương.",
+        "Còn năm 1849,",
+        "lịch sai chỗ tháng Bảy, tháng Tám,",
+        "người làm lịch phải dâng sớ nhận tội."
       ],
       "phrases": [
         {
-          "say": "Ngày mười bảy tháng tám, trong chiếu gửi quốc dân, Bảo Đại viết: Trẫm ưng làm dân một nước độc lập hơn làm vua một nước nô lệ.",
-          "pause": 0.26,
+          "say": "Làm lịch tốt thì được thưởng.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "kịch bản dài v2"
           }
         },
         {
-          "say": "Tới hai mươi lăm tháng tám, câu này có mặt lần nữa, trong chiếu gửi hoàng tộc.",
+          "say": "Năm một nghìn tám trăm bốn mươi hai, thợ khắc được thưởng ba tháng lương.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "kịch bản dài v2"
+          }
+        },
+        {
+          "say": "Còn năm một nghìn tám trăm bốn mươi chín, lịch sai chỗ tháng Bảy, tháng Tám, người làm lịch phải dâng sớ nhận tội.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.86,
@@ -345,49 +428,48 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "kịch bản dài v2"
           }
         }
       ],
-      "gap_after_sec": 0.32
+      "gap_after_sec": 0.36
     },
     {
       "id": "ep14-c4-s7",
       "chapter": "c4",
-      "displayText": "Tức là ông đã viết ra từ 13 ngày trước buổi lễ. Người đời sau nhớ câu hay, rồi ghép vào khung cảnh lớn nhất.",
-      "spokenText": "Tức là ông đã viết ra từ mười ba ngày trước buổi lễ. Người đời sau nhớ câu hay, rồi ghép vào khung cảnh lớn nhất.",
-      "text": "Tức là ông đã viết ra từ mười ba ngày trước buổi lễ. Người đời sau nhớ câu hay, rồi ghép vào khung cảnh lớn nhất.",
+      "displayText": "Cổng Ngọ Môn có năm lối, nhưng không phải muốn đi lối nào cũng được. Lối giữa dành cho vua.",
+      "spokenText": "Cổng Ngọ Môn có năm lối, nhưng không phải muốn đi lối nào cũng được. Lối giữa dành cho vua.",
+      "text": "Cổng Ngọ Môn có năm lối, nhưng không phải muốn đi lối nào cũng được. Lối giữa dành cho vua.",
       "captions": [
-        "Tức là ông đã viết ra",
-        "từ 13 ngày trước buổi lễ.",
-        "Người đời sau nhớ câu hay,",
-        "rồi ghép vào khung cảnh lớn nhất."
+        "Cổng Ngọ Môn có năm lối,",
+        "nhưng không phải muốn đi lối nào cũng được.",
+        "Lối giữa dành cho vua."
       ],
       "phrases": [
         {
-          "say": "Tức là ông đã viết ra từ mười ba ngày trước buổi lễ.",
-          "pause": 0.26,
+          "say": "Cổng Ngọ Môn có năm lối, nhưng không phải muốn đi lối nào cũng được.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "kịch bản dài v2"
           }
         },
         {
-          "say": "Người đời sau nhớ câu hay, rồi ghép vào khung cảnh lớn nhất.",
+          "say": "Lối giữa dành cho vua.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.86,
@@ -395,48 +477,47 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "kịch bản dài v2"
           }
         }
       ],
-      "gap_after_sec": 0.32
+      "gap_after_sec": 0.18
     },
     {
-      "id": "ep14-c5-s8",
-      "chapter": "c5",
-      "displayText": "Câu nói là thật, người nói cũng thật. Chỉ có khung cảnh là được ghép vào sau này.",
-      "spokenText": "Câu nói là thật, người nói cũng thật. Chỉ có khung cảnh là được ghép vào sau này.",
-      "text": "Câu nói là thật, người nói cũng thật. Chỉ có khung cảnh là được ghép vào sau này.",
+      "id": "ep14-c4-s8",
+      "chapter": "c4",
+      "displayText": "Hai lối bên cho quan văn, quan võ. Hai lối ngoài cùng cho lính, voi và ngựa.",
+      "spokenText": "Hai lối bên cho quan văn, quan võ. Hai lối ngoài cùng cho lính, voi và ngựa.",
+      "text": "Hai lối bên cho quan văn, quan võ. Hai lối ngoài cùng cho lính, voi và ngựa.",
       "captions": [
-        "Câu nói là thật, người nói cũng thật.",
-        "Chỉ có khung cảnh là",
-        "được ghép vào sau này."
+        "Hai lối bên cho quan văn, quan võ.",
+        "Hai lối ngoài cùng cho lính, voi và ngựa."
       ],
       "phrases": [
         {
-          "say": "Câu nói là thật, người nói cũng thật.",
-          "pause": 0.26,
+          "say": "Hai lối bên cho quan văn, quan võ.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "ket",
+            "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "kịch bản dài v2"
           }
         },
         {
-          "say": "Chỉ có khung cảnh là được ghép vào sau này.",
+          "say": "Hai lối ngoài cùng cho lính, voi và ngựa.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.86,
@@ -444,16 +525,433 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "ket",
+            "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "kịch bản dài v2"
           }
         }
       ],
-      "gap_after_sec": 0.2
+      "gap_after_sec": 0.34
+    },
+    {
+      "id": "ep14-c5-s9",
+      "chapter": "c5",
+      "displayText": "Theo lệ, mồng một tháng Chạp, các quan xếp hàng trước cổng, quan văn bên trái, quan võ bên phải. Chuông trống trên lầu đổ hồi, vua bước lên lầu rồi ngồi xuống.",
+      "spokenText": "Theo lệ, mồng một tháng Chạp, các quan xếp hàng trước cổng, quan văn bên trái, quan võ bên phải. Chuông trống trên lầu đổ hồi, vua bước lên lầu rồi ngồi xuống.",
+      "text": "Theo lệ, mồng một tháng Chạp, các quan xếp hàng trước cổng, quan văn bên trái, quan võ bên phải. Chuông trống trên lầu đổ hồi, vua bước lên lầu rồi ngồi xuống.",
+      "captions": [
+        "Theo lệ, mồng một tháng Chạp,",
+        "các quan xếp hàng trước cổng,",
+        "quan văn bên trái, quan võ bên phải.",
+        "Chuông trống trên lầu đổ hồi,",
+        "vua bước lên lầu rồi ngồi xuống."
+      ],
+      "phrases": [
+        {
+          "say": "Theo lệ, mồng một tháng Chạp, các quan xếp hàng trước cổng, quan văn bên trái, quan võ bên phải.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "kịch bản dài v2"
+          }
+        },
+        {
+          "say": "Chuông trống trên lầu đổ hồi, vua bước lên lầu rồi ngồi xuống.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "kịch bản dài v2"
+          }
+        }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep14-c5-s10",
+      "chapter": "c5",
+      "displayText": "Một vị đại thần ra quỳ, xin vua ban lịch. Cả sân lạy năm lạy.",
+      "spokenText": "Một vị đại thần ra quỳ, xin vua ban lịch. Cả sân lạy năm lạy.",
+      "text": "Một vị đại thần ra quỳ, xin vua ban lịch. Cả sân lạy năm lạy.",
+      "captions": [
+        "Một vị đại thần ra quỳ,",
+        "xin vua ban lịch.",
+        "Cả sân lạy năm lạy."
+      ],
+      "phrases": [
+        {
+          "say": "Một vị đại thần ra quỳ, xin vua ban lịch.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "kịch bản dài v2"
+          }
+        },
+        {
+          "say": "Cả sân lạy năm lạy.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "kịch bản dài v2"
+          }
+        }
+      ],
+      "gap_after_sec": 0.22
+    },
+    {
+      "id": "ep14-c5-s11",
+      "chapter": "c5",
+      "displayText": "Lịch chia theo bậc. Quan lớn nhất được 25 cuốn. Còn mỗi làng, một cuốn.",
+      "spokenText": "Lịch chia theo bậc. Quan lớn nhất được hai mươi lăm cuốn. Còn mỗi làng, một cuốn.",
+      "text": "Lịch chia theo bậc. Quan lớn nhất được hai mươi lăm cuốn. Còn mỗi làng, một cuốn.",
+      "captions": [
+        "Lịch chia theo bậc.",
+        "Quan lớn nhất được 25 cuốn.",
+        "Còn mỗi làng, một cuốn."
+      ],
+      "phrases": [
+        {
+          "say": "Lịch chia theo bậc.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "kịch bản dài v2"
+          }
+        },
+        {
+          "say": "Quan lớn nhất được hai mươi lăm cuốn.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "kịch bản dài v2"
+          }
+        },
+        {
+          "say": "Còn mỗi làng, một cuốn.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "kịch bản dài v2"
+          }
+        }
+      ],
+      "gap_after_sec": 0.36
+    },
+    {
+      "id": "ep14-c6-s12",
+      "chapter": "c6",
+      "displayText": "Trước đó, lễ làm ở điện Thái Hòa, sâu bên trong. Năm 1840, vua Minh Mạng cho dời ra Ngọ Môn. Lịch không chỉ dành cho triều đình, mà ban tới cả dân.",
+      "spokenText": "Trước đó, lễ làm ở điện Thái Hòa, sâu bên trong. Năm một nghìn tám trăm bốn mươi, vua Minh Mạng cho dời ra Ngọ Môn. Lịch không chỉ dành cho triều đình, mà ban tới cả dân.",
+      "text": "Trước đó, lễ làm ở điện Thái Hòa, sâu bên trong. Năm một nghìn tám trăm bốn mươi, vua Minh Mạng cho dời ra Ngọ Môn. Lịch không chỉ dành cho triều đình, mà ban tới cả dân.",
+      "captions": [
+        "Trước đó, lễ làm ở điện Thái Hòa,",
+        "sâu bên trong.",
+        "Năm 1840,",
+        "vua Minh Mạng cho dời ra Ngọ Môn.",
+        "Lịch không chỉ dành cho triều đình,",
+        "mà ban tới cả dân."
+      ],
+      "phrases": [
+        {
+          "say": "Trước đó, lễ làm ở điện Thái Hòa, sâu bên trong.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "kịch bản dài v2"
+          }
+        },
+        {
+          "say": "Năm một nghìn tám trăm bốn mươi, vua Minh Mạng cho dời ra Ngọ Môn.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "kịch bản dài v2"
+          }
+        },
+        {
+          "say": "Lịch không chỉ dành cho triều đình, mà ban tới cả dân.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "kịch bản dài v2"
+          }
+        }
+      ],
+      "gap_after_sec": 0.36
+    },
+    {
+      "id": "ep14-c7-s13",
+      "chapter": "c7",
+      "displayText": "Cũng có năm trục trặc. Năm 1879, Khâm Thiên Giám báo mồng một sẽ có nhật thực, thế là lễ phải dời sang mồng hai.",
+      "spokenText": "Cũng có năm trục trặc. Năm một nghìn tám trăm bảy mươi chín, Khâm Thiên Giám báo mồng một sẽ có nhật thực, thế là lễ phải dời sang mồng hai.",
+      "text": "Cũng có năm trục trặc. Năm một nghìn tám trăm bảy mươi chín, Khâm Thiên Giám báo mồng một sẽ có nhật thực, thế là lễ phải dời sang mồng hai.",
+      "captions": [
+        "Cũng có năm trục trặc.",
+        "Năm 1879, Khâm Thiên Giám báo",
+        "mồng một sẽ có nhật thực,",
+        "thế là lễ phải dời sang mồng hai."
+      ],
+      "phrases": [
+        {
+          "say": "Cũng có năm trục trặc.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "kịch bản dài v2"
+          }
+        },
+        {
+          "say": "Năm một nghìn tám trăm bảy mươi chín, Khâm Thiên Giám báo mồng một sẽ có nhật thực, thế là lễ phải dời sang mồng hai.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "kịch bản dài v2"
+          }
+        }
+      ],
+      "gap_after_sec": 0.24
+    },
+    {
+      "id": "ep14-c7-s14",
+      "chapter": "c7",
+      "displayText": "Năm 1889, vì để lính đi lại lộn xộn giữa buổi lễ, mấy viên quan bị đề nghị phạt 11 roi, và phạt một tháng lương.",
+      "spokenText": "Năm một nghìn tám trăm tám mươi chín, vì để lính đi lại lộn xộn giữa buổi lễ, mấy viên quan bị đề nghị phạt mười một roi, và phạt một tháng lương.",
+      "text": "Năm một nghìn tám trăm tám mươi chín, vì để lính đi lại lộn xộn giữa buổi lễ, mấy viên quan bị đề nghị phạt mười một roi, và phạt một tháng lương.",
+      "captions": [
+        "Năm 1889,",
+        "vì để lính đi lại lộn xộn giữa buổi lễ,",
+        "mấy viên quan bị đề nghị phạt 11 roi,",
+        "và phạt một tháng lương."
+      ],
+      "phrases": [
+        {
+          "say": "Năm một nghìn tám trăm tám mươi chín, vì để lính đi lại lộn xộn giữa buổi lễ, mấy viên quan bị đề nghị phạt mười một roi, và phạt một tháng lương.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "kịch bản dài v2"
+          }
+        }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep14-c8-s15",
+      "chapter": "c8",
+      "displayText": "Lễ phát lịch còn giữ tới hết triều Nguyễn, năm 1945. Giờ mở điện thoại là biết ngày. Vậy mà mấy năm nay, cứ đầu năm mới, trước Ngọ Môn lại có lễ phát lịch như xưa.",
+      "spokenText": "Lễ phát lịch còn giữ tới hết triều Nguyễn, năm một nghìn chín trăm bốn mươi lăm. Giờ mở điện thoại là biết ngày. Vậy mà mấy năm nay, cứ đầu năm mới, trước Ngọ Môn lại có lễ phát lịch như xưa.",
+      "text": "Lễ phát lịch còn giữ tới hết triều Nguyễn, năm một nghìn chín trăm bốn mươi lăm. Giờ mở điện thoại là biết ngày. Vậy mà mấy năm nay, cứ đầu năm mới, trước Ngọ Môn lại có lễ phát lịch như xưa.",
+      "captions": [
+        "Lễ phát lịch còn giữ",
+        "tới hết triều Nguyễn, năm 1945.",
+        "Giờ mở điện thoại là biết ngày.",
+        "Vậy mà mấy năm nay, cứ đầu năm mới,",
+        "trước Ngọ Môn lại có lễ phát lịch như xưa."
+      ],
+      "phrases": [
+        {
+          "say": "Lễ phát lịch còn giữ tới hết triều Nguyễn, năm một nghìn chín trăm bốn mươi lăm.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "kịch bản dài v2"
+          }
+        },
+        {
+          "say": "Giờ mở điện thoại là biết ngày.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "kịch bản dài v2"
+          }
+        },
+        {
+          "say": "Vậy mà mấy năm nay, cứ đầu năm mới, trước Ngọ Môn lại có lễ phát lịch như xưa.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "kịch bản dài v2"
+          }
+        }
+      ],
+      "gap_after_sec": 0.24
+    },
+    {
+      "id": "ep14-c8-s16",
+      "chapter": "c8",
+      "displayText": "Nếu được nhận một cuốn lịch vua ban, bạn sẽ lật xem ngày nào đầu tiên?",
+      "spokenText": "Nếu được nhận một cuốn lịch vua ban, bạn sẽ lật xem ngày nào đầu tiên?",
+      "text": "Nếu được nhận một cuốn lịch vua ban, bạn sẽ lật xem ngày nào đầu tiên?",
+      "captions": [
+        "Nếu được nhận một cuốn lịch vua ban,",
+        "bạn sẽ lật xem ngày nào đầu tiên?"
+      ],
+      "phrases": [
+        {
+          "say": "Nếu được nhận một cuốn lịch vua ban, bạn sẽ lật xem ngày nào đầu tiên?",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 3,
+            "why": "kịch bản dài v2"
+          }
+        }
+      ],
+      "gap_after_sec": 0
     }
   ]
 }

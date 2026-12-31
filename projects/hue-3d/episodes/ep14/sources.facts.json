@@ -1,69 +1,134 @@
 {
-  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "_doc": "BẢN KHUNG 31/12/2026: chưa khóa vào data/facts_lock.json. Các ý đã đọc bài gốc ngày 31/12/2026.",
   "sources": [
     {
       "id": "s1",
       "author": "",
-      "title": "",
-      "publisher": "Tuổi Trẻ, 30/8/2025",
-      "date": "",
-      "url": "https://tuoitre.vn/tim-lai-cau-noi-noi-tieng-cua-vua-bao-dai-80-nam-truoc-20250830100125154.htm"
+      "title": "Nghi thức lễ Ban sóc dưới triều Nguyễn",
+      "publisher": "Trung tâm Lưu trữ quốc gia I",
+      "date": "2024-12-17",
+      "url": "https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/nghi-thuc-le-ban-soc-duoi-trieu-nguyen.htm"
     },
     {
       "id": "s2",
       "author": "",
-      "title": "",
-      "publisher": "Nhân Dân",
-      "date": "",
-      "url": "https://nhandan.vn/ocop/ngay-3081945-vua-bao-dai-thoai-vi-post902540.html"
+      "title": "Ngọ Môn - biểu tượng vĩnh hằng của Cố đô Huế (Phan Thanh Hải)",
+      "publisher": "Di sản văn hóa, số 1 (50)",
+      "date": "2015",
+      "url": "https://dsvh.gov.vn/Upload/files/5013_Ngo%20Mon%20bieu%20tuong%20vinh%20hang%20cua%20co%20do%20hue.pdf"
+    },
+    {
+      "id": "s3",
+      "author": "",
+      "title": "Tái hiện lễ phát lịch của triều Nguyễn lần đầu tiên sau 180 năm",
+      "publisher": "Tuổi Trẻ",
+      "date": "2021-01-01",
+      "url": "https://tuoitre.vn/tai-hien-le-phat-lich-cua-trieu-nguyen-lan-dau-tien-sau-180-nam-2021010110473249.htm"
+    },
+    {
+      "id": "s4",
+      "author": "",
+      "title": "Tái hiện Lễ Ban sóc của triều Nguyễn ngày đầu năm mới 2026",
+      "publisher": "Phụ Nữ TP.HCM",
+      "date": "2026-01-01",
+      "url": "https://www.phunuonline.com.vn/tai-hien-le-ban-soc-cua-trieu-nguyen-ngay-dau-nam-moi-2026-a1571084.html"
+    },
+    {
+      "id": "s5",
+      "author": "",
+      "title": "Thông cáo báo chí: Huế chào Năm mới 2027",
+      "publisher": "Cổng thông tin TP. Huế",
+      "date": "2026-12",
+      "url": "https://hue.gov.vn/Trang-chu/Thong-cao-bao-chi/tb/THONG-CAO-BAO-CHI-Hue-chao-Nam-moi-2027-voi-dai-nhac-hoi-Countdown-va-chuoi-hoat-dong-mo-dau-Festival-Hue-2027-452509"
     }
   ],
   "facts": [
     {
-      "chapter": "",
-      "claim": "Câu nói nằm trong chiếu 17/8/1945 và chiếu gửi hoàng tộc 25/8/1945, không có trong chiếu đọc ngày 30/8; lời Cù Huy Cận năm 2000",
+      "chapter": "c1",
+      "claim": "Triều Nguyễn có lễ Ban Sóc (ban lịch), từ năm 1840 làm ở sân trước Ngọ Môn; vua tuyên bố ban lịch",
       "sources": [
         "s1"
       ],
-      "status": "cần đối chiếu",
-      "note": ""
+      "status": "verified",
+      "note": "Đã đọc bài gốc."
     },
     {
-      "chapter": "",
-      "claim": "Lễ thoái vị ở Ngọ Môn, trao ấn kiếm, hàng vạn người",
+      "chapter": "c2",
+      "claim": "Ngọ Môn có 5 lối: giữa cho vua; Tả, Hữu Giáp môn cho quan văn, quan võ; hai cửa ngoài cho binh lính và voi ngựa",
       "sources": [
         "s2"
       ],
-      "status": "cần đối chiếu",
-      "note": ""
+      "status": "verified",
+      "note": "Đã đọc bài gốc. Quy chế này áp dụng vào ngày lễ."
     },
     {
-      "chapter": "",
-      "claim": "Nguyên văn hai chiếu 17/8 và 25/8 ở bản scan (Trung tâm Lưu trữ quốc gia III)",
-      "sources": [],
-      "status": "cần xác minh",
-      "note": "[CẦN XÁC MINH]"
+      "chapter": "c3",
+      "claim": "Khâm Thiên Giám dâng lịch; lễ vào mồng 1 tháng Chạp; chuông trống trên lầu đổ hồi, vua lên lầu Ngũ Phụng ngồi",
+      "sources": [
+        "s1"
+      ],
+      "status": "verified",
+      "note": "Đã đọc bài gốc. Có năm lùi ngày hoặc giảm nghi thức (nhật thực 1879, quốc tang 1906), nên lời đọc nói \"theo lệ\"."
     },
     {
-      "chapter": "",
-      "claim": "Huy Cận có trong phái đoàn nhận ấn kiếm: cần thêm một nguồn trích rõ danh sách",
-      "sources": [],
-      "status": "cần xác minh",
-      "note": "[CẦN XÁC MINH]"
+      "chapter": "c3",
+      "claim": "Các quan lĩnh lịch của hạt mình, cấp phát cho xã dân",
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "status": "verified",
+      "note": "Đã đọc bài gốc."
     },
     {
-      "chapter": "",
-      "claim": "Giờ làm lễ: có báo ghi 16 giờ, có báo ghi 13 giờ, lời đọc chỉ nói “chiều”",
-      "sources": [],
-      "status": "cần xác minh",
-      "note": "[CẦN XÁC MINH]"
+      "chapter": "c4",
+      "claim": "Trước đó lễ làm ở điện Thái Hòa; tháng 12 năm Minh Mạng thứ 21 (1840) dời ra Ngọ Môn; lịch ban tới cả thần dân",
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "status": "verified",
+      "note": "Bài Tuổi Trẻ ghi Tân Sửu 1841 vì đó là năm của cuốn lịch; lễ làm tháng Chạp trước đó."
+    },
+    {
+      "chapter": "c5",
+      "claim": "Năm 1889 (Thành Thái thứ nhất), các viên quan phụ trách bị xin phạt 11 roi vì binh lính đứng, đi lại lẫn lộn trong lễ Ban Sóc",
+      "sources": [
+        "s1"
+      ],
+      "status": "verified",
+      "note": "Đã đọc bài gốc. Bản tấu là lời đề nghị, chưa rõ có thi hành, nên lời đọc nói \"bị đề nghị\"."
+    },
+    {
+      "chapter": "c6",
+      "claim": "Những năm gần đây lễ được tái hiện trước Ngọ Môn dịp đầu năm mới",
+      "sources": [
+        "s1",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "status": "verified",
+      "note": "Có bài cho 1/1/2021 và 1/1/2026; lịch 1/1/2027 theo báo. Đăng sau 1/1/2027 thì xem lại lễ có diễn ra không."
     }
   ],
   "visuals": [
     {
-      "id": "khung_ep14",
-      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
-      "origin": "Dựng bằng mã three.js (src/episodes/ep14/set.ts, src/three/sets/blockout.ts)",
+      "id": "hoang_thanh_ngo_mon",
+      "what": "Cổng Ngọ Môn 5 lối đi (Ngự Đạo, Tả/Hữu Giáp Môn, Tả/Hữu Dịch Môn), Lầu Ngũ Phụng và 3 cầu Kim Thủy",
+      "origin": "Dựng bằng Blender Python (assets/src/blender/build_hoang_thanh_hue.py)",
+      "license": "Original"
+    },
+    {
+      "id": "ban_soc_props",
+      "what": "Án vàng, bàn vàng, hòm lịch vẽ rồng, kiệu vua, voi ngự, ngựa ngự, chuông trống Lầu Ngũ Phụng, hoàng đế nhìn từ sau lưng, bàn soạn lịch, điện thoại, tấu sớ 1889",
+      "origin": "Dựng bằng Blender Python (assets/src/blender/build_ban_soc_props.py)",
+      "license": "Original"
+    },
+    {
+      "id": "dien_thai_hoa",
+      "what": "Nội thất điện Thái Hòa nơi tổ chức lễ trước năm 1840",
+      "origin": "Dựng bằng Blender Python (assets/src/blender/build_ngai_vang_thai_hoa.py)",
       "license": "Original"
     }
   ]

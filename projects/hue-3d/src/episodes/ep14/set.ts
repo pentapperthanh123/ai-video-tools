@@ -1,7 +1,5 @@
-// EP14 (bản khung): khối thô giữ chỗ cho các cảnh. Kích thước là ước chừng; thay bằng cảnh dựng thật trước khi sản xuất.
-import { ARCHIVE } from "../../three/sets/archive";
-import { NGO_MON } from "../../three/sets/blockout";
+// EP14 (vua phát lịch ở Ngọ Môn): cổng, nơi soạn lịch, sân làng, căn phòng hôm nay, bàn lịch lớn + điện Thái Hòa.
+import { PHAT_LICH, THAI_HOA_LE } from "../../three/sets/phatLich";
 import type { SetDef } from "../../three/sets/types";
 
-
-export const SETS: Readonly<Record<string, SetDef>> = Object.fromEntries([NGO_MON, ARCHIVE].map((s) => [s.id, s]));
+export const SETS: Readonly<Record<string, SetDef>> = Object.fromEntries([PHAT_LICH, THAI_HOA_LE].map((s) => [s.id, s]));

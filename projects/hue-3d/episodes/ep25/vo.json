@@ -1,0 +1,871 @@
+{
+  "_doc": "EP25: Toàn cảnh Kinh thành Huế (~3 phút) - dữ kiện đối chiếu 30/12/2026, giọng hai-dang toàn dân.",
+  "ep": "ep25",
+  "version": 1,
+  "engine": "vieneu",
+  "voice": "hai-dang",
+  "tempo": 1.03,
+  "gap_sec": 0.12,
+  "lead_in_sec": 0.05,
+  "tail_sec": 0.7,
+  "comma_sec": 0.18,
+  "ref_audio": "",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Nhầm Ngọ Môn & 2026"
+    },
+    {
+      "id": "c2",
+      "title": "Pháo đài Vauban"
+    },
+    {
+      "id": "c3",
+      "title": "4 cửa mặt Nam"
+    },
+    {
+      "id": "c4",
+      "title": "Tây, Bắc & Kẻ Trài"
+    },
+    {
+      "id": "c5",
+      "title": "2 cửa dưới mặt nước"
+    },
+    {
+      "id": "c6",
+      "title": "Hoàng thành 4 cửa"
+    },
+    {
+      "id": "c7",
+      "title": "Tử Cấm Thành"
+    },
+    {
+      "id": "c8",
+      "title": "Thượng Thành 2026"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep25-c1-s1",
+      "chapter": "c1",
+      "displayText": "Rất nhiều người tưởng Ngọ Môn là cổng của Kinh thành Huế. Thật ra Ngọ Môn chỉ là cổng vòng giữa, còn vòng ngoài có tới 13 cửa.",
+      "spokenText": "Rất nhiều người tưởng Ngọ Môn là cổng của Kinh thành Huế. Thật ra Ngọ Môn chỉ là cổng vòng giữa, còn vòng ngoài có tới mười ba cửa.",
+      "text": "Rất nhiều người tưởng Ngọ Môn là cổng của Kinh thành Huế. Thật ra Ngọ Môn chỉ là cổng vòng giữa, còn vòng ngoài có tới mười ba cửa.",
+      "captions": [
+        "Rất nhiều người tưởng Ngọ Môn là cổng của",
+        "Kinh thành Huế. Thật ra Ngọ Môn chỉ là",
+        "cổng vòng giữa, còn vòng ngoài có tới 13",
+        "cửa."
+      ],
+      "phrases": [
+        {
+          "say": "Rất nhiều người tưởng Ngọ Môn là cổng của Kinh thành Huế.",
+          "pause": 0.2,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.04,
+          "take": 1,
+          "delivery": {
+            "style": "mo_dau",
+            "energy": 3,
+            "why": "Hook phá hiểu lầm"
+          }
+        },
+        {
+          "say": "Thật ra Ngọ Môn chỉ là cổng vòng giữa, còn vòng ngoài có tới mười ba cửa.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Lật 3 lớp và 13 cửa"
+          }
+        }
+      ],
+      "gap_after_sec": 0.18
+    },
+    {
+      "id": "ep25-c1-s2",
+      "chapter": "c1",
+      "displayText": "Thậm chí có một cánh cửa vừa mới mở lại vào năm 2026 sau hơn một thế kỷ bị bịt kín.",
+      "spokenText": "Thậm chí có một cánh cửa vừa mới mở lại vào năm hai nghìn không trăm hai mươi sáu sau hơn một thế kỷ bị bịt kín.",
+      "text": "Thậm chí có một cánh cửa vừa mới mở lại vào năm hai nghìn không trăm hai mươi sáu sau hơn một thế kỷ bị bịt kín.",
+      "captions": [
+        "Thậm chí có một cánh cửa vừa mới mở lại",
+        "vào năm 2026 sau hơn một thế kỷ bị bịt",
+        "kín."
+      ],
+      "phrases": [
+        {
+          "say": "Thậm chí có một cánh cửa vừa mới mở lại vào năm hai nghìn không trăm hai mươi sáu sau hơn một thế kỷ bị bịt kín.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Mốc nóng 2026"
+          }
+        }
+      ],
+      "gap_after_sec": 0.3
+    },
+    {
+      "id": "ep25-c2-s3",
+      "chapter": "c2",
+      "displayText": "Khởi công năm 1805 thời vua Gia Long và hoàn chỉnh năm 1832 thời Minh Mạng, Kinh thành Huế là công trình quân sự lớn bậc nhất Việt Nam, huy động tới hàng vạn lượt binh lính và dân phu.",
+      "spokenText": "Khởi công năm một nghìn tám trăm linh năm thời vua Gia Long và hoàn chỉnh năm một nghìn tám trăm ba mươi hai thời Minh Mạng, Kinh thành Huế là công trình quân sự lớn bậc nhất Việt Nam, huy động tới hàng vạn lượt binh lính và dân phu.",
+      "text": "Khởi công năm một nghìn tám trăm linh năm thời vua Gia Long và hoàn chỉnh năm một nghìn tám trăm ba mươi hai thời Minh Mạng, Kinh thành Huế là công trình quân sự lớn bậc nhất Việt Nam, huy động tới hàng vạn lượt binh lính và dân phu.",
+      "captions": [
+        "Khởi công năm 1805 thời vua Gia Long và",
+        "hoàn chỉnh năm 1832 thời Minh Mạng, Kinh",
+        "thành Huế là công trình quân sự lớn bậc",
+        "nhất Việt Nam, huy động tới hàng vạn lượt",
+        "binh lính và dân phu."
+      ],
+      "phrases": [
+        {
+          "say": "Khởi công năm một nghìn tám trăm linh năm thời vua Gia Long và hoàn chỉnh năm một nghìn tám trăm ba mươi hai thời Minh Mạng, Kinh thành Huế là công trình quân sự lớn bậc nhất Việt Nam, huy động tới hàng vạn lượt binh lính và dân phu.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Quy mô khởi xây"
+          }
+        }
+      ],
+      "gap_after_sec": 0.18
+    },
+    {
+      "id": "ep25-c2-s4",
+      "chapter": "c2",
+      "displayText": "Tổng chu vi thành dài khoảng 10 cây số, ôm trọn 520 héc-ta. Tường thành cao hơn 6 mét rưỡi nhưng dày tới 21 mét, hai mặt xây gạch, ở giữa nện đất cực kỳ kiên cố.",
+      "spokenText": "Tổng chu vi thành dài khoảng mười cây số, ôm trọn năm trăm hai mươi héc-ta. Tường thành cao hơn sáu mét rưỡi nhưng dày tới hai mươi mốt mét, hai mặt xây gạch, ở giữa nện đất cực kỳ kiên cố.",
+      "text": "Tổng chu vi thành dài khoảng mười cây số, ôm trọn năm trăm hai mươi héc-ta. Tường thành cao hơn sáu mét rưỡi nhưng dày tới hai mươi mốt mét, hai mặt xây gạch, ở giữa nện đất cực kỳ kiên cố.",
+      "captions": [
+        "Tổng chu vi thành dài khoảng 10 cây số, ôm",
+        "trọn 520 héc-ta. Tường thành cao hơn 6 mét",
+        "rưỡi nhưng dày tới 21 mét, hai mặt xây",
+        "gạch, ở giữa nện đất cực kỳ kiên cố."
+      ],
+      "phrases": [
+        {
+          "say": "Tổng chu vi thành dài khoảng mười cây số, ôm trọn năm trăm hai mươi héc-ta.",
+          "pause": 0.2,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Đo chu vi 10 km"
+          }
+        },
+        {
+          "say": "Tường thành cao hơn sáu mét rưỡi nhưng dày tới hai mươi mốt mét, hai mặt xây gạch, ở giữa nện đất cực kỳ kiên cố.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Cắt lớp dày 21m"
+          }
+        }
+      ],
+      "gap_after_sec": 0.18
+    },
+    {
+      "id": "ep25-c2-s5",
+      "chapter": "c2",
+      "displayText": "Xây theo kiểu pháo đài Vauban, thân thành bẻ góc nhô ra tới 24 pháo đài ngũ giác để đại bác bắn chéo không có góc chết. Bao bọc bên ngoài còn có vòng hào nước rộng 30 đến 40 mét.",
+      "spokenText": "Xây theo kiểu pháo đài Vô-băng, thân thành bẻ góc nhô ra tới hai mươi bốn pháo đài ngũ giác để đại bác bắn chéo không có góc chết. Bao bọc bên ngoài còn có vòng hào nước rộng ba mươi đến bốn mươi mét.",
+      "text": "Xây theo kiểu pháo đài Vô-băng, thân thành bẻ góc nhô ra tới hai mươi bốn pháo đài ngũ giác để đại bác bắn chéo không có góc chết. Bao bọc bên ngoài còn có vòng hào nước rộng ba mươi đến bốn mươi mét.",
+      "captions": [
+        "Xây theo kiểu pháo đài Vauban, thân thành",
+        "bẻ góc nhô ra tới 24 pháo đài ngũ giác để",
+        "đại bác bắn chéo không có góc chết. Bao",
+        "bọc bên ngoài còn có vòng hào nước rộng 30",
+        "đến 40 mét."
+      ],
+      "phrases": [
+        {
+          "say": "Xây theo kiểu pháo đài Vô-băng, thân thành bẻ góc nhô ra tới hai mươi bốn pháo đài ngũ giác để đại bác bắn chéo không có góc chết.",
+          "pause": 0.2,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "24 pháo đài Vauban"
+          }
+        },
+        {
+          "say": "Bao bọc bên ngoài còn có vòng hào nước rộng ba mươi đến bốn mươi mét.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Hộ thành hào"
+          }
+        }
+      ],
+      "gap_after_sec": 0.3
+    },
+    {
+      "id": "ep25-c3-s6",
+      "chapter": "c3",
+      "displayText": "Nhìn từ sông Hương vào là mặt tiền Kinh thành: chính giữa có Kỳ Đài ba tầng cao vút, phía trước là Phu Văn Lâu xây năm 1819, hai bên đặt 9 khẩu Cửu Vị Thần Công chia làm bốn mùa và ngũ hành.",
+      "spokenText": "Nhìn từ sông Hương vào là mặt tiền Kinh thành: chính giữa có Kỳ Đài ba tầng cao vút, phía trước là Phu Văn Lâu xây năm một nghìn tám trăm mười chín, hai bên đặt chín khẩu Cửu Vị Thần Công chia làm bốn mùa và ngũ hành.",
+      "text": "Nhìn từ sông Hương vào là mặt tiền Kinh thành: chính giữa có Kỳ Đài ba tầng cao vút, phía trước là Phu Văn Lâu xây năm một nghìn tám trăm mười chín, hai bên đặt chín khẩu Cửu Vị Thần Công chia làm bốn mùa và ngũ hành.",
+      "captions": [
+        "Nhìn từ sông Hương vào là mặt tiền Kinh",
+        "thành: chính giữa có Kỳ Đài ba tầng cao",
+        "vút, phía trước là Phu Văn Lâu xây năm",
+        "1819, hai bên đặt 9 khẩu Cửu Vị Thần Công",
+        "chia làm bốn mùa và ngũ hành."
+      ],
+      "phrases": [
+        {
+          "say": "Nhìn từ sông Hương vào là mặt tiền Kinh thành: chính giữa có Kỳ Đài ba tầng cao vút, phía trước là Phu Văn Lâu xây năm một nghìn tám trăm mười chín, hai bên đặt chín khẩu Cửu Vị Thần Công chia làm bốn mùa và ngũ hành.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Kỳ Đài Phu Văn Lâu Thần Công"
+          }
+        }
+      ],
+      "gap_after_sec": 0.18
+    },
+    {
+      "id": "ep25-c3-s7",
+      "chapter": "c3",
+      "displayText": "Riêng mặt Nam trổ tới 4 cửa đường bộ. Kẹp hai bên Kỳ Đài là cửa Thể Nhơn và Quảng Đức, xưa dành cho hoàng gia. Dân Huế gọi Thể Nhơn là Cửa Ngăn vì lính hay giăng dây ngăn dân mỗi khi vua đi qua.",
+      "spokenText": "Riêng mặt Nam trổ tới bốn cửa đường bộ. Kẹp hai bên Kỳ Đài là cửa Thể Nhơn và Quảng Đức, xưa dành cho hoàng gia. Dân Huế gọi Thể Nhơn là Cửa Ngăn vì lính hay giăng dây ngăn dân mỗi khi vua đi qua.",
+      "text": "Riêng mặt Nam trổ tới bốn cửa đường bộ. Kẹp hai bên Kỳ Đài là cửa Thể Nhơn và Quảng Đức, xưa dành cho hoàng gia. Dân Huế gọi Thể Nhơn là Cửa Ngăn vì lính hay giăng dây ngăn dân mỗi khi vua đi qua.",
+      "captions": [
+        "Riêng mặt Nam trổ tới 4 cửa đường bộ. Kẹp",
+        "hai bên Kỳ Đài là cửa Thể Nhơn và Quảng",
+        "Đức, xưa dành cho hoàng gia. Dân Huế gọi",
+        "Thể Nhơn là Cửa Ngăn vì lính hay giăng dây",
+        "ngăn dân mỗi khi vua đi qua."
+      ],
+      "phrases": [
+        {
+          "say": "Riêng mặt Nam trổ tới bốn cửa đường bộ.",
+          "pause": 0.18,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "4 cửa mặt Nam"
+          }
+        },
+        {
+          "say": "Kẹp hai bên Kỳ Đài là cửa Thể Nhơn và Quảng Đức, xưa dành cho hoàng gia.",
+          "pause": 0.18,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Hai cửa kẹp Kỳ Đài"
+          }
+        },
+        {
+          "say": "Dân Huế gọi Thể Nhơn là Cửa Ngăn vì lính hay giăng dây ngăn dân mỗi khi vua đi qua.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Cửa Ngăn giăng dây"
+          }
+        }
+      ],
+      "gap_after_sec": 0.18
+    },
+    {
+      "id": "ep25-c3-s8",
+      "chapter": "c3",
+      "displayText": "Còn Quảng Đức bị trận lụt lớn năm 1953 đánh sập vòm cửa, nên mang luôn tên Cửa Sập. Hai cửa còn lại là Cửa Nhà Đồ gần kho binh khí, và Cửa Thượng Tứ sát nơi nuôi ngựa cho nhà vua.",
+      "spokenText": "Còn Quảng Đức bị trận lụt lớn năm một nghìn chín trăm năm mươi ba đánh sập vòm cửa, nên mang luôn tên Cửa Sập. Hai cửa còn lại là Cửa Nhà Đồ gần kho binh khí, và Cửa Thượng Tứ sát nơi nuôi ngựa cho nhà vua.",
+      "text": "Còn Quảng Đức bị trận lụt lớn năm một nghìn chín trăm năm mươi ba đánh sập vòm cửa, nên mang luôn tên Cửa Sập. Hai cửa còn lại là Cửa Nhà Đồ gần kho binh khí, và Cửa Thượng Tứ sát nơi nuôi ngựa cho nhà vua.",
+      "captions": [
+        "Còn Quảng Đức bị trận lụt lớn năm 1953",
+        "đánh sập vòm cửa, nên mang luôn tên Cửa",
+        "Sập. Hai cửa còn lại là Cửa Nhà Đồ gần kho",
+        "binh khí, và Cửa Thượng Tứ sát nơi nuôi",
+        "ngựa cho nhà vua."
+      ],
+      "phrases": [
+        {
+          "say": "Còn Quảng Đức bị trận lụt lớn năm một nghìn chín trăm năm mươi ba đánh sập vòm cửa, nên mang luôn tên Cửa Sập.",
+          "pause": 0.2,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "tram",
+            "energy": 3,
+            "why": "Cửa Sập lụt 1953"
+          }
+        },
+        {
+          "say": "Hai cửa còn lại là Cửa Nhà Đồ gần kho binh khí, và Cửa Thượng Tứ sát nơi nuôi ngựa cho nhà vua.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Nhà Đồ & Thượng Tứ"
+          }
+        }
+      ],
+      "gap_after_sec": 0.3
+    },
+    {
+      "id": "ep25-c4-s9",
+      "chapter": "c4",
+      "displayText": "Vòng sang mặt Tây có 3 cửa: Cửa Hữu nơi vua Hàm Nghi rút khỏi kinh thành năm 1885 phát chiếu Cần Vương, Cửa Chánh Tây ở giữa, và Cửa An Hòa hướng ra vùng chợ phía tây bắc.",
+      "spokenText": "Vòng sang mặt Tây có ba cửa: Cửa Hữu nơi vua Hàm Nghi rút khỏi kinh thành năm một nghìn tám trăm tám mươi lăm phát chiếu Cần Vương, Cửa Chánh Tây ở giữa, và Cửa An Hòa hướng ra vùng chợ phía tây bắc.",
+      "text": "Vòng sang mặt Tây có ba cửa: Cửa Hữu nơi vua Hàm Nghi rút khỏi kinh thành năm một nghìn tám trăm tám mươi lăm phát chiếu Cần Vương, Cửa Chánh Tây ở giữa, và Cửa An Hòa hướng ra vùng chợ phía tây bắc.",
+      "captions": [
+        "Vòng sang mặt Tây có 3 cửa: Cửa Hữu nơi",
+        "vua Hàm Nghi rút khỏi kinh thành năm 1885",
+        "phát chiếu Cần Vương, Cửa Chánh Tây ở",
+        "giữa, và Cửa An Hòa hướng ra vùng chợ phía",
+        "tây bắc."
+      ],
+      "phrases": [
+        {
+          "say": "Vòng sang mặt Tây có ba cửa: Cửa Hữu nơi vua Hàm Nghi rút khỏi kinh thành năm một nghìn tám trăm tám mươi lăm phát chiếu Cần Vương, Cửa Chánh Tây ở giữa, và Cửa An Hòa hướng ra vùng chợ phía tây bắc.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "3 cửa mặt Tây"
+          }
+        }
+      ],
+      "gap_after_sec": 0.18
+    },
+    {
+      "id": "ep25-c4-s10",
+      "chapter": "c4",
+      "displayText": "Phía sau kinh thành là Cửa Hậu, đi kèm cửa phụ Trấn Bình Môn nối thẳng sang pháo đài Trấn Bình Đài. Còn mặt Đông có Cửa Đông Ba sát chợ lớn nhất Huế, và Cửa Kẻ Trài gần khu đồn Mang Cá.",
+      "spokenText": "Phía sau kinh thành là Cửa Hậu, đi kèm cửa phụ Trấn Bình Môn nối thẳng sang pháo đài Trấn Bình Đài. Còn mặt Đông có Cửa Đông Ba sát chợ lớn nhất Huế, và Cửa Kẻ Trài gần khu đồn Mang Cá.",
+      "text": "Phía sau kinh thành là Cửa Hậu, đi kèm cửa phụ Trấn Bình Môn nối thẳng sang pháo đài Trấn Bình Đài. Còn mặt Đông có Cửa Đông Ba sát chợ lớn nhất Huế, và Cửa Kẻ Trài gần khu đồn Mang Cá.",
+      "captions": [
+        "Phía sau kinh thành là Cửa Hậu, đi kèm cửa",
+        "phụ Trấn Bình Môn nối thẳng sang pháo đài",
+        "Trấn Bình Đài. Còn mặt Đông có Cửa Đông Ba",
+        "sát chợ lớn nhất Huế, và Cửa Kẻ Trài gần",
+        "khu đồn Mang Cá."
+      ],
+      "phrases": [
+        {
+          "say": "Phía sau kinh thành là Cửa Hậu, đi kèm cửa phụ Trấn Bình Môn nối thẳng sang pháo đài Trấn Bình Đài.",
+          "pause": 0.2,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Mặt Bắc & Trấn Bình Môn"
+          }
+        },
+        {
+          "say": "Còn mặt Đông có Cửa Đông Ba sát chợ lớn nhất Huế, và Cửa Kẻ Trài gần khu đồn Mang Cá.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Đông Ba & Kẻ Trài"
+          }
+        }
+      ],
+      "gap_after_sec": 0.18
+    },
+    {
+      "id": "ep25-c4-s11",
+      "chapter": "c4",
+      "displayText": "Bị đóng kín hơn một thế kỷ sau biến cố năm 1885, mãi tới ngày 30/5/2026 cửa Kẻ Trài mới chính thức mở thông xe trở lại.",
+      "spokenText": "Bị đóng kín hơn một thế kỷ sau biến cố năm một nghìn tám trăm tám mươi lăm, mãi tới ngày ba mươi tháng năm năm hai nghìn không trăm hai mươi sáu cửa Kẻ Trài mới chính thức mở thông xe trở lại.",
+      "text": "Bị đóng kín hơn một thế kỷ sau biến cố năm một nghìn tám trăm tám mươi lăm, mãi tới ngày ba mươi tháng năm năm hai nghìn không trăm hai mươi sáu cửa Kẻ Trài mới chính thức mở thông xe trở lại.",
+      "captions": [
+        "Bị đóng kín hơn một thế kỷ sau biến cố năm",
+        "1885, mãi tới ngày 30/5/2026 cửa Kẻ Trài",
+        "mới chính thức mở thông xe trở lại."
+      ],
+      "phrases": [
+        {
+          "say": "Bị đóng kín hơn một thế kỷ sau biến cố năm một nghìn tám trăm tám mươi lăm, mãi tới ngày ba mươi tháng năm năm hai nghìn không trăm hai mươi sáu cửa Kẻ Trài mới chính thức mở thông xe trở lại.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Mở Cửa Kẻ Trài 2026"
+          }
+        }
+      ],
+      "gap_after_sec": 0.3
+    },
+    {
+      "id": "ep25-c5-s12",
+      "chapter": "c5",
+      "displayText": "Đủ 10 cửa bộ và 1 cửa phụ rồi, nhưng Kinh thành vẫn còn 2 cửa bí mật nằm ngay dưới mặt nước: Tây Thành Thủy Quan và Đông Thành Thủy Quan.",
+      "spokenText": "Đủ mười cửa bộ và một cửa phụ rồi, nhưng Kinh thành vẫn còn hai cửa bí mật nằm ngay dưới mặt nước: Tây Thành Thủy Quan và Đông Thành Thủy Quan.",
+      "text": "Đủ mười cửa bộ và một cửa phụ rồi, nhưng Kinh thành vẫn còn hai cửa bí mật nằm ngay dưới mặt nước: Tây Thành Thủy Quan và Đông Thành Thủy Quan.",
+      "captions": [
+        "Đủ 10 cửa bộ và 1 cửa phụ rồi, nhưng Kinh",
+        "thành vẫn còn 2 cửa bí mật nằm ngay dưới",
+        "mặt nước: Tây Thành Thủy Quan và Đông",
+        "Thành Thủy Quan."
+      ],
+      "phrases": [
+        {
+          "say": "Đủ mười cửa bộ và một cửa phụ rồi, nhưng Kinh thành vẫn còn hai cửa bí mật nằm ngay dưới mặt nước: Tây Thành Thủy Quan và Đông Thành Thủy Quan.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "2 Thủy Quan"
+          }
+        }
+      ],
+      "gap_after_sec": 0.18
+    },
+    {
+      "id": "ep25-c5-s13",
+      "chapter": "c5",
+      "displayText": "Hai cổng vòm đá lắp cửa gỗ này dẫn dòng sông Ngự Hà chảy xuyên giữa lòng kinh thành, vừa giúp thuyền chở lương vào nội đô, vừa chống ngập lụt và chặn đường thủy xâm nhập.",
+      "spokenText": "Hai cổng vòm đá lắp cửa gỗ này dẫn dòng sông Ngự Hà chảy xuyên giữa lòng kinh thành, vừa giúp thuyền chở lương vào nội đô, vừa chống ngập lụt và chặn đường thủy xâm nhập.",
+      "text": "Hai cổng vòm đá lắp cửa gỗ này dẫn dòng sông Ngự Hà chảy xuyên giữa lòng kinh thành, vừa giúp thuyền chở lương vào nội đô, vừa chống ngập lụt và chặn đường thủy xâm nhập.",
+      "captions": [
+        "Hai cổng vòm đá lắp cửa gỗ này dẫn dòng",
+        "sông Ngự Hà chảy xuyên giữa lòng kinh",
+        "thành, vừa giúp thuyền chở lương vào nội",
+        "đô, vừa chống ngập lụt và chặn đường thủy",
+        "xâm nhập."
+      ],
+      "phrases": [
+        {
+          "say": "Hai cổng vòm đá lắp cửa gỗ này dẫn dòng sông Ngự Hà chảy xuyên giữa lòng kinh thành, vừa giúp thuyền chở lương vào nội đô, vừa chống ngập lụt và chặn đường thủy xâm nhập.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Công năng sông Ngự Hà"
+          }
+        }
+      ],
+      "gap_after_sec": 0.3
+    },
+    {
+      "id": "ep25-c6-s14",
+      "chapter": "c6",
+      "displayText": "Bước qua 13 cửa ngoài mới chỉ vào tới phố xá quan dân ngày xưa. Muốn tới nơi vua làm việc, phải đi tiếp vào vòng thứ hai là Hoàng thành, rộng hơn 600 mét mỗi cạnh và chỉ có đúng 4 cửa.",
+      "spokenText": "Bước qua mười ba cửa ngoài mới chỉ vào tới phố xá quan dân ngày xưa. Muốn tới nơi vua làm việc, phải đi tiếp vào vòng thứ hai là Hoàng thành, rộng hơn sáu trăm mét mỗi cạnh và chỉ có đúng bốn cửa.",
+      "text": "Bước qua mười ba cửa ngoài mới chỉ vào tới phố xá quan dân ngày xưa. Muốn tới nơi vua làm việc, phải đi tiếp vào vòng thứ hai là Hoàng thành, rộng hơn sáu trăm mét mỗi cạnh và chỉ có đúng bốn cửa.",
+      "captions": [
+        "Bước qua 13 cửa ngoài mới chỉ vào tới phố",
+        "xá quan dân ngày xưa. Muốn tới nơi vua làm",
+        "việc, phải đi tiếp vào vòng thứ hai là",
+        "Hoàng thành, rộng hơn 600 mét mỗi cạnh và",
+        "chỉ có đúng 4 cửa."
+      ],
+      "phrases": [
+        {
+          "say": "Bước qua mười ba cửa ngoài mới chỉ vào tới phố xá quan dân ngày xưa.",
+          "pause": 0.18,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Chuyển vào Hoàng thành"
+          }
+        },
+        {
+          "say": "Muốn tới nơi vua làm việc, phải đi tiếp vào vòng thứ hai là Hoàng thành, rộng hơn sáu trăm mét mỗi cạnh và chỉ có đúng bốn cửa.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "Hoàng thành 4 cửa"
+          }
+        }
+      ],
+      "gap_after_sec": 0.18
+    },
+    {
+      "id": "ep25-c6-s15",
+      "chapter": "c6",
+      "displayText": "Mặt Nam là Ngọ Môn dựng năm 1833, với 5 lối đi phân cấp: lối giữa chỉ dành cho vua, hai lối bên cho quan văn võ, còn hai lối ngoài cùng cho binh lính và voi ngựa.",
+      "spokenText": "Mặt Nam là Ngọ Môn dựng năm một nghìn tám trăm ba mươi ba, với năm lối đi phân cấp: lối giữa chỉ dành cho vua, hai lối bên cho quan văn võ, còn hai lối ngoài cùng cho binh lính và voi ngựa.",
+      "text": "Mặt Nam là Ngọ Môn dựng năm một nghìn tám trăm ba mươi ba, với năm lối đi phân cấp: lối giữa chỉ dành cho vua, hai lối bên cho quan văn võ, còn hai lối ngoài cùng cho binh lính và voi ngựa.",
+      "captions": [
+        "Mặt Nam là Ngọ Môn dựng năm 1833, với 5",
+        "lối đi phân cấp: lối giữa chỉ dành cho",
+        "vua, hai lối bên cho quan văn võ, còn hai",
+        "lối ngoài cùng cho binh lính và voi ngựa."
+      ],
+      "phrases": [
+        {
+          "say": "Mặt Nam là Ngọ Môn dựng năm một nghìn tám trăm ba mươi ba, với năm lối đi phân cấp: lối giữa chỉ dành cho vua, hai lối bên cho quan văn võ, còn hai lối ngoài cùng cho binh lính và voi ngựa.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 3,
+            "why": "Ngọ Môn 5 lối"
+          }
+        }
+      ],
+      "gap_after_sec": 0.18
+    },
+    {
+      "id": "ep25-c6-s16",
+      "chapter": "c6",
+      "displayText": "Ba mặt còn lại chia vai rõ ràng: cửa Hiển Nhơn phía Đông cho quan văn và hoàng thân, cửa Chương Đức phía Tây cho quan võ, còn phía Bắc là cửa Hòa Bình.",
+      "spokenText": "Ba mặt còn lại chia vai rõ ràng: cửa Hiển Nhơn phía Đông cho quan văn và hoàng thân, cửa Chương Đức phía Tây cho quan võ, còn phía Bắc là cửa Hòa Bình.",
+      "text": "Ba mặt còn lại chia vai rõ ràng: cửa Hiển Nhơn phía Đông cho quan văn và hoàng thân, cửa Chương Đức phía Tây cho quan võ, còn phía Bắc là cửa Hòa Bình.",
+      "captions": [
+        "Ba mặt còn lại chia vai rõ ràng: cửa Hiển",
+        "Nhơn phía Đông cho quan văn và hoàng thân,",
+        "cửa Chương Đức phía Tây cho quan võ, còn",
+        "phía Bắc là cửa Hòa Bình."
+      ],
+      "phrases": [
+        {
+          "say": "Ba mặt còn lại chia vai rõ ràng: cửa Hiển Nhơn phía Đông cho quan văn và hoàng thân, cửa Chương Đức phía Tây cho quan võ, còn phía Bắc là cửa Hòa Bình.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "3 cửa Hoàng thành còn lại"
+          }
+        }
+      ],
+      "gap_after_sec": 0.3
+    },
+    {
+      "id": "ep25-c7-s17",
+      "chapter": "c7",
+      "displayText": "Qua Điện Thái Hòa nơi thiết triều là chạm tới vòng thành trong cùng: Tử Cấm Thành, khu vực bất khả xâm phạm của vua và hậu cung, khép kín trong vòng tường cao hơn 3 mét 7.",
+      "spokenText": "Qua Điện Thái Hòa nơi thiết triều là chạm tới vòng thành trong cùng: Tử Cấm Thành, khu vực bất khả xâm phạm của vua và hậu cung, khép kín trong vòng tường cao hơn ba mét bảy.",
+      "text": "Qua Điện Thái Hòa nơi thiết triều là chạm tới vòng thành trong cùng: Tử Cấm Thành, khu vực bất khả xâm phạm của vua và hậu cung, khép kín trong vòng tường cao hơn ba mét bảy.",
+      "captions": [
+        "Qua Điện Thái Hòa nơi thiết triều là chạm",
+        "tới vòng thành trong cùng: Tử Cấm Thành,",
+        "khu vực bất khả xâm phạm của vua và hậu",
+        "cung, khép kín trong vòng tường cao hơn 3",
+        "mét 7."
+      ],
+      "phrases": [
+        {
+          "say": "Qua Điện Thái Hòa nơi thiết triều là chạm tới vòng thành trong cùng: Tử Cấm Thành, khu vực bất khả xâm phạm của vua và hậu cung, khép kín trong vòng tường cao hơn ba mét bảy.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Thái Hòa & Tử Cấm Thành"
+          }
+        }
+      ],
+      "gap_after_sec": 0.18
+    },
+    {
+      "id": "ep25-c7-s18",
+      "chapter": "c7",
+      "displayText": "Cửa chính Đại Cung Môn cùng nhiều cung điện bên trong từng bị tàn phá năm 1947, và hiện nay đang trong dự án nghiên cứu, phục dựng trở lại.",
+      "spokenText": "Cửa chính Đại Cung Môn cùng nhiều cung điện bên trong từng bị tàn phá năm một nghìn chín trăm bốn mươi bảy, và hiện nay đang trong dự án nghiên cứu, phục dựng trở lại.",
+      "text": "Cửa chính Đại Cung Môn cùng nhiều cung điện bên trong từng bị tàn phá năm một nghìn chín trăm bốn mươi bảy, và hiện nay đang trong dự án nghiên cứu, phục dựng trở lại.",
+      "captions": [
+        "Cửa chính Đại Cung Môn cùng nhiều cung",
+        "điện bên trong từng bị tàn phá năm 1947,",
+        "và hiện nay đang trong dự án nghiên cứu,",
+        "phục dựng trở lại."
+      ],
+      "phrases": [
+        {
+          "say": "Cửa chính Đại Cung Môn cùng nhiều cung điện bên trong từng bị tàn phá năm một nghìn chín trăm bốn mươi bảy, và hiện nay đang trong dự án nghiên cứu, phục dựng trở lại.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "tram",
+            "energy": 2,
+            "why": "Đại Cung Môn 1947 - 2026"
+          }
+        }
+      ],
+      "gap_after_sec": 0.3
+    },
+    {
+      "id": "ep25-c8-s19",
+      "chapter": "c8",
+      "displayText": "Sau khi được UNESCO công nhận di sản thế giới năm 1993, Huế bước vào cuộc di dân lịch sử từ năm 2019 để giải tỏa hàng nghìn hộ dân trên Thượng Thành và các Eo Bầu.",
+      "spokenText": "Sau khi được U-nét-cô công nhận di sản thế giới năm một nghìn chín trăm chín mươi ba, Huế bước vào cuộc di dân lịch sử từ năm hai nghìn không trăm mười chín để giải tỏa hàng nghìn hộ dân trên Thượng Thành và các Eo Bầu.",
+      "text": "Sau khi được U-nét-cô công nhận di sản thế giới năm một nghìn chín trăm chín mươi ba, Huế bước vào cuộc di dân lịch sử từ năm hai nghìn không trăm mười chín để giải tỏa hàng nghìn hộ dân trên Thượng Thành và các Eo Bầu.",
+      "captions": [
+        "Sau khi được UNESCO công nhận di sản thế",
+        "giới năm 1993, Huế bước vào cuộc di dân",
+        "lịch sử từ năm 2019 để giải tỏa hàng nghìn",
+        "hộ dân trên Thượng Thành và các Eo Bầu."
+      ],
+      "phrases": [
+        {
+          "say": "Sau khi được U-nét-cô công nhận di sản thế giới năm một nghìn chín trăm chín mươi ba, Huế bước vào cuộc di dân lịch sử từ năm hai nghìn không trăm mười chín để giải tỏa hàng nghìn hộ dân trên Thượng Thành và các Eo Bầu.",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "UNESCO & Di dân Thượng Thành"
+          }
+        }
+      ],
+      "gap_after_sec": 0.18
+    },
+    {
+      "id": "ep25-c8-s20",
+      "chapter": "c8",
+      "displayText": "Đến cuối năm 2026, bờ thành cổ cùng những cánh cửa từng ngủ quên như Cửa Kẻ Trài đang dần trở lại. Lần tới tới Huế, bạn muốn đi qua Thượng Tứ, Đông Ba, Ngọ Môn, hay thử Cửa Kẻ Trài vừa mở?",
+      "spokenText": "Đến cuối năm hai nghìn không trăm hai mươi sáu, bờ thành cổ cùng những cánh cửa từng ngủ quên như Cửa Kẻ Trài đang dần trở lại. Lần tới tới Huế, bạn muốn đi qua Thượng Tứ, Đông Ba, Ngọ Môn, hay thử Cửa Kẻ Trài vừa mở?",
+      "text": "Đến cuối năm hai nghìn không trăm hai mươi sáu, bờ thành cổ cùng những cánh cửa từng ngủ quên như Cửa Kẻ Trài đang dần trở lại. Lần tới tới Huế, bạn muốn đi qua Thượng Tứ, Đông Ba, Ngọ Môn, hay thử Cửa Kẻ Trài vừa mở?",
+      "captions": [
+        "Đến cuối năm 2026, bờ thành cổ cùng những",
+        "cánh cửa từng ngủ quên như Cửa Kẻ Trài",
+        "đang dần trở lại. Lần tới tới Huế, bạn",
+        "muốn đi qua Thượng Tứ, Đông Ba, Ngọ Môn,",
+        "hay thử Cửa Kẻ Trài vừa mở?"
+      ],
+      "phrases": [
+        {
+          "say": "Đến cuối năm hai nghìn không trăm hai mươi sáu, bờ thành cổ cùng những cánh cửa từng ngủ quên như Cửa Kẻ Trài đang dần trở lại.",
+          "pause": 0.22,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.02,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Diện mạo 2026"
+          }
+        },
+        {
+          "say": "Lần tới tới Huế, bạn muốn đi qua Thượng Tứ, Đông Ba, Ngọ Môn, hay thử Cửa Kẻ Trài vừa mở?",
+          "pause": 0.0,
+          "comma": 0.16,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.01,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 2,
+            "why": "Câu hỏi chốt kéo bình luận"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    }
+  ]
+}

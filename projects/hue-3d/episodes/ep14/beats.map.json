@@ -1,122 +1,248 @@
 [
   {
-    "key": "c1_lam_dan",
+    "key": "c1_phat_lich",
     "scene": "ep14-c1-s1",
-    "at": "làm dân",
-    "what": "chữ lớn: LÀM DÂN, HƠN LÀM VUA?"
+    "at": "phát lịch",
+    "what": "chữ: LỄ PHÁT LỊCH"
   },
   {
-    "key": "c1_le_thoai_vi",
+    "key": "c1_vua_ban",
     "scene": "ep14-c1-s1",
-    "at": "lễ thoái vị",
-    "what": "nhãn: Lễ thoái vị của vua Bảo Đại"
+    "at": "người ban lịch",
+    "what": "chữ: VUA BAN LỊCH"
   },
   {
-    "key": "c1_khong_he_doc",
+    "key": "c1_ngo_mon",
     "scene": "ep14-c1-s1",
-    "at": "không hề đọc",
-    "what": "con dấu: HÔM ĐÓ KHÔNG ĐỌC"
+    "at": "cổng ngọ môn",
+    "what": "chữ: NGỌ MÔN"
   },
   {
-    "key": "c1_ba_muoi_thang_tam",
+    "key": "c1_nhan_toi",
     "scene": "ep14-c1-s2",
-    "at": "ba mươi tháng tám",
-    "what": "chữ lớn: 30/8/1945"
+    "at": "nhận tội",
+    "what": "con dấu"
   },
   {
-    "key": "c1_truoc_ngo_mon",
+    "key": "c1_roi",
     "scene": "ep14-c1-s2",
-    "at": "trước ngọ môn",
-    "what": "nhãn: Trước Ngọ Môn"
+    "at": "phạt roi",
+    "what": "con dấu"
   },
   {
-    "key": "c1_trao_an_va_kiem",
-    "scene": "ep14-c1-s2",
-    "at": "trao ấn và kiếm",
-    "what": "nhãn: Trao ấn và kiếm"
-  },
-  {
-    "key": "c2_do_lai",
+    "key": "c2_thang_2",
     "scene": "ep14-c2-s3",
-    "at": "dò lại",
-    "what": "nhãn: Tuổi Trẻ dò lại, 2025"
+    "at": "tháng hai",
+    "what": "tờ lịch: tháng 2"
   },
   {
-    "key": "c2_khong_co_cau_nay",
+    "key": "c2_thang_5",
     "scene": "ep14-c2-s3",
-    "at": "không có câu này",
-    "what": "con dấu: KHÔNG CÓ CÂU NÀY"
+    "at": "tháng năm",
+    "what": "tờ lịch: tháng 5"
   },
   {
-    "key": "c2_huy_can",
+    "key": "c2_mot_to",
+    "scene": "ep14-c2-s3",
+    "at": "một tờ",
+    "what": "chữ: 1 lần, 1 tờ"
+  },
+  {
+    "key": "c2_thang_9",
     "scene": "ep14-c2-s4",
-    "at": "huy cận",
-    "what": "chữ lớn: CÙ HUY CẬN"
+    "at": "tháng chín",
+    "what": "tờ lịch: tháng 9"
   },
   {
-    "key": "c2_phai_doan",
+    "key": "c2_thang_10",
     "scene": "ep14-c2-s4",
-    "at": "phái đoàn",
-    "what": "nhãn: Trong phái đoàn nhận ấn kiếm"
+    "at": "tháng mười",
+    "what": "tờ lịch: tháng 10"
   },
   {
-    "key": "c2_khong_co_cau_ay",
+    "key": "c2_bac",
     "scene": "ep14-c2-s4",
-    "at": "không có câu ấy",
-    "what": "con dấu: CŨNG NÓI: KHÔNG CÓ"
+    "at": "hai mươi nghìn",
+    "what": "số: 20.000"
   },
   {
-    "key": "c3_vay_no_o_dau_ra",
+    "key": "c2_nam",
+    "scene": "ep14-c2-s4",
+    "at": "mười ba nghìn",
+    "what": "số: 13.001"
+  },
+  {
+    "key": "c3_du_thieu",
     "scene": "ep14-c3-s5",
-    "at": "vậy nó ở đâu ra",
-    "what": "chữ lớn: VẬY Ở ĐÂU RA?"
+    "at": "tháng đủ",
+    "what": "nhãn"
   },
   {
-    "key": "c3_chi_la_som_hon",
+    "key": "c3_nha_nong",
     "scene": "ep14-c3-s5",
-    "at": "chỉ là sớm hơn",
-    "what": "nhãn: Có thật, chỉ là sớm hơn"
+    "at": "nhà nông",
+    "what": "nhãn"
   },
   {
-    "key": "c3_muoi_bay_thang_tam",
+    "key": "c3_vong_muc",
+    "scene": "ep14-c3-s5",
+    "at": "vòng mực to",
+    "what": "vòng mực"
+  },
+  {
+    "key": "c3_thuong",
     "scene": "ep14-c3-s6",
-    "at": "mười bảy tháng tám",
-    "what": "chữ lớn: 17/8"
+    "at": "ba tháng lương",
+    "what": "con dấu: thưởng"
   },
   {
-    "key": "c3_chieu_gui_quoc_dan",
+    "key": "c3_1849",
     "scene": "ep14-c3-s6",
-    "at": "chiếu gửi quốc dân",
-    "what": "nhãn: Chiếu gửi quốc dân"
+    "at": "năm một nghìn tám trăm bốn mươi chín",
+    "what": "chữ: 1849"
   },
   {
-    "key": "c3_chieu_gui_hoang_toc",
+    "key": "c3_nhan_toi",
     "scene": "ep14-c3-s6",
-    "at": "chiếu gửi hoàng tộc",
-    "what": "nhãn: 25/8 · Chiếu gửi hoàng tộc"
+    "at": "nhận tội",
+    "what": "con dấu"
   },
   {
-    "key": "c4_muoi_ba_ngay",
+    "key": "c4_nam_loi",
     "scene": "ep14-c4-s7",
-    "at": "mười ba ngày",
-    "what": "chữ lớn: SỚM HƠN 13 NGÀY"
+    "at": "năm lối",
+    "what": "chữ: 5 LỐI ĐI"
   },
   {
-    "key": "c4_ghep_vao_khung_canh",
+    "key": "c4_loi_giua",
     "scene": "ep14-c4-s7",
-    "at": "ghép vào khung cảnh",
-    "what": "nhãn: Người đời sau ghép vào"
+    "at": "lối giữa",
+    "what": "chữ: LỐI CỦA VUA"
   },
   {
-    "key": "c5_cau_noi_la_that",
-    "scene": "ep14-c5-s8",
-    "at": "câu nói là thật",
-    "what": "chữ lớn: CÂU THẬT"
+    "key": "c4_quan",
+    "scene": "ep14-c4-s8",
+    "at": "quan văn",
+    "what": "nhãn"
   },
   {
-    "key": "c5_duoc_ghep_vao_sau",
-    "scene": "ep14-c5-s8",
-    "at": "được ghép vào sau",
-    "what": "con dấu: CẢNH GHÉP"
+    "key": "c4_linh",
+    "scene": "ep14-c4-s8",
+    "at": "lính",
+    "what": "nhãn"
+  },
+  {
+    "key": "c5_mong_mot",
+    "scene": "ep14-c5-s9",
+    "at": "mồng một",
+    "what": "chữ: MỒNG 1 THÁNG CHẠP"
+  },
+  {
+    "key": "c5_chuong",
+    "scene": "ep14-c5-s9",
+    "at": "chuông trống",
+    "what": "chuông, trống"
+  },
+  {
+    "key": "c5_quy",
+    "scene": "ep14-c5-s10",
+    "at": "ra quỳ",
+    "what": "nhãn"
+  },
+  {
+    "key": "c5_nam_lay",
+    "scene": "ep14-c5-s10",
+    "at": "năm lạy",
+    "what": "đếm 5"
+  },
+  {
+    "key": "c5_25",
+    "scene": "ep14-c5-s11",
+    "at": "hai mươi lăm cuốn",
+    "what": "số: 25 cuốn"
+  },
+  {
+    "key": "c5_1",
+    "scene": "ep14-c5-s11",
+    "at": "một cuốn",
+    "what": "số: 1 cuốn"
+  },
+  {
+    "key": "c6_thai_hoa",
+    "scene": "ep14-c6-s12",
+    "at": "điện thái hòa",
+    "what": "nhãn"
+  },
+  {
+    "key": "c6_1840",
+    "scene": "ep14-c6-s12",
+    "at": "năm một nghìn",
+    "what": "chữ: 1840"
+  },
+  {
+    "key": "c6_ca_dan",
+    "scene": "ep14-c6-s12",
+    "at": "mà ban tới cả dân",
+    "what": "con dấu"
+  },
+  {
+    "key": "c7_1879",
+    "scene": "ep14-c7-s13",
+    "at": "năm một nghìn",
+    "what": "chữ: 1879"
+  },
+  {
+    "key": "c7_nhat_thuc",
+    "scene": "ep14-c7-s13",
+    "at": "nhật thực",
+    "what": "mặt trời bị che"
+  },
+  {
+    "key": "c7_mong_hai",
+    "scene": "ep14-c7-s13",
+    "at": "mồng hai",
+    "what": "tờ lịch lật"
+  },
+  {
+    "key": "c7_1889",
+    "scene": "ep14-c7-s14",
+    "at": "năm một nghìn",
+    "what": "chữ: 1889"
+  },
+  {
+    "key": "c7_lon_xon",
+    "scene": "ep14-c7-s14",
+    "at": "lộn xộn",
+    "what": "con dấu"
+  },
+  {
+    "key": "c7_roi",
+    "scene": "ep14-c7-s14",
+    "at": "mười một roi",
+    "what": "con dấu"
+  },
+  {
+    "key": "c8_1945",
+    "scene": "ep14-c8-s15",
+    "at": "năm một nghìn",
+    "what": "chữ: 1945"
+  },
+  {
+    "key": "c8_dien_thoai",
+    "scene": "ep14-c8-s15",
+    "at": "điện thoại",
+    "what": "màn hình"
+  },
+  {
+    "key": "c8_nhu_xua",
+    "scene": "ep14-c8-s15",
+    "at": "lễ phát lịch như xưa",
+    "what": "trao lịch"
+  },
+  {
+    "key": "c8_ngay_nao",
+    "scene": "ep14-c8-s16",
+    "at": "ngày nào",
+    "what": "chữ: NGÀY NÀO ĐẦU TIÊN?"
   }
 ]

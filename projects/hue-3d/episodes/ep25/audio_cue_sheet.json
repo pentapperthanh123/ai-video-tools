@@ -1,0 +1,395 @@
+{
+ "_doc": "EP25 (Kinh thành Huế): 5 lớp âm thanh bám sự việc trên hình. SINH TỰ ĐỘNG bởi tools/build_cues.py.",
+ "episode_id": "ep25",
+ "ducking": {
+  "threshold": 0.003,
+  "ratio": 1.5,
+  "attack_ms": 150,
+  "release_ms": 600
+ },
+ "bus1_vo": {
+  "asset": "episodes/ep25/out/ep25_vo.wav",
+  "start_s": 0.0,
+  "gain_db": 0.0
+ },
+ "bus2_hero_sfx": [
+  {
+   "id": "c1_nham_whoosh",
+   "time_s": 0.702,
+   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "x": 540,
+   "gain_db": -15.5,
+   "group": "c1_nham"
+  },
+  {
+   "id": "c1_nham_slam",
+   "time_s": 0.851,
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "x": 540,
+   "gain_db": -10.5,
+   "group": "c1_nham"
+  },
+  {
+   "id": "c1_nham_sub",
+   "time_s": 0.852,
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "x": 540,
+   "gain_db": -11.5,
+   "group": "c1_nham"
+  },
+  {
+   "id": "c1_mo_ketrai",
+   "time_s": 6.931,
+   "asset": "episodes/ep25/sfx/lock_open.wav",
+   "x": 540,
+   "gain_db": -10.5
+  },
+  {
+   "id": "c2_ram",
+   "time_s": 10.5,
+   "asset": "episodes/ep25/sfx/earth_ram.wav",
+   "x": 540,
+   "gain_db": -11.5
+  },
+  {
+   "id": "c3_cua_sap",
+   "time_s": 59.271,
+   "asset": "episodes/ep25/sfx/flood_collapse.wav",
+   "x": 540,
+   "gain_db": -9.0
+  },
+  {
+   "id": "c3_stamp_sap_whoosh",
+   "time_s": 60.598,
+   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "x": 540,
+   "gain_db": -16.5,
+   "group": "c3_stamp_sap",
+   "extensions": {
+    "voiceGuardDb": -0.5
+   }
+  },
+  {
+   "id": "c3_stamp_sap_slam",
+   "time_s": 60.747,
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "x": 540,
+   "gain_db": -15.0,
+   "group": "c3_stamp_sap",
+   "extensions": {
+    "voiceGuardDb": -4.0
+   }
+  },
+  {
+   "id": "c3_stamp_sap_sub",
+   "time_s": 60.748,
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "x": 540,
+   "gain_db": -12.0,
+   "group": "c3_stamp_sap"
+  },
+  {
+   "id": "c4_stamp_2026_whoosh",
+   "time_s": 86.734,
+   "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
+   "x": 540,
+   "gain_db": -15.5,
+   "group": "c4_stamp_2026"
+  },
+  {
+   "id": "c4_stamp_2026_slam",
+   "time_s": 86.883,
+   "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
+   "x": 540,
+   "gain_db": -10.5,
+   "group": "c4_stamp_2026"
+  },
+  {
+   "id": "c4_stamp_2026_sub",
+   "time_s": 86.884,
+   "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
+   "x": 540,
+   "gain_db": -11.5,
+   "group": "c4_stamp_2026"
+  },
+  {
+   "id": "c4_ketrai_2026",
+   "time_s": 89.607,
+   "asset": "episodes/ep25/sfx/traffic_flow.wav",
+   "x": 540,
+   "gain_db": -11.0
+  },
+  {
+   "id": "c5_boat",
+   "time_s": 101.748,
+   "asset": "episodes/ep25/sfx/river_row.wav",
+   "x": 540,
+   "gain_db": -16.0,
+   "extensions": {
+    "voiceGuardDb": -4.5
+   }
+  },
+  {
+   "id": "c7_phuc_dung",
+   "time_s": 143.089,
+   "asset": "episodes/ep25/sfx/wood_set.wav",
+   "x": 540,
+   "gain_db": -11.0
+  }
+ ],
+ "bus3_ui_sfx": [
+  {
+   "id": "c1_vong",
+   "time_s": 3.076,
+   "asset": "assets/audio/library/ui/cam_glide_01.wav",
+   "x": 540,
+   "gain_db": -19.0,
+   "extensions": {
+    "voiceGuardDb": -4.0
+   }
+  },
+  {
+   "id": "c2_in",
+   "time_s": 9.655,
+   "asset": "assets/audio/library/ui/cam_glide_02.wav",
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "c2_thuoc1",
+   "time_s": 21.039,
+   "asset": "episodes/ep25/sfx/tape.wav",
+   "x": 540,
+   "gain_db": -20.0,
+   "extensions": {
+    "voiceGuardDb": -6.0
+   }
+  },
+  {
+   "id": "c2_thuoc2",
+   "time_s": 25.105,
+   "asset": "episodes/ep25/sfx/tape.wav",
+   "x": 540,
+   "gain_db": -13.5
+  },
+  {
+   "id": "c2_phao_dai",
+   "time_s": 27.791,
+   "asset": "assets/audio/library/ui/cam_glide_03.wav",
+   "x": 540,
+   "gain_db": -15.0
+  },
+  {
+   "id": "c3_in",
+   "time_s": 37.136,
+   "asset": "assets/audio/library/ui/cam_glide_01.wav",
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "c3_cua_ngan",
+   "time_s": 54.75,
+   "asset": "episodes/ep25/sfx/wood_creak.wav",
+   "x": 540,
+   "gain_db": -20.0,
+   "extensions": {
+    "voiceGuardDb": -6.0
+   }
+  },
+  {
+   "id": "c3_nha_do",
+   "time_s": 61.775,
+   "asset": "assets/audio/library/ui/cam_glide_02.wav",
+   "x": 540,
+   "gain_db": -15.0
+  },
+  {
+   "id": "c4_in",
+   "time_s": 65.561,
+   "asset": "assets/audio/library/ui/cam_glide_03.wav",
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "c4_1885",
+   "time_s": 68.364,
+   "asset": "episodes/ep25/sfx/marche.wav",
+   "x": 540,
+   "gain_db": -14.5
+  },
+  {
+   "id": "c4_bac",
+   "time_s": 74.911,
+   "asset": "assets/audio/library/ui/cam_glide_01.wav",
+   "x": 540,
+   "gain_db": -21.0,
+   "extensions": {
+    "voiceGuardDb": -6.0
+   }
+  },
+  {
+   "id": "c5_in",
+   "time_s": 90.66,
+   "asset": "assets/audio/library/ui/cam_glide_02.wav",
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "c5_sluice",
+   "time_s": 96.49,
+   "asset": "episodes/ep25/sfx/wood_creak.wav",
+   "x": 540,
+   "gain_db": -13.5
+  },
+  {
+   "id": "c6_in",
+   "time_s": 104.696,
+   "asset": "assets/audio/library/ui/cam_glide_01.wav",
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "c6_march",
+   "time_s": 117.55,
+   "asset": "episodes/ep25/sfx/marche.wav",
+   "x": 540,
+   "gain_db": -13.5
+  },
+  {
+   "id": "c6_side",
+   "time_s": 122.71,
+   "asset": "assets/audio/library/ui/cam_glide_02.wav",
+   "x": 540,
+   "gain_db": -15.0
+  },
+  {
+   "id": "c7_in",
+   "time_s": 129.431,
+   "asset": "assets/audio/library/ui/cam_glide_03.wav",
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "c7_thuoc",
+   "time_s": 136.907,
+   "asset": "episodes/ep25/sfx/tape.wav",
+   "x": 540,
+   "gain_db": -14.5
+  },
+  {
+   "id": "c8_in",
+   "time_s": 143.476,
+   "asset": "assets/audio/library/ui/cam_glide_01.wav",
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "c8_traffic_end",
+   "time_s": 157.946,
+   "asset": "episodes/ep25/sfx/traffic_flow.wav",
+   "x": 540,
+   "gain_db": -13.5
+  },
+  {
+   "id": "c8_chon",
+   "time_s": 158.566,
+   "asset": "assets/audio/library/ui/cam_glide_02.wav",
+   "x": 540,
+   "gain_db": -15.0
+  }
+ ],
+ "bus4_ambience": [
+  {
+   "id": "amb_1",
+   "anchor": "abs",
+   "start_s": 0.0,
+   "end_s": 59.272,
+   "asset": "assets/audio/library/ambience/day_river_birds_loop.wav",
+   "gain_db": -17.5,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.4
+  },
+  {
+   "id": "amb_storm",
+   "anchor": "abs",
+   "start_s": 59.272,
+   "end_s": 65.905,
+   "asset": "assets/audio/library/ambience/wind_golden_loop.wav",
+   "gain_db": -16.5,
+   "fade_in_s": 0.3,
+   "fade_out_s": 0.4
+  },
+  {
+   "id": "amb_night",
+   "anchor": "abs",
+   "start_s": 65.905,
+   "end_s": 71.29,
+   "asset": "assets/audio/library/ambience/night_field_insects_loop.wav",
+   "gain_db": -18.0,
+   "fade_in_s": 0.3,
+   "fade_out_s": 0.4
+  },
+  {
+   "id": "amb_day2",
+   "anchor": "abs",
+   "start_s": 71.29,
+   "end_s": 91.14,
+   "asset": "assets/audio/library/ambience/day_river_birds_loop.wav",
+   "gain_db": -17.5,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.4
+  },
+  {
+   "id": "amb_water",
+   "anchor": "abs",
+   "start_s": 91.14,
+   "end_s": 105.19,
+   "asset": "assets/audio/library/ambience/song_huong_soft_loop.wav",
+   "gain_db": -17.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.4
+  },
+  {
+   "id": "amb_day3",
+   "anchor": "abs",
+   "start_s": 105.19,
+   "end_s": 138.012,
+   "asset": "assets/audio/library/ambience/day_river_birds_loop.wav",
+   "gain_db": -17.5,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.4
+  },
+  {
+   "id": "amb_wind_tct",
+   "anchor": "abs",
+   "start_s": 138.012,
+   "end_s": 143.97,
+   "asset": "assets/audio/library/ambience/wind_golden_loop.wav",
+   "gain_db": -17.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.4
+  },
+  {
+   "id": "amb_end",
+   "anchor": "abs",
+   "start_s": 143.97,
+   "end_s": "auto",
+   "asset": "assets/audio/library/ambience/day_river_birds_loop.wav",
+   "gain_db": -17.5,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.9
+  }
+ ],
+ "bus5_bgm": [
+  {
+   "id": "bgm_score",
+   "anchor": "abs",
+   "start_s": 0.0,
+   "end_s": "auto",
+   "asset": "episodes/ep25/sfx/score.wav",
+   "gain_db": 0.0,
+   "fade_in_s": 0.0,
+   "fade_out_s": 0.0
+  }
+ ]
+}

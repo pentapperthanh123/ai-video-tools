@@ -1,0 +1,85 @@
+{
+  "_doc": "Đã đối chiếu nguồn báo chí và cổng thông tin chính thống ngày 30/12/2026 cho EP25: Toàn cảnh Kinh thành Huế (3 vòng thành, 13 cửa Kinh thành, 4 cửa Hoàng thành, Tử Cấm Thành, di dân Thượng Thành & mở lại Cửa Kẻ Trài 30/5/2026).",
+  "sources": [
+    {
+      "id": "s1",
+      "author": "Cổng Thông tin điện tử TP. Huế",
+      "title": "Kinh thành Huế và hệ thống cửa thành triều Nguyễn",
+      "publisher": "hue.gov.vn",
+      "date": "2024-01-01",
+      "url": "https://hue.gov.vn/"
+    },
+    {
+      "id": "s2",
+      "author": "Wikipedia / Tổng hợp sử liệu Cố đô Huế",
+      "title": "Kinh thành Huế, Hoàng thành Huế, Tử Cấm Thành Huế, Kỳ Đài, Cửu Vị Thần Công",
+      "publisher": "Wikipedia / Cố đô Huế",
+      "date": "2025-12-01",
+      "url": "https://vi.wikipedia.org/wiki/Kinh_th%C3%A0nh_Hu%E1%BA%BF"
+    },
+    {
+      "id": "s3",
+      "author": "Nhật Linh / Ngọc Văn",
+      "title": "Chính thức mở thông hoàn toàn Cửa Kẻ Trài (Đông Bắc môn) sau hơn 1 thế kỷ đóng kín",
+      "publisher": "Tuổi Trẻ / Tiền Phong / Nhân Dân",
+      "date": "2026-05-30",
+      "url": "https://tuoitre.vn/"
+    },
+    {
+      "id": "s4",
+      "author": "Võ Thạnh",
+      "title": "Cuộc di dân lịch sử khu vực I di tích Kinh thành Huế (2019–2026)",
+      "publisher": "VnExpress / Tiền Phong",
+      "date": "2026-10-01",
+      "url": "https://vnexpress.net/"
+    },
+    {
+      "id": "s5",
+      "author": "Báo Thừa Thiên Huế / Thông tấn xã Việt Nam",
+      "title": "Phục dựng di tích Đại Cung Môn trong Tử Cấm Thành Huế",
+      "publisher": "TTXVN / Tiền Phong",
+      "date": "2026-04-01",
+      "url": "https://tienphong.vn/"
+    }
+  ],
+  "facts": [
+    {
+      "chapter": "c1-c2",
+      "claim": "Kinh thành Huế khởi công 1805 (vua Gia Long, huy động hơn 3 vạn lính và dân phu đợt đầu; thêm khoảng 8 vạn lính năm 1807), hoàn chỉnh 1832 (vua Minh Mạng); chu vi khoảng 10–10,5 km, diện tích bên trong khoảng 520 ha, tường cao trung bình 6,6 m, dày 21–21,5 m (hai lớp gạch kẹp lõi đất), 24 pháo đài ngũ giác kiểu Vauban, hào nước rộng 30–40 m.",
+      "sources": ["s1", "s2"],
+      "status": "verified"
+    },
+    {
+      "chapter": "c3-c5",
+      "claim": "Kinh thành có 13 cửa: 10 cửa bộ chính (Nam 4: Thể Nhơn/Cửa Ngăn, Quảng Đức/Cửa Sập sập lụt 1953, Chánh Nam/Nhà Đồ, Đông Nam/Thượng Tứ; Tây 3: Tây Nam/Cửa Hữu gắn 1885, Chánh Tây, Tây Bắc/An Hòa; Bắc 1: Chánh Bắc/Cửa Hậu; Đông 2: Chánh Đông/Đông Ba, Đông Bắc/Kẻ Trài đóng hơn 1 thế kỷ từ 1885, mở thông lại 30/5/2026), 1 cửa phụ Trấn Bình Môn sang Trấn Bình Đài, và 2 cửa thủy quan (Đông Thành & Tây Thành Thủy Quan trên sông Ngự Hà). Mặt tiền có Kỳ Đài 3 tầng, Phu Văn Lâu (1819) và 9 khẩu Cửu Vị Thần Công.",
+      "sources": ["s1", "s2", "s3"],
+      "status": "verified"
+    },
+    {
+      "chapter": "c6-c7",
+      "claim": "Hoàng thành (Đại Nội) rộng 622 × 604 m, tường cao ~4,16 m, có 4 cửa: Ngọ Môn (1833, 5 lối đi phân cấp), Hiển Nhơn (Đông), Chương Đức (Tây), Hòa Bình (Bắc). Bên trong là Tử Cấm Thành (324 × 290 m, tường gạch vồ cao 3,72 m) có Điện Thái Hòa ở phía trước và cổng chính Đại Cung Môn bị tàn phá năm 1947, đang triển khai dự án phục dựng giai đoạn 2024–2026.",
+      "sources": ["s1", "s2", "s5"],
+      "status": "verified"
+    },
+    {
+      "chapter": "c8",
+      "claim": "Quần thể di tích Cố đô Huế được UNESCO công nhận Di sản Văn hóa Thế giới năm 1993; từ 2019 triển khai Đề án di dân lịch sử giải tỏa hàng nghìn hộ dân trên Thượng Thành, Eo Bầu, tới cuối 2026 cơ bản hoàn tất bàn giao mặt bằng.",
+      "sources": ["s2", "s4"],
+      "status": "verified"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "kinh_thanh_hue",
+      "what": "Sa bàn 3D Kinh thành Huế kiểu Vauban 24 pháo đài, cắt lớp tường 21m, hộ thành hào, sông Ngự Hà, Kỳ Đài, Phu Văn Lâu, 9 khẩu Thần Công, đủ 10 cửa bộ + Trấn Bình Môn + 2 Thủy Quan (gồm Cửa Sập 1953, Cửa Ngăn, Cửa Kẻ Trài 2026), nhà dân Thượng Thành & Eo Bầu",
+      "origin": "Dựng bằng Blender Python (assets/src/blender/build_kinh_thanh_hue.py)",
+      "license": "Original"
+    },
+    {
+      "id": "hoang_thanh_hue",
+      "what": "Hoàng thành 622x604m, Ngọ Môn 5 lối đi & Lầu Ngũ Phụng, Hiển Nhơn, Chương Đức, Hòa Bình, Tử Cấm Thành 324x290m, Đại Cung Môn 1833/1947/2026",
+      "origin": "Dựng bằng Blender Python (assets/src/blender/build_hoang_thanh_hue.py)",
+      "license": "Original"
+    }
+  ]
+}

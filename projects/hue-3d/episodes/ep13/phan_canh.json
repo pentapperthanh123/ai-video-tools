@@ -1,0 +1,673 @@
+{
+ "_doc": "Bảng phân cảnh của bản đang phát, dùng làm mẫu. Kiểm: python projects/hue-3d/scripts/phan_canh.py ep13 --check",
+ "canh": [
+  {
+   "id": "do",
+   "loi": "Con rồng bê tông cao hai mươi mét, dài năm mươi mét này",
+   "kieu": "do_dem",
+   "viec": [
+    {
+     "luc": "cao hai mươi",
+     "gi": "Thước đứng vươn từ chân lên đỉnh đầu rồng"
+    },
+    {
+     "luc": "dài năm mươi",
+     "gi": "Thước dây bò dọc sống lưng"
+    }
+   ],
+   "nguoi": [],
+   "noi": "đảo rồng",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "thước dây kéo"
+  },
+  {
+   "id": "doi",
+   "loi": "nằm giữa đồi thông ở Huế.",
+   "kieu": "dinh_vi",
+   "viec": [
+    {
+     "luc": "đồi thông",
+     "gi": "Hồ và rừng thông mở rộng dần quanh con rồng"
+    }
+   ],
+   "nguoi": [],
+   "noi": "đồi thông",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "gió lướt",
+   "ly_do": "Nối liền cảnh đo rồng, camera lùi từ 40 m ra 92 m để lộ cả đồi thông"
+  },
+  {
+   "id": "hoang",
+   "loi": "Ngược đời là: nó nổi tiếng thế giới, chỉ vì bị bỏ hoang.",
+   "kieu": "doi_lap",
+   "viec": [
+    {
+     "luc": "nổi tiếng thế giới",
+     "gi": "Khách ba lô đi vào giữa trời bão, đèn máy ảnh nháy"
+    },
+    {
+     "luc": "bị bỏ hoang",
+     "gi": "Con dấu đập xuống"
+    }
+   ],
+   "nguoi": [
+    "22 khách nước ngoài"
+   ],
+   "noi": "cầu nam",
+   "co": "toan",
+   "anh_sang": "storm",
+   "tieng": "con dấu"
+  },
+  {
+   "id": "banDo",
+   "loi": "Đây là công viên nước hồ Thủy Tiên trên đồi Thiên An, rộng gần năm mươi héc-ta.",
+   "kieu": "dinh_vi",
+   "viec": [
+    {
+     "luc": "công viên nước",
+     "gi": "Nhãn thủy cung mọc lên"
+    },
+    {
+     "luc": "hồ Thủy Tiên",
+     "gi": "Nhãn sân khấu, khán đài kín người"
+    },
+    {
+     "luc": "trên đồi",
+     "gi": "Nhãn máng trượt"
+    }
+   ],
+   "nguoi": [
+    "khán giả"
+   ],
+   "noi": "cả công viên",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "gió lướt"
+  },
+  {
+   "id": "tien",
+   "loi": "Năm hai nghìn không trăm linh một, người ta đổ bảy mươi tỷ đồng xây khu vui chơi hiện đại bậc nhất Huế.",
+   "kieu": "bien_doi",
+   "viec": [
+    {
+     "luc": "đổ bảy mươi tỷ",
+     "gi": "Tiền rơi như mưa xuống hồ trống"
+    },
+    {
+     "luc": "xây khu vui chơi",
+     "gi": "Rồng mọc lên từ mặt nước"
+    }
+   ],
+   "nguoi": [
+    "2 thợ reo mừng"
+   ],
+   "noi": "bờ nam",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "ùm nước, nước dâng"
+  },
+  {
+   "id": "khanDai",
+   "loi": "Năm hai nghìn không trăm linh bốn mở cửa, có sân khấu nhạc nước hai nghìn rưỡi chỗ",
+   "kieu": "dong_vang",
+   "viec": [
+    {
+     "luc": "có sân khấu",
+     "gi": "Khách lấp dần các bậc ghế"
+    },
+    {
+     "luc": "nhạc nước",
+     "gi": "Vòi nước phun cao"
+    }
+   ],
+   "nguoi": [
+    "khán giả"
+   ],
+   "noi": "khán đài",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "nước phun"
+  },
+  {
+   "id": "mang",
+   "loi": "cùng khu máng trượt nước hoành tráng.",
+   "kieu": "hanh_dong",
+   "viec": [
+    {
+     "luc": "máng trượt nước",
+     "gi": "Người ngồi phao lao xuống, nước tung"
+    }
+   ],
+   "nguoi": [
+    "6 người ngồi phao"
+   ],
+   "noi": "khu máng trượt",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "hai tiếng ùm"
+  },
+  {
+   "id": "vang",
+   "loi": "Nhưng xa trung tâm nên khách thưa dần, lỗ nặng.",
+   "kieu": "dong_vang",
+   "viec": [
+    {
+     "luc": "khách thưa",
+     "gi": "Ghế trống dần"
+    },
+    {
+     "luc": "lỗ nặng",
+     "gi": "Vòi nước tắt, mũi tên đỏ đi xuống"
+    }
+   ],
+   "nguoi": [
+    "khán giả bỏ về"
+   ],
+   "noi": "khán đài",
+   "co": "toan",
+   "anh_sang": "storm",
+   "tieng": ""
+  },
+  {
+   "id": "sangTen",
+   "loi": "Công viên đổi chủ năm hai nghìn không trăm linh tám,",
+   "kieu": "giao_dich",
+   "viec": [
+    {
+     "luc": "đổi chủ",
+     "gi": "Tờ giấy sang tay, biển cổng lật từ chủ cũ sang chủ mới"
+    }
+   ],
+   "nguoi": [
+    "chủ cũ",
+    "chủ mới"
+   ],
+   "noi": "cổng",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "giấy lật"
+  },
+  {
+   "id": "khoaCong",
+   "loi": "rồi tới năm hai nghìn không trăm mười một thì đóng cửa bỏ hoang.",
+   "kieu": "va_cham",
+   "viec": [
+    {
+     "luc": "đóng cửa",
+     "gi": "Hai cánh cổng sắt sập lại, bụi bay"
+    }
+   ],
+   "nguoi": [],
+   "noi": "cổng",
+   "co": "trung",
+   "anh_sang": "storm",
+   "tieng": "bản lề rên, cổng sập"
+  },
+  {
+   "id": "baTang",
+   "loi": "Ít người biết, con rồng này là một tòa thủy cung ba tầng.",
+   "kieu": "ben_trong",
+   "viec": [
+    {
+     "luc": "tòa thủy cung",
+     "gi": "Mái vòm mở ra, nhãn đếm từng tầng, cá bơi"
+    }
+   ],
+   "nguoi": [],
+   "noi": "trong mái vòm",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "vải lướt"
+  },
+  {
+   "id": "thang",
+   "loi": "Bạn có thể đi cầu thang xoắn trong bụng rồng, leo thẳng",
+   "kieu": "hanh_dong",
+   "viec": [
+    {
+     "luc": "cầu thang xoắn",
+     "gi": "Mèo Mệ và một cô gái leo từng bậc"
+    }
+   ],
+   "nguoi": [
+    "Mèo Mệ",
+    "1 khách"
+   ],
+   "noi": "trong mái vòm",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "bước chân"
+  },
+  {
+   "id": "ham",
+   "loi": "lên hàm răng mở toang nhìn ra mặt hồ.",
+   "kieu": "hanh_dong",
+   "viec": [
+    {
+     "luc": "mở toang",
+     "gi": "Hai người đứng giữa hàm răng vẫy tay"
+    }
+   ],
+   "nguoi": [
+    "2 khách"
+   ],
+   "noi": "miệng rồng",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "gió lướt"
+  },
+  {
+   "id": "re",
+   "loi": "Hơn chục năm bỏ không, rễ cây phủ kín máng trượt,",
+   "kieu": "bien_doi",
+   "viec": [
+    {
+     "luc": "rễ cây",
+     "gi": "Rễ bò kín máng trượt"
+    }
+   ],
+   "nguoi": [],
+   "noi": "khu máng trượt",
+   "co": "trung",
+   "anh_sang": "storm",
+   "tieng": "gỗ rên"
+  },
+  {
+   "id": "kinh",
+   "loi": "kính vỡ vụn.",
+   "kieu": "va_cham",
+   "viec": [
+    {
+     "luc": "vỡ vụn",
+     "gi": "Ô kính nổ thành mảnh"
+    }
+   ],
+   "nguoi": [],
+   "noi": "mái vòm",
+   "co": "can",
+   "anh_sang": "storm",
+   "tieng": "kính vỡ"
+  },
+  {
+   "id": "caSau",
+   "loi": "Từng có ba con cá sấu bị bỏ lại trong hồ cạn,",
+   "kieu": "do_dem",
+   "viec": [
+    {
+     "luc": "ba con cá sấu",
+     "gi": "Ba con bò ra, từng con được đánh số"
+    }
+   ],
+   "nguoi": [
+    "Mèo Mệ giật mình"
+   ],
+   "noi": "hồ cạn",
+   "co": "trung",
+   "anh_sang": "storm",
+   "tieng": "ba tiếng bõm"
+  },
+  {
+   "id": "kiemLam",
+   "loi": "kiểm lâm phải vào di dời.",
+   "kieu": "hanh_dong",
+   "viec": [
+    {
+     "luc": "di dời",
+     "gi": "Bốn kiểm lâm khiêng cũi cá sấu đi"
+    }
+   ],
+   "nguoi": [
+    "4 kiểm lâm"
+   ],
+   "noi": "bãi cỏ",
+   "co": "trung",
+   "anh_sang": "storm",
+   "tieng": ""
+  },
+  {
+   "id": "quen",
+   "loi": "Trong nước tưởng đã quên, thì tháng một năm hai nghìn không trăm mười sáu,",
+   "kieu": "thoi_gian",
+   "viec": [
+    {
+     "luc": "tưởng đã quên",
+     "gi": "Năm lật nhanh 2011 tới 2015"
+    },
+    {
+     "luc": "mười sáu",
+     "gi": "Dừng ở 2016"
+    }
+   ],
+   "nguoi": [],
+   "noi": "đảo rồng",
+   "co": "toan",
+   "anh_sang": "storm",
+   "tieng": ""
+  },
+  {
+   "id": "bao",
+   "loi": "báo Mỹ Hắp-phinh-tơn Pốt gọi đây là công viên bỏ hoang không dành cho người yếu tim.",
+   "kieu": "tu_lieu",
+   "viec": [
+    {
+     "luc": "báo Mỹ",
+     "gi": "Tờ báo rơi vào khung"
+    },
+    {
+     "luc": "không dành cho",
+     "gi": "Dòng tựa được tô, tim đập dồn, hai khách sợ"
+    }
+   ],
+   "nguoi": [
+    "2 khách sợ hãi"
+   ],
+   "noi": "cầu nam",
+   "co": "trung",
+   "anh_sang": "storm",
+   "tieng": "giấy lật, nhịp tim"
+  },
+  {
+   "id": "phongVien",
+   "loi": "Bê Bê Xê, Xê En En lập tức đưa tin.",
+   "kieu": "tu_lieu",
+   "viec": [
+    {
+     "luc": "Bê Bê Xê",
+     "gi": "Màn hình tin bật lên"
+    },
+    {
+     "luc": "lập tức đưa tin",
+     "gi": "Phóng viên chụp, đèn nháy"
+    }
+   ],
+   "nguoi": [
+    "3 phóng viên"
+   ],
+   "noi": "bờ nam",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "màn trập"
+  },
+  {
+   "id": "bay",
+   "loi": "Nhiều em-vi ca nhạc quốc tế cũng bay sang Huế,",
+   "kieu": "hanh_dong",
+   "viec": [
+    {
+     "luc": "bay sang",
+     "gi": "Máy bay lướt qua đầu rồng"
+    }
+   ],
+   "nguoi": [
+    "đoàn khách trên máy bay"
+   ],
+   "noi": "trên trời",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "máy bay"
+  },
+  {
+   "id": "quay",
+   "loi": "chọn chính con rồng rêu phong này làm bối cảnh.",
+   "kieu": "hanh_dong",
+   "viec": [
+    {
+     "luc": "rêu phong",
+     "gi": "Vũ công nhảy dưới đèn màu, khung máy quay chạy"
+    }
+   ],
+   "nguoi": [
+    "5 vũ công",
+    "1 quay phim"
+   ],
+   "noi": "cầu nam",
+   "co": "toan",
+   "anh_sang": "night",
+   "tieng": "đèn bật"
+  },
+  {
+   "id": "taDen",
+   "loi": "Đầu năm hai nghìn không trăm hai mươi bốn, đơn vị trúng đấu giá",
+   "kieu": "hanh_dong",
+   "viec": [
+    {
+     "luc": "đơn vị trúng",
+     "gi": "Hai người chỉ tay, cần cẩu đưa quả tạ tới"
+    }
+   ],
+   "nguoi": [
+    "2 người đội mũ"
+   ],
+   "noi": "cầu nam",
+   "co": "toan",
+   "anh_sang": "storm",
+   "tieng": "cần cẩu rên"
+  },
+  {
+   "id": "pha",
+   "loi": "báo sẽ phá dỡ con rồng sau Tết.",
+   "kieu": "va_cham",
+   "viec": [
+    {
+     "luc": "phá dỡ con",
+     "gi": "Quả tạ đung đưa sát mặt rồng, con dấu đập"
+    }
+   ],
+   "nguoi": [],
+   "noi": "đầu rồng",
+   "co": "can",
+   "anh_sang": "storm",
+   "tieng": "con dấu"
+  },
+  {
+   "id": "namRong",
+   "loi": "Trớ trêu là năm đó đúng năm Giáp Thìn, năm con rồng.",
+   "kieu": "doi_lap",
+   "viec": [
+    {
+     "luc": "năm con rồng",
+     "gi": "Rồng quay ra hỏi “Ơ, năm của tôi mà?” trước quả tạ"
+    }
+   ],
+   "nguoi": [],
+   "noi": "miệng rồng",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "gió lướt"
+  },
+  {
+   "id": "danTiec",
+   "loi": "Dân tiếc quá, cuối cùng Huế đàm phán giữ lại rồng,",
+   "kieu": "cam_xuc",
+   "viec": [
+    {
+     "luc": "tiếc quá",
+     "gi": "Nhóm người chắp tay lo lắng"
+    },
+    {
+     "luc": "giữ lại rồng",
+     "gi": "Quả tạ lùi, cả nhóm reo"
+    }
+   ],
+   "nguoi": [
+    "5 người dân"
+   ],
+   "noi": "cầu nam",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "con dấu"
+  },
+  {
+   "id": "nhaCu",
+   "loi": "chỉ dỡ các nhà cũ.",
+   "kieu": "va_cham",
+   "viec": [
+    {
+     "luc": "dỡ các nhà",
+     "gi": "Quả tạ đập sập căn nhà cũ"
+    }
+   ],
+   "nguoi": [],
+   "noi": "khu nhà cũ",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "nhà sập"
+  },
+  {
+   "id": "chiTien",
+   "loi": "Huế chi khoảng hai mươi tỷ đồng chỉnh trang giai đoạn đầu:",
+   "kieu": "hanh_dong",
+   "viec": [
+    {
+     "luc": "chỉnh trang",
+     "gi": "Thợ vào làm, số tiền chạy tới 20 tỷ"
+    }
+   ],
+   "nguoi": [
+    "3 thợ"
+   ],
+   "noi": "bờ nam",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": ""
+  },
+  {
+   "id": "latDa",
+   "loi": "lát hơn hai cây số đường đá hoa cương quanh hồ,",
+   "kieu": "bien_doi",
+   "viec": [
+    {
+     "luc": "đường đá",
+     "gi": "Từng tấm đá hạ xuống khép dần vòng hồ"
+    }
+   ],
+   "nguoi": [],
+   "noi": "đường quanh hồ",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "năm tiếng đá đặt"
+  },
+  {
+   "id": "thapDen",
+   "loi": "lắp đèn, mở cửa miễn phí cho cộng đồng.",
+   "kieu": "bien_doi",
+   "viec": [
+    {
+     "luc": "lắp đèn",
+     "gi": "Từng cột đèn sáng"
+    },
+    {
+     "luc": "miễn phí",
+     "gi": "Người dân đi dạo dưới đèn"
+    }
+   ],
+   "nguoi": [
+    "14 người dân"
+   ],
+   "noi": "đường quanh hồ",
+   "co": "toan",
+   "anh_sang": "night",
+   "tieng": "đèn bật"
+  },
+  {
+   "id": "dao",
+   "loi": "Ghé chơi thì dạo quanh hồ chụp ảnh thôi,",
+   "kieu": "loi_khuyen",
+   "viec": [
+    {
+     "luc": "chụp ảnh",
+     "gi": "Khách tạo dáng, đèn máy ảnh nháy"
+    }
+   ],
+   "nguoi": [
+    "Mèo Mệ",
+    "2 khách"
+   ],
+   "noi": "bờ nam",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "màn trập"
+  },
+  {
+   "id": "dungLeo",
+   "loi": "đừng leo trèo vào thân rồng cũ để giữ an toàn nhé.",
+   "kieu": "loi_khuyen",
+   "viec": [
+    {
+     "luc": "leo trèo",
+     "gi": "Một người trèo lên thân rồng, dấu X hiện, trượt xuống"
+    }
+   ],
+   "nguoi": [
+    "1 người leo",
+    "Mèo Mệ"
+   ],
+   "noi": "thân rồng",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "vải lướt"
+  },
+  {
+   "id": "vangTanh",
+   "loi": "Nghĩ cũng lạ. Đổ bảy mươi tỷ thì vắng tanh,",
+   "kieu": "doi_lap",
+   "viec": [
+    {
+     "luc": "vắng tanh",
+     "gi": "Cờ bay mà cầu không một bóng khách, Mèo Mệ nhún vai"
+    }
+   ],
+   "nguoi": [
+    "Mèo Mệ"
+   ],
+   "noi": "cầu nam",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": ""
+  },
+  {
+   "id": "keoKhach",
+   "loi": "bỏ hoang hơn chục năm lại kéo khách nửa vòng trái đất tìm tới.",
+   "kieu": "dong_vang",
+   "viec": [
+    {
+     "luc": "kéo khách",
+     "gi": "Dòng khách ba lô kín cầu"
+    },
+    {
+     "luc": "nửa vòng",
+     "gi": "Máy bay lướt qua"
+    }
+   ],
+   "nguoi": [
+    "30 khách nước ngoài"
+   ],
+   "noi": "cầu nam",
+   "co": "toan",
+   "anh_sang": "storm",
+   "tieng": "máy bay"
+  },
+  {
+   "id": "hoi",
+   "loi": "Bạn thích Hồ Thủy Tiên rêu phong hay sáng đẹp như bây giờ?",
+   "kieu": "so_sanh",
+   "viec": [
+    {
+     "luc": "rêu phong hay",
+     "gi": "Vạch chia trượt về phía thời hoang"
+    },
+    {
+     "luc": "sáng đẹp",
+     "gi": "Vạch trượt về phía hiện nay"
+    }
+   ],
+   "nguoi": [],
+   "noi": "đảo rồng",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "gió lướt"
+  }
+ ]
+}

@@ -56,6 +56,7 @@
     "ep22",
     "ep23",
     "ep24",
+    "ep25",
     "bonus_dau_thau_eiffel"
   ],
   "episode_aliases": {
@@ -631,14 +632,22 @@
       "note": "Tập phụ 3D cut 55-65 s theo data/facts_lock.json#bonus_lock."
     },
     "ep13": {
-      "description": "Trưa 24/5/2025, tay ngai triều Nguyễn gãy thành 14 mảnh. Hơn một năm sau ngai thật mới trở lại điện Thái Hòa, vá bằng sơn ta và vàng.",
+      "description": "Đổ 70 tỷ thì vắng khách, bỏ hoang rồi lại lên báo Mỹ. Suýt bị đập đúng năm Rồng, con rồng Hồ Thủy Tiên giờ ra sao?",
       "show_subtitles": false,
       "audio_enabled": true,
+      "bgm": {
+        "mode": "custom",
+        "file": "custom/bgm_ep13_silent_clouds.wav",
+        "gain_db": -11.5,
+        "fade_in": 0.8,
+        "fade_out": 1.4,
+        "start_sec": 0.0
+      },
       "hashtags": [
         "hue",
-        "dainoi",
-        "dienthaihoa",
-        "lichsuhue",
+        "hothuytien",
+        "congviennuochothuytien",
+        "dulichhue",
         "huecuatui"
       ],
       "watermark": {
@@ -651,18 +660,26 @@
         "opacity": 1
       },
       "publish_kit": {
-        "title": "Ngai vua ở điện Thái Hòa từng vỡ 14 mảnh, vì một vị khách"
+        "title": "Con rồng 70 tỷ ở Huế: nổi tiếng thế giới nhờ bị bỏ hoang"
       }
     },
     "ep14": {
-      "description": "“Làm dân một nước độc lập hơn làm vua một nước nô lệ”: câu có thật, vua Bảo Đại nói thật, nhưng không phải trong lễ thoái vị ở Ngọ Môn.",
+      "description": "Mồng 1 tháng Chạp, vua Nguyễn lên lầu Ngọ Môn ban lịch năm mới. Cổng này có 5 lối, ai đi lối nào? Và vì sao có viên quan bị đề nghị phạt 11 roi?",
       "show_subtitles": false,
       "audio_enabled": true,
+      "bgm": {
+        "mode": "custom",
+        "file": "custom/bgm_ep13_silent_clouds.wav",
+        "gain_db": -15.5,
+        "fade_in": 0.8,
+        "fade_out": 1.4,
+        "start_sec": 0.0
+      },
       "hashtags": [
         "hue",
         "ngomon",
-        "baodai",
-        "lichsuhue",
+        "lebansoc",
+        "dainoihue",
         "huecuatui"
       ],
       "watermark": {
@@ -675,7 +692,7 @@
         "opacity": 1
       },
       "publish_kit": {
-        "title": "Câu nổi tiếng nhất lễ thoái vị, vua Bảo Đại không hề đọc?"
+        "title": "Ngày xưa ở Huế, vua phát lịch cho dân ngay tại cổng này"
       }
     },
     "ep15": {
@@ -916,6 +933,39 @@
       },
       "publish_kit": {
         "title": "Ngày người Huế cúng giỗ những người mình không quen"
+      }
+    },
+    "ep25": {
+      "description": "Toàn cảnh Kinh thành Huế trong gần 3 phút: 24 pháo đài Vauban, 10 cửa bộ + 1 cửa phụ + 2 thủy quan vòng ngoài, 4 cửa Hoàng thành (Ngọ Môn 5 lối), Tử Cấm Thành, di dân Thượng Thành 2019–2026 và Cửa Kẻ Trài mở thông lại ngày 30/5/2026.",
+      "show_subtitles": false,
+      "audio_enabled": true,
+      "hashtags": [
+        "hue",
+        "kinhthanhhue",
+        "dainoihue",
+        "cuaketrai",
+        "huecuatui"
+      ],
+      "watermark": {
+        "enabled": true,
+        "kind": "image",
+        "image": "brand/huecuatui-watermark.png",
+        "x": 0.835,
+        "y": 0.088,
+        "scale": 1.72,
+        "opacity": 1
+      },
+      "publish_kit": {
+        "title": "Tất tần tật Kinh thành Huế trong 3 phút: 3 lớp thành, 13 cửa ngoài và cánh cửa mở lại 2026"
+      },
+      "bgm": {
+        "enabled": true,
+        "mode": "library",
+        "file": "bgm_la_citadelle.wav",
+        "gain_db": -15.5,
+        "fade_in": 0.6,
+        "fade_out": 1.2,
+        "start_sec": 0.0
       }
     }
   }

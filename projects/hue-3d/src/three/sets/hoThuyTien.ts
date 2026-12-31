@@ -12,6 +12,7 @@ import { twoTone } from "../engine/shade";
 import { Batch, flat, glow, lam, rng } from "../kit";
 import { tree, type TreeKind } from "../props";
 import { clamp01, lerp, smoother, type SetParams } from "../spec";
+import { buildStory, type StoryParams } from "./hoThuyTienStory";
 import type { SetCtx, SetDef, SetInstance } from "./types";
 
 const RONG_GLB = "models/ho_thuy_tien_rong.glb";
@@ -169,6 +170,10 @@ export type HoThuyTienParams = {
   readonly crane?: { readonly show: boolean; readonly swing: number; readonly retract: number; readonly demolish: number };
   readonly granite?: number;
   readonly safetySign?: boolean;
+  /** no trees between the south bank and the lens */
+  readonly openView?: boolean;
+  /** people and events of the scene (hoThuyTienStory.ts) */
+  readonly story?: StoryParams;
 };
 
 export const HO_THUY_TIEN: SetDef = {
@@ -215,10 +220,13 @@ export const HO_THUY_TIEN: SetDef = {
 
     // Lush đồi Thiên An pine forest using studio `props.ts` `tree()` (crisp layered Hue-3D toon style!)
     const r = rng(2004);
+    // trees between the south bank and the lens stand in a batch of their own: shots from there leave them out (openView)
+    const nearBatch = new Batch(), nearG = new THREE.Group();
+    G.add(nearG);
     const putTree = (x: number, z: number, kind: TreeKind, s: number, seed: number) => {
       const y = thienAnY(x, z);
       if (y < 1.2) return;
-      tree(envBatch, x, y - 0.15, z, { kind, s, seed });
+      tree(z > 42 && Math.abs(x) < 24 ? nearBatch : envBatch, x, y - 0.15, z, { kind, s, seed });
     };
     // Dense pine backdrop ridge behind the dragon (North / -Z in Three.js, visible in bvh_05.jpg, s1a, s2b, s7, Cover!)
     for (let i = 0; i < 48; i++) {
@@ -261,6 +269,7 @@ export const HO_THUY_TIEN: SetDef = {
       putTree(Math.cos(a) * 43.4, Math.sin(a) * 43.4, "bush", 0.85 + (deg % 2) * 0.25, 200 + deg);
     }
     envBatch.build(G, { cast: false, receive: true });
+    nearBatch.build(nearG, { cast: false, receive: true });
 
     // Disable shadow casting on embankment so directional sun stays crisp on the dragon & characters
     const terrainEmb = parkRoot.getObjectByName("Terrain_ThienAn") ?? null;
@@ -344,12 +353,29 @@ export const HO_THUY_TIEN: SetDef = {
     birdG.visible = false;
     G.add(birdG);
 
+    // the "I" of TIÊN that the gate had lost by the time of the photographs is still there while the park is open
+    const letterI = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.42, 0.2), flat("#2f6fb0"));
+    letterI.position.set(-22.70, 5.725, 45.66);
+    // openings in the floors where the spiral stairs pass
+    const stairWells = new THREE.Group();
+    for (const [y, r] of [[5.18, 2.3], [7.82, 1.95], [8.08, 1.95], [4.92, 2.3]] as const) {
+      const m = new THREE.Mesh(new THREE.RingGeometry(0.4, r, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#2c3340", side: THREE.DoubleSide }));
+      m.position.set(0, y, -0.2);
+      stairWells.add(m);
+    }
+    G.add(letterI, stairWells);
+
+    const story = buildStory(G, { rong: rongRoot, crocs: crocsObj, promenade, lamps: parkLamps, oldHouses: oldBuildings });
+
     return {
       group: G,
       fogScale: 5.5,
       update: (t: number, p: SetParams) => {
         const q = p as HoThuyTienParams;
         const era = q.era ?? "abandoned";
+        nearG.visible = !q.openView;
+        letterI.visible = era === "2004";
+        stairWells.visible = (q.cutaway ?? 0) > 0.05;
 
         if (mossVines) mossVines.visible = era === "abandoned" || era === "2024";
         if (flags2004) flags2004.visible = era === "2004";
@@ -450,6 +476,9 @@ export const HO_THUY_TIEN: SetDef = {
             b.wR.rotation.z = -flap;
           }
         }
+
+        // last: the events may take over a part of the place (crocodiles, path, lamps, old house)
+        story.update(t, q.story ?? {});
       },
     };
   },

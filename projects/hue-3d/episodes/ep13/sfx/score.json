@@ -1,5 +1,10 @@
 {
-  "mode": "off",
+  "mode": "custom",
+  "source": "bgm_ep13_silent_clouds.wav",
   "duration_s": 81.967,
-  "total_sec": 81.967
+  "total_sec": 81.967,
+  "gain_db": -11.5,
+  "start_sec": 0.0,
+  "fade_in": 0.8,
+  "fade_out": 1.4
 }

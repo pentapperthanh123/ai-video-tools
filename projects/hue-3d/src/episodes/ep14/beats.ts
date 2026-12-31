@@ -1,31 +1,56 @@
-// ƯỚC TÍNH, chưa thu giọng: scripts/draft_timing.py ep14. tools/build_vo.py sẽ ghi lại bằng mốc thật. Không sửa tay.
+// Tự sinh từ episodes/ep14/vo.json bằng episodes/ep14/tools/build_vo.py. Không sửa tay.
+/** Giây tính từ đầu thân tập, khớp đúng tiếng được đọc (episodes/ep14/beats.map.json). */
 export const BEATS = {
-  c1_lam_dan: 0.05, // chữ lớn: LÀM DÂN, HƠN LÀM VUA?
-  c1_le_thoai_vi: 4.087, // nhãn: Lễ thoái vị của vua Bảo Đại
-  c1_khong_he_doc: 6.61, // con dấu: HÔM ĐÓ KHÔNG ĐỌC
-  c1_ba_muoi_thang_tam: 7.762, // chữ lớn: 30/8/1945
-  c1_truoc_ngo_mon: 10.282, // nhãn: Trước Ngọ Môn
-  c1_trao_an_va_kiem: 13.647, // nhãn: Trao ấn và kiếm
-  c2_do_lai: 17.072, // nhãn: Tuổi Trẻ dò lại, 2025
-  c2_khong_co_cau_nay: 19.852, // con dấu: KHÔNG CÓ CÂU NÀY
-  c2_huy_can: 21.222, // chữ lớn: CÙ HUY CẬN
-  c2_phai_doan: 22.197, // nhãn: Trong phái đoàn nhận ấn kiếm
-  c2_khong_co_cau_ay: 24.977, // con dấu: CŨNG NÓI: KHÔNG CÓ
-  c3_vay_no_o_dau_ra: 26.077, // chữ lớn: VẬY Ở ĐÂU RA?
-  c3_chi_la_som_hon: 28.272, // nhãn: Có thật, chỉ là sớm hơn
-  c3_muoi_bay_thang_tam: 29.447, // chữ lớn: 17/8
-  c3_chieu_gui_quoc_dan: 30.602, // nhãn: Chiếu gửi quốc dân
-  c3_chieu_gui_hoang_toc: 38.407, // nhãn: 25/8 · Chiếu gửi hoàng tộc
-  c4_muoi_ba_ngay: 40.872, // chữ lớn: SỚM HƠN 13 NGÀY
-  c4_ghep_vao_khung_canh: 43.847, // nhãn: Người đời sau ghép vào
-  c5_cau_noi_la_that: 45.337, // chữ lớn: CÂU THẬT
-  c5_duoc_ghep_vao_sau: 48.312, // con dấu: CẢNH GHÉP
+  c1_phat_lich: 2.027, // chữ: LỄ PHÁT LỊCH
+  c1_vua_ban: 2.677, // chữ: VUA BAN LỊCH
+  c1_ngo_mon: 5.212, // chữ: NGỌ MÔN
+  c1_nhan_toi: 7.513, // con dấu
+  c1_roi: 10.02, // con dấu
+  c2_thang_2: 13.504, // tờ lịch: tháng 2
+  c2_thang_5: 16.459, // tờ lịch: tháng 5
+  c2_mot_to: 19.61, // chữ: 1 lần, 1 tờ
+  c2_thang_9: 20.254, // tờ lịch: tháng 9
+  c2_thang_10: 22.204, // tờ lịch: tháng 10
+  c2_bac: 26.278, // số: 20.000
+  c2_nam: 27.681, // số: 13.001
+  c3_du_thieu: 29.974, // nhãn
+  c3_nha_nong: 32.442, // nhãn
+  c3_vong_muc: 37.716, // vòng mực
+  c3_thuong: 42.454, // con dấu: thưởng
+  c3_1849: 43.548, // chữ: 1849
+  c3_nhan_toi: 47.981, // con dấu
+  c4_nam_loi: 49.489, // chữ: 5 LỐI ĐI
+  c4_loi_giua: 51.722, // chữ: LỐI CỦA VUA
+  c4_quan: 53.592, // nhãn
+  c4_linh: 55.649, // nhãn
+  c5_mong_mot: 57.518, // chữ: MỒNG 1 THÁNG CHẠP
+  c5_chuong: 61.783, // chuông, trống
+  c5_quy: 65.463, // nhãn
+  c5_nam_lay: 67.525, // đếm 5
+  c5_25: 70.091, // số: 25 cuốn
+  c5_1: 71.795, // số: 1 cuốn
+  c6_thai_hoa: 73.733, // nhãn
+  c6_1840: 75.542, // chữ: 1840
+  c6_ca_dan: 80.372, // con dấu
+  c7_1879: 82.952, // chữ: 1879
+  c7_nhat_thuc: 85.926, // mặt trời bị che
+  c7_mong_hai: 87.71, // tờ lịch lật
+  c7_1889: 88.448, // chữ: 1889
+  c7_lon_xon: 90.898, // con dấu
+  c7_roi: 93.25, // con dấu
+  c8_1945: 97.652, // chữ: 1945
+  c8_dien_thoai: 99.523, // màn hình
+  c8_nhu_xua: 103.714, // trao lịch
+  c8_ngay_nao: 107.15, // chữ: NGÀY NÀO ĐẦU TIÊN?
 } as const;
 
 export const CHAPTERS = [
-  { id: "c1", title: "Câu nói nổi tiếng", start: 0.0, end: 14.587 },
-  { id: "c2", title: "Dò lại bản chiếu", start: 14.587, end: 25.917 },
-  { id: "c3", title: "Vậy ở đâu ra?", start: 25.917, end: 39.347 },
-  { id: "c4", title: "Sớm hơn 13 ngày", start: 39.347, end: 45.177 },
-  { id: "c5", title: "Câu thật, cảnh ghép", start: 45.177, end: 49.987 },
+  { id: "c1", title: "Lễ phát lịch", start: 0.0, end: 10.625 },
+  { id: "c2", title: "Làm ra cuốn lịch", start: 10.625, end: 29.215 },
+  { id: "c3", title: "Trong lịch có gì", start: 29.215, end: 48.595 },
+  { id: "c4", title: "Năm lối đi", start: 48.595, end: 56.805 },
+  { id: "c5", title: "Vua ban lịch", start: 56.805, end: 72.4 },
+  { id: "c6", title: "Dời ra trước cổng", start: 72.4, end: 81.525 },
+  { id: "c7", title: "Những năm trục trặc", start: 81.525, end: 95.205 },
+  { id: "c8", title: "Bây giờ", start: 95.205, end: 108.715 },
 ] as const;

@@ -23,8 +23,9 @@ import { EP21_3D } from "./ep21";
 import { EP22_3D } from "./ep22";
 import { EP23_3D } from "./ep23";
 import { EP24_3D } from "./ep24";
+import { EP25_3D } from "./ep25";
 import { BONUS_3D } from "./bonus";
 
 /** 3D toon remake of the hue-history micro series (same VO / beats / order as the 2D release). */
-// ep13–ep24 are still frames (draft.tsx): blockout sets, estimated timing, no voice.
-export const EPISODES_3D: readonly EpisodeDef[] = [EP01_3D, EP02_3D, EP03_3D, EP04_3D, EP05_3D, EP06_3D, EP07_3D, EP08_3D, EP09_3D, EP10_3D, EP11_3D, EP12_3D, EP13_3D, EP14_3D, EP15_3D, EP16_3D, EP17_3D, EP18_3D, EP19_3D, EP20_3D, EP21_3D, EP22_3D, EP23_3D, EP24_3D, BONUS_3D];
+// ep14–ep24 are still frames (draft.tsx): blockout sets, estimated timing, no voice.
+export const EPISODES_3D: readonly EpisodeDef[] = [EP01_3D, EP02_3D, EP03_3D, EP04_3D, EP05_3D, EP06_3D, EP07_3D, EP08_3D, EP09_3D, EP10_3D, EP11_3D, EP12_3D, EP13_3D, EP14_3D, EP15_3D, EP16_3D, EP17_3D, EP18_3D, EP19_3D, EP20_3D, EP21_3D, EP22_3D, EP23_3D, EP24_3D, EP25_3D, BONUS_3D];

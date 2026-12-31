@@ -50,6 +50,27 @@
       "kind": "3d_character",
       "license": "series original",
       "source": "Blender 5.3.1 procedural bmesh build via assets/src/blender/build_meo_me.py -> meo_me.blend"
+    },
+    {
+      "id": "ep25_kinh_thanh_hue",
+      "path": "assets/public/models/kinh_thanh_hue.glb",
+      "kind": "3d_environment",
+      "license": "series original",
+      "source": "Blender 5.2.3 procedural bmesh + painted UV textures via assets/src/blender/build_kinh_thanh_hue.py -> kinh_thanh_hue.blend"
+    },
+    {
+      "id": "ep25_hoang_thanh_hue",
+      "path": "assets/public/models/hoang_thanh_hue.glb",
+      "kind": "3d_environment",
+      "license": "series original",
+      "source": "Blender 5.2.3 procedural bmesh + painted UV textures via assets/src/blender/build_hoang_thanh_hue.py -> hoang_thanh_hue.blend"
+    },
+    {
+      "id": "ep14_ban_soc_props",
+      "path": "assets/public/models/ban_soc_props.glb",
+      "kind": "3d_props",
+      "license": "series original",
+      "source": "Blender 5.2.3 procedural bmesh props (án vàng, bàn vàng, hòm lịch, kiệu vua, voi, ngựa, chuông trống, tấu sớ 1889, điện thoại) via assets/src/blender/build_ban_soc_props.py -> ban_soc_props.blend"
     }
   ]
 }

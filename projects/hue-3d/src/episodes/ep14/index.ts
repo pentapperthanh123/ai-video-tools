@@ -1,19 +1,25 @@
-// BẢN KHUNG: chưa thu giọng, cảnh là khối thô. Cách đưa vào sản xuất: projects/hue-3d/docs/ban-khung.md
-import { makeDraft } from "../draft";
-import { CHAPTERS } from "./beats";
-import { SETS } from "./set";
+import type React from "react";
+import type { EpisodeDef } from "@core/engine/types";
+import { makeEpisode3D } from "../make";
+import { Ep14Body, SETS } from "./Body";
+import { Ep14Cover } from "./Cover";
 import { COVER_SHOT, SHOTS } from "./shots";
-import { LINES } from "./texts";
 import { TIMING } from "./timing";
 
-export const EP14_3D = makeDraft({
+const base = makeEpisode3D({
   ep: "ep14",
-  name: "EP14-Cau-Noi-Bao-Dai",
-  title: "Câu nổi tiếng nhất lễ thoái vị, vua Bảo Đại không hề đọc?",
+  name: "EP14-Ngo-Mon-Phat-Lich",
+  title: "Ngày xưa ở Huế, vua phát lịch cho dân ngay tại cổng này",
   timing: TIMING,
-  chapters: CHAPTERS,
-  sets: SETS,
-  shots: SHOTS,
-  lines: LINES,
-  cover: { shot: COVER_SHOT.id, big: "CÂU NÓI Ở NGỌ MÔN", sub: "KHÔNG HỀ ĐỌC?" },
+  body: { sets: SETS, shots: SHOTS, overlays: [] },
+  cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },
 });
+
+const OWN: Readonly<Record<string, React.FC>> = { "ep14-3d-body": Ep14Body, "ep14-3d-cover": Ep14Cover };
+export const EP14_3D: EpisodeDef = {
+  ...base,
+  srtPath: "",
+  endFade: false,
+  noEnterScale: true,
+  stills: base.stills.map((s) => ({ ...s, component: OWN[s.id] ?? s.component })),
+};

@@ -1,0 +1,10 @@
+{
+  "mode": "library",
+  "source": "bgm_la_citadelle.wav",
+  "duration_s": 164.235,
+  "total_sec": 164.235,
+  "gain_db": -15.5,
+  "start_sec": 0.0,
+  "fade_in": 0.6,
+  "fade_out": 1.2
+}

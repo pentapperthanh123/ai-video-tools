@@ -103,6 +103,14 @@
       "notes": "Cập nhật 29/12/2026 cho bản mở rộng ~2 phút (v6): bỏ câu ca dao 'Gió đưa cành trúc la đà' để tránh tranh cãi Trấn Vũ/Thiên Mụ, bổ sung giải nghĩa Hằng Thuận, thiên kiến xác nhận/tự ám thị, 2 quả chuông 1710/1815, phép toán 108 phiền não và thơ vua Thiệu Trị."
     },
     {
+      "id": "ep14_lock",
+      "episode": "ep14",
+      "claim": "Triều Nguyễn tổ chức lễ Ban Sóc (ban lịch do Khâm Thiên Giám soạn) theo lệ vào mồng 1 tháng Chạp. Trước năm 1840 lễ làm ở điện Thái Hòa; tháng 12 năm Minh Mạng thứ 21 (1840) dời ra sân trước Ngọ Môn để ban tới cả thần dân: vua ngự trên lầu Ngũ Phụng, các quan lĩnh lịch phát về địa phương; Ngọ Môn phân 5 lối (giữa cho vua, Tả/Hữu Giáp môn cho quan văn/võ, hai cửa ngoài cho binh lính và voi ngựa). Năm 1889 (Thành Thái thứ nhất), các viên quan phụ trách bị đề nghị phạt 11 roi vì để lính đi lại lộn xộn giữa buổi lễ. Những năm gần đây Huế tái hiện lễ Ban Sóc trước Ngọ Môn dịp đầu năm mới (2021, 2026).",
+      "source": "projects/hue-3d/episodes/ep14/sources.facts.json",
+      "verified": true,
+      "notes": "Đối chiếu ngày 31/12/2026 với Trung tâm Lưu trữ quốc gia I, Phan Thanh Hải (Di sản văn hóa), Tuổi Trẻ (2021), Phụ Nữ TP.HCM (2026), Cổng TTĐT TP. Huế (2026-12). Giữ nguyên 'theo lệ' và 'bị đề nghị'; vẽ vua từ xa/sau lưng; không vẽ cảnh đánh roi."
+    },
+    {
       "id": "bonus_lock",
       "episode": "bonus_dau_thau_eiffel",
       "claim": "Năm 1897 có 5 hồ sơ dự thầu cầu Trường Tiền; Schneider và Letellier được giao ngày 23/11; Levallois-Perret (tiền thân Eiffel) bị loại; 1937 lấy lại tên Eiffel, đại tu 29 tháng, quay lại sửa những năm 1953, 1954. Không dùng: 2.000 franc, Công báo 5/11/1897 (không tìm được nguồn)",

@@ -1,226 +1,121 @@
-// EP13 (Hồ Thủy Tiên): 18 phân cảnh điện ảnh đa dạng (~4.5s/cảnh), bám sát góc chụp ảnh thực tế
-// (commons_01.jpg flycam 3 cầu chữ Y, bvh_05.jpg cận đầu rồng râu cằm nhọn + vòm xanh cửa tròn,
-//  commons_02.jpg cổng chào HỒ THỦY T_ÊN, bvh2_01.jpg đường đá granite & đèn chóp đĩa tròn).
+// EP13 (Hồ Thủy Tiên): mỗi cụm lời là một SỰ VIỆC nhìn thấy được, không phải một góc quay khác của con rồng.
+// Mốc cắt lấy từ lời đọc bằng cutAt("cụm chữ"), nên thu lại giọng thì cảnh tự chạy theo. Người và việc ở hoThuyTienStory.ts.
 import { meoWith, nguoi } from "../../three/actors";
-import { clamp01, type LightId, orbit, type SetParams, type ShotSpec, smoother, type V3 } from "../../three/spec";
+import { CROCS, HEAD_YAW, headAt, HOUSE, PANE_AT, stairAt, slideAt } from "../../three/sets/hoThuyTienStory";
 import type { HoThuyTienParams } from "../../three/sets/hoThuyTien";
-import { BEATS as B } from "./beats";
+import { clamp01, lerp3, type LightId, orbit, type SetParams, type ShotSpec, smoother, type V3 } from "../../three/spec";
 import { TIMING } from "./timing";
-import { SPOKEN } from "./ui";
+import { say, SPOKEN } from "./ui";
 
 const HT = (p: HoThuyTienParams): SetParams => p;
-const S = (id: string) => TIMING.scenes.find((x) => x.id === id)!;
+const S = (id: string) => TIMING.scenes.find((x) => x.id === `ep13-${id}`)!;
 const meo = meoWith(SPOKEN);
+/** hình đổi ngay trước khi chữ được đọc */
+const cutAt = (words: string, nth = 0) => Math.round((say(words, nth) - 0.07) * 30) / 30;
+/** 0..1 từ giây a, kéo dài d giây */
+const run = (t: number, a: number, d: number) => clamp01((t - a) / d);
 
-type CutDef = {
-  readonly id: string;
-  readonly a: number;
-  readonly b: number;
-  readonly light: LightId;
-  readonly at: V3;
-  readonly from: readonly [number, number, number];
-  readonly to: readonly [number, number, number];
-  readonly fov?: number;
-  readonly params: ShotSpec["params"];
-  readonly cast?: (a: number, b: number) => ShotSpec["cast"];
-  readonly kicks?: ShotSpec["kicks"];
-  readonly fx?: ShotSpec["fx"];
-};
+type Arc = readonly [number, number, number];
+type CutDef = Partial<Omit<ShotSpec, "a" | "b" | "set" | "light" | "params">> & { readonly id: string; readonly a: number; readonly light: LightId; readonly at: V3; readonly to2?: V3; readonly from: Arc; readonly to: Arc; readonly fov?: number; readonly fov2?: number; readonly p: (t: number) => HoThuyTienParams };
+const cut = ({ at, to2, from, to, fov = 49, fov2 = fov, p, a, ...o }: CutDef) => (b: number): ShotSpec => ({
+  blur: 0, sunAz: 142, sunEl: 28, focus: at, ...o, a, b, set: "hoThuyTien",
+  params: (t) => HT(p(t)), cam: [orbit(a, at, ...from, fov), orbit(b, to2 ?? at, ...to, fov2)],
+});
 
-const cut = (c: CutDef): ShotSpec => {
-  const fov = c.fov ?? 49;
-  return {
-    id: c.id,
-    a: c.a,
-    b: c.b,
-    set: "hoThuyTien",
-    light: c.light,
-    blur: 0,
-    sunAz: 142,
-    sunEl: 28,
-    focus: c.at,
-    params: c.params,
-    cam: [orbit(c.a, c.at, ...c.from, fov), orbit(c.b, c.at, ...c.to, fov)],
-    cast: c.cast ? c.cast(c.a, c.b) : [],
-    kicks: c.kicks,
-    fx: c.fx,
-  };
-};
+const END = S("c6-s12").end + 1;
+const DECK = 1.66, BANK = 1.58;
 
-// Exact scene window boundaries from real VO timing (81.97s)
-const W1 = S("ep13-c1-s1");   // 0.00 -> 6.70
-const W2 = S("ep13-c2-s2");   // 6.70 -> 14.46
-const W3 = S("ep13-c2-s3");   // 14.46 -> 19.11
-const W4 = S("ep13-c2-s4");   // 19.11 -> 26.16
-const W5 = S("ep13-c3-s5");   // 26.16 -> 33.28
-const W6 = S("ep13-c3-s6");   // 33.28 -> 39.91
-const W7 = S("ep13-c4-s7");   // 39.91 -> 46.51
-const W8 = S("ep13-c4-s8");   // 46.51 -> 52.78
-const W9 = S("ep13-c5-s9");   // 52.78 -> 63.04
-const W10 = S("ep13-c6-s10"); // 63.04 -> 69.46
-const W11 = S("ep13-c6-s11"); // 69.46 -> 73.65
-const W12 = S("ep13-c6-s12"); // 73.65 -> 81.97
+/** các mốc hình và tiếng cùng dùng */
+export const T = {
+  nha: cutAt("nằm giữa"), hoang: cutAt("Ngược đời"), y2001: cutAt("Năm hai nghìn không trăm linh một"), do70: say("đổ bảy mươi tỷ"),
+  mang: cutAt("cùng khu máng"), doiChu: cutAt("Công viên đổi chủ"), dongCua: cutAt("rồi tới năm"), dong: say("đóng cửa"),
+  thang: cutAt("Bạn có thể"), ham: cutAt("lên hàm răng"), kinh: cutAt("kính vỡ"), sau: cutAt("Từng có"), kiemLam: cutAt("kiểm lâm"),
+  bao: cutAt("báo Mỹ"), mv: cutAt("Nhiều em-vi"), chon: cutAt("chọn chính"), pha: cutAt("báo sẽ phá"), treu: cutAt("Trớ trêu"), dan: cutAt("Dân tiếc"), giu: say("giữ lại rồng"), nhaCu: cutAt("chỉ dỡ"),
+  lat: cutAt("lát hơn"), den: cutAt("lắp đèn"), dung: cutAt("đừng leo"), boHoang: cutAt("bỏ hoang hơn"), hoi: cutAt("Bạn thích"),
+} as const;
+const HIT = say("dỡ các nhà") + 0.05;
 
-export const SHOTS: readonly ShotSpec[] = [
-  // 01 (0.0 -> 3.3s): HERO CLOSE-UP matching bvh_04.jpg — roaring sculpted 20m silver-stone dragon head cleanly BELOW top UI pill!
-  cut({
-    id: "s1a", a: W1.start, b: 3.3, light: "storm",
-    at: [0.6, 15.6, 1.5], from: [18.5, -26, 6], to: [22.0, -12, 8], fov: 49,
-    params: (t) => HT({ era: "abandoned", mist: 0.72, birds: clamp01((t - 0.1) / 3.2) }),
-  }),
-  // 02 (3.3 -> 6.7s): EPIC AERIAL DRONE VIEW matching commons_01.jpg — circular lake, 3 radial Y-bridges, blue-white dome & small gazebo!
-  cut({
-    id: "s1b", a: 3.3, b: W1.end, light: "storm",
-    at: [0.0, 6.2, 0.0], from: [46.0, -16, 42], to: [56.0, 12, 46], fov: 50,
-    params: () => HT({ era: "abandoned", mist: 0.55 }),
-    kicks: [{ at: B.c1_bo_hoang, amp: 0.75, frames: 7 }],
-  }),
+/** hai nửa của câu hỏi cuối dùng chung một góc máy, chỉ khác thời kỳ */
+const LAST = { a: T.hoi, at: [0.6, 11.2, 4] as V3, from: [38, -22, 8] as Arc, to: [34.5, -10, 9] as Arc, fov: 53 };
 
-  // 03 (6.7 -> 10.7s): SUNLIT 2004 LAKESIDE REVEAL — bright đồi Thiên An + Mèo Mệ pointing toward dragon (clean sky headroom above dragon for UI!)
-  cut({
-    id: "s2a", a: W2.start, b: 10.7, light: "day",
-    at: [0.0, 6.4, 18.5], from: [33.5, -7, 10], to: [31.5, 6, 11], fov: 53,
-    params: () => HT({ era: "2004", mist: 0 }),
-    cast: (a, b) => [
-      { kind: "mascot", from: a, to: b, pos: [-2.4, 1.56, 33.2], pose: "pointing", talk: SPOKEN, turn: 0.28, h: 2.55 },
-    ],
-  }),
-  // 04 (10.7 -> 14.46s): 2004 BRIDGE HERO WALK — vibrant blue-white ribbed dome + entire dragon head cleanly below "70 TỶ ĐỒNG"!
-  cut({
-    id: "s2b", a: 10.7, b: W2.end, light: "day",
-    at: [-0.2, 12.8, 1.8], from: [28.5, -18, 8], to: [25.0, 6, 10], fov: 51,
-    params: () => HT({ era: "2004", mist: 0 }),
-  }),
+const LIST: ReadonlyArray<(b: number) => ShotSpec> = [
+  // ---- c1. Con số nào đọc lên thì đo đúng con số đó trên thân rồng
+  cut({ id: "do", a: 0, light: "day", at: [-1.9, 9.4, 0], from: [46, -28, 7], to: [41, -20, 9], fov: 52, p: () => ({ era: "2026", granite: 1 }) }),
+  cut({ id: "doi", a: T.nha, light: "day", at: [0, 6, 0], from: [58, -20, 24], to: [92, -8, 38], fov: 47, p: () => ({ era: "2026", granite: 1 }) }),
+  cut({ id: "hoang", a: T.hoang, light: "storm", at: [0.5, 10.6, 6], from: [35, 16, 6], to: [30, 5, 7], fov: 53, p: (t) => ({ era: "abandoned", mist: 0.6, birds: run(t, T.hoang, 3), story: { visitors: { t: t - T.hoang + 3, n: 22, on: "bridge", who: "tourist" } } }),
+    flashAt: [say("nổi tiếng thế giới"), say("thế giới") + 0.1], kicks: [{ at: say("bị bỏ hoang"), amp: 0.8, frames: 7 }] }),
 
-  // 05 (14.46 -> 17.0s): GRAND 2,500-SEAT FAN AMPHITHEATER — sunlit curved 10-tier blue concrete stadium + symmetrical musical fountains!
-  cut({
-    id: "s3a", a: W3.start, b: 17.0, light: "day",
-    at: [-46.5, 4.4, 2.0], from: [33.0, 74, 26], to: [29.0, 102, 23], fov: 52,
-    params: (t) => HT({ era: "2004", fountains: 0.35 + 0.65 * clamp01((t - W3.start) / 1.2) }),
-  }),
-  // 06 (17.0 -> 19.11s): 2004 SNAKING HALF-PIPE WATER SLIDES — bright colorful twisting fiberglass U-trough chutes + sparkling pool!
-  cut({
-    id: "s3b", a: 17.0, b: W3.end, light: "day",
-    at: [46.0, 5.5, 15.0], from: [23.5, -14, 19], to: [20.5, 12, 16], fov: 50,
-    params: () => HT({ era: "2004", crocs: false }),
-  }),
+  // ---- c2. Bản đồ công viên → tiền đổ xuống, rồng mọc lên → đông nghịt → vắng dần → sang tên → khóa cổng
+  cut({ id: "banDo", a: S("c2-s2").start, light: "day", at: [2, 9, 5], from: [118, -84, 33], to: [110, -76, 35], fov: 55, p: () => ({ era: "2004", fountains: 1, story: { seats: 1 } }) }),
+  cut({ id: "tien", a: T.y2001, light: "day", at: [0, 7.8, 8], from: [44, -5, -2], to: [41, -3, -2], fov: 55,
+    p: (t) => ({ era: "2026", granite: 0, safetySign: false, openView: true, story: { cash: t - T.do70 + 0.3, rise: smoother(run(t, T.do70 + 0.1, 1.75)) } }),
+    cast: [nguoi(104, 0, 99, [-3.6, 1.5, 36.3], { mode: "cheer", expr: "laugh", yaw: 0.5, scale: 1.5 }), nguoi(105, 0, 99, [-0.2, 1.5, 36.4], { mode: "cheer", expr: "laugh", yaw: -0.4, scale: 1.5 })],
+    kicks: [{ at: T.do70 + 0.55, amp: 0.7, frames: 9 }, { at: T.do70 + 1.2, amp: 0.7, frames: 9 }], fx: [{ kind: "splash", at: T.do70 + 0.4, pos: [-6, 2, 11], size: 10, dur: 0.9 }, { kind: "splash", at: T.do70 + 0.8, pos: [7, 2, 11], size: 10, dur: 0.9 }] }),
+  cut({ id: "khanDai", a: S("c2-s3").start, light: "day", at: [-46, 4.6, 2], from: [31, 72, 21], to: [27, 92, 19], fov: 52, p: (t) => ({ era: "2004", fountains: 0.15 + 0.85 * run(t, say("nhạc nước") - 0.1, 0.7), story: { seats: 0.25 + 0.75 * run(t, S("c2-s3").start, 1.5) } }) }),
+  cut({ id: "mang", a: T.mang, light: "day", at: [46, 5.6, 16.4], from: [19.5, -12, 14], to: [17.5, 8, 12], fov: 52, p: (t) => ({ era: "2004", crocs: false, story: { riders: t - T.mang + 1.2 } }),
+    cast: [nguoi(119, 0, 99, [42.6, 1.5, 27.8], { mode: "cheer", expr: "laugh", yaw: 2.8 }), nguoi(120, 0, 99, [49.2, 1.5, 27.9], { mode: "cheer", expr: "laugh", yaw: -2.8 })] }),
+  cut({ id: "vang", a: S("c2-s4").start, light: "storm", at: [-46, 4.6, 2], from: [27, 92, 19], to: [31, 80, 21], fov: 52, p: (t) => ({ era: "2004", fountains: 1 - run(t, say("khách thưa") - 0.3, 0.9), story: { seats: 1 - 0.95 * run(t, S("c2-s4").start + 0.35, 1.5) } }) }),
+  cut({ id: "sangTen", a: T.doiChu, light: "day", at: [-24, 4.9, 46.5], from: [16.5, 7, 6], to: [14.8, -3, 5], fov: 50, p: (t) => ({ era: "2004", gateClose: 0, story: { deal: run(t, say("đổi chủ") - 0.05, 0.75) } }) }),
+  cut({ id: "khoaCong", a: T.dongCua, light: "storm", at: [-23.6, 5.0, 45], from: [18.6, -6, 5], to: [15.4, 3, 4], fov: 50, p: (t) => ({ era: "abandoned", gateClose: run(t, T.dong - 1.05, 1.1), mist: 0.35 }), kicks: [{ at: T.dong + 0.02, amp: 0.95, frames: 8 }],
+    fx: [{ kind: "puff", at: T.dong, pos: [-24.4, 2.4, 47.2], size: 5 }] }),
 
-  // 07 (19.11 -> 22.5s): DESERTED AMPHITHEATER (2008) — gloomy overcast, fountains dead, vast empty concrete tiers!
-  cut({
-    id: "s4a", a: W4.start, b: 22.5, light: "storm",
-    at: [-47.0, 4.2, 2.0], from: [28.0, 96, 25], to: [24.0, 74, 22], fov: 50,
-    params: () => HT({ era: "abandoned", fountains: 0, mist: 0.55 }),
-  }),
-  // 08 (22.5 -> 26.16s): REAL CREAM-YELLOW ENTRANCE PORTAL (`commons_02.jpg`) WITH DOUBLE IRON GATES SWINGING SHUT + CHAIN & PADLOCK!
-  cut({
-    id: "s4b", a: 22.5, b: W4.end, light: "storm",
-    at: [-23.4, 5.5, 45.0], from: [21.5, -5, 5], to: [18.8, 4, 5], fov: 49,
-    params: (t) => HT({ era: "abandoned", gateClose: clamp01((t - 22.65) / 1.45), mist: 0.30 }),
-    kicks: [{ at: B.c2_dong_cua_2011, amp: 0.85, frames: 7 }],
-  }),
+  // ---- c3. Mở mái vòm đếm ba tầng → leo cầu thang xoắn → đứng trong hàm rồng → rễ bò, kính vỡ, cá sấu, kiểm lâm
+  cut({ id: "baTang", a: S("c3-s5").start, light: "day", at: [0.6, 6.4, 0.4], from: [25, -13, 6], to: [21, 4, 8], fov: 50, p: (t) => ({ era: "2004", cutaway: run(t, S("c3-s5").start + 0.2, 1.1), story: { fish: true } }) }),
+  cut({ id: "thang", a: T.thang, light: "day", at: [0.2, 5.6, 0.6], to2: [0.4, 7.2, 0.4], from: [13, -14, 10], to: [10.5, 6, 8], fov: 52, p: () => ({ era: "2004", cutaway: 1, story: { fish: true } }),
+    cast: [
+      { kind: "mascot", pos: [0, 0, 0], path: (t) => stairAt(0.395 + 0.2 * run(t, T.thang - 0.2, T.ham - T.thang + 0.4)).p, pose: "pointing", talk: SPOKEN, h: 1.7, turn: 0.25 },
+      nguoi(120, 0, 99, [0, 0, 0], { path: (t) => stairAt(0.335 + 0.2 * run(t, T.thang - 0.2, T.ham - T.thang + 0.4)).p, mode: "cheer", expr: "laugh", yaw: 0.2, scale: 0.92 }),
+    ] }),
+  cut({ id: "ham", a: T.ham, light: "day", at: headAt(0, 3, -0.4), from: [13, 41, -5], to: [9.5, 30, 1], fov: 50, sunEl: 34, p: () => ({ era: "2004", cutaway: 0, story: { jaw: true } }) }),
+  cut({ id: "re", a: S("c3-s6").start, light: "storm", at: [46, 5.4, 14.6], from: [18.5, -20, 13], to: [15.5, -2, 12], fov: 50, p: (t) => ({ era: "abandoned", crocs: false, mist: 0.2, story: { roots: run(t, say("rễ cây") - 0.55, 1.6) } }) }),
+  cut({ id: "kinh", a: T.kinh, light: "storm", at: PANE_AT, from: [10.5, -47, 14], to: [9.2, -40, 12], fov: 50, p: (t) => ({ era: "abandoned", story: { shatter: t - say("vỡ vụn") } }), kicks: [{ at: say("vỡ vụn"), amp: 0.9, frames: 7 }] }),
+  cut({ id: "caSau", a: T.sau, light: "storm", at: [46, 2.4, 22.8], from: [21, -10, 34], to: [18.5, 2, 31], fov: 50, p: (t) => ({ era: "abandoned", crocs: true, story: { crawl: t } }), kicks: [{ at: say("ba con cá sấu"), amp: 0.8, frames: 6 }],
+    cast: [meo(0, 99, [45.0, 1.5, 28.2], "surprised", { turn: 0.4, h: 2.2 })] }),
+  cut({ id: "kiemLam", a: T.kiemLam, light: "storm", at: [43.0, 2.9, 29.6], from: [12.5, -62, 8], to: [11, -50, 7], fov: 50, p: (t) => ({ era: "abandoned", crocs: true, story: { haul: t - T.kiemLam } }) }),
 
-  // 09 (26.16 -> 29.9s): 3D ARCHITECTURAL CUTAWAY — segmented blue-white dome slides open exposing 3 glowing cyan aquarium decks & spiral stairs!
-  cut({
-    id: "s5a", a: W5.start, b: 29.9, light: "day",
-    at: [0.0, 6.8, 0.2], from: [21.5, -14, 11], to: [18.5, 10, 12], fov: 48,
-    params: (t) => HT({ era: "abandoned", cutaway: clamp01((t - W5.start - 0.35) / 2.0), mist: 0.10 }),
-  }),
-  // 10 (29.9 -> 33.28s): SOARING UP TO THE ROARING DRAGON JAWS (clean wide heroic framing showing open mouth & balcony deck!)
-  cut({
-    id: "s5b", a: 29.9, b: W5.end, light: "day",
-    at: [1.0, 16.0, 3.2], from: [17.5, -34, 4], to: [15.0, 18, 7], fov: 49,
-    params: () => HT({ era: "abandoned", cutaway: 1.0, mist: 0.10 }),
-  }),
+  // ---- c4. Năm trôi qua lặng lẽ → tờ báo → phóng viên → máy bay → đoàn quay MV
+  cut({ id: "quen", a: S("c4-s7").start, light: "storm", at: [0.4, 11.6, 5], from: [37, -28, 6], to: [30, -20, 7], fov: 52, p: () => ({ era: "abandoned", mist: 0.8 }) }),
+  cut({ id: "bao", a: T.bao, light: "storm", at: [0.3, 8, 9], from: [36, 5, -3], to: [33, -3, -2], fov: 54, p: (t) => ({ era: "abandoned", mist: 0.6, openView: true, birds: run(t, say("không dành"), 2.4) }),
+    cast: [nguoi(119, 0, 99, [-0.75, DECK, 28.4], { expr: "shock", yaw: 0.25, scale: 1.5 }), nguoi(120, 0, 99, [0.85, DECK, 28.0], { expr: "nervous", mode: "holdR", yaw: -0.2, scale: 1.5 })] }),
+  cut({ id: "phongVien", a: S("c4-s8").start, light: "day", at: [0.2, 7.6, 12], from: [42, 7, -2], to: [39.5, 0, -2], fov: 54, p: () => ({ era: "abandoned", openView: true, story: { press: true } }), flashAt: [say("lập tức"), say("đưa tin") + 0.05] }),
+  cut({ id: "bay", a: T.mv, light: "day", at: [0, 17.6, 0], from: [43, -14, 1], to: [40, -6, 2], fov: 53, p: (t) => ({ era: "abandoned", story: { plane: run(t, T.mv - 0.2, T.chon - T.mv + 0.5) } }) }),
+  cut({ id: "quay", a: T.chon, light: "night", at: [0.2, 8, 9], from: [31, 4, -1], to: [27.5, -3, -1], fov: 54, p: (t) => ({ era: "abandoned", mist: 0.3, openView: true, story: { film: t - T.chon } }) }),
 
-  // 11 (33.28 -> 36.2s): OVERGROWN MOSSY SPIRAL SLIDES — gnarled tree roots bursting over faded half-pipe chutes!
-  cut({
-    id: "s6a", a: W6.start, b: 36.2, light: "storm",
-    at: [46.0, 5.2, 14.5], from: [17.0, -18, 18], to: [15.0, 8, 15], fov: 49,
-    params: () => HT({ era: "abandoned", crocs: true, mist: 0.45 }),
-  }),
-  // 12 (36.2 -> 39.91s): CRACKED MOSAIC DRY POOL & 3 SCULPTED ARMORED CROCODILES + RANGER CAGE + MÈO MỆ SHOCKED!
-  cut({
-    id: "s6b", a: 36.2, b: W6.end, light: "storm",
-    at: [45.6, 2.3, 21.8], from: [16.5, -14, 30], to: [14.5, 8, 26], fov: 49,
-    params: (t) => HT({ era: "abandoned", crocs: true, ranger: clamp01((t - (B.c3_ba_ca_sau + 0.1)) / 1.5), mist: 0.30 }),
-    cast: (a, b) => [
-      meo(a, b, [44.2, 1.56, 26.8], "surprised", { turn: 0.24, h: 2.30 }),
-    ],
-    kicks: [{ at: B.c3_ba_ca_sau, amp: 0.80, frames: 6 }],
-  }),
+  // ---- c5. Quả tạ tới → năm Rồng → dân tiếc → quả tạ lùi → nhà cũ sập
+  cut({ id: "taDen", a: S("c5-s9").start, light: "storm", at: [3.0, 9.4, 6], from: [34, -6, -1], to: [31.5, -3, 0], fov: 54, p: (t) => ({ era: "2024", crane: { show: true, swing: 0.75 - 0.45 * smoother(run(t, S("c5-s9").start, 2.8)), retract: 0, demolish: 0 } }),
+    cast: [nguoi(104, 0, 99, [-0.9, DECK, 20.5], { mode: "stand", expr: "stern", scale: 1.5, yaw: 0.3 }), nguoi(105, 0, 99, [0.8, DECK, 20.0], { mode: "cheer", expr: "neutral", scale: 1.5, yaw: 2.6 })] }),
+  cut({ id: "pha", a: T.pha, light: "storm", at: [2.4, 16.2, 4], from: [21, -12, 5], to: [18.5, 4, 6], fov: 50, p: (t) => ({ era: "2024", crane: { show: true, swing: 0.55 - 1.3 * smoother(run(t, T.pha, 1.0)) + 0.12 * Math.sin((t - T.pha) * 5), retract: 0, demolish: 0 } }), kicks: [{ at: say("phá dỡ con") + 0.1, amp: 0.9, frames: 8 }] }),
+  cut({ id: "namRong", a: T.treu, light: "day", at: [1.6, 15.6, 3.4], from: [19, 22, 1], to: [16.5, 30, 2], fov: 51, p: (t) => ({ era: "2024", crane: { show: true, swing: -0.2 + 0.1 * Math.sin((t - T.treu) * 2.4), retract: 0, demolish: 0 } }) }),
+  cut({ id: "danTiec", a: T.dan, light: "day", at: [0.6, 8.2, 9], from: [34.5, -5, -3], to: [36, 3, -2], fov: 54, p: (t) => { const r = smoother(run(t, T.giu - 0.25, 0.9)); return { era: "2024", openView: true, crane: { show: true, swing: -0.5 * (1 - r) + 0.7 * r, retract: 1.4 * r, demolish: 0 } }; },
+    cast: [[101, -2.7, 28.0, "cheer"], [1, -1.35, 26.6, "cheer"], [120, 0.1, 28.4, "cheer"], [2, 1.45, 26.8, "cheer"], [5, 2.8, 28.2, "cheer"]].flatMap(([v, x, z, m], i) => {
+      const p: V3 = [(x as number) * 0.47, DECK, z as number], yaw = -0.06 * (x as number);
+      return [nguoi(v as number, T.dan - 1, T.giu, p, { mode: i % 2 ? "pray" : "stand", expr: "nervous", scale: 1.4, yaw }), nguoi(v as number, T.giu, 99, p, { mode: m as "stand" | "cheer", expr: "laugh", scale: 1.4, yaw })];
+    }) }),
+  cut({ id: "nhaCu", a: T.nhaCu, light: "day", at: [HOUSE[0], 4.8, HOUSE[2] + 1], from: [21, -20, 11], to: [19.5, -8, 11], fov: 50, p: (t) => ({ era: "2024", story: { wreck: t - HIT } }), kicks: [{ at: HIT, amp: 1, frames: 8 }],
+    fx: [{ kind: "puff", at: HIT, pos: [23.5, 3.4, -26], size: 8, dur: 0.9 }, { kind: "puff", at: HIT + 0.12, pos: [28.5, 3.8, -26], size: 9, dur: 0.9 }, { kind: "burst", at: HIT, pos: [26, 5, -26.4], size: 6, dur: 0.3 }] }),
 
-  // 13 (39.91 -> 46.51s): EXACT bvh_04.jpg HERO BRIDGE VIEW (HUFFINGTON POST 1/2016) — massive crouching dragon, clutching claw, hanging chin fins, small gazebo + 2 backpackers visible on bridge!
-  cut({
-    id: "s7", a: W7.start, b: W7.end, light: "storm",
-    at: [0.4, 11.8, 4.5], from: [36.5, -24, 6], to: [33.5, -12, 8], fov: 52,
-    params: () => HT({ era: "abandoned", mist: 0.68 }),
-    cast: (a, b) => [
-      nguoi(42, a, b, [-0.85, 1.65, 17.5], { mode: "stand", yaw: Math.PI - 0.18, scale: 1.25, expr: "shock" }),
-      nguoi(43, a, b, [0.85, 1.65, 18.8], { mode: "cheer", yaw: Math.PI + 0.15, scale: 1.25, expr: "grin" }),
-    ],
-  }),
-
-  // 14 (46.51 -> 52.78s): DEEP CINEMA NIGHT MV SHOOT — tripod spotlights crisscrossing night sky behind dragon + dolly rig on promenade!
-  cut({
-    id: "s8", a: W8.start, b: W8.end, light: "night",
-    at: [-0.8, 11.5, 10.5], from: [35.5, -24, 9], to: [31.5, -4, 11], fov: 51,
-    params: () => HT({ era: "abandoned", mvRig: true, mist: 0.45 }),
-    fx: [{ kind: "stars", at: B.c4_mv_quoc_te, pos: [1.2, 16.0, 5.0], size: 3.4 }],
-  }),
-
-  // 15 (52.78 -> 59.6s): 2024 YEAR OF THE DRAGON CLIMAX — giant iron wrecking ball plunging inches from the dragon's roaring jaws, cleanly below UI headline!
-  cut({
-    id: "s9a", a: W9.start, b: 59.6, light: "golden",
-    at: [2.0, 16.4, 3.8], from: [26.5, -14, 8], to: [24.0, 10, 10], fov: 50,
-    params: (t) => {
-      const approach = smoother(clamp01((t - W9.start - 0.4) / 2.6));
-      return HT({ era: "2024", crane: { show: true, swing: -0.82 * approach, retract: 0, demolish: 0 } });
-    },
-    kicks: [{ at: B.c5_pha_do_2024, amp: 0.90, frames: 8 }],
-  }),
-  // 16 (59.6 -> 63.04s): DRAGON SAVED — wrecking ball pulls away upward, decayed hillside pavilions sink away while the dragon stands tall!
-  cut({
-    id: "s9b", a: 59.6, b: W9.end, light: "golden",
-    at: [0.8, 14.0, 2.0], from: [31.0, 12, 12], to: [35.0, -6, 14], fov: 51,
-    params: (t) => {
-      const ret = smoother(clamp01((t - 59.6) / 2.2));
-      return HT({ era: "2024", crane: { show: true, swing: -0.82 * (1 - ret * 0.92), retract: ret, demolish: ret } });
-    },
-  }),
-
-  // 17 (63.04 -> 69.46s): 2025 GRANITE PROMENADE matching bvh2_01.jpg — wide silver-grey gridded granite lakeside walkway, modern mushroom lamps & locals strolling (dragon cleanly framed below headline!)
-  cut({
-    id: "s10", a: W10.start, b: W10.end, light: "day",
-    at: [0.0, 7.6, 31.0], from: [23.5, -30, 12], to: [21.5, 20, 11], fov: 52,
-    params: (t) => HT({ era: "2026", granite: 0.25 + 0.75 * clamp01((t - W10.start) / 2.0), safetySign: true }),
-    cast: (a, b) => [
-      nguoi(71, a, b, [-8.0, 1.56, 37.4], { walkTo: [-2.2, 1.56, 37.2], mode: "cheer", scale: 1.18, expr: "grin" }),
-      nguoi(72, a, b, [8.4, 1.56, 37.6], { walkTo: [2.6, 1.56, 37.4], mode: "stand", scale: 1.18, expr: "laugh" }),
-    ],
-    fx: [{ kind: "stars", at: B.c6_20_ty, pos: [0.0, 4.2, 35.5], size: 2.8 }],
-  }),
-
-  // 18 (69.46 -> 73.65s): BRIDGE ENTRANCE SAFETY SIGN — clean sunlit lakeside view, safety board, gleaming dragon cleanly below red safety pill + Mèo Mệ pointing!
-  cut({
-    id: "s11", a: W11.start, b: W11.end, light: "day",
-    at: [0.0, 7.6, 21.0], from: [27.0, -7, 10], to: [25.5, 6, 10], fov: 52,
-    params: () => HT({ era: "2026", granite: 1, safetySign: true }),
-    cast: (a, b) => [
-      meo(a, b, [-1.45, 1.56, 32.0], "pointing", { turn: 0.24, h: 2.35 }),
-    ],
-  }),
-
-  // 19 (73.65 -> 82.97s): GOLDEN SUNSET AERIAL GRAND FINALE — entire dragon cleanly below finale banner!
-  cut({
-    id: "s12", a: W12.start, b: W12.end + 1.0, light: "golden",
-    at: [0.0, 12.6, 0.5], from: [31.5, -24, 10], to: [50.0, 16, 30], fov: 52,
-    params: () => HT({ era: "2026", granite: 1, safetySign: true, mist: 0.16 }),
-  }),
+  // ---- c6. Lát đá → thắp đèn, mở cửa → dạo chụp ảnh → đừng leo → hai mặt của 70 tỷ → bạn chọn bên nào
+  cut({ id: "chiTien", a: S("c6-s10").start, light: "day", at: [0, 7.8, 12], from: [42, -10, -1], to: [40, -3, -1], fov: 55, p: () => ({ era: "2026", granite: 0, openView: true, story: { tiles: 0, lamps: 0 } }),
+    cast: [nguoi(104, 0, 99, [-3.5, 1.5, 36.4], { mode: "work", expr: "grin", scale: 1.5, yaw: 0.7 }), nguoi(105, 0, 99, [-1.0, 1.5, 37.2], { mode: "work", expr: "grin", scale: 1.5, yaw: -0.5 }), nguoi(104, 0, 99, [2.8, 1.5, 36.6], { mode: "work", expr: "grin", scale: 1.5, yaw: -0.6 })] }),
+  cut({ id: "latDa", a: T.lat, light: "day", at: [-2, 9.2, 31], to2: [0, 9.2, 31], from: [31, -26, 17], to: [28, -8, 15], fov: 56, p: (t) => ({ era: "2026", granite: 1, openView: true, story: { tiles: 0.24 + 0.36 * run(t, T.lat, T.den - T.lat - 0.25), lamps: 0 } }) }),
+  cut({ id: "thapDen", a: T.den, light: "night", at: [0, 7.4, 14], from: [42, -14, 2], to: [39, -4, 2], fov: 56, p: (t) => ({ era: "2026", granite: 1, openView: true, story: { tiles: 1, lamps: run(t, T.den, 0.75), visitors: { t: t - T.den, n: 14, on: "ring", who: "local" } } }) }),
+  cut({ id: "dao", a: S("c6-s11").start, light: "day", at: [0, 7.8, 14], from: [38, -8, -3], to: [36.5, -1, -3], fov: 54, p: () => ({ era: "2026", granite: 1, openView: true }), flashAt: [say("chụp ảnh") + 0.1],
+    cast: [meo(0, 99, [-2.2, BANK, 36.6], "neutral", { turn: 0.2, h: 2.3 }), nguoi(120, 0, 99, [0.5, BANK, 36.2], { mode: "cheer", expr: "laugh", scale: 1.3, yaw: -0.05 }), nguoi(119, 0, 99, [2.1, BANK, 36.4], { mode: "stand", expr: "grin", scale: 1.3, yaw: -0.2 })] }),
+  cut({ id: "dungLeo", a: T.dung, light: "day", at: [-3.0, 5.4, 5], from: [20.5, 15, 1], to: [18.8, 20, 2], fov: 52, p: (t) => ({ era: "2026", granite: 1, story: { climb: t - T.dung } }),
+    cast: [meo(0, 99, [0.5, DECK, 14.4], [[0, "surprised"], [say("để giữ"), "shrug_question"]], { h: 2.2, turn: -0.2 })] }),
+  cut({ id: "vangTanh", a: S("c6-s12").start, light: "day", at: [0.4, 8.2, 9], from: [36.5, -7, -3], to: [35, -3, -3], fov: 54, p: () => ({ era: "2004", openView: true }), cast: [meo(0, 99, [0.1, DECK, 27.6], "shrug_question", { h: 2.6 })] }),
+  cut({ id: "keoKhach", a: T.boHoang, light: "storm", at: [0.4, 8.2, 9], from: [35, -3, 1], to: [32, 5, 4], fov: 54, p: (t) => ({ era: "abandoned", mist: 0.4, openView: true, story: { visitors: { t: t - T.boHoang + 5, n: 30, on: "bridge", who: "tourist" }, plane: run(t, say("nửa vòng") - 0.5, 1.9), planeDrop: 10.5 } }), flashAt: [say("tìm tới")] }),
+  cut({ ...LAST, id: "hoi", light: "day", p: () => ({ era: "2026", granite: 1 }) }),
 ];
+const starts = LIST.map((f) => f(1e6).a);
+export const SHOTS: readonly ShotSpec[] = LIST.map((f, i) => f(starts[i + 1] ?? END));
+/** nửa "rêu phong" của khung so sánh cuối tập (Body.tsx) */
+export const MOSS_SHOT: ShotSpec = cut({ ...LAST, id: "hoiReu", light: "storm", p: () => ({ era: "abandoned", mist: 0.55 }) })(END);
+export const SHOT = Object.fromEntries(SHOTS.map((s) => [s.id, s])) as Record<string, ShotSpec>;
+export { CROCS, HEAD_YAW, headAt, lerp3, slideAt };
 
-// Cover matches bvh_04.jpg dramatic golden-hour hero silhouette with clean sunset sky ABOVE the dragon for the bold title!
+/** bìa: rồng lúc hoàng hôn, trời trống phía trên cho tựa */
 export const COVER_SHOT: ShotSpec = {
-  ...SHOTS[18],
-  light: "golden",
-  cam: [{ t: SHOTS[18].a, pos: [-19.5, 13.8, 34.5] as const, look: [0.5, 19.2, 1.5] as const, fov: 50 }],
+  ...SHOT.hoi, id: "cover", light: "golden", focus: undefined, params: () => HT({ era: "2026", granite: 1, safetySign: true, mist: 0.16 }),
+  cam: [{ t: SHOT.hoi.a, pos: [-19.5, 13.8, 34.5], look: [0.5, 19.2, 1.5], fov: 50 }],
 };

@@ -847,6 +847,19 @@
       "channels": 2,
       "duration_s": 213.129,
       "used_in_scene": "Guitar gỗ, 86 BPM, giọng thứ, lặng: ep09, ep11"
+    },
+    {
+      "id": "bgm_ep13_silent_clouds",
+      "path": "assets/audio/library/bgm/custom/bgm_ep13_silent_clouds.wav",
+      "category": "bgm",
+      "source_type": "youtube_user_provided",
+      "author": "Zenprod",
+      "license": "User-provided custom BGM (verify YouTube copyright clearance before commercial publishing)",
+      "url": "https://www.youtube.com/watch?v=mj_CNUR8PnA",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 171.654,
+      "used_in_scene": "Nhạc nền tùy chỉnh do người dùng cung cấp: Silent Clouds cho ep13"
     }
   ]
 }

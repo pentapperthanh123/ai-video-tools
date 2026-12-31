@@ -1,0 +1,467 @@
+{
+ "_doc": "Mỗi dòng một cảnh (32 cảnh khớp 108,7s lời đọc). Ghép mọi `loi` lại đúng nguyên văn vo_timing.json.",
+ "canh": [
+  {
+   "id": "mo_hom",
+   "loi": "Ngày xưa ở Huế, có hẳn một buổi lễ chỉ để phát lịch.",
+   "giay": 2.6,
+   "kieu": "hanh_dong",
+   "viec": [
+    { "luc": "phát lịch", "gi": "Rương son trước Ngọ Môn bật nắp, các cuốn lịch vàng bay lên tỏa sáng" }
+   ],
+   "nguoi": ["lính thị vệ đứng gác", "Mèo Mệ ngạc nhiên"],
+   "noi": "trước rương lịch cổng Ngọ Môn",
+   "co": "toan",
+   "anh_sang": "golden",
+   "tieng": "cọt kẹt nắp rương, lịch bay xào xạc"
+  },
+  {
+   "id": "vua_ban",
+   "loi": "Người ban lịch là vua.",
+   "giay": 1.3,
+   "kieu": "cam_xuc",
+   "viec": [
+    { "luc": "là vua", "gi": "Nhà vua đứng trên lầu Ngũ Phụng ban lệnh, hàng quan bên dưới cúi rạp" }
+   ],
+   "nguoi": ["vua trên lầu Ngũ Phụng", "các quan cúi rạp"],
+   "noi": "lầu Ngũ Phụng",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "lọng gió và trống lệnh"
+  },
+  {
+   "id": "day_ngo_mon",
+   "loi": "Nơi làm lễ chính là đây: cổng Ngọ Môn.",
+   "giay": 2.2,
+   "kieu": "dinh_vi",
+   "viec": [
+    { "luc": "cổng Ngọ Môn", "gi": "Toàn sân lễ hiện ra trước Ngọ Môn cùng biển tên lớn bật sáng" }
+   ],
+   "nguoi": ["đội quan đứng hàng", "Mèo Mệ chỉ cổng"],
+   "noi": "toàn cảnh sân Ngọ Môn",
+   "co": "toan",
+   "anh_sang": "golden",
+   "tieng": "gió sân chầu"
+  },
+  {
+   "id": "canh_bao_luat",
+   "loi": "Lịch mà sai, người làm lịch phải nhận tội. Buổi lễ mà lộn xộn, quan bị đề nghị phạt roi.",
+   "giay": 4.6,
+   "kieu": "tu_lieu",
+   "viec": [
+    { "luc": "nhận tội", "gi": "Tờ sớ nhận tội dựng lên, quan làm lịch cúi đầu lo lắng" },
+    { "luc": "phạt roi", "gi": "Hai lính gác chĩa giáo vào hàng quan đang sợ hãi" }
+   ],
+   "nguoi": ["quan văn nhận tội", "quan võ lo âu", "2 lính cầm giáo"],
+   "noi": "trước sớ tấu Ngọ Môn",
+   "co": "trung",
+   "anh_sang": "storm",
+   "tieng": "sớ mở, giáo chạm đất"
+  },
+  {
+   "id": "tinh_lich_t2",
+   "loi": "Muốn có cuốn lịch ấy, phải làm gần cả năm. Từ tháng Hai, Khâm Thiên Giám đã ngồi tính ngày tháng cho năm sau.",
+   "giay": 5.6,
+   "kieu": "ben_trong",
+   "viec": [
+    { "luc": "gần cả năm", "gi": "Phòng Khâm Thiên Giám treo biển chữ Hán và bản đồ sao hiện ra" },
+    { "luc": "tính ngày tháng", "gi": "Viên quan cầm bút lông viết từng hàng chữ Hán lên tờ lịch" }
+   ],
+   "nguoi": ["2 quan Khâm Thiên Giám viết lịch"],
+   "noi": "phòng Khâm Thiên Giám",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "cọ bút lông trên giấy"
+  },
+  {
+   "id": "khac_van_go",
+   "loi": "Tháng Năm, thợ khắc chữ lên ván gỗ, rồi in, mỗi lần chỉ được một tờ.",
+   "giay": 3.8,
+   "kieu": "hanh_dong",
+   "viec": [
+    { "luc": "khắc chữ", "gi": "Thợ chạm đục liên tiếp lên bản ván gỗ khắc chữ" },
+    { "luc": "một tờ", "gi": "Thợ bên cạnh nhấc từng tờ lịch vừa in lên khỏi bàn" }
+   ],
+   "nguoi": ["2 thợ khắc ván in"],
+   "noi": "xưởng khắc bản gỗ",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "tiếng đục gỗ lách tách"
+  },
+  {
+   "id": "dong_bia_dong_dau",
+   "loi": "Tháng Chín, nhận giấy vàng làm bìa. Tháng Mười, đóng dấu rồi đóng thành quyển.",
+   "giay": 4.1,
+   "kieu": "bien_doi",
+   "viec": [
+    { "luc": "giấy vàng", "gi": "Những tờ bìa vàng lần lượt hạ xuống mặt bàn đóng sách" },
+    { "luc": "đóng dấu", "gi": "Triện son ấn xuống bìa sách và xấp lịch đóng quyển xếp chồng" }
+   ],
+   "nguoi": ["quan đóng dấu triện"],
+   "noi": "bàn đóng sách Khâm Thiên Giám",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "đóng triện cái cộp, giấy lật"
+  },
+  {
+   "id": "in_1809_bac_nam",
+   "loi": "Năm một nghìn tám trăm linh chín, ngoài Bắc in hai mươi nghìn cuốn, trong Nam in mười ba nghìn không trăm linh một cuốn.",
+   "giay": 5.1,
+   "kieu": "do_dem",
+   "viec": [
+    { "luc": "hai mươi nghìn", "gi": "Chồng lịch ngoài Bắc mọc cao 16 tầng bên bàn trái" },
+    { "luc": "mười ba nghìn", "gi": "Chồng lịch trong Nam xếp cao 10 tầng bên bàn phải để so" }
+   ],
+   "nguoi": ["quan văn bàn Bắc", "quan võ bàn Nam"],
+   "noi": "bàn kiểm kê hai miền",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "xấp lịch xếp chồng"
+  },
+  {
+   "id": "thang_du_thieu",
+   "loi": "Trong lịch có tháng đủ, tháng thiếu, ngày tốt, ngày xấu.",
+   "giay": 3.0,
+   "kieu": "ben_trong",
+   "viec": [
+    { "luc": "tháng đủ", "gi": "Trang lịch lớn mở rộng từng hàng chữ Hán ngày tốt và ngày xấu" }
+   ],
+   "nguoi": [],
+   "noi": "mặt trang lịch mở",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "lật trang giấy dày",
+   "ly_do": "cận mặt trang lịch đọc chữ đủ thiếu và tốt xấu"
+  },
+  {
+   "id": "nha_nong_vong_muc",
+   "loi": "Nhà nông xem đó mà lo việc đồng áng. Có thời, ngày nào cấm hát xướng, tiệc tùng thì lịch khoanh hẳn một vòng mực to.",
+   "giay": 6.1,
+   "kieu": "hanh_dong",
+   "viec": [
+    { "luc": "Nhà nông", "gi": "Ba người nông dân cầm lịch chỉ tay bàn việc mùa vụ" },
+    { "luc": "vòng mực to", "gi": "Vòng mực đen đậm khoanh tròn nổi bật trên trang lịch" }
+   ],
+   "nguoi": ["3 người nông dân xem lịch"],
+   "noi": "sân làng xem lịch",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "quét cọ khoanh vòng mực"
+  },
+  {
+   "id": "thuong_1842_sai_1849",
+   "loi": "Làm lịch tốt thì được thưởng. Năm một nghìn tám trăm bốn mươi hai, thợ khắc được thưởng ba tháng lương. Còn năm một nghìn tám trăm bốn mươi chín, lịch sai chỗ tháng Bảy, tháng Tám, người làm lịch phải dâng sớ nhận tội.",
+   "giay": 10.2,
+   "kieu": "doi_lap",
+   "viec": [
+    { "luc": "ba tháng lương", "gi": "Ba thỏi bạc rơi xuống bàn, hai thợ khắc giơ tay reo vui" },
+    { "luc": "dâng sớ nhận tội", "gi": "Tờ sớ sai tháng Bảy tháng Tám dựng lên, hai quan quỳ gối nhận tội" }
+   ],
+   "nguoi": ["2 thợ khắc reo vui", "2 quan làm lịch quỳ nhận tội"],
+   "noi": "bàn thưởng phạt Khâm Thiên Giám",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "bạc rơi leng keng, rồi trống trầm"
+  },
+  {
+   "id": "nam_loi",
+   "loi": "Cổng Ngọ Môn có năm lối,",
+   "giay": 1.2,
+   "kieu": "do_dem",
+   "viec": [
+    { "luc": "năm lối", "gi": "Năm vòm cửa Ngọ Môn lần lượt sáng nhãn đánh số từ giữa ra ngoài" }
+   ],
+   "nguoi": ["4 lính đứng gác các lối"],
+   "noi": "mặt tiền năm cửa Ngọ Môn",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "nhịp bước đá từng lối"
+  },
+  {
+   "id": "bi_chan",
+   "loi": "nhưng không phải muốn đi lối nào cũng được.",
+   "giay": 1.7,
+   "kieu": "va_cham",
+   "viec": [
+    { "luc": "không phải muốn đi", "gi": "Hai lính thị vệ vung giáo bắt chéo chặn kín cửa giữa Ngọ Môn" }
+   ],
+   "nguoi": ["4 lính thị vệ gác cửa"],
+   "noi": "trước vòm cửa giữa",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "hai cán giáo va cạch"
+  },
+  {
+   "id": "kieu_vua",
+   "loi": "Lối giữa dành cho vua.",
+   "giay": 1.2,
+   "kieu": "hanh_dong",
+   "viec": [
+    { "luc": "cho vua", "gi": "Đoàn lính khiêng kiệu vua tiến thẳng qua cửa giữa, quan hai bên cúi chào" }
+   ],
+   "nguoi": ["6 người khiêng kiệu", "2 quan cúi chào", "2 lính gác"],
+   "noi": "dọc lối giữa Ngọ Môn",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "bước rước kiệu đều nhịp"
+  },
+  {
+   "id": "quan_hai_ben",
+   "loi": "Hai lối bên cho quan văn, quan võ.",
+   "giay": 1.9,
+   "kieu": "dong_vang",
+   "viec": [
+    { "luc": "quan văn", "gi": "Hai hàng quan văn bên trái và quan võ bên phải rảo bước qua hai cửa bên" }
+   ],
+   "nguoi": ["5 quan văn và 5 quan võ"],
+   "noi": "hai vòm cửa bên Ngọ Môn",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "nhiều bước chân đi đều"
+  },
+  {
+   "id": "voi_ngua",
+   "loi": "Hai lối ngoài cùng cho lính, voi và ngựa.",
+   "giay": 2.2,
+   "kieu": "hanh_dong",
+   "viec": [
+    { "luc": "lính", "gi": "Đoàn lính, voi đi bộ và ngựa nối đuôi bước qua lối ngoài cùng" }
+   ],
+   "nguoi": ["3 lính cầm giáo", "quản tượng", "voi và ngựa"],
+   "noi": "hai cánh ngoài Ngọ Môn",
+   "co": "toan",
+   "anh_sang": "golden",
+   "tieng": "tiếng chân voi nện nặng và vó ngựa"
+  },
+  {
+   "id": "mong_mot",
+   "loi": "Theo lệ, mồng một tháng Chạp, các quan xếp hàng trước cổng, quan văn bên trái, quan võ bên phải.",
+   "giay": 4.8,
+   "kieu": "dong_vang",
+   "viec": [
+    { "luc": "xếp hàng", "gi": "Hai đội quan văn và quan võ bước vào sân xếp thành hai cánh đều tăm tắp" },
+    { "luc": "bên phải", "gi": "Đoàn quan đứng chỉnh tề hướng lên lầu Ngũ Phụng" }
+   ],
+   "nguoi": ["8 quan văn", "8 quan võ", "2 lính gác"],
+   "noi": "sân chầu trước Ngọ Môn",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "bước quân hành tập hợp"
+  },
+  {
+   "id": "chuong_trong",
+   "loi": "Chuông trống trên lầu đổ hồi,",
+   "giay": 1.3,
+   "kieu": "hanh_dong",
+   "viec": [
+    { "luc": "đổ hồi", "gi": "Lính gõ trống đại rung mặt da, thợ thúc chuông đồng ngân vang trên lầu" }
+   ],
+   "nguoi": ["lính đánh trống", "thợ gióng chuông"],
+   "noi": "tầng trên lầu Ngũ Phụng",
+   "co": "can",
+   "anh_sang": "golden",
+   "tieng": "trống đổ hồi, chuông đồng ngân"
+  },
+  {
+   "id": "vua_ngoi",
+   "loi": "vua bước lên lầu rồi ngồi xuống.",
+   "giay": 1.6,
+   "kieu": "hanh_dong",
+   "viec": [
+    { "luc": "ngồi xuống", "gi": "Vua bước ra ngai vàng trên lầu Ngũ Phụng rồi an tọa giữa lọng" }
+   ],
+   "nguoi": ["vua ngồi ngai", "8 quan bên dưới cúi đầu"],
+   "noi": "ngai vàng lầu Ngũ Phụng",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "tiếng chuông lắng dần"
+  },
+  {
+   "id": "dai_than_nam_lay",
+   "loi": "Một vị đại thần ra quỳ, xin vua ban lịch. Cả sân lạy năm lạy.",
+   "giay": 3.6,
+   "kieu": "dong_vang",
+   "viec": [
+    { "luc": "ra quỳ", "gi": "Một vị đại thần quỳ dâng tay trước rương lịch xin ban lịch" },
+    { "luc": "năm lạy", "gi": "Hàng quan văn võ cả sân đồng loạt cúi rạp lạy năm lạy" }
+   ],
+   "nguoi": ["đại thần quỳ", "8 quan văn võ lạy"],
+   "noi": "trước rương lịch sân Ngọ Môn",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "năm nhịp lạy trầm"
+  },
+  {
+   "id": "chia_theo_bac",
+   "loi": "Lịch chia theo bậc. Quan lớn nhất được hai mươi lăm cuốn. Còn mỗi làng, một cuốn.",
+   "giay": 4.4,
+   "kieu": "so_sanh",
+   "viec": [
+    { "luc": "hai mươi lăm cuốn", "gi": "Chồng 25 cuốn lịch mọc cao bên bàn quan lớn" },
+    { "luc": "một cuốn", "gi": "Đúng một cuốn lịch đặt gọn bên bàn người dân làng" }
+   ],
+   "nguoi": ["quan lớn ôm lịch", "người dân nhận một cuốn"],
+   "noi": "bàn phát lịch theo bậc",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "xếp sách cao và đặt một cuốn"
+  },
+  {
+   "id": "thai_hoa",
+   "loi": "Trước đó, lễ làm ở điện Thái Hòa, sâu bên trong.",
+   "giay": 2.9,
+   "kieu": "dinh_vi",
+   "viec": [
+    { "luc": "điện Thái Hòa", "gi": "Hàng quan làm lễ cúi lạy trước thềm điện Thái Hòa sâu trong hoàng thành" }
+   ],
+   "nguoi": ["12 quan văn võ làm lễ"],
+   "noi": "sân điện Thái Hòa",
+   "co": "toan",
+   "anh_sang": "golden",
+   "tieng": "nhạc lễ xa"
+  },
+  {
+   "id": "doi_ra",
+   "loi": "Năm một nghìn tám trăm bốn mươi, vua Minh Mạng cho dời ra Ngọ Môn.",
+   "giay": 3.1,
+   "kieu": "bien_doi",
+   "viec": [
+    { "luc": "cho dời ra", "gi": "Bốn lính khiêng bàn và rương lịch từ cửa bên tiến ra đặt giữa sân Ngọ Môn" }
+   ],
+   "nguoi": ["4 lính khiêng rương", "quan văn và quan võ hộ tống"],
+   "noi": "lối chuyển lễ ra Ngọ Môn",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "tiếng khiêng rương đặt bịch xuống sân"
+  },
+  {
+   "id": "trieu_dinh",
+   "loi": "Lịch không chỉ dành cho triều đình,",
+   "giay": 1.7,
+   "kieu": "doi_lap",
+   "viec": [
+    { "luc": "triều đình", "gi": "Dây ngăn giữa sân chia đôi: bên quan cầm lịch, bên dân nhón chân ngóng sang" }
+   ],
+   "nguoi": ["5 quan cầm lịch", "5 người dân đứng sau dây"],
+   "noi": "dây ngăn sân Ngọ Môn",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "tiếng xì xào"
+  },
+  {
+   "id": "ca_dan",
+   "loi": "mà ban tới cả dân.",
+   "giay": 1.4,
+   "kieu": "dong_vang",
+   "viec": [
+    { "luc": "cả dân", "gi": "Mười ba cuốn lịch bay qua đầu xuống tay 13 người dân đang giơ cao reo vui" }
+   ],
+   "nguoi": ["13 người dân reo đón lịch"],
+   "noi": "biển người trước Ngọ Môn",
+   "co": "toan",
+   "anh_sang": "golden",
+   "tieng": "sách vỗ phành phạch, tiếng reo"
+  },
+  {
+   "id": "nhat_thuc_1879",
+   "loi": "Cũng có năm trục trặc. Năm một nghìn tám trăm bảy mươi chín, Khâm Thiên Giám báo mồng một sẽ có nhật thực, thế là lễ phải dời sang mồng hai.",
+   "giay": 6.7,
+   "kieu": "thoi_gian",
+   "viec": [
+    { "luc": "nhật thực", "gi": "Mặt trăng đen trôi che kín mặt trời trên nóc Ngọ Môn" },
+    { "luc": "dời sang mồng hai", "gi": "Quan chỉ trời lo lắng, rương lịch nhích sang vị trí ngày mồng hai" }
+   ],
+   "nguoi": ["quan Khâm Thiên Giám chỉ trời", "quan võ lo lắng"],
+   "noi": "bầu trời nhật thực trên Ngọ Môn",
+   "co": "toan",
+   "anh_sang": "storm",
+   "tieng": "gió rít tối trời, bước kéo rương"
+  },
+  {
+   "id": "linh_1889",
+   "loi": "Năm một nghìn tám trăm tám mươi chín, vì để lính đi lại lộn xộn giữa buổi lễ, mấy viên quan",
+   "giay": 4.2,
+   "kieu": "va_cham",
+   "viec": [
+    { "luc": "đi lại lộn xộn", "gi": "Năm tốp lính chạy cắt ngang hàng quan đang làm lễ" },
+    { "luc": "giữa buổi lễ", "gi": "Một lính va sầm làm rơi mũ quan và lịch văng tung tóe" }
+   ],
+   "nguoi": ["7 quan văn võ", "5 lính chạy ngang sân"],
+   "noi": "hàng quan lộn xộn trước Ngọ Môn",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "bước chạy rầm rập, va đổ lịch văng"
+  },
+  {
+   "id": "muoi_mot",
+   "loi": "bị đề nghị phạt mười một roi, và phạt một tháng lương.",
+   "giay": 2.7,
+   "kieu": "do_dem",
+   "viec": [
+    { "luc": "mười một roi", "gi": "Mười một gạch đỏ lần lượt vạch lên sớ, ba viên quan ôm đầu run rẩy" }
+   ],
+   "nguoi": ["3 quan ôm đầu run", "2 lính cầm giáo"],
+   "noi": "trước sớ vạch tội 1889",
+   "co": "can",
+   "anh_sang": "storm",
+   "tieng": "11 nét bút vạch liên tiếp"
+  },
+  {
+   "id": "dien_thoai_1945",
+   "loi": "Lễ phát lịch còn giữ tới hết triều Nguyễn, năm một nghìn chín trăm bốn mươi lăm. Giờ mở điện thoại là biết ngày.",
+   "giay": 5.6,
+   "kieu": "thoi_gian",
+   "viec": [
+    { "luc": "hết triều Nguyễn", "gi": "Cuốn lịch treo tường bứt từng tờ trôi nhanh qua dấu mốc 1945" },
+    { "luc": "mở điện thoại", "gi": "Màn hình điện thoại sáng lên ứng dụng xem ngày trên mặt bàn" }
+   ],
+   "nguoi": ["Mèo Mệ bên chiếc điện thoại"],
+   "noi": "bàn hiện đại hôm nay",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "xé tờ lịch nhanh, chuông điện thoại sáng"
+  },
+  {
+   "id": "tai_hien",
+   "loi": "Vậy mà mấy năm nay, cứ đầu năm mới, trước Ngọ Môn lại có lễ phát lịch như xưa.",
+   "giay": 3.8,
+   "kieu": "dong_vang",
+   "viec": [
+    { "luc": "đầu năm mới", "gi": "Quan lễ trao lịch cho du khách chụp ảnh rộn ràng trước Ngọ Môn" }
+   ],
+   "nguoi": ["3 du khách giơ máy ảnh", "quan lễ trao lịch", "2 quan võ", "2 lính gác"],
+   "noi": "lễ tái hiện đầu năm trước Ngọ Môn",
+   "co": "toan",
+   "anh_sang": "golden",
+   "tieng": "tiếng màn trập máy ảnh và chúc mừng"
+  },
+  {
+   "id": "nhan_lich",
+   "loi": "Nếu được nhận một cuốn lịch vua ban,",
+   "giay": 1.9,
+   "kieu": "giao_dich",
+   "viec": [
+    { "luc": "nhận một cuốn", "gi": "Vị quan nâng hai tay đưa cuốn lịch son thẳng về phía trước" }
+   ],
+   "nguoi": ["quan trao lịch", "2 quan đứng sau"],
+   "noi": "cận tay trao lịch trước Ngọ Môn",
+   "co": "can",
+   "anh_sang": "golden",
+   "tieng": "giấy sột soạt đưa tay"
+  },
+  {
+   "id": "lat_trang",
+   "loi": "bạn sẽ lật xem ngày nào đầu tiên?",
+   "giay": 2.9,
+   "kieu": "so_sanh",
+   "viec": [
+    { "luc": "lật xem", "gi": "Trang lịch tự lật sang trang mới khi bốn lựa chọn hiện ra hỏi người xem" }
+   ],
+   "nguoi": ["Mèo Mệ hỏi khán giả"],
+   "noi": "trang lịch mở kết tập",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "lật trang giấy kết"
+  }
+ ]
+}
