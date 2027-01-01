@@ -1,6 +1,6 @@
-# Content Brief: `2026-12-29_ep15-an-vang-vua-nguyen-o-bac-ninh`
+# Content Brief: `2026-12-29_ep17-an-vang-vua-nguyen-o-bac-ninh`
 
-- **Kênh:** `hue-3d` · `ep15` → `projects/hue-3d/episodes/ep15/`
+- **Kênh:** `hue-3d` · `ep17` → `projects/hue-3d/episodes/ep17/`
 - **Chủ đề:** Ấn vàng Hoàng đế chi bảo và câu hỏi vì sao không ở Huế
 - **Sức hút dự đoán:** Rất cao: chia hai phe rõ ràng, có con số 153 tỷ (đánh giá chủ quan, chưa có số liệu kênh)
 - **Lịch gợi ý:** Đăng liền sau ep14 thành một cặp

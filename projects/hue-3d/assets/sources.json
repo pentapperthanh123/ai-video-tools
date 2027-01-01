@@ -71,6 +71,20 @@
       "kind": "3d_props",
       "license": "series original",
       "source": "Blender 5.2.3 procedural bmesh props (án vàng, bàn vàng, hòm lịch, kiệu vua, voi, ngựa, chuông trống, tấu sớ 1889, điện thoại) via assets/src/blender/build_ban_soc_props.py -> ban_soc_props.blend"
+    },
+    {
+      "id": "ep15_ho_quyen",
+      "path": "assets/public/models/ho_quyen.glb",
+      "kind": "3d_environment",
+      "license": "series original",
+      "source": "Blender 5.2.3 procedural bmesh (đấu trường Hổ Quyền), dựng theo ảnh chụp, xem docs/ep15_ho_quyen_reference_spec.md; via assets/src/blender/build_ho_quyen.py -> ho_quyen.blend"
+    },
+    {
+      "id": "ep15_dien_voi_re",
+      "path": "assets/public/models/dien_voi_re.glb",
+      "kind": "3d_environment",
+      "license": "series original",
+      "source": "Blender 5.2.3 procedural bmesh (quần thể điện Voi Ré), dựng theo ảnh chụp, xem docs/ep15_ho_quyen_reference_spec.md; via assets/src/blender/build_ho_quyen.py -> dien_voi_re.blend"
     }
   ]
 }

@@ -4,7 +4,7 @@
 // Rules: <ThreeCanvas> (never R3F <Canvas>), every motion from useCurrentFrame(), no useFrame().
 import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, useVideoConfig, cancelRender } from "remotion";
+import { AbsoluteFill, continueRender, delayRender, getInputProps, useCurrentFrame, useVideoConfig, cancelRender } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
@@ -28,12 +28,12 @@ export type Episode3D = {
   readonly chip?: string;
 };
 
-const REF_H = 1920; // bloom MIP chain reference height (template convention)
-const makeBloom = () => {
+const REF_H = 1920; // bloom MIP chain reference height (template convention, capped to render height when smaller)
+const makeBloom = (maxH = REF_H) => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
   const mip = b.mipmapBlurPass;
   const setSize = mip.setSize.bind(mip);
-  mip.setSize = (w: number, h: number) => setSize(Math.round((REF_H * w) / Math.max(h, 1)), REF_H);
+  mip.setSize = (w: number, h: number) => setSize(Math.round((maxH * w) / Math.max(h, 1)), maxH);
   return b;
 };
 
@@ -52,29 +52,29 @@ const useEpisodeAssets = (ep: Episode3D) => {
 
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
-const Inner: React.FC<{ ep: Episode3D; t: number; gltf: GLTF; aspect: number }> = ({ ep, t, gltf, aspect }) => {
+const Inner: React.FC<{ ep: Episode3D; t: number; gltf: GLTF; aspect: number; renderH: number; previewFast: boolean }> = ({ ep, t, gltf, aspect, renderH, previewFast }) => {
   const { camera, scene, gl } = useThree();
-  const world = useMemo(() => new HueWorld(ep.sets, gltf), [ep.sets, gltf]);
+  const world = useMemo(() => new HueWorld(ep.sets, gltf, previewFast ? 1024 : 2048), [ep.sets, gltf, previewFast]);
   const shadowRef = React.useRef<string | null | undefined>(undefined);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
     lens: new LensBlur({ maxCoC: 18, nearScale: 0.75 }),
-    bloom: makeBloom(),
+    bloom: makeBloom(Math.min(REF_H, renderH)),
     tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
     grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
-  }), [camera, scene]);
+  }), [camera, scene, renderH]);
   useEffect(() => () => fx.ink.dispose(), [fx]);
   useEffect(() => () => world.dispose(), [world]);
   const post = useMemo(() => (
-    <EffectComposer multisampling={4}>
+    <EffectComposer multisampling={previewFast ? 0 : 2}>
       <primitive object={fx.ink} dispose={null} />
-      <primitive object={fx.lens.pre} dispose={null} />
-      <primitive object={fx.lens.main} dispose={null} />
+      {!previewFast ? <primitive object={fx.lens.pre} dispose={null} /> : null}
+      {!previewFast ? <primitive object={fx.lens.main} dispose={null} /> : null}
       <primitive object={fx.bloom} dispose={null} />
       <primitive object={fx.tone} dispose={null} />
       <primitive object={fx.grade} dispose={null} />
     </EffectComposer>
-  ), [fx]);
+  ), [fx, previewFast]);
   const shot = shotAt(ep.shots, t);
   const cam = camera as THREE.PerspectiveCamera;
   world.update(shot, t, cam, scene, aspect);
@@ -106,6 +106,7 @@ const Inner: React.FC<{ ep: Episode3D; t: number; gltf: GLTF; aspect: number }> 
 export const Stage3D: React.FC<{ readonly ep: Episode3D; readonly tOffset?: number; readonly stillAt?: number; readonly showChip?: boolean }> = ({ ep, tOffset = 0, stillAt, showChip = true }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
+  const previewFast = width <= 540 || Boolean((getInputProps() as Record<string, unknown>)?.previewFast);
   const gltf = useEpisodeAssets(ep);
   const t = stillAt ?? frame / fps + tOffset;
   const shot = shotAt(ep.shots, t);
@@ -130,7 +131,7 @@ export const Stage3D: React.FC<{ readonly ep: Episode3D; readonly tOffset?: numb
       {gltf ? (
         <ThreeCanvas width={width} height={height} shadows="percentage" gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
           camera={{ fov: 40, near: 0.5, far: 2400 }}>
-          <Inner ep={ep} t={t} gltf={gltf} aspect={width / height} />
+          <Inner ep={ep} t={t} gltf={gltf} aspect={width / height} renderH={height} previewFast={previewFast} />
         </ThreeCanvas>
       ) : null}
       <OverlayLayer overlays={ep.overlays} shots={ep.shots} t={t} chip={chip} still={isStill} />

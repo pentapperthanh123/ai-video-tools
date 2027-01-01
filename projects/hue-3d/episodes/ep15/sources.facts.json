@@ -1,114 +1,230 @@
 {
-  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "_doc": "Cập nhật 01/01/2027: đối chiếu lời đọc 9 chương (86,4 s) với báo trong nước, Nguyễn Đắc Xuân và hai tập du ký gốc năm 1822.",
   "sources": [
     {
       "id": "s1",
       "author": "",
-      "title": "",
-      "publisher": "Công an Nhân dân; VietNamNet",
-      "date": "",
-      "url": "https://cand.com.vn/kinh-te-van-hoa-the-thao/ve-so-phan-ly-ky-cua-kim-an-hoang-de-chi-bao-i672664/"
+      "title": "“Đấu trường” độc đáo giữa voi và hổ dưới triều Nguyễn",
+      "publisher": "Báo Văn Hóa",
+      "date": "2022-01-26",
+      "url": "https://baovanhoa.vn/doi-song-van-hoa/dau-truong-doc-dao-giua-voi-va-ho-duoi-trieu-nguyen-80717.html"
     },
     {
       "id": "s2",
       "author": "",
-      "title": "",
-      "publisher": "VietNamNet",
-      "date": "",
-      "url": "https://vietnamnet.vn/bo-an-kiem-quy-gia-tung-khien-vua-bao-dai-va-con-trai-kien-nhau-734609.html"
+      "title": "Đấu trường Hổ Quyền",
+      "publisher": "Đại Đoàn Kết",
+      "date": "2022-04-12",
+      "url": "https://daidoanket.vn/dau-truong-ho-quyen-10219567.html"
     },
     {
       "id": "s3",
       "author": "",
-      "title": "",
-      "publisher": "VietNamNet",
-      "date": "",
-      "url": "https://vietnamnet.vn/vi-sao-dai-gia-bac-ninh-lai-chi-hon-153-ty-dong-hoi-huong-an-vang-2217641.html"
+      "title": "Hổ Quyền - Đấu trường độc nhất vô nhị",
+      "publisher": "VTC News",
+      "date": "2022-02-03",
+      "url": "https://vtcnews.vn/ho-quyen-dau-truong-doc-nhat-vo-nhi-ar659127.html"
     },
     {
       "id": "s4",
       "author": "",
-      "title": "",
-      "publisher": "Pháp Luật Việt Nam",
+      "title": "Đấu trường tử chiến của voi và hổ",
+      "publisher": "VnExpress",
       "date": "",
-      "url": "https://baophapluat.vn/chang-duong-an-vang-hoang-de-chi-bao-hoi-huong-post495910.html"
+      "url": "https://vnexpress.net/dau-truong-tu-chien-cua-voi-va-ho-3463913.html"
     },
     {
       "id": "s5",
       "author": "",
-      "title": "",
-      "publisher": "Dân trí",
+      "title": "Vì sao triều Nguyễn cho 40 con voi tử chiến 18 con hổ?",
+      "publisher": "Thanh Niên",
+      "date": "2026-01-18",
+      "url": "https://thanhnien.vn/vi-sao-trieu-nguyen-cho-40-con-voi-tu-chien-18-con-ho-185260117211005531.htm"
+    },
+    {
+      "id": "s6",
+      "author": "Nguyễn Đắc Xuân",
+      "title": "Elephants v. defanged, declawed tigers",
+      "publisher": "Vietnam Heritage Magazine, 4/2012",
+      "date": "2012-04",
+      "url": "https://vietnamheritage.com.vn/elephants-v-defanged-declawed-tigers-2/"
+    },
+    {
+      "id": "s7",
+      "author": "John Crawfurd",
+      "title": "Journal of an Embassy from the Governor-General of India to the Courts of Siam and Cochin China, tr. 336–337",
+      "publisher": "London, bản số hóa archive.org",
       "date": "",
-      "url": "https://dantri.com.vn/giai-tri/an-vang-hoang-de-chi-bao-duoc-cong-nhan-la-bao-vat-quoc-gia-20250103131433108.htm"
+      "url": "https://archive.org/details/b29350815_0001"
+    },
+    {
+      "id": "s8",
+      "author": "George Finlayson",
+      "title": "The Mission to Siam, and Hué, the Capital of Cochin China, in the Years 1821-2",
+      "publisher": "London 1826, Project Gutenberg 45505",
+      "date": "1826",
+      "url": "https://www.gutenberg.org/ebooks/45505"
+    },
+    {
+      "id": "s9",
+      "author": "",
+      "title": "Hue Citadel’s 'Colosseum': Where Tigers and Elephants Battled to the Death",
+      "publisher": "Saigoneer",
+      "date": "2014-10-31",
+      "url": "https://saigoneer.com/vietnam-heritage/3041-hu-citadel-s-colosseum-where-tigers-and-elephants-battled-to-the-death"
     }
   ],
   "facts": [
     {
-      "chapter": "",
-      "claim": "Đúc 15/3/1823, nặng 280 lạng 9 chỉ 2 phân (khoảng 10,7 kg); 28/2/1952 lính Pháp tìm thấy ở Nghĩa Đô; 1953 bà Mộng Điệp mang sang Pháp",
+      "chapter": "c1",
+      "claim": "Hổ Quyền là nơi voi đấu với hổ; kết quả gần như lần nào cũng là hổ thua",
       "sources": [
-        "s1"
+        "s1",
+        "s3",
+        "s5",
+        "s6"
       ],
-      "status": "cần đối chiếu",
-      "note": ""
+      "status": "verified",
+      "note": "Lời giữ mức “gần như”."
     },
     {
-      "chapter": "",
-      "claim": "Hành trình lưu lạc của ấn kiếm",
+      "chapter": "c2",
+      "claim": "Năm 1750, chúa Nguyễn Phúc Khoát đi 12 chiếc thuyền ra cồn Dã Viên xem đấu; 40 con voi, 18 con hổ, hết trận không còn con hổ nào sống",
       "sources": [
-        "s2"
+        "s2",
+        "s5",
+        "s6"
       ],
-      "status": "cần đối chiếu",
-      "note": ""
+      "status": "verified",
+      "note": "Người kể là Pierre Poivre, thương nhân Pháp có mặt ở Huế; lời chỉ nói “một người Pháp kể lại”. Hình chỉ gợi bằng cọc trống, không vẽ xác hổ."
     },
     {
-      "chapter": "",
-      "claim": "6,1 triệu euro, hơn 153 tỷ đồng; điều kiện chỉ bán lại cho Nhà nước",
+      "chapter": "c3",
+      "claim": "Trước 1830 đấu ở bờ sông Hương; chuyện kể năm 1829 hổ giật đứt dây, bơi tới thuyền rồng, vua Minh Mạng dùng sào đẩy ra",
       "sources": [
-        "s3"
+        "s2",
+        "s4",
+        "s6"
       ],
-      "status": "cần đối chiếu",
-      "note": ""
+      "status": "verified",
+      "note": "Các nguồn nói khác nhau về chỗ đấu (bờ bắc hay cồn Dã Viên) nên lời chỉ nói “bên bờ sông Hương” và “chuyện kể rằng”."
     },
     {
-      "chapter": "",
-      "claim": "Dừng đấu giá 11/2022, chuyển giao 16/11/2023",
+      "chapter": "c4",
+      "claim": "Năm 1830 vua Minh Mạng cho xây Hổ Quyền: hai vòng tường gạch, lòng sân 44 m, khán đài vua đối diện 5 chuồng hổ, cửa gỗ kéo bằng dây từ trên mặt tường",
       "sources": [
+        "s1",
+        "s2",
+        "s3",
         "s4"
       ],
-      "status": "cần đối chiếu",
-      "note": ""
+      "status": "verified",
+      "note": "Tường trong cao khoảng 5,9 m, tường ngoài khoảng 4,75 m; biển đá 虎圈 gắn ở mặt ngoài khán đài vua (theo ảnh chụp)."
     },
     {
-      "chapter": "",
-      "claim": "Bảo vật quốc gia theo QĐ 1712/QĐ-TTg ngày 31/12/2024",
+      "chapter": "c5",
+      "claim": "Trước trận hổ bị bỏ đói, bẻ nanh, rút móng",
       "sources": [
-        "s5"
+        "s3",
+        "s5",
+        "s6"
       ],
-      "status": "cần đối chiếu",
+      "status": "verified",
+      "note": "Trận năm 1822 ở Sài Gòn có người chứng kiến ghi lại việc rút móng và khâu miệng (s7, s8)."
+    },
+    {
+      "chapter": "c5",
+      "claim": "Năm 1822, hai người trong phái bộ Anh được mời xem voi đấu hổ ở Sài Gòn: hổ bị rút móng, khâu miệng, buộc vào cọc; nó vẫn nhảy lên đầu voi, voi bỏ chạy",
+      "sources": [
+        "s7",
+        "s8"
+      ],
+      "status": "verified",
+      "note": "Đã đọc bản gốc tiếng Anh. Trận ngày 2/9/1822. Crawfurd và Finlayson đều sinh ở Scotland, đi theo phái bộ của Anh; lời nói “hai người trong phái bộ Anh”. Trận này ở Sài Gòn, không phải ở Hổ Quyền. Finlayson tả hổ nhảy lên trán voi, chân sau tì lên vòi, voi bị thương và hoảng nên bỏ chạy (“The elephant was wounded in this attack, and so much frightened”)."
+    },
+    {
+      "chapter": "c5",
+      "claim": "Hình: có quản tượng ngồi trên cổ voi lúc đấu",
+      "sources": [
+        "s7",
+        "s8"
+      ],
+      "status": "verified",
+      "note": "Crawfurd tả hổ nhảy lên tới tận người quản tượng ngồi trên cổ voi; Finlayson ghi voi có một quản tượng và một bành trống. Bưu thiếp Pháp đầu thế kỷ 20 chụp trong Hổ Quyền cũng có người ngồi trên cổ voi trần, nên cảnh ở Huế vẽ voi không bành, cảnh Sài Gòn vẽ bành trống."
+    },
+    {
+      "chapter": "c6",
+      "claim": "Voi được coi là sức mạnh của nhà vua, hổ bị coi là cái ác",
+      "sources": [
+        "s1",
+        "s3",
+        "s6"
+      ],
+      "status": "verified",
       "note": ""
     },
     {
-      "chapter": "",
-      "claim": "Ấn đã từng được mượn về Huế trưng bày chưa. Nếu có, phải sửa câu kết",
-      "sources": [],
-      "status": "cần xác minh",
-      "note": "[CẦN XÁC MINH]"
+      "chapter": "c7",
+      "claim": "Trận cuối năm 1904 thời vua Thành Thái: voi thản nhiên đi ngang trước hổ, vua khen, hổ nhảy lên trán voi, bị hất xuống, nhảy lên lần nữa, voi rống chạy tới tường ép hổ; voi thắng",
+      "sources": [
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "status": "verified",
+      "note": "Nguyễn Đắc Xuân và VnExpress đều dẫn Phan Thuận An, Quần thể di tích Huế (NXB Trẻ 2007, tr. 293–299)."
     },
     {
-      "chapter": "",
-      "claim": "Hai câu “có thể nói” là lập luận của kênh, chưa dẫn ý kiến chuyên gia nào",
-      "sources": [],
-      "status": "cần xác minh",
-      "note": "[CẦN XÁC MINH]"
+      "chapter": "c8",
+      "claim": "Điện Voi Ré cách Hổ Quyền khoảng 400 m, thờ những con voi chiến",
+      "sources": [
+        "s1",
+        "s2",
+        "s9"
+      ],
+      "status": "verified",
+      "note": "Lời giữ mức “chừng 400 mét”. Ngôi điện trong hình dựng theo ảnh chụp (docs/ep15_ho_quyen_reference_spec.md), kích thước ước theo ảnh, không theo bản vẽ đo."
+    },
+    {
+      "chapter": "c8",
+      "claim": "Hổ Quyền có 5 chuồng hổ, nay để trống",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "status": "verified",
+      "note": ""
+    },
+    {
+      "chapter": "c9",
+      "claim": "Hổ Quyền hay được ví với đấu trường La Mã",
+      "sources": [
+        "s3",
+        "s9"
+      ],
+      "status": "verified",
+      "note": "Lời nói “nhiều người gọi”, không khẳng định."
     }
   ],
   "visuals": [
     {
-      "id": "khung_ep15",
-      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
-      "origin": "Dựng bằng mã three.js (src/episodes/ep15/set.ts, src/three/sets/blockout.ts)",
+      "id": "ho_quyen",
+      "what": "Đấu trường hai vòng tường, khán đài vua, 5 chuồng hổ, cổng voi; bờ sông và thuyền rồng; bãi đấu ở Sài Gòn; điện Voi Ré; mô hình Hổ Quyền và La Mã",
+      "origin": "Đấu trường và điện Voi Ré: mô hình Blender tự dựng theo ảnh chụp (assets/src/blender/build_ho_quyen.py); bờ sông, thuyền, bãi Sài Gòn: three.js (src/three/sets/hoQuyen*.ts). Ảnh chỉ dùng để đối chiếu, không đưa vào video. Bãi Sài Gòn và trang phục là hình minh họa.",
       "license": "Original"
+    },
+    {
+      "id": "ho_voi",
+      "what": "Hổ, voi chiến",
+      "origin": "Dựng bằng mã three.js (src/three/sets/hoQuyenBeasts.ts)",
+      "license": "Original"
+    },
+    {
+      "id": "chu_ho_quyen",
+      "what": "Chữ 虎圈 trên biển đá mặt ngoài khán đài",
+      "origin": "Nét chữ từ GlyphWiki (src/three/sets/hoQuyenHan.ts)",
+      "license": "GlyphWiki: dùng tự do"
     }
   ]
 }

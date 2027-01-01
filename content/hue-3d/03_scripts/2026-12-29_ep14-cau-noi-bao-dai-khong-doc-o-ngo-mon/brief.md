@@ -4,7 +4,7 @@
 - **Chủ đề:** Câu nói nổi tiếng gán cho lễ thoái vị của vua Bảo Đại
 - **Sức hút dự đoán:** Cao: lật lại một câu nhiều người thuộc lòng; rất dễ kéo bình luận (đánh giá chủ quan, chưa có số liệu kênh)
 - **Lịch gợi ý:** Hợp dịp 30/8, làm sớm vẫn ổn
-- **Cảnh 3D:** Mới: Ngọ Môn. Dùng lại cho ep15, ep20.
+- **Cảnh 3D:** Mới: Ngọ Môn. Dùng lại cho ep17, ep20.
 - **Lưu ý an toàn:** Chuyện chính trị 1945: chỉ nói về văn bản, không bình phẩm nhân vật hay chế độ.
 
 ## Dữ kiện và nguồn (tra ngày 29/12/2026)

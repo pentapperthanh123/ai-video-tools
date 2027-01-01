@@ -1,4 +1,4 @@
-# Kịch bản tập 15: Ấn vàng của vua Nguyễn, sao không nằm ở Huế?
+# Kịch bản tập 17: Ấn vàng của vua Nguyễn, sao không nằm ở Huế?
 
 - **Chủ đề / Trụ cột:** Ấn vàng Hoàng đế chi bảo và câu hỏi vì sao không ở Huế · Di sản & Chuyện phố Huế
 - **Kênh tham khảo cấu trúc:** theo khung các tập trước của `hue-3d`, không lấy mẫu từ kênh khác
@@ -8,7 +8,7 @@
 - **Còn phải tra trước khi thu giọng:**
   - `[CẦN XÁC MINH]` Ấn đã từng được mượn về Huế trưng bày chưa. Nếu có, phải sửa câu kết
   - `[CẦN XÁC MINH]` Hai câu “có thể nói” là lập luận của kênh, chưa dẫn ý kiến chuyên gia nào
-- **targetProject:** `hue-3d` · `ep15`
+- **targetProject:** `hue-3d` · `ep17`
 
 | Mốc thời gian | Visual / Góc quay | Text on screen | Voice-over (VO) |
 | :--- | :--- | :--- | :--- |

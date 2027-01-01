@@ -1,122 +1,134 @@
 [
   {
-    "key": "c1_voi_dau_voi_ho",
+    "key": "c1_hon_muoi_ky",
     "scene": "ep17-c1-s1",
-    "at": "voi đấu với hổ",
-    "what": "chữ lớn: VOI ĐẤU HỔ"
+    "at": "hơn mười ký",
+    "what": "chữ lớn: HƠN 10 KÝ VÀNG"
   },
   {
-    "key": "c1_duoc_dinh_san",
+    "key": "c1_khong_nam_o_hue",
     "scene": "ep17-c1-s1",
-    "at": "được định sẵn",
-    "what": "con dấu: ĐỊNH SẴN TỪ TRƯỚC"
+    "at": "không nằm ở huế",
+    "what": "con dấu: KHÔNG Ở HUẾ"
   },
   {
-    "key": "c1_con_da_vien",
+    "key": "c1_bao_tang_tu_nhan",
+    "scene": "ep17-c1-s1",
+    "at": "bảo tàng tư nhân",
+    "what": "nhãn: Bắc Ninh · bảo tàng tư nhân"
+  },
+  {
+    "key": "c1_hoang_de_chi_bao",
     "scene": "ep17-c1-s2",
-    "at": "cồn dã viên",
-    "what": "nhãn: Cồn Dã Viên, giữa sông Hương"
+    "at": "hoàng đế chi bảo",
+    "what": "chữ lớn: HOÀNG ĐẾ CHI BẢO"
   },
   {
-    "key": "c1_tam_tram_hai_muoi_chin",
+    "key": "c1_tam_tram_hai_muoi_ba",
     "scene": "ep17-c1-s2",
-    "at": "tám trăm hai mươi chín",
-    "what": "chữ lớn: 1829"
+    "at": "tám trăm hai mươi ba",
+    "what": "nhãn: Đúc năm 1823 · vua Minh Mạng"
   },
   {
-    "key": "c1_boi_thang_ve_phia",
+    "key": "c1_trao_an_o_ngo_mon",
     "scene": "ep17-c1-s2",
-    "at": "bơi thẳng về phía",
-    "what": "con dấu: HỔ BƠI TỚI THUYỀN VUA"
+    "at": "trao ấn ở ngọ môn",
+    "what": "nhãn: 1945 · trao ấn ở Ngọ Môn"
   },
   {
-    "key": "c2_xay_ho_quyen",
+    "key": "c2_chin_tram_nam_muoi_hai",
     "scene": "ep17-c2-s3",
-    "at": "xây hổ quyền",
-    "what": "chữ lớn: HỔ QUYỀN · 1830"
+    "at": "chín trăm năm mươi hai",
+    "what": "chữ lớn: 1952"
   },
   {
-    "key": "c2_bon_muoi_bon_met",
+    "key": "c2_nghia_do",
     "scene": "ep17-c2-s3",
-    "at": "bốn mươi bốn mét",
-    "what": "nhãn: Lòng sân rộng 44 m"
+    "at": "nghĩa đô",
+    "what": "nhãn: Nghĩa Đô, Hà Nội"
   },
   {
-    "key": "c2_nam_chuong",
+    "key": "c2_an_va_kiem",
     "scene": "ep17-c2-s3",
-    "at": "năm chuồng",
-    "what": "nhãn: 5 chuồng nhốt hổ"
+    "at": "ấn và kiếm",
+    "what": "con dấu: ẤN VÀ KIẾM"
   },
   {
-    "key": "c3_thi_khong_can",
-    "scene": "ep17-c3-s4",
-    "at": "thì không cân",
-    "what": "con dấu: TRẬN ĐẤU KHÔNG CÂN"
+    "key": "c2_giao_lai_cho",
+    "scene": "ep17-c2-s4",
+    "at": "giao lại cho",
+    "what": "nhãn: Giao lại cho phía Bảo Đại"
   },
   {
-    "key": "c3_bi_bo_doi",
-    "scene": "ep17-c3-s4",
-    "at": "bị bỏ đói",
-    "what": "nhãn: Bị bỏ đói"
+    "key": "c2_sang_phap",
+    "scene": "ep17-c2-s4",
+    "at": "sang pháp",
+    "what": "chữ lớn: 1953 → PHÁP"
   },
   {
-    "key": "c3_be_nanh_tuot_mong",
-    "scene": "ep17-c3-s4",
-    "at": "bẻ nanh tuốt móng",
-    "what": "nhãn: Bị bẻ nanh, tuốt móng"
-  },
-  {
-    "key": "c3_su_lieu_goc",
+    "key": "c3_gan_bay_muoi_nam",
     "scene": "ep17-c3-s5",
-    "at": "sử liệu gốc",
-    "what": "nhãn: Chưa tìm được sử liệu gốc"
+    "at": "gần bảy mươi năm",
+    "what": "nhãn: Gần 70 năm sau"
   },
   {
-    "key": "c3_la_loi_ke",
+    "key": "c3_phien_dau_dung_lai",
     "scene": "ep17-c3-s5",
-    "at": "là lời kể",
-    "what": "con dấu: NGHE LÀ LỜI KỂ"
+    "at": "phiên đấu dừng lại",
+    "what": "con dấu: PARIS: DỪNG ĐẤU GIÁ"
   },
   {
-    "key": "c4_sao_phai_ep",
-    "scene": "ep17-c4-s6",
-    "at": "sao phải ép",
-    "what": "chữ lớn: SAO ÉP HỔ THUA?"
+    "key": "c3_nha_suu_tap",
+    "scene": "ep17-c3-s6",
+    "at": "nhà sưu tập",
+    "what": "nhãn: Một nhà sưu tập ở Bắc Ninh"
   },
   {
-    "key": "c4_voi_la_suc_manh",
-    "scene": "ep17-c4-s6",
-    "at": "voi là sức mạnh",
-    "what": "nhãn: Voi = sức mạnh nhà vua"
+    "key": "c3_sau_phay_mot",
+    "scene": "ep17-c3-s6",
+    "at": "sáu phẩy một",
+    "what": "chữ lớn: 6,1 TRIỆU EURO"
   },
   {
-    "key": "c4_ho_la_cai_ac",
-    "scene": "ep17-c4-s6",
-    "at": "hổ là cái ác",
-    "what": "nhãn: Hổ = cái ác"
+    "key": "c3_mot_tram_nam_muoi_ba",
+    "scene": "ep17-c3-s6",
+    "at": "một trăm năm mươi ba",
+    "what": "nhãn: Hơn 153 tỷ đồng"
   },
   {
-    "key": "c5_tran_cuoi_cung",
-    "scene": "ep17-c5-s7",
-    "at": "trận cuối cùng",
-    "what": "chữ lớn: TRẬN CUỐI: 1904"
+    "key": "c4_thi_nen_ve_lai",
+    "scene": "ep17-c4-s7",
+    "at": "thì nên về lại",
+    "what": "nhãn: Nên về chỗ vua dùng?"
   },
   {
-    "key": "c5_voi_van_thang",
-    "scene": "ep17-c5-s7",
-    "at": "voi vẫn thắng",
-    "what": "con dấu: VOI VẪN THẮNG"
+    "key": "c4_khong_ai_bo_tien",
+    "scene": "ep17-c4-s7",
+    "at": "không ai bỏ tiền",
+    "what": "nhãn: Không ai bỏ tiền thì sao?"
   },
   {
-    "key": "c5_dau_truong_la_ma",
-    "scene": "ep17-c5-s8",
-    "at": "đấu trường la mã",
-    "what": "nhãn: “Đấu trường La Mã” của Việt Nam?"
+    "key": "c4_khong_giu_nua",
+    "scene": "ep17-c4-s8",
+    "at": "không giữ nữa",
+    "what": "nhãn: Khi không giữ nữa"
   },
   {
-    "key": "c5_la_da_thua_roi",
-    "scene": "ep17-c5-s8",
-    "at": "là đã thua rồi",
-    "what": "con dấu: BƯỚC RA LÀ ĐÃ THUA"
+    "key": "c4_cho_nha_nuoc",
+    "scene": "ep17-c4-s8",
+    "at": "cho nhà nước",
+    "what": "chữ lớn: → NHÀ NƯỚC"
+  },
+  {
+    "key": "c5_da_ve_toi_viet_nam",
+    "scene": "ep17-c5-s9",
+    "at": "đã về tới việt nam",
+    "what": "chữ lớn: ĐÃ VỀ VIỆT NAM"
+  },
+  {
+    "key": "c5_them_mot_quang",
+    "scene": "ep17-c5-s9",
+    "at": "thêm một quãng",
+    "what": "con dấu: THÊM MỘT QUÃNG NỮA?"
   }
 ]

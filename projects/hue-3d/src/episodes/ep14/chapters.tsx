@@ -1,6 +1,6 @@
 import React from "react";
 import { drift, GOLD, GREEN, h1, Ink, PAPER, Pill, pop, Put, ramp, RED, Stamp, TEAL, useT, W, win } from "../../sheet/kit";
-import { Bars, Big, Card, Mark, NameBoard, Strike, Tag, Way } from "../../sheet/plus";
+import { Bars, Big, Card, Mark, NameBoard, Tag, Way } from "../../sheet/plus";
 import { INK } from "../../tokens";
 import { SHOTS } from "./shots";
 import { CH, say } from "./ui";
@@ -81,30 +81,30 @@ export const Chapters: React.FC = () => {
         size={88}
       />
 
-      {/* TopBar bottom edge = y 226. All titles strictly y >= 306 so ZERO overlap with TopBar progress bar! */}
-      <Big at={say("nhận tội") - 0.15} until={sLuat.b} y={308} size={84} color={RED}>SAI LÀ NHẬN TỘI</Big>
-      <Stamp at={say("phạt roi") - 0.05} until={sLuat.b} x={W / 2} y={415} size={62} color={RED} r={-3}>LỘN XỘN: PHẠT ROI!</Stamp>
+      {/* TopBar bottom edge = y 226. All titles strictly y >= 278 so ZERO overlap with TopBar progress bar or plaques! */}
+      <Big at={say("nhận tội") - 0.15} until={sLuat.b} y={282} size={82} color={RED}>SAI LÀ NHẬN TỘI</Big>
+      <Stamp at={say("phạt roi") - 0.05} until={sLuat.b} x={W / 2} y={376} size={58} color={RED} r={-3}>LỘN XỘN: PHẠT ROI!</Stamp>
 
       {/* c2: Làm ra cuốn lịch */}
       <NameBoard
         names={[
           { at: sTinh.a, text: "THÁNG 2 · KHÂM THIÊN GIÁM", sub: "Tính toán lịch cả năm", bg: "#174a9c", fg: PAPER },
         ]}
-        until={sTinh.b}
-        y={324}
+        until={at("tinh_ban_tinh").b}
+        y={288}
         w={860}
-        size={60}
+        size={56}
       />
-      <Tag shot={sTinh} at={say("tính ngày tháng")} until={sTinh.b} world={[0, 0.9, 0.62]} size={38} bg={GOLD} far={115}>TÍNH NGÀY THÁNG</Tag>
+      <Pill at={say("tính ngày tháng")} until={at("tinh_ban_tinh").b} x={W / 2} y={405} size={34} bg={GOLD} fg={INK}>TÍNH NGÀY THÁNG · ÂM DƯƠNG</Pill>
 
       <Big at={sKhac.a} until={sKhac.b} y={308} size={80} color={GOLD}>THÁNG 5 · KHẮC VÁN</Big>
-      <Tag shot={sKhac} at={say("một tờ") - 0.15} until={sKhac.b} world={[1.95, 1.35, 0.48]} size={36} bg={PAPER} far={95}>MỖI LẦN 1 TỜ</Tag>
+      <Tag shot={sKhac} at={say("một tờ") - 0.15} until={sKhac.b} world={[1.95, 1.78, -0.1]} size={36} bg={PAPER} far={70}>MỖI LẦN 1 TỜ</Tag>
 
       <Pill at={sBia.a + 0.05} until={say("Tháng Mười") - 0.25} x={W / 2} y={308} size={40} bg={GOLD} fg={INK}>THÁNG 9: BÌA VÀNG</Pill>
       <Pill at={say("Tháng Mười") - 0.25} until={sBia.b} x={W / 2} y={308} size={40} bg={RED} fg={PAPER}>THÁNG 10: ĐÓNG DẤU</Pill>
-      <Tag shot={sBia} at={say("thành quyển") - 0.1} until={sBia.b} world={[1.65, 1.45, 0.48]} size={38} bg={PAPER} far={85}>ĐÓNG QUYỂN</Tag>
+      <Tag shot={sBia} at={say("thành quyển") - 0.1} until={sBia.b} world={[1.9, 1.78, -0.1]} size={38} bg={PAPER} far={70}>ĐÓNG QUYỂN</Tag>
 
-      <Card at={s1809.a} until={s1809.b} y={388} w={860} title="NĂM 1809 · SỐ LƯỢNG IN LỊCH" tone={INK}>
+      <Card at={s1809.a} until={s1809.b} y={382} w={860} title="NĂM 1809 · SỐ LƯỢNG IN LỊCH" tone={INK}>
         <Bars
           w={800}
           max={22000}
@@ -116,34 +116,34 @@ export const Chapters: React.FC = () => {
       </Card>
 
       {/* c3: Trong lịch có gì & thưởng phạt */}
-      <Pill at={sDu.a + 0.1} until={sDu.b} x={310} y={308} size={36} bg={GREEN} fg={PAPER}>THÁNG ĐỦ · NGÀY TỐT</Pill>
-      <Pill at={say("ngày xấu") - 0.25} until={sDu.b} x={770} y={308} size={36} bg={RED} fg={PAPER}>THÁNG THIẾU · NGÀY XẤU</Pill>
+      <Pill at={sDu.a + 0.1} until={sDu.b} x={W / 2} y={276} size={36} bg={GREEN} fg={PAPER}>THÁNG ĐỦ · NGÀY TỐT</Pill>
+      <Pill at={say("ngày xấu") - 0.25} until={sDu.b} x={W / 2} y={358} size={36} bg={RED} fg={PAPER}>THÁNG THIẾU · NGÀY XẤU</Pill>
 
       <Big at={sNong.a} until={say("cấm hát") - 0.1} y={308} size={82} color={GOLD}>XEM LỊCH LÀM ĐỒNG</Big>
       <Big at={say("cấm hát") - 0.1} until={sNong.b} y={308} size={80} color={PAPER}>VÒNG MỰC CẤM HÁT</Big>
-      <Tag shot={sNong} at={say("cấm hát")} until={sNong.b} world={[0.25, 1.15, 1.56]} size={36} bg={INK} fg={GOLD} far={115}>KHOANH MỰC · CẤM TIỆC</Tag>
+      <Pill at={say("cấm hát")} until={sNong.b} x={W / 2} y={405} size={34} bg={INK} fg={GOLD}>KHOANH MỰC · CẤM TIỆC</Pill>
 
-      <Big at={s1842.a} until={t1849 - 0.1} y={308} size={74} color={GOLD}>1842 · ĐƯỢC THƯỞNG</Big>
-      <Pill at={say("ba tháng lương") - 0.1} until={t1849 - 0.1} x={W / 2} y={408} size={36} bg={GREEN} fg={PAPER}>THƯỞNG 3 THÁNG LƯƠNG</Pill>
-      <Mark at={say("ba tháng lương")} until={t1849 - 0.1} x={885} y={408} ok size={76} />
-      <Big at={t1849 - 0.1} until={s1842.b} y={308} size={72} color={RED}>1849 · SAI THÁNG 7-8</Big>
-      <Stamp at={say("nhận tội", 1) - 0.1} until={s1842.b} x={W / 2} y={415} size={62} color={RED} r={-3}>DÂNG SỚ NHẬN TỘI</Stamp>
+      <Big at={s1842.a} until={t1849 - 0.1} y={292} size={74} color={GOLD}>1842 · ĐƯỢC THƯỞNG</Big>
+      <Pill at={say("ba tháng lương") - 0.1} until={t1849 - 0.1} x={W / 2} y={388} size={36} bg={GREEN} fg={PAPER}>THƯỞNG 3 THÁNG LƯƠNG</Pill>
+      <Mark at={say("ba tháng lương")} until={t1849 - 0.1} x={885} y={388} ok size={76} />
+      <Big at={t1849 - 0.1} until={s1842.b} y={278} size={72} color={RED}>1849 · SAI THÁNG 7-8</Big>
+      <Stamp at={say("nhận tội", 1) - 0.1} until={s1842.b} x={W / 2} y={376} size={60} color={RED} r={-3}>DÂNG SỚ NHẬN TỘI</Stamp>
 
       {/* c4: Năm lối đi */}
-      <Big at={sNam.a} until={sNam.b} y={308} size={86} color={GOLD}>NĂM LỐI VÀO CỔNG</Big>
+      <Big at={sNam.a} until={sNam.b} y={304} size={86} color={GOLD}>NĂM LỐI VÀO CỔNG</Big>
       {[
         { x: 0, n: "1", c: RED },
         { x: -4.7, n: "2", c: GOLD },
         { x: 4.7, n: "3", c: GOLD },
-        { x: -9.5, n: "4", c: TEAL },
-        { x: 9.5, n: "5", c: TEAL },
+        { x: -8.6, n: "4", c: TEAL },
+        { x: 8.6, n: "5", c: TEAL },
       ].map((q, i) => (
         <Tag key={q.n} shot={sNam} at={sNam.a + i * 0.1} until={sNam.b} world={[q.x, 1.5, 4.5]} size={36} bg={q.c} fg={q.c === GOLD ? INK : PAPER} far={85}>{q.n}</Tag>
       ))}
 
-      <Stamp at={say("không phải")} until={sChan.b} x={W / 2} y={334} size={72} color={RED} r={-4}>KHÔNG TỰ Ý ĐI!</Stamp>
+      <Stamp at={say("không phải")} until={sChan.b} x={W / 2} y={408} size={70} color={RED} r={-4}>KHÔNG TỰ Ý ĐI!</Stamp>
 
-      <Way shot={sKieu} at={sKieu.a} until={sKieu.b} pts={[[0, 0.08, 3.6], [0, 0.08, 8.6]]} color={GOLD} th={0.34} />
+      <Way shot={sKieu} at={sKieu.a} until={sKieu.b} pts={[[0, 0.08, 7.4], [0, 0.08, 10.6]]} color={GOLD} th={0.34} />
       <Tag shot={sKieu} at={sKieu.a + 0.1} until={sKieu.b} world={[0, 2.0, 4.6]} size={38} bg={GOLD} far={115}>LỐI GIỮA · VUA</Tag>
 
       {/* Screen LEFT (-X) = Quan Văn (blue robes); Screen RIGHT (+X) = Quan Võ (red robes) */}
@@ -165,19 +165,19 @@ export const Chapters: React.FC = () => {
         w={780}
         size={64}
       />
-      <Tag shot={sMong} at={say("quan văn bên trái")} until={sMong.b} world={[-3.0, 1.9, 6.0]} size={36} bg="#2878c4" fg={PAPER} far={95}>VĂN</Tag>
-      <Tag shot={sMong} at={say("quan võ bên phải")} until={sMong.b} world={[3.0, 1.9, 6.0]} size={36} bg={RED} fg={PAPER} far={95}>VÕ</Tag>
+      <Tag shot={sMong} at={say("quan văn bên trái")} until={sMong.b} world={[-2.05, 1.95, 6.0]} size={36} bg="#2878c4" fg={PAPER} far={95}>VĂN</Tag>
+      <Tag shot={sMong} at={say("quan võ bên phải")} until={sMong.b} world={[2.05, 1.95, 6.0]} size={36} bg={RED} fg={PAPER} far={95}>VÕ</Tag>
 
       <Big at={sChuong.a} until={sChuong.b} y={308} size={82} color={GOLD}>CHUÔNG TRỐNG ĐỔ HỒI</Big>
 
-      <Big at={sNgoi.a} until={sNgoi.b} y={308} size={80} color={PAPER}>VUA NGỰ TRÊN LẦU</Big>
+      <Big at={sNgoi.a} until={sNgoi.b} y={274} size={76} color={PAPER}>VUA NGỰ TRÊN LẦU</Big>
 
       <Pill at={sLay.a + 0.05} until={say("Cả sân") - 0.05} x={W / 2} y={308} size={38} bg={GOLD} fg={INK}>ĐẠI THẦN QUỲ XIN LỊCH</Pill>
-      <Stamp at={say("lạy năm lạy") - 0.05} until={sLay.b} x={W / 2} y={345} size={74} color={RED} r={-3}>CẢ SÂN LẠY 5 LẠY</Stamp>
+      <Pill at={say("Cả sân") - 0.05} until={sLay.b} x={W / 2} y={308} size={38} bg={RED} fg={PAPER}>CẢ SÂN LẠY 5 LẠY</Pill>
 
       <Big at={sBac.a} until={sBac.b} y={308} size={80} color={PAPER}>CHIA THEO CẤP BẬC</Big>
-      <Tag shot={sBac} at={say("hai mươi lăm")} until={sBac.b} world={[-1.35, 2.05, 5.2]} size={36} bg={GOLD} far={95}>QUAN LỚN: 25 CUỐN</Tag>
-      <Tag shot={sBac} at={say("mỗi làng") - 0.35} until={sBac.b} world={[1.35, 1.35, 5.2]} size={36} bg={TEAL} fg={PAPER} far={95}>MỖI LÀNG: 1 CUỐN</Tag>
+      <Tag shot={sBac} at={say("hai mươi lăm")} until={sBac.b} world={[-1.35, 1.75, 5.35]} size={36} bg={GOLD} far={95}>QUAN LỚN: 25 CUỐN</Tag>
+      <Tag shot={sBac} at={say("mỗi làng") - 0.35} until={sBac.b} world={[1.35, 1.78, 4.5]} size={36} bg={TEAL} fg={PAPER} far={70}>MỖI LÀNG: 1 CUỐN</Tag>
 
       {/* c6: Dời ra trước cổng */}
       <NameBoard
@@ -185,27 +185,26 @@ export const Chapters: React.FC = () => {
           { at: sThai.a, text: "ĐIỆN THÁI HÒA", sub: "Trước 1840 · Sâu bên trong", bg: "#7a4a28", fg: PAPER },
         ]}
         until={sThai.b}
-        y={324}
+        y={286}
         w={720}
         size={72}
       />
 
-      <Big at={sDoi.a} until={sDoi.b} y={308} size={66} color={GOLD}>1840 · DỜI RA NGỌ MÔN</Big>
-      <Pill at={say("Minh Mạng")} until={sDoi.b} x={W / 2} y={398} size={34} bg={INK} fg={GOLD}>VUA MINH MẠNG</Pill>
+      <Big at={sDoi.a} until={sDoi.b} y={288} size={64} color={GOLD}>1840 · DỜI RA NGỌ MÔN</Big>
+      <Pill at={say("Minh Mạng")} until={sDoi.b} x={W / 2} y={372} size={34} bg={INK} fg={GOLD}>VUA MINH MẠNG</Pill>
 
-      <Pill at={sTrieu.a + 0.05} until={sTrieu.b} x={300} y={310} size={36} bg={RED} fg={PAPER}>KHÔNG CHỈ TRIỀU ĐÌNH</Pill>
-      <Strike at={say("triều đình")} until={sTrieu.b} x={300} y={310} w={420} color={GOLD} th={14} />
+      <Pill at={sTrieu.a + 0.05} until={sTrieu.b} x={W / 2} y={308} size={40} bg={RED} fg={PAPER}>KHÔNG CHỈ TRIỀU ĐÌNH</Pill>
 
-      <Big at={sDan.a} until={sDan.b} y={308} size={88} color={GOLD}>BAN TỚI CẢ DÂN!</Big>
+      <Big at={sDan.a} until={sDan.b} y={280} size={86} color={GOLD}>BAN TỚI CẢ DÂN!</Big>
       {conf}
 
       {/* c7: Những năm trục trặc */}
-      <Big at={s1879.a} until={s1879.b} y={308} size={74} color={RED}>1879 · NHẬT THỰC</Big>
-      <Pill at={say("sang mồng hai") - 0.35} until={s1879.b} x={W / 2} y={405} size={38} bg={GOLD} fg={INK}>MỒNG 1 → DỜI MỒNG 2</Pill>
+      <Big at={s1879.a} until={s1879.b} y={282} size={74} color={RED}>1879 · NHẬT THỰC</Big>
+      <Pill at={say("sang mồng hai") - 0.35} until={s1879.b} x={W / 2} y={372} size={38} bg={GOLD} fg={INK}>MỒNG 1 → DỜI MỒNG 2</Pill>
 
-      <Big at={s1889.a} until={s1889.b} y={308} size={72} color={GOLD}>1889 · LÍNH LỘN XỘN</Big>
+      <Big at={s1889.a} until={s1889.b} y={282} size={72} color={GOLD}>1889 · LÍNH LỘN XỘN</Big>
 
-      <Card at={sMuoi.a} until={sMuoi.b} y={372} w={740} title="ĐỀ NGHỊ XỬ PHẠT NĂM 1889" tone={RED}>
+      <Card at={sMuoi.a} until={sMuoi.b} y={346} w={740} title="ĐỀ NGHỊ XỬ PHẠT NĂM 1889" tone={RED}>
         <div style={{ display: "flex", justifyContent: "space-around", alignItems: "center" }}>
           <div style={{ textAlign: "center" }}>
             <Ink size={72} color={RED}>11 ROI</Ink>
@@ -224,8 +223,8 @@ export const Chapters: React.FC = () => {
       <Pill at={say("hết triều Nguyễn")} until={tMoPhone - 0.25} x={W / 2} y={398} size={34} bg={INK} fg={GOLD}>HẾT TRIỀU NGUYỄN</Pill>
       <Big at={tMoPhone - 0.15} until={sPhone.b} y={308} size={76} color={GOLD}>MỞ ĐIỆN THOẠI XEM</Big>
 
-      <Big at={sTai.a} until={sTai.b} y={308} size={70} color={GOLD}>LỄ TÁI HIỆN ĐẦU NĂM</Big>
-      <Pill at={say("đầu năm mới")} until={sTai.b} x={W / 2} y={398} size={34} bg={GREEN} fg={PAPER}>TRƯỚC NGỌ MÔN HÔM NAY</Pill>
+      <Pill at={sTai.a} until={sTai.b} x={W / 2} y={300} size={54} bg={INK} fg={GOLD}>TÁI HIỆN LỄ BAN SÓC</Pill>
+      <Pill at={say("Sáng nay")} until={sTai.b} x={W / 2} y={398} size={32} bg={GREEN} fg={PAPER}>1/1/2027 · MỞ ĐẦU FESTIVAL HUẾ 2027</Pill>
 
       <Big at={sNhan.a} until={sNhan.b} y={TOP} size={74} color={PAPER}>LỊCH VUA BAN CHO BẠN</Big>
 

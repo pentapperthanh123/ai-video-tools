@@ -72,7 +72,6 @@ export const pageTex = (i = 0) => ctex(`plPage${i}`, 1024, 1360, (g, r) => {
     const x0 = X + (NX - 1 - ((d - 1) % NX)) * W, y0 = Y + Math.floor((d - 1) / NX) * H, name = dayHan(d), good = r() < 0.55, sz = name.length > 2 ? 56 : 72;
     paintColumn(g, name, x0 + W - sz - 12, y0 + 18, sz, "#2b2228");
     paintHan(g, good ? "吉" : "凶", x0 + 12, y0 + 22, 52, good ? "#c5342b" : "#4a4048");
-    g.fillStyle = "#6a5a50"; for (let k = 0; k < 2; k++) g.fillRect(x0 + 20 + k * 22, y0 + 92, 8, 50 + r() * 60);
   }
   g.strokeStyle = "#8c6a4a"; g.lineWidth = 4;
   for (let x = 1; x < NX; x++) { g.beginPath(); g.moveTo(X + x * W, Y); g.lineTo(X + x * W, 1312); g.stroke(); }
@@ -83,12 +82,15 @@ export const PAGE = (i = 0) => lam(`pl:page${i}`, () => ({ map: pageTex(i), side
 
 /** closed calendar lying flat, cover up, its foot toward +z (0.44 x 0.6 x 0.1 m) */
 export const bookGeo = (b: Batch, m?: THREE.Matrix4) => {
-  b.add(boxC(0, 0.05, 0, 0.41, 0.075, 0.57), figure("#fff6e0"), m).add(boxC(0, 0.008, 0, 0.44, 0.016, 0.6), figure("#c5342b"), m).add(boxC(-0.215, 0.05, 0, 0.02, 0.1, 0.6), figure("#c5342b"), m);
+  b.add(boxC(0, 0.05, 0, 0.41, 0.075, 0.57), figure("#fff6e0"), m).add(boxC(0, 0.008, 0, 0.44, 0.016, 0.6), figure(C.gold), m).add(boxC(-0.215, 0.05, 0, 0.02, 0.1, 0.6), figure("#c5342b"), m);
   const g = new THREE.PlaneGeometry(0.44, 0.6).rotateX(-Math.PI / 2).translate(0, 0.0945, 0);
   b.add(boxC(0, 0.09, 0, 0.44, 0.008, 0.6), figure(C.gold), m).add(g, COVER(), m);
 };
 export const makeBook = (s = 1) => { const g = new THREE.Group(), b = new Batch(); bookGeo(b); b.build(g); g.scale.setScalar(s); return g; };
 
+/** the back of a leaf: the same month printed the right way round (a double-sided plane would show it mirrored) */
+const PAGE_BACK = (i: number) => lam(`pl:pageBack${i}`, () => { const t = pageTex(i).clone(); t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; t.offset.x = 1; t.needsUpdate = true; return { map: t, side: THREE.BackSide }; }, 0.6, true);
+const PAGE_FRONT = (i: number) => lam(`pl:pageFront${i}`, () => ({ map: pageTex(i), side: THREE.FrontSide }), 0.6, true);
 /** open calendar with pages that turn: pose(open 0..1, page 0..n) */
 export const makeOpenBook = (w = 2.1, h = 2.8, n = 5) => {
   const g = new THREE.Group(), b = new Batch();
@@ -100,7 +102,7 @@ export const makeOpenBook = (w = 2.1, h = 2.8, n = 5) => {
   const inside = new THREE.PlaneGeometry(w, h).rotateX(Math.PI / 2).rotateY(Math.PI).translate(w / 2, -0.079, 0);
   cb.add(inside, PAGE(0)); cb.build(cover); cover.position.y = 0.21; g.add(cover);
   // leaves: bent strips, so that a turning page curls
-  const leaves = Array.from({ length: n }, (_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h, 14, 1), PAGE((i % 3) + 1)); m.castShadow = m.receiveShadow = true; g.add(m); return m; });
+  const leaves = Array.from({ length: n }, (_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h, 14, 1), PAGE_FRONT((i % 3) + 1)); m.castShadow = m.receiveShadow = true; const k = new THREE.Mesh(m.geometry, PAGE_BACK((i % 3) + 1)); k.receiveShadow = true; m.add(k); g.add(m); return m; });
   return {
     group: g,
     pose: (open: number, page: number) => {
@@ -165,8 +167,27 @@ export const makeChest = (w = 1.5) => {
 };
 
 // ---- parasols, flags, litter ---------------------------------------------------------------------------------------------
+/** Rich 2-tier fringed Vietnamese imperial royal parasol (`Lộng vàng cung đình`) */
 export const parasol = (b: Batch, x: number, z: number, H = 3.4, r = 1.0, col: string = C.yellow, y = 0) => {
-  b.add(rod([x, y, z], [x, y + H, z], 0.045, 8), flat(C.red)).add(new THREE.ConeGeometry(r, 0.42, 24, 1).translate(x, y + H, z), flat(col)).add(new THREE.CylinderGeometry(r, r, 0.42, 24, 1, true).translate(x, y + H - 0.4, z), lam(`pl:frill${col}`, () => ({ color: col, side: THREE.DoubleSide }))).add(new THREE.TorusGeometry(r, 0.045, 6, 28).rotateX(Math.PI / 2).translate(x, y + H - 0.6, z), flat(C.red)).add(new THREE.SphereGeometry(0.1, 10, 8).translate(x, y + H + 0.26, z), flat(C.gold));
+  b.add(rod([x, y, z], [x, y + H, z], 0.048, 8), flat(C.red))
+    .add(new THREE.SphereGeometry(0.11, 10, 8).translate(x, y + H + 0.30, z), flat(C.gold))
+    .add(new THREE.ConeGeometry(r * 0.62, 0.30, 24, 1).translate(x, y + H + 0.16, z), flat("#ffd23f"))
+    .add(new THREE.ConeGeometry(r, 0.40, 28, 1).translate(x, y + H - 0.04, z), flat(col))
+    .add(new THREE.CylinderGeometry(r * 1.01, r * 1.04, 0.34, 28, 1, true).translate(x, y + H - 0.38, z), lam(`pl:frill${col}`, () => ({ color: col, side: THREE.DoubleSide })))
+    .add(new THREE.CylinderGeometry(r * 1.03, r * 1.05, 0.16, 28, 1, true).translate(x, y + H - 0.62, z), lam(`pl:tassel${col}`, () => ({ color: "#ffda4c", side: THREE.DoubleSide })))
+    .add(new THREE.TorusGeometry(r, 0.04, 6, 28).rotateX(Math.PI / 2).translate(x, y + H - 0.24, z), flat(C.red))
+    .add(new THREE.TorusGeometry(r * 1.02, 0.03, 6, 28).rotateX(Math.PI / 2).translate(x, y + H - 0.54, z), flat(C.gold));
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * TAU;
+    b.add(new THREE.SphereGeometry(0.042, 6, 6).translate(x + Math.cos(a) * r * 1.02, y + H - 0.69, z + Math.sin(a) * r * 1.02), flat(C.red));
+  }
+};
+/** Vermilion & gold vertical imperial standard tablet (`Lỗ bộ / Bài / Quạt tàn`) flanking royal canopies */
+export const standard = (b: Batch, x: number, z: number, H = 2.8, y = 0) => {
+  b.add(rod([x, y, z], [x, y + H, z], 0.036, 8), flat("#6b3a22"))
+    .add(new THREE.SphereGeometry(0.08, 8, 6).translate(x, y + H + 0.04, z), flat(C.gold))
+    .add(boxC(x, y + H - 0.42, z, 0.34, 0.72, 0.045), flat(C.red))
+    .add(boxC(x, y + H - 0.42, z, 0.24, 0.60, 0.055), flat(C.gold));
 };
 /** row of square festival flags on tall poles; wave(t) ripples the cloth */
 export const makeFlags = (at: ReadonlyArray<readonly [number, number, number, number]>, H = 6.4) => {
@@ -220,10 +241,27 @@ export const panelTex = () => ctex("plPanel", 512, 512, (g) => {
   g.fillStyle = "#9c2f26"; g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 4; i++) { const x = i * 128; g.fillStyle = "#7a231f"; g.fillRect(x, 0, 6, 512); g.strokeStyle = "#e5ad3a"; g.lineWidth = 6; g.strokeRect(x + 18, 24, 92, 250); g.strokeRect(x + 18, 300, 92, 180); g.lineWidth = 3; for (let k = 1; k < 6; k++) { g.beginPath(); g.moveTo(x + 18, 24 + k * 42); g.lineTo(x + 110, 24 + k * 42); g.moveTo(x + 18 + k * 15.4, 24); g.lineTo(x + 18 + k * 15.4, 274); g.stroke(); } }
 });
-/** green glazed openwork tiles between stone rails (the parapet) */
-export const parapetTex = () => ctex("plParapet", 512, 128, (g) => {
-  g.fillStyle = "#e0d2b2"; g.fillRect(0, 0, 512, 128); g.fillStyle = "#6b5a48"; g.fillRect(14, 22, 484, 84);
-  for (let i = 0; i < 6; i++) for (let j = 0; j < 1; j++) { const x = 54 + i * 81, y = 64; g.strokeStyle = i % 2 ? "#3aa36a" : "#efb53a"; g.lineWidth = 13; g.beginPath(); g.arc(x, y, 27, 0, 7); g.stroke(); g.beginPath(); g.moveTo(x - 38, y - 38); g.lineTo(x + 38, y + 38); g.moveTo(x + 38, y - 38); g.lineTo(x - 38, y + 38); g.lineWidth = 8; g.stroke(); }
+/** green & gold glazed openwork tiles between stone rails (tile=1.6 maps V=0..0.4875 -> canvas y=131..256, X:Y = 2:1) */
+export const parapetTex = () => ctex("plParapet", 512, 256, (g) => {
+  g.fillStyle = "#e0d2b2"; g.fillRect(0, 0, 512, 256);
+  g.fillStyle = "#c8b999"; g.fillRect(0, 142, 512, 4); g.fillRect(0, 240, 512, 4);
+  g.fillStyle = "#4d433b"; g.fillRect(0, 146, 512, 94);
+  for (let i = 0; i < 4; i++) {
+    const cx = 64 + i * 128, cy = 193;
+    const col = i % 2 ? "#2f9a63" : "#efb02c";
+    g.strokeStyle = "#dfd2b4"; g.lineWidth = 6;
+    g.strokeRect(i * 128 + 5, 149, 118, 88);
+    g.strokeStyle = col; g.lineWidth = 7;
+    g.beginPath(); g.ellipse(cx, cy, 42, 21, 0, 0, Math.PI * 2); g.stroke();
+    g.lineWidth = 5;
+    g.strokeRect(cx - 14, cy - 7, 28, 14);
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+      g.beginPath();
+      g.moveTo(cx + sx * 29, cy + sy * 15);
+      g.lineTo(cx + sx * 48, cy + sy * 24);
+      g.stroke();
+    }
+  }
 });
 export const boardTex = () => ctex("plBoard", 640, 300, (g) => {
   g.fillStyle = "#1f3a6e"; g.fillRect(0, 0, 640, 300); g.strokeStyle = "#f2bd35"; g.lineWidth = 26; g.strokeRect(13, 13, 614, 274);
@@ -234,3 +272,81 @@ export const officeTex = () => ctex("plOffice", 900, 300, (g) => {
   g.fillStyle = "#7a231f"; g.fillRect(0, 0, 900, 300); g.strokeStyle = "#f2bd35"; g.lineWidth = 26; g.strokeRect(13, 13, 874, 274);
   [..."監天欽"].forEach((c, i) => paintHan(g, c, 74 + i * 262, 40, 220, "#f7cf52"));
 });
+
+/** Traditional 2-over-5 wooden abacus (bàn tính gảy) with Blender frame + synchronized bead flicking */
+export const makeAbacus = (frameModel: THREE.Object3D | null = null) => {
+  const g = new THREE.Group();
+  if (frameModel) {
+    g.add(frameModel);
+  } else {
+    const b = new Batch(), wood = flat("#4a2918"), rodMat = flat("#d4a454"), brass = flat("#d9b44a");
+    for (const s of [-1, 1]) {
+      b.add(boxC(s * 0.268, 0.022, 0, 0.026, 0.044, 0.38), wood);
+      b.add(boxC(0, 0.022, s * 0.178, 0.562, 0.044, 0.024), wood);
+      b.add(boxC(s * 0.228, 0.042, -0.056, 0.092, 0.006, 0.025), brass);
+      b.add(boxC(s * 0.268, 0.045, -0.056, 0.028, 0.006, 0.072), brass);
+    }
+    b.add(boxC(0, 0.022, -0.056, 0.514, 0.036, 0.022), wood);
+    for (let i = 0; i < 9; i++) {
+      const x = (i - 4) * 0.054;
+      b.add(rod([x, 0.022, -0.166], [x, 0.022, 0.166], 0.0042, 8), rodMat);
+    }
+    b.build(g);
+  }
+
+  // a blank sheet under the frame: the beads stand out one by one against it
+  const under = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.47).rotateX(-Math.PI / 2).translate(0, 0.002, 0.004), flat("#f4e8cc")); under.receiveShadow = false; g.add(under);
+
+  const beadMat = flat("#a8341f");
+  const beadGeo = new THREE.SphereGeometry(0.0225, 14, 10).scale(1.0, 0.72, 0.58);
+  const heaven: THREE.Mesh[][] = [];
+  const earth: THREE.Mesh[][] = [];
+  for (let i = 0; i < 9; i++) {
+    const x = (i - 4) * 0.054;
+    const hR: THREE.Mesh[] = [];
+    for (let j = 0; j < 2; j++) {
+      const m = new THREE.Mesh(beadGeo, beadMat);
+      m.position.set(x, 0.024, -0.148 + j * 0.026);
+      m.castShadow = true;
+      g.add(m);
+      hR.push(m);
+    }
+    heaven.push(hR);
+    const eR: THREE.Mesh[] = [];
+    for (let j = 0; j < 5; j++) {
+      const m = new THREE.Mesh(beadGeo, beadMat);
+      m.position.set(x, 0.024, 0.042 + j * 0.026);
+      m.castShadow = true;
+      g.add(m);
+      eR.push(m);
+    }
+    earth.push(eR);
+  }
+
+  // Bead rows along z: the bar is at -0.056, upper beads (5 each) beyond it, lower beads (1 each) before it. A bead counts when it touches the bar.
+  const H = (j: number, on: boolean) => (j && on ? -0.082 : -0.153 + j * 0.026), E = (j: number, on: boolean) => (on ? -0.03 : 0.049) + j * 0.026;
+  /** the sum being worked: one move per step, either the upper bead of a rod (on/off) or its lower beads (how many count) */
+  const START = { h: [0, 1, 0, 0, 1, 0, 0, 1, 0], e: [0, 1, 3, 0, 2, 1, 4, 0, 2] };
+  const MOVES: ReadonlyArray<readonly [rod: number, kind: "h" | "e", to: number]> = [[5, "e", 3], [5, "h", 1], [4, "e", 4], [3, "e", 2], [4, "h", 0], [6, "e", 1], [3, "h", 1], [5, "e", 0], [2, "e", 1], [6, "h", 1], [4, "e", 1], [5, "h", 0]];
+  const STEP = 0.42, sm = (u: number) => { const k = Math.min(1, Math.max(0, u)); return k * k * (3 - 2 * k); };
+  /** beads after t seconds of work and the point (in the abacus' own frame) where the index finger is: down on the bead it pushes, lifted between two moves */
+  const pose = (t: number): { readonly x: number; readonly y: number; readonly z: number } => {
+    const h = [...START.h], e = [...START.e], n = Math.max(0, Math.floor(t / STEP)), u = Math.max(0, t / STEP - n), X = (i: number) => (i - 4) * 0.054;
+    const path = (i: number, kind: "h" | "e", to: number): readonly [number, number, number] => {
+      if (kind === "h") return [1, H(1, !to), H(1, Boolean(to))];
+      const from = e[i], j = to > from ? to - 1 : to; // pushed towards the bar from behind, or drawn back from the front
+      return [j, E(j, to < from), E(j, to > from)];
+    };
+    let last: readonly [number, number] = [X(MOVES[0][0]), 0.1];
+    for (let q = 0; q < n; q++) { const [i, kind, to] = MOVES[q % MOVES.length]; last = [X(i), path(i, kind, to)[2]]; if (kind === "h") h[i] = to; else e[i] = to; }
+    const [i, kind, to] = MOVES[n % MOVES.length], [, z0, z1] = path(i, kind, to), go = sm(u / 0.36), push = sm((u - 0.46) / 0.36), lift = 0.03 * (1 - sm((u - 0.3) / 0.16)) * sm(u / 0.14);
+    for (let r = 0; r < 9; r++) {
+      for (let j = 0; j < 2; j++) heaven[r][j].position.z = H(j, Boolean(h[r]));
+      for (let j = 0; j < 5; j++) earth[r][j].position.z = E(j, j < e[r]);
+    }
+    if (kind === "h") heaven[i][1].position.z = lerp(z0, z1, push);
+    else for (let j = Math.min(e[i], to); j < Math.max(e[i], to); j++) earth[i][j].position.z = lerp(E(j, j < e[i]), E(j, j < to), push);
+    return { x: lerp(last[0], X(i), go), y: 0.037 + lift, z: lerp(last[1], z0, go) + (z1 - z0) * push };
+  };
+  return { group: g, pose };
+};

@@ -8,7 +8,7 @@ paths:
 # Quy tắc dựng Video bằng Remotion & Three.js
 
 1. **Định dạng đầu ra TikTok / Reels / Shorts:**
-   - Mặc định `width={1080}`, `height={1920}`, `fps={30}` (nâng `60` chỉ khi cảnh 3D hoặc kinetic text yêu cầu).
+   - Hệ tọa độ composition `width={1080}`, `height={1920}`, `fps={30}` (nâng `60` chỉ khi cảnh 3D hoặc kinetic text yêu cầu); **candidate render mặc định xuất `720p` (`720x1280`, `scale = 2/3`)**.
    - Đặt tài sản tĩnh (ảnh, audio voice-over, font, file `.glb`/`.gltf`) trong `projects/<kênh>/assets/public/` và nạp bằng `staticFile()`.
 2. **Tuân thủ Remotion Markup (`remotion-best-practices/remotion-markup`):**
    - Dùng `useCurrentFrame()` và `interpolate()` / `spring()` (tính theo `fps` từ `useVideoConfig()`).

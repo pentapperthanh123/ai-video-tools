@@ -1,0 +1,872 @@
+{
+  "_doc": "EP15 Hổ Quyền bản 86 giây: 40 cảnh, id trùng shots.ts. Cảnh hổ bị hành hạ chỉ vẽ bằng bóng đổ hoặc cử chỉ; vết thương vẽ kiểu hoạt hình (vết cào khép miệng, bầm tím), tăng dần theo trận, không máu chảy, không thịt hở, không xác hổ; trận 1750 chỉ gợi bằng cọc trống; vua và chúa luôn nhìn từ sau lưng.",
+  "canh": [
+    {
+      "id": "gam",
+      "loi": "Ở Huế có một đấu trường,",
+      "kieu": "cam_xuc",
+      "viec": [
+        {
+          "luc": "đấu trường",
+          "gi": "Hổ há miệng gầm thẳng vào người xem, nanh và vuốt giương ra, người trên mặt tường nhốn nháo"
+        }
+      ],
+      "nguoi": [
+        "lính và dân trên mặt tường"
+      ],
+      "noi": "giữa sân, sát mặt hổ",
+      "co": "can",
+      "anh_sang": "day",
+      "tieng": "hổ gầm lớn"
+    },
+    {
+      "id": "mo_dau",
+      "loi": "nơi voi đấu với hổ.",
+      "kieu": "va_cham",
+      "viec": [
+        {
+          "luc": "voi đấu",
+          "gi": "Voi và hổ lao vào nhau, hổ chồm dậy trước mặt voi, bụi tung lên"
+        }
+      ],
+      "nguoi": [
+        "quản tượng",
+        "người xem trên tường"
+      ],
+      "noi": "lòng đấu trường nhìn ngang",
+      "co": "toan",
+      "anh_sang": "golden",
+      "tieng": "chân voi dồn, voi rống"
+    },
+    {
+      "id": "ho_thua",
+      "loi": "Và gần như lần nào cũng vậy: hổ phải thua.",
+      "kieu": "doi_lap",
+      "viec": [
+        {
+          "luc": "lần nào",
+          "gi": "Voi húc nhẹ, hổ trượt lùi; cột VOI trên bảng gỗ thêm vạch, cột HỔ vẫn trống"
+        },
+        {
+          "luc": "phải thua",
+          "gi": "Hổ ngã phịch, sao quay quanh đầu"
+        }
+      ],
+      "nguoi": [
+        "quản tượng"
+      ],
+      "noi": "góc sân có bảng gỗ",
+      "co": "trung",
+      "anh_sang": "golden",
+      "tieng": "gõ bảng gỗ, hổ ngã"
+    },
+    {
+      "id": "chua",
+      "loi": "Chuyện này có từ thời các chúa Nguyễn.",
+      "kieu": "thoi_gian",
+      "viec": [
+        {
+          "luc": "từ thời",
+          "gi": "Chúa đứng trên mũi thuyền rồng nhìn từ sau lưng, lính cầm giáo đứng cạnh, đoàn thuyền nhỏ đi bên"
+        }
+      ],
+      "nguoi": [
+        "chúa nhìn từ sau lưng",
+        "lính cầm giáo"
+      ],
+      "noi": "mũi thuyền rồng trên sông Hương",
+      "co": "trung",
+      "anh_sang": "day",
+      "tieng": "mái chèo, nước vỗ"
+    },
+    {
+      "id": "thuyen_12",
+      "loi": "Năm một nghìn bảy trăm năm mươi, chúa Nguyễn Phúc Khoát đi mười hai chiếc thuyền ra cồn Dã Viên",
+      "kieu": "do_dem",
+      "viec": [
+        {
+          "luc": "mười hai chiếc",
+          "gi": "Thuyền rồng dẫn đầu, mười một thuyền nhỏ nối hàng phía sau; lính trên mọi thuyền chồm tới, ngả lui, khua mái chèo theo nhịp tiếng nước"
+        },
+        {
+          "luc": "ra cồn",
+          "gi": "Cả đoàn hướng mũi vào bãi cồn, voi đã đứng chờ trên bờ"
+        }
+      ],
+      "nguoi": [
+        "chúa và quan trên thuyền",
+        "lính chèo thuyền"
+      ],
+      "noi": "giữa sông Hương nhìn từ trên cao",
+      "co": "toan",
+      "anh_sang": "day",
+      "tieng": "mái chèo nhiều thuyền"
+    },
+    {
+      "id": "phap",
+      "loi": "xem đấu. Một người Pháp kể lại:",
+      "kieu": "tu_lieu",
+      "viec": [
+        {
+          "luc": "xem đấu",
+          "gi": "Người Pháp đội mũ ba góc tròn mắt nhìn"
+        },
+        {
+          "luc": "kể lại",
+          "gi": "Ông cúi viết vào sổ, đàn voi đi ngang phía sau"
+        }
+      ],
+      "nguoi": [
+        "một người Pháp",
+        "lính canh"
+      ],
+      "noi": "bãi cồn Dã Viên",
+      "co": "trung",
+      "anh_sang": "day",
+      "tieng": "ngòi bút sột soạt"
+    },
+    {
+      "id": "voi_ho",
+      "loi": "bốn mươi con voi, mười tám con hổ.",
+      "kieu": "so_sanh",
+      "viec": [
+        {
+          "luc": "bốn mươi con voi",
+          "gi": "Bốn mươi con voi đứng kín mặt cồn, giậm chân"
+        },
+        {
+          "luc": "mười tám con hổ",
+          "gi": "Mười tám con hổ nhe nanh ở hàng trước"
+        }
+      ],
+      "nguoi": [],
+      "noi": "mặt cồn kín voi và hổ",
+      "co": "toan",
+      "anh_sang": "day",
+      "tieng": "voi rống, hổ gầm dồn"
+    },
+    {
+      "id": "bai_vang",
+      "loi": "Hết trận, không còn con hổ nào sống.",
+      "kieu": "dong_vang",
+      "viec": [
+        {
+          "luc": "Hết trận",
+          "gi": "Cũng bãi cồn đó, chỉ còn mười tám cái cọc và dây buộc rơi dưới đất"
+        },
+        {
+          "luc": "không còn",
+          "gi": "Một người lính cúi đầu đi giữa các cọc trống"
+        }
+      ],
+      "nguoi": [
+        "lính đi giữa bãi trống"
+      ],
+      "noi": "bãi cồn sau trận đấu",
+      "co": "trung",
+      "anh_sang": "day",
+      "tieng": "gió, im ắng",
+      "an_toan": "Chỉ gợi bằng cọc trống và dấu chân, không vẽ xác hổ"
+    },
+    {
+      "id": "bo_song",
+      "loi": "Trước kia, người ta đấu ngay bên bờ sông Hương.",
+      "kieu": "dinh_vi",
+      "viec": [
+        {
+          "luc": "người ta đấu",
+          "gi": "Voi và hổ bị cột dây vờn nhau trên bãi cỏ sát mép nước"
+        },
+        {
+          "luc": "sông Hương",
+          "gi": "Thuyền rồng của vua trôi tới, neo ngay trước bãi"
+        }
+      ],
+      "nguoi": [
+        "lính đứng vòng trên bãi",
+        "dân ngồi xem"
+      ],
+      "noi": "bờ sông Hương",
+      "co": "toan",
+      "anh_sang": "day",
+      "tieng": "nước vỗ, tiếng người xem"
+    },
+    {
+      "id": "dut_day",
+      "loi": "Chuyện kể rằng năm một nghìn tám trăm hai mươi chín, hổ giật đứt dây,",
+      "kieu": "va_cham",
+      "viec": [
+        {
+          "luc": "Chuyện kể",
+          "gi": "Hổ chồm tới, dây căng thẳng rung bần bật"
+        },
+        {
+          "luc": "đứt dây",
+          "gi": "Dây đứt phựt, hai lính giữ dây ngã ngửa"
+        }
+      ],
+      "nguoi": [
+        "2 lính giữ dây"
+      ],
+      "noi": "gốc cọc trên bãi",
+      "co": "can",
+      "anh_sang": "golden",
+      "tieng": "dây kéo căng, dây đứt phựt"
+    },
+    {
+      "id": "boi_thuyen",
+      "loi": "nhảy xuống nước, bơi thẳng tới thuyền rồng.",
+      "kieu": "hanh_dong",
+      "viec": [
+        {
+          "luc": "nhảy xuống nước",
+          "gi": "Hổ phóng từ bờ xuống sông, nước bắn cao"
+        },
+        {
+          "luc": "bơi thẳng",
+          "gi": "Hổ bơi rẽ nước về phía mũi thuyền rồng"
+        }
+      ],
+      "nguoi": [
+        "lính trên thuyền đứng bật dậy"
+      ],
+      "noi": "giữa sông Hương",
+      "co": "toan",
+      "anh_sang": "day",
+      "tieng": "ùm nước, quạt nước"
+    },
+    {
+      "id": "cam_sao",
+      "loi": "Vua Minh Mạng phải cầm sào đẩy nó ra.",
+      "kieu": "hanh_dong",
+      "viec": [
+        {
+          "luc": "cầm sào",
+          "gi": "Nhìn chéo từ bên trái: vua đứng sát mạn thuyền, hai tay giữ sào tre dài, đầu sào tì vào ngực con hổ"
+        },
+        {
+          "luc": "đẩy nó ra",
+          "gi": "Vua chồm tới đẩy sào, hổ ngửa đầu bật lùi khỏi mạn thuyền"
+        }
+      ],
+      "nguoi": [
+        "vua nhìn từ sau lưng"
+      ],
+      "noi": "mạn thuyền rồng",
+      "co": "trung",
+      "anh_sang": "day",
+      "tieng": "sào gỗ, nước vỗ mạnh"
+    },
+    {
+      "id": "xay",
+      "loi": "Năm sau, vua cho xây Hổ Quyền. Tường gạch hai vòng,",
+      "kieu": "bien_doi",
+      "viec": [
+        {
+          "luc": "cho xây",
+          "gi": "Thợ khiêng gạch, từng lớp tường chồng lên nhau"
+        },
+        {
+          "luc": "hai vòng",
+          "gi": "Vòng trong rồi vòng ngoài khép kín, mặt tường nối hai vòng"
+        }
+      ],
+      "nguoi": [
+        "thợ xây",
+        "lính gánh gạch"
+      ],
+      "noi": "công trường Hổ Quyền nhìn từ trên cao",
+      "co": "toan",
+      "anh_sang": "day",
+      "tieng": "gạch đặt dồn, bay trát"
+    },
+    {
+      "id": "rong_44",
+      "loi": "lòng sân rộng bốn mươi bốn mét.",
+      "kieu": "do_dem",
+      "viec": [
+        {
+          "luc": "rộng bốn",
+          "gi": "Lính chạy kéo thước dây từ chân tường xa về phía người xem, số nhảy tới 44"
+        }
+      ],
+      "nguoi": [
+        "2 lính kéo thước",
+        "2 thợ xây"
+      ],
+      "noi": "lòng sân nhìn dọc thước dây",
+      "co": "trung",
+      "anh_sang": "day",
+      "tieng": "thước dây rít"
+    },
+    {
+      "id": "vua_ngoi",
+      "loi": "Bên này vua ngồi, bên kia là năm chuồng hổ,",
+      "kieu": "dinh_vi",
+      "viec": [
+        {
+          "luc": "vua ngồi",
+          "gi": "Vua ngồi xuống ghế dưới lọng vàng (nhìn từ sau lưng)"
+        },
+        {
+          "luc": "năm chuồng",
+          "gi": "Ngay đối diện, năm cửa chuồng lần lượt hiện số 1 tới 5"
+        }
+      ],
+      "nguoi": [
+        "vua nhìn từ sau lưng",
+        "hai lính cầm giáo"
+      ],
+      "noi": "khán đài vua",
+      "co": "toan",
+      "anh_sang": "day",
+      "tieng": "vải lụa, năm tiếng gỗ"
+    },
+    {
+      "id": "keo_day",
+      "loi": "cửa kéo bằng dây từ trên mặt tường.",
+      "kieu": "hanh_dong",
+      "viec": [
+        {
+          "luc": "kéo bằng dây",
+          "gi": "Dây trên giàn gỗ kéo căng, cánh cửa gỗ trượt lên dần"
+        },
+        {
+          "luc": "mặt tường",
+          "gi": "Trong buồng chuồng tối, hổ bước ra, nhe nanh gầm"
+        }
+      ],
+      "nguoi": [
+        "người xem trên mặt tường"
+      ],
+      "noi": "trước cửa chuồng hổ",
+      "co": "trung",
+      "anh_sang": "day",
+      "tieng": "ròng rọc, gỗ nặng"
+    },
+    {
+      "id": "khong_can",
+      "loi": "Tường thì chắc, nhưng trận đấu thì không cân.",
+      "kieu": "doi_lap",
+      "viec": [
+        {
+          "luc": "thì chắc",
+          "gi": "Lính tì hai tay đẩy tường gạch, tường không nhúc nhích"
+        },
+        {
+          "luc": "không cân",
+          "gi": "Cân đòn khổng lồ: đĩa voi sập xuống, đĩa hổ bị hất vọt lên"
+        }
+      ],
+      "nguoi": [
+        "lính đẩy tường",
+        "quản tượng trên đĩa cân",
+        "ba người xem"
+      ],
+      "noi": "chiếc cân lớn giữa sân",
+      "co": "toan",
+      "anh_sang": "day",
+      "tieng": "vỗ tường, đòn cân sập"
+    },
+    {
+      "id": "bo_doi",
+      "loi": "Hổ bị bỏ đói, bẻ nanh, rút móng trước khi ra sân.",
+      "kieu": "ben_trong",
+      "viec": [
+        {
+          "luc": "bỏ đói",
+          "gi": "Máng ăn trống trơn, bóng hổ trên vách hóp bụng"
+        },
+        {
+          "luc": "bẻ nanh",
+          "gi": "Bóng chiếc kìm khép lại, hai nanh trên bóng hổ biến mất"
+        },
+        {
+          "luc": "rút móng",
+          "gi": "Bóng bàn chân mất từng chiếc vuốt"
+        }
+      ],
+      "nguoi": [
+        "bóng người cầm kìm in trên vách"
+      ],
+      "noi": "trong chuồng hổ, bóng in lên vách",
+      "co": "can",
+      "anh_sang": "night",
+      "tieng": "kìm kẹp khô, xích khẽ",
+      "an_toan": "Bẻ nanh, rút móng chỉ bằng bóng đổ; hổ nằm có vết xước khép miệng, không máu"
+    },
+    {
+      "id": "nhan_chung",
+      "loi": "Chuyện này không riêng gì ở Huế. Năm một nghìn tám trăm hai mươi hai,",
+      "kieu": "tu_lieu",
+      "viec": [
+        {
+          "luc": "không riêng",
+          "gi": "Hai cuốn du ký cũ rơi xuống bàn, bụi bay"
+        },
+        {
+          "luc": "Năm một nghìn",
+          "gi": "Bìa sách mở ra trang ghi năm 1822, Mèo Mệ soi kính lúp"
+        }
+      ],
+      "nguoi": [
+        "Mèo Mệ"
+      ],
+      "noi": "bàn sách",
+      "co": "trung",
+      "anh_sang": "golden",
+      "tieng": "sách rơi, lật trang"
+    },
+    {
+      "id": "hai_nguoi_anh",
+      "loi": "hai người trong phái bộ Anh được mời xem voi đấu hổ ở Sài Gòn. Họ ghi lại:",
+      "kieu": "hanh_dong",
+      "viec": [
+        {
+          "luc": "hai người trong phái bộ Anh",
+          "gi": "Hai người Anh đội mũ cao nhón chân nhìn qua hàng lính"
+        },
+        {
+          "luc": "ghi lại",
+          "gi": "Một người cúi viết lia lịa vào sổ, người kia há miệng"
+        }
+      ],
+      "nguoi": [
+        "2 người Anh",
+        "hàng lính",
+        "voi trận xếp hàng"
+      ],
+      "noi": "bãi đấu ở Sài Gòn",
+      "co": "trung",
+      "anh_sang": "day",
+      "tieng": "ngòi bút sột soạt, trống xa"
+    },
+    {
+      "id": "buoc_coc",
+      "loi": "hổ bị rút móng, khâu miệng, buộc vào cọc.",
+      "kieu": "hanh_dong",
+      "viec": [
+        {
+          "luc": "rút móng",
+          "gi": "Hổ cào xuống đất, bàn chân cùn không để lại vết"
+        },
+        {
+          "luc": "khâu miệng",
+          "gi": "Hổ gầm mà miệng không mở được"
+        },
+        {
+          "luc": "buộc vào cọc",
+          "gi": "Hổ vùng lên, dây giật nó ngã lại sát cọc"
+        }
+      ],
+      "nguoi": [
+        "lính đứng vòng ngoài"
+      ],
+      "noi": "quanh chiếc cọc gỗ",
+      "co": "can",
+      "anh_sang": "golden",
+      "tieng": "dây giật, cọc gỗ kêu"
+    },
+    {
+      "id": "len_dau",
+      "loi": "Vậy mà nó vẫn nhảy được lên đầu voi.",
+      "kieu": "va_cham",
+      "viec": [
+        {
+          "luc": "vẫn nhảy",
+          "gi": "Hổ thu mình rồi phóng vọt lên"
+        },
+        {
+          "luc": "đầu voi",
+          "gi": "Hổ bám ngay trên trán voi, quản tượng ngả người ra sau"
+        }
+      ],
+      "nguoi": [
+        "quản tượng hoảng"
+      ],
+      "noi": "bãi đấu ở Sài Gòn, sát đầu voi",
+      "co": "trung",
+      "anh_sang": "day",
+      "tieng": "vút, voi rống"
+    },
+    {
+      "id": "bo_chay",
+      "loi": "Voi sợ quá, bỏ chạy.",
+      "kieu": "hanh_dong",
+      "viec": [
+        {
+          "luc": "sợ quá",
+          "gi": "Voi dựng tai, mắt trợn tròn"
+        },
+        {
+          "luc": "bỏ chạy",
+          "gi": "Voi quay đầu chạy thục mạng, lính nhảy dạt hai bên"
+        }
+      ],
+      "nguoi": [
+        "quản tượng ôm cổ voi",
+        "lính chạy dạt ra"
+      ],
+      "noi": "bãi đấu ở Sài Gòn, hàng lính vỡ",
+      "co": "toan",
+      "anh_sang": "golden",
+      "tieng": "chân voi dồn dập, tiếng la"
+    },
+    {
+      "id": "sao_phai",
+      "loi": "Sao phải ép hổ thua?",
+      "kieu": "cam_xuc",
+      "viec": [
+        {
+          "luc": "ép hổ",
+          "gi": "Mèo Mệ nhún vai hỏi, hổ ngồi bên cạnh cũng ngơ ngác nhìn sang"
+        }
+      ],
+      "nguoi": [
+        "Mèo Mệ"
+      ],
+      "noi": "bậc thềm trước cổng Hổ Quyền",
+      "co": "can",
+      "anh_sang": "day",
+      "tieng": "nhún vai nhẹ"
+    },
+    {
+      "id": "voi_vua",
+      "loi": "Vì thời đó, voi là sức mạnh của nhà vua,",
+      "kieu": "khoe_canh",
+      "viec": [
+        {
+          "luc": "sức mạnh",
+          "gi": "Voi đội bành vàng dậm chân đi đầu đoàn quân, cờ và lọng theo sau"
+        }
+      ],
+      "nguoi": [
+        "quản tượng",
+        "lính cầm giáo"
+      ],
+      "noi": "đường trước cổng Hổ Quyền",
+      "co": "toan",
+      "anh_sang": "golden",
+      "tieng": "chân voi, trống trận"
+    },
+    {
+      "id": "ho_ac",
+      "loi": "còn hổ là cái ác.",
+      "kieu": "cam_xuc",
+      "viec": [
+        {
+          "luc": "cái ác",
+          "gi": "Bóng hổ nhe nanh trườn lên vách nhà, ba người trong nhà che miệng"
+        }
+      ],
+      "nguoi": [
+        "ba người trong nhà"
+      ],
+      "noi": "xóm nhỏ ban đêm",
+      "co": "trung",
+      "anh_sang": "night",
+      "tieng": "gầm trầm xa"
+    },
+    {
+      "id": "kho_coi",
+      "loi": "Voi mà thua thì khó coi lắm.",
+      "kieu": "cam_xuc",
+      "viec": [
+        {
+          "luc": "mà thua",
+          "gi": "Voi cúi đầu cuộn vòi che mặt, hổ ngồi chễm chệ trên đầu voi"
+        },
+        {
+          "luc": "khó coi",
+          "gi": "Các quan che miệng, liếc nhau ngượng ngùng"
+        }
+      ],
+      "nguoi": [
+        "3 quan che miệng"
+      ],
+      "noi": "dưới khán đài vua",
+      "co": "trung",
+      "anh_sang": "day",
+      "tieng": "voi kêu lí nhí, xì xào"
+    },
+    {
+      "id": "tran_1904",
+      "loi": "Trận cuối cùng là năm một nghìn chín trăm linh bốn, thời vua Thành Thái.",
+      "kieu": "thoi_gian",
+      "viec": [
+        {
+          "luc": "cuối cùng",
+          "gi": "Quản tượng cưỡi voi tiến vào sân, hổ thu mình chờ sẵn"
+        },
+        {
+          "luc": "Thành Thái",
+          "gi": "Vua ngồi trên khán đài (nhìn từ sau lưng), người xem kín mặt tường"
+        }
+      ],
+      "nguoi": [
+        "vua nhìn từ sau lưng",
+        "lính cầm giáo",
+        "quản tượng trên cổ voi",
+        "người xem kín mặt tường"
+      ],
+      "noi": "sau lưng vua nhìn xuống sân",
+      "co": "toan",
+      "anh_sang": "day",
+      "tieng": "chân voi, đám đông rì rầm"
+    },
+    {
+      "id": "di_ngang",
+      "loi": "Voi thản nhiên đi ngang trước mặt hổ.",
+      "kieu": "doi_lap",
+      "viec": [
+        {
+          "luc": "đi ngang",
+          "gi": "Voi thong thả bước ngang, hổ nhe nanh gầm theo mà voi không thèm nhìn"
+        }
+      ],
+      "nguoi": [
+        "quản tượng cười"
+      ],
+      "noi": "giữa sân, sát con hổ",
+      "co": "trung",
+      "anh_sang": "day",
+      "tieng": "chân voi chậm, hổ gầm gừ"
+    },
+    {
+      "id": "vua_khen",
+      "loi": "Vua vừa khen voi gan dạ,",
+      "kieu": "cam_xuc",
+      "viec": [
+        {
+          "luc": "khen voi",
+          "gi": "Vua (nhìn từ sau lưng) giơ tay chỉ con voi dưới sân"
+        }
+      ],
+      "nguoi": [
+        "vua nhìn từ sau lưng",
+        "quản tượng dưới sân"
+      ],
+      "noi": "mép khán đài vua",
+      "co": "trung",
+      "anh_sang": "day",
+      "tieng": "tiếng trầm trồ"
+    },
+    {
+      "id": "nhay_1",
+      "loi": "hổ nhảy phắt lên trán voi.",
+      "kieu": "va_cham",
+      "viec": [
+        {
+          "luc": "nhảy phắt",
+          "gi": "Hổ phóng từ mặt đất lên"
+        },
+        {
+          "luc": "trán voi",
+          "gi": "Hổ bám chặt trán voi, voi khuỵu lùi"
+        }
+      ],
+      "nguoi": [
+        "quản tượng hoảng"
+      ],
+      "noi": "giữa sân nhìn ngang",
+      "co": "toan",
+      "anh_sang": "day",
+      "tieng": "vút, hổ gầm, voi rống"
+    },
+    {
+      "id": "hat_xuong",
+      "loi": "Voi lắc mạnh, hất xuống.",
+      "kieu": "hanh_dong",
+      "viec": [
+        {
+          "luc": "lắc mạnh",
+          "gi": "Voi lắc đầu dữ dội, hổ văng qua văng lại"
+        },
+        {
+          "luc": "hất xuống",
+          "gi": "Hổ lộn một vòng rơi xuống cỏ, chồm dậy nhe nanh"
+        }
+      ],
+      "nguoi": [
+        "quản tượng bám chặt"
+      ],
+      "noi": "trước đầu voi",
+      "co": "trung",
+      "anh_sang": "golden",
+      "tieng": "lắc, hổ rơi bịch"
+    },
+    {
+      "id": "nhay_2",
+      "loi": "Hổ lại nhảy lên lần nữa.",
+      "kieu": "va_cham",
+      "viec": [
+        {
+          "luc": "nhảy lên",
+          "gi": "Nhìn từ lưng voi: hổ há miệng phóng thẳng về phía người xem"
+        },
+        {
+          "luc": "lần nữa",
+          "gi": "Mặt hổ kín khung, hai chân bấu trán voi"
+        }
+      ],
+      "nguoi": [],
+      "noi": "trên lưng voi nhìn xuống",
+      "co": "can",
+      "anh_sang": "day",
+      "tieng": "hổ gầm lớn, va chạm"
+    },
+    {
+      "id": "ep_tuong",
+      "loi": "Voi rống lên, chạy tới tường, ép hổ vào đó.",
+      "kieu": "hanh_dong",
+      "viec": [
+        {
+          "luc": "rống lên",
+          "gi": "Voi giơ vòi rống"
+        },
+        {
+          "luc": "chạy tới tường",
+          "gi": "Voi chạy thẳng, hổ lùi dần về chân tường"
+        },
+        {
+          "luc": "ép hổ",
+          "gi": "Voi húc đầu ghì hổ vào tường gạch, bụi bung ra"
+        }
+      ],
+      "nguoi": [
+        "quản tượng",
+        "người xem trên tường"
+      ],
+      "noi": "dọc sân tới chân tường",
+      "co": "toan",
+      "anh_sang": "day",
+      "tieng": "voi rống, chân dồn, va tường"
+    },
+    {
+      "id": "voi_thang",
+      "loi": "Voi thắng.",
+      "kieu": "cam_xuc",
+      "viec": [
+        {
+          "luc": "Voi thắng",
+          "gi": "Voi giơ cao vòi, hổ nằm bẹp dưới đất, mặt tường reo hò"
+        }
+      ],
+      "nguoi": [
+        "quản tượng giơ tay",
+        "người xem reo"
+      ],
+      "noi": "chân tường nhìn từ dưới lên",
+      "co": "can",
+      "anh_sang": "day",
+      "tieng": "voi rống, đám đông reo"
+    },
+    {
+      "id": "duong_400",
+      "loi": "Cách đó chừng bốn trăm mét là điện Voi Ré,",
+      "kieu": "dinh_vi",
+      "viec": [
+        {
+          "luc": "bốn trăm mét",
+          "gi": "Từ mô hình Hổ Quyền, các chấm đỏ nối nhau chạy đi"
+        },
+        {
+          "luc": "điện Voi Ré",
+          "gi": "Chấm cuối tới nơi thì ngôi điện nhỏ mọc lên, Mèo Mệ chỉ vào"
+        }
+      ],
+      "nguoi": [
+        "Mèo Mệ"
+      ],
+      "noi": "bàn mô hình hai di tích",
+      "co": "toan",
+      "anh_sang": "day",
+      "tieng": "chấm rơi êm, điện mọc lên"
+    },
+    {
+      "id": "dien_tho",
+      "loi": "nơi thờ những con voi chiến. Voi thì có điện thờ.",
+      "kieu": "ben_trong",
+      "viec": [
+        {
+          "luc": "nơi thờ",
+          "gi": "Từ toàn cảnh chính điện tường vàng, máy tiến vào miếu có tượng voi đá; hai người dâng hương hai bên"
+        },
+        {
+          "luc": "có điện",
+          "gi": "Khói hương bay lên trước tượng voi"
+        }
+      ],
+      "nguoi": [
+        "2 người dâng hương"
+      ],
+      "noi": "sân điện Voi Ré, trước miếu Tượng",
+      "co": "trung",
+      "anh_sang": "day",
+      "tieng": "không gian tĩnh, gió nhẹ"
+    },
+    {
+      "id": "chuong_trong",
+      "loi": "Còn hổ, chỉ còn năm cái chuồng trống.",
+      "kieu": "dong_vang",
+      "viec": [
+        {
+          "luc": "năm cái chuồng",
+          "gi": "Năm cửa chuồng mở toang, bên trong tối và trống; khách cúi nhìn vào rồi lắc đầu"
+        }
+      ],
+      "nguoi": [
+        "2 khách tham quan"
+      ],
+      "noi": "dãy chuồng hổ rêu cũ",
+      "co": "toan",
+      "anh_sang": "day",
+      "tieng": "gió lùa",
+      "ly_do": "lời có “hổ” nhưng cố ý không có con hổ nào: chuồng trống"
+    },
+    {
+      "id": "la_ma",
+      "loi": "Nhiều người gọi đây là đấu trường La Mã của Việt Nam.",
+      "kieu": "so_sanh",
+      "viec": [
+        {
+          "luc": "Nhiều người",
+          "gi": "Mô hình Hổ Quyền mọc lên, hai khách giơ tay chỉ"
+        },
+        {
+          "luc": "La Mã",
+          "gi": "Đấu trường La Mã thu nhỏ mọc lên phía sau để so"
+        }
+      ],
+      "nguoi": [
+        "2 khách du lịch"
+      ],
+      "noi": "mặt bàn hai mô hình",
+      "co": "toan",
+      "anh_sang": "day",
+      "tieng": "đá đặt nặng hai lần"
+    },
+    {
+      "id": "ket",
+      "loi": "Nhưng ở đây, hổ vừa bước ra sân là đã thua rồi.",
+      "kieu": "doi_lap",
+      "viec": [
+        {
+          "luc": "vừa bước",
+          "gi": "Cửa chuồng kéo lên, hổ nhỏ bước ra nền sân mênh mông"
+        },
+        {
+          "luc": "đã thua",
+          "gi": "Bóng voi khổng lồ trùm lên hổ, hổ cụp tai ngồi xuống"
+        }
+      ],
+      "nguoi": [
+        "hàng lính cầm giáo"
+      ],
+      "noi": "cửa chuồng nhìn ra sân",
+      "co": "trung",
+      "anh_sang": "golden",
+      "tieng": "cửa gỗ, một bước chân, lặng"
+    }
+  ]
+}

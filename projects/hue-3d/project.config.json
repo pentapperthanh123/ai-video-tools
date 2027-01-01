@@ -696,13 +696,21 @@
       }
     },
     "ep15": {
-      "description": "Đúc năm 1823, rời Huế năm 1945, bị chôn, đào lên, sang Pháp rồi về nước với giá 6,1 triệu euro. Nhưng ấn đang ở Bắc Ninh, không ở Huế.",
+      "description": "Hổ Quyền xây năm 1830, hay được ví với đấu trường La Mã. Nhưng trước khi ra sân, hổ đã bị bỏ đói, bẻ nanh, rút móng. Vì sao phải ép hổ thua?",
       "show_subtitles": false,
       "audio_enabled": true,
+      "bgm": {
+        "mode": "library",
+        "file": "bgm_silent_clouds.wav",
+        "gain_db": -11.5,
+        "fade_in": 0.8,
+        "fade_out": 1.4,
+        "start_sec": 0.0
+      },
       "hashtags": [
         "hue",
-        "hoangdechibao",
-        "trieunguyen",
+        "hoquyen",
+        "vuaminhmang",
         "lichsuhue",
         "huecuatui"
       ],
@@ -716,7 +724,7 @@
         "opacity": 1
       },
       "publish_kit": {
-        "title": "Ấn vàng của vua Nguyễn, sao không nằm ở Huế?"
+        "title": "Đấu trường voi và hổ ở Huế: hổ vừa ra sân là đã thua"
       }
     },
     "ep16": {
@@ -744,13 +752,13 @@
       }
     },
     "ep17": {
-      "description": "Hổ Quyền xây năm 1830, hay được ví như đấu trường La Mã. Nhưng theo lời kể, con hổ đã bị bẻ nanh, tuốt móng trước khi ra sân đấu với voi.",
+      "description": "Đúc năm 1823, rời Huế năm 1945, bị chôn, đào lên, sang Pháp rồi về nước với giá 6,1 triệu euro. Nhưng ấn đang ở Bắc Ninh, không ở Huế.",
       "show_subtitles": false,
       "audio_enabled": true,
       "hashtags": [
         "hue",
-        "hoquyen",
-        "vuaminhmang",
+        "hoangdechibao",
+        "trieunguyen",
         "lichsuhue",
         "huecuatui"
       ],
@@ -764,7 +772,7 @@
         "opacity": 1
       },
       "publish_kit": {
-        "title": "Đấu trường voi và hổ ở Huế: trận nào cũng biết trước kết quả"
+        "title": "Ấn vàng của vua Nguyễn, sao không nằm ở Huế?"
       }
     },
     "ep18": {

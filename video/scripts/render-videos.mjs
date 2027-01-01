@@ -32,12 +32,13 @@ const FRAMES = arg("frames");
 if (args.includes("--frames") && (!FRAMES || FRAMES.startsWith("--"))) throw new Error('--frames needs ranges, e.g. "0-89,300-389" or "12s-15s"');
 const GL = arg("gl") || "angle";
 const LOG_LEVEL = arg("log");
-const CRF = arg("crf") ? Number(arg("crf")) : Number(process.env.STUDIO_CRF || 16);
+// Composition dimensions come from config/qa_profiles.json (720x1280 for 9:16 candidates); keep SCALE=1 so we don't double-scale.
+const CRF = arg("crf") ? Number(arg("crf")) : Number(process.env.STUDIO_CRF || (FAST_PREVIEW ? 25 : 18));
 const SCALE = arg("scale") ? Number(arg("scale")) : FAST_PREVIEW ? 0.45 : 1;
 // A preview or a partial render must never replace the final candidate.
 const SUFFIX = arg("suffix") || (FAST_PREVIEW ? "_preview" : FRAMES ? "_frames" : "");
 const X264_PRESET = arg("preset") || (FAST_PREVIEW ? "ultrafast" : process.env.STUDIO_X264_PRESET || "");
-const IMAGE_FORMAT = FAST_PREVIEW || SCALE < 1 ? "jpeg" : "png";
+const IMAGE_FORMAT = FAST_PREVIEW || SCALE < 1 || CRF >= 18 ? "jpeg" : "png";
 const OUT_ROOT = arg("out-root") ? path.resolve(process.cwd(), arg("out-root")) : null;
 const parsePropsArg = (raw) => {
   if (!raw) return null;
@@ -140,7 +141,8 @@ const main = async () => {
     const outPath = OUT_ROOT ? path.join(OUT_ROOT, outName(ep)) : path.join(projectPath(PROJECT, "episodes"), dirName, "out", outName(ep));
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     const started = Date.now();
-    const mergedProps = mergeProps(mergeProps(v.defaultProps, epProps), EXTRA_PROPS);
+    const previewProps = FAST_PREVIEW ? { previewFast: true, voiceoverSrc: "" } : null;
+    const mergedProps = mergeProps(mergeProps(mergeProps(v.defaultProps, previewProps), epProps), EXTRA_PROPS);
     const comp = await selectComposition({ serveUrl, id: v.id, inputProps: mergedProps });
     const ranges = FRAMES ? parseFrames(FRAMES, comp.fps, comp.durationInFrames) : null;
     const frameCount = ranges ? ranges.reduce((n, [a, b]) => n + b - a + 1, 0) : comp.durationInFrames;

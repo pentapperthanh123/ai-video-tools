@@ -111,6 +111,14 @@
       "notes": "Đối chiếu ngày 31/12/2026 với Trung tâm Lưu trữ quốc gia I, Phan Thanh Hải (Di sản văn hóa), Tuổi Trẻ (2021), Phụ Nữ TP.HCM (2026), Cổng TTĐT TP. Huế (2026-12). Giữ nguyên 'theo lệ' và 'bị đề nghị'; vẽ vua từ xa/sau lưng; không vẽ cảnh đánh roi."
     },
     {
+      "id": "ep15_lock",
+      "episode": "ep15",
+      "claim": "Năm 1750, chúa Nguyễn Phúc Khoát đi 12 thuyền ra cồn Dã Viên xem 40 voi đấu 18 hổ, không con hổ nào sống (Pierre Poivre kể). Hổ Quyền xây năm 1830 (Minh Mạng): hai vòng tường gạch, lòng sân 44 m, khán đài vua đối diện 5 chuồng hổ, cửa gỗ kéo dây từ trên. Trước đó đấu bên bờ sông Hương; chuyện kể năm 1829 hổ đứt dây bơi tới thuyền rồng, vua cầm sào đẩy ra. Hổ bị bỏ đói, bẻ nanh, rút móng. Năm 1822, Crawfurd và Finlayson (phái bộ Anh) xem một trận ở Sài Gòn: hổ bị rút móng, khâu miệng, buộc cọc, vẫn nhảy lên đầu voi, voi chạy. Trận cuối năm 1904 thời Thành Thái: voi đi ngang mặt hổ, vua khen, hổ hai lần nhảy lên trán voi, bị hất xuống rồi bị ép vào tường, voi thắng. Điện Voi Ré cách chừng 400 m, thờ voi chiến.",
+      "source": "projects/hue-3d/episodes/ep15/sources.facts.json",
+      "verified": true,
+      "notes": "Đối chiếu ngày 01/01/2027. Giữ “chuyện kể rằng”, “gần như”, “nhiều người gọi”. Trận 1822 ở Sài Gòn, không gắn vào Hổ Quyền. Vết thương vẽ kiểu hoạt hình (vết cào khép miệng, bầm tím), tăng dần theo trận, không máu chảy, không thịt hở, không xác hổ. Mức vết trong từng trận là minh họa; riêng voi bị thương ở trận 1822 có trong sách Finlayson. Không cận cảnh bẻ nanh (chỉ bóng trên tường); vua vẽ từ sau lưng hoặc từ xa."
+    },
+    {
       "id": "bonus_lock",
       "episode": "bonus_dau_thau_eiffel",
       "claim": "Năm 1897 có 5 hồ sơ dự thầu cầu Trường Tiền; Schneider và Letellier được giao ngày 23/11; Levallois-Perret (tiền thân Eiffel) bị loại; 1937 lấy lại tên Eiffel, đại tu 29 tháng, quay lại sửa những năm 1953, 1954. Không dùng: 2.000 franc, Công báo 5/11/1897 (không tìm được nguồn)",

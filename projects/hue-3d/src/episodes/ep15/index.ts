@@ -1,19 +1,25 @@
-// BẢN KHUNG: chưa thu giọng, cảnh là khối thô. Cách đưa vào sản xuất: projects/hue-3d/docs/ban-khung.md
-import { makeDraft } from "../draft";
-import { CHAPTERS } from "./beats";
-import { SETS } from "./set";
+import type React from "react";
+import type { EpisodeDef } from "@core/engine/types";
+import { makeEpisode3D } from "../make";
+import { Ep15Body, SETS } from "./Body";
+import { Ep15Cover } from "./Cover";
 import { COVER_SHOT, SHOTS } from "./shots";
-import { LINES } from "./texts";
 import { TIMING } from "./timing";
 
-export const EP15_3D = makeDraft({
+const base = makeEpisode3D({
   ep: "ep15",
-  name: "EP15-An-Vang-O-Bac-Ninh",
-  title: "Ấn vàng của vua Nguyễn, sao không nằm ở Huế?",
+  name: "EP15-Ho-Quyen",
+  title: "Đấu trường voi và hổ ở Huế: trận nào cũng biết trước kết quả",
   timing: TIMING,
-  chapters: CHAPTERS,
-  sets: SETS,
-  shots: SHOTS,
-  lines: LINES,
-  cover: { shot: COVER_SHOT.id, big: "ẤN VÀNG 10 KÝ", sub: "SAO KHÔNG Ở HUẾ?" },
+  body: { sets: SETS, shots: SHOTS, overlays: [] },
+  cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },
 });
+
+const OWN: Readonly<Record<string, React.FC>> = { "ep15-3d-body": Ep15Body, "ep15-3d-cover": Ep15Cover };
+export const EP15_3D: EpisodeDef = {
+  ...base,
+  srtPath: "",
+  endFade: false,
+  noEnterScale: true,
+  stills: base.stills.map((s) => ({ ...s, component: OWN[s.id] ?? s.component })),
+};

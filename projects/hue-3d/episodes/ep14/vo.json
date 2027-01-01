@@ -857,15 +857,18 @@
     {
       "id": "ep14-c8-s15",
       "chapter": "c8",
-      "displayText": "Lễ phát lịch còn giữ tới hết triều Nguyễn, năm 1945. Giờ mở điện thoại là biết ngày. Vậy mà mấy năm nay, cứ đầu năm mới, trước Ngọ Môn lại có lễ phát lịch như xưa.",
-      "spokenText": "Lễ phát lịch còn giữ tới hết triều Nguyễn, năm một nghìn chín trăm bốn mươi lăm. Giờ mở điện thoại là biết ngày. Vậy mà mấy năm nay, cứ đầu năm mới, trước Ngọ Môn lại có lễ phát lịch như xưa.",
-      "text": "Lễ phát lịch còn giữ tới hết triều Nguyễn, năm một nghìn chín trăm bốn mươi lăm. Giờ mở điện thoại là biết ngày. Vậy mà mấy năm nay, cứ đầu năm mới, trước Ngọ Môn lại có lễ phát lịch như xưa.",
+      "displayText": "Lễ phát lịch còn giữ tới hết triều Nguyễn, năm 1945. Giờ mở điện thoại là biết ngày. Vậy mà mấy năm gần đây, Huế nhiều lần tái hiện lễ phát lịch trước Ngọ Môn. Sáng nay, 1/1/2027, lễ ấy lại diễn ra, mở đầu Festival Huế 2027.",
+      "spokenText": "Lễ phát lịch còn giữ tới hết triều Nguyễn, năm một nghìn chín trăm bốn mươi lăm. Giờ mở điện thoại là biết ngày. Vậy mà mấy năm gần đây, Huế nhiều lần tái hiện lễ phát lịch trước Ngọ Môn. Sáng nay, mồng một tháng Một năm hai nghìn không trăm hai mươi bảy, lễ ấy lại diễn ra, mở đầu Festival Huế hai nghìn không trăm hai mươi bảy.",
+      "text": "Lễ phát lịch còn giữ tới hết triều Nguyễn, năm một nghìn chín trăm bốn mươi lăm. Giờ mở điện thoại là biết ngày. Vậy mà mấy năm gần đây, Huế nhiều lần tái hiện lễ phát lịch trước Ngọ Môn. Sáng nay, mồng một tháng Một năm hai nghìn không trăm hai mươi bảy, lễ ấy lại diễn ra, mở đầu Festival Huế hai nghìn không trăm hai mươi bảy.",
       "captions": [
         "Lễ phát lịch còn giữ",
         "tới hết triều Nguyễn, năm 1945.",
         "Giờ mở điện thoại là biết ngày.",
-        "Vậy mà mấy năm nay, cứ đầu năm mới,",
-        "trước Ngọ Môn lại có lễ phát lịch như xưa."
+        "Vậy mà mấy năm gần đây,",
+        "Huế nhiều lần tái hiện",
+        "lễ phát lịch trước Ngọ Môn.",
+        "Sáng nay, 1/1/2027, lễ ấy lại diễn ra,",
+        "mở đầu Festival Huế 2027."
       ],
       "phrases": [
         {
@@ -903,7 +906,24 @@
           }
         },
         {
-          "say": "Vậy mà mấy năm nay, cứ đầu năm mới, trước Ngọ Môn lại có lễ phát lịch như xưa.",
+          "say": "Vậy mà mấy năm gần đây, Huế nhiều lần tái hiện lễ phát lịch trước Ngọ Môn.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "kịch bản dài v2"
+          }
+        },
+        {
+          "say": "Sáng nay, mồng một tháng Một năm hai nghìn không trăm hai mươi bảy, lễ ấy lại diễn ra, mở đầu Festival Huế hai nghìn không trăm hai mươi bảy.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.86,

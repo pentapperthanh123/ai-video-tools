@@ -32,6 +32,7 @@ const BS_MAT_CACHE = new Map<string, THREE.Material>();
 const BS_COLORS: Readonly<Record<string, { color: string; phong?: boolean; spec?: string }>> = {
   BS_Gold: { color: "#f2bd35", phong: true, spec: "#ffe494" },
   BS_GoldBright: { color: "#ffd44f", phong: true, spec: "#fff2bd" },
+  BS_GoldDark: { color: "#b87e1c", phong: true, spec: "#f2bd35" },
   BS_SilkYellow: { color: "#f5c93f" },
   BS_Crimson: { color: "#c5342b" },
   BS_CrimsonDark: { color: "#7a231f" },
@@ -47,6 +48,7 @@ const BS_COLORS: Readonly<Record<string, { color: string; phong?: boolean; spec?
   BS_Ink: { color: "#241c22" },
   BS_PhoneBody: { color: "#282c38", phong: true, spec: "#808ca6" },
   BS_Skin: { color: "#f7cfa9" },
+  BS_Nail: { color: "#fde8dc", phong: true, spec: "#ffffff" },
   BS_TealAccent: { color: "#2d8a82" },
 };
 
@@ -127,7 +129,7 @@ const gate = (G: THREE.Group) => {
   const rail = (x0: number, z0: number, x1: number, z1: number) => {
     const L = Math.hypot(x1 - x0, z1 - z0), along = Math.abs(x1 - x0) > 0.1, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = along ? L : 0.3, d = along ? 0.3 : L;
     b.add(boxC(cx, Y + 0.06, cz, w + 0.3, 0.24, d + 0.3), flat("#e2d5b8")).add(boxC(cx, Y + 0.55, cz, w, 0.78, d, 1.6), parapet()).add(boxC(cx, Y + 1.0, cz, w + 0.12, 0.14, d + 0.12), flat("#efe4ca"));
-    for (let i = 0, n = Math.max(1, Math.round(L / 3.2)); i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n, z = z0 + ((z1 - z0) * i) / n; b.add(boxC(x, Y + 0.62, z, 0.42, 1.06, 0.42), flat("#efe4ca")).add(new THREE.SphereGeometry(0.17, 8, 6).translate(x, Y + 1.26, z), flat("#d9c9a6")); }
+    for (let i = 0, n = L > 10 ? 7 : Math.max(1, Math.round(L / 3.2)); i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n, z = z0 + ((z1 - z0) * i) / n; b.add(boxC(x, Y + 0.62, z, 0.42, 1.06, 0.42), flat("#efe4ca")).add(new THREE.SphereGeometry(0.17, 8, 6).translate(x, Y + 1.26, z), flat("#d9c9a6")); }
   };
   rail(-AX, -0.05, AX, -0.05);
   for (const s of [-1, 1]) { rail(s * AX, 0, s * AX, AZ - 0.15); rail(s * AX, AZ - 0.15, s * 16, AZ - 0.15); rail(s * 15.9, -6, s * 15.9, AZ - 0.15); }
@@ -152,12 +154,45 @@ const gate = (G: THREE.Group) => {
   // back wall of the middle pavilion: hidden when the lens stands behind the king
   const back = new THREE.Group(), k = new Batch();
   k.add(boxC(0, Y + 1.7, -4.7, 8.6, 3.1, 0.14, 2), panel()); k.build(back); G.add(back);
-  // ground, the king's way, lawns
-  const g = new Batch(), grass = flat("#7fb25a");
-  g.add(new THREE.PlaneGeometry(420, 420).rotateX(-Math.PI / 2).translate(0, -0.06, 0), grass).add(box(-22, -0.05, -40, 22, 0, 62, 4), pave()).add(box(-1.55, 0, 0.3, 1.55, 0.02, 62, 0), flat("#e9c98f"));
-  for (const s of [-1, 1]) { g.add(box(s * 1.55 - 0.1, 0, 0.3, s * 1.55 + 0.1, 0.05, 62, 0), flat("#b5543a")); grove(g, [s * 28, 0, -14], [s * 30, 0, 50], 10, { wide: 6, s: 1.1, seed: 4 + s, kinds: ["round", "phuong", "tall"] }); }
-  for (const x of [-20, -9, 9, 20]) tree(g, x, 0, -24, { kind: "round", s: 1.1 });
-  g.add(boxC(0, 2.2, -34, 60, 4.4, 1.2, 4), W);
+  // ground, Hồ Kim Thủy twin square ponds + Cầu Trung Đạo + outer side bridges, lawns, rear Thái Hòa Citadel!
+  const g = new Batch(), grass = flat("#7fb25a"), water = lam("pl:water", () => ({ color: "#3d7a6c" }), 0.75), coping = flat("#d9ccb0");
+  g.add(new THREE.PlaneGeometry(420, 420).rotateX(-Math.PI / 2).translate(0, -0.06, 0), grass);
+  // Courtyard pavement split cleanly around twin sunken Citadel lakes (`|x| in [2.6..14.6], z in [25.5..42.5]`)
+  g.add(box(-22, -0.05, -40, 22, 0, 25.5, 4), pave())
+    .add(box(-22, -0.05, 42.5, 22, 0, 68, 4), pave())
+    .add(box(-2.6, -0.05, 25.5, 2.6, 0, 42.5, 4), pave())
+    .add(box(-22, -0.05, 25.5, -14.6, 0, 42.5, 4), pave())
+    .add(box(14.6, -0.05, 25.5, 22, 0, 42.5, 4), pave())
+    .add(box(-1.55, 0, 0.3, 1.55, 0.02, 66, 0), flat("#e9c98f"));
+  // Twin jade-emerald square Hồ Kim Thủy ponds with stone retaining walls & low carved balustrades + 3 bridges!
+  for (const s of [-1, 1]) {
+    const x0 = s > 0 ? 2.6 : -14.6, x1 = s > 0 ? 14.6 : -2.6, cx = (x0 + x1) / 2;
+    g.add(box(x0, -0.055, 25.5, x1, -0.015, 42.5, 0), water)
+      .add(boxC(cx, -0.04, 25.5, 12.2, 0.25, 0.35), dim)
+      .add(boxC(cx, -0.04, 42.5, 12.2, 0.25, 0.35), dim)
+      .add(boxC(x0, -0.04, 34.0, 0.35, 0.25, 17.2), dim)
+      .add(boxC(x1, -0.04, 34.0, 0.35, 0.25, 17.2), dim);
+    for (const bx of [s * 2.45, s * 14.75]) {
+      g.add(boxC(bx, 0.32, 34.0, 0.24, 0.64, 17.4), coping);
+      for (let z = 25.5; z <= 42.5; z += 4.25) g.add(boxC(bx, 0.44, z, 0.34, 0.88, 0.34), coping);
+    }
+    for (const bz of [25.35, 42.65]) {
+      g.add(boxC(cx, 0.32, bz, 12.4, 0.64, 0.24), coping);
+      for (let x = 2.6; x <= 14.6; x += 4.0) g.add(boxC(s * x, 0.44, bz, 0.34, 0.88, 0.34), coping);
+    }
+    g.add(box(s * 1.55 - 0.1, 0, 0.3, s * 1.55 + 0.1, 0.05, 66, 0), flat("#b5543a"));
+    grove(g, [s * 25, 0, -24], [s * 28, 0, 56], 14, { wide: 8, s: 1.15, seed: 4 + s, kinds: ["round", "phuong", "tall"] });
+  }
+  // Citadel rear backdrop behind Ngọ Môn (gilded Điện Thái Hòa silhouette + flanking courtyard walls + lush pine trees)
+  g.add(boxC(0, 2.2, -34, 60, 4.4, 1.2, 4), W)
+    .add(boxC(0, 1.8, -22, 16, 3.6, 5.2, 3), flat("#a8322a"))
+    .add(boxC(0, 0.02, -11, 28, 0.06, 9.5, 0), water);
+  roof(g, { x: 0, z: -22, w: 18.5, d: 7.4, y: 3.6, h: 3.1, up: 0.6, tile: TILE_Y() });
+  for (const s of [-1, 1]) {
+    g.add(boxC(s * 14, 1.5, -21, 9, 3.0, 4.0, 2), panel());
+    roof(g, { x: s * 14, z: -21, w: 11, d: 5.5, y: 3.0, h: 2.1, up: 0.45, tile: TILE_G() });
+  }
+  for (const x of [-24, -18, -9, 9, 18, 24]) tree(g, x, 0, -29, { kind: "round", s: 1.25 });
   g.build(G, { cast: true });
   const lanes: THREE.Mesh[] = [];
   const L = (geo: THREE.BufferGeometry, col: string) => { const m = new THREE.Mesh(geo, glow(col, 1.15)); m.visible = false; G.add(m); lanes.push(m); };
@@ -178,7 +213,7 @@ const office = (G: THREE.Group) => {
   const b = new Batch(), wood = flat("#a8683c"), dark = flat("#7a4327");
   b.add(box(-9, -0.1, -5, 9, 0, 9), flat("#b9784a"));
   for (let i = -8; i <= 8; i++) b.add(boxC(i, 0.005, 2, 0.035, 0.01, 14), flat("#8f5732"));
-  b.add(box(-9, 0, -5.2, 9, 6.2, -5), flat("#f0dcb4")).add(boxC(0, 0.5, -4.95, 18, 1.0, 0.12), dark).add(boxC(0, 5.2, -4.9, 18, 0.35, 0.3), dark);
+  b.add(box(-14, 0, -5.2, 14, 13, -5), flat("#f0dcb4")).add(boxC(0, 0.5, -4.95, 18, 1.0, 0.12), dark).add(boxC(0, 5.2, -4.9, 18, 0.35, 0.3), dark);
   for (const x of [-6.4, -2.7, 2.7, 6.4]) b.add(rod([x, 0, -4.4], [x, 6.2, -4.4], 0.2, 12), flat("#a8322a")).add(new THREE.CylinderGeometry(0.3, 0.34, 0.24, 12).translate(x, 0.12, -4.4), flat("#efe4ca"));
   const chart = new THREE.CircleGeometry(1.75, 48).translate(0, 3.2, -4.86); b.add(chart, lam("pl:stars", () => ({ map: starTex(), transparent: true }), 0.9)).add(new THREE.TorusGeometry(1.75, 0.09, 8, 48).translate(0, 3.2, -4.86), flat(C.gold));
   b.add(boxC(0, 5.45, -4.84, 3.1, 1.05, 0.14), flat(C.gold)).add(new THREE.PlaneGeometry(2.9, 0.96).translate(0, 5.45, -4.76), lam("pl:office", () => ({ map: officeTex() }), 0.8));

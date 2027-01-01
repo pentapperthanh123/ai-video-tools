@@ -1,11 +1,10 @@
 {
   "_doc": [
-    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep15-an-vang-vua-nguyen-o-bac-ninh/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
-    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md.",
-    "Phiên âm cần nghe lại: Paris đọc là Pa-ri; euro đọc là ơ-rô."
+    "EP15 (Hổ Quyền): lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep15-ho-quyen-tran-dau-dinh-san/script.md (bản khoảng 90 giây, duyệt 1/1/2027), giọng hai-dang toàn dân.",
+    "Đã đối chiếu dữ kiện với data/facts_lock.json#ep15_lock."
   ],
   "ep": "ep15",
-  "version": 0,
+  "version": 2,
   "engine": "vieneu",
   "voice": "hai-dang",
   "tempo": 1.0,
@@ -17,42 +16,58 @@
   "chapters": [
     {
       "id": "c1",
-      "title": "Không ở Huế"
+      "title": "Voi đấu với hổ"
     },
     {
       "id": "c2",
-      "title": "Dưới nền nhà đổ"
+      "title": "Trận đấu năm 1750"
     },
     {
       "id": "c3",
-      "title": "6,1 triệu euro"
+      "title": "Hổ bơi ra sông"
     },
     {
       "id": "c4",
-      "title": "Hai bên đều có lý"
+      "title": "Xây Hổ Quyền"
     },
     {
       "id": "c5",
-      "title": "Còn một quãng nữa?"
+      "title": "Trận đấu không cân"
+    },
+    {
+      "id": "c6",
+      "title": "Sao phải ép hổ thua?"
+    },
+    {
+      "id": "c7",
+      "title": "Trận cuối 1904"
+    },
+    {
+      "id": "c8",
+      "title": "Nơi thờ voi chiến"
+    },
+    {
+      "id": "c9",
+      "title": "Đấu trường La Mã?"
     }
   ],
   "scenes": [
     {
       "id": "ep15-c1-s1",
       "chapter": "c1",
-      "displayText": "Chiếc ấn vàng nặng hơn 10 ký của vua Nguyễn không nằm ở Huế. Nó đang ở Bắc Ninh, trong một bảo tàng tư nhân.",
-      "spokenText": "Chiếc ấn vàng nặng hơn mười ký của vua Nguyễn không nằm ở Huế. Nó đang ở Bắc Ninh, trong một bảo tàng tư nhân.",
-      "text": "Chiếc ấn vàng nặng hơn mười ký của vua Nguyễn không nằm ở Huế. Nó đang ở Bắc Ninh, trong một bảo tàng tư nhân.",
+      "displayText": "Ở Huế có một đấu trường, nơi voi đấu với hổ. Và gần như lần nào cũng vậy: hổ phải thua.",
+      "spokenText": "Ở Huế có một đấu trường, nơi voi đấu với hổ. Và gần như lần nào cũng vậy: hổ phải thua.",
+      "text": "Ở Huế có một đấu trường, nơi voi đấu với hổ. Và gần như lần nào cũng vậy: hổ phải thua.",
       "captions": [
-        "Chiếc ấn vàng nặng hơn 10 ký",
-        "của vua Nguyễn không nằm ở Huế.",
-        "Nó đang ở Bắc Ninh,",
-        "trong một bảo tàng tư nhân."
+        "Ở Huế có một đấu trường,",
+        "nơi voi đấu với hổ.",
+        "Và gần như lần nào cũng vậy:",
+        "hổ phải thua."
       ],
       "phrases": [
         {
-          "say": "Chiếc ấn vàng nặng hơn mười ký của vua Nguyễn không nằm ở Huế.",
-          "pause": 0.26,
+          "say": "Ở Huế có một đấu trường, nơi voi đấu với hổ.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
@@ -64,11 +79,237 @@
           "delivery": {
             "style": "mo_dau",
             "energy": 3,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "bản có nhân chứng"
           }
         },
         {
-          "say": "Nó đang ở Bắc Ninh, trong một bảo tàng tư nhân.",
+          "say": "Và gần như lần nào cũng vậy: hổ phải thua.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "bản có nhân chứng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.36
+    },
+    {
+      "id": "ep15-c2-s2",
+      "chapter": "c2",
+      "displayText": "Chuyện này có từ thời các chúa Nguyễn. Năm 1750, chúa Nguyễn Phúc Khoát đi 12 chiếc thuyền ra cồn Dã Viên xem đấu. Một người Pháp kể lại: 40 con voi, 18 con hổ. Hết trận, không còn con hổ nào sống.",
+      "spokenText": "Chuyện này có từ thời các chúa Nguyễn. Năm một nghìn bảy trăm năm mươi, chúa Nguyễn Phúc Khoát đi mười hai chiếc thuyền ra cồn Dã Viên xem đấu. Một người Pháp kể lại: bốn mươi con voi, mười tám con hổ. Hết trận, không còn con hổ nào sống.",
+      "text": "Chuyện này có từ thời các chúa Nguyễn. Năm một nghìn bảy trăm năm mươi, chúa Nguyễn Phúc Khoát đi mười hai chiếc thuyền ra cồn Dã Viên xem đấu. Một người Pháp kể lại: bốn mươi con voi, mười tám con hổ. Hết trận, không còn con hổ nào sống.",
+      "captions": [
+        "Chuyện này có từ thời các chúa Nguyễn.",
+        "Năm 1750, chúa Nguyễn Phúc Khoát",
+        "đi 12 chiếc thuyền",
+        "ra cồn Dã Viên xem đấu.",
+        "Một người Pháp kể lại:",
+        "40 con voi, 18 con hổ.",
+        "Hết trận, không còn con hổ nào sống."
+      ],
+      "phrases": [
+        {
+          "say": "Chuyện này có từ thời các chúa Nguyễn.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản 90 giây"
+          }
+        },
+        {
+          "say": "Năm một nghìn bảy trăm năm mươi, chúa Nguyễn Phúc Khoát đi mười hai chiếc thuyền ra cồn Dã Viên xem đấu.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản 90 giây"
+          }
+        },
+        {
+          "say": "Một người Pháp kể lại: bốn mươi con voi, mười tám con hổ.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản 90 giây"
+          }
+        },
+        {
+          "say": "Hết trận, không còn con hổ nào sống.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "bản 90 giây"
+          }
+        }
+      ],
+      "gap_after_sec": 0.36
+    },
+    {
+      "id": "ep15-c3-s3",
+      "chapter": "c3",
+      "displayText": "Trước kia, người ta đấu ngay bên bờ sông Hương. Chuyện kể rằng năm 1829, hổ giật đứt dây, nhảy xuống nước, bơi thẳng tới thuyền rồng. Vua Minh Mạng phải cầm sào đẩy nó ra.",
+      "spokenText": "Trước kia, người ta đấu ngay bên bờ sông Hương. Chuyện kể rằng năm một nghìn tám trăm hai mươi chín, hổ giật đứt dây, nhảy xuống nước, bơi thẳng tới thuyền rồng. Vua Minh Mạng phải cầm sào đẩy nó ra.",
+      "text": "Trước kia, người ta đấu ngay bên bờ sông Hương. Chuyện kể rằng năm một nghìn tám trăm hai mươi chín, hổ giật đứt dây, nhảy xuống nước, bơi thẳng tới thuyền rồng. Vua Minh Mạng phải cầm sào đẩy nó ra.",
+      "captions": [
+        "Trước kia, người ta đấu",
+        "ngay bên bờ sông Hương.",
+        "Chuyện kể rằng năm 1829,",
+        "hổ giật đứt dây, nhảy xuống nước,",
+        "bơi thẳng tới thuyền rồng.",
+        "Vua Minh Mạng phải cầm sào",
+        "đẩy nó ra."
+      ],
+      "phrases": [
+        {
+          "say": "Trước kia, người ta đấu ngay bên bờ sông Hương.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản có nhân chứng"
+          }
+        },
+        {
+          "say": "Chuyện kể rằng năm một nghìn tám trăm hai mươi chín, hổ giật đứt dây, nhảy xuống nước, bơi thẳng tới thuyền rồng.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "bản có nhân chứng"
+          }
+        },
+        {
+          "say": "Vua Minh Mạng phải cầm sào đẩy nó ra.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "bản có nhân chứng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.36
+    },
+    {
+      "id": "ep15-c4-s4",
+      "chapter": "c4",
+      "displayText": "Năm sau, vua cho xây Hổ Quyền. Tường gạch hai vòng, lòng sân rộng 44 mét. Bên này vua ngồi, bên kia là 5 chuồng hổ, cửa kéo bằng dây từ trên mặt tường.",
+      "spokenText": "Năm sau, vua cho xây Hổ Quyền. Tường gạch hai vòng, lòng sân rộng bốn mươi bốn mét. Bên này vua ngồi, bên kia là năm chuồng hổ, cửa kéo bằng dây từ trên mặt tường.",
+      "text": "Năm sau, vua cho xây Hổ Quyền. Tường gạch hai vòng, lòng sân rộng bốn mươi bốn mét. Bên này vua ngồi, bên kia là năm chuồng hổ, cửa kéo bằng dây từ trên mặt tường.",
+      "captions": [
+        "Năm sau, vua cho xây Hổ Quyền.",
+        "Tường gạch hai vòng,",
+        "lòng sân rộng 44 mét.",
+        "Bên này vua ngồi,",
+        "bên kia là 5 chuồng hổ,",
+        "cửa kéo bằng dây từ trên mặt tường."
+      ],
+      "phrases": [
+        {
+          "say": "Năm sau, vua cho xây Hổ Quyền.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản có nhân chứng"
+          }
+        },
+        {
+          "say": "Tường gạch hai vòng, lòng sân rộng bốn mươi bốn mét.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản có nhân chứng"
+          }
+        },
+        {
+          "say": "Bên này vua ngồi, bên kia là năm chuồng hổ, cửa kéo bằng dây từ trên mặt tường.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.86,
@@ -80,415 +321,45 @@
           "take": 1,
           "delivery": {
             "style": "ke",
-            "energy": 3,
-            "why": "nháp, chỉnh khi thu giọng"
+            "energy": 2,
+            "why": "bản có nhân chứng"
           }
         }
       ],
-      "gap_after_sec": 0.2
+      "gap_after_sec": 0.36
     },
     {
-      "id": "ep15-c1-s2",
-      "chapter": "c1",
-      "displayText": "Ấn tên là Hoàng đế chi bảo, đúc năm 1823, thời vua Minh Mạng. Năm 1945, vua Bảo Đại trao ấn ở Ngọ Môn. Từ đó, nó bắt đầu lưu lạc.",
-      "spokenText": "Ấn tên là Hoàng đế chi bảo, đúc năm một nghìn tám trăm hai mươi ba, thời vua Minh Mạng. Năm một nghìn chín trăm bốn mươi lăm, vua Bảo Đại trao ấn ở Ngọ Môn. Từ đó, nó bắt đầu lưu lạc.",
-      "text": "Ấn tên là Hoàng đế chi bảo, đúc năm một nghìn tám trăm hai mươi ba, thời vua Minh Mạng. Năm một nghìn chín trăm bốn mươi lăm, vua Bảo Đại trao ấn ở Ngọ Môn. Từ đó, nó bắt đầu lưu lạc.",
-      "captions": [
-        "Ấn tên là Hoàng đế chi bảo,",
-        "đúc năm 1823, thời vua Minh Mạng.",
-        "Năm 1945,",
-        "vua Bảo Đại trao ấn ở Ngọ Môn.",
-        "Từ đó, nó bắt đầu lưu lạc."
-      ],
-      "phrases": [
-        {
-          "say": "Ấn tên là Hoàng đế chi bảo, đúc năm một nghìn tám trăm hai mươi ba, thời vua Minh Mạng.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Năm một nghìn chín trăm bốn mươi lăm, vua Bảo Đại trao ấn ở Ngọ Môn.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Từ đó, nó bắt đầu lưu lạc.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.32
-    },
-    {
-      "id": "ep15-c2-s3",
-      "chapter": "c2",
-      "displayText": "Năm 1952, lính Pháp đào nền một ngôi nhà đổ ở Nghĩa Đô, Hà Nội. Dưới đất là hai chiếc hộp, bên trong có ấn và kiếm.",
-      "spokenText": "Năm một nghìn chín trăm năm mươi hai, lính Pháp đào nền một ngôi nhà đổ ở Nghĩa Đô, Hà Nội. Dưới đất là hai chiếc hộp, bên trong có ấn và kiếm.",
-      "text": "Năm một nghìn chín trăm năm mươi hai, lính Pháp đào nền một ngôi nhà đổ ở Nghĩa Đô, Hà Nội. Dưới đất là hai chiếc hộp, bên trong có ấn và kiếm.",
-      "captions": [
-        "Năm 1952,",
-        "lính Pháp đào nền một",
-        "ngôi nhà đổ ở Nghĩa Đô, Hà Nội.",
-        "Dưới đất là hai chiếc hộp,",
-        "bên trong có ấn và kiếm."
-      ],
-      "phrases": [
-        {
-          "say": "Năm một nghìn chín trăm năm mươi hai, lính Pháp đào nền một ngôi nhà đổ ở Nghĩa Đô, Hà Nội.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Dưới đất là hai chiếc hộp, bên trong có ấn và kiếm.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.2
-    },
-    {
-      "id": "ep15-c2-s4",
-      "chapter": "c2",
-      "displayText": "Ấn được giao lại cho phía Bảo Đại. Năm sau, thứ phi Mộng Điệp mang cả hai sang Pháp.",
-      "spokenText": "Ấn được giao lại cho phía Bảo Đại. Năm sau, thứ phi Mộng Điệp mang cả hai sang Pháp.",
-      "text": "Ấn được giao lại cho phía Bảo Đại. Năm sau, thứ phi Mộng Điệp mang cả hai sang Pháp.",
-      "captions": [
-        "Ấn được giao lại cho phía Bảo Đại.",
-        "Năm sau,",
-        "thứ phi Mộng Điệp mang cả hai sang Pháp."
-      ],
-      "phrases": [
-        {
-          "say": "Ấn được giao lại cho phía Bảo Đại.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Năm sau, thứ phi Mộng Điệp mang cả hai sang Pháp.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.32
-    },
-    {
-      "id": "ep15-c3-s5",
-      "chapter": "c3",
-      "displayText": "Gần 70 năm sau, ấn suýt lên sàn đấu giá ở Paris. Phiên đấu dừng lại để Việt Nam thương lượng.",
-      "spokenText": "Gần bảy mươi năm sau, ấn suýt lên sàn đấu giá ở Pa-ri. Phiên đấu dừng lại để Việt Nam thương lượng.",
-      "text": "Gần bảy mươi năm sau, ấn suýt lên sàn đấu giá ở Pa-ri. Phiên đấu dừng lại để Việt Nam thương lượng.",
-      "captions": [
-        "Gần 70 năm sau,",
-        "ấn suýt lên sàn đấu giá ở Paris.",
-        "Phiên đấu dừng lại để",
-        "Việt Nam thương lượng."
-      ],
-      "phrases": [
-        {
-          "say": "Gần bảy mươi năm sau, ấn suýt lên sàn đấu giá ở Pa-ri.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Phiên đấu dừng lại để Việt Nam thương lượng.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.2
-    },
-    {
-      "id": "ep15-c3-s6",
-      "chapter": "c3",
-      "displayText": "Người bỏ tiền là một nhà sưu tập ở Bắc Ninh. Tổng cộng 6,1 triệu euro, hơn 153 tỷ đồng. Cuối năm 2024, ấn được công nhận bảo vật quốc gia.",
-      "spokenText": "Người bỏ tiền là một nhà sưu tập ở Bắc Ninh. Tổng cộng sáu phẩy một triệu ơ-rô, hơn một trăm năm mươi ba tỷ đồng. Cuối năm hai nghìn không trăm hai mươi bốn, ấn được công nhận bảo vật quốc gia.",
-      "text": "Người bỏ tiền là một nhà sưu tập ở Bắc Ninh. Tổng cộng sáu phẩy một triệu ơ-rô, hơn một trăm năm mươi ba tỷ đồng. Cuối năm hai nghìn không trăm hai mươi bốn, ấn được công nhận bảo vật quốc gia.",
-      "captions": [
-        "Người bỏ tiền là một",
-        "nhà sưu tập ở Bắc Ninh.",
-        "Tổng cộng 6,1 triệu euro,",
-        "hơn 153 tỷ đồng.",
-        "Cuối năm 2024,",
-        "ấn được công nhận bảo vật quốc gia."
-      ],
-      "phrases": [
-        {
-          "say": "Người bỏ tiền là một nhà sưu tập ở Bắc Ninh.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Tổng cộng sáu phẩy một triệu ơ-rô, hơn một trăm năm mươi ba tỷ đồng.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Cuối năm hai nghìn không trăm hai mươi bốn, ấn được công nhận bảo vật quốc gia.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.32
-    },
-    {
-      "id": "ep15-c4-s7",
-      "chapter": "c4",
-      "displayText": "Có thể nói, ấn của vua thì nên về lại chỗ vua dùng. Cũng có thể nói, không ai bỏ tiền thì chưa chắc ấn đã về nước.",
-      "spokenText": "Có thể nói, ấn của vua thì nên về lại chỗ vua dùng. Cũng có thể nói, không ai bỏ tiền thì chưa chắc ấn đã về nước.",
-      "text": "Có thể nói, ấn của vua thì nên về lại chỗ vua dùng. Cũng có thể nói, không ai bỏ tiền thì chưa chắc ấn đã về nước.",
-      "captions": [
-        "Có thể nói,",
-        "ấn của vua thì nên về lại chỗ vua dùng.",
-        "Cũng có thể nói,",
-        "không ai bỏ tiền thì",
-        "chưa chắc ấn đã về nước."
-      ],
-      "phrases": [
-        {
-          "say": "Có thể nói, ấn của vua thì nên về lại chỗ vua dùng.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Cũng có thể nói, không ai bỏ tiền thì chưa chắc ấn đã về nước.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.2
-    },
-    {
-      "id": "ep15-c4-s8",
-      "chapter": "c4",
-      "displayText": "Theo thỏa thuận, khi chủ sở hữu không giữ nữa, ấn chỉ được chuyển cho Nhà nước.",
-      "spokenText": "Theo thỏa thuận, khi chủ sở hữu không giữ nữa, ấn chỉ được chuyển cho Nhà nước.",
-      "text": "Theo thỏa thuận, khi chủ sở hữu không giữ nữa, ấn chỉ được chuyển cho Nhà nước.",
-      "captions": [
-        "Theo thỏa thuận,",
-        "khi chủ sở hữu không giữ nữa,",
-        "ấn chỉ được chuyển cho Nhà nước."
-      ],
-      "phrases": [
-        {
-          "say": "Theo thỏa thuận, khi chủ sở hữu không giữ nữa, ấn chỉ được chuyển cho Nhà nước.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.32
-    },
-    {
-      "id": "ep15-c5-s9",
+      "id": "ep15-c5-s5",
       "chapter": "c5",
-      "displayText": "Từ Paris, ấn đã về tới Việt Nam. Theo bạn, nó có nên đi thêm một quãng nữa, về tới Huế?",
-      "spokenText": "Từ Pa-ri, ấn đã về tới Việt Nam. Theo bạn, nó có nên đi thêm một quãng nữa, về tới Huế?",
-      "text": "Từ Pa-ri, ấn đã về tới Việt Nam. Theo bạn, nó có nên đi thêm một quãng nữa, về tới Huế?",
+      "displayText": "Tường thì chắc, nhưng trận đấu thì không cân. Hổ bị bỏ đói, bẻ nanh, rút móng trước khi ra sân.",
+      "spokenText": "Tường thì chắc, nhưng trận đấu thì không cân. Hổ bị bỏ đói, bẻ nanh, rút móng trước khi ra sân.",
+      "text": "Tường thì chắc, nhưng trận đấu thì không cân. Hổ bị bỏ đói, bẻ nanh, rút móng trước khi ra sân.",
       "captions": [
-        "Từ Paris, ấn đã về tới Việt Nam.",
-        "Theo bạn,",
-        "nó có nên đi thêm một quãng nữa,",
-        "về tới Huế?"
+        "Tường thì chắc,",
+        "nhưng trận đấu thì không cân.",
+        "Hổ bị bỏ đói, bẻ nanh,",
+        "rút móng trước khi ra sân."
       ],
       "phrases": [
         {
-          "say": "Từ Pa-ri, ấn đã về tới Việt Nam.",
-          "pause": 0.26,
+          "say": "Tường thì chắc, nhưng trận đấu thì không cân.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "ket",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "bản có nhân chứng"
           }
         },
         {
-          "say": "Theo bạn, nó có nên đi thêm một quãng nữa, về tới Huế?",
+          "say": "Hổ bị bỏ đói, bẻ nanh, rút móng trước khi ra sân.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.86,
@@ -496,16 +367,445 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản có nhân chứng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.3
+    },
+    {
+      "id": "ep15-c5-s6",
+      "chapter": "c5",
+      "displayText": "Chuyện này không riêng gì ở Huế. Năm 1822, hai người trong phái bộ Anh được mời xem voi đấu hổ ở Sài Gòn. Họ ghi lại: hổ bị rút móng, khâu miệng, buộc vào cọc. Vậy mà nó vẫn nhảy được lên đầu voi. Voi sợ quá, bỏ chạy.",
+      "spokenText": "Chuyện này không riêng gì ở Huế. Năm một nghìn tám trăm hai mươi hai, hai người trong phái bộ Anh được mời xem voi đấu hổ ở Sài Gòn. Họ ghi lại: hổ bị rút móng, khâu miệng, buộc vào cọc. Vậy mà nó vẫn nhảy được lên đầu voi. Voi sợ quá, bỏ chạy.",
+      "text": "Chuyện này không riêng gì ở Huế. Năm một nghìn tám trăm hai mươi hai, hai người trong phái bộ Anh được mời xem voi đấu hổ ở Sài Gòn. Họ ghi lại: hổ bị rút móng, khâu miệng, buộc vào cọc. Vậy mà nó vẫn nhảy được lên đầu voi. Voi sợ quá, bỏ chạy.",
+      "captions": [
+        "Chuyện này không riêng gì ở Huế.",
+        "Năm 1822, hai người trong phái bộ Anh",
+        "được mời xem voi đấu hổ ở Sài Gòn.",
+        "Họ ghi lại: hổ bị rút móng,",
+        "khâu miệng, buộc vào cọc.",
+        "Vậy mà nó vẫn nhảy được lên đầu voi.",
+        "Voi sợ quá, bỏ chạy."
+      ],
+      "phrases": [
+        {
+          "say": "Chuyện này không riêng gì ở Huế.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nói rõ vì sao nhắc Sài Gòn"
+          }
+        },
+        {
+          "say": "Năm một nghìn tám trăm hai mươi hai, hai người trong phái bộ Anh được mời xem voi đấu hổ ở Sài Gòn.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nói rõ vì sao nhắc Sài Gòn"
+          }
+        },
+        {
+          "say": "Họ ghi lại: hổ bị rút móng, khâu miệng, buộc vào cọc.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "nói rõ vì sao nhắc Sài Gòn"
+          }
+        },
+        {
+          "say": "Vậy mà nó vẫn nhảy được lên đầu voi.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "nói rõ vì sao nhắc Sài Gòn"
+          }
+        },
+        {
+          "say": "Voi sợ quá, bỏ chạy.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "nói rõ vì sao nhắc Sài Gòn"
+          }
+        }
+      ],
+      "gap_after_sec": 0.36
+    },
+    {
+      "id": "ep15-c6-s7",
+      "chapter": "c6",
+      "displayText": "Sao phải ép hổ thua? Vì thời đó, voi là sức mạnh của nhà vua, còn hổ là cái ác. Voi mà thua thì khó coi lắm.",
+      "spokenText": "Sao phải ép hổ thua? Vì thời đó, voi là sức mạnh của nhà vua, còn hổ là cái ác. Voi mà thua thì khó coi lắm.",
+      "text": "Sao phải ép hổ thua? Vì thời đó, voi là sức mạnh của nhà vua, còn hổ là cái ác. Voi mà thua thì khó coi lắm.",
+      "captions": [
+        "Sao phải ép hổ thua?",
+        "Vì thời đó, voi là sức mạnh",
+        "của nhà vua, còn hổ là cái ác.",
+        "Voi mà thua thì khó coi lắm."
+      ],
+      "phrases": [
+        {
+          "say": "Sao phải ép hổ thua?",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "hoi",
+            "energy": 3,
+            "why": "bản có nhân chứng"
+          }
+        },
+        {
+          "say": "Vì thời đó, voi là sức mạnh của nhà vua, còn hổ là cái ác.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "bản có nhân chứng"
+          }
+        },
+        {
+          "say": "Voi mà thua thì khó coi lắm.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản có nhân chứng"
           }
         }
       ],
-      "gap_after_sec": 0.2
+      "gap_after_sec": 0.36
+    },
+    {
+      "id": "ep15-c7-s8",
+      "chapter": "c7",
+      "displayText": "Trận cuối cùng là năm 1904, thời vua Thành Thái. Voi thản nhiên đi ngang trước mặt hổ. Vua vừa khen voi gan dạ, hổ nhảy phắt lên trán voi. Voi lắc mạnh, hất xuống. Hổ lại nhảy lên lần nữa. Voi rống lên, chạy tới tường, ép hổ vào đó. Voi thắng.",
+      "spokenText": "Trận cuối cùng là năm một nghìn chín trăm linh bốn, thời vua Thành Thái. Voi thản nhiên đi ngang trước mặt hổ. Vua vừa khen voi gan dạ, hổ nhảy phắt lên trán voi. Voi lắc mạnh, hất xuống. Hổ lại nhảy lên lần nữa. Voi rống lên, chạy tới tường, ép hổ vào đó. Voi thắng.",
+      "text": "Trận cuối cùng là năm một nghìn chín trăm linh bốn, thời vua Thành Thái. Voi thản nhiên đi ngang trước mặt hổ. Vua vừa khen voi gan dạ, hổ nhảy phắt lên trán voi. Voi lắc mạnh, hất xuống. Hổ lại nhảy lên lần nữa. Voi rống lên, chạy tới tường, ép hổ vào đó. Voi thắng.",
+      "captions": [
+        "Trận cuối cùng là năm 1904,",
+        "thời vua Thành Thái.",
+        "Voi thản nhiên đi ngang trước mặt hổ.",
+        "Vua vừa khen voi gan dạ,",
+        "hổ nhảy phắt lên trán voi.",
+        "Voi lắc mạnh, hất xuống.",
+        "Hổ lại nhảy lên lần nữa.",
+        "Voi rống lên, chạy tới tường,",
+        "ép hổ vào đó. Voi thắng."
+      ],
+      "phrases": [
+        {
+          "say": "Trận cuối cùng là năm một nghìn chín trăm linh bốn, thời vua Thành Thái.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản 90 giây"
+          }
+        },
+        {
+          "say": "Voi thản nhiên đi ngang trước mặt hổ.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản 90 giây"
+          }
+        },
+        {
+          "say": "Vua vừa khen voi gan dạ, hổ nhảy phắt lên trán voi.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "bản 90 giây"
+          }
+        },
+        {
+          "say": "Voi lắc mạnh, hất xuống.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "bản 90 giây"
+          }
+        },
+        {
+          "say": "Hổ lại nhảy lên lần nữa.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "bản 90 giây"
+          }
+        },
+        {
+          "say": "Voi rống lên, chạy tới tường, ép hổ vào đó.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "bản 90 giây"
+          }
+        },
+        {
+          "say": "Voi thắng.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản 90 giây"
+          }
+        }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep15-c8-s9",
+      "chapter": "c8",
+      "displayText": "Cách đó chừng 400 mét là điện Voi Ré, nơi thờ những con voi chiến. Voi thì có điện thờ. Còn hổ, chỉ còn 5 cái chuồng trống.",
+      "spokenText": "Cách đó chừng bốn trăm mét là điện Voi Ré, nơi thờ những con voi chiến. Voi thì có điện thờ. Còn hổ, chỉ còn năm cái chuồng trống.",
+      "text": "Cách đó chừng bốn trăm mét là điện Voi Ré, nơi thờ những con voi chiến. Voi thì có điện thờ. Còn hổ, chỉ còn năm cái chuồng trống.",
+      "captions": [
+        "Cách đó chừng 400 mét",
+        "là điện Voi Ré,",
+        "nơi thờ những con voi chiến.",
+        "Voi thì có điện thờ.",
+        "Còn hổ, chỉ còn 5 cái chuồng trống."
+      ],
+      "phrases": [
+        {
+          "say": "Cách đó chừng bốn trăm mét là điện Voi Ré, nơi thờ những con voi chiến.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản 90 giây"
+          }
+        },
+        {
+          "say": "Voi thì có điện thờ.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản 90 giây"
+          }
+        },
+        {
+          "say": "Còn hổ, chỉ còn năm cái chuồng trống.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản 90 giây"
+          }
+        }
+      ],
+      "gap_after_sec": 0.4
+    },
+    {
+      "id": "ep15-c9-s10",
+      "chapter": "c9",
+      "displayText": "Nhiều người gọi đây là đấu trường La Mã của Việt Nam. Nhưng ở đây, hổ vừa bước ra sân là đã thua rồi.",
+      "spokenText": "Nhiều người gọi đây là đấu trường La Mã của Việt Nam. Nhưng ở đây, hổ vừa bước ra sân là đã thua rồi.",
+      "text": "Nhiều người gọi đây là đấu trường La Mã của Việt Nam. Nhưng ở đây, hổ vừa bước ra sân là đã thua rồi.",
+      "captions": [
+        "Nhiều người gọi đây là",
+        "đấu trường La Mã của Việt Nam.",
+        "Nhưng ở đây, hổ vừa bước ra sân",
+        "là đã thua rồi."
+      ],
+      "phrases": [
+        {
+          "say": "Nhiều người gọi đây là đấu trường La Mã của Việt Nam.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "bản có nhân chứng"
+          }
+        },
+        {
+          "say": "Nhưng ở đây, hổ vừa bước ra sân là đã thua rồi.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 2,
+            "why": "bản có nhân chứng"
+          }
+        }
+      ],
+      "gap_after_sec": 0
     }
   ]
 }

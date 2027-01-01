@@ -76,7 +76,7 @@ export const blockout = (id: string, draw: (k: Blk) => void, fogScale = 2): SetD
 });
 
 // ---------------------------------------------------------------- masses used by several episodes
-/** Ngọ Môn: U-shaped base open toward +z, five ways through, the pavilion on top. Used by ep14, ep15, ep20 and ep24. */
+/** Ngọ Môn: U-shaped base open toward +z, five ways through, the pavilion on top. Used by ep14, ep17, ep20 and ep24. */
 export const drawNgoMon = (k: Blk, x = 0, z = 0) => {
   const brick = "#c9a27e", dark = "#5a4238", red = "#a63a2c";
   k.box(x, z, 58, 6, 14, brick).box(x - 24.5, z + 14, 9, 6, 16, brick).box(x + 24.5, z + 14, 9, 6, 16, brick);

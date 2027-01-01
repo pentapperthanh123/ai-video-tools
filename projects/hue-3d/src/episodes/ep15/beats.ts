@@ -1,33 +1,47 @@
-// ƯỚC TÍNH, chưa thu giọng: scripts/draft_timing.py ep15. tools/build_vo.py sẽ ghi lại bằng mốc thật. Không sửa tay.
+// Tự sinh từ episodes/ep15/vo.json bằng episodes/ep15/tools/build_vo.py. Không sửa tay.
+/** Giây tính từ đầu thân tập, khớp đúng tiếng được đọc (episodes/ep15/beats.map.json). */
 export const BEATS = {
-  c1_hon_muoi_ky: 0.807, // chữ lớn: HƠN 10 KÝ VÀNG
-  c1_khong_nam_o_hue: 1.943, // con dấu: KHÔNG Ở HUẾ
-  c1_bao_tang_tu_nhan: 4.466, // nhãn: Bắc Ninh · bảo tàng tư nhân
-  c1_hoang_de_chi_bao: 6.008, // chữ lớn: HOÀNG ĐẾ CHI BẢO
-  c1_tam_tram_hai_muoi_ba: 7.748, // nhãn: Đúc năm 1823 · vua Minh Mạng
-  c1_trao_an_o_ngo_mon: 12.268, // nhãn: 1945 · trao ấn ở Ngọ Môn
-  c2_chin_tram_nam_muoi_hai: 15.953, // chữ lớn: 1952
-  c2_nghia_do: 18.863, // nhãn: Nghĩa Đô, Hà Nội
-  c2_an_va_kiem: 22.018, // con dấu: ẤN VÀ KIẾM
-  c2_giao_lai_cho: 23.193, // nhãn: Giao lại cho phía Bảo Đại
-  c2_sang_phap: 26.558, // chữ lớn: 1953 → PHÁP
-  c3_gan_bay_muoi_nam: 27.268, // nhãn: Gần 70 năm sau
-  c3_phien_dau_dung_lai: 30.438, // con dấu: PARIS: DỪNG ĐẤU GIÁ
-  c3_nha_suu_tap: 33.368, // nhãn: Một nhà sưu tập ở Bắc Ninh
-  c3_sau_phay_mot: 35.188, // chữ lớn: 6,1 TRIỆU EURO
-  c3_mot_tram_nam_muoi_ba: 36.733, // nhãn: Hơn 153 tỷ đồng
-  c4_thi_nen_ve_lai: 43.523, // nhãn: Nên về chỗ vua dùng?
-  c4_khong_ai_bo_tien: 46.108, // nhãn: Không ai bỏ tiền thì sao?
-  c4_khong_giu_nua: 49.998, // nhãn: Khi không giữ nữa
-  c4_cho_nha_nuoc: 51.543, // chữ lớn: → NHÀ NƯỚC
-  c5_da_ve_toi_viet_nam: 53.408, // chữ lớn: ĐÃ VỀ VIỆT NAM
-  c5_them_mot_quang: 55.993, // con dấu: THÊM MỘT QUÃNG NỮA?
+  c1_voi_dau_ho: 1.503, // voi và hổ lao vào nhau; chữ lớn: VOI ĐẤU HỔ
+  c1_ho_phai_thua: 3.892, // con dấu: HỔ PHẢI THUA
+  c2_thuyen: 9.447, // đoàn thuyền chúa Nguyễn ra cồn
+  c2_40_voi: 12.628, // đàn voi dàn hàng
+  c2_18_ho: 13.529, // đàn hổ dàn hàng
+  c2_het_tran: 15.086, // bãi cồn vắng, chỉ còn dấu chân
+  c3_dut_day: 21.46, // dây buộc hổ đứt
+  c3_xuong_nuoc: 22.31, // hổ lao xuống sông
+  c3_day_ra: 25.506, // sào của vua đẩy hổ lùi
+  c4_hai_vong: 28.944, // hai vòng tường mọc lên
+  c4_44_met: 29.985, // dây đo căng ngang sân: 44 m
+  c4_nam_chuong: 32.385, // năm cửa chuồng
+  c4_keo_day: 33.312, // lính kéo dây, cửa gỗ nhấc lên
+  c5_khong_can: 36.394, // cân đòn nghiêng hẳn về phía voi
+  c5_be_nanh: 38.011, // bóng hổ trên tường mất nanh
+  c5_rut_mong: 38.663, // bóng vuốt biến mất
+  c5_buoc_coc: 48.055, // dây buộc hổ căng
+  c5_len_dau_voi: 49.99, // hổ nhảy lên đầu voi
+  c5_bo_chay: 51.706, // voi quay đầu chạy
+  c6_suc_manh: 55.012, // voi ngự bên cờ vua
+  c6_cai_ac: 56.613, // bóng hổ lớn trùm lên
+  c7_di_ngang: 62.886, // voi đi ngang trước mặt hổ
+  c7_nhay_1: 66.131, // hổ nhảy lên trán voi lần một
+  c7_hat_xuong: 67.749, // voi hất hổ văng ra
+  c7_nhay_2: 69.38, // lần hai
+  c7_ep_tuong: 71.569, // voi ép hổ vào chân tường
+  c7_voi_thang: 72.597, // voi giơ vòi
+  c8_voi_re: 74.887, // cổng điện Voi Ré
+  c8_chuong_trong: 79.444, // năm cửa chuồng mở trống
+  c9_la_ma: 82.162, // hai đấu trường cạnh nhau
+  c9_thua_roi: 85.261, // con dấu: ĐÃ THUA RỒI
 } as const;
 
 export const CHAPTERS = [
-  { id: "c1", title: "Không ở Huế", start: 0.0, end: 15.208 },
-  { id: "c2", title: "Dưới nền nhà đổ", start: 15.208, end: 27.108 },
-  { id: "c3", title: "6,1 triệu euro", start: 27.108, end: 42.013 },
-  { id: "c4", title: "Hai bên đều có lý", start: 42.013, end: 52.288 },
-  { id: "c5", title: "Còn một quãng nữa?", start: 52.288, end: 58.238 },
+  { id: "c1", title: "Voi đấu với hổ", start: 0.0, end: 4.785 },
+  { id: "c2", title: "Trận đấu năm 1750", start: 4.785, end: 16.605 },
+  { id: "c3", title: "Hổ bơi ra sông", start: 16.605, end: 26.225 },
+  { id: "c4", title: "Xây Hổ Quyền", start: 26.225, end: 34.74 },
+  { id: "c5", title: "Trận đấu không cân", start: 34.74, end: 52.43 },
+  { id: "c6", title: "Sao phải ép hổ thua?", start: 52.43, end: 58.815 },
+  { id: "c7", title: "Trận cuối 1904", start: 58.815, end: 73.355 },
+  { id: "c8", title: "Nơi thờ voi chiến", start: 73.355, end: 80.555 },
+  { id: "c9", title: "Đấu trường La Mã?", start: 80.555, end: 86.375 },
 ] as const;

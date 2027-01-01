@@ -41,7 +41,7 @@ Item nằm ở `content/<kênh>/<stage>/<YYYY-MM-DD>_<slug-khong-dau>/`, tạo b
 
 ## 4. Dựng video bằng code (Remotion & Three.js)
 
-- **Khung mặc định:** dọc `1080x1920`, `30fps` (`60fps` chỉ khi cảnh 3D chuyển động nhanh cần mượt).
+- **Khung mặc định:** thiết kế tọa độ `1080x1920`, `30fps` (`60fps` chỉ khi cảnh 3D chuyển động nhanh cần mượt); **candidate render xuất mặc định `720p` (`720x1280`, `--scale 2/3`, CRF `18`)** — chỉ xuất `1080p` (`--scale 1`) khi có yêu cầu riêng.
 - **Remotion:** `remotion-best-practices` là router; đọc tài liệu con khớp việc: `remotion-markup` (và `3d.md` khi có 3D), `remotion-captions`, `remotion-maps`, `remotion-render`. Kỹ thuật Three.js: router `threejs`.
 - **Three.js trong Remotion:**
   - Bọc cảnh bằng `<ThreeCanvas width={width} height={height}>`, không dùng `<Canvas>` của React Three Fiber.

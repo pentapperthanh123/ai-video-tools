@@ -56,7 +56,7 @@ export class HueWorld {
     return true;
   }
 
-  constructor(private defs: Readonly<Record<string, SetDef>>, mascotGltf: GLTF) {
+  constructor(private defs: Readonly<Record<string, SetDef>>, mascotGltf: GLTF, shadowSize = 2048) {
     const R = this.root;
     this.skyMat = new THREE.ShaderMaterial({
       uniforms: { c0: { value: new THREE.Color() }, c1: { value: new THREE.Color() }, c2: { value: new THREE.Color() },
@@ -81,7 +81,7 @@ export class HueWorld {
     this.hemi = new THREE.HemisphereLight("#cfe6ff", "#6c5c8c", 1.1);
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.6);
     this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(4096, 4096);
+    this.sun.shadow.mapSize.set(shadowSize, shadowSize);
     R.add(this.hemi, this.sun, this.sun.target);
     for (const k of Object.keys(LOOK) as (keyof typeof LOOK)[]) this.cloudMaps[k] = [0, 1, 2, 3].map((i) => cloudHD(i, LOOK[k].cloud));
     for (let i = 0; i < 11; i++) {

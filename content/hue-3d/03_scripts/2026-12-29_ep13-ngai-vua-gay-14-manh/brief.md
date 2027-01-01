@@ -4,7 +4,7 @@
 - **Chủ đề:** Ngai vua triều Nguyễn bị bẻ gãy và phục chế
 - **Sức hút dự đoán:** Rất cao: vụ việc cả nước biết, ngai thật mới trở lại tháng 6/2026 (đánh giá chủ quan, chưa có số liệu kênh)
 - **Lịch gợi ý:** Làm trước tiên
-- **Cảnh 3D:** Mới: nội thất điện Thái Hòa + ngai. Dùng lại được cho ep14, ep15.
+- **Cảnh 3D:** Mới: nội thất điện Thái Hòa + ngai. Dùng lại được cho ep14, ep17.
 - **Lưu ý an toàn:** Không nêu tên, không vẽ giống người gây ra vụ việc; không bình luận về bệnh lý hay bản án.
 
 ## Dữ kiện và nguồn (tra ngày 29/12/2026)

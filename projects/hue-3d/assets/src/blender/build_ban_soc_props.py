@@ -501,33 +501,174 @@ def build_an_vang(mats, keys, MI, root):
 
 
 # ---------------------------------------------------------------------------
-# 4. KHAY NÉN BẠC TRIỀU NGUYỄN 1842 (BS_NgoiBac1842)
+# 4. KHAY THỎI VÀNG TRIỀU NGUYỄN 1842 (BS_NgoiBac1842 -> Gleaming Imperial Gold Ingots!)
 # ---------------------------------------------------------------------------
+def _add_gold_ingot(bm, cx: float, cy: float, cz: float, w: float, d: float, h: float, MI, rot=(0.0, 0.0, 0.0), ribbon=False):
+    """Build one unmistakable curved boat-shaped imperial gold ingot (Thỏi vàng / Kim nguyên bảo)."""
+    m_tr = Matrix.Translation((cx, cy, cz)) @ Euler(rot).to_matrix().to_4x4()
+
+    def P(lx, ly, lz):
+        v = m_tr @ Vector((lx, ly, lz))
+        return (v.x, v.y, v.z)
+
+    # Compact oval pedestal foot (đế thỏi thuôn)
+    add_sphere(bm, *P(0, 0, h * 0.22), w * 0.28, d * 0.32, h * 0.24, 12, MI["BS_GoldDark"], rot=rot)
+    # Curved boat-shaped hull sweeping up into tall flared wings on both ends!
+    wing_pts = [
+        P(-w * 0.48, 0, h * 0.88),
+        P(-w * 0.28, 0, h * 0.44),
+        P(0.0, 0, h * 0.34),
+        P(w * 0.28, 0, h * 0.44),
+        P(w * 0.48, 0, h * 0.88),
+    ]
+    add_tube_along(bm, wing_pts, [d * 0.26, d * 0.38, d * 0.44, d * 0.38, d * 0.26], 12, MI["BS_Gold"])
+    # Upper upturned bright-gold boat rim flare
+    rim_pts = [
+        P(-w * 0.50, 0, h * 0.94),
+        P(-w * 0.28, 0, h * 0.55),
+        P(0.0, 0, h * 0.46),
+        P(w * 0.28, 0, h * 0.55),
+        P(w * 0.50, 0, h * 0.94),
+    ]
+    add_tube_along(bm, rim_pts, [d * 0.20, d * 0.34, d * 0.40, d * 0.34, d * 0.20], 12, MI["BS_GoldBright"])
+    # Classic round gold dome "belly" nestled cleanly in center of the boat ingot!
+    add_sphere(bm, *P(0, 0, h * 0.68), w * 0.20, d * 0.28, h * 0.26, 14, MI["BS_GoldBright"], rot=rot)
+    if ribbon:
+        add_box(bm, *P(0, 0, h * 0.45), w * 0.11, d * 0.84, h * 0.60, MI["BS_Crimson"], rot=rot, bevel=0.008)
+
+
 def build_ngoi_bac_1842(mats, keys, MI, root):
     bm = bmesh.new()
-    # Lacquered crimson-and-gold royal presentation tray (1.40 x 0.78m)
-    add_box(bm, 0, 0, 0.04, 1.38, 0.76, 0.055, MI["BS_Crimson"], bevel=0.012)
-    add_box(bm, 0, 0, 0.072, 1.28, 0.66, 0.018, MI["BS_SilkYellow"])
-    for sy in (-0.37, 0.37):
-        add_box(bm, 0, sy, 0.09, 1.42, 0.05, 0.075, MI["BS_Gold"], bevel=0.012)
-    for sx in (-0.69, 0.69):
-        add_box(bm, sx, 0, 0.09, 0.05, 0.78, 0.075, MI["BS_Gold"], bevel=0.012)
-    # 3 Boat-shaped Nguyễn silver ingots (Nén bạc hình thuyền — authentic sycee silhouette!)
-    for ix in (-0.42, 0.0, 0.42):
-        # Curved boat base + raised upturned wing tips + central stamped dome
-        boat_pts = [
-            (ix - 0.16, 0.0, 0.21),
-            (ix - 0.11, 0.0, 0.13),
-            (ix, 0.0, 0.115),
-            (ix + 0.11, 0.0, 0.13),
-            (ix + 0.16, 0.0, 0.21),
-        ]
-        add_tube_along(bm, boat_pts, [0.048, 0.076, 0.088, 0.076, 0.048], 14, MI["BS_Silver"])
-        add_box(bm, ix, 0.0, 0.12, 0.24, 0.16, 0.08, MI["BS_Silver"], bevel=0.025)
-        add_sphere(bm, ix, 0.0, 0.175, 0.068, 0.055, 0.042, 12, MI["BS_SilverBright"])
-        # Crimson imperial reward ribbon wrapped around center
-        add_box(bm, ix, 0.0, 0.13, 0.042, 0.185, 0.115, MI["BS_Crimson"], bevel=0.008)
+    # Ornate lacquered crimson-and-gold royal presentation tray (1.46 x 0.84m) with rich dark velvet cushion
+    add_box(bm, 0, 0, 0.04, 1.44, 0.82, 0.06, MI["BS_Crimson"], bevel=0.012)
+    add_box(bm, 0, 0, 0.078, 1.34, 0.72, 0.024, MI["BS_CrimsonDark"])
+    for sy in (-0.40, 0.40):
+        add_box(bm, 0, sy, 0.095, 1.48, 0.055, 0.085, MI["BS_Gold"], bevel=0.012)
+    for sx in (-0.73, 0.73):
+        add_box(bm, sx, 0, 0.095, 0.055, 0.84, 0.085, MI["BS_Gold"], bevel=0.012)
+    # Velvet-lined angled display riser cushion (tilted forward toward camera so tops & bevels gleam!)
+    add_box(bm, 0, 0.06, 0.135, 1.24, 0.56, 0.11, MI["BS_CrimsonDark"], rot=(0.24, 0.0, 0.0), bevel=0.014)
+    add_box(bm, 0, 0.06, 0.182, 1.20, 0.52, 0.018, MI["BS_SilkYellow"], rot=(0.24, 0.0, 0.0))
+
+    # Tier 1: 3 large gleaming 24K imperial gold ingots arrayed along front display slope!
+    for idx, ix in enumerate((-0.40, 0.0, 0.40)):
+        _add_gold_ingot(bm, ix, -0.05, 0.175, 0.34, 0.21, 0.145, MI, rot=(0.26, 0.0, (idx - 1) * 0.04), ribbon=(idx == 1))
+    # Tier 2: 2 gleaming stacked gold ingots nestled behind Tier 1
+    for ix in (-0.21, 0.21):
+        _add_gold_ingot(bm, ix, 0.14, 0.275, 0.33, 0.20, 0.14, MI, rot=(0.20, 0.0, 0.0), ribbon=False)
+    # Crowning central 6th gold ingot at summit of royal pyramid!
+    _add_gold_ingot(bm, 0.0, 0.14, 0.405, 0.34, 0.21, 0.145, MI, rot=(0.18, 0.0, 0.0), ribbon=True)
     finish_obj("BS_NgoiBac1842", bm, mats, keys, root)
+
+
+# ---------------------------------------------------------------------------
+# 4B. NGAI VÀNG TRIỀU NGUYỄN TRÊN LẦU NGŨ PHỤNG (`BS_NgaiVang`)
+# ---------------------------------------------------------------------------
+def _add_dragon_head_bs(bm, origin, fwd_dir, up_dir, scale: float, MI):
+    fwd = Vector(fwd_dir).normalized()
+    up = (Vector(up_dir) - fwd * Vector(up_dir).dot(fwd)).normalized()
+    right = fwd.cross(up).normalized()
+    ori = Vector(origin)
+
+    def P(rx, fy, uz):
+        v = ori + right * (rx * scale) + fwd * (fy * scale) + up * (uz * scale)
+        return (v.x, v.y, v.z)
+
+    # Snout & brow
+    add_tube_along(bm, [P(0, -0.06, 0.03), P(0, 0.12, 0.10), P(0, 0.28, 0.08), P(0, 0.39, 0.14)],
+                   [0.12 * scale, 0.10 * scale, 0.08 * scale, 0.05 * scale], 10, MI["BS_GoldBright"])
+    for s in (-1.0, 1.0):
+        add_sphere(bm, *P(s * 0.08, 0.34, 0.10), 0.038 * scale, 0.038 * scale, 0.038 * scale, 10, MI["BS_GoldBright"])
+        add_tube_along(bm, [P(s * 0.08, 0.32, 0.06), P(s * 0.17, 0.20, 0.01), P(s * 0.18, 0.02, 0.05)],
+                       [0.020 * scale, 0.015 * scale, 0.008 * scale], 8, MI["BS_Gold"])
+        add_tube_along(bm, [P(s * 0.08, 0.04, 0.14), P(s * 0.14, -0.10, 0.24), P(s * 0.12, -0.26, 0.36)],
+                       [0.028 * scale, 0.020 * scale, 0.008 * scale], 8, MI["BS_GoldDark"])
+        add_sphere(bm, *P(s * 0.10, 0.14, 0.11), 0.028 * scale, 0.028 * scale, 0.028 * scale, 8, MI["BS_Crimson"])
+    # Open lower jaw & bright pearl
+    add_tube_along(bm, [P(0, 0.02, -0.05), P(0, 0.20, -0.09), P(0, 0.36, -0.04)],
+                   [0.08 * scale, 0.065 * scale, 0.032 * scale], 8, MI["BS_GoldDark"])
+    add_sphere(bm, *P(0, 0.26, 0.01), 0.060 * scale, 0.060 * scale, 0.060 * scale, 10, MI["BS_GoldBright"])
+
+
+def build_ngai_vang(mats, keys, MI, root):
+    """Master-grade compact Nguyen Dynasty Golden Dragon Throne (`BS_NgaiVang`) — rich front & back carvings!"""
+    bm = bmesh.new()
+    # 1. Two-tier Imperial Vermilion & Gold Dais (Bệ nhị cấp: base z=0..0.54m)
+    add_box(bm, 0, 0, 0.15, 2.36, 1.80, 0.28, MI["BS_Crimson"], bevel=0.015)
+    add_box(bm, 0, 0, 0.29, 2.46, 1.90, 0.05, MI["BS_Gold"], bevel=0.012)
+    add_box(bm, 0, 0, 0.03, 2.44, 1.88, 0.06, MI["BS_WoodDark"], bevel=0.01)
+    add_box(bm, 0, 0, 0.43, 1.88, 1.44, 0.24, MI["BS_Crimson"], bevel=0.015)
+    add_box(bm, 0, 0, 0.55, 1.98, 1.54, 0.05, MI["BS_Gold"], bevel=0.012)
+    add_box(bm, 0, 0, 0.585, 1.76, 1.32, 0.025, MI["BS_CrimsonDark"])
+    # Ornamental gold filigree plaques wrapping both front & back risers
+    for ry in (-0.90, 0.90):
+        for rx in (-0.82, -0.30, 0.30, 0.82):
+            add_box(bm, rx, ry, 0.15, 0.34, 0.03, 0.16, MI["BS_GoldDark"], bevel=0.006)
+            add_sphere(bm, rx, ry + (0.015 if ry > 0 else -0.015), 0.15, 0.065, 0.025, 0.045, 10, MI["BS_GoldBright"])
+    # Front 2 ceremonial steps + flanking golden cheek balustrades & lotus finials (-Y = Three.js +Z front)
+    for k, (yf, zc, h) in enumerate(((-1.12, 0.14, 0.28), (-0.94, 0.27, 0.52))):
+        add_box(bm, 0, yf, zc, 0.96, 0.36, h, MI["BS_Crimson"], bevel=0.012)
+        add_box(bm, 0, yf, zc + h * 0.5, 1.02, 0.40, 0.04, MI["BS_Gold"], bevel=0.008)
+    for sx in (-1.0, 1.0):
+        add_tube_along(bm, [(sx * 0.56, -1.24, 0.30), (sx * 0.56, -0.76, 0.68)], [0.06, 0.06], 10, MI["BS_Gold"])
+        add_box(bm, sx * 0.56, -1.24, 0.18, 0.16, 0.18, 0.34, MI["BS_GoldDark"], bevel=0.01)
+        add_sphere(bm, sx * 0.56, -1.24, 0.42, 0.095, 0.095, 0.11, 10, MI["BS_GoldBright"])
+
+    # 2. Waisted Lotus Throne Plinth (Đế thắt cổ bồng: z=0.60..0.90) + 4 Cabriole Legs + Seat Cushion (z=1.18)
+    add_box(bm, 0, 0.04, 0.66, 1.38, 1.10, 0.10, MI["BS_GoldDark"], bevel=0.015)
+    add_box(bm, 0, 0.04, 0.77, 1.24, 0.96, 0.13, MI["BS_CrimsonDark"])
+    add_box(bm, 0, 0.04, 0.87, 1.34, 1.06, 0.09, MI["BS_Gold"], bevel=0.015)
+    for px in (-0.46, -0.16, 0.16, 0.46):
+        for py in (-0.45, 0.53):
+            add_sphere(bm, px, py, 0.77, 0.10, 0.038, 0.055, 10, MI["BS_GoldBright"])
+    for sx in (-1.0, 1.0):
+        for py in (-0.36, 0.44):
+            add_tube_along(bm, [(sx * 0.56, py, 0.88), (sx * 0.60, py, 1.02), (sx * 0.56, py, 1.16)], [0.085, 0.072, 0.068], 10, MI["BS_Gold"])
+    # Seat box + brocade silk cushion (top ~ z = 1.22)
+    add_box(bm, 0, 0.04, 1.06, 1.18, 0.92, 0.20, MI["BS_CrimsonDark"], bevel=0.015)
+    add_box(bm, 0, 0.04, 1.14, 1.24, 0.98, 0.07, MI["BS_Gold"], bevel=0.012)
+    add_box(bm, 0, 0.02, 1.20, 1.04, 0.82, 0.08, MI["BS_Crimson"], bevel=0.025)
+
+    # 3. Sculpted Dragon Armrests on both sides (x = +/-0.58)
+    for sx in (-1.0, 1.0):
+        arm_pts = [(sx * 0.58, 0.48, 1.72), (sx * 0.60, 0.18, 1.56), (sx * 0.60, -0.16, 1.52), (sx * 0.58, -0.44, 1.62)]
+        add_tube_along(bm, arm_pts, [0.072, 0.068, 0.068, 0.080], 12, MI["BS_Gold"])
+        add_box(bm, sx * 0.58, 0.04, 1.38, 0.048, 0.80, 0.28, MI["BS_CrimsonDark"], bevel=0.008)
+        for yb in (0.34, 0.04, -0.26):
+            add_cyl(bm, sx * 0.58, yb, 1.38, 0.036, 0.032, 0.38, 10, MI["BS_Gold"])
+            add_sphere(bm, sx * 0.58, yb, 1.38, 0.055, 0.055, 0.045, 10, MI["BS_GoldBright"])
+        add_tube_along(bm, [(sx * 0.58, -0.38, 1.14), (sx * 0.58, -0.42, 1.40), (sx * 0.58, -0.42, 1.58)], [0.07, 0.058, 0.062], 10, MI["BS_Gold"])
+        _add_dragon_head_bs(bm, (sx * 0.58, -0.45, 1.63), (0, -1, 0.08), (0, 0.08, 1), 0.55, MI)
+
+    # 4. Towering Sculpted Dragon Backrest (Lưng ngai chạm lọng 2 mặt + Chương rồng chầu nhật: up to z = 2.94m!)
+    for sx in (-1.0, 1.0):
+        add_tube_along(bm, [(sx * 0.58, 0.52, 1.16), (sx * 0.60, 0.54, 1.85), (sx * 0.61, 0.55, 2.48)], [0.075, 0.068, 0.062], 12, MI["BS_Gold"])
+        for zc, wc in ((2.35, 0.19), (2.06, 0.16), (1.76, 0.13)):
+            add_tube_along(bm, [(sx * 0.60, 0.54, zc - 0.08), (sx * (0.62 + wc), 0.53, zc), (sx * (0.58 + wc * 0.6), 0.53, zc + 0.09)],
+                           [0.040, 0.045, 0.028], 10, MI["BS_GoldBright"])
+    # Backrest frame + crimson lacquer panel + ornate dragon medallions on BOTH front AND back faces!
+    add_box(bm, 0, 0.54, 1.84, 1.16, 0.09, 1.30, MI["BS_CrimsonDark"], bevel=0.01)
+    add_box(bm, 0, 0.54, 1.84, 0.98, 0.11, 1.10, MI["BS_Crimson"], bevel=0.008)
+    add_box(bm, 0, 0.54, 2.44, 1.20, 0.12, 0.08, MI["BS_Gold"], bevel=0.01)
+    add_box(bm, 0, 0.54, 1.24, 1.20, 0.12, 0.08, MI["BS_GoldDark"], bevel=0.01)
+    for face_y in (0.48, 0.60):  # front (-Y) AND rear (+Y -> visible from behind in vua_ngoi!)
+        fy = 1.0 if face_y > 0.54 else -1.0
+        ring_pts = [(0.34 * math.cos(k * math.tau / 20), face_y, 1.86 + 0.34 * math.sin(k * math.tau / 20)) for k in range(21)]
+        add_tube_along(bm, ring_pts, [0.036] * len(ring_pts), 8, MI["BS_GoldBright"], cap=False)
+        coil = [(-0.20, face_y + fy * 0.01, 1.66), (0.14, face_y + fy * 0.01, 1.68), (0.18, face_y + fy * 0.02, 1.86),
+                (-0.16, face_y + fy * 0.02, 1.92), (-0.12, face_y + fy * 0.02, 2.08), (0.10, face_y + fy * 0.03, 2.04)]
+        add_tube_along(bm, coil, [0.022, 0.034, 0.042, 0.042, 0.038, 0.045], 8, MI["BS_Gold"])
+        add_sphere(bm, 0.0, face_y + fy * 0.03, 1.86, 0.06, 0.035, 0.06, 10, MI["BS_GoldBright"])
+    # Crown Arch + Twin Dragon Heads + Flaming Imperial Pearl (z = 2.48 .. 2.94m)
+    arch_pts = [(-0.61, 0.55, 2.48), (-0.42, 0.54, 2.66), (0.0, 0.53, 2.75), (0.42, 0.54, 2.66), (0.61, 0.55, 2.48)]
+    add_tube_along(bm, arch_pts, [0.065, 0.078, 0.086, 0.078, 0.065], 12, MI["BS_Gold"])
+    add_sphere(bm, 0.0, 0.52, 2.90, 0.095, 0.085, 0.095, 14, MI["BS_GoldBright"])
+    for k in range(5):
+        ang = -0.9 + k * 0.45
+        add_cyl(bm, math.sin(ang) * 0.14, 0.52, 2.90 + math.cos(ang) * 0.14, 0.022, 0.005, 0.13, 6, MI["BS_GoldBright"], rot=(0, ang, 0))
+    for sx in (-1.0, 1.0):
+        _add_dragon_head_bs(bm, (sx * 0.34, 0.52, 2.77), (-sx, -0.15, 0.15), (0, 0, 1), 0.46, MI)
+    finish_obj("BS_NgaiVang", bm, mats, keys, root)
 
 
 # ---------------------------------------------------------------------------
@@ -535,19 +676,14 @@ def build_ngoi_bac_1842(mats, keys, MI, root):
 # ---------------------------------------------------------------------------
 def build_con_dau_vua(mats, keys, MI, root):
     bm = bmesh.new()
-    # Square stepped imperial seal base (0.24 x 0.24m)
-    add_box(bm, 0, 0, 0.032, 0.24, 0.24, 0.064, MI["BS_Crimson"], bevel=0.008)
-    add_box(bm, 0, 0, 0.076, 0.21, 0.21, 0.034, MI["BS_Gold"], bevel=0.008)
-    # Coiled golden dragon knob (núm rồng uốn) on top
-    arch_pts = [
-        (-0.065, 0.0, 0.09),
-        (-0.055, 0.0, 0.17),
-        (0.0, 0.0, 0.225),
-        (0.055, 0.0, 0.17),
-        (0.065, 0.0, 0.09),
-    ]
-    add_tube_along(bm, arch_pts, [0.028, 0.034, 0.038, 0.032, 0.024], 10, MI["BS_GoldBright"])
-    add_sphere(bm, -0.045, -0.035, 0.185, 0.036, 0.034, 0.030, 10, MI["BS_GoldBright"])  # dragon head
+    # Authentic compact square Nguyễn Imperial Seal (Ấn Triện Kim Bảo: 0.15 x 0.15m)
+    add_box(bm, 0, 0, 0.006, 0.152, 0.152, 0.012, MI["BS_Crimson"], bevel=0.003)  # vermilion ink bottom edge
+    add_box(bm, 0, 0, 0.028, 0.154, 0.154, 0.034, MI["BS_GoldDark"], bevel=0.006)
+    add_box(bm, 0, 0, 0.052, 0.134, 0.134, 0.018, MI["BS_GoldBright"], bevel=0.005)
+    # Compact solid sculpted dragon-finial grip knob (núm rồng cầm tay chắc gọn, không rỗng)
+    add_cyl(bm, 0, 0, 0.088, 0.044, 0.030, 0.055, 14, MI["BS_Gold"])
+    add_sphere(bm, 0, 0, 0.125, 0.044, 0.052, 0.040, 14, MI["BS_GoldBright"])
+    add_sphere(bm, 0, -0.042, 0.132, 0.026, 0.024, 0.022, 10, MI["BS_Gold"])  # front dragon snout
     finish_obj("BS_ConDauVua", bm, mats, keys, root)
 
 
@@ -627,26 +763,58 @@ def build_chuong_trong(mats, keys, MI, root):
 # ---------------------------------------------------------------------------
 # 8. ĐIỆN THOẠI HIỆN ĐẠI CÓ BÀN TAY CẦM (BS_SmartphoneHand)
 # ---------------------------------------------------------------------------
+def add_rounded_slab(bm, x, y, z, sx, sy, sz, radius, mi: int, seg: int = 8):
+    """Smooth rounded-corner vertical slab facing Y (-Y/+Y front/back, X width, Z height)."""
+    hx, hy, hz = sx * 0.5, sy * 0.5, sz * 0.5
+    r = min(radius, hx * 0.9, hz * 0.9)
+    pts2d = []
+    corners = [
+        (hx - r, hz - r, 0.0),
+        (-hx + r, hz - r, math.pi * 0.5),
+        (-hx + r, -hz + r, math.pi),
+        (hx - r, -hz + r, math.pi * 1.5),
+    ]
+    for cx, cz, a0 in corners:
+        for k in range(seg + 1):
+            a = a0 + (k / seg) * (math.pi * 0.5)
+            pts2d.append((x + cx + math.cos(a) * r, z + cz + math.sin(a) * r))
+    front_v = [bm.verts.new((px, y - hy, pz)) for px, pz in pts2d]
+    back_v = [bm.verts.new((px, y + hy, pz)) for px, pz in pts2d]
+    n = len(pts2d)
+    for i in range(n):
+        j = (i + 1) % n
+        f = bm.faces.new((front_v[i], front_v[j], back_v[j], back_v[i]))
+        f.material_index = mi
+        f.smooth = True
+    f_front = bm.faces.new(front_v)
+    f_front.material_index = mi
+    f_front.smooth = False
+    f_back = bm.faces.new(list(reversed(back_v)))
+    f_back.material_index = mi
+    f_back.smooth = False
+
+
 def build_smartphone_hand(mats, keys, MI, root):
     bm = bmesh.new()
-    # Rounded beveled dark titanium smartphone body (facing -Y = +Z Three.js)
-    add_box(bm, 0, 0, 1.05, 1.06, 0.11, 2.08, MI["BS_PhoneBody"], bevel=0.045)
-    add_box(bm, 0, -0.056, 1.05, 0.96, 0.015, 1.94, MI["BS_Ink"], bevel=0.02)
-    # Dynamic island pill & subtle metallic rim buttons
-    add_box(bm, 0, -0.066, 1.94, 0.24, 0.01, 0.05, MI["BS_PhoneBody"], bevel=0.012)
-    add_box(bm, 0.54, 0, 1.32, 0.025, 0.035, 0.24, MI["BS_Silver"], bevel=0.005)
-    # Stylized toon hand gripping the lower-right & left sides cleanly (smooth rounded fingers, zero twist)
-    add_cyl(bm, 0.18, 0.16, -0.05, 0.22, 0.19, 0.52, 16, MI["BS_Skin"], rot=(0.12, 0.08, 0.0))  # wrist
-    add_sphere(bm, 0.20, 0.15, 0.50, 0.36, 0.16, 0.38, 16, MI["BS_Skin"])  # palm behind phone
-    # Smooth rounded thumb curving gently over lower-right bezel
-    add_sphere(bm, 0.54, 0.03, 0.62, 0.12, 0.11, 0.16, 14, MI["BS_Skin"], rot=(0.1, 0.2, 0.0))
-    add_sphere(bm, 0.51, -0.06, 0.78, 0.10, 0.08, 0.14, 14, MI["BS_Skin"], rot=(0.25, -0.25, 0.0))
-    # 4 smooth rounded fingertips curled naturally around left edge
-    for fi, fz in enumerate((0.96, 0.79, 0.62, 0.46)):
-        add_sphere(bm, -0.52, 0.01, fz, 0.095, 0.115, 0.072, 12, MI["BS_Skin"])
-        add_sphere(bm, -0.48, -0.06, fz, 0.085, 0.068, 0.068, 12, MI["BS_Skin"])
-    # Sleeve cuff at wrist bottom
-    add_cyl(bm, 0.21, 0.19, -0.32, 0.27, 0.25, 0.26, 16, MI["BS_TealAccent"], rot=(0.12, 0.08, 0.0))
+    # Sleek wooden-and-gold minimalist desk dock base planted flush at z = 0 (NO hand/fingers!)
+    add_rounded_slab(bm, 0, 0.04, 0.035, 0.88, 0.62, 0.07, 0.14, MI["BS_WoodDark"], seg=8)
+    add_rounded_slab(bm, 0, 0.04, 0.075, 0.78, 0.52, 0.02, 0.11, MI["BS_Gold"], seg=8)
+    # Tilted pedestal cradle supporting smartphone cleanly upright above desk
+    add_tube_along(
+        bm,
+        [(0.0, 0.18, 0.06), (0.0, 0.14, 0.28), (0.0, 0.05, 0.52)],
+        [0.095, 0.080, 0.085],
+        14,
+        MI["BS_PhoneBody"],
+    )
+    add_box(bm, 0.0, -0.02, 0.29, 0.64, 0.14, 0.07, MI["BS_WoodDark"], bevel=0.012)
+    add_box(bm, 0.0, -0.075, 0.34, 0.64, 0.03, 0.09, MI["BS_Gold"], bevel=0.006)
+    # Clean dark titanium unibody smartphone with smooth rounded corners (centered z = 1.38)
+    add_rounded_slab(bm, 0, 0.0, 1.38, 1.08, 0.095, 2.14, 0.145, MI["BS_PhoneBody"], seg=10)
+    add_rounded_slab(bm, 0, -0.044, 1.38, 1.00, 0.022, 2.04, 0.115, MI["BS_Ink"], seg=10)
+    # Subtle silver side power & volume buttons
+    add_box(bm, 0.55, 0.0, 1.66, 0.024, 0.032, 0.22, MI["BS_Silver"], bevel=0.004)
+    add_box(bm, -0.55, 0.0, 1.78, 0.022, 0.028, 0.15, MI["BS_Silver"], bevel=0.004)
     finish_obj("BS_SmartphoneHand", bm, mats, keys, root)
 
 
@@ -671,26 +839,14 @@ def build_lich_1945_stand(mats, keys, MI, root):
 # 10. TẬP GIẤY VÀNG PHÂN LỚP, HỘP SON TRIỆN & SÁCH LỊCH ĐÓNG CHỈ (Tháng 9 & 10!)
 # ---------------------------------------------------------------------------
 def build_giay_va_trien(mats, keys, MI, root):
-    # --- BS_GiayVangStack: Fanned stack of 9 thin handmade golden-yellow dó sheets (NEVER a solid brick!) ---
+    # --- BS_GiayVangStack: pile of yellow covers, drawn as four bundles with cream paper between them (single sheets are thinner than an ink line) ---
     bm = bmesh.new()
-    offsets = [
-        (-0.02, 0.01, -0.05), (0.015, -0.01, 0.03), (-0.01, 0.015, 0.06),
-        (0.02, 0.0, -0.03), (-0.015, -0.012, 0.02), (0.01, 0.01, -0.04),
-        (-0.008, -0.006, 0.05), (0.012, 0.008, -0.02), (0.0, 0.0, 0.01),
-    ]
-    for i, (ox, oy, rz) in enumerate(offsets):
-        pz = 0.006 + i * 0.013
-        mat_i = MI["BS_SilkYellow"] if i % 2 == 0 else MI["BS_GoldBright"]
-        add_box(bm, ox, oy, pz, 0.50, 0.66, 0.007, mat_i, rot=(0.0, 0.0, rz))
-        # Delicate cream inner backing edge for realistic paper-layer contrast
-        if i % 2 == 1:
-            add_box(bm, ox, oy, pz - 0.004, 0.49, 0.65, 0.003, MI["BS_Paper"], rot=(0.0, 0.0, rz))
-    # Top decorative sheet slightly curled upward at front-right corner + red inner border frame
-    top_z = 0.006 + len(offsets) * 0.013
-    add_box(bm, 0.0, 0.0, top_z, 0.42, 0.58, 0.004, MI["BS_Crimson"])
-    add_box(bm, 0.0, 0.0, top_z + 0.0025, 0.37, 0.53, 0.004, MI["BS_GoldBright"])
-    # Crimson silk tying ribbon wrapped loosely beside bundle edge
-    add_box(bm, 0.0, 0.24, 0.062, 0.53, 0.045, 0.125, MI["BS_Crimson"], bevel=0.006)
+    for i, (ox, oy, rz) in enumerate([(-0.012, 0.008, -0.035), (0.010, -0.006, 0.025), (-0.006, 0.010, -0.015), (0.0, 0.0, 0.0)]):
+        add_box(bm, ox, oy, 0.011 + i * 0.030, 0.50, 0.66, 0.022, MI["BS_SilkYellow"], rot=(0.0, 0.0, rz))
+        if i < 3:
+            add_box(bm, ox, oy, 0.026 + i * 0.030, 0.47, 0.63, 0.008, MI["BS_Paper"], rot=(0.0, 0.0, rz))
+    add_box(bm, 0.0, 0.0, 0.114, 0.42, 0.58, 0.004, MI["BS_Crimson"])
+    add_box(bm, 0.0, 0.0, 0.1165, 0.37, 0.53, 0.004, MI["BS_GoldBright"])
     finish_obj("BS_GiayVangStack", bm, mats, keys, root)
 
     # --- BS_HopSonTrien: Open round porcelain vermilion ink stamp pad box ---
@@ -725,21 +881,21 @@ def build_giay_va_trien(mats, keys, MI, root):
 # ---------------------------------------------------------------------------
 def build_nghien_ong_but(mats, keys, MI, root):
     bm = bmesh.new()
-    # Carved rectangular slate inkstone (nghiên mực) on left (-0.42)
-    add_box(bm, -0.40, 0.05, 0.026, 0.26, 0.34, 0.052, MI["BS_Ink"], bevel=0.008)
-    add_box(bm, -0.40, 0.02, 0.053, 0.19, 0.24, 0.008, MI["BS_PhoneBody"])
+    # Carved rectangular slate inkstone (nghiên mực) on far left (-0.58) completely clear of drafting sheet!
+    add_box(bm, -0.58, 0.05, 0.026, 0.24, 0.34, 0.052, MI["BS_Ink"], bevel=0.008)
+    add_box(bm, -0.58, 0.02, 0.053, 0.17, 0.24, 0.008, MI["BS_PhoneBody"])
     # Inkstick resting diagonally across top rim of inkstone
-    add_box(bm, -0.35, 0.14, 0.068, 0.045, 0.19, 0.028, MI["BS_Ink"], rot=(0.0, 0.0, 0.55), bevel=0.004)
-    # Authentic Celadon Porcelain Brush Pot (Ống bút gốm men ngọc) on right (+0.58)
+    add_box(bm, -0.53, 0.14, 0.068, 0.045, 0.19, 0.028, MI["BS_Ink"], rot=(0.0, 0.0, 0.55), bevel=0.004)
+    # Authentic Celadon Porcelain Brush Pot (Ống bút gốm men ngọc) on right (+0.62)
     pot_prof = [(0.01, 0.0), (0.095, 0.005), (0.105, 0.04), (0.112, 0.15), (0.118, 0.24), (0.102, 0.25), (0.092, 0.23), (0.088, 0.04)]
-    add_lathe(bm, pot_prof, 20, MI["BS_Porcelain"], loc=(0.56, 0.12, 0.0))
+    add_lathe(bm, pot_prof, 20, MI["BS_Porcelain"], loc=(0.62, 0.12, 0.0))
     # Decorative jade-blue porcelain band around pot waist
-    band_pts = [(0.56 + math.cos(a) * 0.116, 0.12 + math.sin(a) * 0.116, 0.16) for a in [k * math.tau / 20 for k in range(21)]]
+    band_pts = [(0.62 + math.cos(a) * 0.116, 0.12 + math.sin(a) * 0.116, 0.16) for a in [k * math.tau / 20 for k in range(21)]]
     add_tube_along(bm, band_pts, [0.012] * len(band_pts), 6, MI["BS_TealAccent"], cap=False)
     # 3 Traditional calligraphy brushes standing inside the brush pot!
     for bx, by, rx, ry in ((-0.03, -0.02, 0.14, -0.10), (0.03, 0.01, -0.10, 0.16), (0.0, 0.03, 0.08, 0.12)):
-        add_cyl(bm, 0.56 + bx, 0.12 + by, 0.25, 0.012, 0.014, 0.28, 8, MI["BS_WoodDark"], rot=(rx, ry, 0.0))
-        add_cyl(bm, 0.56 + bx + ry * 0.15, 0.12 + by - rx * 0.15, 0.39, 0.022, 0.004, 0.08, 8, MI["BS_Paper"], rot=(rx, ry, 0.0))
+        add_cyl(bm, 0.62 + bx, 0.12 + by, 0.25, 0.012, 0.014, 0.28, 8, MI["BS_WoodDark"], rot=(rx, ry, 0.0))
+        add_cyl(bm, 0.62 + bx + ry * 0.15, 0.12 + by - rx * 0.15, 0.39, 0.022, 0.004, 0.08, 8, MI["BS_Paper"], rot=(rx, ry, 0.0))
     finish_obj("BS_NghienMucOngBut", bm, mats, keys, root)
 
 
@@ -787,11 +943,111 @@ def build_roi_va_chieu(mats, keys, MI, root):
     finish_obj("BS_ChieuPhat", bm, mats, keys, root)
 
 
+# ---------------------------------------------------------------------------
+# 13. BÀN TÍNH, BÀN TAY GẢY HẠT / ĐÈ GIẤY / CẦM BÚT LÔNG (KHÂM THIÊN GIÁM)
+# ---------------------------------------------------------------------------
+def build_hand(name: str, palms, tubes, mats, root, voxel: float = 0.0034):
+    """One seamless toon hand: palm ellipsoids + finger / wrist tubes fused by a voxel remesh, then smoothed.
+
+    A hand made of separate joints gets an ink line at every joint; a fused one reads as a hand.
+    palms: (centre, radii) · tubes: (points, radii), rounded at both ends. Origin = the point that touches the prop."""
+    bm = bmesh.new()
+    for (x, y, z), (rx, ry, rz) in palms:
+        add_sphere(bm, x, y, z, rx, ry, rz, 24, 0)
+    for pts, radii in tubes:
+        for i, (p, r) in enumerate(zip(pts, radii)):
+            add_sphere(bm, *p, r, r, r, 14, 0)
+            if i:
+                a, b = Vector(pts[i - 1]), Vector(p)
+                d = b - a
+                m = (a + b) * 0.5
+                add_cyl(bm, m.x, m.y, m.z, radii[i - 1], r, d.length, 14, 0, rot=d.to_track_quat("Z", "Y").to_euler())
+    obj = finish_obj(name, bm, mats, ["BS_Skin"], root)
+    bpy.context.view_layer.objects.active = obj
+    for kind, kw in (
+        ("REMESH", {"mode": "VOXEL", "voxel_size": voxel, "use_smooth_shade": True}),
+        ("SMOOTH", {"factor": 0.5, "iterations": 5}),
+        ("DECIMATE", {"ratio": 0.22}),
+    ):
+        mod = obj.modifiers.new(kind, kind)
+        for k, v in kw.items():
+            setattr(mod, k, v)
+        with bpy.context.temp_override(object=obj, active_object=obj, selected_objects=[obj]):
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+    for poly in obj.data.polygons:
+        poly.use_smooth = True
+    return obj
+
+
+def build_ban_tinh_va_tay(mats, keys, MI, root):
+    # --- BS_BanTinhFrame: Detailed 2-over-5 wooden abacus frame + brass corner plates + 9 bamboo rods ---
+    # Note: +Y Blender maps to -Z Three.js (heaven deck at y_bl = +0.056..+0.178 -> z_3js = -0.056..-0.178).
+    bm = bmesh.new()
+    for sx in (-1, 1):
+        add_box(bm, sx * 0.268, 0.0, 0.022, 0.028, 0.382, 0.044, MI["BS_WoodDark"], bevel=0.0045)
+        add_box(bm, 0.0, sx * 0.179, 0.022, 0.564, 0.026, 0.044, MI["BS_WoodDark"], bevel=0.0045)
+        add_box(bm, sx * 0.224, 0.056, 0.042, 0.096, 0.027, 0.006, MI["BS_Gold"], bevel=0.002)
+        add_box(bm, sx * 0.268, 0.056, 0.044, 0.030, 0.074, 0.006, MI["BS_Gold"], bevel=0.002)
+        for ry in (-0.024, 0.024):
+            add_sphere(bm, sx * 0.268, 0.056 + ry, 0.048, 0.0045, 0.0045, 0.003, 8, MI["BS_GoldBright"])
+    add_box(bm, 0.0, 0.056, 0.022, 0.514, 0.024, 0.038, MI["BS_WoodCarve"], bevel=0.0035)
+    for i in range(9):
+        rx = (i - 4) * 0.054
+        add_cyl(bm, rx, 0.0, 0.022, 0.0045, 0.0045, 0.336, 10, MI["BS_Bamboo"], rot=(math.pi / 2, 0.0, 0.0))
+    finish_obj("BS_BanTinhFrame", bm, mats, keys, root)
+
+    # Hands: Blender -Y = forward (away from the scholar), +Z = up. Wrist end points are mirrored in phatLichPeople.ts (HAND_WRIST).
+    # --- BS_TayGay: RIGHT hand, index finger down on a bead. Origin = index fingertip ---
+    build_hand("BS_TayGay", [((-0.030, 0.112, 0.060), (0.044, 0.046, 0.026))], [
+        ([(-0.002, 0.082, 0.062), (0.000, 0.050, 0.064), (0.001, 0.018, 0.042), (0.0, 0.0, 0.012)], [0.0140, 0.0135, 0.0125, 0.0115]),
+        ([(-0.024, 0.080, 0.062), (-0.024, 0.046, 0.058), (-0.024, 0.036, 0.036), (-0.024, 0.052, 0.024)], [0.0140, 0.0135, 0.0125, 0.0115]),
+        ([(-0.046, 0.084, 0.058), (-0.047, 0.054, 0.054), (-0.047, 0.045, 0.034), (-0.046, 0.060, 0.022)], [0.0135, 0.0130, 0.0120, 0.0110]),
+        ([(-0.066, 0.094, 0.052), (-0.068, 0.068, 0.047), (-0.067, 0.060, 0.030), (-0.065, 0.072, 0.020)], [0.0120, 0.0115, 0.0105, 0.0100]),
+        ([(0.004, 0.122, 0.050), (0.027, 0.094, 0.042), (0.022, 0.064, 0.030)], [0.0165, 0.0145, 0.0125]),
+        ([(-0.032, 0.135, 0.062), (-0.036, 0.190, 0.070), (-0.038, 0.240, 0.076)], [0.0290, 0.0270, 0.0280]),
+    ], mats, root)
+
+    # --- BS_TayDe: LEFT hand lying flat (holds the sheet, the abacus frame). Origin = under the palm, on the surface ---
+    build_hand("BS_TayDe", [((0.0, 0.0, 0.025), (0.046, 0.050, 0.023))], [
+        ([(-0.031, -0.030, 0.028), (-0.033, -0.062, 0.026), (-0.033, -0.088, 0.015)], [0.0155, 0.0148, 0.0135]),
+        ([(-0.010, -0.036, 0.030), (-0.010, -0.072, 0.028), (-0.010, -0.100, 0.015)], [0.0155, 0.0148, 0.0135]),
+        ([(0.011, -0.034, 0.029), (0.012, -0.068, 0.027), (0.012, -0.094, 0.015)], [0.0155, 0.0148, 0.0135]),
+        ([(0.031, -0.024, 0.026), (0.033, -0.052, 0.024), (0.034, -0.074, 0.014)], [0.0145, 0.0135, 0.0125]),
+        ([(-0.030, 0.022, 0.024), (-0.054, -0.006, 0.020), (-0.058, -0.034, 0.015)], [0.0180, 0.0155, 0.0135]),
+        ([(0.0, 0.025, 0.030), (0.002, 0.085, 0.044), (0.004, 0.135, 0.056)], [0.0290, 0.0270, 0.0280]),
+    ], mats, root)
+
+    # --- BS_TayCamBut + BS_ButLong: RIGHT hand round an upright brush. Origin = tip of the brush on the paper ---
+    build_hand("BS_TayCamBut", [((-0.046, 0.066, 0.116), (0.036, 0.042, 0.040))], [
+        ([(-0.034, 0.046, 0.146), (-0.026, 0.004, 0.150), (0.008, -0.006, 0.138)], [0.0140, 0.0130, 0.0118]),
+        ([(-0.040, 0.038, 0.122), (-0.032, -0.006, 0.122), (0.006, -0.010, 0.112)], [0.0140, 0.0130, 0.0118]),
+        ([(-0.046, 0.040, 0.098), (-0.040, 0.000, 0.096), (-0.006, -0.008, 0.088)], [0.0135, 0.0125, 0.0112]),
+        ([(-0.052, 0.050, 0.078), (-0.048, 0.016, 0.073), (-0.020, 0.006, 0.068)], [0.0120, 0.0110, 0.0100]),
+        ([(-0.034, 0.090, 0.132), (0.006, 0.076, 0.144), (0.018, 0.040, 0.138)], [0.0165, 0.0145, 0.0125]),
+        ([(-0.050, 0.090, 0.112), (-0.060, 0.145, 0.108), (-0.068, 0.195, 0.104)], [0.0290, 0.0270, 0.0280]),
+    ], mats, root)
+    bm = bmesh.new()
+    lean = -0.16  # the top of the brush leans back to the writer
+
+    def on_brush(h):
+        return (0.0, -math.sin(lean) * h, math.cos(lean) * h)
+
+    for h, r1, r2, length, key in (
+        (0.022, 0.0015, 0.0125, 0.044, "BS_Ink"),
+        (0.052, 0.0135, 0.0125, 0.018, "BS_Gold"),
+        (0.170, 0.0098, 0.0098, 0.222, "BS_WoodCarve"),
+        (0.288, 0.0125, 0.0105, 0.020, "BS_Gold"),
+    ):
+        add_cyl(bm, *on_brush(h), r1, r2, length, 14, MI[key], rot=(lean, 0.0, 0.0))
+    finish_obj("BS_ButLong", bm, mats, keys, root)
+
+
 def main():
     reset_scene()
     mats = {
         "BS_Gold": make_mat("BS_Gold", (0.94, 0.72, 0.18, 1.0), 0.34, 0.25),
         "BS_GoldBright": make_mat("BS_GoldBright", (0.98, 0.82, 0.26, 1.0), 0.26, 0.35),
+        "BS_GoldDark": make_mat("BS_GoldDark", (0.72, 0.48, 0.10, 1.0), 0.42, 0.25),
         "BS_SilkYellow": make_mat("BS_SilkYellow", (0.96, 0.79, 0.24, 1.0), 0.65, 0.0),
         "BS_Crimson": make_mat("BS_Crimson", (0.76, 0.16, 0.14, 1.0), 0.50, 0.0),
         "BS_CrimsonDark": make_mat("BS_CrimsonDark", (0.48, 0.11, 0.10, 1.0), 0.60, 0.0),
@@ -807,6 +1063,7 @@ def main():
         "BS_Ink": make_mat("BS_Ink", (0.12, 0.11, 0.15, 1.0), 0.60, 0.0),
         "BS_PhoneBody": make_mat("BS_PhoneBody", (0.16, 0.17, 0.22, 1.0), 0.30, 0.25),
         "BS_Skin": make_mat("BS_Skin", (0.95, 0.79, 0.65, 1.0), 0.75, 0.0),
+        "BS_Nail": make_mat("BS_Nail", (0.99, 0.91, 0.86, 1.0), 0.35, 0.0),
         "BS_TealAccent": make_mat("BS_TealAccent", (0.18, 0.58, 0.55, 1.0), 0.60, 0.0),
     }
     keys = list(mats.keys())
@@ -817,6 +1074,7 @@ def main():
     build_kieu_vua(mats, keys, MI, root)
     build_an_vang(mats, keys, MI, root)
     build_ngoi_bac_1842(mats, keys, MI, root)
+    build_ngai_vang(mats, keys, MI, root)
     build_con_dau_vua(mats, keys, MI, root)
     build_van_khac_go(mats, keys, MI, root)
     build_chuong_trong(mats, keys, MI, root)
@@ -825,6 +1083,7 @@ def main():
     build_giay_va_trien(mats, keys, MI, root)
     build_nghien_ong_but(mats, keys, MI, root)
     build_roi_va_chieu(mats, keys, MI, root)
+    build_ban_tinh_va_tay(mats, keys, MI, root)
 
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT_BLEND))
     OUT_GLB.parent.mkdir(parents=True, exist_ok=True)

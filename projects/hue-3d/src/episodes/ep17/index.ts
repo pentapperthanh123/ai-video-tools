@@ -8,12 +8,12 @@ import { TIMING } from "./timing";
 
 export const EP17_3D = makeDraft({
   ep: "ep17",
-  name: "EP17-Ho-Quyen",
-  title: "Đấu trường voi và hổ ở Huế: trận nào cũng biết trước kết quả",
+  name: "EP17-An-Vang-O-Bac-Ninh",
+  title: "Ấn vàng của vua Nguyễn, sao không nằm ở Huế?",
   timing: TIMING,
   chapters: CHAPTERS,
   sets: SETS,
   shots: SHOTS,
   lines: LINES,
-  cover: { shot: COVER_SHOT.id, big: "VOI ĐẤU HỔ", sub: "BIẾT TRƯỚC KẾT QUẢ" },
+  cover: { shot: COVER_SHOT.id, big: "ẤN VÀNG 10 KÝ", sub: "SAO KHÔNG Ở HUẾ?" },
 });

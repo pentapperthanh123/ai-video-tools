@@ -40,6 +40,14 @@
       "publisher": "Cổng thông tin TP. Huế",
       "date": "2026-12",
       "url": "https://hue.gov.vn/Trang-chu/Thong-cao-bao-chi/tb/THONG-CAO-BAO-CHI-Hue-chao-Nam-moi-2027-voi-dai-nhac-hoi-Countdown-va-chuoi-hoat-dong-mo-dau-Festival-Hue-2027-452509"
+    },
+    {
+      "id": "s6",
+      "author": "",
+      "title": "TP Huế tái hiện Lễ Ban sóc triều Nguyễn ngày đầu năm 2027",
+      "publisher": "VTC News (Báo Mới)",
+      "date": "2027-01-01",
+      "url": "https://baomoi.com/tp-hue-tai-hien-le-ban-soc-trieu-nguyen-ngay-dau-nam-2027-c56898685.epi"
     }
   ],
   "facts": [
@@ -110,15 +118,16 @@
     },
     {
       "chapter": "c8",
-      "claim": "Lễ Ban Sóc duy trì tới hết triều Nguyễn (1945); những năm gần đây lễ được tái hiện trước Ngọ Môn dịp đầu năm mới (2021, 2026)",
+      "claim": "Lễ Ban Sóc duy trì tới hết triều Nguyễn (1945); những năm gần đây lễ nhiều lần được tái hiện trước Ngọ Môn dịp đầu năm mới (2021, 2026); sáng 1/1/2027 tái hiện lễ và công bố Festival Huế 2027",
       "sources": [
         "s1",
         "s3",
         "s4",
-        "s5"
+        "s5",
+        "s6"
       ],
       "status": "verified",
-      "note": "Có bài cho 1/1/2021 và 1/1/2026; lịch 1/1/2027 theo báo. Đăng sau 1/1/2027 thì xem lại lễ có diễn ra không."
+      "note": "Lễ 1/1/2027 đã diễn ra (báo đưa cùng ngày). Không nói \"hằng năm\": sáng 1/1/2025 ở Ngọ Môn tái hiện Lễ Thiết triều Nguyên đán, không phải Ban sóc."
     }
   ],
   "visuals": [

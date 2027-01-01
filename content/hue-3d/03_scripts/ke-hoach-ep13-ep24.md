@@ -4,11 +4,11 @@
 
 | Tập | Tiêu đề | Dài | Sức hút | Lịch gợi ý | Cảnh 3D |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 13 | [Ngai vua ở điện Thái Hòa từng vỡ 14 mảnh, vì một vị khách](2026-12-29_ep13-ngai-vua-gay-14-manh/script.md) | 54 s | Rất cao | Làm trước tiên | Mới: nội thất điện Thái Hòa + ngai. Dùng lại được cho ep14, ep15. |
+| 13 | [Ngai vua ở điện Thái Hòa từng vỡ 14 mảnh, vì một vị khách](2026-12-29_ep13-ngai-vua-gay-14-manh/script.md) | 54 s | Rất cao | Làm trước tiên | Mới: nội thất điện Thái Hòa + ngai. Dùng lại được cho ep14, ep17. |
 | 14 | [Ngày xưa ở Huế, vua phát lịch cho dân ngay tại cổng này](2026-12-31_ep14-ngo-mon-vua-phat-lich/script.md) | 48 s | Rất cao | Đăng 1–3/1/2027, trễ nhất trước Tết | Dùng lại Ngọ Môn của ep25. Mới: soạn lịch, lễ phát lịch. |
-| 15 | [Ấn vàng của vua Nguyễn, sao không nằm ở Huế?](2026-12-29_ep15-an-vang-vua-nguyen-o-bac-ninh/script.md) | 58 s | Rất cao | Đăng liền sau ep14 thành một cặp | Dùng lại Ngọ Môn (ep14). Mới: chiếc ấn, bản đồ hành trình. |
+| 15 | [Đấu trường voi và hổ ở Huế: hổ vừa ra sân là đã thua](2026-12-29_ep15-ho-quyen-tran-dau-dinh-san/script.md) | 86 s | Cao | Đăng liền sau ep14 | Đã dựng xong 1/1/2027: đấu trường, voi chiến, hổ, bờ sông, thuyền rồng. |
 | 16 | [Mộ vua Tự Đức là mộ giả? Lời đồn 200 người từ đâu ra](2026-12-29_ep16-mo-vua-tu-duc-loi-don-200-nguoi/script.md) | 51 s | Cao | Tuần thứ hai | Mới: Khiêm Lăng (Bửu Thành, hồ Lưu Khiêm). Dùng lại được sau này. |
-| 17 | [Đấu trường voi và hổ ở Huế: trận nào cũng biết trước kết quả](2026-12-29_ep17-ho-quyen-tran-dau-dinh-san/script.md) | 47 s | Cao | Tuần thứ hai | Mới: đấu trường tròn (khối đơn giản), voi, hổ. Có sẵn cồn Dã Viên từ bộ cầu Bạch Hổ. |
+| 17 | [Ấn vàng của vua Nguyễn, sao không nằm ở Huế?](2026-12-29_ep17-an-vang-vua-nguyen-o-bac-ninh/script.md) | 58 s | Rất cao | Tuần thứ hai | Dùng lại Ngọ Môn (ep14). Mới: chiếc ấn, bản đồ hành trình. |
 | 18 | [Bán bún bò Huế có phải xin phép Huế không?](2026-12-29_ep18-bun-bo-hue-cua-ai/script.md) | 46 s | Rất cao | Tuần đầu, tập dễ lan nhất | Mới: gánh bún, tô bún 3D. Cận món ăn làm ảnh bìa rất mạnh. |
 | 19 | [Lăng Khải Định: phung phí hay kiệt tác?](2026-12-29_ep19-lang-khai-dinh-khen-hay-che/script.md) | 45 s | Cao | Sau khi có tay nghề làm vật liệu khảm | Mới: cung Thiên Định khảm sành sứ. Nặng nhất về hình trong 12 tập. |
 | 20 | [9 khẩu súng được phong tướng, mà chưa từng ra trận](2026-12-29_ep20-cuu-vi-than-cong-tuong-quan-chua-ra-tran/script.md) | 51 s | Khá cao | Tập rẻ, làm xen khi cần kịp lịch | Dùng lại Ngọ Môn (ep14), xưởng đúc đồng (workshop ep02). Mới: súng, 1 mẫu nhân 9. |
@@ -19,6 +19,8 @@
 | 25 | [Toàn cảnh Kinh thành Huế trong 3 phút](2026-12-30_ep25-kinh-thanh-hue-toan-tap/script.md) | 164 s | Vừa | Đã dựng, chờ sửa lời | Đã có. |
 
 > Cập nhật 31/12/2026: tập 14 đổi sang Ngọ Môn. Bản Kinh thành Huế chuyển từ số 14 sang 25. Kịch bản [câu nói của vua Bảo Đại](2026-12-29_ep14-cau-noi-bao-dai-khong-doc-o-ngo-mon/script.md) hiện chưa có số tập.
+>
+> Cập nhật 1/1/2027: hoán đổi số tập 15 và 17. Hổ Quyền là tập 15, Ấn vàng là tập 17.
 
 ## Chủ đề dự phòng
 
@@ -29,4 +31,4 @@
 
 ## Bản khung
 
-Cả 12 tập đã có bản khung trong `projects/hue-3d` (29/12/2026): lời đọc, cảnh khối, góc máy, chữ trên hình, mốc giờ ước tính. Chưa thu giọng, chưa render. Cách xem và đưa vào sản xuất: `projects/hue-3d/docs/ban-khung.md`.
+Cả 12 tập đã có bản khung trong `projects/hue-3d` (29/12/2026): lời đọc, cảnh khối, góc máy, chữ trên hình, mốc giờ ước tính. Chưa thu giọng, chưa render (trừ ep13, ep14, ep15 đã làm xong). Cách xem và đưa vào sản xuất: `projects/hue-3d/docs/ban-khung.md`.

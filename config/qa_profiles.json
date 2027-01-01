@@ -17,8 +17,8 @@
       ],
       "aspect_tolerance": 0.015,
       "min_resolution": [
-        1080,
-        1920
+        720,
+        1280
       ],
       "video_codec": "h264",
       "target_fps": [
@@ -107,8 +107,8 @@
       ],
       "aspect_tolerance": 0.015,
       "min_resolution": [
-        1080,
-        1920
+        720,
+        1280
       ],
       "video_codec": "h264",
       "target_fps": [
@@ -196,8 +196,8 @@
       ],
       "aspect_tolerance": 0.015,
       "min_resolution": [
-        1920,
-        1080
+        1280,
+        720
       ],
       "video_codec": "h264",
       "target_fps": [
@@ -285,8 +285,8 @@
       ],
       "aspect_tolerance": 0.015,
       "min_resolution": [
-        1080,
-        1920
+        720,
+        1280
       ],
       "video_codec": "h264",
       "target_fps": [
@@ -374,8 +374,8 @@
       ],
       "aspect_tolerance": 0.015,
       "min_resolution": [
-        1080,
-        1080
+        720,
+        720
       ],
       "video_codec": "h264",
       "target_fps": [

@@ -75,7 +75,7 @@ ui("c7_11_roi", at("mười một roi"), "own/tally", -11.5, how="start")
 # c8: 1945 -> điện thoại -> tái hiện Ngọ Môn -> nhận lịch lật trang kết
 ui("c8_xe_lich", at("hết triều Nguyễn") - 0.2, "own/page_flip", -13.0, how="start")
 ui("c8_dien_thoai", at("mở điện thoại"), "own/phone_chime", -11.5, how="start")
-ui("c8_tai_hien", at("đầu năm mới") - 0.2, "own/crowd_rush", -13.0, how="start")
+ui("c8_tai_hien", at("mấy năm gần đây") - 0.2, "own/crowd_rush", -13.0, how="start")
 ui("c8_nhan_lich", at("được nhận") - 0.1, "ui/cloth_swish_02", -13.0, how="peak")
 ui("c8_lat_ket", at("lật xem"), "own/page_flip", -12.0, how="start")
 
@@ -85,8 +85,8 @@ bed("amb_kham_giam", C2, at("Năm một nghìn tám trăm linh chín"), "ambienc
 bed("amb_san_sach", at("Năm một nghìn tám trăm linh chín"), C4, "ambience/day_river_birds_loop", -18.5, 0.4, 0.4)
 bed("amb_cong_le", C4, C7, "ambience/wind_golden_loop", -18.5, 0.4, 0.4)
 bed("amb_truc_trac", C7, at("hết triều Nguyễn"), "ambience/hue_rain_light_loop", -18.5, 0.3, 0.4)
-bed("amb_hien_dai", at("hết triều Nguyễn"), at("đầu năm mới"), "ambience/archive_room_air", -18.5, 0.3, 0.4)
-bed("amb_ket", at("đầu năm mới"), None, "ambience/day_river_birds_loop", -18.5, 0.4, 0.9)
+bed("amb_hien_dai", at("hết triều Nguyễn"), at("mấy năm gần đây"), "ambience/archive_room_air", -18.5, 0.3, 0.4)
+bed("amb_ket", at("mấy năm gần đây"), None, "ambience/day_river_birds_loop", -18.5, 0.4, 0.9)
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")

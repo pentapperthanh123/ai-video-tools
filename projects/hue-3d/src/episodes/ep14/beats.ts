@@ -40,8 +40,8 @@ export const BEATS = {
   c7_roi: 93.25, // con dấu
   c8_1945: 97.652, // chữ: 1945
   c8_dien_thoai: 99.523, // màn hình
-  c8_nhu_xua: 103.714, // trao lịch
-  c8_ngay_nao: 107.15, // chữ: NGÀY NÀO ĐẦU TIÊN?
+  c8_nhu_xua: 102.921, // trao lịch
+  c8_ngay_nao: 112.885, // chữ: NGÀY NÀO ĐẦU TIÊN?
 } as const;
 
 export const CHAPTERS = [
@@ -52,5 +52,5 @@ export const CHAPTERS = [
   { id: "c5", title: "Vua ban lịch", start: 56.805, end: 72.4 },
   { id: "c6", title: "Dời ra trước cổng", start: 72.4, end: 81.525 },
   { id: "c7", title: "Những năm trục trặc", start: 81.525, end: 95.205 },
-  { id: "c8", title: "Bây giờ", start: 95.205, end: 108.715 },
+  { id: "c8", title: "Bây giờ", start: 95.205, end: 114.45 },
 ] as const;

@@ -4,22 +4,24 @@ import { TIMING } from "./timing";
 import { SPOKEN } from "./ui";
 
 const ROWS: readonly Row[] = [
-  // Cổng gỗ kéo lên, bóng hổ và bóng voi trên tường tròn
-  { id: "s1", scene: "ep17-c1-s1", set: "khung17HoQuyen", light: "golden", at: [0, 3.4, 0], from: [30, 18, 14], to: [24, 4, 12], show: ["beasts"] },
-  // Cồn Dã Viên, thuyền vua, vệt nước lao tới
-  { id: "s2", scene: "ep17-c1-s2", set: "khung17DaVien", light: "day", at: [8, 5, 0], from: [62, -14, 18], to: [50, -2, 15] },
-  // Tường gạch mọc lên thành vòng, thước đo 44 m
-  { id: "s3", scene: "ep17-c2-s3", set: "khung17HoQuyen", light: "day", at: [0, 3, 0], from: [84, -30, 34], to: [70, -6, 28] },
-  // Bóng hổ gầy đi, móng và nanh biến mất bằng nét vẽ
-  { id: "s4", scene: "ep17-c3-s4", set: "khung17HoQuyen", light: "storm", at: [3, 2, 4], from: [12, -24, 12], to: [9.6, -10, 10], show: ["tiger"] },
-  // Ô nguồn: dấu hỏi
-  { id: "s5", scene: "ep17-c3-s5", set: "archive", light: "day", at: [-0.5, 2.6, 0], from: [8, 6, 8], to: [7, -4, 10], fov: 52, meo: { pose: "magnifying_glass", x: 270, floor: 1 } },
-  // Khán đài vua, voi đứng trong nắng, hổ trong bóng
-  { id: "s6", scene: "ep17-c4-s6", set: "khung17HoQuyen", light: "golden", at: [-2, 3.2, -3], from: [16, -20, 10], to: [13, -34, 9], show: ["elephant"], meo: { pose: "shrug_question", x: 235, y: 1680 } },
-  // Tờ lịch 1904, cổng hạ xuống
-  { id: "s7", scene: "ep17-c5-s7", set: "khung17HoQuyen", light: "day", at: [0, 4, 0], from: [40, 20, 18], to: [34, 10, 15], show: ["elephant"] },
-  // Đấu trường trống, cỏ mọc, máy bay lên
-  { id: "s8", scene: "ep17-c5-s8", set: "khung17HoQuyen", light: "golden", at: [0, 3, 0], from: [30, -8, 14], to: [58, -20, 24], meo: { pose: "neutral", x: 480 } },
+  // Ấn vàng xoay chậm, kim bản đồ bỏ qua Huế, cắm xuống Bắc Ninh
+  { id: "s1", scene: "ep17-c1-s1", set: "khung17An", light: "golden", at: [0, 3.1, 0], from: [8.4, -20, 10], to: [7, 8, 9], meo: { pose: "pointing", x: 215, tall: 0.15, floor: 1.56 } },
+  // Khuôn đúc mở, chữ triện hiện dưới mặt ấn
+  { id: "s2", scene: "ep17-c1-s2", set: "khung17An", light: "golden", at: [0, 2.9, 0], from: [6.4, 26, 16], to: [7.6, 4, 12] },
+  // Xẻng chạm hộp kẽm dưới nền nhà đổ
+  { id: "s3", scene: "ep17-c2-s3", set: "khung17NenNha", light: "day", at: [0, 0.8, 0], from: [11, -22, 30], to: [8, -6, 36], meo: { pose: "surprised", x: 340 } },
+  // Đường bay từ Việt Nam sang Pháp
+  { id: "s4", scene: "ep17-c2-s4", set: "khungBanDo", light: "day", at: [-1.4, 1.6, 0], from: [15, 0, 38], to: [13, -14, 34], show: ["NGHIA_DO", "PHAP"] },
+  // Búa đấu giá dừng giữa chừng
+  { id: "s5", scene: "ep17-c3-s5", set: "khung17An", light: "night", at: [0, 3.1, 0], from: [9, 16, 8], to: [7.4, 0, 9], meo: { pose: "neutral", x: 215, tall: 0.15, floor: 1.56 } },
+  // Con số chạy lên 153 tỷ, ấn hạ cánh
+  { id: "s6", scene: "ep17-c3-s6", set: "khung17An", light: "golden", at: [0, 3.1, 0], from: [8, -10, 8], to: [6.6, 6, 10] },
+  // Cân hai đĩa: một bên Ngọ Môn, một bên bảo tàng tư nhân
+  { id: "s7", scene: "ep17-c4-s7", set: "khung17An", light: "day", at: [0, 4, -1.5], from: [13, -8, 8], to: [11.4, 6, 8], show: ["balance"], meo: { pose: "shrug_question", x: 250, tall: 0.13, floor: 1.56 } },
+  // Tờ thỏa thuận, mũi tên một chiều về Nhà nước
+  { id: "s8", scene: "ep17-c4-s8", set: "khung17An", light: "golden", at: [0, 3.1, 0], from: [8, 14, 9], to: [7.2, -6, 9], meo: { pose: "pointing", x: 215, tall: 0.15, floor: 1.56 } },
+  // Bản đồ kéo từ Bắc Ninh vào Huế, đường nét đứt
+  { id: "s9", scene: "ep17-c5-s9", set: "khungBanDo", light: "golden", at: [0.6, 1.6, 0.2], from: [13, 10, 40], to: [10.6, 2, 34], show: ["BAC_NINH", "HUE"] },
 ];
 
 export const SHOTS = storyboard(TIMING.scenes, SPOKEN, ROWS);

@@ -1,8 +1,8 @@
 # Bản khung của một tập
 
-Bản khung là tập đã có lời đọc, danh sách cảnh, góc máy và chữ trên hình, nhưng cảnh còn là khối thô và chưa thu giọng. ep14–ep24 đang ở trạng thái này. ep25 (Kinh thành Huế) đã dựng xong, chưa đăng.
+Bản khung là tập đã có lời đọc, danh sách cảnh, góc máy và chữ trên hình, nhưng cảnh còn là khối thô và chưa thu giọng. ep16–ep24 đang ở trạng thái này. ep25 (Kinh thành Huế) đã dựng xong, chưa đăng.
 
-Xem trong Studio: `pnpm studio:hue-3d`, chọn `H3D-EP14-…` tới `H3D-EP24-…`. Khung hình nào cũng có nhãn "BẢN KHUNG".
+Xem trong Studio: `pnpm studio:hue-3d`, chọn `H3D-EP16-…` tới `H3D-EP24-…`. Khung hình nào cũng có nhãn "BẢN KHUNG".
 
 ## File của một tập khung
 

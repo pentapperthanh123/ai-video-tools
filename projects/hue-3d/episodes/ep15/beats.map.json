@@ -1,134 +1,188 @@
 [
   {
-    "key": "c1_hon_muoi_ky",
+    "key": "c1_voi_dau_ho",
     "scene": "ep15-c1-s1",
-    "at": "hơn mười ký",
-    "what": "chữ lớn: HƠN 10 KÝ VÀNG"
+    "at": "voi đấu với hổ",
+    "what": "voi và hổ lao vào nhau; chữ lớn: VOI ĐẤU HỔ"
   },
   {
-    "key": "c1_khong_nam_o_hue",
+    "key": "c1_ho_phai_thua",
     "scene": "ep15-c1-s1",
-    "at": "không nằm ở huế",
-    "what": "con dấu: KHÔNG Ở HUẾ"
+    "at": "hổ phải thua",
+    "what": "con dấu: HỔ PHẢI THUA"
   },
   {
-    "key": "c1_bao_tang_tu_nhan",
-    "scene": "ep15-c1-s1",
-    "at": "bảo tàng tư nhân",
-    "what": "nhãn: Bắc Ninh · bảo tàng tư nhân"
+    "key": "c2_thuyen",
+    "scene": "ep15-c2-s2",
+    "at": "mười hai chiếc thuyền",
+    "what": "đoàn thuyền chúa Nguyễn ra cồn"
   },
   {
-    "key": "c1_hoang_de_chi_bao",
-    "scene": "ep15-c1-s2",
-    "at": "hoàng đế chi bảo",
-    "what": "chữ lớn: HOÀNG ĐẾ CHI BẢO"
+    "key": "c2_40_voi",
+    "scene": "ep15-c2-s2",
+    "at": "bốn mươi con voi",
+    "what": "đàn voi dàn hàng"
   },
   {
-    "key": "c1_tam_tram_hai_muoi_ba",
-    "scene": "ep15-c1-s2",
-    "at": "tám trăm hai mươi ba",
-    "what": "nhãn: Đúc năm 1823 · vua Minh Mạng"
+    "key": "c2_18_ho",
+    "scene": "ep15-c2-s2",
+    "at": "mười tám con hổ",
+    "what": "đàn hổ dàn hàng"
   },
   {
-    "key": "c1_trao_an_o_ngo_mon",
-    "scene": "ep15-c1-s2",
-    "at": "trao ấn ở ngọ môn",
-    "what": "nhãn: 1945 · trao ấn ở Ngọ Môn"
+    "key": "c2_het_tran",
+    "scene": "ep15-c2-s2",
+    "at": "không còn",
+    "what": "bãi cồn vắng, chỉ còn dấu chân"
   },
   {
-    "key": "c2_chin_tram_nam_muoi_hai",
-    "scene": "ep15-c2-s3",
-    "at": "chín trăm năm mươi hai",
-    "what": "chữ lớn: 1952"
+    "key": "c3_dut_day",
+    "scene": "ep15-c3-s3",
+    "at": "giật đứt dây",
+    "what": "dây buộc hổ đứt"
   },
   {
-    "key": "c2_nghia_do",
-    "scene": "ep15-c2-s3",
-    "at": "nghĩa đô",
-    "what": "nhãn: Nghĩa Đô, Hà Nội"
+    "key": "c3_xuong_nuoc",
+    "scene": "ep15-c3-s3",
+    "at": "nhảy xuống nước",
+    "what": "hổ lao xuống sông"
   },
   {
-    "key": "c2_an_va_kiem",
-    "scene": "ep15-c2-s3",
-    "at": "ấn và kiếm",
-    "what": "con dấu: ẤN VÀ KIẾM"
+    "key": "c3_day_ra",
+    "scene": "ep15-c3-s3",
+    "at": "đẩy nó ra",
+    "what": "sào của vua đẩy hổ lùi"
   },
   {
-    "key": "c2_giao_lai_cho",
-    "scene": "ep15-c2-s4",
-    "at": "giao lại cho",
-    "what": "nhãn: Giao lại cho phía Bảo Đại"
+    "key": "c4_hai_vong",
+    "scene": "ep15-c4-s4",
+    "at": "hai vòng",
+    "what": "hai vòng tường mọc lên"
   },
   {
-    "key": "c2_sang_phap",
-    "scene": "ep15-c2-s4",
-    "at": "sang pháp",
-    "what": "chữ lớn: 1953 → PHÁP"
+    "key": "c4_44_met",
+    "scene": "ep15-c4-s4",
+    "at": "bốn mươi bốn mét",
+    "what": "dây đo căng ngang sân: 44 m"
   },
   {
-    "key": "c3_gan_bay_muoi_nam",
-    "scene": "ep15-c3-s5",
-    "at": "gần bảy mươi năm",
-    "what": "nhãn: Gần 70 năm sau"
+    "key": "c4_nam_chuong",
+    "scene": "ep15-c4-s4",
+    "at": "năm chuồng hổ",
+    "what": "năm cửa chuồng"
   },
   {
-    "key": "c3_phien_dau_dung_lai",
-    "scene": "ep15-c3-s5",
-    "at": "phiên đấu dừng lại",
-    "what": "con dấu: PARIS: DỪNG ĐẤU GIÁ"
+    "key": "c4_keo_day",
+    "scene": "ep15-c4-s4",
+    "at": "kéo bằng dây",
+    "what": "lính kéo dây, cửa gỗ nhấc lên"
   },
   {
-    "key": "c3_nha_suu_tap",
-    "scene": "ep15-c3-s6",
-    "at": "nhà sưu tập",
-    "what": "nhãn: Một nhà sưu tập ở Bắc Ninh"
+    "key": "c5_khong_can",
+    "scene": "ep15-c5-s5",
+    "at": "không cân",
+    "what": "cân đòn nghiêng hẳn về phía voi"
   },
   {
-    "key": "c3_sau_phay_mot",
-    "scene": "ep15-c3-s6",
-    "at": "sáu phẩy một",
-    "what": "chữ lớn: 6,1 TRIỆU EURO"
+    "key": "c5_be_nanh",
+    "scene": "ep15-c5-s5",
+    "at": "bẻ nanh",
+    "what": "bóng hổ trên tường mất nanh"
   },
   {
-    "key": "c3_mot_tram_nam_muoi_ba",
-    "scene": "ep15-c3-s6",
-    "at": "một trăm năm mươi ba",
-    "what": "nhãn: Hơn 153 tỷ đồng"
+    "key": "c5_rut_mong",
+    "scene": "ep15-c5-s5",
+    "at": "rút móng",
+    "what": "bóng vuốt biến mất"
   },
   {
-    "key": "c4_thi_nen_ve_lai",
-    "scene": "ep15-c4-s7",
-    "at": "thì nên về lại",
-    "what": "nhãn: Nên về chỗ vua dùng?"
+    "key": "c5_buoc_coc",
+    "scene": "ep15-c5-s6",
+    "at": "buộc vào cọc",
+    "what": "dây buộc hổ căng"
   },
   {
-    "key": "c4_khong_ai_bo_tien",
-    "scene": "ep15-c4-s7",
-    "at": "không ai bỏ tiền",
-    "what": "nhãn: Không ai bỏ tiền thì sao?"
+    "key": "c5_len_dau_voi",
+    "scene": "ep15-c5-s6",
+    "at": "lên đầu voi",
+    "what": "hổ nhảy lên đầu voi"
   },
   {
-    "key": "c4_khong_giu_nua",
-    "scene": "ep15-c4-s8",
-    "at": "không giữ nữa",
-    "what": "nhãn: Khi không giữ nữa"
+    "key": "c5_bo_chay",
+    "scene": "ep15-c5-s6",
+    "at": "bỏ chạy",
+    "what": "voi quay đầu chạy"
   },
   {
-    "key": "c4_cho_nha_nuoc",
-    "scene": "ep15-c4-s8",
-    "at": "cho nhà nước",
-    "what": "chữ lớn: → NHÀ NƯỚC"
+    "key": "c6_suc_manh",
+    "scene": "ep15-c6-s7",
+    "at": "sức mạnh",
+    "what": "voi ngự bên cờ vua"
   },
   {
-    "key": "c5_da_ve_toi_viet_nam",
-    "scene": "ep15-c5-s9",
-    "at": "đã về tới việt nam",
-    "what": "chữ lớn: ĐÃ VỀ VIỆT NAM"
+    "key": "c6_cai_ac",
+    "scene": "ep15-c6-s7",
+    "at": "cái ác",
+    "what": "bóng hổ lớn trùm lên"
   },
   {
-    "key": "c5_them_mot_quang",
-    "scene": "ep15-c5-s9",
-    "at": "thêm một quãng",
-    "what": "con dấu: THÊM MỘT QUÃNG NỮA?"
+    "key": "c7_di_ngang",
+    "scene": "ep15-c7-s8",
+    "at": "đi ngang",
+    "what": "voi đi ngang trước mặt hổ"
+  },
+  {
+    "key": "c7_nhay_1",
+    "scene": "ep15-c7-s8",
+    "at": "trán voi",
+    "what": "hổ nhảy lên trán voi lần một"
+  },
+  {
+    "key": "c7_hat_xuong",
+    "scene": "ep15-c7-s8",
+    "at": "hất xuống",
+    "what": "voi hất hổ văng ra"
+  },
+  {
+    "key": "c7_nhay_2",
+    "scene": "ep15-c7-s8",
+    "at": "lần nữa",
+    "what": "lần hai"
+  },
+  {
+    "key": "c7_ep_tuong",
+    "scene": "ep15-c7-s8",
+    "at": "ép hổ",
+    "what": "voi ép hổ vào chân tường"
+  },
+  {
+    "key": "c7_voi_thang",
+    "scene": "ep15-c7-s8",
+    "at": "voi thắng",
+    "what": "voi giơ vòi"
+  },
+  {
+    "key": "c8_voi_re",
+    "scene": "ep15-c8-s9",
+    "at": "điện voi ré",
+    "what": "cổng điện Voi Ré"
+  },
+  {
+    "key": "c8_chuong_trong",
+    "scene": "ep15-c8-s9",
+    "at": "năm cái chuồng trống",
+    "what": "năm cửa chuồng mở trống"
+  },
+  {
+    "key": "c9_la_ma",
+    "scene": "ep15-c9-s10",
+    "at": "la mã",
+    "what": "hai đấu trường cạnh nhau"
+  },
+  {
+    "key": "c9_thua_roi",
+    "scene": "ep15-c9-s10",
+    "at": "thua rồi",
+    "what": "con dấu: ĐÃ THUA RỒI"
   }
 ]

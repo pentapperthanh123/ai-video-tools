@@ -5,7 +5,7 @@ description: Quy trình hợp nhất có chọn lọc cho video 3D toon series H
 
 # Hue 3D Short (hue-3d)
 
-Skill điều phối riêng cho kênh `hue-3d` (Remotion + `@remotion/three`, `1080×1920 @ 30fps`, `packs: []` với engine 3D nằm trong `projects/hue-3d/src/three/`). Skill này **mở rộng** framework chung `3d-scene.framework.md` và chỉ giữ phần riêng của kênh. Khi quy tắc của `cartoon-3d-short` (English-only, 2K, mix +3 dB, `bridge-stills.mjs`) hoặc `genre-comic-hue` (2D SVG, foley giấy) khác với tài liệu này, **tài liệu này thắng**. Mặc định `hue-3d` **tắt phụ đề đáy** (`show_subtitles: false`, `srtPath: ""`, không vẽ `<Captions />`), chỉ dùng chữ/thẻ lớn trên hình để tránh trùng nội dung và đè UI TikTok.
+Skill điều phối riêng cho kênh `hue-3d` (Remotion + `@remotion/three`, hệ tọa độ `1080×1920 @ 30fps`, **candidate render mặc định `720p` / `720×1280` với `scale = 2/3`**, `packs: []` với engine 3D nằm trong `projects/hue-3d/src/three/`). Skill này **mở rộng** framework chung `3d-scene.framework.md` và chỉ giữ phần riêng của kênh. Khi quy tắc của `cartoon-3d-short` (English-only, 2K, mix +3 dB, `bridge-stills.mjs`) hoặc `genre-comic-hue` (2D SVG, foley giấy) khác với tài liệu này, **tài liệu này thắng**. Mặc định `hue-3d` **tắt phụ đề đáy** (`show_subtitles: false`, `srtPath: ""`, không vẽ `<Captions />`), chỉ dùng chữ/thẻ lớn trên hình để tránh trùng nội dung và đè UI TikTok.
 
 ## 0. Phân cảnh theo lời (làm trước khi viết `shots.ts`)
 

@@ -1,13 +1,14 @@
 // EP14 (lễ phát lịch ở Ngọ Môn): toàn bộ nhân vật, thú và đạo cụ theo từng phân cảnh trong ep14/phan_canh.json.
-// Mốc lời trong `m` khớp 1-1 với ep14/vo.json (108.7s). Bút lông gắn khớp bàn tay qua IK `at` (không nổi lơ lửng).
+// Mốc lời trong `m` lấy từ ep14/vo.json qua shots.ts. Vật đang được cầm, viết, gảy, đóng, trao thì vật đặt trước, tay giải IK vào đúng vật đó.
 import * as THREE from "three";
 import { ctex } from "../engine/paint";
 import { Batch, boxC, figure, flat, glow, lam, rod } from "../kit";
 import { clamp01, lerp, ramp, smoother, type FolkExpr, type V3 } from "../spec";
+import { FONT_BODY, FONT_DISPLAY } from "../../tokens";
 import { makeElephant, makeHorse } from "./phatLichBeasts";
 import { paintColumn, paintHan } from "./phatLichHan";
 import { cloneBanSocProp } from "./phatLich";
-import { C, clothTable, makeBell, makeBook, makeChest, makeDrum, makeFlags, makeLitter, makeOpenBook, pageTex, parasol, TAU } from "./phatLichKit";
+import { C, clothTable, makeAbacus, makeBell, makeBook, makeChest, makeDrum, makeFlags, makeLitter, makeOpenBook, pageTex, parasol, standard, TAU } from "./phatLichKit";
 import { Person, type Pose, type Role } from "./phatLichPeople";
 
 export type Place = "cong" | "kham" | "lang" | "phong" | "sach";
@@ -59,33 +60,48 @@ const memorial1849Tex = () =>
     paintHan(g, "罪", 310, 640, 160, "#c5342b");
   });
 
-const sheetTex = () =>
-  ctex("plDraftSheet", 768, 576, (g) => {
-    g.fillStyle = "#fff6e0";
-    g.fillRect(0, 0, 768, 576);
-    g.strokeStyle = "#c5342b";
-    g.lineWidth = 6;
-    g.strokeRect(24, 24, 720, 528);
-    g.strokeStyle = "#d96a5a";
-    g.lineWidth = 2.5;
-    for (let i = 1; i < 6; i++) {
-      g.beginPath();
-      g.moveTo(24 + (i * 720) / 6, 24);
-      g.lineTo(24 + (i * 720) / 6, 552);
-      g.stroke();
+/** the draft calendar: six columns of three characters, read from the right of the writer; draw(n) inks the first n characters, the last one partly */
+const DRAFT = { W: 768, H: 576, w: 0.76, h: 0.58, size: 116, cols: ["正月大", "初一吉", "初二吉", "初三凶"] } as const;
+const draftCell = (i: number) => ({ x: 592 - Math.floor(i / 3) * 176, y: 52 + (i % 3) * 164 });
+let draftSheet: { readonly tex: THREE.CanvasTexture; readonly draw: (n: number) => void } | null = null;
+const getDraft = () => {
+  if (draftSheet) return draftSheet;
+  const { W, H, size, cols } = DRAFT, cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const g = cv.getContext("2d")!, tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  let last = -1;
+  const draw = (n: number) => {
+    const q = Math.round(n * 50) / 50;
+    if (q === last) return;
+    last = q;
+    g.fillStyle = "#f0e2c2"; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "#c5342b"; g.lineWidth = 7; g.strokeRect(22, 22, W - 44, H - 44);
+    g.strokeStyle = "#dd8a78"; g.lineWidth = 3;
+    for (let i = 1; i < 4; i++) { const x = 30 + i * 176; g.beginPath(); g.moveTo(x, 22); g.lineTo(x, H - 22); g.stroke(); }
+    for (let i = 0; i < Math.min(12, Math.ceil(q)); i++) {
+      const c = draftCell(i), k = clamp01((q - i) / 0.8);
+      g.save(); g.beginPath(); g.rect(c.x - 6, c.y - 6, size + 12, (size + 8) * k); g.clip();
+      paintHan(g, cols[Math.floor(i / 3)][i % 3], c.x, c.y, size, "#241c22");
+      g.restore();
     }
-    for (let j = 1; j < 4; j++) {
-      g.beginPath();
-      g.moveTo(24, 24 + (j * 528) / 4);
-      g.lineTo(744, 24 + (j * 528) / 4);
-      g.stroke();
-    }
-    // Real delicate Han calligraphy columns pre-painted across the draft sheet (revealed progressively as scholar writes!)
-    const cols = ["正月大", "初一吉", "初二吉", "初三凶", "初四吉", "初五吉"];
-    cols.forEach((txt, ci) => {
-      const cx = 640 - ci * 120;
-      paintColumn(g, txt, cx, 52, 86, "#241c22", 1.75);
-    });
+    tex.needsUpdate = true;
+  };
+  draw(0);
+  return (draftSheet = { tex, draw });
+};
+/** where the brush is on the sheet (canvas px) after n characters, and how far it is off the paper */
+const draftTip = (n: number) => {
+  const i = Math.min(11, Math.floor(n)), f = n - i, c = draftCell(i), d = draftCell(Math.min(11, i + 1)), k = clamp01(f / 0.8), go = smoother(clamp01((f - 0.8) / 0.2));
+  const x = c.x + 58 + 38 * Math.sin(k * 5 * Math.PI), y = c.y + 116 * k;
+  return { x: lerp(x, d.x + 58, go), y: lerp(y, d.y, go), off: f > 0.8 ? 0.03 * Math.sin(Math.PI * go) : 0 };
+};
+
+const sealTex = () =>
+  ctex("plSealMark", 256, 256, (g) => {
+    g.fillStyle = "#c5342b"; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = "#f6c93b"; g.lineWidth = 12; g.strokeRect(22, 22, 212, 212);
+    paintHan(g, "lich", 44, 44, 168, "#f6c93b");
   });
 
 const memorialGeneralTex = () =>
@@ -117,13 +133,13 @@ const lich1945Tex = () =>
     g.lineWidth = 10;
     g.strokeRect(14, 14, 484, 592);
     g.fillStyle = "#ffe699";
-    g.font = "900 44px sans-serif";
+    g.font = `800 44px ${FONT_DISPLAY}`;
     g.textAlign = "center";
     g.fillText("TRIỀU NGUYỄN", 256, 62);
-    g.font = "700 26px sans-serif";
+    g.font = `800 26px ${FONT_BODY}`;
     g.fillText("LỄ BAN SÓC CUỐI CÙNG", 256, 106);
     g.fillStyle = "#c5342b";
-    g.font = "900 148px sans-serif";
+    g.font = `800 148px ${FONT_DISPLAY}`;
     g.fillText("1945", 256, 305);
     g.strokeStyle = "#c5342b";
     g.lineWidth = 5;
@@ -133,77 +149,126 @@ const lich1945Tex = () =>
     g.stroke();
     paintHan(g, "lich", 190, 385, 132, "#241c22");
     g.fillStyle = "#6b4a30";
-    g.font = "700 28px sans-serif";
+    g.font = `800 28px ${FONT_BODY}`;
     g.fillText("THÁNG CHẠP · ÂM LỊCH", 256, 566);
+  });
+
+const moonEclipseTex = () =>
+  ctex("plMoonEclipse", 512, 512, (g) => {
+    g.clearRect(0, 0, 512, 512);
+    // Dark midnight-indigo lunar body with subtle maria patches & warm eclipsed rim glow
+    const grad = g.createRadialGradient(296, 256, 36, 256, 256, 248);
+    grad.addColorStop(0, "#1c223b");
+    grad.addColorStop(0.75, "#15192e");
+    grad.addColorStop(0.95, "#232844");
+    grad.addColorStop(1, "#ffbe55");
+    g.fillStyle = grad;
+    g.beginPath();
+    g.arc(256, 256, 248, 0, Math.PI * 2);
+    g.fill();
+    // Subtle dark lunar craters/maria so it reads visually as the Moon, not a flat black disc
+    g.fillStyle = "rgba(11, 13, 24, 0.45)";
+    for (const [cx, cy, rx, ry] of [
+      [180, 175, 58, 42],
+      [310, 190, 44, 52],
+      [215, 315, 68, 38],
+      [335, 305, 32, 28],
+    ]) {
+      g.beginPath();
+      g.ellipse(cx, cy, rx, ry, 0.35, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.strokeStyle = "#f5b84c";
+    g.lineWidth = 6;
+    g.beginPath();
+    g.arc(256, 256, 245, -Math.PI * 0.45, Math.PI * 0.45);
+    g.stroke();
   });
 
 const phoneScreenTex = () =>
   ctex("plPhoneScreen", 512, 1024, (g) => {
-    g.fillStyle = "#f4f8ff";
+    const rr = (x: number, y: number, w: number, h: number, r: number) => {
+      g.beginPath();
+      g.roundRect(x, y, w, h, r);
+    };
+    g.fillStyle = "#dfe8f6";
     g.fillRect(0, 0, 512, 1024);
+    // Top royal-blue header
     g.fillStyle = "#174a9c";
-    g.fillRect(0, 0, 512, 220);
+    g.fillRect(0, 0, 512, 232);
+    // Status bar time & Dynamic Island pill cleanly aligned
+    g.fillStyle = "#0b1120";
+    rr(186, 22, 140, 30, 15);
+    g.fill();
+    g.fillStyle = "#dbeafe";
+    g.font = `800 22px ${FONT_BODY}`;
+    g.textAlign = "left";
+    g.fillText("9:41", 34, 44);
     g.fillStyle = "#ffffff";
-    g.font = "800 32px sans-serif";
+    g.font = `800 30px ${FONT_BODY}`;
     g.textAlign = "center";
-    g.fillText("LỊCH HÔM NAY", 256, 98);
+    g.fillText("LỊCH HÔM NAY", 256, 104);
     g.fillStyle = "#ffd23f";
-    g.font = "900 72px sans-serif";
-    g.fillText("MỒNG 1", 256, 182);
-    // Lunar/Solar pill banner
-    g.fillStyle = "#e3eeff";
-    g.fillRect(36, 248, 440, 62);
+    g.font = `800 72px ${FONT_DISPLAY}`;
+    g.fillText("MỒNG 1", 256, 188);
+    // Lunar/Solar rounded badge
+    g.fillStyle = "#e1edff";
+    rr(34, 254, 444, 60, 18);
+    g.fill();
     g.fillStyle = "#174a9c";
-    g.font = "800 26px sans-serif";
-    g.fillText("ÂM LỊCH · DƯƠNG LỊCH", 256, 288);
-    // Calendar month card
+    g.font = `800 25px ${FONT_BODY}`;
+    g.fillText("ÂM LỊCH · DƯƠNG LỊCH", 256, 293);
+    // Rounded calendar card
     g.fillStyle = "#ffffff";
-    g.fillRect(32, 336, 448, 560);
-    g.strokeStyle = "#c8d6ec";
+    rr(34, 336, 444, 548, 24);
+    g.fill();
+    g.strokeStyle = "#cbd8ef";
     g.lineWidth = 4;
-    g.strokeRect(32, 336, 448, 560);
+    rr(34, 336, 444, 548, 24);
+    g.stroke();
     // Weekday headers
     const days = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
-    g.font = "800 22px sans-serif";
+    g.font = `800 22px ${FONT_BODY}`;
     days.forEach((d, c) => {
       g.fillStyle = c === 6 ? "#c5342b" : "#4b5a78";
-      g.fillText(d, 64 + c * 64, 378);
+      g.fillText(d, 68 + c * 62.5, 382);
     });
-    // Grid cells + highlighted "1" cell
+    // Grid cells + glowing Mồng 1 badge
     let num = 1;
     for (let r = 0; r < 5; r++) {
       for (let c = 0; c < 7; c++) {
-        const cx = 64 + c * 64;
-        const cy = 445 + r * 88;
+        const cx = 68 + c * 62.5;
+        const cy = 448 + r * 86;
         if (r === 0 && c === 0) {
           g.fillStyle = "#c5342b";
           g.beginPath();
-          g.arc(cx, cy - 8, 28, 0, Math.PI * 2);
+          g.arc(cx, cy - 8, 27, 0, Math.PI * 2);
           g.fill();
           g.fillStyle = "#fff6e0";
-          g.font = "900 30px sans-serif";
+          g.font = `800 30px ${FONT_BODY}`;
           g.fillText("1", cx, cy + 3);
         } else if (num <= 30) {
           g.fillStyle = c === 6 ? "#c5342b" : "#242c3d";
-          g.font = "700 26px sans-serif";
+          g.font = `800 26px ${FONT_BODY}`;
           g.fillText(String(num), cx, cy + 2);
         }
         num++;
       }
     }
-    // Bottom royal gold reminder bar
+    // Bottom royal gold rounded reminder bar
     g.fillStyle = "#f5c93f";
-    g.fillRect(36, 920, 440, 68);
+    rr(34, 908, 444, 72, 20);
+    g.fill();
     g.fillStyle = "#241c22";
-    g.font = "800 25px sans-serif";
-    g.fillText("NGÀY TỐT · ĐẦU NĂM MỚI", 256, 963);
+    g.font = `800 25px ${FONT_BODY}`;
+    g.fillText("NGÀY TỐT · ĐẦU NĂM MỚI", 256, 952);
   });
 
 export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false) => {
   const people = Object.fromEntries(
     (Object.keys(COUNT) as Role[]).map((r) => [
       r,
-      Array.from({ length: hall ? (r === "van" || r === "vo" ? 6 : 0) : COUNT[r] }, (_, i) => new Person(r, i)),
+      Array.from({ length: hall ? (r === "van" || r === "vo" ? 6 : r === "vua" ? 1 : 0) : COUNT[r] }, (_, i) => new Person(r, i)),
     ]),
   ) as Record<Role, Person[]>;
   const all = Object.values(people).flat();
@@ -324,13 +389,33 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
             g.add(m);
           } else {
             const b = new Batch();
-            b.add(boxC(0, 1.05, 0, 1.04, 2.02, 0.1), flat("#242630")).build(g);
+            b.add(boxC(0, 1.38, 0, 1.06, 2.08, 0.1), flat("#242630")).build(g);
           }
+          // Smooth rounded-corner ShapeGeometry screen matching bezel curvature cleanly (no sharp rectangular corner poke!)
+          const sw = 0.94, sh = 1.94, sr = 0.095;
+          const shape = new THREE.Shape();
+          shape.moveTo(-sw / 2 + sr, -sh / 2);
+          shape.lineTo(sw / 2 - sr, -sh / 2);
+          shape.absarc(sw / 2 - sr, -sh / 2 + sr, sr, -PI / 2, 0, false);
+          shape.lineTo(sw / 2, sh / 2 - sr);
+          shape.absarc(sw / 2 - sr, sh / 2 - sr, sr, 0, PI / 2, false);
+          shape.lineTo(-sw / 2 + sr, sh / 2);
+          shape.absarc(-sw / 2 + sr, sh / 2 - sr, sr, PI / 2, PI, false);
+          shape.lineTo(-sw / 2, -sh / 2 + sr);
+          shape.absarc(-sw / 2 + sr, -sh / 2 + sr, sr, PI, PI * 1.5, false);
+          const scrGeo = new THREE.ShapeGeometry(shape, 10);
+          const pos = scrGeo.getAttribute("position");
+          const uv = new Float32Array(pos.count * 2);
+          for (let i = 0; i < pos.count; i++) {
+            uv[i * 2] = (pos.getX(i) + sw / 2) / sw;
+            uv[i * 2 + 1] = (pos.getY(i) + sh / 2) / sh;
+          }
+          scrGeo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
           const scr = new THREE.Mesh(
-            new THREE.PlaneGeometry(0.92, 1.84),
-            lam("pl:phone", () => ({ map: phoneScreenTex(), emissive: "#5a8de0", emissiveIntensity: 0.22 }), 0.9),
+            scrGeo,
+            lam("pl:phone", () => ({ map: phoneScreenTex(), emissive: "#5a8de0", emissiveIntensity: 0.05 }), 0.9),
           );
-          scr.position.set(0, 1.05, 0.068);
+          scr.position.set(0, 1.38, 0.058);
           scr.name = "phoneScreen";
           g.add(scr);
           return add(g);
@@ -372,25 +457,6 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
           const m = cloneBanSocProp("BS_ChieuPhat");
           if (m) return add(m);
           return solid((b) => b.add(boxC(0, 0.02, 0, 1.45, 0.03, 1.95), flat("#dfb458")));
-        })();
-        const comicBurstProp = (() => {
-          const g = new THREE.Group();
-          const sh = new THREE.Shape();
-          const spikes = 10;
-          for (let i = 0; i < spikes * 2; i++) {
-            const r = i % 2 === 0 ? 0.44 : 0.18;
-            const a = (i / (spikes * 2)) * TAU;
-            if (i === 0) sh.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-            else sh.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-          }
-          sh.closePath();
-          const outer = new THREE.Mesh(new THREE.ShapeGeometry(sh), glow("#ff5a2a", 1.8));
-          const inner = new THREE.Mesh(new THREE.ShapeGeometry(sh).scale(0.58, 0.58, 1), glow("#ffe66b", 2.0));
-          inner.position.z = 0.02;
-          outer.layers.set(3);
-          inner.layers.set(3);
-          g.add(outer, inner);
-          return add(g);
         })();
         const deskProp = (() => {
           const g = new THREE.Group();
@@ -444,58 +510,66 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
           }),
           books: Array.from({ length: 30 }, () => add(makeBook(1))),
           shades: solid((b) => {
-            for (const x of [-1.25, 1.25]) parasol(b, x, 0, 3.0, 0.85, C.yellow);
+            // Flanking fringed royal golden Lộng canopies + crimson standards cleanly forward on veranda (zero cam block!)
+            for (const x of [-1.72, 1.72]) parasol(b, x, 0.95, 2.65, 0.78, C.yellow);
+            for (const x of [-2.75, 2.75]) {
+              parasol(b, x, 0.15, 2.72, 0.76, C.yellow);
+              standard(b, x * 0.84, 0.65, 2.25);
+            }
+          }),
+          gateShades: solid((b) => {
+            // Symmetrical twin royal yellow Lộng canopies & crimson standards flanking the Án Vàng altar in Ngọ Môn courtyard!
+            for (const x of [-1.95, 1.95]) parasol(b, x, 0.0, 3.25, 0.86, C.yellow);
+            for (const x of [-2.75, 2.75]) standard(b, x, 0.35, 2.65);
           }),
           follow: solid((b) => {
             parasol(b, -0.95, 0, 3.7, 0.95, C.yellow);
             parasol(b, 0.95, 0, 3.7, 0.95, "#e2453c");
           }),
-          throne: solid((b) => {
-            b.add(boxC(0, 0.3, 0, 2.6, 0.6, 2.0), flat("#c5342b"))
-              .add(boxC(0, 0.62, 0, 2.7, 0.08, 2.1), flat(C.gold))
-              .add(boxC(0, 0.95, -0.1, 1.05, 0.6, 0.7), flat("#d9982c"))
-              .add(boxC(0, 1.42, -0.46, 1.15, 0.62, 0.12), flat("#c5342b"))
-              .add(boxC(0, 1.76, -0.46, 1.25, 0.1, 0.16), flat(C.gold));
-            for (const s of [-1, 1]) b.add(boxC(s * 0.56, 1.3, -0.08, 0.12, 0.3, 0.72), flat(C.gold));
-          }),
+          throne: (() => {
+            const m = cloneBanSocProp("BS_NgaiVang");
+            if (m) return add(m);
+            return solid((b) => {
+              b.add(boxC(0, 0.3, 0, 2.6, 0.6, 2.0), flat("#c5342b"))
+                .add(boxC(0, 0.62, 0, 2.7, 0.08, 2.1), flat(C.gold))
+                .add(boxC(0, 0.95, -0.1, 1.05, 0.6, 0.7), flat("#d9982c"))
+                .add(boxC(0, 1.42, -0.46, 1.15, 0.62, 0.12), flat("#c5342b"))
+                .add(boxC(0, 1.76, -0.46, 1.25, 0.1, 0.16), flat(C.gold));
+              for (const s of [-1, 1]) b.add(boxC(s * 0.56, 1.3, -0.08, 0.12, 0.3, 0.72), flat(C.gold));
+            });
+          })(),
           desk: deskProp,
           sheet: (() => {
-            const m = new THREE.Mesh(new THREE.PlaneGeometry(0.76, 0.58).rotateX(-PI / 2), lam("pl:sheet", () => ({ map: sheetTex() }), 0.85));
-            m.receiveShadow = true;
+            const m = new THREE.Mesh(new THREE.PlaneGeometry(DRAFT.w, DRAFT.h).rotateX(-PI / 2), lam("pl:sheet", () => ({ map: getDraft().tex }), 0.6));
+            m.receiveShadow = false; // the folds of the sleeve only smear the paper
             return add(m);
           })(),
-          // Blank paper mask tiles covering unread calligraphy columns, lifted one-by-one as the scholar writes!
-          inkMask: Array.from({ length: 18 }, (_, i) => {
-            const col = Math.floor(i / 3);
-            const row = i % 3;
-            const m = new THREE.Mesh(new THREE.PlaneGeometry(0.115, 0.165).rotateX(-PI / 2), flat("#fff6e0"));
-            m.position.set(0.28 - col * 0.115, 0.834, 0.45 + row * 0.17);
-            return add(m);
-          }),
           woodblock: woodblockProp,
-          printedSheets: Array.from({ length: 4 }, () => {
-            const m = new THREE.Mesh(
-              new THREE.PlaneGeometry(0.68, 0.52).rotateX(-PI / 2),
-              lam("pl:prsheet", () => ({ map: pageTex(1), side: THREE.DoubleSide }), 0.85),
-            );
+          woodblock2: add(cloneBanSocProp("BS_VanKhacGo") ?? new THREE.Group()),
+          // the one sheet being peeled off the block: a strip whose free end is bent up (peel())
+          printed: (() => {
+            const m = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.46, 1, 14), lam("pl:prsheet", () => ({ map: pageTex(1), side: THREE.DoubleSide }), 0.6));
             m.castShadow = true;
             return add(m);
+          })(),
+          thread: solid((b) => b.add(rod([0, -0.5, 0], [0, 0.5, 0], 0.007, 6), flat("#c5342b"))),
+          poles: solid((b) => {
+            for (const x of [-1.22, 1.22]) {
+              b.add(rod([x, 0.72, -1.25], [x, 0.72, 1.25], 0.05, 10), flat("#6b3a22"));
+              for (const z of [-1.25, 1.25]) b.add(new THREE.SphereGeometry(0.075, 10, 8).translate(x, 0.72, z), flat(C.gold));
+            }
+            for (const z of [-0.42, 0.42]) b.add(rod([-1.22, 0.72, z], [1.22, 0.72, z], 0.04, 8), flat("#6b3a22"));
           }),
           giayVangStack: giayVangStackProp,
           hopSonTrien: hopSonTrienProp,
           lichDongQuyen: lichDongQuyenProp,
           chieuPhat: chieuPhatProp,
-          comicBurst: comicBurstProp,
-          // Thin drifting golden sheets for Tháng 9 animation + crimson stamp mark for Tháng 10!
-          yellowCovers: Array.from({ length: 4 }, () => {
-            const m = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.62).rotateX(-PI / 2), lam("pl:ycover", () => ({ color: "#f6c93b", side: THREE.DoubleSide }), 0.85));
+          yellowCover: (() => {
+            const m = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.54).rotateX(-PI / 2), lam("pl:ycover", () => ({ color: "#f6c93b", side: THREE.DoubleSide }), 0.85));
             m.castShadow = true;
             return add(m);
-          }),
-          redSealMark: (() => {
-            const m = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.18).rotateX(-PI / 2), flat("#c5342b"));
-            return add(m);
           })(),
+          redSealMark: add(new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.16).rotateX(-PI / 2).rotateY(PI), lam("pl:sealMark", () => ({ map: sealTex() }), 0.9))),
           seal: sealProp,
           ingotsTray: ingotsTrayProp,
           memorialGeneral: solid((b) => {
@@ -524,26 +598,45 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
               .add(rod([-1.24, 0.96, 0], [1.24, 0.96, 0], 0.08, 10), flat("#a8322a"));
           }),
           tally: Array.from({ length: 11 }, (_, i) => {
-            const m = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.82, 0.05), flat("#d8281f"));
-            m.position.set(-1.0 + i * 0.2, 2.15, 0.04);
+            const m = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.56, 0.05), flat("#d8281f"));
+            m.position.set(-1.0 + i * 0.2, 1.22, 0.04);
             m.rotation.z = -0.06 + 0.05 * Math.sin(i * 2.1);
             return add(m);
           }),
+          // a brush stroke round one day, lying on the right-hand page of the open book; drawn with drawRange
           inkRing: (() => {
-            const m = new THREE.Mesh(
-              new THREE.TorusGeometry(0.42, 0.068, 12, 36).rotateX(-PI / 2),
-              flat("#181216"),
-            );
-            return add(m);
+            const N = 72, p: number[] = [], ix: number[] = [];
+            for (let i = 0; i <= N; i++) {
+              const u = i / N, a = -2.1 - u * TAU * 1.04, w = 0.045 + 0.05 * Math.sin(PI * Math.min(1, u * 1.15)) + 0.008 * Math.sin(u * 31), R = 0.5 + 0.02 * u;
+              for (const r of [R - w / 2, R + w / 2]) p.push(Math.cos(a) * r * 1.12, 0, Math.sin(a) * r);
+              if (i < N) ix.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2);
+            }
+            const g = new THREE.BufferGeometry();
+            g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals();
+            return add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: "#17121a", side: THREE.DoubleSide })), open.group);
           })(),
           eclipseSun: (() => {
             const g = new THREE.Group();
-            g.add(new THREE.Mesh(new THREE.CircleGeometry(1.65, 44), glow("#ffd23f", 1.8)));
+            const outer = new THREE.Mesh(new THREE.RingGeometry(1.66, 2.38, 48), glow("#ff9824", 1.85));
+            outer.position.z = -0.04;
+            outer.layers.set(3);
+            const inner = new THREE.Mesh(new THREE.RingGeometry(1.64, 1.88, 48), glow("#ffd24c", 2.0));
+            inner.position.z = -0.02;
+            inner.layers.set(3);
+            g.add(outer, inner, new THREE.Mesh(new THREE.CircleGeometry(1.68, 48), glow("#ffe46b", 1.95)));
             return add(g);
           })(),
           eclipseMoon: (() => {
-            const m = new THREE.Mesh(new THREE.CircleGeometry(1.62, 44), flat("#161520"));
-            return add(m);
+            const g = new THREE.Group();
+            const rim = new THREE.Mesh(new THREE.RingGeometry(1.63, 1.72, 48), glow("#ffaa38", 1.7));
+            rim.position.z = -0.01;
+            rim.layers.set(3);
+            const disc = new THREE.Mesh(
+              new THREE.CircleGeometry(1.66, 48),
+              lam("pl:moonEclipse", () => ({ map: moonEclipseTex(), emissive: "#15192e", emissiveIntensity: 0.45 }), 1.0),
+            );
+            g.add(rim, disc);
+            return add(g);
           })(),
           phone: phoneProp,
           block: block1945Prop,
@@ -594,14 +687,19 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
             }
             return add(g);
           })(),
+          abacus: (() => {
+            const a = makeAbacus(cloneBanSocProp("BS_BanTinhFrame"));
+            add(a.group);
+            return a;
+          })(),
         };
       })();
 
   const props = H
     ? [
         H.chest.group, H.litter, H.ele.group, H.horse.group, H.drum.group, H.bell.group, H.flags.group, H.open.group,
-        H.table, H.small, H.villageTable, ...H.books, H.shades, H.follow, H.throne, H.desk, H.sheet, ...H.inkMask, H.woodblock,
-        ...H.printedSheets, H.giayVangStack, H.hopSonTrien, H.lichDongQuyen, H.chieuPhat, H.comicBurst, ...H.yellowCovers,
+        H.table, H.small, H.villageTable, ...H.books, H.shades, H.gateShades, H.follow, H.throne, H.desk, H.sheet, H.abacus.group, H.woodblock, H.woodblock2,
+        H.printed, H.thread, H.poles, H.giayVangStack, H.hopSonTrien, H.lichDongQuyen, H.chieuPhat, H.yellowCover,
         H.redSealMark, H.seal, H.ingotsTray, H.memorialGeneral, H.memorial, H.memorial1849, ...H.tally,
         H.inkRing, H.eclipseSun, H.eclipseMoon, H.phone, H.block, ...H.leaves, ...H.cams, H.ropeway, ...H.hats, H.rays,
       ]
@@ -610,6 +708,7 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
   const show = (o: THREE.Object3D, x: number, y: number, z: number, yaw = 0, s = 1) => {
     o.visible = true;
     o.position.set(x, y, z);
+    o.rotation.order = "XYZ";
     o.rotation.set(0, yaw, 0);
     o.scale.setScalar(s);
     return o;
@@ -646,6 +745,58 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
     H.chest.open(k);
   };
 
+  /** a world point in the frame of a person standing at p, turned by yaw */
+  const loc = (p: V3, yaw: number, w: V3): V3 => {
+    const dx = w[0] - p[0], dz = w[2] - p[2], c = Math.cos(yaw), q = Math.sin(yaw);
+    return [dx * c - dz * q, w[1] - p[1], dx * q + dz * c];
+  };
+  /** both hands of a person on the two sides of the thing at w */
+  const grab = (r: Role, i: number, p: V3, yaw: number, w: V3, sp: number, o: Omit<Pose, "p" | "yaw" | "hands" | "at" | "at2"> = {}) => {
+    const l = loc(p, yaw, w);
+    P(r, i, p, { ...o, yaw, hands: "reach", at: [l[0] - sp, l[1], l[2] + 0.02], at2: [l[0] + sp, l[1], l[2] + 0.02] });
+  };
+  /** a calendar held at w: cover turned up towards the lens by rx, facing yaw */
+  const book = (i: number, w: V3, yaw: number, rx: number, q = 0.9) => {
+    if (!H) return;
+    const b = show(H.books[i], w[0], w[1], w[2], 0, q);
+    b.rotation.order = "YXZ";
+    b.rotation.set(rx, yaw, 0);
+  };
+  /** four guards carry the table with the chest on two poles; lift in metres, 0 = set down */
+  const carry = (x: number, z: number, yaw: number, lift: number, walk: boolean, done = 0) => {
+    if (!H) return;
+    const c = Math.cos(yaw), q = Math.sin(yaw), W = (dx: number, dz: number, y = 0): V3 => [x + dx * c + dz * q, y, z - dx * q + dz * c];
+    show(H.table, x, lift, z, yaw, 0.82);
+    show(H.chest.group, x, lift + 0.79, z, yaw, 0.82);
+    H.chest.open(0);
+    show(H.poles, x, lift, z, yaw);
+    ([[-1, 0.92], [1, 0.92], [-1, -0.92], [1, -0.92]] as const).forEach(([a, dz], i) => {
+      const p = W(a * (1.5 + 0.1 * done), dz), l = loc(p, yaw, W(a * 1.22, dz + 0.1, lift + 0.74));
+      P("linh", i, p, { yaw, walk, noSpear: true, bow: 0.3 * (1 - lift / 0.2) * (1 - done), ...(done < 0.5 ? { hands: "reach" as const, ...(a < 0 ? { at2: l } : { at: l }) } : {}), expr: done > 0.5 ? "relief" : "neutral" });
+    });
+  };
+  /** the sheet on the block at (x, y, z), its near edge peeled up by k: returns the middle of that edge */
+  const peel = (x: number, y: number, z: number, k: number): V3 => {
+    if (!H) return [x, y, z];
+    show(H.printed, 0, 0, 0);
+    const P0 = H.printed.geometry.getAttribute("position") as THREE.BufferAttribute, n = 14, ds = 0.46 / n, u0 = 1 - 1.15 * k;
+    let Y = y + 0.06 * smoother(clamp01((k - 0.7) / 0.3)), Z = z + 0.23;
+    for (let j = 0; j <= n; j++) {
+      const a = 0.95 * smoother(clamp01((j / n - u0) / 0.75)) * Math.min(1, k * 2);
+      if (j) { Y += Math.sin(a) * ds; Z -= Math.cos(a) * ds; }
+      P0.setXYZ(j * 2, x + 0.3, Y, Z); P0.setXYZ(j * 2 + 1, x - 0.3, Y, Z);
+    }
+    P0.needsUpdate = true; H.printed.geometry.computeVertexNormals(); H.printed.geometry.computeBoundingSphere();
+    return [x, Y, Z];
+  };
+  const thread = (a: V3, b: V3) => {
+    if (!H) return;
+    const A = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(A), L = d.length();
+    show(H.thread, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
+    H.thread.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+    H.thread.scale.set(1, L, 1);
+  };
+
   const ACT: Record<string, (t: number, m: Readonly<Record<string, number>>) => void> = {
     mo_hom: (t, m) => {
       if (!H) return;
@@ -676,194 +827,167 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
     vua_ban: (t, m) => {
       if (!H) return;
       P("vua", 0, [0.0, DECK + 0.12, -1.75], { yaw: 0, hands: "hot", k: 0, expr: "neutral", s: 1.08 });
-      show(H.shades, 0, DECK, -2.0);
+      show(H.shades, 0, DECK, -1.75);
       const bow = (i: number) => 0.62 * ramp(t, m.vua - 0.35 + (i % 4) * 0.05, 0.4);
       ranks(20.5, 4, PI, (i) => ({ bow: bow(i), expr: "neutral", s: 1.25 }), 2.9, 2.3);
       chestAt(0, 19, 1);
+      show(H.gateShades, 0, 0, 19);
       show(H.flags.group, 0, 0, 10);
     },
 
     day_ngo_mon: (t) => {
       if (!H) return;
-      ranks(5, 4, PI, () => ({}), 2.5, 1.9);
+      // Grand Đại Triều courtyard formation: 文/武 court ranks + outer ceremonial Lỗ Bộ guards + flags + twin Lộng!
+      ranks(6.2, 4, PI, () => ({}), 2.5, 2.2);
+      for (let i = 0; i < 4; i++) {
+        P("linh", i, [-9.6, 0, 7.5 + i * 2.5], { yaw: PI / 2, hands: "spear", expr: "stern" });
+        P("linh", i + 4, [9.6, 0, 7.5 + i * 2.5], { yaw: -PI / 2, hands: "spear", expr: "stern" });
+      }
       chestAt(0, 3.4, 0);
-      show(H.flags.group, 0, 0, -9).scale.x = 0.8;
-      show(H.shades, 0, DECK, -2.2);
-      show(H.throne, 0, DECK, -2.4);
+      show(H.gateShades, 0, 0, 3.4);
+      show(H.flags.group, 0, 0, -6.5).scale.x = 1.45;
+      show(H.shades, 0, DECK, -1.70);
+      show(H.throne, 0, DECK, -1.90);
+      P("vua", 0, [0, DECK + 0.76, -1.94], { yaw: 0, sit: 1, hands: "hot", expr: "neutral" });
       void t;
     },
 
     canh_bao_luat: (t, m) => {
       if (!H) return;
       const k = ramp(t, m.sai, 0.35);
-      const isRoi = t >= m.roi - 0.65;
       show(H.memorialGeneral, 0, -0.58, 5.2);
-      if (!isRoi) {
-        // Phase 1 ("Lịch mà sai, người làm lịch phải nhận tội"): mandarin kneels offering rolled royal scroll (`BS_ToSoDang`)!
+      if (t < m.roi - 1.2) {
+        // "Lịch mà sai, người làm lịch phải nhận tội": the maker of the calendar kneels and offers his memorial
         P("van", 0, [-0.55, 0, 6.95], { yaw: 0.2, kneel: k, bow: 0.38 * k, expr: k > 0.3 ? "shock" : "nervous", hands: "scroll", k });
-        P("vo", 0, [0.75, 0, 6.85], { yaw: -0.25, expr: "nervous", hands: "cap" });
+        P("vo", 0, [0.75, 0, 6.85], { yaw: -0.25, expr: "nervous", hands: "hold", book: true });
         for (const s of [-1, 1]) P("linh", s > 0 ? 0 : 1, [s * 1.75, 0, 6.2], { hands: "spear", expr: "stern" });
       } else {
-        // Phase 2 ("Buổi lễ mà lộn xộn, quan bị đề nghị phạt roi"): heavy two-handed wooden trượng (`BS_GayTruong`)!
-        const ph = Math.max(0, t - (m.roi - 0.55));
-        const cyc = (ph * 2.3) % 1;
-        const swing = cyc < 0.45 ? smoother(cyc / 0.45) : 1 - smoother((cyc - 0.45) / 0.55);
-        const hit = cyc > 0.36 && cyc < 0.58;
-        show(H.chieuPhat, 0.35, 0.01, 7.1, 0, 0.9);
-        P("van", 0, [-1.45, 0, 7.0], { yaw: 0.5, kneel: 1, bow: 0.35, expr: "shock", hands: "scroll", k: 1 });
-        P("vo", 0, [0.45, hit ? 0.05 : 0, 7.1], { yaw: PI / 2, kneel: 1, bow: 0.72 + (hit ? 0.12 : 0), expr: "shock", hands: "mouth" });
-        P("linh", 0, [-0.46, 0, 7.15], { yaw: PI / 2, hands: "whip", k: swing, noSpear: true, expr: "stern" });
-        P("linh", 1, [1.85, 0, 6.2], { yaw: -0.25, hands: "spear", expr: "stern" });
-        if (hit) {
-          const br = show(H.comicBurst, 0.32, 0.85, 7.55, 0, 0.9 + 0.25 * Math.sin(cyc * PI * 4));
-          br.rotation.z = ph * 3;
-        }
+        // "Buổi lễ mà lộn xộn, quan bị đề nghị phạt roi": the calendars have spilled, he kneels between two upright staffs. Nobody is struck (ep14_lock).
+        const q = ramp(t, m.roi - 0.45, 0.35), shake = 0.012 * Math.sin(t * 38) * q;
+        show(H.chieuPhat, 0, 0.01, 7.2, 0, 0.95);
+        P("vo", 0, [shake, 0, 7.1], { yaw: 0, kneel: lerp(0.5, 1, q), bow: 0.18 + 0.22 * q, expr: "shock", hands: "cap", k: 1 });
+        for (const s of [-1, 1]) P("linh", s > 0 ? 0 : 1, [s * lerp(1.75, 1.18, q), 0, 6.9], { yaw: -s * 0.3, hands: "staff", expr: "stern", walk: q > 0.02 && q < 0.98 });
+        ([[-0.62, 8.3, 0.5], [0.15, 8.55, -0.4], [0.85, 8.2, 1.1], [-1.35, 7.95, 2.0], [1.5, 7.8, -0.9]] as const).forEach(([x, z, yaw], i) => show(H.books[i], x, 0.03, z, yaw, 0.72));
       }
     },
 
-    // c2: Tháng Hai Khâm Thiên Giám NGỒI viết lịch (chữ Hán thật hiện dần, bút nghiêng tự nhiên không đâm cằm!)
+    // c2: at Khâm Thiên Giám the scholar writes next year's calendar; the sheet faces him, the ink comes out of the tip of the brush
     tinh_lich_t2: (t, m) => {
       if (!H) return;
       show(H.desk, 0, 0, 0);
-      show(H.sheet, 0, 0.832, 0.62);
-      const u = clamp01((t - m.a) / 3.8);
-      const n = u * 18;
-      // Lift blank mask tiles progressively to reveal real calligraphic Han characters underneath!
-      H.inkMask.forEach((q, i) => {
-        q.visible = i >= n;
-      });
-      const idx = Math.min(17, Math.floor(n));
-      const tip = H.inkMask[idx].position;
-      P("van", 1, [0, 0, -0.02], {
-        sit: 0.9,
-        bow: 0.14,
-        look: 0.32,
-        yaw: 0,
-        hands: "write",
-        at: [tip.x + 0.015 * Math.sin(t * 14), 0.84, tip.z + 0.02],
-        at2: [0.30, 0.85, 0.68],
-        expr: "neutral",
-      });
-      P("van", 0, [-2.35, 0, -1.55], { sit: 0.9, bow: 0.14, look: 0.32, yaw: 0, hands: "write", at: [0, 0.84, 0.54], at2: [0.24, 0.85, 0.7], expr: "neutral" });
+      const K = 0.74, c: V3 = [-0.02, 0.832, 0.4], n = Math.min(8.9, 1 + Math.max(0, t - m.a) * 2.0), tip = draftTip(n);
+      show(H.sheet, c[0], c[1], c[2], PI, K);
+      getDraft().draw(n);
+      const X = (px: number) => c[0] - (px / DRAFT.W - 0.5) * DRAFT.w * K, Z = (py: number) => c[2] - (py / DRAFT.H - 0.5) * DRAFT.h * K;
+      const p: V3 = [0, 0.26, -0.03];
+      P("van", 1, p, { sit: 0.9, bow: 0.13, look: 0.1, turn: X(tip.x) * 0.4, hands: "write", at: [X(tip.x), c[1] + 0.003 + tip.off - p[1], Z(tip.y) - p[2]], at2: [0.25, c[1] + 0.002 - p[1], 0.36 - p[2]], expr: "relief" });
     },
 
+    // c2: the sum on the abacus; its lower beads are on his side, each bead moves only under the finger that pushes it
+    tinh_ban_tinh: (t, m) => {
+      if (!H) return;
+      show(H.desk, 0, 0, 0);
+      const K = 1.05, c: V3 = [-0.02, 0.832, 0.41], p: V3 = [0, 0.26, -0.03];
+      show(H.abacus.group, c[0], c[1], c[2], PI, K);
+      const f = H.abacus.pose(Math.max(0, t - m.a));
+      const at: V3 = [c[0] - f.x * K, c[1] + f.y * K - p[1], c[2] - f.z * K - p[2]];
+      P("van", 1, p, { sit: 0.9, bow: 0.13, look: 0.1, turn: at[0] * 0.5, hands: "abacus", at, at2: [0.34, c[1] + 0.004 - p[1], c[2] - 0.02 - p[2]], expr: "relief" });
+    },
+
+    // c2: left desk: the chisel is driven by the mallet, blow by blow; right desk: one printed sheet is peeled off its block by both hands
     khac_van_go: (t, m) => {
       if (!H) return;
       show(H.desk, 0, 0, 0);
-      show(H.woodblock, 0.0, 0.825, 0.62);
-      const carve = Math.abs(Math.sin((t - m.a) * 6.5));
-      P("tho", 0, [0.0, 0, 0.02], {
-        sit: 0.85,
-        bow: 0.14,
-        look: 0.22,
-        yaw: 0,
-        hands: "carve",
-        k: carve,
-        at: [0.04 * Math.sin(t * 3), 0.87, 0.54],
-        expr: "neutral",
-      });
-      const lift = clamp01((t - m.motTo) / 1.4);
-      P("tho", 1, [1.85, 0, -0.08], {
-        sit: 0.85,
-        bow: 0.08,
-        look: 0.26,
-        yaw: -0.15,
-        hands: "reach",
-        at: [-0.22, 0.94 + 0.22 * lift, 0.46],
-        at2: [0.22, 0.94 + 0.22 * lift, 0.46],
-        expr: "grin",
-      });
-      H.printedSheets.forEach((sMesh, i) => {
-        const k = clamp01((lift - i * 0.2) * 1.6);
-        show(sMesh, 1.95, 0.85 + k * (0.42 + i * 0.1), 0.48 + k * 0.12);
-        sMesh.rotation.set(-PI / 2 + 0.28 * k, 0, 0.08 * (i - 1));
-      });
+      show(H.woodblock, 0, 0.825, 0.47, PI, 0.9);
+      const q = (t - m.khac) / 0.42, n = Math.floor(q), f = q - n, k = f < 0.6 ? 1 - smoother(f / 0.6) : ((f - 0.6) / 0.4) ** 2;
+      const row = ((n % 9) + 9) % 9;
+      P("tho", 0, [0, 0.1, -0.04], { sit: 0.85, bow: 0.16, look: 0.3, hands: "carve", k, at: [0.16 - 0.028 * row, 0.9 - 0.1 - 0.004 * k, 0.45], expr: "neutral" });
+      const X = 1.95, lift = ramp(t, m.motTo, 0.85), grip = ramp(t, m.motTo - 0.3, 0.25), y0 = 0.825 + 0.102;
+      show(H.woodblock2, X, 0.825, 0.36, PI, 0.9);
+      const e = peel(X, y0, 0.36, lift), p: V3 = [X, 0.1, -0.16], rub = 0.1 * Math.sin(t * 7);
+      const hand = (s: number): V3 => [lerp(s * 0.12 + rub, s * 0.27, grip), lerp(y0 + 0.05, e[1], grip) - p[1], lerp(0.3, e[2], grip) - p[2]];
+      P("tho", 1, p, { sit: 0.85, bow: 0.18 * (1 - lift), look: 0.26, hands: "reach", at: hand(-1), at2: hand(1), expr: lift > 0.6 ? "grin" : "relief" });
     },
 
+    // c2: a yellow cover is laid by both hands; the seal goes from the ink to the cover, presses on the word and comes off its mark; the binder pulls his thread
     dong_bia_dong_dau: (t, m) => {
       if (!H) return;
       show(H.desk, 0, 0, 0);
-      const ph = clamp01((t - m.t9) / 1.0);
-      const isT10 = t >= m.t10 - 0.25;
-      const stp = ramp(t, m.t10, 0.45);
-      // Blender fanned golden-yellow handmade dó paper stack (`BS_GiayVangStack` — NEVER a yellow brick!)
-      show(H.giayVangStack, 0.0, 0.825, 0.62, 0.04, 0.96);
-      // Thin single golden sheets flutter gently onto the stack during Tháng 9!
-      if (!isT10) {
-        H.yellowCovers.forEach((c, i) => {
-          const u = clamp01((ph - i * 0.16) * 1.9);
-          if (u <= 0 || u >= 1) return;
-          show(c, lerp(-0.38 + i * 0.10, 0.0, u), lerp(1.38, 0.96, u), lerp(0.54, 0.62, u), (1 - u) * 0.35);
-          c.rotation.x = (1 - u) * 0.22;
-        });
-        // Hands placed cleanly BESIDE the paper stack (zero sleeve clipping into stack!)
-        P("van", 2, [0.0, 0, 0.02], { sit: 0.85, bow: 0.12, look: 0.32, yaw: 0, hands: "reach", at: [-0.30, 0.96, 0.56], at2: [0.30, 0.96, 0.56], expr: "grin" });
+      const Z = 0.46, top = 0.93, p: V3 = [0, 0.1, -0.04], sealing = t >= m.t10 - 0.1;
+      show(H.giayVangStack, 0, 0.825, Z, 0, 0.78);
+      show(H.hopSonTrien, -0.5, 0.825, Z, 0.2, 0.9);
+      const mark = t >= m.dau;
+      const d = smoother(clamp01((t - m.giay + 0.35) / 0.6)), y = lerp(1.16, top, d);
+      show(H.yellowCover, 0, y, lerp(Z - 0.06, Z, d));
+      if (!sealing) {
+        const off = ramp(t, m.giay + 0.3, 0.25), flat1 = 0.06 * Math.sin((t - m.giay) * 9) * off;
+        show(H.seal, -0.5, 0.87, Z);
+        P("van", 2, p, { sit: 0.85, bow: 0.06 + 0.08 * d, look: 0.1, hands: "reach", at: [-0.2 + 0.06 * off + flat1, y + 0.03 * off - p[1], Z - p[2]], at2: [0.2 - 0.06 * off + flat1, y + 0.03 * off - p[1], Z - p[2]], expr: "relief" });
       } else {
-        // Tháng 10: Open vermilion ink pad (`BS_HopSonTrien`) + Dragon Seal (`BS_ConDauVua`) stamping crisp crimson mark + Stitched Books (`BS_LichDongQuyen`)!
-        show(H.hopSonTrien, -0.52, 0.825, 0.58, 0.2, 0.95);
-        const sealY = 0.96 + 0.26 * (1 - stp);
-        show(H.seal, 0.02, sealY, 0.62, 0, 1.05);
-        if (stp > 0.72) show(H.redSealMark, 0.02, 0.958, 0.62);
-        P("van", 2, [0.0, 0, 0.02], { sit: 0.85, bow: 0.12, look: 0.30, yaw: 0, hands: "reach", at: [-0.02, sealY + 0.22, 0.58], at2: [0.30, 0.94, 0.54], expr: "neutral" });
-        // Thread-stitched bound calendar stack appears cleanly on the right desk!
-        const bScale = clamp01(ramp(t, m.t10 + 0.1, 0.55));
-        if (bScale > 0.05) show(H.lichDongQuyen, 1.68, 0.825, 0.52, -0.15, 0.95 * bScale);
+        const a = clamp01((t - m.dau + 0.5) / 0.5), b = clamp01((t - m.dau - 0.16) / 0.45), q = smoother(a) * (1 - smoother(b));
+        const sx = lerp(-0.5, 0, q), sy = lerp(0.87, top + 0.002, q) + 0.13 * (Math.sin(PI * clamp01(a)) * (a < 1 ? 1 : 0) + Math.sin(PI * b));
+        show(H.seal, sx, sy, Z);
+        if (mark) show(H.redSealMark, 0, top + 0.004, Z);
+        P("van", 2, p, { sit: 0.85, bow: 0.12, look: 0.1, turn: sx * 0.4, hands: "lay", at: [sx, sy + 0.16 - p[1], Z - p[2]], at2: [0.25, top - p[1], Z - 0.1 - p[2]], expr: mark ? "grin" : "neutral" });
       }
+      // the binder at the right-hand desk: left hand on the stack, right hand draws the thread up through the spine
+      const X = 1.95, bz = 0.36, by = 0.825 + 0.38 * 0.72, w: V3 = [X, 0.1, -0.16], u = ((t - m.quyen) / 0.8 + 10) % 1, pull = u < 0.6 ? smoother(u / 0.6) : 1 - smoother((u - 0.6) / 0.4);
+      show(H.lichDongQuyen, X, 0.825, bz, 0, 0.72);
+      const hole: V3 = [X - 0.13, by, bz - 0.02], hand: V3 = [X - 0.24, by + 0.04 + 0.2 * pull, bz - 0.04];
+      thread(hole, hand);
+      P("tho", 1, w, { sit: 0.85, bow: 0.1, look: 0.1, hands: "lay", at: loc(w, 0, hand), at2: loc(w, 0, [X + 0.1, by, bz]), expr: t > m.quyen ? "grin" : "relief" });
     },
 
     in_1809_bac_nam: (t, m) => {
       if (!H) return;
-      show(H.table, -1.6, 0, 0.8);
-      show(H.small, 1.65, 0, 0.8);
+      show(H.table, -1.15, 0, 0.8);
+      show(H.small, 1.22, 0, 0.8);
       const kB = ramp(t, m.bac - 0.1, 0.85);
       const kN = ramp(t, m.nam - 0.1, 0.85);
       const nB = Math.round(20 * kB);
       const nN = Math.round(10 * kN);
-      for (let i = 0; i < nB; i++) show(H.books[i], -1.6 + (i % 2 ? 0.32 : -0.32), 0.96 + Math.floor(i / 2) * 0.105, 0.8, 0.03 * i, 0.92);
-      for (let i = 0; i < nN; i++) show(H.books[20 + i], 1.65 + (i % 2 ? 0.24 : -0.24), 0.96 + Math.floor(i / 2) * 0.105, 0.8, -0.03 * i, 0.92);
-      P("van", 0, [-2.9, 0, 0.75], { yaw: 1.0, hands: "point", k: 0.7, expr: "grin" });
-      P("vo", 0, [2.85, 0, 0.75], { yaw: -1.0, hands: "hold", book: true, expr: "neutral" });
+      for (let i = 0; i < nB; i++) show(H.books[i], -1.15 + (i % 2 ? 0.30 : -0.30), 0.96 + Math.floor(i / 2) * 0.105, 0.8, 0.03 * i, 0.90);
+      for (let i = 0; i < nN; i++) show(H.books[20 + i], 1.22 + (i % 2 ? 0.24 : -0.24), 0.96 + Math.floor(i / 2) * 0.105, 0.8, -0.03 * i, 0.90);
+      P("van", 0, [-2.22, 0, 0.78], { yaw: 0.88, hands: "point", k: 0.7, expr: "grin" });
+      P("vo", 0, [2.22, 0, 0.78], { yaw: -0.88, hands: "hold", book: true, expr: "neutral" });
     },
 
-    // c3: Tháng đủ/thiếu, ngày tốt/xấu -> Nông dân ở sân làng quê + vòng mực đen -> 1842 thưởng nén bạc vs 1849 sai tháng 7-8
     thang_du_thieu: (t, m) => {
       if (!H) return;
-      show(H.open.group, 0, 0, 0.4, 0);
-      const pg = clamp01((t - m.a) / 1.8) * 2.2;
-      H.open.pose(1, pg);
+      show(H.open.group, -0.04, 0, 0.4, 0, 0.77);
+      H.open.pose(1, smoother(clamp01((t - m.a - 0.1) / 0.8)) + smoother(clamp01((t - m.a - 1.25) / 0.8)));
     },
 
     nha_nong_vong_muc: (t, m) => {
       if (!H) return;
-      const uRing = ramp(t, m.camHat - 0.1, 0.45);
-      show(H.villageTable, 0.15, 0, 1.45);
-      const bk = show(H.open.group, -0.05, 0.86, 1.45, 0.12, 0.46);
-      bk.rotation.x = 0.26; // tilt calendar cleanly toward camera so pages + ink ring read clearly!
-      H.open.pose(1, 1.0);
-      if (uRing > 0.01) {
-        const ring = show(H.inkRing, 0.25, 1.05, 1.56, 0.12, 0.28 + 0.52 * uRing);
-        ring.rotation.set(0.26, 0.12, 0);
+      const u = clamp01((t - m.khoanh) / (m.vongMuc + 0.4 - m.khoanh)), ban = t > m.camHat + 0.2;
+      show(H.villageTable, 0, 0, 1.45);
+      const bk = show(H.open.group, 0, 0.88, 1.5, 0, 0.44);
+      bk.rotation.x = 0.3; // turned up to the lens
+      H.open.pose(1, 1);
+      if (u > 0) {
+        show(H.inkRing, 1.06, 0.225, 0.1);
+        H.inkRing.geometry.setDrawRange(0, Math.floor(72 * smoother(u)) * 6);
       }
-      // Villagers standing naturally ON village yard ground around the wooden table!
-      P("dan", 0, [1.55, 0, 1.85], { yaw: -0.78, look: 0.22, hands: "hold", book: true, expr: "relief" });
-      P("dan", 1, [-0.55, 0, 0.35], { yaw: 0.18, look: 0.26, hands: "point", k: 0.7, expr: "grin" });
-      P("dan", 2, [0.85, 0, 0.35], { yaw: -0.28, look: 0.26, hands: "hold", book: true, expr: "neutral" });
+      P("dan", 0, [1.02, 0, 0.45], { yaw: -0.5, look: 0.3, expr: ban ? "nervous" : "relief" });
+      P("dan", 1, [0.02, 0, 0.3], { look: 0.32, hands: "reach", at: [lerp(-0.25, 0.1, ramp(t, m.khoanh - 0.3, 0.4)), 1.1, 0.46], expr: ban ? "nervous" : "grin" });
+      P("dan", 6, [0.52, 0, -0.25], { yaw: -0.1, look: 0.25, expr: ban ? "shock" : "neutral" });
     },
 
     thuong_1842_sai_1849: (t, m) => {
       if (!H) return;
-      const is1849 = t >= m.y1849 - 0.1;
-      if (!is1849) {
-        const g = ramp(t, m.thuong - 0.2, 0.45);
-        show(H.table, 0, 0, 0.65);
-        show(H.ingotsTray, 0, 0.96 + 0.22 * (1 - g) + 0.05 * hop(t, m.thuong), 0.65, 0, 1.15);
-        P("tho", 0, [-1.55, 0, 0.75], { yaw: 0.45, mode: "cheer", expr: "laugh", hands: "up", k: g });
-        P("tho", 1, [1.55, 0, 0.75], { yaw: -0.45, mode: "cheer", expr: "laugh", hands: "up", k: g });
+      if (t < m.y1849 - 0.1) {
+        // the mandarin sets the tray of silver down in front of the two carvers, who cheer when it touches the table
+        const g = ramp(t, m.thuong, 0.3), d = smoother(clamp01((t - m.thuong + 0.7) / 0.7)), w: V3 = [0, lerp(1.2, 0.965, d), lerp(0.1, 0.3, d)];
+        show(H.table, 0, 0, 0.8, 0, 0.95);
+        show(H.ingotsTray, w[0], w[1] - 0.03, w[2], 0, 0.72);
+        grab("van", 0, [0, 0, -0.28], 0, w, 0.42, { bow: 0.3 * d, look: 0.2 * d, expr: "grin" });
+        for (const s of [-1, 1]) P("tho", s < 0 ? 0 : 1, [s * 1.28, 0.06 * hop((t - m.thuong) % 0.6, 0, 0.6) * g, 1.5], { yaw: -s * lerp(1.9, 0.35, g), hands: g > 0.05 ? "up" : undefined, k: g, expr: g > 0.3 ? "laugh" : "nervous" });
       } else {
-        show(H.memorial1849, 0, -0.68, 0.2);
-        // Mandarin clearly holds rolled royal apology scroll (`BS_ToSoDang`) up in BOTH hands ("dâng sớ nhận tội")!
-        P("van", 0, [-0.65, 0, 1.8], { yaw: 0.25, kneel: 1, bow: 0.38, expr: "shock", hands: "scroll", k: 1 });
-        P("van", 1, [1.15, 0, 1.9], { yaw: -0.35, expr: "nervous", hands: "cap" });
+        show(H.memorial1849, 0, -1.02, 0.2);
+        const q = ramp(t, m.dang - 0.5, 0.45);
+        P("van", 0, [-0.72, 0, 1.8], { yaw: 0.25, kneel: q, bow: 0.32 * q, expr: "shock", hands: "scroll", k: q });
+        P("van", 1, [0.86, 0, 1.7], { yaw: -0.3, kneel: ramp(t, m.dang - 0.3, 0.45), bow: 0.25 * q, expr: "nervous", hands: "hold", book: true });
       }
     },
 
@@ -875,9 +999,9 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
     },
 
     bi_chan: (t, m) => {
-      const k = ramp(t, m.chan, 0.2);
-      for (const s of [-1, 1]) P("linh", s > 0 ? 0 : 1, [s * 1.55 - 0.31, 0, 1.6], { hands: "spear", k: -s * 0.78 * k, expr: "stern", yaw: 0 });
-      for (const s of [-1, 1]) P("linh", s > 0 ? 2 : 3, [s * 3.0, 0, 0.8], { hands: "spear", expr: k > 0.5 ? "laugh" : "neutral" });
+      const k = ramp(t, m.chan, 0.2), jar = t > m.chan + 0.2 ? 0.035 * Math.sin((t - m.chan - 0.2) * 45) * Math.exp(-(t - m.chan - 0.2) * 7) : 0;
+      for (const s of [-1, 1]) P("linh", s > 0 ? 0 : 1, [s * 1.18, 0, 1.6 + s * 0.035], { hands: "spear", left: s < 0, k: -s * (0.95 * k + jar), expr: "stern" });
+      for (const s of [-1, 1]) P("linh", s > 0 ? 2 : 3, [s * 1.98, 0, 0.35], { hands: "spear", left: s < 0, expr: "stern" });
     },
 
     kieu_vua: (t, m) => {
@@ -920,11 +1044,11 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
       const go2 = (at: number, v: number, x0 = 11.4) => x0 - Math.max(0, t - at) * v;
       // Keep elephant & horse STRICTLY inside Hữu Dịch Môn arch (ARCH_Z=5.2, open z in [4.0..6.4]) until x < 8.4 — ZERO wall clipping!
       for (let i = 0; i < 3; i++) P("linh", i, [go2(m.a - 1.0, 2.6, 10.6) - i * 1.25, 0, 8.6 - (i % 2) * 0.85], { yaw: -PI / 2 + 0.12, walk: true, hands: "spear", expr: "stern" });
-      const ex = go2(m.a - 0.55, 2.6, 9.2);
-      show(H.ele.group, ex, 0, 4.9, -PI / 2 + 0.12 * smoother(clamp01((8.0 - ex) / 3)));
+      const ex = go2(m.a - 0.65, 2.55, 8.8);
+      show(H.ele.group, ex, 0, 4.85, -PI / 2 + 0.12 * smoother(clamp01((8.0 - ex) / 3)));
       H.ele.pose(t, true);
-      const hx = go2(m.a - 0.15, 3.2, 11.6);
-      const hz = 5.3 + 1.15 * smoother(clamp01((8.3 - hx) / 2.6));
+      const hx = go2(m.a - 0.25, 2.55, 11.4);
+      const hz = 5.35 + 1.15 * smoother(clamp01((8.3 - hx) / 2.6));
       show(H.horse.group, hx, 0, hz, -PI / 2 + 0.16 * smoother(clamp01((8.3 - hx) / 2.6)));
       H.horse.pose(t, true);
       P("tho", 0, [ex - 2.2, 0, 4.1], { yaw: -PI / 2 + 0.2, walk: true });
@@ -934,42 +1058,52 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
       if (!H) return;
       for (let i = 0; i < 8; i++)
         for (const s of [-1, 1]) {
-          const x = s * (2.4 + (i % 2) * 1.5);
-          const z = 4.2 + Math.floor(i / 2) * 2.0;
+          const x = s * (1.6 + (i % 2) * 0.92);
+          const z = 4.2 + Math.floor(i / 2) * 1.9;
           // s < 0 (screen LEFT) = Quan Văn; s > 0 (screen RIGHT) = Quan Võ
-          go(s < 0 ? "van" : "vo", i, [x + s * 2.4, 0, z + 5.2], [x, 0, z], m.a - 0.9 + (i % 4) * 0.08, m.a + 1.05 + (i % 4) * 0.08, PI);
+          go(s < 0 ? "van" : "vo", i, [x + s * 1.9, 0, z + 5.2], [x, 0, z], m.a - 0.9 + (i % 4) * 0.08, m.a + 1.05 + (i % 4) * 0.08, PI);
         }
-      chestAt(0, 2.6, 0);
+      chestAt(0, 2.0, 0);
       show(H.flags.group, 0, 0, 2);
-      show(H.throne, 0, DECK, -2.4);
-      for (const s of [-1, 1]) P("linh", s > 0 ? 0 : 1, [s * 2.0, 0, 1.0], { hands: "spear" });
+      show(H.shades, 0, DECK, -1.70);
+      show(H.throne, 0, DECK, -1.90);
+      for (const s of [-1, 1]) P("linh", s > 0 ? 0 : 1, [s * 2.0, 0, 0.9], { hands: "spear" });
     },
 
+    // c5: the drummer's sticks land on the skin in turn; the striker drives the log into the rim of the bell, which swings after the blow
     chuong_trong: (t, m) => {
       if (!H) return;
-      const ph = Math.max(0, t - m.a);
-      const beat = (ph * 3.4) % 1;
-      const hit = t < m.a ? 0 : beat < 0.35 ? smoother(beat / 0.35) : 1 - smoother((beat - 0.35) / 0.65);
-      const jolt = t < m.a ? 0 : Math.exp(-((beat - 0.35 + 1) % 1) * 7);
-      show(H.drum.group, 0.98, DECK, -2.7, 0.42);
-      H.drum.skin.scale.set(1 + 0.05 * jolt, 1 + 0.05 * jolt, 1 - 0.04 * jolt);
-      H.drum.skin.position.x = 0.03 * jolt * Math.sin(t * 60);
-      P("linh", 0, [1.98, DECK, -1.35], { yaw: -PI / 2 - 0.5, hands: "beat", k: hit, noHat: false, noSpear: true });
-      show(H.bell.group, -1.12, DECK, -2.8, -0.3);
-      H.bell.bell.rotation.x = 0.2 * Math.sin(ph * 5.2) * (t < m.a ? 0 : 1);
-      H.bell.bell.rotation.z = 0.1 * Math.sin(ph * 5.2 + 1) * (t < m.a ? 0 : 1);
-      P("tho", 0, [-2.0, DECK, -1.5], { yaw: PI / 2 + 0.5, hands: "beat", k: clamp01(0.5 + 0.5 * Math.sin(ph * 5.2)) });
+      const DX = 0.95, DZ = -2.7, dy = 0.5, n: V3 = [Math.sin(dy), 0, Math.cos(dy)], tg: V3 = [Math.cos(dy), 0, -Math.sin(dy)];
+      const ph = (t - m.a) * 3.4, f = ph - Math.floor(ph), k = 0.5 - 0.5 * Math.cos(TAU * f), jolt = Math.exp(-(((f + 0.5) % 1) % 0.5) * 9);
+      show(H.drum.group, DX, DECK, DZ, dy);
+      H.drum.skin.scale.set(1, 1, 1 + 0.02 * jolt);
+      const skin = (u: number, y: number): V3 => [DX + n[0] * 0.76 + tg[0] * u, DECK + y, DZ + n[2] * 0.76 + tg[2] * u];
+      const p: V3 = [DX + n[0] * 1.5 + tg[0] * 0.5, DECK, DZ + n[2] * 1.5 + tg[2] * 0.5], yaw = dy + PI + 0.36;
+      P("linh", 0, p, { yaw, hands: "beat", k, at: loc(p, yaw, skin(0.3, 1.5)), at2: loc(p, yaw, skin(-0.02, 1.5)), noSpear: true, bow: 0.06, expr: "stern" });
+      const BX = -0.98, BZ = -2.8, phi = -0.62, hit = m.chuong, per = 0.95, c = t - hit, u = ((c % per) + per) % per, kb = u < 0.3 ? 1 - smoother(u / 0.3) : u > per - 0.24 ? ((u - per + 0.24) / 0.24) ** 2 : 0;
+      show(H.bell.group, BX, DECK, BZ, 0);
+      const sw = c < 0 ? 0 : 0.05 * Math.sin(u * 15) * Math.exp(-u * 2.2);
+      H.bell.bell.rotation.set(-sw * Math.cos(phi), 0, sw * Math.sin(phi));
+      const R = 0.73 + 1.0;
+      P("tho", 0, [BX + Math.sin(phi) * R, DECK, BZ + Math.cos(phi) * R], { yaw: phi + PI, hands: "ram", k: kb, bow: 0.1 * kb, expr: "neutral" });
     },
 
     vua_ngoi: (t, m) => {
       if (!H) return;
-      const k = smoother(clamp01((t - m.a + 0.1) / 0.55));
-      const sit = ramp(t, m.a + 0.35, 0.35);
-      show(H.throne, 0, DECK, -1.9);
-      show(H.shades, 0, DECK + 0.2, -1.9);
-      P("vua", 0, [0, DECK + 0.82 - 0.06 * sit, lerp(-3.1, -1.94, k)], {
-        yaw: 0,
-        walk: k > 0.02 && k < 0.98,
+      // Emperor steps cleanly up the side of Lầu Ngũ Phụng dais around the front steps (NEVER clipping through throne backrest!), turns forward & sits onto cushion!
+      const u = smoother(clamp01((t - m.a + 0.05) / 1.35));
+      const p1 = u < 0.45 ? smoother(u / 0.45) : 1;
+      const p2 = u >= 0.45 ? smoother((u - 0.45) / 0.55) : 0;
+      const sit = clamp01((u - 0.62) / 0.38);
+      const vx = u < 0.45 ? lerp(1.06, 0.28, p1) : lerp(0.28, 0.0, p2);
+      const vz = u < 0.45 ? lerp(-1.38, -0.92, p1) : lerp(-0.92, -1.78, p2);
+      const vy = DECK + (u < 0.45 ? lerp(0.0, 0.56, p1) : lerp(0.56, 0.80, sit));
+      const vyaw = u < 0.45 ? lerp(-0.95, -0.22, p1) : lerp(-0.22, 0.0, p2);
+      show(H.throne, 0, DECK, -1.85);
+      show(H.shades, 0, DECK, -1.70);
+      P("vua", 0, [vx, vy, vz], {
+        yaw: vyaw,
+        walk: u > 0.02 && sit < 0.15,
         sit,
         hands: sit > 0.35 ? "hot" : undefined,
         expr: "neutral",
@@ -980,41 +1114,43 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
       }
     },
 
+    // c5: seen from the gate: the minister comes out and kneels, then the whole court bows down to the ground together
     dai_than_nam_lay: (t, m) => {
       if (!H) return;
-      chestAt(0, 4.2, 1);
-      show(H.flags.group, 0, 0, -4);
-      const qk = ramp(t, m.quy, 0.45);
-      // High minister kneels forward asking for the calendar
-      P("van", 0, [0, 0, 7.2], { yaw: PI, kneel: qk, bow: 0.45 * qk, hands: "beg", k: qk, expr: "neutral" });
-      // Court behind performs 5 rhythmic kowtows synchronized with "lạy năm lạy"
-      const phase = Math.max(0, t - m.lay);
-      const bob = t >= m.lay ? 0.5 + 0.5 * Math.sin(phase * 4.5 * PI) : 0;
-      for (let i = 1; i < 5; i++) {
-        P("van", i, [-1.4 - (i % 2) * 1.15, 0, 8.8 + Math.floor(i / 2) * 1.4], { yaw: PI, kneel: 1, bow: 0.22 + 0.48 * bob });
-        P("vo", i, [1.4 + (i % 2) * 1.15, 0, 8.8 + Math.floor(i / 2) * 1.4], { yaw: PI, kneel: 1, bow: 0.22 + 0.48 * bob });
+      show(H.flags.group, 0, 0, 1);
+      const qk = ramp(t, m.quy - 0.15, 0.4), out = clamp01((t - m.quy + 0.9) / 0.8), court = ramp(t, m.lay - 0.45, 0.35);
+      const ph = Math.max(0, t - m.lay), down = t < m.lay ? 0 : 0.5 - 0.5 * Math.cos(ph * 2.3 * TAU);
+      const kow = (q: number): Omit<Pose, "p"> => ({ yaw: PI, kneel: 1, bow: 0.15 + 1.0 * q, look: -0.2 * q, ...(q > 0.02 ? { hands: "reach" as const, at: [-0.2, lerp(0.75, 0.12, q), lerp(0.4, 0.85, q)] as V3, at2: [0.2, lerp(0.75, 0.12, q), lerp(0.4, 0.85, q)] as V3 } : {}) });
+      if (t < m.lay - 0.05) P("van", 0, [0, 0, lerp(7.9, 6.9, out)], { yaw: PI, walk: out > 0 && out < 1, kneel: qk, bow: 0.3 * qk, hands: qk > 0.1 ? "beg" : undefined, k: qk, expr: "neutral" });
+      else P("van", 0, [0, 0, 6.9], kow(down));
+      for (let i = 1; i < 7; i++) {
+        const row = Math.floor((i - 1) / 2), x = 0.72 + ((i - 1) % 2) * 0.86, z = 8.3 + row * 1.5;
+        for (const s of [-1, 1]) P(s < 0 ? "van" : "vo", i, [s * x, 0, z], court > 0.9 ? kow(down) : { yaw: PI, kneel: court, bow: 0.15 * court });
       }
     },
 
+    // c5: twenty-five calendars for the highest mandarin, exactly one for a village: the villager lifts it from his table
     chia_theo_bac: (t, m) => {
       if (!H) return;
-      // In Ngọ Môn courtyard, tighter horizontal spacing so BOTH people & tables fit cleanly inside 9:16!
       show(H.table, -1.35, 0, 5.2, 0, 0.85);
-      const k25 = ramp(t, m.b25 - 0.15, 0.7);
-      const count = Math.round(25 * k25);
+      const count = Math.round(25 * ramp(t, m.b25 - 0.15, 0.7));
       for (let i = 0; i < count; i++) {
-        const col = i % 3;
-        const layer = Math.floor(i / 3);
-        show(H.books[i], -1.72 + col * 0.37, 0.84 + layer * 0.105, 5.2 + (col === 1 ? 0.18 : 0), 0.05 * col, 0.86);
+        const col = i % 3, layer = Math.floor(i / 3);
+        show(H.books[i], -1.77 + col * 0.42, 0.83 + layer * 0.09, 5.35, 0.04 * ((i * 7) % 3 - 1), 0.86);
       }
-      P("van", 0, [-2.2, 0, 6.2], { yaw: 0.75, hands: "hold", book: true, expr: "grin" });
-      show(H.villageTable, 1.35, 0, 5.2, 0, 0.85);
-      if (t >= m.b25 + 0.35) show(H.books[26], 1.35, 0.72, 5.2, 0.12, 1.35);
-      P("dan", 0, [2.15, 0, 6.2], { yaw: -0.75, hands: t >= m.b1 - 0.15 ? "up" : "hold", k: ramp(t, m.b1 - 0.15, 0.4), book: t >= m.b1 - 0.15, expr: "laugh" });
+      P("van", 0, [-2.35, 0, 6.15], { yaw: 0.8, hands: t > m.b25 - 0.1 ? "point" : undefined, k: 0.4, expr: "grin" });
+      show(H.villageTable, 1.35, 0, 5.3, 0, 0.85);
+      const k = smoother(clamp01((t - m.b1 - 0.1) / 0.55)), w: V3 = [1.35, lerp(0.74, 1.08, k), lerp(4.98, 4.94, k)];
+      if (t >= m.b1 - 0.75) book(26, w, 0, 1.15 * k, 1.0);
+      const reach = t >= m.b1 - 0.25, p: V3 = [1.35, 0, 4.5];
+      if (reach) grab("dan", 0, p, 0, [w[0], w[1] + 0.05, w[2]], 0.25, { bow: 0.35 * (1 - k), expr: k > 0.5 ? "laugh" : "relief" });
+      else P("dan", 0, p, { look: 0.2, expr: "nervous" });
       show(H.flags.group, 0, 0, -5);
     },
 
     thai_hoa: (t, m) => {
+      // Emperor seated on the Golden Throne inside Điện Thái Hòa receiving the court's audience
+      P("vua", 0, [0, 1.82, -0.12], { yaw: 0, sit: 0.62, s: 1.38, look: -0.12, expr: "neutral" });
       for (let i = 0; i < 6; i++) {
         const r = Math.floor(i / 2);
         const c = i % 2;
@@ -1024,39 +1160,16 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
       }
     },
 
+    // c6: four guards carry the chest on two poles from the side door to the axis of the gate and set it down on "ra Ngọ Môn"
     doi_ra: (t, m) => {
       if (!H) return;
-      const u = clamp01((t - m.a) / (m.dat - m.a));
-      const z = lerp(-4.4, 8.2, u);
-      const xz = (q: number) => lerp(4.7, 0, smoother(clamp01((q - 1.2) / 6.2)));
-      const x = xz(z);
-      const yaw = Math.atan2(xz(z + 0.3) - x, 0.3);
-      const down = ramp(t, m.dat - 0.1, 0.28);
-      const y = lerp(0.42 + 0.04 * Math.abs(Math.sin(t * 8)), 0, down);
-      const face = yaw * (1 - down);
-      const c = Math.cos(face);
-      const s = Math.sin(face);
-      const W2 = (dx: number, dz: number): V3 => [x + dx * c + dz * s, 0, z - dx * s + dz * c];
-      H.table.visible = H.chest.group.visible = true;
-      for (const [o, h, sc] of [
-        [H.table, y, 0.82],
-        [H.chest.group, y + 0.86, 0.82],
-      ] as const) {
-        o.position.set(x, h, z);
-        o.rotation.set(0, face, 0);
-        o.scale.setScalar(sc);
-      }
-      H.chest.open(0);
-      (
-        [
-          [-1.25, 0.62],
-          [1.25, 0.62],
-          [-1.25, -0.62],
-          [1.25, -0.62],
-        ] as const
-      ).forEach(([a, q], i) => P("linh", i, W2(a * (1 + 0.15 * down), q), { yaw: face, walk: u < 1, noSpear: true, hands: down > 0.8 ? undefined : "give", k: 0, expr: down > 0.8 ? "relief" : "neutral" }));
-      P("van", 0, W2(-0.7, 2.6 - 1.0 * down), { yaw: face - 0.5 * down, walk: u < 1, hands: "hold", expr: "neutral" });
-      P("vo", 0, W2(0.7, 2.6 - 1.0 * down), { yaw: face + 0.5 * down, walk: u < 1, expr: "neutral" });
+      const u = clamp01((t - m.a) / (m.dat - m.a)), z = lerp(1.05, 7.4, u), xz = (q: number) => lerp(4.7, 0, smoother(clamp01((q - 1.3) / 5.0)));
+      const x = xz(z), down = ramp(t, m.dat - 0.05, 0.25), yaw = Math.atan2(xz(z + 0.3) - x, 0.3) * (1 - down);
+      carry(x, z, yaw, lerp(0.2 + 0.025 * Math.abs(Math.sin(t * 8)), 0, down), u < 1, ramp(t, m.dat + 0.3, 0.25));
+      const c = Math.cos(yaw), s = Math.sin(yaw), W2 = (dx: number, dz: number): V3 => [x + dx * c + dz * s, 0, z - dx * s + dz * c];
+      const side = lerp(0.55, 1.5, smoother(clamp01((u - 0.6) / 0.38)));
+      P("van", 0, W2(-side, 2.0), { yaw: yaw - 0.4 * down, walk: u < 1, hands: "hold", book: true });
+      P("vo", 0, W2(side, 2.0), { yaw: yaw + 0.4 * down, walk: u < 1 });
       show(H.flags.group, 0, 0, 3);
     },
 
@@ -1088,17 +1201,16 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
       show(H.flags.group, 0, 0, -9);
     },
 
-    // c7: 1879 Nhật thực dời từ mồng 1 sang mồng 2
+    // c7: the moon slides over the sun while the office announces it; the guards move the chest over: the ceremony goes to the 2nd
     nhat_thuc_1879: (t, m) => {
       if (!H) return;
-      const e = ramp(t, m.nhatThuc - 0.25, 1.35);
-      const shift = ramp(t, m.mongHai - 0.15, 0.55);
-      // Raised high into clear sky well above Lầu Ngũ Phụng finial!
-      show(H.eclipseSun, 0, 17.6, -2.5);
-      show(H.eclipseMoon, lerp(-3.1, 0.0, e), 17.6, -2.40);
-      P("van", 0, [-1.5, 0, 6.2], { yaw: 0.25, hands: "point", k: 0.85, look: -0.5, expr: "shock" });
-      P("vo", 0, [1.6, 0, 6.4], { yaw: -0.25, hands: "hold", book: true, expr: "nervous" });
-      chestAt(shift * 1.6, 4.6, 0);
+      const e = smoother(clamp01((t - m.bao) / (m.nhatThuc + 0.35 - m.bao))), u = clamp01((t - m.mongHai + 0.55) / 0.95), mv = u > 0 && u < 1;
+      show(H.eclipseSun, 0.12, 17.6, -2.5);
+      show(H.eclipseMoon, lerp(-4.6, -0.34, e), 17.6, -2.4);
+      P("van", 0, [-2.7, 0, 7.2], { yaw: 0.25, hands: "point", k: 0.85, look: -0.5, expr: "shock" });
+      P("vo", 0, [-4.1, 0, 6.6], { yaw: 0.35, look: -0.35, hands: "hold", book: true, expr: "nervous" });
+      const lift = 0.2 * Math.min(ramp(t, m.mongHai - 0.85, 0.25), 1 - ramp(t, m.mongHai + 0.42, 0.25));
+      carry(lerp(-0.3, 1.9, smoother(u)), 5.2, 0, lift, mv);
       show(H.flags.group, 0, 0, -6);
     },
 
@@ -1132,9 +1244,9 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
         const h = show(H.hats[0], 1.2 + fly * 0.9, 1.75 + 1.7 * Math.sin(PI * fly * 0.85) - fly * 0.5, 6.5 + fly * 1.0);
         h.rotation.set(fly * 5, fly * 3, fly * 4);
         for (let i = 0; i < 6; i++) {
-          const a = (i / 6) * TAU;
+          const a = (i / 6) * TAU + 0.35;
           const v = clamp01(fly * (0.85 + 0.06 * i));
-          show(H.books[i], Math.cos(a) * 1.9 * v, Math.max(0.03, 1.2 + 2.6 * v - 4.1 * v * v), 6.9 + (0.6 + Math.sin(a) * 1.0) * v, a + v * 5).rotation.set(
+          show(H.books[i], Math.cos(a) * 2.15 * v, Math.max(0.03, 0.85 + 2.2 * v - 3.6 * v * v), 6.2 + Math.sin(a) * 0.8 * v, a + v * 5, 0.62).rotation.set(
             v * 7,
             v * 5,
             a,
@@ -1146,34 +1258,29 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
 
     muoi_mot: (t, m) => {
       if (!H) return;
-      show(H.memorial, 0, -0.68, 5.4);
+      show(H.memorial, 0, -0.5, 5.4);
       H.tally.forEach((q, i) => {
         const k = ramp(t, m.dem + i * 0.075, 0.12);
         q.visible = k > 0;
-        q.position.set(-1.0 + i * 0.2, 1.48, 5.46);
+        q.position.set(-1.0 + i * 0.2, 1.46, 5.46);
         q.scale.set(1, k, 1);
       });
-      // Two-handed heavy wooden court trượng (`BS_GayTruong`) discipline synchronized to 11 red tally marks!
-      const ph = Math.max(0, t - (m.dem - 0.25));
-      const cyc = (ph * 3.0) % 1;
-      const swing = t >= m.dem - 0.25 ? (cyc < 0.42 ? smoother(cyc / 0.42) : 1 - smoother((cyc - 0.42) / 0.58)) : 0;
-      const hit = t >= m.dem - 0.25 && cyc > 0.34 && cyc < 0.55;
-      show(H.chieuPhat, 0.0, 0.01, 7.2, 0, 0.95);
-      P("van", 0, [0.15, hit ? 0.05 : 0, 7.2], { yaw: PI / 2, kneel: 1, bow: 0.72 + (hit ? 0.12 : 0), expr: "shock", hands: "mouth" });
-      P("linh", 0, [-0.80, 0, 7.25], { yaw: PI / 2, hands: "whip", k: swing, noSpear: true, expr: "stern" });
-      P("vo", 0, [1.38, 0, 7.15], { yaw: -0.35, kneel: 1, bow: 0.22, expr: "shock", hands: "cap" });
-      P("linh", 1, [2.25, 0, 5.8], { yaw: -0.25, hands: "spear", expr: "stern" });
-      if (hit) {
-        const br = show(H.comicBurst, 0.0, 0.88, 7.65, 0, 0.95 + 0.25 * Math.sin(cyc * PI * 4));
-        br.rotation.z = ph * 4;
-      }
+      // ep14_lock: eleven strokes are PROPOSED; nobody is beaten
+      const sh = (i: number) => 0.01 * Math.sin(t * 36 + i * 2) * ramp(t, m.dem, 0.3), b = ramp(t, m.dem - 0.1, 0.4);
+      show(H.chieuPhat, 0.0, 0.01, 7.6, 0, 0.95);
+      P("van", 0, [-0.92 + sh(0), 0, 7.6], { yaw: 0.22, kneel: 1, bow: 0.3 + 0.35 * b, expr: "shock", hands: "cap" });
+      P("vo", 0, [0 + sh(1), 0, 7.8], { kneel: 1, bow: 0.3 + 0.45 * b, expr: "nervous", hands: "mouth" });
+      P("van", 1, [0.92 + sh(2), 0, 7.6], { yaw: -0.22, kneel: 1, bow: 0.3 + 0.35 * b, expr: "shock", hands: "cap" });
+      P("linh", 0, [-1.5, 0, 6.5], { yaw: 0.25, left: true, hands: "spear", expr: "stern" });
+      P("linh", 1, [1.5, 0, 6.5], { yaw: -0.25, hands: "spear", expr: "stern" });
     },
 
     dien_thoai: (t, m) => {
       if (!H) return;
       const on = t >= m.mo - 0.15;
-      const ph = show(H.phone, 0.65, 1.08, -0.75, -0.08);
-      ph.rotation.x = -0.08;
+      // Sleek smartphone on wooden-gold stand dock planted flush on modern desk surface (y = 1.06)!
+      const ph = show(H.phone, 0.65, 1.06, -0.75, -0.05, 0.95);
+      ph.rotation.x = -0.05;
       const scr = ph.getObjectByName("phoneScreen");
       if (scr) scr.visible = on;
       show(H.block, -3.4, 2.22, -2.42);
@@ -1187,41 +1294,56 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
       });
     },
 
+    // c8: today's ceremony: the mandarin hands a calendar to one visitor, then to the next; a book is always in somebody's hands
     tai_hien: (t, m) => {
       if (!H) return;
-      const k = ramp(t, m.a, 0.5);
-      chestAt(0, 5.0, 1);
+      chestAt(0.35, 4.6, 1);
+      show(H.gateShades, 0.35, 0, 4.6);
       show(H.flags.group, 0, 0, -7);
-      P("van", 0, [-0.75, 0, 6.9], { yaw: PI / 2 - 0.45, hands: "give", k: 1, book: k < 0.5, expr: "grin" });
-      P("khach", 1, [0.75, 0, 7.1], { yaw: -PI / 2 + 0.55, hands: k > 0.5 ? "up" : "give", k: k > 0.5 ? ramp(t, m.a + 0.35, 0.35) : 1, book: k >= 0.5, expr: "laugh" });
-      P("vo", 0, [-1.9, 0, 5.6], { hands: "hold", book: true, expr: "grin", yaw: 0.3 });
-      P("vo", 1, [1.9, 0, 5.2], { hands: "hold", book: true, expr: "grin", yaw: -0.3 });
+      const V0: V3 = [-0.28, 0, 7.0], vy = PI / 2 - 0.35, G: V3 = [0.98, 0, 7.1], gy = -PI / 2 + 0.35;
+      const mine: V3 = [V0[0] + Math.sin(vy) * 0.36, 1.05, V0[2] + Math.cos(vy) * 0.36], mid: V3 = [0.35, 1.1, 7.12];
+      const mix = (a: V3, b: V3, k: number): V3 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+      // one hand-over at time h: offered, both hold it, the visitor takes it to the chest
+      const take = (h: number, bi: number, gi: number, pos: V3, yaw: number, walk: boolean) => {
+        const out = smoother(clamp01((t - h + 0.5) / 0.4)), back = smoother(clamp01((t - h - 0.2) / 0.4));
+        const chest1: V3 = [pos[0] + Math.sin(yaw) * 0.36, 1.05, pos[2] + Math.cos(yaw) * 0.36], held = t > h - 0.1;
+        const w = held && back > 0 ? mix(mid, chest1, back) : mix(mine, mid, out);
+        book(bi, w, held ? (Math.abs(yaw) > 1.6 ? yaw : yaw * 0.6) * back : 0, 1.0);
+        if (held) grab("khach", gi, pos, yaw, w, 0.24, { walk, bow: 0.12 * (1 - back), expr: "laugh" });
+        else P("khach", gi, pos, { yaw, walk, expr: "grin" });
+        return { w, mineStill: t < h + 0.12 };
+      };
+      const h1 = m.trao, h2 = m.sang, leave = clamp01((t - h1 - 1.0) / 1.5), come = clamp01((t - h2 + 2.0) / 1.5);
+      const gone: V3 = [1.72, 0, 6.0];
+      const A = take(h1, 0, 1, mix(G, gone, leave), leave > 0 && leave < 1 ? 2.3 : lerp(gy, -0.45, leave), leave > 0 && leave < 1);
+      let w = A.w, mineStill = A.mineStill;
+      if (t > h2 - 2.2) { const B = take(h2, 1, 3, mix([1.45, 0, 10.8], G, come), come < 1 ? -2.78 : lerp(gy, -0.5, ramp(t, h2 + 0.8, 0.5)), come > 0 && come < 1); w = B.w; mineStill = B.mineStill; }
+      if (mineStill) grab("van", 0, V0, vy, w, 0.24, { bow: 0.1, expr: "grin" });
+      else P("van", 0, V0, { yaw: vy - 0.3, expr: "grin" });
+      P("vo", 0, [-1.5, 0, 5.4], { hands: "hold", book: true, expr: "grin", yaw: 0.3 });
       (
         [
-          [2, -2.0, 9.0, 2.4],
-          [0, 2.3, 8.8, -2.5],
-          [3, 2.0, 6.6, -1.2],
+          [4, 2.0, 8.2, -2.3],
         ] as const
       ).forEach(([v, x, z, yaw], i) => {
-        P("khach", v, [x, 0, z], { yaw, hands: "up", k: 0.35, expr: "grin" });
-        show(H.cams[i], x + Math.sin(yaw) * 0.32, 1.38, z + Math.cos(yaw) * 0.32, yaw);
+        P("khach", v, [x, 0, z], { yaw, hands: "reach", at: [-0.08, 1.38, 0.34], at2: [0.08, 1.38, 0.34], expr: "grin" });
+        show(H.cams[i], x + Math.sin(yaw) * 0.37, 1.42, z + Math.cos(yaw) * 0.37, yaw);
       });
-      for (const s of [-1, 1]) P("linh", s > 0 ? 0 : 1, [s * 3.1, 0, 3.6], { hands: "spear" });
+      for (const s of [-1, 1]) P("linh", s > 0 ? 0 : 1, [s * 2.9 + 0.35, 0, 3.4], { hands: "spear" });
     },
 
     nhan_lich: (t, m) => {
       if (!H) return;
-      const k = ramp(t, m.a, 0.8);
-      P("van", 0, [0.1, 0, 8], { hands: "give", k: 1, bow: 0.12 * k, expr: "grin" });
-      const b = show(H.books[0], 0.1, 0.98, 8.52 + 0.55 * k, 0, 0.95 + 0.12 * k);
-      b.rotation.set(1.05 + 0.05 * Math.sin(t * 2), 0, 0);
-      for (const s of [-1, 1]) P(s > 0 ? "vo" : "van", s > 0 ? 1 : 2, [s * 1.5 + 0.1, 0, 5.6], { hands: "hold", book: true, expr: "grin" });
+      const k = ramp(t, m.a - 0.1, 0.8), p: V3 = [0.1, 0, 7.9 + 0.55 * k], w: V3 = [0.1, 0.98 + 0.03 * k, p[2] + lerp(0.34, 0.46, k)];
+      book(0, w, 0, 1.0 + 0.04 * Math.sin(t * 2), 1.0);
+      grab("van", 0, p, 0, w, 0.25, { walk: k > 0.02 && k < 0.98, bow: 0.14 * k, expr: "grin" });
+      for (const s of [-1, 1]) P(s > 0 ? "vo" : "van", s > 0 ? 1 : 2, [s * 1.05 + 0.1, 0, 5.2], { hands: "hold", book: true, expr: "grin" });
       show(H.flags.group, 0, 0, -8);
     },
 
     lat_trang: (t, m) => {
       if (!H) return;
-      show(H.open.group, 0.0, 0, 0.4, 0);
+      show(H.open.group, 0, 0, 0.55, 0, 0.8);
       const n = clamp01((t - m.lat) / 1.5) * 4.0;
       H.open.pose(ramp(t, m.lat - 0.62, 0.5), n);
     },
@@ -1239,4 +1361,3 @@ export const buildPhatLichStory = (st: Record<Place, THREE.Group>, hall = false)
     },
   };
 };
-void TAU;

@@ -68,6 +68,7 @@ export const paintHan = (g: CanvasRenderingContext2D, id: string, x: number, y: 
     g.closePath();
   }
   g.fill();
+  g.strokeStyle = color; g.lineWidth = size < 100 ? 8 : 5; g.lineJoin = "round"; g.stroke(); // the thin horizontals of the outlines vanish at 720p
   g.restore();
 };
 /** a column of characters, first one on top */

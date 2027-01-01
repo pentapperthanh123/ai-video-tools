@@ -990,8 +990,9 @@ def create_nonla_mesh(
     hat_tilt = Euler((math.radians(-7.5), math.radians(-7.5), math.radians(1.5)), "XYZ").to_matrix()
 
     n_u = 40
-    outer_radii = [0.008, 0.048, 0.118, 0.194, 0.268, 0.326, 0.352]
-    outer_h = [0.304, 0.276, 0.218, 0.152, 0.086, 0.030, 0.004]
+    # Straight conical Huế Nón Lá slope tapering cleanly to a crisp point (no bulbous tip lump!)
+    outer_radii = [0.002, 0.048, 0.118, 0.194, 0.268, 0.326, 0.352]
+    outer_h = [0.318, 0.274, 0.212, 0.145, 0.079, 0.025, 0.004]
     rings_pts: list[list[Vector]] = []
 
     def add_polar_ring(r: float, z: float) -> list[Vector]:
