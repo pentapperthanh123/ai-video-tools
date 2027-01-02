@@ -1,6 +1,6 @@
 {
  "luat": 2,
- "_doc": "EP16 (Khiêm Lăng / Lăng Tự Đức): 35 cảnh phân theo từng cụm lời. Không vẽ cảnh hành quyết (chỉ dùng bóng người và đuốc tắt); vua luôn nhìn từ sau lưng hoặc từ xa.",
+ "_doc": "EP16 (Khiêm Lăng / Lăng Tự Đức): 35 cảnh phân theo từng cụm lời, cắt ở đầu câu. Không vẽ cảnh hành quyết (chỉ dùng bóng người và đuốc tắt); mặt vua không quay thẳng ra ống kính.",
  "canh": [
   {
    "id": "mo_buu_thanh",
@@ -54,22 +54,22 @@
    "viec": [
     {
      "luc": "hai trăm người",
-     "gi": "Đúng 200 người cầm đuốc xếp 25 hàng lùi sâu vào đêm",
+     "gi": "Đúng 200 phu khiêng quan tài cầm đuốc, xếp 25 hàng lùi sâu vào đêm",
      "dong_tac": "200 cánh tay giơ đuốc, lửa chập chờn"
     },
     {
      "luc": "bị xử tử",
-     "gi": "Đuốc tắt lần lượt từ hàng đầu tới hàng cuối, chỉ còn một ngọn; không vẽ cảnh hành quyết",
-     "dong_tac": "từng người hạ tay cầm đuốc xuống khi lửa tắt"
+     "gi": "Đuốc tắt theo từng hàng, từ hàng đầu lùi dần ra sau, không hàng nào sau tắt trước; không vẽ cảnh hành quyết",
+     "dong_tac": "lửa tắt thì người đó hạ đuốc, cúi đầu và chìm vào tối"
     },
     {
      "luc": "rợn người",
-     "gi": "Ngọn đuốc cuối cùng tắt",
-     "dong_tac": "người cuối hạ tay"
+     "gi": "Hàng cuối cùng tắt đuốc",
+     "dong_tac": "hàng cuối hạ tay"
     }
    ],
    "nguoi": [
-    "hàng bóng người cầm đuốc"
+    "200 phu khiêng quan tài cầm đuốc"
    ],
    "noi": "lối mòn rừng thông",
    "co": "trung",
@@ -125,25 +125,26 @@
   {
    "id": "vua_mat_1883",
    "loi": "Theo ghi chép, vua mất tháng Bảy năm một nghìn tám trăm tám mươi ba.",
-   "kieu": "thoi_gian",
+   "kieu": "hanh_dong",
    "viec": [
     {
      "luc": "vua mất",
-     "gi": "Ngai vàng bỏ trống dưới lọng, sáu quan đứng hai hàng",
-     "dong_tac": "sáu quan chắp tay đứng chầu"
+     "gi": "Vua nằm nhắm mắt trên long sàng, đắp chăn; hai ngọn nến tắt, khói bay lên",
+     "dong_tac": "ngọn lửa nến co lại rồi tắt, khói cuộn"
     },
     {
-     "luc": "tám mươi ba",
-     "gi": "Lọng nghiêng và hạ thấp",
-     "dong_tac": "sáu quan cùng cúi gập người"
+     "luc": "tháng Bảy",
+     "gi": "Người mặc tang trắng quỳ bên giường",
+     "dong_tac": "hai người quỳ cúi lạy sát đất, một người đứng che miệng khóc"
     }
    ],
    "nguoi": [
-    "4 quan văn võ"
+    "vua Tự Đức nằm trên giường",
+    "3 người mặc tang trắng"
    ],
-   "noi": "sân điện Hòa Khiêm",
+   "noi": "long sàng trong điện Lương Khiêm",
    "co": "toan",
-   "anh_sang": "golden",
+   "anh_sang": "day",
    "tieng": "tiếng chuông trầm một hồi",
    "nguon": "s1"
   },
@@ -154,8 +155,8 @@
    "viec": [
     {
      "luc": "đường hầm và huyệt mộ",
-     "gi": "Mặt cắt đường hầm: vòm gạch khép dần từ hai chân lên đỉnh, cuối hầm là bệ đá",
-     "dong_tac": "hai thợ nâng gạch từ dưới đưa lên vòm, nhịp 0,8 giây"
+     "gi": "Mặt cắt quả đồi: vòm gạch khép dần từ hai chân lên đỉnh, cuối hầm là bệ đá",
+     "dong_tac": "hai thợ đứng trên giàn, lần lượt lấy gạch ở chồng và đặt lên đúng chỗ của vòm"
     }
    ],
    "nguoi": [
@@ -179,8 +180,8 @@
     }
    ],
    "nguoi": [
-    "6 lính nghi trượng",
-    "2 quan"
+    "lính khiêng linh cữu",
+    "3 người mặc tang trắng đi trước"
    ],
    "noi": "cổng Bửu Thành",
    "co": "toan",
@@ -215,8 +216,8 @@
    "viec": [
     {
      "luc": "một nghìn tám trăm sáu mươi bốn",
-     "gi": "Giữa thung lũng thông, nền đá, cột, mái dưới rồi mái trên lần lượt dựng lên",
-     "dong_tac": "vua giơ tay chỉ công trình, quan bên cạnh gật đầu, ba thợ bê đá đi ngang"
+     "gi": "Giữa thung lũng thông, nền đá, cột, mái dưới rồi mái trên lần lượt mọc lên từ chân",
+     "dong_tac": "vua giơ tay chỉ công trình, thợ bê đá đi ngang"
     }
    ],
    "nguoi": [
@@ -261,7 +262,7 @@
    "viec": [
     {
      "luc": "đọc sách, làm thơ",
-     "gi": "Vua ngồi viết trong nhà tạ trên hồ sen",
+     "gi": "Vua đứng viết trong nhà tạ trên hồ sen",
      "dong_tac": "tay phải vua cầm bút viết, người hầu đưa sách"
     }
    ],
@@ -303,8 +304,8 @@
    "viec": [
     {
      "luc": "không có con",
-     "gi": "Vua ngồi cạnh một ghế nhỏ bỏ trống",
-     "dong_tac": "vua đưa tay vuốt lưng ghế nhỏ, rồi rụt tay và cúi đầu"
+     "gi": "Vua đứng cạnh chiếc nôi trống",
+     "dong_tac": "vua đưa nôi, nhìn vào rồi buông tay, cúi đầu"
     }
    ],
    "nguoi": [
@@ -312,7 +313,7 @@
    ],
    "noi": "hành lang điện Lương Khiêm",
    "co": "can",
-   "anh_sang": "golden",
+   "anh_sang": "day",
    "tieng": "gió nhẹ",
    "nguon": "s4"
   },
@@ -344,7 +345,7 @@
    "viec": [
     {
      "luc": "ông tự viết",
-     "gi": "Vua ngồi viết bên đèn, từng chữ hiện ra dưới ngọn bút",
+     "gi": "Vua đứng cúi viết bên đèn, từng chữ hiện ra dưới ngọn bút",
      "dong_tac": "tay phải đưa bút viết hết cột này sang cột khác"
     }
    ],
@@ -353,7 +354,7 @@
    ],
    "noi": "bàn viết trong hành lang Lương Khiêm",
    "co": "can",
-   "anh_sang": "golden",
+   "anh_sang": "day",
    "tieng": "bút lông lướt trên giấy",
    "nguon": "s1"
   },
@@ -413,14 +414,19 @@
    "kieu": "do_dem",
    "viec": [
     {
+     "luc": "rút tiến độ",
+     "gi": "Quan cầm bút son đi dọc bảng, gạch ngang chữ 6 NĂM",
+     "dong_tac": "bút đi từ phải sang trái, vệt đỏ chạy theo ngòi"
+    },
+    {
      "luc": "ba năm",
-     "gi": "Trên bảng, vạch đỏ gạch 6 NĂM, chữ 3 NĂM bật ra",
-     "dong_tac": "quan đốc công chỉ tay giục, một thợ quỳ xin, một thợ ôm đầu"
+     "gi": "Chữ 3 NĂM bật ra, tảng đá trên tay thợ rơi xuống đất",
+     "dong_tac": "quan quay lại chỉ tay, một thợ quỳ xin, một thợ buông đá ôm đầu"
     }
    ],
    "nguoi": [
     "1 quan đốc công",
-    "2 thợ ngồi bệt"
+    "2 thợ"
    ],
    "noi": "trước bảng tiến độ công trường",
    "co": "trung",
@@ -486,7 +492,7 @@
    "viec": [
     {
      "luc": "chày giã vôi",
-     "gi": "Sáu người cầm chày chạy tới cửa thành",
+     "gi": "Năm binh thợ cầm chày từ bên trái chạy tới cửa thành",
      "dong_tac": "hai tay giữ chày, chạy rồi bổ chày tới trước"
     },
     {
@@ -496,13 +502,13 @@
     },
     {
      "luc": "dập tắt",
-     "gi": "Thợ lùi lại, chày chúc xuống đất",
-     "dong_tac": "thợ bước lùi, hạ chày, cúi đầu"
+     "gi": "Thợ lùi lại, chày rơi xuống đất",
+     "dong_tac": "tay buông chày, giơ hai tay, bước lùi"
     }
    ],
    "nguoi": [
-    "4 binh thợ cầm chày",
-    "3 lính thị vệ"
+    "5 binh thợ cầm chày",
+    "4 lính cầm giáo"
    ],
    "noi": "trước cửa Ngọ Môn",
    "co": "trung",
@@ -544,7 +550,7 @@
    "nguoi": [
     "2 người dân truyền miệng"
    ],
-   "noi": "lối đi dưới rừng thông",
+   "noi": "sân nhà ban tối, bên bếp lửa",
    "co": "trung",
    "anh_sang": "golden",
    "tieng": "gió thông, tiếng thì thầm",
@@ -577,8 +583,8 @@
    "viec": [
     {
      "luc": "kho báu",
-     "gi": "Rương vàng hiện ra trên bản vẽ mặt bằng lăng có vòng đỏ rồi biến mất",
-     "dong_tac": "viên chức Pháp cúi xuống gõ tay lên vòng đỏ, người bên cạnh che miệng kinh ngạc"
+     "gi": "Rương gỗ hiện ra trên vòng đỏ của bản vẽ lăng rồi bật nắp, vàng sáng bên trong",
+     "dong_tac": "viên chức Pháp gõ tay lên vòng đỏ, người bên cạnh che miệng kinh ngạc"
     }
    ],
    "nguoi": [
@@ -598,18 +604,19 @@
     {
      "luc": "Ma-hê",
      "gi": "Khâm sứ Mahé đội mũ cát đứng trong sân, chỉ tay vào điện",
-     "dong_tac": "Mahé vung tay chỉ, bốn phu vác cuốc đi vào điện"
+     "dong_tac": "Mahé vung tay chỉ, bốn phu người Việt vác cuốc xẻng đi vào điện, hai lính cầm súng gắn lưỡi lê đứng canh"
     }
    ],
    "nguoi": [
     "Khâm sứ Mahé",
-    "4 phu mang cuốc xẻng"
+    "4 phu người Việt mang cuốc xẻng",
+    "2 lính canh phu"
    ],
    "noi": "trước sân điện Hòa Khiêm",
    "co": "toan",
    "anh_sang": "day",
    "tieng": "bước giày, tiếng cuốc xẻng va nhau",
-   "nguon": "s7"
+   "nguon": "s11"
   },
   {
    "id": "nguyen_huu_bai",
@@ -618,15 +625,16 @@
    "viec": [
     {
      "luc": "phản đối",
-     "gi": "Ông Nguyễn Hữu Bài chặn trước mặt Mahé, hai phu cầm cuốc đứng chờ phía sau",
-     "dong_tac": "ông Bài đưa bàn tay ra chặn và lắc đầu, Mahé lùi lại, vẫn khua tay"
+     "gi": "Trong phòng họp triều đình, Mahé chỉ vào bản vẽ lăng trên bàn, ông Nguyễn Hữu Bài gạt bản vẽ trả lại",
+     "dong_tac": "ông Bài gạt bản vẽ, duỗi tay ngăn, lắc đầu; Mahé giật mình; hai quan quay sang nhìn"
     }
    ],
    "nguoi": [
     "Thượng thư Nguyễn Hữu Bài",
-    "Khâm sứ Mahé"
+    "Khâm sứ Mahé",
+    "2 quan dự họp"
    ],
-   "noi": "bên thềm điện Hòa Khiêm",
+   "noi": "phòng họp của triều đình",
    "co": "trung",
    "anh_sang": "day",
    "tieng": "tiếng bước dứt khoát",
@@ -649,7 +657,9 @@
     }
    ],
    "nguoi": [
-    "2 phu đào đất"
+    "2 phu người Việt đào đất",
+    "Khâm sứ Mahé",
+    "2 lính canh phu"
    ],
    "noi": "gian giữa điện Hòa Khiêm",
    "co": "can",
@@ -763,7 +773,7 @@
     {
      "luc": "bị giết",
      "gi": "200 đốm lửa tắt",
-     "dong_tac": "các đốm lửa tắt rải rác tới khi hết"
+     "dong_tac": "các đốm lửa tắt dần từ phía trước ra phía sau mộ"
     }
    ],
    "nguoi": [],

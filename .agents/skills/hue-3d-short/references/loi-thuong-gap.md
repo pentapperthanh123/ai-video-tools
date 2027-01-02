@@ -1,6 +1,6 @@
 # Lỗi thường gặp và cách soi trước khi giao
 
-Đọc trước khi viết cảnh và đọc lại khi soi dải ảnh của `kiem_tap.py --soi`. Mỗi lỗi dưới đây chủ kênh đã phải nhắc ít nhất một lần ở ep01–ep15. Để lọt lại lỗi đã có trong danh mục là lỗi của người dựng.
+Đọc trước khi viết cảnh và đọc lại khi soi dải ảnh của `kiem_tap.py --soi`. Mỗi lỗi dưới đây chủ kênh đã phải nhắc ít nhất một lần ở ep01–ep16. Để lọt lại lỗi đã có trong danh mục là lỗi của người dựng.
 
 ## Ba luật gốc
 
@@ -29,8 +29,23 @@ Ghi kết quả bằng điều nhìn thấy (`--dat "chua=bốn lính chồm t�
 | :--- | :--- | :--- | :--- |
 | **Động tác giả**: cầm đồ nghề mà đứng yên | ep09 cầm hương, ep14 viết và bàn tính, ep15 chèo | Mắt (khung liền nhau); máy chỉ nhắc khi cả cảnh gần như đứng | Ghi `dong_tac` trong bảng trước. Một chu kỳ có ba phần: lấy đà, chạm, thu về. Thân nghiêng theo tay |
 | **Tay không chạm đồ vật** | ep14 bút lơ lửng, ep15 sào | Mắt | Đặt điểm chạm trên vật trước, rồi kéo tay tới điểm đó (khuỷu hoặc trụ nối vai với điểm chạm). Không xoay tay ước chừng |
+| **Tay rời ống áo, đồ nghề rời tay** | ep16 vua viết, quan gạch bảng, thợ đục bia | Mắt (khung lúc tay vươn xa nhất) | Điểm chạm cách vai không quá 0,49 m. Xa hơn thì dời người, kê bục, hoặc làm dụng cụ dài hơn |
+| **Cảnh cắt vào giữa câu** | ep16 nói "vua mất" mà hình còn ở cảnh trước | Mắt (so khung đầu với lời) | Cắt ở đầu câu hoặc đầu cụm (`say()` của chữ đầu tiên), không cắt ở từ khóa. Từ khóa là mốc của việc bên trong cảnh |
+| **Hình tượng trưng thay cho việc thật** | ep16 "vua mất" chỉ có ngai trống, "không có con" chỉ có ghế trống | Mắt (che chữ, tắt tiếng) | Diễn đúng việc: vua nằm trên giường, nến tắt, người mặc tang cúi lạy; vua đứng bên nôi trống |
+| **Người quỳ cứng như ván** | ep16 thợ quỳ xin | Mắt | Ẩn chân thẳng, thêm đùi và ống chân gập (`foldedLegs` trong `khiemLangStory.ts`) |
+| **Mặt xám, màu tím trong nhà** | ep16 bảy cảnh trong điện | Mắt | Nhà không đổ bóng khi máy quay ở trong hiên (`OPEN_HOUSE` trong `khiemLang.ts`), người và đồ vật vẫn đổ bóng |
+| **Đầu nhìn từ sau như mất mặt** | ep16 đám thợ, lính, vua viết | Mắt (mọi cảnh có người quay lưng) | Thêm tóc gáy bo tròn (`person()` trong `khiemLangStory.ts`). Việc chính diễn ngang khung, người quay mặt về ống kính 30–40 độ (`turn`, `yaw`) |
+| **Áo dài phồng, hở eo khi cúi** | ep16 vua viết, hai quan cúi | Mắt (khung cúi sâu nhất) | Cắt thân áo ở eo, thêm khối hông trong vạt áo (`person()`). Người ngồi sập thì thu vạt lên mặt sập |
+| **Đồ nghề xuyên qua người** | ep16 chày vôi, đòn gánh ngang cổ | Mắt (khung chạy, khung vung) | Cầm ở cuối cán để phần dài nằm phía trước; chạy thì cầm chéo trước ngực. Đòn gánh tì vai phía ống kính, cong xuống hai đầu |
+| **Chi tiết trang trí đọc nhầm thành thứ khác** | ep16 hai lá vàng trên mũ vua thành tai thỏ, hoa văn sau mũ thành mặt cười | Mắt (thu nhỏ bằng cỡ điện thoại) | Bỏ chi tiết dễ hiểu nhầm dù hiện vật có thật; ghi lý do trong script Blender |
+| **Vật giữ cỡ của cảnh trước** | ep16 tảng đá to gấp rưỡi ở cảnh sau | Mắt (so cỡ với người cầm) | Mỗi cảnh đặt lại cả vị trí, góc và cỡ (`show()`) |
+| **Cảnh khác lọt vào nền** | ep16 đống vôi công trường hiện sau cửa thành | Mắt (nhìn qua cửa, vòm) | Đặt tấm nền tối sau mọi cửa mở |
+| **Vật dài chĩa ngang từ người** | ep16 chày lúc thua | Mắt | Vật buông thì rơi xuống đất, không để nằm ngang trước bụng |
 | **Máy quay che mất việc** | ep15 vua quay lưng che cây sào | Mắt | Đặt máy chéo phía tay làm việc; điểm chạm nằm giữa khung |
 | **Tiếng lệch động tác** | ep15 hai tiếng nước cho năm nhịp chèo | Mắt và tai | Một nhịp hình một tiếng, cùng một chu kỳ, cùng mốc `C.said()` |
+| **Việc lan theo hàng mà có chỗ trái thứ tự** | ep16 đuốc hàng đầu còn cháy khi các hàng sau đã tắt | Mắt (ba khung giữa đợt lan) | Mốc của mỗi phần tử tính từ số hàng, độ lệch trong hàng nhỏ hơn bước giữa hai hàng; không chừa ngoại lệ cho phần tử ở gần ống kính |
+| **Đám đông vẽ kém hơn nhân vật chính** | ep16 200 phu thân dẹt, bóng cây loang như áo rằn ri | Mắt (phóng to hàng gần nhất) | Nhân bản từ chính `Person` của tập (`bake()` và `herd()` trong `khiemLangStory.ts`), đám đông không nhận bóng đổ |
+| **Đặt người thật vào nơi họ không có mặt** | ep16 Nguyễn Hữu Bài chặn trước điện, trong khi sử ghi ông không dự việc đào | Tra nguồn | Mỗi cảnh có nhân vật lịch sử: ghi nguồn nói họ ở đó, làm việc đó; ai trực tiếp làm, ai đứng coi cũng phải có nguồn |
 | **Nhấp nháy, lóe** | ep04 mút cầu, ep09 tủ sách, ep15 tường sau Mèo Mệ và cảnh kết | Máy (`--ra`) | Hai mặt phẳng không được trùng chỗ: lệch từ 0,006 trở lên, nhìn từ xa thì lệch hơn; `near` của máy quay không đặt quá nhỏ |
 | **Vật hiện trước lời** | ep04 lòng cầu đổi màu sớm, ep10 thang có sẵn | Mắt (khung đầu) | Ẩn tới đúng mốc `say()`; cảnh mới không dùng lại trạng thái cuối của cảnh khác |
 | **Chữ che nhân vật, chữ chồng chữ** | ep04 "Treo ngoài sông", ep15 | Máy (tràn, vùng an toàn), mắt (che mặt) | Chữ lớn ở dải `y` 250–420; nhân vật và việc nằm dưới dải đó |

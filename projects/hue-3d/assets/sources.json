@@ -87,6 +87,13 @@
       "source": "Blender 5.2.3 procedural bmesh (Khiêm Lăng: lăng mộ, cung điện, kiệu), dựng theo ảnh chụp, xem docs/ep16_khiem_lang_reference_spec.md; via assets/src/blender/build_khiem_lang.py -> khiem_lang.blend"
     },
     {
+      "id": "ep16_khiem_lang_vat",
+      "path": "assets/public/models/khiem_lang_vat.glb",
+      "kind": "3d_props",
+      "license": "series original",
+      "source": "Blender 5.2.3 procedural bmesh (mũ vua, long sàng, nôi, đồ nghề, hầm mộ, rương, phông phòng), xem docs/ep16_khiem_lang_reference_spec.md; via assets/src/blender/build_khiem_lang_vat.py -> khiem_lang_vat.blend"
+    },
+    {
       "id": "ep15_dien_voi_re",
       "path": "assets/public/models/dien_voi_re.glb",
       "kind": "3d_environment",

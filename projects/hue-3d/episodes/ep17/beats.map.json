@@ -1,134 +1,182 @@
 [
   {
-    "key": "c1_hon_muoi_ky",
+    "key": "c1_hon_10_ky",
     "scene": "ep17-c1-s1",
-    "at": "hơn mười ký",
-    "what": "chữ lớn: HƠN 10 KÝ VÀNG"
+    "at": "mười ký",
+    "what": "HƠN 10 KÝ VÀNG"
   },
   {
-    "key": "c1_khong_nam_o_hue",
+    "key": "c1_khong_o_hue",
     "scene": "ep17-c1-s1",
     "at": "không nằm ở huế",
-    "what": "con dấu: KHÔNG Ở HUẾ"
+    "what": "KHÔNG Ở HUẾ"
   },
   {
-    "key": "c1_bao_tang_tu_nhan",
+    "key": "c1_bac_ninh",
     "scene": "ep17-c1-s1",
-    "at": "bảo tàng tư nhân",
-    "what": "nhãn: Bắc Ninh · bảo tàng tư nhân"
+    "at": "bắc ninh",
+    "what": "Bắc Ninh"
   },
   {
-    "key": "c1_hoang_de_chi_bao",
+    "key": "c1_chon",
     "scene": "ep17-c1-s2",
-    "at": "hoàng đế chi bảo",
-    "what": "chữ lớn: HOÀNG ĐẾ CHI BẢO"
+    "at": "chôn dưới chân tường",
+    "what": "bị chôn"
   },
   {
-    "key": "c1_tam_tram_hai_muoi_ba",
+    "key": "c1_sang_phap",
     "scene": "ep17-c1-s2",
-    "at": "tám trăm hai mươi ba",
-    "what": "nhãn: Đúc năm 1823 · vua Minh Mạng"
-  },
-  {
-    "key": "c1_trao_an_o_ngo_mon",
-    "scene": "ep17-c1-s2",
-    "at": "trao ấn ở ngọ môn",
-    "what": "nhãn: 1945 · trao ấn ở Ngọ Môn"
-  },
-  {
-    "key": "c2_chin_tram_nam_muoi_hai",
-    "scene": "ep17-c2-s3",
-    "at": "chín trăm năm mươi hai",
-    "what": "chữ lớn: 1952"
-  },
-  {
-    "key": "c2_nghia_do",
-    "scene": "ep17-c2-s3",
-    "at": "nghĩa đô",
-    "what": "nhãn: Nghĩa Đô, Hà Nội"
-  },
-  {
-    "key": "c2_an_va_kiem",
-    "scene": "ep17-c2-s3",
-    "at": "ấn và kiếm",
-    "what": "con dấu: ẤN VÀ KIẾM"
-  },
-  {
-    "key": "c2_giao_lai_cho",
-    "scene": "ep17-c2-s4",
-    "at": "giao lại cho",
-    "what": "nhãn: Giao lại cho phía Bảo Đại"
-  },
-  {
-    "key": "c2_sang_phap",
-    "scene": "ep17-c2-s4",
     "at": "sang pháp",
-    "what": "chữ lớn: 1953 → PHÁP"
+    "what": "sang Pháp"
   },
   {
-    "key": "c3_gan_bay_muoi_nam",
+    "key": "c1_dau_gia",
+    "scene": "ep17-c1-s2",
+    "at": "sàn đấu giá",
+    "what": "suýt đấu giá"
+  },
+  {
+    "key": "c2_duc_1823",
+    "scene": "ep17-c2-s3",
+    "at": "đúc năm",
+    "what": "1823"
+  },
+  {
+    "key": "c2_rong",
+    "scene": "ep17-c2-s3",
+    "at": "con rồng",
+    "what": "rồng năm móng"
+  },
+  {
+    "key": "c2_bon_chu",
+    "scene": "ep17-c2-s3",
+    "at": "hoàng đế chi bảo",
+    "what": "bốn chữ dưới mặt ấn"
+  },
+  {
+    "key": "c2_ban_on",
+    "scene": "ep17-c2-s4",
+    "at": "ban ơn",
+    "what": "việc lớn"
+  },
+  {
+    "key": "c3_ngo_mon",
     "scene": "ep17-c3-s5",
-    "at": "gần bảy mươi năm",
-    "what": "nhãn: Gần 70 năm sau"
+    "at": "ngọ môn",
+    "what": "30/8/1945"
   },
   {
-    "key": "c3_phien_dau_dung_lai",
+    "key": "c3_trao_an",
     "scene": "ep17-c3-s5",
-    "at": "phiên đấu dừng lại",
-    "what": "con dấu: PARIS: DỪNG ĐẤU GIÁ"
+    "at": "trao ấn",
+    "what": "trao ấn kiếm"
   },
   {
-    "key": "c3_nha_suu_tap",
+    "key": "c3_giau",
     "scene": "ep17-c3-s6",
-    "at": "nhà sưu tập",
-    "what": "nhãn: Một nhà sưu tập ở Bắc Ninh"
+    "at": "giấu ấn",
+    "what": "1946 Nghĩa Đô"
   },
   {
-    "key": "c3_sau_phay_mot",
+    "key": "c3_chon_dem",
     "scene": "ep17-c3-s6",
-    "at": "sáu phẩy một",
-    "what": "chữ lớn: 6,1 TRIỆU EURO"
+    "at": "chôn dưới",
+    "what": "chôn trong đêm"
   },
   {
-    "key": "c3_mot_tram_nam_muoi_ba",
-    "scene": "ep17-c3-s6",
+    "key": "c3_dao_trung",
+    "scene": "ep17-c3-s7",
+    "at": "đào trúng",
+    "what": "1952 đào trúng"
+  },
+  {
+    "key": "c3_thay_an",
+    "scene": "ep17-c3-s7",
+    "at": "chiếc ấn vàng",
+    "what": "ấn hiện ra"
+  },
+  {
+    "key": "c4_mong_diep",
+    "scene": "ep17-c4-s8",
+    "at": "mộng điệp",
+    "what": "1953 sang Pháp"
+  },
+  {
+    "key": "c4_kien",
+    "scene": "ep17-c4-s9",
+    "at": "kiện nhau",
+    "what": "cha con kiện nhau"
+  },
+  {
+    "key": "c4_chia_doi",
+    "scene": "ep17-c4-s9",
+    "at": "chia đôi",
+    "what": "con giữ kiếm, cha giữ ấn"
+  },
+  {
+    "key": "c5_paris_2022",
+    "scene": "ep17-c5-s10",
+    "at": "rao đấu giá",
+    "what": "Paris 2022"
+  },
+  {
+    "key": "c5_huy",
+    "scene": "ep17-c5-s10",
+    "at": "rồi hủy",
+    "what": "hủy đấu giá"
+  },
+  {
+    "key": "c5_hai_gio",
+    "scene": "ep17-c5-s11",
+    "at": "hai giờ sáng",
+    "what": "2 giờ sáng"
+  },
+  {
+    "key": "c5_tien_153",
+    "scene": "ep17-c5-s11",
     "at": "một trăm năm mươi ba",
-    "what": "nhãn: Hơn 153 tỷ đồng"
+    "what": "hơn 153 tỷ"
   },
   {
-    "key": "c4_thi_nen_ve_lai",
-    "scene": "ep17-c4-s7",
-    "at": "thì nên về lại",
-    "what": "nhãn: Nên về chỗ vua dùng?"
+    "key": "c5_ve_nuoc",
+    "scene": "ep17-c5-s12",
+    "at": "về nước",
+    "what": "ấn về nước"
   },
   {
-    "key": "c4_khong_ai_bo_tien",
-    "scene": "ep17-c4-s7",
-    "at": "không ai bỏ tiền",
-    "what": "nhãn: Không ai bỏ tiền thì sao?"
+    "key": "c5_bao_vat",
+    "scene": "ep17-c5-s12",
+    "at": "bảo vật quốc gia",
+    "what": "bảo vật quốc gia"
   },
   {
-    "key": "c4_khong_giu_nua",
-    "scene": "ep17-c4-s8",
-    "at": "không giữ nữa",
-    "what": "nhãn: Khi không giữ nữa"
+    "key": "c6_sao_khong",
+    "scene": "ep17-c6-s13",
+    "at": "không về huế",
+    "what": "sao không về Huế"
   },
   {
-    "key": "c4_cho_nha_nuoc",
-    "scene": "ep17-c4-s8",
+    "key": "c6_cam_ket",
+    "scene": "ep17-c6-s13",
+    "at": "ký cam kết",
+    "what": "cam kết"
+  },
+  {
+    "key": "c6_nha_nuoc",
+    "scene": "ep17-c6-s13",
     "at": "cho nhà nước",
-    "what": "chữ lớn: → NHÀ NƯỚC"
+    "what": "chỉ chuyển cho Nhà nước"
   },
   {
-    "key": "c5_da_ve_toi_viet_nam",
-    "scene": "ep17-c5-s9",
-    "at": "đã về tới việt nam",
-    "what": "chữ lớn: ĐÃ VỀ VIỆT NAM"
+    "key": "c6_du_kien",
+    "scene": "ep17-c6-s14",
+    "at": "trưng bày",
+    "what": "2023 dự kiến trưng bày ở Huế"
   },
   {
-    "key": "c5_them_mot_quang",
-    "scene": "ep17-c5-s9",
+    "key": "c6_mot_quang",
+    "scene": "ep17-c6-s15",
     "at": "thêm một quãng",
-    "what": "con dấu: THÊM MỘT QUÃNG NỮA?"
+    "what": "thêm một quãng nữa?"
   }
 ]

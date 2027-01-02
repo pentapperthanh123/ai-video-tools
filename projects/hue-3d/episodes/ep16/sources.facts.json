@@ -80,6 +80,22 @@
       "publisher": "vietnamtourism.com (trang du lịch thương mại; chỉ dùng ghi nhận nội dung lời đồn truyền miệng)",
       "date": "",
       "url": "https://www.vietnamtourism.com/vi/lang-tu-duc-o-hue-lich-su-lo-trinh-tham-quan-ve-va-nhung-loi"
+    },
+    {
+      "id": "s11",
+      "author": "",
+      "title": "En 1913, la profanation du tombeau de Tu Duc par les Français (dẫn báo Le Cri de Saigon 1913 trên Gallica, BAVH 1915)",
+      "publisher": "Blog Paris-Hué",
+      "date": "",
+      "url": "https://blogparishue.fr/en-1913-la-profanation-du-tombeau-de-tu-duc-par-les-francais/"
+    },
+    {
+      "id": "s12",
+      "author": "Lê Nguyễn",
+      "title": "Sự thật về chuyện đào mả vua Tự Đức năm 1912 (dẫn Đệ lục kỷ phụ biên, Điều 1815, và hồi ký Huỳnh Côn)",
+      "publisher": "kbchaingoai",
+      "date": "2017-06-24",
+      "url": "https://kbchaingoai.wordpress.com/2017/06/24/su-that-ve-chuyen-dao-ma-vua-tu-duc-nam-1912/"
     }
   ],
   "facts": [
@@ -165,6 +181,16 @@
       ],
       "status": "verified",
       "note": "Đối chiếu Đại Nam thực lục chính biên đệ lục kỷ phụ biên (Điều 1815, bản dịch Cao Tự Thanh) qua bài của Võ Hương An (s7) và Thanh Niên (s8)."
+    },
+    {
+      "chapter": "c5",
+      "claim": "Người trực tiếp đào là phu (coolies), không phải lính Pháp; 70 lính cầm súng gắn lưỡi lê canh phu, ba viên chức Pháp thay nhau coi. Ông Nguyễn Hữu Bài không dự việc đào, ông phản đối trong cuộc họp.",
+      "sources": [
+        "s11",
+        "s12"
+      ],
+      "status": "verified",
+      "note": "Chỉ dùng cho hình, lời đọc không nói. Phu và lính là người Việt: suy từ chữ 'coolies' và 'lính' trong bài tiếng Pháp. Trang phục lính khố xanh là ước, chỉ dải thắt lưng xanh theo tên gọi. Số ngày đào khác nhau giữa các nguồn: chính sử 'hơn 10 ngày', báo thời đó 33 ngày, hồi ký Huỳnh Côn 3 ngày; lời đọc theo chính sử."
     },
     {
       "chapter": "c6",

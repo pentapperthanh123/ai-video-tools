@@ -79,19 +79,6 @@ const steleTex = () =>
     }
   });
 
-const board3YrTex = () =>
-  ctex("klBoard3Yr", 640, 384, (g) => {
-    g.fillStyle = "#5c3b24";
-    g.fillRect(0, 0, 640, 384);
-    g.strokeStyle = "#d9b46c";
-    g.lineWidth = 10;
-    g.strokeRect(14, 14, 612, 356);
-    g.fillStyle = "#f4e6c8";
-    g.font = `800 52px ${FONT_DISPLAY}`;
-    g.textAlign = "center";
-    g.fillText("TIẾN ĐỘ", 320, 64);
-  });
-
 export const KHIEM_LANG: SetDef = {
   id: "khiemLang",
   preload: () => Promise.all([loadBanSocPropsModel(), loadKhiemLangModel()]).then(() => undefined), // hands and brush of the writing king
@@ -201,7 +188,8 @@ export const KHIEM_LANG: SetDef = {
     const lake = ctx.water(new THREE.PlaneGeometry(34, 22).rotateX(-Math.PI / 2));
     lake.position.set(kx, 0.05, KL.KC.lakeZ);
     group.add(lake);
-    group.add(khiemLangPart("KL_BoHo", [kx, 0, KL.KC.lakeZ - 11.4]), khiemLangPart("KL_BoHo", [kx, 0, KL.KC.lakeZ + 11.4]));
+    const bank = khiemLangPart("KL_BoHo", [kx, 0, KL.KC.lakeZ - 11.4]);
+    group.add(bank, khiemLangPart("KL_BoHo", [kx, 0, KL.KC.lakeZ + 11.4]));
     // Lotus pads
     const rLotus = rng(1616);
     for (let i = 0; i < 24; i++) {
@@ -237,15 +225,13 @@ export const KHIEM_LANG: SetDef = {
     }
     // Schedule board (6 năm -> 3 năm) at [65, 0, 6]
     const [bxp, , bzp] = KL.CT.boardPos;
-    for (const sx of [-1.2, 1.2]) b.add(rod([bxp + sx, 0, bzp - 0.15], [bxp + sx, 3.85, bzp - 0.15], 0.09, 8), wood);
-    b.add(boxC(bxp, 2.75, bzp, 2.9, 1.9, 0.16), wood);
-    b.add(new THREE.PlaneGeometry(2.75, 1.75).translate(bxp, 2.75, bzp + 0.088), lam("kl:board3", () => ({ map: board3YrTex() })));
+    group.add(khiemLangPart("KV_Bang", [bxp, 0, bzp]));
 
     // Cutaway Toại đạo & Huyền cung at [65, 0, -28]
     const [tx, , tz] = KL.CT.toaiDao;
-    b.add(boxC(tx - 3.6, 1.4, tz, 4.2, 2.8, 6.2), earth);
-    b.add(boxC(tx + 3.6, 1.4, tz, 4.2, 2.8, 6.2), earth);
-    b.add(boxC(tx, 0.12, tz, 3.2, 0.24, 6.2), stoneDark);
+    // section through the hill and the low trestle of the masons: Blender
+    { const o = khiemLangPart("KV_GianGiao", [tx, 0.24, tz + 3.16]); o.scale.set(1.02, 1.14, 1); group.add(khiemLangPart("KV_Ham", [tx, 0, tz + 2.1]), o); }
+    b.add(boxC(tx, 0.12, tz + 0.5, 3.0, 0.24, 7.2), stoneDark).add(boxC(tx, 0.03, tz + 4.5, 14, 0.06, 5), earth);
     // Brick vault: whole rings at the back (the front one is laid in khiemLangStory.ts), chamber with the stone bier at the end
     for (let r = 0; r < 8; r++) for (let i = 0; i < 15; i++) {
       const a = ((i + 0.5) / 15) * Math.PI;
@@ -253,7 +239,6 @@ export const KHIEM_LANG: SetDef = {
     }
     for (const s of [-1, 1]) b.add(boxC(tx + s * 1.4, 0.72, tz - 0.3, 0.22, 1.18, 5.7), flat("#b5ab99"));
     b.add(boxC(tx, 1.4, tz - 3.2, 3.2, 2.9, 0.2), flat("#3a3034")).add(boxC(tx, 0.5, tz - 2.2, 1.3, 0.55, 1.5), stone).add(boxC(tx, 0.82, tz - 2.2, 1.45, 0.12, 1.65), flat("#d9ccb4"));
-    b.add(boxC(tx, 2.95, tz - 0.3, 11.4, 0.42, 5.6), flat("#7f6a44")).add(boxC(tx, 3.22, tz - 0.3, 11.5, 0.16, 5.7), flat("#78965a"));
     for (const s of [-1, 1]) for (let i = 0; i < 6; i++) b.add(boxC(tx + s * 1.9, 0.33 + Math.floor(i / 2) * 0.17, tz + 3.5 + (i % 2) * 0.36, 0.5, 0.15, 0.3), brick);
 
     // Ngọ Môn gate at [65, 0, 28] (with 2 hinged wooden doors)
@@ -266,6 +251,9 @@ export const KHIEM_LANG: SetDef = {
     doorR.position.set(nx + 2.0, 0, nz + 0.55);
     doorR.add(khiemLangPart("KL_CanhPhai"));
     group.add(doorL, doorR);
+    // dark yard behind the open doors: without it the building site showed through the arch
+    const behind = new THREE.Mesh(new THREE.BoxGeometry(5.4, 5.2, 0.1).translate(nx, 2.6, nz - 2.2), flat("#2c2a44"));
+    group.add(behind);
 
     // =========================================================================
     // ZONE 4: TU LIEU / ARCHIVE DESK (0, 0, 80)
@@ -276,6 +264,10 @@ export const KHIEM_LANG: SetDef = {
     b.add(boxC(tlx, tly - 0.5, tlz, 6.4, 1.0, 3.8), flat("#693b21"));
     b.add(boxC(tlx, tly - 0.02, tlz, 6.6, 0.08, 4.0), KL_MAT.wood());
     b.add(boxC(tlx, 2.4, tlz - 4.6, 24, 11.0, 0.4), flat("#efe2c6")); // backdrop wall
+    b.add(boxC(tlx, 0.01, tlz + 1, 24, 0.06, 11), flat("#a8663f")); // floor of the room
+    const shelves = khiemLangPart("KV_TuSach", [tlx, 0, tlz - 3.3]), office = khiemLangPart("KV_CuaSo", [tlx, 0, tlz - 3.5]);
+    shelves.scale.setScalar(1.2); office.scale.setScalar(1.2);
+    group.add(shelves, office);
 
     // Flags for completed palace scene
     const flags = makeFlags(
@@ -288,6 +280,10 @@ export const KHIEM_LANG: SetDef = {
     group.add(flags.group);
 
     b.build(group);
+    // seen from inside or under the eaves, these houses must not put everybody in their own shadow
+    const houses = group.children.filter((o) => /^KL_(LuongKhiem|XungKhiem|HoaKhiem|KhiemCungMon|BiDinh|Bia|MinhKhiem|CuaThanh)$/.test(o.name) || o === doorL || o === doorR);
+    const OPEN_HOUSE = /^(xong_1867|doi_ten|cam_chay|vua_mat|khong_co_con|vua_tu_viet|doc_sach|dao_10|mahe|nguyen_huu|bia_vua|khiem_cung_ky|xem_hat)/;
+    let open: boolean | null = null;
 
     const story = buildKhiemLangStory(group);
 
@@ -305,6 +301,14 @@ export const KHIEM_LANG: SetDef = {
         tombLid.position.set(0, 0.62, 0);
       }
 
+      if (open !== OPEN_HOUSE.test(act)) {
+        open = OPEN_HOUSE.test(act);
+        houses.forEach((h) => h.traverse((o) => (o.castShadow = o instanceof THREE.Mesh && !open)));
+      }
+      houses.forEach((h) => (h.visible = (act !== "vua_mat_1883" && act !== "nguyen_huu_bai") || !/MinhKhiem|HoaKhiem/.test(h.name))); // their eaves hung in front of the lens
+      office.visible = act === "kho_bau_phap_thuoc";
+      shelves.visible = !office.visible;
+      bank.visible = lake.visible = act !== "xong_1867" && act !== "doi_ten_khiem_cung"; // it cut the foot of the picture
       flags.group.visible = act === "xong_1867" || act === "doi_ten_khiem_cung";
       flags.wave(t);
       pillars.forEach((o) => (o.visible = act !== "chon_cho_khac"));
@@ -314,8 +318,8 @@ export const KHIEM_LANG: SetDef = {
         const down = smoother(clamp01((t - (m.swap ?? 0.3)) / 0.9)), up = smoother(clamp01((t - (m.swap ?? 0.3) - 0.95) / 1.0));
         signOld.visible = up <= 0;
         signNew.visible = up > 0;
-        signOld.position.y = lerp(3.3, 0.5, down);
-        signNew.position.y = lerp(0.5, 3.3, up);
+        signOld.position.y = lerp(3.3, 1.12, down);
+        signNew.position.y = lerp(1.12, 3.3, up);
         signY = up > 0 ? signNew.position.y : signOld.position.y;
       } else {
         signOld.visible = false;

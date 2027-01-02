@@ -1,106 +1,197 @@
 {
-  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "_doc": "Cập nhật 02/01/2027: đã đọc từng bài và đối chiếu. Chờ duyệt điểm A.",
   "sources": [
     {
       "id": "s1",
-      "author": "",
-      "title": "",
-      "publisher": "Công an Nhân dân; VietNamNet",
-      "date": "",
+      "author": "Bạch Dương",
+      "title": "Về Số phận ly kỳ của kim ấn “Hoàng đế chi bảo” (dẫn Khâm định Đại Nam hội điển sự lệ, Đại Nam thực lục, báo cáo ngày 28/2/1952)",
+      "publisher": "Công an Nhân dân",
+      "date": "2022-10-31",
       "url": "https://cand.com.vn/kinh-te-van-hoa-the-thao/ve-so-phan-ly-ky-cua-kim-an-hoang-de-chi-bao-i672664/"
     },
     {
       "id": "s2",
-      "author": "",
-      "title": "",
+      "author": "Quang Thành, Phan Thanh Hải",
+      "title": "Bộ ấn kiếm quý giá từng khiến vua Bảo Đại và con trai kiện nhau",
       "publisher": "VietNamNet",
-      "date": "",
+      "date": "2021-05-12",
       "url": "https://vietnamnet.vn/bo-an-kiem-quy-gia-tung-khien-vua-bao-dai-va-con-trai-kien-nhau-734609.html"
     },
     {
       "id": "s3",
       "author": "",
-      "title": "",
-      "publisher": "VietNamNet",
-      "date": "",
+      "title": "Vì sao đại gia Bắc Ninh lại chi hơn 153 tỷ đồng hồi hương ấn vàng?",
+      "publisher": "VietNamNet (theo Dân trí)",
+      "date": "2023-11-22",
       "url": "https://vietnamnet.vn/vi-sao-dai-gia-bac-ninh-lai-chi-hon-153-ty-dong-hoi-huong-an-vang-2217641.html"
     },
     {
       "id": "s4",
-      "author": "",
-      "title": "",
+      "author": "Linh Chi",
+      "title": "Chặng đường ấn vàng ‘Hoàng đế chi bảo’ hồi hương",
       "publisher": "Pháp Luật Việt Nam",
-      "date": "",
+      "date": "2023-11-18",
       "url": "https://baophapluat.vn/chang-duong-an-vang-hoang-de-chi-bao-hoi-huong-post495910.html"
     },
     {
       "id": "s5",
-      "author": "",
-      "title": "",
+      "author": "Lạc Thành",
+      "title": "Ấn vàng \"Hoàng đế chi bảo\" được công nhận là bảo vật quốc gia",
       "publisher": "Dân trí",
-      "date": "",
+      "date": "2025-01-03",
       "url": "https://dantri.com.vn/giai-tri/an-vang-hoang-de-chi-bao-duoc-cong-nhan-la-bao-vat-quoc-gia-20250103131433108.htm"
+    },
+    {
+      "id": "s6",
+      "author": "Trần Thành Công, Nguyễn Ngoan",
+      "title": "Vị doanh nhân Bắc Ninh và cuộc thương thảo 2h sáng mua ấn vàng 153 tỷ đồng",
+      "publisher": "Dân trí",
+      "date": "2026-10-16",
+      "url": "https://dantri.com.vn/doi-song/vi-doanh-nhan-bac-ninh-va-cuoc-thuong-thao-2h-sang-mua-an-vang-153-ty-dong-20261014085910214.htm"
+    },
+    {
+      "id": "s7",
+      "author": "Trinh Nguyễn",
+      "title": "Sắp chỗ bày ấn Hoàng đế chi bảo",
+      "publisher": "Thanh Niên",
+      "date": "2023-11-20",
+      "url": "https://thanhnien.vn/sap-cho-bay-an-hoang-de-chi-bao-185231119225232166.htm"
+    },
+    {
+      "id": "s8",
+      "author": "Nhật Linh",
+      "title": "Tiếp tục dời đấu giá ấn vàng ‘Hoàng đế chi bảo’ đến ngày 18-11",
+      "publisher": "Tuổi Trẻ",
+      "date": "2022-11-10",
+      "url": "https://tuoitre.vn/tiep-tuc-doi-dau-gia-an-vang-hoang-de-chi-bao-den-ngay-18-11-20221110092338865.htm"
+    },
+    {
+      "id": "s9",
+      "author": "Mai An",
+      "title": "Millon ra thông báo hủy đấu giá ấn vàng “Hoàng đế chi bảo”",
+      "publisher": "Sài Gòn Giải Phóng",
+      "date": "2022-11-15",
+      "url": "https://www.sggp.org.vn/millon-ra-thong-bao-huy-dau-gia-an-vang-hoang-de-chi-bao-post658898.html"
+    },
+    {
+      "id": "s10",
+      "author": "Kim Nhung, Hà Phương",
+      "title": "Ấn vàng “Hoàng đế chi bảo” sẽ không bị bán ra nước ngoài một lần nữa",
+      "publisher": "VOV",
+      "date": "2023-03-24",
+      "url": "https://vov.vn/van-hoa/an-vang-hoang-de-chi-bao-se-khong-bi-ban-ra-nuoc-ngoai-mot-lan-nua-post1009501.vov"
     }
   ],
   "facts": [
     {
-      "chapter": "",
-      "claim": "Đúc 15/3/1823, nặng 280 lạng 9 chỉ 2 phân (khoảng 10,7 kg); 28/2/1952 lính Pháp tìm thấy ở Nghĩa Đô; 1953 bà Mộng Điệp mang sang Pháp",
+      "chapter": "c1",
+      "claim": "Ấn nặng khoảng 10,7–10,78 kg, đang ở Bảo tàng Hoàng gia Nam Hồng (Bắc Ninh), thuộc sở hữu tư nhân.",
+      "sources": [
+        "s1",
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "status": "verified",
+      "note": "Hồi ký Trần Huy Liệu ghi 7 kg; sử triều Nguyễn và số đo hiện vật đều trên 10 kg."
+    },
+    {
+      "chapter": "c2",
+      "claim": "Đúc 15/3/1823 thời Minh Mạng; quai rồng đầu ngẩng, chân năm móng; mặt dưới bốn chữ triện Hoàng đế chi bảo; dùng khi ban ơn, đại xá, gửi thư cho ngoại quốc.",
+      "sources": [
+        "s1",
+        "s2",
+        "s6",
+        "s10"
+      ],
+      "status": "verified",
+      "note": "Kích thước để dựng hình: cao 10,4 cm, mặt 13,8 × 13,7 cm (s5, s6)."
+    },
+    {
+      "chapter": "c3",
+      "claim": "Chiều 30/8/1945 Bảo Đại trao ấn kiếm tại lầu Ngũ Phụng, Ngọ Môn; sau đó ấn kiếm ra Hà Nội.",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "status": "verified",
+      "note": "Ông Trần Huy Liệu tiếp nhận; lời đọc không nêu tên."
+    },
+    {
+      "chapter": "c3",
+      "claim": "Cuối 1946 giấu ở ngoại thành Hà Nội; báo cáo 28/2/1952: bộ đội chôn ban đêm vào móng tường một ngôi nhà ở Nghĩa Đô; công nhân của tiểu đoàn nhảy dù tìm gạch vỡ, đào thấy một ống kẽm và một hộp kẽm đựng kiếm và ấn.",
       "sources": [
         "s1"
       ],
-      "status": "cần đối chiếu",
-      "note": ""
+      "status": "verified",
+      "note": "s2 kể khác: giấu trong vách một ngôi chùa, lính Pháp phá chùa lấy gạch. Lời đọc theo báo cáo và nói rõ “theo một báo cáo thời đó”."
     },
     {
-      "chapter": "",
-      "claim": "Hành trình lưu lạc của ấn kiếm",
+      "chapter": "c4",
+      "claim": "Pháp trao lại cho Bảo Đại ngày 3/3/1952; 1953 bà Mộng Điệp mang sang Pháp; sau này Bảo Đại và Bảo Long kiện nhau, tòa giao kiếm cho Bảo Long, ấn cho Bảo Đại.",
       "sources": [
+        "s1",
         "s2"
       ],
-      "status": "cần đối chiếu",
+      "status": "verified",
       "note": ""
     },
     {
-      "chapter": "",
-      "claim": "6,1 triệu euro, hơn 153 tỷ đồng; điều kiện chỉ bán lại cho Nhà nước",
+      "chapter": "c5",
+      "claim": "Lịch đấu giá 31/10/2022 dời sang 10/11, rồi 18/11; ngày 15/11 Millon báo hủy vì đạt thỏa thuận riêng.",
       "sources": [
-        "s3"
+        "s8",
+        "s9"
       ],
-      "status": "cần đối chiếu",
+      "status": "verified",
       "note": ""
     },
     {
-      "chapter": "",
-      "claim": "Dừng đấu giá 11/2022, chuyển giao 16/11/2023",
+      "chapter": "c5",
+      "claim": "Người mua là ông Nguyễn Thế Hồng; có lần làm việc tới 2h sáng với bên sở hữu; tổng chi hơn 6,1 triệu euro, hơn 153 tỷ đồng (gồm cả luật sư, hải quan, vận chuyển).",
       "sources": [
-        "s4"
+        "s3",
+        "s5",
+        "s6"
       ],
-      "status": "cần đối chiếu",
-      "note": ""
+      "status": "verified",
+      "note": "Lời đọc nói “tổng cộng ông chi”, không nói đó là giá ấn."
     },
     {
-      "chapter": "",
-      "claim": "Bảo vật quốc gia theo QĐ 1712/QĐ-TTg ngày 31/12/2024",
+      "chapter": "c5",
+      "claim": "Chuyển giao tại Đại sứ quán Việt Nam ở Pháp ngày 16/11/2023 rồi về nước; Thủ tướng quyết định công nhận bảo vật quốc gia ngày 31/12/2024.",
       "sources": [
+        "s4",
         "s5"
       ],
-      "status": "cần đối chiếu",
+      "status": "verified",
       "note": ""
     },
     {
-      "chapter": "",
-      "claim": "Ấn đã từng được mượn về Huế trưng bày chưa. Nếu có, phải sửa câu kết",
-      "sources": [],
-      "status": "cần xác minh",
-      "note": "[CẦN XÁC MINH]"
+      "chapter": "c6",
+      "claim": "Thỏa thuận với Cục Di sản văn hóa: khi không còn nhu cầu giữ, chỉ chuyển nhượng cho Nhà nước.",
+      "sources": [
+        "s3",
+        "s10"
+      ],
+      "status": "verified",
+      "note": ""
     },
     {
-      "chapter": "",
-      "claim": "Hai câu “có thể nói” là lập luận của kênh, chưa dẫn ý kiến chuyên gia nào",
+      "chapter": "c6",
+      "claim": "Tháng 11/2023 báo Thanh Niên viết ấn dự kiến xuất hiện ở Bảo tàng Lịch sử quốc gia và ở Thừa Thiên-Huế.",
+      "sources": [
+        "s7"
+      ],
+      "status": "verified",
+      "note": "Tra ngày 02/01/2027 chưa thấy tin nào nói ấn đã về Huế trưng bày; lời đọc giữ mức “mình chưa tìm thấy”."
+    },
+    {
+      "chapter": "c6",
+      "claim": "“Không có người bỏ tiền, chưa chắc ấn đã về nước” và câu hỏi cuối.",
       "sources": [],
-      "status": "cần xác minh",
-      "note": "[CẦN XÁC MINH]"
+      "status": "lập luận của kênh",
+      "note": "Không gán cho chuyên gia nào."
     }
   ],
   "visuals": [

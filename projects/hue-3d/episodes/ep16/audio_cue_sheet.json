@@ -49,7 +49,7 @@
   },
   {
    "id": "c2_trien_whoosh",
-   "time_s": 12.556,
+   "time_s": 12.032,
    "asset": "assets/audio/library/impact_sfx/whoosh_in.wav",
    "x": 540,
    "gain_db": -15.0,
@@ -57,7 +57,7 @@
   },
   {
    "id": "c2_trien_slam",
-   "time_s": 12.705,
+   "time_s": 12.181,
    "asset": "assets/audio/library/impact_sfx/rubber_stamp_slam.wav",
    "x": 540,
    "gain_db": -10.0,
@@ -65,7 +65,7 @@
   },
   {
    "id": "c2_trien_sub",
-   "time_s": 12.706,
+   "time_s": 12.182,
    "asset": "assets/audio/library/impact_sfx/stamp_sub_thump.wav",
    "x": 540,
    "gain_db": -11.0,
@@ -174,24 +174,24 @@
   },
   {
    "id": "c1_khieng",
-   "time_s": 4.948,
+   "time_s": 3.512,
    "asset": "episodes/ep16/sfx/walk.wav",
    "x": 540,
-   "gain_db": -14.5,
+   "gain_db": -17.5,
    "extensions": {
-    "voiceGuardDb": -2.0
+    "voiceGuardDb": -5.0
    }
   },
   {
    "id": "c1_don_got",
-   "time_s": 5.018,
+   "time_s": 3.882,
    "asset": "episodes/ep16/sfx/creak.wav",
    "x": 540,
    "gain_db": -18.0
   },
   {
    "id": "c1_duoc_chay",
-   "time_s": 5.883,
+   "time_s": 5.668,
    "asset": "assets/audio/library/ui/cloth_swish_01.wav",
    "x": 540,
    "gain_db": -14.0
@@ -304,13 +304,6 @@
    "gain_db": -13.5
   },
   {
-   "id": "c2_lat_3",
-   "time_s": 14.791,
-   "asset": "episodes/ep16/sfx/page_3.wav",
-   "x": 540,
-   "gain_db": -13.5
-  },
-  {
    "id": "c2_vua_mat",
    "time_s": 15.779,
    "asset": "assets/audio/library/ambience/temple_bell_1815_tail.wav",
@@ -318,50 +311,64 @@
    "gain_db": -15.0
   },
   {
+   "id": "c2_nen_tat",
+   "time_s": 15.859,
+   "asset": "episodes/ep16/sfx/gust.wav",
+   "x": 540,
+   "gain_db": -19.0
+  },
+  {
    "id": "c2_cui",
-   "time_s": 16.635,
+   "time_s": 16.124,
    "asset": "assets/audio/library/ui/cloth_swish_02.wav",
    "x": 540,
    "gain_db": -14.0
   },
   {
    "id": "c2_gach_1_1",
-   "time_s": 19.64,
+   "time_s": 18.684,
    "asset": "episodes/ep16/sfx/brick_1.wav",
    "x": 540,
    "gain_db": -15.0
   },
   {
    "id": "c2_gach_2_1",
-   "time_s": 20.04,
+   "time_s": 18.984,
    "asset": "episodes/ep16/sfx/brick_1.wav",
    "x": 540,
    "gain_db": -15.0
   },
   {
    "id": "c2_gach_1_2",
-   "time_s": 20.44,
+   "time_s": 19.284,
    "asset": "episodes/ep16/sfx/brick_2.wav",
    "x": 540,
    "gain_db": -15.0
   },
   {
    "id": "c2_gach_2_2",
-   "time_s": 20.84,
+   "time_s": 19.584,
    "asset": "episodes/ep16/sfx/brick_2.wav",
    "x": 540,
    "gain_db": -15.0
   },
   {
    "id": "c2_gach_1_3",
-   "time_s": 21.24,
+   "time_s": 19.884,
+   "asset": "episodes/ep16/sfx/brick_1.wav",
+   "x": 540,
+   "gain_db": -15.0
+  },
+  {
+   "id": "c2_gach_2_3",
+   "time_s": 20.184,
    "asset": "episodes/ep16/sfx/brick_1.wav",
    "x": 540,
    "gain_db": -15.0
   },
   {
    "id": "c2_an_tang",
-   "time_s": 21.502,
+   "time_s": 20.723,
    "asset": "episodes/ep16/sfx/walk.wav",
    "x": 540,
    "gain_db": -12.5
@@ -378,28 +385,28 @@
   },
   {
    "id": "c3_dung_1",
-   "time_s": 28.048,
+   "time_s": 27.492,
    "asset": "episodes/ep16/sfx/brick_1.wav",
    "x": 540,
    "gain_db": -12.5
   },
   {
    "id": "c3_dung_2",
-   "time_s": 28.528,
+   "time_s": 27.992,
    "asset": "episodes/ep16/sfx/clash_1.wav",
    "x": 540,
    "gain_db": -12.5
   },
   {
    "id": "c3_dung_3",
-   "time_s": 29.008,
+   "time_s": 28.492,
    "asset": "episodes/ep16/sfx/clash_2.wav",
    "x": 540,
    "gain_db": -12.5
   },
   {
    "id": "c3_dung_4",
-   "time_s": 29.488,
+   "time_s": 28.992,
    "asset": "episodes/ep16/sfx/clash_3.wav",
    "x": 540,
    "gain_db": -12.5
@@ -450,6 +457,13 @@
    }
   },
   {
+   "id": "c4_ganh_1",
+   "time_s": 38.283,
+   "asset": "episodes/ep16/sfx/walk.wav",
+   "x": 540,
+   "gain_db": -12.5
+  },
+  {
    "id": "c3_tuong_4",
    "time_s": 38.383,
    "asset": "assets/audio/library/ui/cloth_swish_02.wav",
@@ -457,29 +471,57 @@
    "gain_db": -14.0
   },
   {
+   "id": "c4_don_ganh",
+   "time_s": 39.053,
+   "asset": "episodes/ep16/sfx/creak.wav",
+   "x": 540,
+   "gain_db": -18.0
+  },
+  {
    "id": "c3_khong_con",
-   "time_s": 40.898,
-   "asset": "assets/audio/library/ui/cloth_swish_01.wav",
+   "time_s": 39.783,
+   "asset": "episodes/ep16/sfx/creak.wav",
    "x": 540,
    "gain_db": -18.0
   },
   {
    "id": "c3_duc_bia_1",
-   "time_s": 42.457,
+   "time_s": 41.577,
    "asset": "episodes/ep16/sfx/chisel_1.wav",
    "x": 540,
    "gain_db": -13.0
   },
   {
    "id": "c3_duc_bia_2",
-   "time_s": 42.877,
+   "time_s": 41.877,
    "asset": "episodes/ep16/sfx/chisel_2.wav",
    "x": 540,
    "gain_db": -13.0
   },
   {
    "id": "c3_duc_bia_3",
-   "time_s": 43.296,
+   "time_s": 42.177,
+   "asset": "episodes/ep16/sfx/chisel_3.wav",
+   "x": 540,
+   "gain_db": -13.0
+  },
+  {
+   "id": "c3_duc_bia_4",
+   "time_s": 42.477,
+   "asset": "episodes/ep16/sfx/chisel_1.wav",
+   "x": 540,
+   "gain_db": -13.0
+  },
+  {
+   "id": "c3_duc_bia_5",
+   "time_s": 42.777,
+   "asset": "episodes/ep16/sfx/chisel_2.wav",
+   "x": 540,
+   "gain_db": -13.0
+  },
+  {
+   "id": "c3_duc_bia_6",
+   "time_s": 43.077,
    "asset": "episodes/ep16/sfx/chisel_3.wav",
    "x": 540,
    "gain_db": -13.0
@@ -522,40 +564,60 @@
    "gain_db": -13.5
   },
   {
-   "id": "c4_ganh_1",
-   "time_s": 50.0,
-   "asset": "episodes/ep16/sfx/walk.wav",
-   "x": 540,
-   "gain_db": -12.5
-  },
-  {
-   "id": "c4_don_ganh",
-   "time_s": 50.57,
-   "asset": "episodes/ep16/sfx/creak.wav",
-   "x": 540,
-   "gain_db": -18.0
-  },
-  {
    "id": "c4_ganh_2",
    "time_s": 52.731,
    "asset": "episodes/ep16/sfx/walk.wav",
+   "x": 540,
+   "gain_db": -15.5,
+   "extensions": {
+    "voiceGuardDb": -2.5
+   }
+  },
+  {
+   "id": "c4_gach_6_nam",
+   "time_s": 54.042,
+   "asset": "episodes/ep16/sfx/brush_1.wav",
+   "x": 540,
+   "gain_db": -14.0,
+   "extensions": {
+    "voiceGuardDb": -2.5
+   }
+  },
+  {
+   "id": "c4_da_roi",
+   "time_s": 55.414,
+   "asset": "episodes/ep16/sfx/brick_2.wav",
    "x": 540,
    "gain_db": -13.0
   },
   {
    "id": "c4_keo_da",
-   "time_s": 56.867,
+   "time_s": 55.653,
    "asset": "episodes/ep16/sfx/creak.wav",
    "x": 540,
-   "gain_db": -21.0,
+   "gain_db": -17.0,
    "extensions": {
-    "voiceGuardDb": -6.0
+    "voiceGuardDb": -2.0
    }
   },
   {
    "id": "c4_cuoc_hao_1",
-   "time_s": 57.741,
+   "time_s": 55.841,
    "asset": "episodes/ep16/sfx/hoe_1.wav",
+   "x": 540,
+   "gain_db": -16.5
+  },
+  {
+   "id": "c4_cuoc_hao_2",
+   "time_s": 56.791,
+   "asset": "episodes/ep16/sfx/hoe_2.wav",
+   "x": 540,
+   "gain_db": -16.5
+  },
+  {
+   "id": "c4_cuoc_hao_3",
+   "time_s": 57.741,
+   "asset": "episodes/ep16/sfx/hoe_3.wav",
    "x": 540,
    "gain_db": -16.5
   },
@@ -567,16 +629,9 @@
    "gain_db": -13.0
   },
   {
-   "id": "c4_cuoc_hao_2",
+   "id": "c4_cuoc_hao_4",
    "time_s": 58.691,
-   "asset": "episodes/ep16/sfx/hoe_2.wav",
-   "x": 540,
-   "gain_db": -16.5
-  },
-  {
-   "id": "c4_cuoc_hao_3",
-   "time_s": 59.641,
-   "asset": "episodes/ep16/sfx/hoe_3.wav",
+   "asset": "episodes/ep16/sfx/hoe_1.wav",
    "x": 540,
    "gain_db": -16.5
   },
@@ -589,23 +644,17 @@
   },
   {
    "id": "c4_chay_toi",
-   "time_s": 63.089,
+   "time_s": 62.527,
    "asset": "episodes/ep16/sfx/run.wav",
    "x": 540,
-   "gain_db": -17.5,
-   "extensions": {
-    "voiceGuardDb": -6.0
-   }
+   "gain_db": -11.5
   },
   {
    "id": "c4_quat_chay_1",
    "time_s": 64.642,
    "asset": "episodes/ep16/sfx/clash_1.wav",
    "x": 540,
-   "gain_db": -15.5,
-   "extensions": {
-    "voiceGuardDb": -1.5
-   }
+   "gain_db": -14.0
   },
   {
    "id": "c4_quat_chay_2",
@@ -644,6 +693,27 @@
    "extensions": {
     "voiceGuardDb": -2.0
    }
+  },
+  {
+   "id": "c4_chay_roi_1",
+   "time_s": 68.178,
+   "asset": "episodes/ep16/sfx/clash_1.wav",
+   "x": 540,
+   "gain_db": -14.0
+  },
+  {
+   "id": "c4_chay_roi_2",
+   "time_s": 68.258,
+   "asset": "episodes/ep16/sfx/clash_2.wav",
+   "x": 540,
+   "gain_db": -15.0
+  },
+  {
+   "id": "c4_chay_roi_3",
+   "time_s": 68.338,
+   "asset": "episodes/ep16/sfx/clash_3.wav",
+   "x": 540,
+   "gain_db": -16.0
   },
   {
    "id": "c4_ha_bien",
@@ -695,13 +765,10 @@
   },
   {
    "id": "c5_phu_vao",
-   "time_s": 79.878,
+   "time_s": 80.267,
    "asset": "episodes/ep16/sfx/walk.wav",
    "x": 540,
-   "gain_db": -13.5,
-   "extensions": {
-    "voiceGuardDb": -1.0
-   }
+   "gain_db": -12.5
   },
   {
    "id": "c5_bai_can",
@@ -711,6 +778,13 @@
    "gain_db": -12.5
   },
   {
+   "id": "c5_cuoc_2_1",
+   "time_s": 86.755,
+   "asset": "episodes/ep16/sfx/hoe_1.wav",
+   "x": 540,
+   "gain_db": -13.0
+  },
+  {
    "id": "c5_cuoc_1_1",
    "time_s": 87.175,
    "asset": "episodes/ep16/sfx/hoe_1.wav",
@@ -718,9 +792,9 @@
    "gain_db": -13.0
   },
   {
-   "id": "c5_cuoc_2_1",
+   "id": "c5_cuoc_2_2",
    "time_s": 87.595,
-   "asset": "episodes/ep16/sfx/hoe_1.wav",
+   "asset": "episodes/ep16/sfx/hoe_2.wav",
    "x": 540,
    "gain_db": -13.0
   },
@@ -732,9 +806,9 @@
    "gain_db": -13.0
   },
   {
-   "id": "c5_cuoc_2_2",
+   "id": "c5_cuoc_2_3",
    "time_s": 88.435,
-   "asset": "episodes/ep16/sfx/hoe_2.wav",
+   "asset": "episodes/ep16/sfx/hoe_3.wav",
    "x": 540,
    "gain_db": -13.0
   },

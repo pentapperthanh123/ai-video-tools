@@ -62,14 +62,14 @@
   "episode_aliases": {
     "bonus_dau_thau_eiffel": "bonus"
   },
-  "tts_voice": "hai-dang",
+  "tts_voice": "vi-VN-HoaiMyNeural",
   "bgm": {
     "mode": "library",
     "file": "bgm_silent_clouds.wav",
     "gain_db": -15.5,
     "fade_in": 0.8,
     "fade_out": 1.4,
-    "start_sec": 0.0
+    "start_sec": 0
   },
   "subtitle": {
     "effect": "pill_classic",
@@ -649,7 +649,7 @@
         "gain_db": -11.5,
         "fade_in": 0.8,
         "fade_out": 1.4,
-        "start_sec": 0.0
+        "start_sec": 0
       },
       "hashtags": [
         "hue",
@@ -705,7 +705,7 @@
         "gain_db": -11.5,
         "fade_in": 0.8,
         "fade_out": 1.4,
-        "start_sec": 0.0
+        "start_sec": 0
       },
       "hashtags": [
         "hue",
@@ -973,7 +973,7 @@
         "gain_db": -15.5,
         "fade_in": 0.6,
         "fade_out": 1.2,
-        "start_sec": 0.0
+        "start_sec": 0
       }
     }
   }

@@ -4,10 +4,11 @@ import * as THREE from "three";
 import { staticFile } from "remotion";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { ctex, jit, planksHD, roofHD } from "../engine/paint";
-import { flat, glow, lam } from "../kit";
+import { figure, flat, glow, lam } from "../kit";
 
-let wait: Promise<void> | null = null, got: GLTF | null = null;
-export const loadKhiemLangModel = (): Promise<void> => (wait ??= new GLTFLoader().loadAsync(staticFile("models/khiem_lang.glb")).then((g) => { got = g; }));
+// khiem_lang.glb: buildings; khiem_lang_vat.glb: things seen close (crown, bed, cradle, tools, chest…), build_khiem_lang_vat.py
+let wait: Promise<void> | null = null, got: readonly GLTF[] = [];
+export const loadKhiemLangModel = (): Promise<void> => (wait ??= Promise.all(["khiem_lang", "khiem_lang_vat"].map((n) => new GLTFLoader().loadAsync(staticFile(`models/${n}.glb`)))).then((g) => { got = g; }));
 
 // ---------------------------------------------------------------- paint
 type G = CanvasRenderingContext2D;
@@ -60,10 +61,12 @@ const PAINT: Readonly<Record<string, () => THREE.Material>> = {
   KL_Stucco: tex("stucco", () => plasterTex("klStucco", "#d6c8a8", "rgba(104,92,80,0.11)", "rgba(244,234,208,0.22)", 9)),
   KL_Ochre: tex("ochre", () => plasterTex("klOchre", "#dd9a55", "rgba(150,82,44,0.14)", "rgba(246,206,140,0.2)", 8)),
   KL_Pit: () => glow("#0d0a10", 1), KL_Dark: col("#3b2a30"), KL_Black: col("#3a2a34"), KL_Iron: col("#4b4652"),
-  KL_Red: warm("#c0392b", "#3a0c04"), KL_RedDark: warm("#98351f", "#341003"), KL_Gold: warm("#e6ab32", "#3a2600"), KL_Bronze: col("#7f7446"), KL_Green: col("#2f8a68"), KL_Blue: col("#3a73a8"), KL_Silk: col("#f3c64a"),
+  KL_Red: warm("#c0392b", "#5e1608"), KL_RedDark: warm("#98351f", "#541c08"), KL_Gold: warm("#e6ab32", "#5a3c02"), KL_Bronze: col("#7f7446"), KL_Green: col("#2f8a68"), KL_Blue: col("#3a73a8"), KL_Silk: col("#f3c64a"),
   KL_Wood: KL_MAT.wood, KL_WoodDark: col("#613726"), KL_WoodLight: col("#b98150"), KL_Bamboo: col("#c9a04f"), KL_Rope: col("#8f6c40"), KL_Lime: col("#f6f2e6"),
   KL_Slate: col("#545d68"), KL_SlateLight: col("#7b8691"), KL_BlueWhite: col("#dfe8f2"),
   KL_RoofGlaze: col("#d99a35"), KL_RoofBrown: () => lam("klm:roofBrown", () => ({ map: roofHD("#9c6448"), side: DS })),
+  KL_White: () => figure("#f4f0e6"), KL_Steel: col("#aeb8c2"), KL_RedInk: warm("#dc2a20", "#5a0a04"), KL_Ember: () => glow("#ff6a24", 1.8), KL_SkyGlass: () => glow("#a9d6f0", 0.95),
+  KL_Earth: col("#a8703f"), KL_EarthDark: col("#7d5230"), KL_EarthLight: col("#cda063"), KL_Grass: col("#78a84c"), KV_Mark: () => glow("#f2bd35", 1.2),
   VR_Roof: () => lam("klm:roof", () => ({ map: roofHD("#dd9230"), side: DS })), VR_Eave: () => lam("klm:eave", () => ({ color: "#9a4a2a", side: DS })), VR_Soffit: () => lam("klm:soffit", () => ({ color: "#74402f", side: DS })),
   VR_Ridge: col("#b9c0c2"), VR_RidgeGold: col("#e9b23c"), VR_Porcelain: col("#dbe5ec"),
 };
@@ -72,8 +75,8 @@ const TERRA = () => lam("klm:roofTerra", () => ({ map: roofHD("#b8664a"), side: 
 
 /** a fresh painted copy of one part */
 export const khiemLangPart = (name: string, pos?: readonly [number, number, number], repaint: Readonly<Record<string, () => THREE.Material>> = {}): THREE.Object3D => {
-  if (!got) throw new Error("khiemLangModels: mô hình chưa nạp xong");
-  const src = got.scene.getObjectByName(name);
+  if (!got.length) throw new Error("khiemLangModels: mô hình chưa nạp xong");
+  const src = got.map((g) => g.scene.getObjectByName(name)).find(Boolean);
   if (!src) throw new Error(`khiemLangModels: không có phần "${name}"`);
   const o = src.clone(true);
   o.traverse((q) => {
