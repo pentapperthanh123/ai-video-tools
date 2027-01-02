@@ -99,6 +99,7 @@ projects/*/episodes/*/out/*
 !projects/*/episodes/*/out/*.srt
 projects/*/episodes/*/dist_final/
 projects/*/audit/video_qa/
+projects/*/audit/mo_hinh/
 audit/video_qa/
 
 # Tài sản audio nguồn của hue-3d (đầu vào render, không tự sinh lại được): giữ trong git

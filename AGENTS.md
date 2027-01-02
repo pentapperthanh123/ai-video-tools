@@ -47,6 +47,8 @@ Item nằm ở `content/<kênh>/<stage>/<YYYY-MM-DD>_<slug-khong-dau>/`, tạo b
   - Bọc cảnh bằng `<ThreeCanvas width={width} height={height}>`, không dùng `<Canvas>` của React Three Fiber.
   - Mọi chuyển động (camera, mesh, shader, ánh sáng) lấy từ `useCurrentFrame()`. **Cấm** `useFrame()` và animation tự chạy: render đa luồng sẽ giật, nháy.
   - Mọi `<Sequence>` trong `<ThreeCanvas>` phải có `layout="none"`.
+- **`hue-3d`, vật thể:** công trình, hiện vật, đồ nghề nhìn rõ trong cảnh phải dựng bằng Blender theo ảnh thật, không ghép khối hộp trong Three.js. Cách làm: `hue-3d-short/references/ve-blender.md`.
+- **`hue-3d`, hai điểm duyệt bắt buộc:** dừng chờ người dùng duyệt (A) lời đọc trước khi thu giọng, (B) video xem thử và ảnh bản nháp trước khi render. Cách gửi và ngoại lệ: skill `hue-3d-short`, mục 0.
 - **Render, QA, thêm kênh:** `video-core-qa`. Kênh mới nằm trong `projects/<slug>/`, không sửa `core/`.
 - **Âm thanh 5 lớp:** `video-audio-5layer` cho mọi tập (VO + Hero Impact + Micro-SFX + Ambience + BGM, `48000 Hz`, đích loudness theo `config/qa_profiles.json`), rồi kiểm bằng `python scripts/studio.py qa-audio --project <slug> --ep <ep>`. Bảng âm sắc Huế: `genre-comic-hue/references/audio_hue.md`; riêng `hue-3d` không dùng foley giấy 2D.
 - **Giọng đọc:** engine `vieneu` chạy trên máy (`pnpm voice`, trang **Giọng đọc** của Portal). Chỉ clone giọng khi chủ giọng đồng ý; không commit `apps/voice/data/`. Tập có `tools/build_vo.py` riêng thì sinh giọng bằng script đó.
@@ -77,4 +79,5 @@ Item nằm ở `content/<kênh>/<stage>/<YYYY-MM-DD>_<slug-khong-dau>/`, tạo b
 | Skill, rule, tài liệu, cấu trúc thư mục | `python scripts/validate_workspace.py` |
 | Blueprint, knowledge, manifest | `python scripts/channel_ctl.py sync --channel <id>`, rồi `doctor` |
 | `core/`, `packs/`, `themes/`, `video/` | `pnpm check:all` và `pnpm test:core` |
-| Một tập | QA theo skill của kênh |
+| Một tập `hue-3d` | `python projects/hue-3d/scripts/kiem_tap.py <ep> --soi`, xem ảnh, `--dat`, rồi `--ra` (skill `hue-3d-short`, mục 4) |
+| Một tập kênh khác | QA theo skill của kênh |

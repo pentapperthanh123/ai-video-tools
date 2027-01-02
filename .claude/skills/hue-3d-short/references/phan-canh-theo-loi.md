@@ -59,18 +59,22 @@ Ví dụ một dòng (mẫu cả tập: `episodes/ep13/phan_canh.json`):
 ```json
 { "id": "tien", "loi": "Năm hai nghìn không trăm linh một, người ta đổ bảy mươi tỷ đồng xây khu vui chơi hiện đại bậc nhất Huế.",
   "kieu": "bien_doi",
-  "viec": [{ "luc": "đổ bảy mươi tỷ", "gi": "Tiền rơi như mưa xuống hồ trống" }, { "luc": "xây khu vui chơi", "gi": "Rồng mọc lên từ mặt nước" }],
-  "nguoi": ["2 thợ reo mừng"], "noi": "bờ nam", "co": "toan", "anh_sang": "day", "tieng": "ùm nước, nước dâng" }
+  "viec": [{ "luc": "đổ bảy mươi tỷ", "gi": "Tiền rơi như mưa xuống hồ trống" },
+           { "luc": "xây khu vui chơi", "gi": "Rồng mọc lên từ mặt nước", "dong_tac": "hai thợ nhún gối, giơ hai tay lên rồi hạ xuống, nhịp 0,6 giây" }],
+  "nguoi": ["2 thợ reo mừng"], "noi": "bờ nam", "co": "toan", "anh_sang": "day", "tieng": "ùm nước, nước dâng", "nguon": "s1" }
 ```
 
 - `id` trùng với `id` của cảnh trong `shots.ts`; `luc` là cụm chữ nằm trong `loi`, cũng chính là chữ truyền vào `say()` và `C.said()`.
+- `dong_tac` (bảng có `"luat": 2`, tức mọi bảng tạo bằng `--init` từ 01/2027): tay chân hay bộ phận nào cử động, chạm vào vật gì, theo nhịp nào. Cảnh có người thì bắt buộc. Viết không ra thì chưa biết cảnh diễn gì, chưa viết mã.
+- `nguon`: id nguồn trong `sources.facts.json`, hoặc `"minh họa: lý do"`. Người, nơi chốn, đồ vật đáng ngờ thì tra trước khi vẽ.
+- `vat` (bảng có `"luat": 3`): tên các vật nhìn rõ trong cảnh. Mỗi vật khai báo một lần ở `vat_the`: dựng bằng Blender, hoặc bằng code kèm lý do. Cách chọn: [ve-blender.md](ve-blender.md).
 - `co`: `toan`, `trung`, `can`. `anh_sang`: `day`, `golden`, `storm`, `night`.
 - `ly_do`: chỉ thêm khi cố ý phá luật (cảnh tưởng niệm, cú lùi máy nối cảnh). Máy sẽ bỏ qua phép kiểm cho dòng đó và in lý do ra để người duyệt thấy.
 - Máy chỉ kiểm được khung: đủ lời, có việc, có người, không trùng cảnh trước. Hay hoặc dở vẫn phải soi bằng ảnh thử ở bước 3.
 
-**Bước 2: tách hai lớp.** Bối cảnh nằm ở `three/sets/<địa danh>.ts`; người và việc nằm ở `<địa danh>Story.ts`, mỗi việc là một tham số theo thời gian (`cash`, `wreck`, `visitors`…) và là hàm thuần của `t`. Bản khung (`docs/ban-khung.md`) mỗi đoạn lời một cảnh chỉ để giữ chỗ, không dùng làm phân cảnh thật.
+**Bước 2: vẽ vật thể, rồi tách hai lớp.** Dựng và soi xong mọi vật `blender` trong `vat_the` trước khi viết cảnh ([ve-blender.md](ve-blender.md)). Bối cảnh nằm ở `three/sets/<địa danh>.ts`; người và việc nằm ở `<địa danh>Story.ts`, mỗi việc là một tham số theo thời gian (`cash`, `wreck`, `visitors`…) và là hàm thuần của `t`. Bản khung (`docs/ban-khung.md`) mỗi đoạn lời một cảnh chỉ để giữ chỗ, không dùng làm phân cảnh thật.
 
-**Bước 3: dựng ảnh thử.** Mỗi cảnh ít nhất hai ảnh: lúc bắt đầu và đúng đỉnh của việc. Cảnh có việc kéo dài thì thêm một ảnh cuối. Soi:
+**Bước 3: soi dải ảnh.** `python projects/hue-3d/scripts/kiem_tap.py <ep> --soi` ra mỗi cảnh một hàng ảnh: khung đầu, khung cuối và ba khung liền nhau ở từng mốc việc. Soi theo [loi-thuong-gap.md](loi-thuong-gap.md), nhất là:
 
 - Việc và người có nằm trong khung không. Hay gặp nhất: nhân vật đứng sau lưng ống kính, bị cột hay cây che, bị cắt nửa người.
 - Việc có đang xảy ra lúc cảnh hiện không, hay đã xong từ trước.
@@ -89,9 +93,11 @@ Ví dụ một dòng (mẫu cả tập: `episodes/ep13/phan_canh.json`):
 ## Điều kiện để render
 
 - [ ] `phan_canh.py <ep> --check` ĐẠT; các ngoại lệ `ly_do` đều đáng.
-- [ ] Đã xem ảnh đúng đỉnh của từng việc, có gắn chữ.
+- [ ] `soi_mo_hinh.py <mô hình>`: vật chính đã so cạnh ảnh thật, đúng dáng và đúng số lượng đếm được.
+- [ ] `kiem_tap.py <ep> --soi`: đã xem mọi tờ ảnh và ghi `--dat` bằng điều nhìn thấy cho từng cảnh.
 - [ ] Không quá 1/5 số cảnh chỉ khoe công trình; không có hai cảnh liền nhau giống nhau.
 - [ ] Không cảnh nào quá 5 giây mà chỉ có một việc (trừ ngoại lệ đã ghi).
+- [ ] Cả tập dưới 3 phút (`config/qa_profiles.json`, `tiktok_9x16`).
 - [ ] Việc trên hình khớp nguồn; điều chưa chắc ghi `[CẦN XÁC MINH]` và không vẽ như sự thật.
 
 Báo kết quả cho người dùng thì nói rõ: số cảnh, cụm lời nào chưa có việc riêng và vì sao.

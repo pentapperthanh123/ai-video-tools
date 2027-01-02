@@ -6,6 +6,7 @@
  * Usage:
  *   node projects/hue-3d/scripts/qa_shots_proj.mjs --ep ep03
  *   node projects/hue-3d/scripts/qa_shots_proj.mjs --all
+ *   node projects/hue-3d/scripts/qa_shots_proj.mjs --ep ep03 --timeline   # only print {id,a,b} of every shot (used by kiem_tap.py)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -117,14 +118,18 @@ async function bundleShots(epList) {
 
 const mod = await bundleShots(TARGET_EPS);
 const { project, actorAt, EP_LIST } = mod;
+if (args.includes("--timeline")) {
+  console.log(JSON.stringify(EP_LIST[0].SHOTS.map(({ id, a, b }) => ({ id, a, b }))));
+  process.exit(0);
+}
 let errCount = 0;
 let warnCount = 0;
+let noMascot = 0;
 
 function checkShot(ep, shot, isCover = false) {
   const mascots = (shot.cast ?? []).filter((a) => a.kind === "mascot");
   if (!mascots.length) {
-    console.log(`[WARN] ${ep} | ${shot.id} | NO_MASCOT: shot has no 3D mascot actor`);
-    warnCount++;
+    noMascot++; // normal: most scenes are played by people (phan_canh.json decides who is in them)
     return;
   }
   const dur = Math.max(0.1, shot.b - shot.a);
@@ -169,5 +174,5 @@ for (const { ep, SHOTS, COVER_SHOT } of EP_LIST) {
   for (const s of SHOTS) checkShot(ep, s, false);
   if (COVER_SHOT) checkShot(ep, COVER_SHOT, true);
 }
-console.log(`\nQA Shots Projection Summary: ${errCount} ERROR(s), ${warnCount} WARN(s) -> ${errCount === 0 ? "PASS" : "FAIL"}`);
+console.log(`\nQA Shots Projection Summary: ${errCount} ERROR(s), ${warnCount} WARN(s), ${noMascot} shot(s) without Mèo Mệ -> ${errCount === 0 ? "PASS" : "FAIL"}`);
 process.exit(errCount > 0 ? 1 : 0);

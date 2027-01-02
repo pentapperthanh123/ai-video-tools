@@ -218,6 +218,12 @@ def packed_with() -> dict[str, str]:
     return known | {"assets/public/" + a["uri"].removeprefix("public:"): a["sha256"] for a in data["assets"]}
 
 
+def picture_digest() -> str:
+    """Một mã cho mọi thứ quyết định hình của tập; kiem_tap.py dùng để biết bản nháp đã soi còn khớp mã nguồn không."""
+    files = [*sorted(SRC.glob("*.ts*")), *shared_sources(), OUT / "vo_timing.json"]
+    return hashlib.sha256("".join(f"{rel(p)}:{text_sha(p)}\n" for p in files if p.is_file()).encode()).hexdigest()
+
+
 def ready() -> list[str]:
     err = [f"thiếu {rel(p)}" for p in (VIDEO, COVER, OUT / f"{NAME}_master.wav") if not p.is_file()]
     err += [f"thiếu {rel(DIST / n)} (viết tay)" for n in HAND if not (DIST / n).is_file()]
@@ -254,9 +260,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("ep", help="mã tập, ví dụ ep02")
     ap.add_argument("--check", action="store_true", help="chỉ đối chiếu dist_final với render.lock.json")
+    ap.add_argument("--digest", action="store_true", help="chỉ in mã băm của phần quyết định hình")
     args = ap.parse_args()
     if not SRC.is_dir():
         ap.error(f"không có tập {args.ep} trong src/episodes")
+    if args.digest:
+        print(picture_digest())
+        return 0
     if args.check:
         return check()
     DIST.mkdir(parents=True, exist_ok=True)

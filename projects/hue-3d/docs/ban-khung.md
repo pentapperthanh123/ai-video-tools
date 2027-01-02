@@ -29,11 +29,11 @@ Không sửa tay `timing.ts` và `beats.ts`.
 ## Đưa vào sản xuất
 
 1. Đối chiếu các mục `[CẦN XÁC MINH]` trong `brief.md`, đổi `status` trong `sources.facts.json`, rồi khóa vào `data/facts_lock.json`.
-2. Thu giọng bằng `tools/build_vo.py`. Lệnh ghi mốc thật đè lên mốc ước tính.
+2. Gửi lời đọc cho người dùng duyệt (điểm duyệt A của skill `hue-3d-short`), rồi thu giọng bằng `tools/build_vo.py`. Lệnh ghi mốc thật đè lên mốc ước tính.
 3. Khai `voiceoverSrc` theo `makeEpisode3D` và dựng tiếng (`build_cues.py`, `build_score.py`).
 4. Lập và kiểm bảng phân cảnh: `python projects/hue-3d/scripts/phan_canh.py epNN --init`, điền, rồi `--check`.
 5. Thay từng khối trong `set.ts` bằng cảnh dựng theo ảnh hoặc bản vẽ đã đối chiếu.
 6. Viết `Body.tsx`, `Cover.tsx`, `chapters.tsx` riêng như ep11, rồi bỏ `makeDraft` khỏi `index.ts`. Nhãn "BẢN KHUNG" mất theo.
-7. Chạy QA theo skill `hue-3d-short`.
+7. Soi bản nháp, gửi người dùng duyệt (điểm duyệt B), rồi render và QA theo skill `hue-3d-short`.
 
 Khi render cả kênh, luôn chỉ rõ tập bằng `--ep`. Không có `--ep` thì các tập khung cũng bị render.
