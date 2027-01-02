@@ -30,80 +30,164 @@
     "what": "con dấu: CHỈ LÀ LỜI ĐỒN"
   },
   {
-    "key": "c2_chua_tung_duoc_chung_minh",
+    "key": "c2_chua_tung_chung_minh",
     "scene": "ep16-c2-s3",
     "at": "chưa từng được chứng minh",
     "what": "con dấu: CHƯA CÓ BẰNG CHỨNG"
   },
   {
-    "key": "c2_chua_thay_su_lieu",
-    "scene": "ep16-c2-s3",
-    "at": "chưa thấy sử liệu",
-    "what": "nhãn: Chưa thấy sử liệu ghi số 200"
+    "key": "c2_khong_thay_su_lieu",
+    "scene": "ep16-c2-s4",
+    "at": "không thấy sử liệu",
+    "what": "nhãn: Sử liệu không chép"
   },
   {
-    "key": "c3_tu_luc_vua_con_song",
-    "scene": "ep16-c3-s4",
-    "at": "từ lúc vua còn sống",
+    "key": "c2_nam_1883",
+    "scene": "ep16-c2-s4",
+    "at": "một nghìn tám trăm tám mươi ba",
+    "what": "chữ lớn: 1883"
+  },
+  {
+    "key": "c2_buu_thanh",
+    "scene": "ep16-c2-s4",
+    "at": "Bửu Thành",
+    "what": "nhãn: An táng tại Bửu Thành"
+  },
+  {
+    "key": "c3_tu_nam_1864",
+    "scene": "ep16-c3-s5",
+    "at": "một nghìn tám trăm sáu mươi bốn",
+    "what": "chữ lớn: 1864"
+  },
+  {
+    "key": "c3_luc_con_song",
+    "scene": "ep16-c3-s5",
+    "at": "lúc ông còn sống",
     "what": "nhãn: Xây lúc vua còn sống"
   },
   {
-    "key": "c3_nghi_ngoi_o_day",
-    "scene": "ep16-c3-s4",
-    "at": "nghỉ ngơi ở đây",
+    "key": "c3_nam_1867",
+    "scene": "ep16-c3-s6",
+    "at": "một nghìn tám trăm sáu mươi bảy",
+    "what": "nhãn: Xong phần cung điện 1867"
+  },
+  {
+    "key": "c3_cung_dien_thu_hai",
+    "scene": "ep16-c3-s6",
+    "at": "cung điện thứ hai",
     "what": "chữ lớn: NƠI NGHỈ NGƠI"
   },
   {
-    "key": "c3_tam_tram_tam_muoi_ba",
-    "scene": "ep16-c3-s4",
-    "at": "tám trăm tám mươi ba",
-    "what": "nhãn: Vua mất năm 1883"
+    "key": "c3_khong_con_noi_doi",
+    "scene": "ep16-c3-s7",
+    "at": "không có con nối dõi",
+    "what": "nhãn: Không có con nối dõi"
   },
   {
-    "key": "c3_tam_tram_sau_muoi_sau",
-    "scene": "ep16-c3-s5",
-    "at": "tám trăm sáu mươi sáu",
+    "key": "c3_khiem_cung_ky",
+    "scene": "ep16-c3-s7",
+    "at": "Khiêm Cung Ký",
+    "what": "nhãn: Bia Khiêm Cung Ký 1871"
+  },
+  {
+    "key": "c4_van_nien_co",
+    "scene": "ep16-c4-s8",
+    "at": "Vạn Niên Cơ",
+    "what": "nhãn: Vạn Niên Cơ"
+  },
+  {
+    "key": "c4_ba_nam",
+    "scene": "ep16-c4-s8",
+    "at": "ba năm",
+    "what": "nhãn: Ép tiến độ còn 3 năm"
+  },
+  {
+    "key": "c4_xuong_linh_mau_dan",
+    "scene": "ep16-c4-s8",
+    "at": "thành xây xương lính",
+    "what": "nhãn: Thành xây xương lính"
+  },
+  {
+    "key": "c4_nam_1866",
+    "scene": "ep16-c4-s9",
+    "at": "một nghìn tám trăm sáu mươi sáu",
     "what": "chữ lớn: 1866"
   },
   {
-    "key": "c3_loan_chay_voi",
-    "scene": "ep16-c3-s5",
-    "at": "loạn chày vôi",
+    "key": "c4_loan_chay_voi",
+    "scene": "ep16-c4-s9",
+    "at": "loạn Chày Vôi",
     "what": "con dấu: LOẠN CHÀY VÔI"
   },
   {
-    "key": "c3_co_the_ky_uc",
-    "scene": "ep16-c3-s6",
-    "at": "có thể ký ức",
-    "what": "nhãn: Ký ức nuôi lời đồn?"
+    "key": "c4_khiem_cung",
+    "scene": "ep16-c4-s10",
+    "at": "thành Khiêm Cung",
+    "what": "nhãn: Đổi tên thành Khiêm Cung"
   },
   {
-    "key": "c3_la_minh_doan",
-    "scene": "ep16-c3-s6",
+    "key": "c4_la_minh_doan",
+    "scene": "ep16-c4-s10",
     "at": "là mình đoán",
     "what": "con dấu: MÌNH ĐOÁN THÔI"
   },
   {
-    "key": "c4_mo_nghi_trang",
-    "scene": "ep16-c4-s7",
+    "key": "c5_nam_1913",
+    "scene": "ep16-c5-s11",
+    "at": "một nghìn chín trăm mười ba",
+    "what": "chữ lớn: 1913"
+  },
+  {
+    "key": "c5_mahe",
+    "scene": "ep16-c5-s11",
+    "at": "Ma-hê",
+    "what": "nhãn: Khâm sứ Pháp Mahé"
+  },
+  {
+    "key": "c5_dao_ma_khong_bai",
+    "scene": "ep16-c5-s12",
+    "at": "đào mả không Bài",
+    "what": "nhãn: Đào mả không Bài"
+  },
+  {
+    "key": "c5_hoa_khiem_10_ngay",
+    "scene": "ep16-c5-s12",
+    "at": "mười ngày",
+    "what": "nhãn: Đào điện Hòa Khiêm >10 ngày"
+  },
+  {
+    "key": "c5_chang_thay_gi",
+    "scene": "ep16-c5-s12",
+    "at": "chẳng thấy gì",
+    "what": "con dấu: KHÔNG TÌM THẤY GÌ"
+  },
+  {
+    "key": "c6_mo_nghi_trang",
+    "scene": "ep16-c6-s13",
     "at": "mộ nghi trang",
     "what": "nhãn: Mộ nghi trang?"
   },
   {
-    "key": "c4_mo_that_nam_o_dau",
-    "scene": "ep16-c4-s7",
-    "at": "mộ thật nằm ở đâu",
+    "key": "c6_khong_bai_nao",
+    "scene": "ep16-c6-s13",
+    "at": "không bài nào",
     "what": "con dấu: KHÔNG AI CHỈ RA ĐƯỢC"
   },
   {
-    "key": "c5_con_so_hai_tram",
-    "scene": "ep16-c5-s8",
+    "key": "c6_hai_tram_linh_canh",
+    "scene": "ep16-c6-s14",
+    "at": "hai trăm lính canh",
+    "what": "nhãn: 200 lính canh bảo vệ"
+  },
+  {
+    "key": "c6_con_so_200",
+    "scene": "ep16-c6-s15",
     "at": "con số hai trăm",
     "what": "chữ lớn: CON SỐ 200"
   },
   {
-    "key": "c5_khong_ai_biet_tu_dau",
-    "scene": "ep16-c5-s8",
+    "key": "c6_khong_ai_biet_tu_dau",
+    "scene": "ep16-c6-s15",
     "at": "không ai biết từ đâu",
     "what": "nhãn: Ai cũng kể, từ đâu ra?"
   }

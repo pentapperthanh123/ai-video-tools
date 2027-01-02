@@ -113,10 +113,18 @@
     {
       "id": "ep15_lock",
       "episode": "ep15",
-      "claim": "Năm 1750, chúa Nguyễn Phúc Khoát đi 12 thuyền ra cồn Dã Viên xem 40 voi đấu 18 hổ, không con hổ nào sống (Pierre Poivre kể). Hổ Quyền xây năm 1830 (Minh Mạng): hai vòng tường gạch, lòng sân 44 m, khán đài vua đối diện 5 chuồng hổ, cửa gỗ kéo dây từ trên. Trước đó đấu bên bờ sông Hương; chuyện kể năm 1829 hổ đứt dây bơi tới thuyền rồng, vua cầm sào đẩy ra. Hổ bị bỏ đói, bẻ nanh, rút móng. Năm 1822, Crawfurd và Finlayson (phái bộ Anh) xem một trận ở Sài Gòn: hổ bị rút móng, khâu miệng, buộc cọc, vẫn nhảy lên đầu voi, voi chạy. Trận cuối năm 1904 thời Thành Thái: voi đi ngang mặt hổ, vua khen, hổ hai lần nhảy lên trán voi, bị hất xuống rồi bị ép vào tường, voi thắng. Điện Voi Ré cách chừng 400 m, thờ voi chiến.",
+      "claim": "Năm 1750, chúa Nguyễn Phúc Khoát đi 12 thuyền ra cồn Dã Viên xem 40 voi đấu 18 hổ, không con hổ nào sống (Pierre Poivre kể). Hổ Quyền xây năm 1830 (Minh Mạng): hai vòng tường gạch, lòng sân 44 m, khán đài vua đối diện 5 chuồng hổ, cửa gỗ kéo dây từ trên. Trước đó đấu bên bờ sông Hương; chuyện kể năm 1829 hổ đứt dây bơi tới thuyền rồng, vua cầm sào đẩy ra. Hổ bị bỏ đói, bẻ nanh, rút móng. Năm 1822, Crawfurd và Finlayson (phái bộ Anh) xem một trận ở Sài Gòn: hổ bị rút móng, khâu miệng, buộc cọc, vẫn nhảy lên đầu voi, voi chạy. Trận cuối năm 1904 thời Thành Thái, theo lời kể Phạm Khắc Hòe (Kể chuyện vua quan nhà Nguyễn): năm voi đực lần lượt bỏ chạy; một voi cái đi ngang mặt hổ, vua khen, hổ hai lần nhảy lên trán voi, bị hất xuống rồi bị ép vào tường đến nghẹt thở và giẫm chết, voi thắng. Điện Voi Ré cách chừng 400 m, thờ voi chiến.",
       "source": "projects/hue-3d/episodes/ep15/sources.facts.json",
       "verified": true,
       "notes": "Đối chiếu ngày 01/01/2027. Giữ “chuyện kể rằng”, “gần như”, “nhiều người gọi”. Trận 1822 ở Sài Gòn, không gắn vào Hổ Quyền. Vết thương vẽ kiểu hoạt hình (vết cào khép miệng, bầm tím), tăng dần theo trận, không máu chảy, không thịt hở, không xác hổ. Mức vết trong từng trận là minh họa; riêng voi bị thương ở trận 1822 có trong sách Finlayson. Không cận cảnh bẻ nanh (chỉ bóng trên tường); vua vẽ từ sau lưng hoặc từ xa."
+    },
+    {
+      "id": "ep16_lock",
+      "episode": "ep16",
+      "claim": "Lời đồn kể dưới mộ vua Tự Đức không có vua, khoảng 200 người khiêng quan tài bị xử tử để giữ bí mật; chuyện này chưa từng được chứng minh trong chính sử. Theo Đại Nam thực lục & sử liệu: lăng khởi công năm 1864 (tên đầu Vạn Niên Cơ); năm 1866 nổ ra loạn Chày Vôi do anh em Đoàn Hữu Trưng dẫn binh thợ cầm chày giã vôi đánh vào Kinh thành Huế; sau đó vua đổi tên thành Khiêm Cung (xong phần cung điện năm 1867), lui tới nghỉ ngơi 16 năm; năm 1871 tự soạn văn bia Khiêm Cung Ký tự nhận lỗi. Vua mất 19/7/1883, tháng 8/1883 Bộ Công xây đường Toại đạo và Huyền cung, 30/12/1883 an táng tại Bửu Thành trong Khiêm Lăng. Đầu năm 1913, Khâm sứ Pháp Mahé cho đào tìm vàng bạc ở gian giữa điện Hòa Khiêm suốt hơn 10 ngày không thấy gì, Thượng thư Nguyễn Hữu Bài phản đối ('đào mả không Bài'). Thời Nguyễn lăng có tới 200 lính canh bảo vệ (TS. Phan Thanh Hải trên Tạp chí Sông Hương).",
+      "source": "projects/hue-3d/episodes/ep16/sources.facts.json",
+      "verified": true,
+      "notes": "Đối chiếu ngày 02/01/2027 và chốt điểm duyệt A. Giữ mức 'lời đồn', không vẽ cảnh hành quyết (chỉ dùng bóng người và đuốc tắt), giả thuyết ký ức 1866 ghi rõ là suy đoán của kênh, không gán tên Phan Thuận An khi chưa có trích dẫn trực tiếp về số 200."
     },
     {
       "id": "bonus_lock",

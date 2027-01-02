@@ -1,0 +1,797 @@
+{
+ "luat": 2,
+ "_doc": "EP16 (Khiêm Lăng / Lăng Tự Đức): 35 cảnh phân theo từng cụm lời. Không vẽ cảnh hành quyết (chỉ dùng bóng người và đuốc tắt); vua luôn nhìn từ sau lưng hoặc từ xa.",
+ "canh": [
+  {
+   "id": "mo_buu_thanh",
+   "loi": "Có lời đồn thế này: dưới ngôi mộ vua Tự Đức, không có vua Tự Đức.",
+   "kieu": "ben_trong",
+   "viec": [
+    {
+     "luc": "dưới ngôi mộ",
+     "gi": "Mái đá của ngôi mộ trượt lùi ra sau, lòng mộ tối đen",
+     "dong_tac": "Mèo Mệ đứng ở góc mộ, xoay người ngó vào lòng mộ"
+    },
+    {
+     "luc": "không có vua",
+     "gi": "Dấu hỏi vàng bay lên từ lòng mộ",
+     "dong_tac": "Mèo Mệ quay mặt ra ống kính kể tiếp"
+    }
+   ],
+   "nguoi": [
+    "Mèo Mệ"
+   ],
+   "noi": "Bửu Thành ban đêm",
+   "co": "can",
+   "anh_sang": "night",
+   "tieng": "đá trượt nặng, gió đêm",
+   "nguon": "s10"
+  },
+  {
+   "id": "chon_cho_khac",
+   "loi": "Người ta kể, vua được chôn ở một chỗ khác.",
+   "kieu": "dinh_vi",
+   "viec": [
+    {
+     "luc": "chỗ khác",
+     "gi": "Bốn người khiêng một cỗ quan tài đi trong rừng thông đêm",
+     "dong_tac": "bốn người ghé vai dưới đòn, tay vịn đòn, bước đều"
+    }
+   ],
+   "nguoi": [
+    "4 bóng người khiêng"
+   ],
+   "noi": "rừng thông quanh lăng",
+   "co": "toan",
+   "anh_sang": "night",
+   "tieng": "bước chân trên lá khô",
+   "nguon": "s10"
+  },
+  {
+   "id": "hai_tram_duoc",
+   "loi": "Khoảng hai trăm người khiêng quan tài bị xử tử, để không ai lộ chỗ chôn. Nghe rợn người.",
+   "kieu": "dong_vang",
+   "viec": [
+    {
+     "luc": "hai trăm người",
+     "gi": "Đúng 200 người cầm đuốc xếp 25 hàng lùi sâu vào đêm",
+     "dong_tac": "200 cánh tay giơ đuốc, lửa chập chờn"
+    },
+    {
+     "luc": "bị xử tử",
+     "gi": "Đuốc tắt lần lượt từ hàng đầu tới hàng cuối, chỉ còn một ngọn; không vẽ cảnh hành quyết",
+     "dong_tac": "từng người hạ tay cầm đuốc xuống khi lửa tắt"
+    },
+    {
+     "luc": "rợn người",
+     "gi": "Ngọn đuốc cuối cùng tắt",
+     "dong_tac": "người cuối hạ tay"
+    }
+   ],
+   "nguoi": [
+    "hàng bóng người cầm đuốc"
+   ],
+   "noi": "lối mòn rừng thông",
+   "co": "trung",
+   "anh_sang": "night",
+   "tieng": "tiếng lửa tắt phụt nối nhau",
+   "nguon": "s10"
+  },
+  {
+   "id": "chua_chung_minh",
+   "loi": "Nhưng tới giờ, chuyện hai trăm người bị giết vẫn chưa từng được chứng minh.",
+   "kieu": "tu_lieu",
+   "viec": [
+    {
+     "luc": "chưa từng được chứng minh",
+     "gi": "Sách mở: trang trái ghi 200 NGƯỜI, trang phải BẰNG CHỨNG để trống",
+     "dong_tac": "Mèo Mệ giơ kính lúp soi trang sách"
+    },
+    {
+     "luc": "chứng minh",
+     "gi": "Con triện gỗ đóng xuống trang trống, nhấc lên để lại dấu hỏi đỏ",
+     "dong_tac": "con triện rơi xuống, chạm giấy, nhấc lên"
+    }
+   ],
+   "nguoi": [
+    "Mèo Mệ"
+   ],
+   "noi": "bàn tư liệu",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "con dấu đóng mạnh",
+   "nguon": "s10"
+  },
+  {
+   "id": "su_lieu_khong_chep",
+   "loi": "Không thấy sử liệu nào chép chuyện ấy.",
+   "kieu": "tu_lieu",
+   "viec": [
+    {
+     "luc": "Không thấy sử liệu",
+     "gi": "Giữa hai chồng sách, người đọc lật hết tờ này tới tờ khác",
+     "dong_tac": "tay trái vịn sách, tay phải cầm mép tờ giấy lật qua, mỗi tờ 0,62 giây"
+    }
+   ],
+   "nguoi": [
+    "1 người đọc sử"
+   ],
+   "noi": "bàn sách Đại Nam thực lục",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "trang sách lật nhanh",
+   "nguon": "s1"
+  },
+  {
+   "id": "vua_mat_1883",
+   "loi": "Theo ghi chép, vua mất tháng Bảy năm một nghìn tám trăm tám mươi ba.",
+   "kieu": "thoi_gian",
+   "viec": [
+    {
+     "luc": "vua mất",
+     "gi": "Ngai vàng bỏ trống dưới lọng, sáu quan đứng hai hàng",
+     "dong_tac": "sáu quan chắp tay đứng chầu"
+    },
+    {
+     "luc": "tám mươi ba",
+     "gi": "Lọng nghiêng và hạ thấp",
+     "dong_tac": "sáu quan cùng cúi gập người"
+    }
+   ],
+   "nguoi": [
+    "4 quan văn võ"
+   ],
+   "noi": "sân điện Hòa Khiêm",
+   "co": "toan",
+   "anh_sang": "golden",
+   "tieng": "tiếng chuông trầm một hồi",
+   "nguon": "s1"
+  },
+  {
+   "id": "xay_ham_mo",
+   "loi": "Tháng Tám, Bộ Công mới xây đường hầm và huyệt mộ.",
+   "kieu": "ben_trong",
+   "viec": [
+    {
+     "luc": "đường hầm và huyệt mộ",
+     "gi": "Mặt cắt đường hầm: vòm gạch khép dần từ hai chân lên đỉnh, cuối hầm là bệ đá",
+     "dong_tac": "hai thợ nâng gạch từ dưới đưa lên vòm, nhịp 0,8 giây"
+    }
+   ],
+   "nguoi": [
+    "2 thợ Bộ Công"
+   ],
+   "noi": "mặt cắt đường Toại đạo",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "gạch xếp dồn, bay trát",
+   "nguon": "s4"
+  },
+  {
+   "id": "an_tang_buu_thanh",
+   "loi": "Cuối năm đó mới làm lễ an táng tại Bửu Thành trong Khiêm Lăng.",
+   "kieu": "hanh_dong",
+   "viec": [
+    {
+     "luc": "lễ an táng",
+     "gi": "Linh cữu có mái vàng đi lên bậc đá vào cổng Bửu Thành",
+     "dong_tac": "bốn lính khiêng bước đều, hai quan đi trước"
+    }
+   ],
+   "nguoi": [
+    "6 lính nghi trượng",
+    "2 quan"
+   ],
+   "noi": "cổng Bửu Thành",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "bước chân đều, trống trầm",
+   "nguon": "s1"
+  },
+  {
+   "id": "sao_don_dai",
+   "loi": "Vậy sao lời đồn cứ sống dai? Trước hết vì nơi này rất lạ:",
+   "kieu": "cam_xuc",
+   "viec": [
+    {
+     "luc": "sống dai",
+     "gi": "Mèo Mệ nhún vai nghiêng đầu hỏi trước cổng lăng xanh rêu",
+     "dong_tac": "Mèo Mệ nhún hai vai lên rồi dang hai tay sang ngang"
+    }
+   ],
+   "nguoi": [
+    "Mèo Mệ"
+   ],
+   "noi": "cổng Vụ Khiêm",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "vải sột soạt",
+   "nguon": "minh họa: nhân vật dẫn chuyện đặt câu hỏi chuyển đoạn"
+  },
+  {
+   "id": "xay_1864",
+   "loi": "vua cho xây từ năm một nghìn tám trăm sáu mươi bốn, lúc ông còn sống.",
+   "kieu": "bien_doi",
+   "viec": [
+    {
+     "luc": "một nghìn tám trăm sáu mươi bốn",
+     "gi": "Giữa thung lũng thông, nền đá, cột, mái dưới rồi mái trên lần lượt dựng lên",
+     "dong_tac": "vua giơ tay chỉ công trình, quan bên cạnh gật đầu, ba thợ bê đá đi ngang"
+    }
+   ],
+   "nguoi": [
+    "vua nhìn từ sau lưng",
+    "2 thợ"
+   ],
+   "noi": "thung lũng Dương Xuân",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "gỗ lắp khung, chim hót",
+   "nguon": "s1"
+  },
+  {
+   "id": "xong_1867",
+   "loi": "Phần cung điện hoàn thành năm một nghìn tám trăm sáu mươi bảy. Suốt mười sáu năm trước khi mất, vua lui tới đây",
+   "kieu": "bien_doi",
+   "viec": [
+    {
+     "luc": "hoàn thành",
+     "gi": "Cổng Khiêm Cung Môn đã xong, hai lọng vàng dựng lên",
+     "dong_tac": "hai lính cầm cán lọng nâng lên khỏi tư thế cúi"
+    },
+    {
+     "luc": "vua lui tới",
+     "gi": "Vua đi qua cổng vào trong",
+     "dong_tac": "vua bước lên bậc, nhìn từ sau lưng"
+    }
+   ],
+   "nguoi": [
+    "2 lính"
+   ],
+   "noi": "trước Khiêm Cung Môn",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "gỗ đặt xuống, gió cờ",
+   "nguon": "s1"
+  },
+  {
+   "id": "doc_sach_tho",
+   "loi": "đọc sách, làm thơ,",
+   "kieu": "hanh_dong",
+   "viec": [
+    {
+     "luc": "đọc sách, làm thơ",
+     "gi": "Vua ngồi viết trong nhà tạ trên hồ sen",
+     "dong_tac": "tay phải vua cầm bút viết, người hầu đưa sách"
+    }
+   ],
+   "nguoi": [
+    "vua nhìn từ sau lưng",
+    "1 thị nữ quạt"
+   ],
+   "noi": "Xung Khiêm Tạ trên hồ Lưu Khiêm",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "nước hồ êm, ngòi bút",
+   "nguon": "s1"
+  },
+  {
+   "id": "xem_hat_tuong",
+   "loi": "xem hát tuồng. Nơi này giống một cung điện thứ hai hơn là lăng mộ.",
+   "kieu": "doi_lap",
+   "viec": [
+    {
+     "luc": "xem hát tuồng",
+     "gi": "Dưới dây đèn lồng, hai kép tuồng mặt vẽ, cắm cờ lưng, múa trước chỗ vua ngồi",
+     "dong_tac": "hai kép vung tay áo trắng ngược nhịp nhau, xoay người bước qua lại"
+    }
+   ],
+   "nguoi": [
+    "2 diễn viên tuồng",
+    "vua nhìn từ sau lưng"
+   ],
+   "noi": "nhà hát Minh Khiêm Đường",
+   "co": "toan",
+   "anh_sang": "night",
+   "tieng": "trống tuồng nhịp ngắn",
+   "nguon": "s5"
+  },
+  {
+   "id": "khong_co_con",
+   "loi": "Vua lại không có con nối dõi.",
+   "kieu": "cam_xuc",
+   "viec": [
+    {
+     "luc": "không có con",
+     "gi": "Vua ngồi cạnh một ghế nhỏ bỏ trống",
+     "dong_tac": "vua đưa tay vuốt lưng ghế nhỏ, rồi rụt tay và cúi đầu"
+    }
+   ],
+   "nguoi": [
+    "vua nhìn từ sau lưng"
+   ],
+   "noi": "hành lang điện Lương Khiêm",
+   "co": "can",
+   "anh_sang": "golden",
+   "tieng": "gió nhẹ",
+   "nguon": "s4"
+  },
+  {
+   "id": "bia_vua_con",
+   "loi": "Thường bia lăng do vua con viết để ca ngợi cha.",
+   "kieu": "tu_lieu",
+   "viec": [
+    {
+     "luc": "vua con viết",
+     "gi": "Tân vua cầm bài văn đứng cạnh, thợ khắc đục từng chữ vàng lên bia trống",
+     "dong_tac": "vồ gõ xuống đầu đục, mỗi nhát hiện thêm một chữ"
+    }
+   ],
+   "nguoi": [
+    "1 vua trẻ nhìn từ sau lưng",
+    "1 thợ đá"
+   ],
+   "noi": "nhà bia mẫu",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "tiếng đục đá lách cách",
+   "nguon": "s1"
+  },
+  {
+   "id": "vua_tu_viet_bia",
+   "loi": "Còn năm một nghìn tám trăm bảy mươi mốt, ông tự viết bài văn bia",
+   "kieu": "hanh_dong",
+   "viec": [
+    {
+     "luc": "ông tự viết",
+     "gi": "Vua ngồi viết bên đèn, từng chữ hiện ra dưới ngọn bút",
+     "dong_tac": "tay phải đưa bút viết hết cột này sang cột khác"
+    }
+   ],
+   "nguoi": [
+    "vua nhìn chéo từ sau lưng"
+   ],
+   "noi": "bàn viết trong hành lang Lương Khiêm",
+   "co": "can",
+   "anh_sang": "golden",
+   "tieng": "bút lông lướt trên giấy",
+   "nguon": "s1"
+  },
+  {
+   "id": "khiem_cung_ky",
+   "loi": "Khiêm Cung Ký, tự nhận lỗi trước tông miếu và thần dân.",
+   "kieu": "do_dem",
+   "viec": [
+    {
+     "luc": "Khiêm Cung Ký",
+     "gi": "Tấm bia đá lớn trong Bi Đình, vua đứng trước bia, hai quan hai bên",
+     "dong_tac": "vua chắp tay trước mặt"
+    },
+    {
+     "luc": "tự nhận lỗi",
+     "gi": "Vua cúi gập người trước bia",
+     "dong_tac": "vua và hai quan cùng cúi rồi vua từ từ đứng lên"
+    }
+   ],
+   "nguoi": [
+    "2 quan văn võ"
+   ],
+   "noi": "Bi Đình Khiêm Lăng",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "thước kéo, tiếng đá vang",
+   "nguon": "s1"
+  },
+  {
+   "id": "dan_phu_kho",
+   "loi": "Thứ hai, chuyện dân phu cực khổ là có thật. Công trình ban đầu tên là Vạn Niên Cơ.",
+   "kieu": "hanh_dong",
+   "viec": [
+    {
+     "luc": "dân phu cực khổ",
+     "gi": "Hai đoàn phu gánh đá đi ngược chiều trước tường đang xây",
+     "dong_tac": "vai đỡ đòn gánh, hai sọt đá nhún theo bước chân"
+    },
+    {
+     "luc": "Vạn Niên Cơ",
+     "gi": "Tấm biển gỗ VẠN NIÊN CƠ dựng giữa công trường",
+     "dong_tac": "phu vẫn gánh đá qua lại dưới tấm biển"
+    }
+   ],
+   "nguoi": [
+    "4 thợ gánh đá"
+   ],
+   "noi": "công trường Vạn Niên Cơ",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "bước chân nặng, cọt kẹt gỗ",
+   "nguon": "s3"
+  },
+  {
+   "id": "ep_tien_do",
+   "loi": "Quan ép rút tiến độ xuống còn ba năm.",
+   "kieu": "do_dem",
+   "viec": [
+    {
+     "luc": "ba năm",
+     "gi": "Trên bảng, vạch đỏ gạch 6 NĂM, chữ 3 NĂM bật ra",
+     "dong_tac": "quan đốc công chỉ tay giục, một thợ quỳ xin, một thợ ôm đầu"
+    }
+   ],
+   "nguoi": [
+    "1 quan đốc công",
+    "2 thợ ngồi bệt"
+   ],
+   "noi": "trước bảng tiến độ công trường",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "tiếng gõ bảng gỗ",
+   "nguon": "s3"
+  },
+  {
+   "id": "xuong_linh_mau_dan",
+   "loi": "Dân gian lưu truyền câu: thành xây xương lính, hào đào máu dân.",
+   "kieu": "cam_xuc",
+   "viec": [
+    {
+     "luc": "thành xây xương lính",
+     "gi": "Ba người vắt dây qua vai kéo khối đá",
+     "dong_tac": "ba người chúi người bước, khối đá nhích theo"
+    },
+    {
+     "luc": "máu dân",
+     "gi": "Người giữa khuỵu xuống, phía sau vẫn cuốc hào",
+     "dong_tac": "khuỵu gối, tay vẫn nắm dây, rồi gượng dậy"
+    }
+   ],
+   "nguoi": [
+    "2 thợ xây kiệt sức"
+   ],
+   "noi": "chân tường đá đang xây dở",
+   "co": "can",
+   "anh_sang": "storm",
+   "tieng": "gió bão trầm",
+   "nguon": "s6"
+  },
+  {
+   "id": "noi_day_1866",
+   "loi": "Năm một nghìn tám trăm sáu mươi sáu, anh em Đoàn Hữu Trưng dẫn binh thợ nổi dậy.",
+   "kieu": "dong_vang",
+   "viec": [
+    {
+     "luc": "anh em Đoàn Hữu Trưng",
+     "gi": "Hai anh em đứng trên khối đá, tám binh thợ vây quanh",
+     "dong_tac": "người anh giơ tay hô"
+    },
+    {
+     "luc": "dẫn binh thợ",
+     "gi": "Cả đám đông giơ chày lên",
+     "dong_tac": "tám người nâng chày lên xuống theo nhịp hô"
+    }
+   ],
+   "nguoi": [
+    "Đoàn Hữu Trưng (minh họa vai trò)",
+    "8 binh thợ"
+   ],
+   "noi": "bãi tập trung công trường",
+   "co": "toan",
+   "anh_sang": "storm",
+   "tieng": "tiếng hô trầm xa",
+   "nguon": "s2"
+  },
+  {
+   "id": "cam_chay_voi",
+   "loi": "Họ cầm chính chày giã vôi làm vũ khí đánh vào Kinh thành Huế. Sử gọi là loạn Chày Vôi. Cuộc nổi dậy bị dập tắt,",
+   "kieu": "va_cham",
+   "viec": [
+    {
+     "luc": "chày giã vôi",
+     "gi": "Sáu người cầm chày chạy tới cửa thành",
+     "dong_tac": "hai tay giữ chày, chạy rồi bổ chày tới trước"
+    },
+    {
+     "luc": "loạn Chày Vôi",
+     "gi": "Hai cánh cổng đóng lại, bốn lính cầm giáo chặn trước cổng",
+     "dong_tac": "lính nhoài người đẩy tới, thợ vẫn bổ chày"
+    },
+    {
+     "luc": "dập tắt",
+     "gi": "Thợ lùi lại, chày chúc xuống đất",
+     "dong_tac": "thợ bước lùi, hạ chày, cúi đầu"
+    }
+   ],
+   "nguoi": [
+    "4 binh thợ cầm chày",
+    "3 lính thị vệ"
+   ],
+   "noi": "trước cửa Ngọ Môn",
+   "co": "trung",
+   "anh_sang": "night",
+   "tieng": "gỗ va giáo, cổng đóng sầm",
+   "nguon": "s2"
+  },
+  {
+   "id": "doi_ten_khiem_cung",
+   "loi": "vua đổi tên công trình thành Khiêm Cung.",
+   "kieu": "bien_doi",
+   "viec": [
+    {
+     "luc": "đổi tên",
+     "gi": "Biển VẠN NIÊN CƠ hạ xuống, biển KHIÊM CUNG được kéo lên dưới mái cổng",
+     "dong_tac": "hai thợ kéo dây, tay này thay tay kia"
+    }
+   ],
+   "nguoi": [
+    "2 thợ treo biển"
+   ],
+   "noi": "cổng Khiêm Cung Môn",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "ròng rọc, gỗ chạm khung",
+   "nguon": "s1"
+  },
+  {
+   "id": "ky_uc_nuoi_don",
+   "loi": "Ký ức tang thương đó có thể đã nuôi lớn lời đồn về sau.",
+   "kieu": "thoi_gian",
+   "viec": [
+    {
+     "luc": "nuôi lớn lời đồn",
+     "gi": "Bóng trên tường: ba người cầm chày biến thành đoàn người khiêng quan tài",
+     "dong_tac": "một người kể khua hai tay, người nghe che miệng"
+    }
+   ],
+   "nguoi": [
+    "2 người dân truyền miệng"
+   ],
+   "noi": "lối đi dưới rừng thông",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "gió thông, tiếng thì thầm",
+   "nguon": "minh họa: ẩn dụ quá trình truyền miệng"
+  },
+  {
+   "id": "minh_doan",
+   "loi": "Khúc này là mình đoán, không phải sử ghi.",
+   "kieu": "cam_xuc",
+   "viec": [
+    {
+     "luc": "mình đoán",
+     "gi": "Bức tường bóng chỉ còn một dấu hỏi",
+     "dong_tac": "Mèo Mệ xòe hai tay nhún vai"
+    }
+   ],
+   "nguoi": [
+    "Mèo Mệ"
+   ],
+   "noi": "trước bậc thềm Bửu Thành",
+   "co": "can",
+   "anh_sang": "golden",
+   "tieng": "con dấu đóng xuống",
+   "nguon": "minh họa: ranh giới suy luận của kênh"
+  },
+  {
+   "id": "kho_bau_phap_thuoc",
+   "loi": "Lời đồn kho báu trong lăng lan sang tận thời Pháp thuộc.",
+   "kieu": "tu_lieu",
+   "viec": [
+    {
+     "luc": "kho báu",
+     "gi": "Rương vàng hiện ra trên bản vẽ mặt bằng lăng có vòng đỏ rồi biến mất",
+     "dong_tac": "viên chức Pháp cúi xuống gõ tay lên vòng đỏ, người bên cạnh che miệng kinh ngạc"
+    }
+   ],
+   "nguoi": [
+    "1 viên chức Pháp (từ sau lưng)"
+   ],
+   "noi": "phòng làm việc Tòa Khâm sứ",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "giấy trải bàn, gõ ngón tay",
+   "nguon": "s7"
+  },
+  {
+   "id": "mahe_dao_1913",
+   "loi": "Đầu năm một nghìn chín trăm mười ba, Khâm sứ Pháp Ma-hê cho đào tìm vàng bạc ngay trong lăng Tự Đức.",
+   "kieu": "hanh_dong",
+   "viec": [
+    {
+     "luc": "Ma-hê",
+     "gi": "Khâm sứ Mahé đội mũ cát đứng trong sân, chỉ tay vào điện",
+     "dong_tac": "Mahé vung tay chỉ, bốn phu vác cuốc đi vào điện"
+    }
+   ],
+   "nguoi": [
+    "Khâm sứ Mahé",
+    "4 phu mang cuốc xẻng"
+   ],
+   "noi": "trước sân điện Hòa Khiêm",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "bước giày, tiếng cuốc xẻng va nhau",
+   "nguon": "s7"
+  },
+  {
+   "id": "nguyen_huu_bai",
+   "loi": "Thượng thư Nguyễn Hữu Bài kiên quyết phản đối, dân gian còn truyền câu: đào mả không Bài.",
+   "kieu": "doi_lap",
+   "viec": [
+    {
+     "luc": "phản đối",
+     "gi": "Ông Nguyễn Hữu Bài chặn trước mặt Mahé, hai phu cầm cuốc đứng chờ phía sau",
+     "dong_tac": "ông Bài đưa bàn tay ra chặn và lắc đầu, Mahé lùi lại, vẫn khua tay"
+    }
+   ],
+   "nguoi": [
+    "Thượng thư Nguyễn Hữu Bài",
+    "Khâm sứ Mahé"
+   ],
+   "noi": "bên thềm điện Hòa Khiêm",
+   "co": "trung",
+   "anh_sang": "day",
+   "tieng": "tiếng bước dứt khoát",
+   "nguon": "s7"
+  },
+  {
+   "id": "dao_10_ngay_khong",
+   "loi": "Nhưng người Pháp vẫn đào ở điện Hòa Khiêm suốt hơn mười ngày, rồi chẳng thấy gì.",
+   "kieu": "ben_trong",
+   "viec": [
+    {
+     "luc": "đào ở điện Hòa Khiêm",
+     "gi": "Nền điện bị cạy thành hố, đất đổ đống hai bên",
+     "dong_tac": "hai phu đứng dưới hố bổ cuốc so le"
+    },
+    {
+     "luc": "chẳng thấy gì",
+     "gi": "Hố chỉ có đất đá",
+     "dong_tac": "hai phu dừng cuốc lắc đầu, Mahé ôm mũ cúi nhìn"
+    }
+   ],
+   "nguoi": [
+    "2 phu đào đất"
+   ],
+   "noi": "gian giữa điện Hòa Khiêm",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "cuốc đất, con dấu đóng xuống",
+   "nguon": "s7"
+  },
+  {
+   "id": "mo_gia_hay_that",
+   "loi": "Còn mộ giả hay mộ thật? Có bài viết ngờ đây chỉ là mộ nghi trang.",
+   "kieu": "so_sanh",
+   "viec": [
+    {
+     "luc": "mộ giả hay mộ thật",
+     "gi": "Hai ngôi mộ nhỏ giống nhau cắm biển MỘ GIẢ? và MỘ THẬT?, lần lượt nảy lên theo lời",
+     "dong_tac": "Mèo Mệ đứng giữa, chỉ tay sang mộ bên phải"
+    },
+    {
+     "luc": "mộ nghi trang",
+     "gi": "Ngôi mộ MỘ GIẢ? nảy lên lần nữa",
+     "dong_tac": "Mèo Mệ nhún vai"
+    }
+   ],
+   "nguoi": [
+    "Mèo Mệ"
+   ],
+   "noi": "trên đỉnh Bửu Thành",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "gió lướt",
+   "nguon": "s10"
+  },
+  {
+   "id": "khong_chi_ra_duoc",
+   "loi": "Nhưng không bài nào chỉ ra được mộ thật nằm ở đâu.",
+   "kieu": "dinh_vi",
+   "viec": [
+    {
+     "luc": "nằm ở đâu",
+     "gi": "Năm dấu hỏi đỏ rơi xuống năm chỗ trên sa bàn lăng rồi cùng tắt",
+     "dong_tac": "dấu hỏi rơi lần lượt, mỗi cái cách 0,2 giây"
+    }
+   ],
+   "nguoi": [],
+   "noi": "bản đồ toàn khu Khiêm Lăng",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "con dấu đóng xuống",
+   "nguon": "minh họa: bản đồ địa hình Khiêm Lăng"
+  },
+  {
+   "id": "so_200_khac",
+   "loi": "Trong tư liệu, chỉ có một con số hai trăm khác được nhắc tới.",
+   "kieu": "tu_lieu",
+   "viec": [
+    {
+     "luc": "con số hai trăm",
+     "gi": "Trang Tạp chí Sông Hương, số 200 rồi dòng LÍNH CANH BẢO VỆ được tô vàng",
+     "dong_tac": "Mèo Mệ đứng trên bàn chỉ tay vào trang báo"
+    }
+   ],
+   "nguoi": [
+    "Mèo Mệ"
+   ],
+   "noi": "trang tạp chí trên bàn",
+   "co": "can",
+   "anh_sang": "day",
+   "tieng": "trang giấy mở ra",
+   "nguon": "s9"
+  },
+  {
+   "id": "hai_tram_linh_canh",
+   "loi": "Theo lãnh đạo Trung tâm Bảo tồn Di tích Cố đô Huế trên Tạp chí Sông Hương, thời Nguyễn nơi đây có tới hai trăm lính canh bảo vệ.",
+   "kieu": "do_dem",
+   "viec": [
+    {
+     "luc": "hai trăm lính canh",
+     "gi": "Đúng 200 lính áo đỏ xếp 25 hàng, cùng đội hình với 200 người cầm đuốc ở đầu tập",
+     "dong_tac": "hàng đầu cầm giáo, nhún theo nhịp đứng nghiêm"
+    },
+    {
+     "luc": "bảo vệ",
+     "gi": "Cả khối quay mặt ra ngoài canh giữ",
+     "dong_tac": "từng hàng xoay người lần lượt từ trước ra sau"
+    }
+   ],
+   "nguoi": [
+    "đội lính canh lăng"
+   ],
+   "noi": "quanh la thành Khiêm Lăng",
+   "co": "toan",
+   "anh_sang": "day",
+   "tieng": "trống điểm nhịp đều",
+   "nguon": "s9"
+  },
+  {
+   "id": "ngoi_mo_rung_thong",
+   "loi": "Thành ra điều khó hiểu nhất ở đây chưa hẳn là ngôi mộ đá dưới rừng thông. Mà là con số hai trăm người bị giết: ai cũng kể,",
+   "kieu": "khoe_canh",
+   "viec": [
+    {
+     "luc": "ngôi mộ đá",
+     "gi": "Ngôi mộ đá nằm giữa Bửu Thành, rừng thông phía sau, trước khi 200 đốm lửa nổi lên",
+     "dong_tac": null
+    },
+    {
+     "luc": "hai trăm người",
+     "gi": "200 đốm lửa nổi lên quanh mộ",
+     "dong_tac": "các đốm lửa bật lên theo vòng"
+    },
+    {
+     "luc": "bị giết",
+     "gi": "200 đốm lửa tắt",
+     "dong_tac": "các đốm lửa tắt rải rác tới khi hết"
+    }
+   ],
+   "nguoi": [],
+   "noi": "đồi thông Bửu Thành lúc rạng sáng",
+   "co": "toan",
+   "anh_sang": "night",
+   "tieng": "gió thông, chim sớm",
+   "nguon": "s1"
+  },
+  {
+   "id": "ket_con_so_200",
+   "loi": "không ai biết từ đâu ra.",
+   "kieu": "cam_xuc",
+   "viec": [
+    {
+     "luc": "không ai biết từ đâu",
+     "gi": "Con số 200? bật lên sau lưng Mèo Mệ bên hồ",
+     "dong_tac": "Mèo Mệ quay mặt ra, xòe tay nhún vai"
+    }
+   ],
+   "nguoi": [
+    "Mèo Mệ"
+   ],
+   "noi": "trước hồ Tiểu Khiêm Trì",
+   "co": "trung",
+   "anh_sang": "golden",
+   "tieng": "gió lướt nhẹ",
+   "nguon": "s10"
+  }
+ ]
+}

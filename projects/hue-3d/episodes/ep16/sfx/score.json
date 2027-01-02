@@ -1,0 +1,10 @@
+{
+  "mode": "library",
+  "source": "bgm_silent_clouds.wav",
+  "duration_s": 112.795,
+  "total_sec": 112.795,
+  "gain_db": -15.5,
+  "start_sec": 0.0,
+  "fade_in": 0.8,
+  "fade_out": 1.4
+}

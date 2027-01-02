@@ -1,19 +1,25 @@
-// BẢN KHUNG: chưa thu giọng, cảnh là khối thô. Cách đưa vào sản xuất: projects/hue-3d/docs/ban-khung.md
-import { makeDraft } from "../draft";
-import { CHAPTERS } from "./beats";
-import { SETS } from "./set";
+import type React from "react";
+import type { EpisodeDef } from "@core/engine/types";
+import { makeEpisode3D } from "../make";
+import { Ep16Body, SETS } from "./Body";
+import { Ep16Cover } from "./Cover";
 import { COVER_SHOT, SHOTS } from "./shots";
-import { LINES } from "./texts";
 import { TIMING } from "./timing";
 
-export const EP16_3D = makeDraft({
+const base = makeEpisode3D({
   ep: "ep16",
-  name: "EP16-Mo-Vua-Tu-Duc",
+  name: "EP16-Khiem-Lang",
   title: "Mộ vua Tự Đức là mộ giả? Lời đồn 200 người từ đâu ra",
   timing: TIMING,
-  chapters: CHAPTERS,
-  sets: SETS,
-  shots: SHOTS,
-  lines: LINES,
-  cover: { shot: COVER_SHOT.id, big: "MỘ GIẢ?", sub: "LỜI ĐỒN 200 NGƯỜI" },
+  body: { sets: SETS, shots: SHOTS, overlays: [] },
+  cover: { sets: SETS, shots: [COVER_SHOT], overlays: [] },
 });
+
+const OWN: Readonly<Record<string, React.FC>> = { "ep16-3d-body": Ep16Body, "ep16-3d-cover": Ep16Cover };
+export const EP16_3D: EpisodeDef = {
+  ...base,
+  srtPath: "",
+  endFade: false,
+  noEnterScale: true,
+  stills: base.stills.map((s) => ({ ...s, component: OWN[s.id] ?? s.component })),
+};

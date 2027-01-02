@@ -1,69 +1,187 @@
 {
-  "_doc": "BẢN KHUNG: nguồn gom lúc viết kịch bản, chưa khóa vào data/facts_lock.json. Bổ sung tên bài, tác giả, ngày đăng và chuyển status sang verified sau khi đối chiếu.",
+  "_doc": "Cập nhật 02/01/2027: đối chiếu dữ kiện Khiêm Lăng (Lăng Tự Đức), Loạn Chày Vôi 1866, lễ an táng 1883, vụ Khâm sứ Mahé đào tìm kho báu 1913 và biên chế 200 lính canh với Trung tâm Lưu trữ quốc gia I (Đại Nam thực lục, Châu bản), Bảo tàng Lịch sử Quốc gia, Tạp chí Sông Hương, Thanh Niên, Người Lao Động, VnExpress, Diễn Đàn, Nghiên Cứu Lịch Sử.",
   "sources": [
     {
       "id": "s1",
-      "author": "",
-      "title": "",
-      "publisher": "vietnamtourism.com (trang du lịch thương mại, nguồn yếu)",
+      "author": "Đoàn Thị Thu Thủy",
+      "title": "Khiêm Lăng – Lăng của hoàng đế Tự Đức (dẫn Đại Nam thực lục & Châu bản triều Nguyễn)",
+      "publisher": "Trung tâm Lưu trữ quốc gia I",
       "date": "",
-      "url": "https://www.vietnamtourism.com/vi/lang-tu-duc-o-hue-lich-su-lo-trinh-tham-quan-ve-va-nhung-loi"
+      "url": "https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/khiem-lang-%E2%80%93-lang-cua-hoang-de-tu-duc.htm"
     },
     {
       "id": "s2",
       "author": "",
-      "title": "",
+      "title": "Tài liệu lưu trữ về cuộc khởi nghĩa dưới thời Tự Đức mang tên “Loạn chày vôi” (dẫn Đại Nam thực lục, tập VII, tr. 1009–1011)",
+      "publisher": "Trung tâm Lưu trữ quốc gia I",
+      "date": "",
+      "url": "https://archives.org.vn/bai-viet/tai-lieu-luu-tru-ve-cuoc-khoi-nghia-duoi-thoi-tu-duc-mang-ten-%E2%80%9Cloan-chay-voi%E2%80%9D.htm"
+    },
+    {
+      "id": "s3",
+      "author": "",
+      "title": "Hành cung ‘tiêu sầu’ của vua Tự Đức",
+      "publisher": "Bảo tàng Lịch sử Quốc gia",
+      "date": "",
+      "url": "https://baotanglichsu.vn/vi/Articles/3096/9805/hanh-cung-tieu-sau-cua-vua-tu-djuc.html"
+    },
+    {
+      "id": "s4",
+      "author": "",
+      "title": "SÁNG TỎ LĂNG MỘ TRIỀU NGUYỄN: Vì sao vua Tự Đức phải “kiểm điểm”?",
+      "publisher": "Báo Người Lao Động",
+      "date": "2022-08-31",
+      "url": "https://tuoitre.vn/nld/danh-cho-ban-doc-vip/sang-to-lang-mo-trieu-nguyen-vi-sao-vua-tu-duc-phai-kiem-diem-2022083123113044.htm"
+    },
+    {
+      "id": "s5",
+      "author": "",
+      "title": "Cuộc hồi sinh nhà hát 160 năm tuổi trong lăng vua Tự Đức",
+      "publisher": "VnExpress",
+      "date": "",
+      "url": "https://vnexpress.net/cuoc-hoi-sinh-nha-hat-160-nam-tuoi-trong-lang-vua-tu-duc-5063194.html"
+    },
+    {
+      "id": "s6",
+      "author": "Võ Quang Yến",
+      "title": "Đoàn Trưng thủ lĩnh cuộc nổi dậy Chày Vôi",
       "publisher": "Diễn Đàn",
       "date": "",
       "url": "https://www.diendan.org/phe-binh-nghien-cuu/doan-trung-thu-linh-cuoc-noi-day-chay-voi/Doan%20Trung%20thu%20%20linh%20cuoc%20noi%20day%20Chay%20Voi.pdf"
+    },
+    {
+      "id": "s7",
+      "author": "Võ Hương An",
+      "title": "Kho tàng chôn giấu trong Đại Nội, sự thật hay tin đồn? (dẫn Đại Nam thực lục chính biên đệ lục kỷ phụ biên, Điều 1815, bản dịch Cao Tự Thanh, tr. 626–628)",
+      "publisher": "Nghiên Cứu Lịch Sử",
+      "date": "2016-11-17",
+      "url": "https://nghiencuulichsu.com/2016/11/17/kho-tang-chon-giau-trong-dai-noi-su-that-hay-tin-don/"
+    },
+    {
+      "id": "s8",
+      "author": "",
+      "title": "Số phận kho báu trong tay triều đình Huế",
+      "publisher": "Thanh Niên",
+      "date": "",
+      "url": "https://thanhnien.vn/so-phan-kho-bau-trong-tay-trieu-dinh-hue-1851082293.htm"
+    },
+    {
+      "id": "s9",
+      "author": "",
+      "title": "15 bảo vệ canh giữ cả \"kho bảo vật\"(!?) (dẫn lời ông Phan Thanh Hải, Giám đốc Trung tâm Bảo tồn di tích Cố đô Huế)",
+      "publisher": "Tạp chí Sông Hương",
+      "date": "",
+      "url": "https://tapchisonghuong.com.vn/tin-tuc/p1/c135/n13293/15-bao-ve-canh-giu-ca-kho-bao-vat.html"
+    },
+    {
+      "id": "s10",
+      "author": "",
+      "title": "Lăng Tự Đức ở Huế: lịch sử, lộ trình tham quan, vé và những lời khuyên chân thật",
+      "publisher": "vietnamtourism.com (trang du lịch thương mại; chỉ dùng ghi nhận nội dung lời đồn truyền miệng)",
+      "date": "",
+      "url": "https://www.vietnamtourism.com/vi/lang-tu-duc-o-hue-lich-su-lo-trinh-tham-quan-ve-va-nhung-loi"
     }
   ],
   "facts": [
     {
-      "chapter": "",
-      "claim": "Chuyện khoảng 200 người bị giết “chưa bao giờ được chứng minh”; nghi mộ nghi trang; nổi dậy Chày Vôi 1866; vua mất 1883",
+      "chapter": "c1",
+      "claim": "Dân gian và hướng dẫn du lịch truyền miệng lời đồn rằng vua Tự Đức được chôn ở chỗ khác, mộ trong Bửu Thành là mộ giả, và khoảng 200 người khiêng quan tài bị xử tử/chặt đầu để giữ bí mật.",
       "sources": [
-        "s1"
+        "s10"
       ],
-      "status": "cần đối chiếu",
-      "note": ""
+      "status": "lời đồn",
+      "note": "Lời đọc gắn rõ 'Có lời đồn thế này', 'Người ta kể'. Bài s10 tự mâu thuẫn trong nội bộ (một đoạn nói hầu hết sử học nghĩ mộ giả, đoạn khác lại khẳng định theo ghi chép chính thức mộ bên trong Bửu Thành là của vua), nên chỉ dùng làm chứng cứ cho sự tồn tại của lời đồn truyền miệng."
     },
     {
-      "chapter": "",
-      "claim": "Thợ, phu xây Khiêm Lăng tham gia cuộc nổi dậy",
+      "chapter": "c2",
+      "claim": "Chuyện 200 người khiêng quan tài bị xử tử chưa từng được chứng minh trong sử liệu chính thống; vua Tự Đức mất ngày 16/6 năm Quý Mùi (19/7/1883), tháng 8/1883 Bộ Công mới xây đường Toại đạo và Huyền cung, ngày 2 tháng Chạp Quý Mùi (30/12/1883) làm lễ an táng tại khu Bửu Thành trong Khiêm Lăng.",
       "sources": [
-        "s2"
+        "s1",
+        "s4",
+        "s10"
       ],
-      "status": "cần đối chiếu",
-      "note": ""
+      "status": "verified",
+      "note": "Đối chiếu s1 (Trung tâm Lưu trữ quốc gia I) và s4 (Báo Người Lao Động). Chưa tìm thấy nguồn nghiên cứu trực tuyến mang tên ông Phan Thuận An hoặc văn bản của Trung tâm Bảo tồn Di tích Cố đô Huế bàn trực tiếp về con số 200 người bị giết, nên lời đọc không gán tên ông Phan Thuận An [CẦN XÁC MINH thêm nếu muốn dẫn đích danh học giả]."
     },
     {
-      "chapter": "",
-      "claim": "Cần ít nhất một nguồn nghiên cứu (Phan Thuận An, Trung tâm Bảo tồn Di tích) nói về lời đồn, vì nguồn hiện có là trang du lịch",
-      "sources": [],
-      "status": "cần xác minh",
-      "note": "[CẦN XÁC MINH]"
+      "chapter": "c3",
+      "claim": "Theo Đại Nam thực lục, tháng 9 năm Tự Đức thứ 17 (1864) vua chuẩn định sinh phần, khởi công mùa đông tháng 11 (tức cuối năm 1864). Phần cung điện Khiêm Cung hoàn thành năm 1867; suốt 16 năm (1867–1883) nơi này là hành cung để vua lui tới nghỉ ngơi, đọc sách, làm thơ, xem hát tuồng tại Minh Khiêm Đường.",
+      "sources": [
+        "s1",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "status": "verified",
+      "note": "Giải quyết [CẦN XÁC MINH] năm khởi công (1863 vs 1864): s1 dẫn trực tiếp Đại Nam thực lục, s3, s4, s5 đều ghi 1864."
     },
     {
-      "chapter": "",
-      "claim": "Chi tiết dùng chày vôi làm vũ khí: đối chiếu Đại Nam thực lục",
-      "sources": [],
-      "status": "cần xác minh",
-      "note": "[CẦN XÁC MINH]"
+      "chapter": "c3",
+      "claim": "Vua Tự Đức không có con nối dõi; khác lệ thường bia lăng do vua con soạn để ca ngợi cha, năm 1871 ông tự soạn bài văn bia Khiêm Cung Ký tự nhận lỗi trước tông miếu và thần dân.",
+      "sources": [
+        "s1",
+        "s4"
+      ],
+      "status": "verified",
+      "note": "Đã đọc bài gốc s1 và s4. Vì số chữ Hán giữa s1 (5.159 chữ) và s4 (4.935 chữ) khác nhau, lời đọc không nêu số chữ."
     },
     {
-      "chapter": "",
-      "claim": "Năm khởi công: nguồn ghi 1863 và 1864, lời đọc đã tránh nói năm",
+      "chapter": "c4",
+      "claim": "Công trình ban đầu mang tên Vạn Niên Cơ; quan đốc công xin rút tiến độ từ dự kiến 6–7 năm xuống còn 3 năm khiến binh thợ cực khổ, dân gian lưu truyền câu 'Vạn Niên là Vạn Niên nào / Thành xây xương lính, hào đào máu dân'.",
+      "sources": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "status": "verified",
+      "note": "Lời đọc giữ mức 'rút tiến độ xuống còn 3 năm' (cả s3 và s5 đều xác nhận ép xuống còn 3 năm)."
+    },
+    {
+      "chapter": "c4",
+      "claim": "Năm 1866 (ngày 8/8 âm lịch, tức tháng 9/1866), anh em Đoàn Hữu Trưng dẫn đầu cuộc nổi dậy từ công trường Vạn Niên Cơ; theo Đại Nam thực lục (tập VII, tr. 1009–1011), lực lượng nổi dậy dùng chày giã vôi của binh phu làm vũ khí tiến đánh Kinh thành Huế, sử gọi là Loạn Chày Vôi. Sau đó vua đổi tên công trình thành Khiêm Cung.",
+      "sources": [
+        "s1",
+        "s2",
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "status": "verified",
+      "note": "Đã giải quyết [CẦN XÁC MINH] chi tiết dùng chày giã vôi bằng Đại Nam thực lục qua s2."
+    },
+    {
+      "chapter": "c4",
+      "claim": "Giả thuyết ký ức về biến cố dân phu năm 1866 có thể đã nuôi lớn lời đồn về sau.",
       "sources": [],
-      "status": "cần xác minh",
-      "note": "[CẦN XÁC MINH]"
+      "status": "suy luận của kênh",
+      "note": "Lời đọc ghi rõ 'Có thể... Khúc này là mình đoán, không phải sử ghi'."
+    },
+    {
+      "chapter": "c5",
+      "claim": "Cuối năm 1912 – đầu năm 1913, Khâm sứ Pháp tại Trung Kỳ là Georges Marie Joseph Mahé ép lập hội đồng đào tìm vàng bạc ngay tại gian giữa điện Hòa Khiêm trong Khiêm Lăng. Thượng thư Bộ Công Nguyễn Hữu Bài phản đối (lưu truyền câu 'đào mả không Bài'). Sau hơn 10 ngày đào không thấy gì, Toàn quyền Đông Dương lệnh dừng lại và lấp lại như cũ.",
+      "sources": [
+        "s7",
+        "s8"
+      ],
+      "status": "verified",
+      "note": "Đối chiếu Đại Nam thực lục chính biên đệ lục kỷ phụ biên (Điều 1815, bản dịch Cao Tự Thanh) qua bài của Võ Hương An (s7) và Thanh Niên (s8)."
+    },
+    {
+      "chapter": "c6",
+      "claim": "Có bài viết du lịch ngờ đây chỉ là mộ nghi trang nhưng không bài nào chỉ ra được vị trí mộ thật; trong khi theo chia sẻ của Giám đốc Trung tâm Bảo tồn Di tích Cố đô Huế (ông Phan Thanh Hải) trên Tạp chí Sông Hương, thời Nguyễn lăng Tự Đức có tới 200 lính canh bảo vệ.",
+      "sources": [
+        "s9",
+        "s10"
+      ],
+      "status": "verified",
+      "note": "Không suy diễn nhân quả giữa '200 lính canh' và '200 người bị giết'; chỉ đặt hai dữ kiện cạnh nhau đúng mức nguồn ghi."
     }
   ],
   "visuals": [
     {
-      "id": "khung_ep16",
-      "what": "Khối thô giữ chỗ cho cảnh, chưa đối chiếu với ảnh hay bản vẽ",
-      "origin": "Dựng bằng mã three.js (src/episodes/ep16/set.ts, src/three/sets/blockout.ts)",
+      "id": "khiem_lang_3d",
+      "what": "Khiêm Lăng: mộ vua, Bửu Thành, Khiêm Cung Môn, điện Hòa Khiêm, Bi Đình, Minh Khiêm Đường, Xung Khiêm Tạ, kiệu và đồ dùng",
+      "origin": "Dựng bằng Blender (assets/src/blender/build_khiem_lang.py) theo ảnh chụp trên Wikimedia Commons, không dùng ảnh gốc trong video; phần nào là ước ghi ở docs/ep16_khiem_lang_reference_spec.md",
       "license": "Original"
     }
   ]

@@ -1,10 +1,10 @@
 {
   "_doc": [
-    "BẢN KHUNG 29/12/2026: lời lấy từ content/hue-3d/03_scripts/2026-12-29_ep16-mo-vua-tu-duc-loi-don-200-nguoi/script.md. Chưa thu giọng, mốc trong out/ là ước tính (scripts/draft_timing.py).",
-    "Trước khi thu: đối chiếu các mục [CẦN XÁC MINH] trong brief.md."
+    "EP16 (Khiêm Lăng / Lăng Tự Đức): bản đối chiếu sử liệu ngày 02/01/2027, chờ duyệt điểm A trước khi thu giọng hai-dang toàn dân.",
+    "Mốc trong out/ hiện là ước tính (scripts/draft_timing.py ep16)."
   ],
   "ep": "ep16",
-  "version": 0,
+  "version": 1,
   "engine": "vieneu",
   "voice": "hai-dang",
   "tempo": 1.0,
@@ -20,18 +20,22 @@
     },
     {
       "id": "c2",
-      "title": "Có bằng chứng không?"
+      "title": "Sử liệu ghi gì?"
     },
     {
       "id": "c3",
-      "title": "Vì sao đồn dai?"
+      "title": "Lăng xây lúc sống"
     },
     {
       "id": "c4",
-      "title": "Mộ thật ở đâu?"
+      "title": "Loạn Chày Vôi 1866"
     },
     {
       "id": "c5",
+      "title": "Cuộc đào tìm 1913"
+    },
+    {
+      "id": "c6",
       "title": "Con số 200"
     }
   ],
@@ -62,7 +66,7 @@
           "delivery": {
             "style": "mo_dau",
             "energy": 3,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "mở đầu gợi tò mò"
           }
         }
       ],
@@ -84,19 +88,19 @@
       "phrases": [
         {
           "say": "Người ta kể, vua được chôn ở một chỗ khác.",
-          "pause": 0.26,
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "kể lời đồn"
           }
         },
         {
@@ -108,67 +112,49 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "kể lời đồn"
           }
         }
       ],
-      "gap_after_sec": 0.32
+      "gap_after_sec": 0.36
     },
     {
       "id": "ep16-c2-s3",
       "chapter": "c2",
-      "displayText": "Nghe rợn người. Nhưng tới giờ, chuyện đó chưa từng được chứng minh. Mình tìm cũng chưa thấy sử liệu nào ghi con số 200.",
-      "spokenText": "Nghe rợn người. Nhưng tới giờ, chuyện đó chưa từng được chứng minh. Mình tìm cũng chưa thấy sử liệu nào ghi con số hai trăm.",
-      "text": "Nghe rợn người. Nhưng tới giờ, chuyện đó chưa từng được chứng minh. Mình tìm cũng chưa thấy sử liệu nào ghi con số hai trăm.",
+      "displayText": "Nghe rợn người. Nhưng tới giờ, chuyện 200 người bị giết vẫn chưa từng được chứng minh.",
+      "spokenText": "Nghe rợn người. Nhưng tới giờ, chuyện hai trăm người bị giết vẫn chưa từng được chứng minh.",
+      "text": "Nghe rợn người. Nhưng tới giờ, chuyện hai trăm người bị giết vẫn chưa từng được chứng minh.",
       "captions": [
         "Nghe rợn người.",
         "Nhưng tới giờ,",
-        "chuyện đó chưa từng được chứng minh.",
-        "Mình tìm cũng chưa thấy",
-        "sử liệu nào ghi con số 200."
+        "chuyện 200 người bị giết",
+        "vẫn chưa từng được chứng minh."
       ],
       "phrases": [
         {
           "say": "Nghe rợn người.",
-          "pause": 0.26,
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "đối chiếu sử liệu"
           }
         },
         {
-          "say": "Nhưng tới giờ, chuyện đó chưa từng được chứng minh.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Mình tìm cũng chưa thấy sử liệu nào ghi con số hai trăm.",
+          "say": "Nhưng tới giờ, chuyện hai trăm người bị giết vẫn chưa từng được chứng minh.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.86,
@@ -176,148 +162,421 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        }
-      ],
-      "gap_after_sec": 0.32
-    },
-    {
-      "id": "ep16-c3-s4",
-      "chapter": "c3",
-      "displayText": "Vậy sao lời đồn sống dai? Trước hết vì nơi này lạ. Lăng xây từ lúc vua còn sống. Ông lui tới nghỉ ngơi ở đây nhiều năm, rồi mới mất năm 1883.",
-      "spokenText": "Vậy sao lời đồn sống dai? Trước hết vì nơi này lạ. Lăng xây từ lúc vua còn sống. Ông lui tới nghỉ ngơi ở đây nhiều năm, rồi mới mất năm một nghìn tám trăm tám mươi ba.",
-      "text": "Vậy sao lời đồn sống dai? Trước hết vì nơi này lạ. Lăng xây từ lúc vua còn sống. Ông lui tới nghỉ ngơi ở đây nhiều năm, rồi mới mất năm một nghìn tám trăm tám mươi ba.",
-      "captions": [
-        "Vậy sao lời đồn sống dai?",
-        "Trước hết vì nơi này lạ.",
-        "Lăng xây từ lúc vua còn sống.",
-        "Ông lui tới nghỉ ngơi ở đây nhiều năm,",
-        "rồi mới mất năm 1883."
-      ],
-      "phrases": [
-        {
-          "say": "Vậy sao lời đồn sống dai?",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "hoi",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Trước hết vì nơi này lạ.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Lăng xây từ lúc vua còn sống.",
-          "pause": 0.26,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
-          }
-        },
-        {
-          "say": "Ông lui tới nghỉ ngơi ở đây nhiều năm, rồi mới mất năm một nghìn tám trăm tám mươi ba.",
-          "pause": 0.0,
-          "comma": 0.18,
-          "temperature": 0.86,
-          "top_k": 28,
-          "top_p": 0.94,
-          "repetition_penalty": 1.2,
-          "pause_scale": 1.0,
-          "speed": 1.0,
-          "take": 1,
-          "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "chốt chưa có bằng chứng"
           }
         }
       ],
       "gap_after_sec": 0.2
     },
     {
+      "id": "ep16-c2-s4",
+      "chapter": "c2",
+      "displayText": "Không thấy sử liệu nào chép chuyện ấy. Theo ghi chép, vua mất tháng Bảy năm 1883. Tháng Tám, Bộ Công mới xây đường hầm và huyệt mộ. Cuối năm đó mới làm lễ an táng tại Bửu Thành trong Khiêm Lăng.",
+      "spokenText": "Không thấy sử liệu nào chép chuyện ấy. Theo ghi chép, vua mất tháng Bảy năm một nghìn tám trăm tám mươi ba. Tháng Tám, Bộ Công mới xây đường hầm và huyệt mộ. Cuối năm đó mới làm lễ an táng tại Bửu Thành trong Khiêm Lăng.",
+      "text": "Không thấy sử liệu nào chép chuyện ấy. Theo ghi chép, vua mất tháng Bảy năm một nghìn tám trăm tám mươi ba. Tháng Tám, Bộ Công mới xây đường hầm và huyệt mộ. Cuối năm đó mới làm lễ an táng tại Bửu Thành trong Khiêm Lăng.",
+      "captions": [
+        "Không thấy sử liệu nào chép chuyện ấy.",
+        "Theo ghi chép, vua mất tháng Bảy năm 1883.",
+        "Tháng Tám, Bộ Công mới xây",
+        "đường hầm và huyệt mộ.",
+        "Cuối năm đó mới làm lễ an táng",
+        "tại Bửu Thành trong Khiêm Lăng."
+      ],
+      "phrases": [
+        {
+          "say": "Không thấy sử liệu nào chép chuyện ấy.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "đối chiếu sử liệu"
+          }
+        },
+        {
+          "say": "Theo ghi chép, vua mất tháng Bảy năm một nghìn tám trăm tám mươi ba.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "mốc tang lễ 1883"
+          }
+        },
+        {
+          "say": "Tháng Tám, Bộ Công mới xây đường hầm và huyệt mộ.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "mốc tang lễ 1883"
+          }
+        },
+        {
+          "say": "Cuối năm đó mới làm lễ an táng tại Bửu Thành trong Khiêm Lăng.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "mốc tang lễ 1883"
+          }
+        }
+      ],
+      "gap_after_sec": 0.36
+    },
+    {
       "id": "ep16-c3-s5",
       "chapter": "c3",
-      "displayText": "Thứ hai, chuyện dân phu khổ là có thật. Năm 1866, thợ xây lăng nổi dậy, dùng cả chày giã vôi làm vũ khí. Sử gọi là loạn Chày Vôi.",
-      "spokenText": "Thứ hai, chuyện dân phu khổ là có thật. Năm một nghìn tám trăm sáu mươi sáu, thợ xây lăng nổi dậy, dùng cả chày giã vôi làm vũ khí. Sử gọi là loạn Chày Vôi.",
-      "text": "Thứ hai, chuyện dân phu khổ là có thật. Năm một nghìn tám trăm sáu mươi sáu, thợ xây lăng nổi dậy, dùng cả chày giã vôi làm vũ khí. Sử gọi là loạn Chày Vôi.",
+      "displayText": "Vậy sao lời đồn cứ sống dai? Trước hết vì nơi này rất lạ: vua cho xây từ năm 1864, lúc ông còn sống.",
+      "spokenText": "Vậy sao lời đồn cứ sống dai? Trước hết vì nơi này rất lạ: vua cho xây từ năm một nghìn tám trăm sáu mươi bốn, lúc ông còn sống.",
+      "text": "Vậy sao lời đồn cứ sống dai? Trước hết vì nơi này rất lạ: vua cho xây từ năm một nghìn tám trăm sáu mươi bốn, lúc ông còn sống.",
       "captions": [
-        "Thứ hai,",
-        "chuyện dân phu khổ là có thật.",
-        "Năm 1866, thợ xây lăng nổi dậy,",
-        "dùng cả chày giã vôi làm vũ khí.",
+        "Vậy sao lời đồn cứ sống dai?",
+        "Trước hết vì nơi này rất lạ:",
+        "vua cho xây từ năm 1864,",
+        "lúc ông còn sống."
+      ],
+      "phrases": [
+        {
+          "say": "Vậy sao lời đồn cứ sống dai?",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "hoi",
+            "energy": 3,
+            "why": "chuyển sang giải mã"
+          }
+        },
+        {
+          "say": "Trước hết vì nơi này rất lạ: vua cho xây từ năm một nghìn tám trăm sáu mươi bốn, lúc ông còn sống.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "năm khởi công 1864"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep16-c3-s6",
+      "chapter": "c3",
+      "displayText": "Phần cung điện hoàn thành năm 1867. Suốt 16 năm trước khi mất, vua lui tới đây đọc sách, làm thơ, xem hát tuồng. Nơi này giống một cung điện thứ hai hơn là lăng mộ.",
+      "spokenText": "Phần cung điện hoàn thành năm một nghìn tám trăm sáu mươi bảy. Suốt mười sáu năm trước khi mất, vua lui tới đây đọc sách, làm thơ, xem hát tuồng. Nơi này giống một cung điện thứ hai hơn là lăng mộ.",
+      "text": "Phần cung điện hoàn thành năm một nghìn tám trăm sáu mươi bảy. Suốt mười sáu năm trước khi mất, vua lui tới đây đọc sách, làm thơ, xem hát tuồng. Nơi này giống một cung điện thứ hai hơn là lăng mộ.",
+      "captions": [
+        "Phần cung điện hoàn thành năm 1867.",
+        "Suốt 16 năm trước khi mất,",
+        "vua lui tới đây đọc sách, làm thơ,",
+        "xem hát tuồng. Nơi này giống một",
+        "cung điện thứ hai hơn là lăng mộ."
+      ],
+      "phrases": [
+        {
+          "say": "Phần cung điện hoàn thành năm một nghìn tám trăm sáu mươi bảy.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "khiêm cung 1867"
+          }
+        },
+        {
+          "say": "Suốt mười sáu năm trước khi mất, vua lui tới đây đọc sách, làm thơ, xem hát tuồng.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "sinh hoạt của vua"
+          }
+        },
+        {
+          "say": "Nơi này giống một cung điện thứ hai hơn là lăng mộ.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "tính chất ly cung"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep16-c3-s7",
+      "chapter": "c3",
+      "displayText": "Vua lại không có con nối dõi. Thường bia lăng do vua con viết để ca ngợi cha. Còn năm 1871, ông tự viết bài văn bia Khiêm Cung Ký, tự nhận lỗi trước tông miếu và thần dân.",
+      "spokenText": "Vua lại không có con nối dõi. Thường bia lăng do vua con viết để ca ngợi cha. Còn năm một nghìn tám trăm bảy mươi mốt, ông tự viết bài văn bia Khiêm Cung Ký, tự nhận lỗi trước tông miếu và thần dân.",
+      "text": "Vua lại không có con nối dõi. Thường bia lăng do vua con viết để ca ngợi cha. Còn năm một nghìn tám trăm bảy mươi mốt, ông tự viết bài văn bia Khiêm Cung Ký, tự nhận lỗi trước tông miếu và thần dân.",
+      "captions": [
+        "Vua lại không có con nối dõi.",
+        "Thường bia lăng do vua con viết",
+        "để ca ngợi cha. Còn năm 1871,",
+        "ông tự viết bài văn bia Khiêm Cung Ký,",
+        "tự nhận lỗi trước tông miếu và thần dân."
+      ],
+      "phrases": [
+        {
+          "say": "Vua lại không có con nối dõi.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "hoàn cảnh vua"
+          }
+        },
+        {
+          "say": "Thường bia lăng do vua con viết để ca ngợi cha.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "so sánh lệ thường"
+          }
+        },
+        {
+          "say": "Còn năm một nghìn tám trăm bảy mươi mốt, ông tự viết bài văn bia Khiêm Cung Ký, tự nhận lỗi trước tông miếu và thần dân.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "Khiêm Cung Ký"
+          }
+        }
+      ],
+      "gap_after_sec": 0.36
+    },
+    {
+      "id": "ep16-c4-s8",
+      "chapter": "c4",
+      "displayText": "Thứ hai, chuyện dân phu cực khổ là có thật. Công trình ban đầu tên là Vạn Niên Cơ. Quan ép rút tiến độ xuống còn 3 năm. Dân gian lưu truyền câu: thành xây xương lính, hào đào máu dân.",
+      "spokenText": "Thứ hai, chuyện dân phu cực khổ là có thật. Công trình ban đầu tên là Vạn Niên Cơ. Quan ép rút tiến độ xuống còn ba năm. Dân gian lưu truyền câu: thành xây xương lính, hào đào máu dân.",
+      "text": "Thứ hai, chuyện dân phu cực khổ là có thật. Công trình ban đầu tên là Vạn Niên Cơ. Quan ép rút tiến độ xuống còn ba năm. Dân gian lưu truyền câu: thành xây xương lính, hào đào máu dân.",
+      "captions": [
+        "Thứ hai, chuyện dân phu cực khổ",
+        "là có thật. Công trình ban đầu",
+        "tên là Vạn Niên Cơ.",
+        "Quan ép rút tiến độ xuống còn 3 năm.",
+        "Dân gian lưu truyền câu:",
+        "thành xây xương lính, hào đào máu dân."
+      ],
+      "phrases": [
+        {
+          "say": "Thứ hai, chuyện dân phu cực khổ là có thật.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "ý thứ hai"
+          }
+        },
+        {
+          "say": "Công trình ban đầu tên là Vạn Niên Cơ.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "tên Vạn Niên Cơ"
+          }
+        },
+        {
+          "say": "Quan ép rút tiến độ xuống còn ba năm.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "ép tiến độ"
+          }
+        },
+        {
+          "say": "Dân gian lưu truyền câu: thành xây xương lính, hào đào máu dân.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "ca dao oán thán"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep16-c4-s9",
+      "chapter": "c4",
+      "displayText": "Năm 1866, anh em Đoàn Hữu Trưng dẫn binh thợ nổi dậy. Họ cầm chính chày giã vôi làm vũ khí đánh vào Kinh thành Huế. Sử gọi là loạn Chày Vôi.",
+      "spokenText": "Năm một nghìn tám trăm sáu mươi sáu, anh em Đoàn Hữu Trưng dẫn binh thợ nổi dậy. Họ cầm chính chày giã vôi làm vũ khí đánh vào Kinh thành Huế. Sử gọi là loạn Chày Vôi.",
+      "text": "Năm một nghìn tám trăm sáu mươi sáu, anh em Đoàn Hữu Trưng dẫn binh thợ nổi dậy. Họ cầm chính chày giã vôi làm vũ khí đánh vào Kinh thành Huế. Sử gọi là loạn Chày Vôi.",
+      "captions": [
+        "Năm 1866, anh em Đoàn Hữu Trưng",
+        "dẫn binh thợ nổi dậy.",
+        "Họ cầm chính chày giã vôi làm vũ khí",
+        "đánh vào Kinh thành Huế.",
         "Sử gọi là loạn Chày Vôi."
       ],
       "phrases": [
         {
-          "say": "Thứ hai, chuyện dân phu khổ là có thật.",
-          "pause": 0.26,
+          "say": "Năm một nghìn tám trăm sáu mươi sáu, anh em Đoàn Hữu Trưng dẫn binh thợ nổi dậy.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "ke",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "khởi nghĩa 1866"
           }
         },
         {
-          "say": "Năm một nghìn tám trăm sáu mươi sáu, thợ xây lăng nổi dậy, dùng cả chày giã vôi làm vũ khí.",
-          "pause": 0.26,
+          "say": "Họ cầm chính chày giã vôi làm vũ khí đánh vào Kinh thành Huế.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "vũ khí chày giã vôi"
           }
         },
         {
@@ -329,45 +588,64 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "tên gọi lịch sử"
           }
         }
       ],
       "gap_after_sec": 0.2
     },
     {
-      "id": "ep16-c3-s6",
-      "chapter": "c3",
-      "displayText": "Có thể ký ức đó đã nuôi lớn lời đồn về sau. Khúc này là mình đoán, không phải sử ghi.",
-      "spokenText": "Có thể ký ức đó đã nuôi lớn lời đồn về sau. Khúc này là mình đoán, không phải sử ghi.",
-      "text": "Có thể ký ức đó đã nuôi lớn lời đồn về sau. Khúc này là mình đoán, không phải sử ghi.",
+      "id": "ep16-c4-s10",
+      "chapter": "c4",
+      "displayText": "Cuộc nổi dậy bị dập tắt, vua đổi tên công trình thành Khiêm Cung. Ký ức tang thương đó có thể đã nuôi lớn lời đồn về sau. Khúc này là mình đoán, không phải sử ghi.",
+      "spokenText": "Cuộc nổi dậy bị dập tắt, vua đổi tên công trình thành Khiêm Cung. Ký ức tang thương đó có thể đã nuôi lớn lời đồn về sau. Khúc này là mình đoán, không phải sử ghi.",
+      "text": "Cuộc nổi dậy bị dập tắt, vua đổi tên công trình thành Khiêm Cung. Ký ức tang thương đó có thể đã nuôi lớn lời đồn về sau. Khúc này là mình đoán, không phải sử ghi.",
       "captions": [
-        "Có thể ký ức đó đã nuôi",
-        "lớn lời đồn về sau.",
+        "Cuộc nổi dậy bị dập tắt,",
+        "vua đổi tên công trình thành Khiêm Cung.",
+        "Ký ức tang thương đó",
+        "có thể đã nuôi lớn lời đồn về sau.",
         "Khúc này là mình đoán,",
         "không phải sử ghi."
       ],
       "phrases": [
         {
-          "say": "Có thể ký ức đó đã nuôi lớn lời đồn về sau.",
-          "pause": 0.26,
+          "say": "Cuộc nổi dậy bị dập tắt, vua đổi tên công trình thành Khiêm Cung.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "đổi tên Khiêm Cung"
+          }
+        },
+        {
+          "say": "Ký ức tang thương đó có thể đã nuôi lớn lời đồn về sau.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "giả thuyết liên kết"
           }
         },
         {
@@ -379,20 +657,123 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "giữ ranh giới chứng cứ"
           }
         }
       ],
-      "gap_after_sec": 0.32
+      "gap_after_sec": 0.36
     },
     {
-      "id": "ep16-c4-s7",
-      "chapter": "c4",
+      "id": "ep16-c5-s11",
+      "chapter": "c5",
+      "displayText": "Lời đồn kho báu trong lăng lan sang tận thời Pháp thuộc. Đầu năm 1913, Khâm sứ Pháp Mahé cho đào tìm vàng bạc ngay trong lăng Tự Đức.",
+      "spokenText": "Lời đồn kho báu trong lăng lan sang tận thời Pháp thuộc. Đầu năm một nghìn chín trăm mười ba, Khâm sứ Pháp Ma-hê cho đào tìm vàng bạc ngay trong lăng Tự Đức.",
+      "text": "Lời đồn kho báu trong lăng lan sang tận thời Pháp thuộc. Đầu năm một nghìn chín trăm mười ba, Khâm sứ Pháp Ma-hê cho đào tìm vàng bạc ngay trong lăng Tự Đức.",
+      "captions": [
+        "Lời đồn kho báu trong lăng",
+        "lan sang tận thời Pháp thuộc.",
+        "Đầu năm 1913, Khâm sứ Pháp Mahé",
+        "cho đào tìm vàng bạc",
+        "ngay trong lăng Tự Đức."
+      ],
+      "phrases": [
+        {
+          "say": "Lời đồn kho báu trong lăng lan sang tận thời Pháp thuộc.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "sang thời Pháp thuộc"
+          }
+        },
+        {
+          "say": "Đầu năm một nghìn chín trăm mười ba, Khâm sứ Pháp Ma-hê cho đào tìm vàng bạc ngay trong lăng Tự Đức.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "vụ đào lăng 1913"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep16-c5-s12",
+      "chapter": "c5",
+      "displayText": "Thượng thư Nguyễn Hữu Bài kiên quyết phản đối, dân gian còn truyền câu: đào mả không Bài. Nhưng người Pháp vẫn đào ở điện Hòa Khiêm suốt hơn 10 ngày, rồi chẳng thấy gì.",
+      "spokenText": "Thượng thư Nguyễn Hữu Bài kiên quyết phản đối, dân gian còn truyền câu: đào mả không Bài. Nhưng người Pháp vẫn đào ở điện Hòa Khiêm suốt hơn mười ngày, rồi chẳng thấy gì.",
+      "text": "Thượng thư Nguyễn Hữu Bài kiên quyết phản đối, dân gian còn truyền câu: đào mả không Bài. Nhưng người Pháp vẫn đào ở điện Hòa Khiêm suốt hơn mười ngày, rồi chẳng thấy gì.",
+      "captions": [
+        "Thượng thư Nguyễn Hữu Bài",
+        "kiên quyết phản đối,",
+        "dân gian còn truyền câu:",
+        "đào mả không Bài.",
+        "Nhưng người Pháp vẫn đào ở điện Hòa Khiêm",
+        "suốt hơn 10 ngày, rồi chẳng thấy gì."
+      ],
+      "phrases": [
+        {
+          "say": "Thượng thư Nguyễn Hữu Bài kiên quyết phản đối, dân gian còn truyền câu: đào mả không Bài.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "Nguyễn Hữu Bài phản đối"
+          }
+        },
+        {
+          "say": "Nhưng người Pháp vẫn đào ở điện Hòa Khiêm suốt hơn mười ngày, rồi chẳng thấy gì.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "kết quả đào không thấy gì"
+          }
+        }
+      ],
+      "gap_after_sec": 0.36
+    },
+    {
+      "id": "ep16-c6-s13",
+      "chapter": "c6",
       "displayText": "Còn mộ giả hay mộ thật? Có bài viết ngờ đây chỉ là mộ nghi trang. Nhưng không bài nào chỉ ra được mộ thật nằm ở đâu.",
       "spokenText": "Còn mộ giả hay mộ thật? Có bài viết ngờ đây chỉ là mộ nghi trang. Nhưng không bài nào chỉ ra được mộ thật nằm ở đâu.",
       "text": "Còn mộ giả hay mộ thật? Có bài viết ngờ đây chỉ là mộ nghi trang. Nhưng không bài nào chỉ ra được mộ thật nằm ở đâu.",
@@ -400,42 +781,42 @@
         "Còn mộ giả hay mộ thật?",
         "Có bài viết ngờ đây",
         "chỉ là mộ nghi trang.",
-        "Nhưng không bài nào chỉ",
-        "ra được mộ thật nằm ở đâu."
+        "Nhưng không bài nào chỉ ra được",
+        "mộ thật nằm ở đâu."
       ],
       "phrases": [
         {
           "say": "Còn mộ giả hay mộ thật?",
-          "pause": 0.26,
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "hoi",
-            "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "energy": 3,
+            "why": "hỏi về mộ thật mộ giả"
           }
         },
         {
           "say": "Có bài viết ngờ đây chỉ là mộ nghi trang.",
-          "pause": 0.26,
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "ghi nhận nghi ngờ"
           }
         },
         {
@@ -447,49 +828,51 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "không chỉ ra được chỗ khác"
           }
         }
       ],
-      "gap_after_sec": 0.32
+      "gap_after_sec": 0.2
     },
     {
-      "id": "ep16-c5-s8",
-      "chapter": "c5",
-      "displayText": "Thành ra điều khó hiểu nhất ở đây chưa hẳn là ngôi mộ. Mà là con số 200: ai cũng kể, không ai biết từ đâu ra.",
-      "spokenText": "Thành ra điều khó hiểu nhất ở đây chưa hẳn là ngôi mộ. Mà là con số hai trăm: ai cũng kể, không ai biết từ đâu ra.",
-      "text": "Thành ra điều khó hiểu nhất ở đây chưa hẳn là ngôi mộ. Mà là con số hai trăm: ai cũng kể, không ai biết từ đâu ra.",
+      "id": "ep16-c6-s14",
+      "chapter": "c6",
+      "displayText": "Trong tư liệu, chỉ có một con số 200 khác được nhắc tới. Theo lãnh đạo Trung tâm Bảo tồn Di tích Cố đô Huế trên Tạp chí Sông Hương, thời Nguyễn nơi đây có tới 200 lính canh bảo vệ.",
+      "spokenText": "Trong tư liệu, chỉ có một con số hai trăm khác được nhắc tới. Theo lãnh đạo Trung tâm Bảo tồn Di tích Cố đô Huế trên Tạp chí Sông Hương, thời Nguyễn nơi đây có tới hai trăm lính canh bảo vệ.",
+      "text": "Trong tư liệu, chỉ có một con số hai trăm khác được nhắc tới. Theo lãnh đạo Trung tâm Bảo tồn Di tích Cố đô Huế trên Tạp chí Sông Hương, thời Nguyễn nơi đây có tới hai trăm lính canh bảo vệ.",
       "captions": [
-        "Thành ra điều khó hiểu nhất",
-        "ở đây chưa hẳn là ngôi mộ.",
-        "Mà là con số 200: ai cũng kể,",
-        "không ai biết từ đâu ra."
+        "Trong tư liệu, chỉ có một con số 200",
+        "khác được nhắc tới. Theo lãnh đạo",
+        "Trung tâm Bảo tồn Di tích Cố đô Huế",
+        "trên Tạp chí Sông Hương,",
+        "thời Nguyễn nơi đây có tới 200 lính",
+        "canh bảo vệ."
       ],
       "phrases": [
         {
-          "say": "Thành ra điều khó hiểu nhất ở đây chưa hẳn là ngôi mộ.",
-          "pause": 0.26,
+          "say": "Trong tư liệu, chỉ có một con số hai trăm khác được nhắc tới.",
+          "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
           "top_k": 28,
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
-            "style": "ket",
+            "style": "ke",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "dẫn con số 200 có thật"
           }
         },
         {
-          "say": "Mà là con số hai trăm: ai cũng kể, không ai biết từ đâu ra.",
+          "say": "Theo lãnh đạo Trung tâm Bảo tồn Di tích Cố đô Huế trên Tạp chí Sông Hương, thời Nguyễn nơi đây có tới hai trăm lính canh bảo vệ.",
           "pause": 0.0,
           "comma": 0.18,
           "temperature": 0.86,
@@ -497,12 +880,62 @@
           "top_p": 0.94,
           "repetition_penalty": 1.2,
           "pause_scale": 1.0,
-          "speed": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ke",
+            "energy": 2,
+            "why": "200 lính canh lăng"
+          }
+        }
+      ],
+      "gap_after_sec": 0.2
+    },
+    {
+      "id": "ep16-c6-s15",
+      "chapter": "c6",
+      "displayText": "Thành ra điều khó hiểu nhất ở đây chưa hẳn là ngôi mộ đá dưới rừng thông. Mà là con số 200 người bị giết: ai cũng kể, không ai biết từ đâu ra.",
+      "spokenText": "Thành ra điều khó hiểu nhất ở đây chưa hẳn là ngôi mộ đá dưới rừng thông. Mà là con số hai trăm người bị giết: ai cũng kể, không ai biết từ đâu ra.",
+      "text": "Thành ra điều khó hiểu nhất ở đây chưa hẳn là ngôi mộ đá dưới rừng thông. Mà là con số hai trăm người bị giết: ai cũng kể, không ai biết từ đâu ra.",
+      "captions": [
+        "Thành ra điều khó hiểu nhất ở đây",
+        "chưa hẳn là ngôi mộ đá dưới rừng thông.",
+        "Mà là con số 200 người bị giết:",
+        "ai cũng kể, không ai biết từ đâu ra."
+      ],
+      "phrases": [
+        {
+          "say": "Thành ra điều khó hiểu nhất ở đây chưa hẳn là ngôi mộ đá dưới rừng thông.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
           "take": 1,
           "delivery": {
             "style": "ket",
             "energy": 2,
-            "why": "nháp, chỉnh khi thu giọng"
+            "why": "kết tập"
+          }
+        },
+        {
+          "say": "Mà là con số hai trăm người bị giết: ai cũng kể, không ai biết từ đâu ra.",
+          "pause": 0.0,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "ket",
+            "energy": 3,
+            "why": "chốt câu kết"
           }
         }
       ],
