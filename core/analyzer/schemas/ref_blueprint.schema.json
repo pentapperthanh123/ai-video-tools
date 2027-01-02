@@ -38,7 +38,7 @@
         "sfxPerMin": {
           "anyOf": [
             {
-              "minimum": 0,
+              "minimum": 0.0,
               "type": "number"
             },
             {
@@ -361,7 +361,7 @@
           "type": "string"
         },
         "fps": {
-          "exclusiveMinimum": 0,
+          "exclusiveMinimum": 0.0,
           "title": "Fps",
           "type": "number"
         },
@@ -510,7 +510,7 @@
           "type": "array"
         },
         "cutsPerMin": {
-          "minimum": 0,
+          "minimum": 0.0,
           "title": "Cutspermin",
           "type": "number"
         },
@@ -661,7 +661,7 @@
         "motion": {
           "anyOf": [
             {
-              "minimum": 0,
+              "minimum": 0.0,
               "type": "number"
             },
             {
@@ -711,7 +711,7 @@
         "wordsPerSecond": {
           "anyOf": [
             {
-              "minimum": 0,
+              "minimum": 0.0,
               "type": "number"
             },
             {
@@ -724,8 +724,8 @@
         "onScreenTextShare": {
           "anyOf": [
             {
-              "maximum": 1,
-              "minimum": 0,
+              "maximum": 1.0,
+              "minimum": 0.0,
               "type": "number"
             },
             {
@@ -769,7 +769,6 @@
       "type": "string"
     },
     "analyzer": {
-      "additionalProperties": true,
       "description": "tool versions / fallbacks used",
       "title": "Analyzer",
       "type": "object"

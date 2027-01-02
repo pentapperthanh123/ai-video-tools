@@ -6,6 +6,7 @@
 // resolve modules from video/node_modules first. Each project serves its OWN public dir
 // (projects/<slug>/<paths.public>), chosen with --project or STUDIO_PROJECT.
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -69,4 +70,37 @@ export const webpackOverride = (config) => ({
 export const makeArg = (argv) => (name, fallback = null) => {
   const i = argv.indexOf(`--${name}`);
   return i >= 0 && argv[i + 1] ? argv[i + 1] : fallback;
+};
+
+const BUNDLE_PREFIX = "huecuatui-bundle-";
+const removeDir = (dir) => {
+  try {
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 });
+  } catch (e) {
+    console.warn(`[bundle] could not remove ${dir}: ${e.message}`); // the next run sweeps it
+  }
+};
+const alive = (pid) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    return e.code === "EPERM";
+  }
+};
+
+/**
+ * Temp folder for one bundle(): pass it as `outDir`. Remotion never removes its own bundles (about 125 MB each), so this one goes
+ * when the process exits; folders left by a killed run are swept by the next. The name carries the pid, so a running render is never touched.
+ */
+export const bundleDir = () => {
+  const tmp = os.tmpdir();
+  for (const name of fs.readdirSync(tmp)) {
+    const pid = Number(new RegExp(`^${BUNDLE_PREFIX}(\\d+)-`).exec(name)?.[1]);
+    if (pid && pid !== process.pid && !alive(pid)) removeDir(path.join(tmp, name));
+  }
+  const dir = fs.mkdtempSync(path.join(tmp, `${BUNDLE_PREFIX}${process.pid}-`));
+  process.once("exit", () => removeDir(dir));
+  for (const [signal, code] of [["SIGINT", 130], ["SIGTERM", 143]]) process.once(signal, () => process.exit(code));
+  return dir;
 };

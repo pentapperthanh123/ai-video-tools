@@ -8,7 +8,7 @@ import { bundle } from "@remotion/bundler";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import fs from "node:fs";
 import path from "node:path";
-import { makeArg, webpackOverride } from "./studio-env.mjs";
+import { bundleDir, makeArg, webpackOverride } from "./studio-env.mjs";
 
 const arg = makeArg(process.argv.slice(2));
 const entry = path.resolve(arg("entry"));
@@ -22,7 +22,7 @@ if (!entry || !pub || !compId || !out) {
 fs.mkdirSync(out, { recursive: true });
 
 console.log(`Bundling ${entry} ...`);
-const serveUrl = await bundle({ entryPoint: entry, publicDir: pub, webpackOverride });
+const serveUrl = await bundle({ outDir: bundleDir(), entryPoint: entry, publicDir: pub, webpackOverride });
 const browser = await openBrowser("chrome", { chromiumOptions: { gl: "angle" } });
 try {
   const composition = await selectComposition({ serveUrl, id: compId, puppeteerInstance: browser });

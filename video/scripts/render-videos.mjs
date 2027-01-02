@@ -15,7 +15,7 @@ import { bundle } from "@remotion/bundler";
 import { getCompositions, renderMedia, selectComposition } from "@remotion/renderer";
 import fs from "node:fs";
 import path from "node:path";
-import { ENTRY_POINT, episodeDirName, makeArg, projectConfig, projectId, projectPath, publicDir, studioConfig, webpackOverride } from "./studio-env.mjs";
+import { ENTRY_POINT, bundleDir, episodeDirName, makeArg, projectConfig, projectId, projectPath, publicDir, studioConfig, webpackOverride } from "./studio-env.mjs";
 
 // "--name=value" is the same as "--name value".
 const args = process.argv.slice(2).flatMap((a) => {
@@ -109,6 +109,7 @@ const main = async () => {
 
   console.log("Bundling video compositions...");
   const serveUrl = await bundle({
+    outDir: bundleDir(),
     entryPoint: ENTRY_POINT,
     publicDir: publicDir(PROJECT),
     webpackOverride,

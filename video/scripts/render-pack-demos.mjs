@@ -3,7 +3,7 @@
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
-import { ENTRY_POINT, STUDIO_ROOT, publicDir, webpackOverride } from "./studio-env.mjs";
+import { ENTRY_POINT, STUDIO_ROOT, bundleDir, publicDir, webpackOverride } from "./studio-env.mjs";
 
 const PACK_DEMOS = [
   { id: "PackDemo-audio-visualizer", packId: "audio-visualizer" },
@@ -24,6 +24,7 @@ const targets = onlySet ? PACK_DEMOS.filter((d) => onlySet.has(d.packId)) : PACK
 const main = async () => {
   console.log(`[pack-demos] Bundling ${ENTRY_POINT}...`);
   const serveUrl = await bundle({
+    outDir: bundleDir(),
     entryPoint: ENTRY_POINT,
     publicDir: publicDir(),
     webpackOverride,

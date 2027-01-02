@@ -7,7 +7,7 @@ import { bundle } from "@remotion/bundler";
 import { openBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import fs from "node:fs";
 import path from "node:path";
-import { ENTRY_POINT, makeArg, projectId, publicDir, studioConfig, webpackOverride } from "./studio-env.mjs";
+import { ENTRY_POINT, bundleDir, makeArg, projectId, publicDir, studioConfig, webpackOverride } from "./studio-env.mjs";
 
 const COMPOSITION = "studio-render";
 const PROBE_KEY = "core.qaProbe"; // = GEOMETRY_PROBE_KEY / GEOMETRY_LOG_PREFIX in core/engine/universal/GeometryProbe.tsx
@@ -30,7 +30,7 @@ const main = async () => {
   const batch = JSON.parse(fs.readFileSync(batchFile, "utf8"));
   fs.mkdirSync(publicDir(PROJECT), { recursive: true });
   console.log("Bundling studio-render...");
-  const serveUrl = await bundle({ entryPoint: ENTRY_POINT, publicDir: publicDir(PROJECT), webpackOverride, onProgress: () => undefined });
+  const serveUrl = await bundle({ outDir: bundleDir(), entryPoint: ENTRY_POINT, publicDir: publicDir(PROJECT), webpackOverride, onProgress: () => undefined });
   const puppeteerInstance = await openBrowser("chrome", { chromiumOptions });
   let failed = 0;
   try {

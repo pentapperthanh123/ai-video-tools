@@ -11,7 +11,7 @@ import { bundle } from "@remotion/bundler";
 import { getCompositions, renderStill, selectComposition } from "@remotion/renderer";
 import fs from "node:fs";
 import path from "node:path";
-import { ENTRY_POINT, STUDIO_ROOT, makeArg, projectConfig, projectId, projectPath, publicDir, webpackOverride } from "./studio-env.mjs";
+import { ENTRY_POINT, STUDIO_ROOT, bundleDir, makeArg, projectConfig, projectId, projectPath, publicDir, webpackOverride } from "./studio-env.mjs";
 
 const args = process.argv.slice(2);
 const arg = makeArg(args);
@@ -64,6 +64,7 @@ const writeState = (state) => {
 const main = async () => {
   console.log("Bundling...");
   const serveUrl = await bundle({
+    outDir: bundleDir(),
     entryPoint: ENTRY_POINT,
     publicDir: publicDir(PROJECT),
     webpackOverride,
