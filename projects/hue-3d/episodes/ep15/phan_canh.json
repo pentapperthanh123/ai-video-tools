@@ -591,7 +591,7 @@
     },
     {
       "id": "tran_1904",
-      "loi": "Trận cuối cùng là năm một nghìn chín trăm linh bốn, thời vua Thành Thái.",
+      "loi": "Trận cuối cùng là năm một nghìn chín trăm linh bốn, theo lời kể ông Phạm Khắc Hòe, thời vua Thành Thái.",
       "kieu": "thoi_gian",
       "viec": [
         {
@@ -615,8 +615,33 @@
       "tieng": "chân voi, đám đông rì rầm"
     },
     {
+      "id": "nam_voi_chay",
+      "loi": "Quan quân đưa lần lượt năm con voi đực vào sân, con nào thấy hổ cũng sợ bỏ chạy.",
+      "kieu": "dong_vang",
+      "viec": [
+        {
+          "luc": "năm con voi đực",
+          "gi": "Năm con voi kéo vào sân, hổ gầm trước mặt"
+        },
+        {
+          "luc": "sợ bỏ chạy",
+          "gi": "Cả năm con quay đầu chạy ngược về phía tường",
+          "dong_tac": "voi xoay mình, bốn chân chạy nước rút, lính hai bên há miệng"
+        }
+      ],
+      "nguoi": [
+        "2 lính cầm giáo",
+        "người xem kín mặt tường"
+      ],
+      "noi": "giữa sân, sau lưng con hổ",
+      "co": "toan",
+      "anh_sang": "day",
+      "tieng": "hổ gầm, chân voi chạy",
+      "nguon": "s10"
+    },
+    {
       "id": "di_ngang",
-      "loi": "Voi thản nhiên đi ngang trước mặt hổ.",
+      "loi": "Mãi đến khi dắt ra một con voi cái, nó thản nhiên đi ngang trước mặt hổ.",
       "kieu": "doi_lap",
       "viec": [
         {
@@ -717,7 +742,7 @@
     },
     {
       "id": "ep_tuong",
-      "loi": "Voi rống lên, chạy tới tường, ép hổ vào đó.",
+      "loi": "Voi rống lên, chạy tới tường, ép hổ vào thành đến nghẹt thở rồi giẫm chết.",
       "kieu": "hanh_dong",
       "viec": [
         {
@@ -731,6 +756,11 @@
         {
           "luc": "ép hổ",
           "gi": "Voi húc đầu ghì hổ vào tường gạch, bụi bung ra"
+        },
+        {
+          "luc": "giẫm chết",
+          "gi": "Voi nhấc một chân trước nện xuống, hổ nằm lả ở chân tường, bụi che; không máu",
+          "dong_tac": "đầu voi ghì tới, một chân trước nhấc cao rồi nện xuống"
         }
       ],
       "nguoi": [

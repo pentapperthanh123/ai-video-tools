@@ -72,6 +72,14 @@
       "publisher": "Saigoneer",
       "date": "2014-10-31",
       "url": "https://saigoneer.com/vietnam-heritage/3041-hu-citadel-s-colosseum-where-tigers-and-elephants-battled-to-the-death"
+    },
+    {
+      "id": "s10",
+      "author": "",
+      "title": "Hổ Quyền và những trận đấu sinh tử giữa hổ và voi",
+      "publisher": "VnEconomy",
+      "date": "",
+      "url": "https://vneconomy.vn/ho-quyen-va-nhung-tran-dau-sinh-tu-giua-ho-va-voi.htm"
     }
   ],
   "facts": [
@@ -165,14 +173,15 @@
     },
     {
       "chapter": "c7",
-      "claim": "Trận cuối năm 1904 thời vua Thành Thái: voi thản nhiên đi ngang trước hổ, vua khen, hổ nhảy lên trán voi, bị hất xuống, nhảy lên lần nữa, voi rống chạy tới tường ép hổ; voi thắng",
+      "claim": "Trận cuối năm 1904 thời vua Thành Thái, theo lời kể Phạm Khắc Hòe: năm con voi đực lần lượt ra sân đều sợ hổ bỏ chạy; con voi cái thản nhiên đi ngang trước hổ, vua khen, hổ nhảy lên trán voi, bị hất xuống, nhảy lên lần nữa, voi rống chạy tới tường ép hổ nghẹt thở rồi giẫm chết",
       "sources": [
-        "s2",
+        "s10",
         "s4",
-        "s6"
+        "s6",
+        "s2"
       ],
       "status": "verified",
-      "note": "Nguyễn Đắc Xuân và VnExpress đều dẫn Phan Thuận An, Quần thể di tích Huế (NXB Trẻ 2007, tr. 293–299)."
+      "note": "VnEconomy dẫn Phạm Khắc Hòe, Kể chuyện vua quan nhà Nguyễn: có năm voi đực bỏ chạy, ép nghẹt thở, giẫm chết. VnExpress và Nguyễn Đắc Xuân dẫn Phan Thuận An, Quần thể di tích Huế (NXB Trẻ 2007, tr. 293–299): cũng voi cái, ép tường và giẫm chết, không nhắc năm voi đực. Vì vậy lời phải giữ “theo lời kể ông Phạm Khắc Hòe”."
     },
     {
       "chapter": "c8",

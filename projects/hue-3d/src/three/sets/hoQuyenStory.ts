@@ -322,6 +322,19 @@ export const buildHoQuyenStory = (st: Places, A: Arena, M: { readonly la: THREE.
       const k = smoother(clamp01((t - m.in) / (m.end - m.in))); ele([lerp(-10.5, -3.3, k), 0, -9.6], PI / 2 - 0.12, { gait: k < 0.98 ? "walk" : "stand", trunk: 0.5 * ramp(t, m.in + 0.6, 0.5), rate: 1.15 }, { expr: "stern" }, 1.15); all.group.visible = true; all.pose(t, 0.35 + 0.5 * ramp(t, m.king - 0.2, 0.3)); south.group.visible = true; south.pose(t, 0.5);
       tiger([3.1, 0, -10.4], -1.35, { gait: t > m.king ? "roar" : "crouch", mood: "angry", open: 0.5 + 0.5 * ramp(t, m.king, 0.3), ears: 1 }, 1.75); king(); P("linh", 9, [1.5, HQ.STAND, -24.9], { hands: "spear", left: true });
     },
+    nam_voi_chay: (m) => {
+      // one after another they walk in from the far wall; each sees the tiger, turns and runs back
+      const roar = ramp(t, m.run - 0.2, 0.25);
+      tiger([0, 0, -4.6 + 0.5 * roar], 0.08 * Math.sin(t * 7), { gait: roar > 0.3 ? "roar" : "crouch", mood: "angry", open: 0.3 + (0.35 + 0.35 * Math.sin(t * 10)) * roar, ears: 1, rate: 1.3 }, 1.55);
+      pets.forEach((e, i) => {
+        const order = [2, 0, 4, 1, 3].indexOf(i), stop = 3.4 + (i % 2) * 2.2, come = clamp01((t - m.a + 1.0 - order * 0.3) / 1.9), go = m.run + order * 0.09, turn = smoother(clamp01((t - go) / 0.34)), run = Math.max(0, t - go - 0.14);
+        show(e.group, [(i - 2) * (2.0 + 0.14 * run), 0, Math.min(18.6 - (i % 2), lerp(15, stop, come) + 9.5 * run)], PI + (i < 2 ? -1 : 1) * (PI - 0.07 * Math.abs(i - 2)) * turn, 1.0);
+        e.pose((t + i * 0.4) * (1 + 0.9 * turn), come < 1 || turn > 0.1);
+      });
+      P("linh", 0, [-7.2, 0, 11.5], { yaw: PI - 0.4, hands: "spear", expr: "shock" });
+      P("linh", 1, [7.2, 0, 11.5], { yaw: PI + 0.4, hands: "spear", left: true, expr: "shock" });
+      all.group.visible = true; all.pose(t, 0.7); south.group.visible = true; south.pose(t, 0.6);
+    },
     di_ngang: (m) => {
       const k = (t - m.a) / (m.end - m.a); ele([lerp(-5.2, 0.9, k), 0, -0.9], PI / 2, { gait: "walk", trunk: 0.25, look: [0, 0.14], rate: 1.05 }, { expr: "grin" }); tiger([1.0, 0, 3.0], -1.0 + 0.06 * Math.sin(t * 4), { gait: "roar", mood: "angry", open: 0.5 + 0.35 * Math.abs(Math.sin(t * 5)), look: [-0.35 + 0.2 * k, 0.16], ears: 1 }, 1.4); all.group.visible = true; all.pose(t, 0.3);
     },
@@ -346,9 +359,12 @@ export const buildHoQuyenStory = (st: Places, A: Arena, M: { readonly la: THREE.
       if (t < m.jump) tiger(from, PI, { ...o, gait: "crouch", look: [0, 0.35] }); else if (!on) tiger(q.p, PI, { ...o, gait: "leap", pitch: q.pitch * 0.8, look: [0, 0.1] }); else tiger([goal[0] + sh, goal[1] + 0.05, goal[2]], PI + sh, { ...o, gait: "cling", pitch: 0.6, look: [0, -0.1 + 0.1 * Math.sin(t * 19)] }); all.group.visible = true; all.pose(t, 1); south.group.visible = true; south.pose(t, 1);
     },
     ep_tuong: (m) => {
-      const k = clamp01((t - m.run) / (m.pin - m.run)), pin = ramp(t, m.pin - 0.05, 0.25), butt = 0.25 * hop(t, m.pin + 0.15, 0.35), re = lerp(5.2, 14.9, k ** 1.1) + 0.5 * pin + butt, rt = lerp(13.2, 20.0, clamp01((t - m.run + 0.1) / (m.pin - m.run))) + 0.25 * pin;
-      ele(diag(re), DIAG, { gait: k > 0 && k < 1 ? "run" : "stamp", mood: "angry", trunk: t < m.run ? 1 : lerp(0.6, -0.5, pin), pitch: t < m.run ? 0.1 : 0, look: [0, -0.2 * pin], hurt: 3 }, { expr: "stern", bow: 0.25, hands: "reach", at: [-0.2, 1.05, 0.5], at2: [0.2, 1.05, 0.5] });
-      tiger(diag(rt, 0.35 * Math.sin(t * 6) * (1 - pin) + 0.5 * pin, 0), DIAG + PI - 0.25 * pin, { gait: pin > 0.4 ? "strain" : k > 0 ? "walk" : "crouch", mood: "angry", open: 1, rate: 2.2, look: [0, 0.15 + 0.1 * pin], ears: 1, pitch: 0.42 * pin, hurt: pin > 0.5 ? 3 : 2 }); all.group.visible = true; all.pose(t, 0.5 + 0.5 * pin);
+      // seen from the side: run, brow against the tiger on the wall, one front leg up and down. The tiger sinks behind the dust; nothing is shown of the blow itself
+      const k = clamp01((t - m.run) / (m.pin - m.run)), pin = ramp(t, m.pin - 0.05, 0.2), down = ramp(t, m.stomp - 0.28, 0.25), foot = ramp(t, m.stomp - 0.3, 0.3) * (1 - ramp(t, m.stomp + 0.06, 0.09));
+      const push = 0.12 * Math.sin((t - m.pin) * 9) * pin * (1 - down), re = lerp(10.5, 17.0, k ** 1.1) + push + 0.35 * down, rt = lerp(15.6, 20.1, clamp01((t - m.run + 0.1) / (m.pin - m.run)));
+      ele(diag(re), DIAG, { gait: k > 0 && k < 1 ? "run" : "stamp", mood: "angry", trunk: t < m.run ? 1 : lerp(0.6, -0.35, pin), pitch: t < m.run ? 0.1 : 0.1 * foot, look: [0, -0.22 * pin * (1 - foot)], hurt: 3, ...(pin > 0.5 ? { foot } : {}) }, { expr: "stern", bow: 0.25, hands: "reach", at: [-0.2, 1.05, 0.5], at2: [0.2, 1.05, 0.5] });
+      tiger(diag(rt, 0.3 * Math.sin(t * 6) * (1 - pin) + 0.25 * pin, 0.5 * pin * (1 - down)), DIAG + PI - 0.25 * pin - 0.9 * down, { gait: down > 0.5 ? "lie" : pin > 0.4 ? "strain" : k > 0 ? "walk" : "crouch", mood: down > 0.5 ? "dizzy" : "angry", open: down > 0.5 ? 0.25 : 0.7 + 0.3 * Math.sin(t * 13), rate: 2.2, look: [0.3 * Math.sin(t * 15) * pin * (1 - down), 0.2], ears: down > 0.5 ? 0 : 1, pitch: (1 - down) * 0.62 * pin, hurt: pin > 0.5 ? 3 : 2 });
+      all.group.visible = true; all.pose(t, 0.5 + 0.5 * pin);
     },
     voi_thang: (m) => {
       const win = ramp(t, m.a, 0.3); ele(diag(13.6), DIAG, { gait: "stamp", mood: "calm", trunk: lerp(0.3, 0.78, win), pitch: 0.12 * win, rate: 0.9, hurt: 3 }, { hands: "up", k: 0.7 + 0.3 * Math.sin(t * 9), noSpear: true, expr: "laugh" }); tiger(diag(17.2, -0.5), DIAG + 1.0, { gait: "lie", mood: "dizzy", open: 0.3, look: [-0.5, 0], hurt: 3 }, 1.15); all.group.visible = true; all.pose(t, 1);

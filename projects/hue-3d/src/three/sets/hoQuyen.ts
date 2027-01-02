@@ -40,7 +40,7 @@ const arena = (G0: THREE.Group): Arena => {
   const G = new THREE.Group(), ground = new Batch(); G0.add(G);
   ground.add(new THREE.CircleGeometry(23.3, 64).rotateX(-Math.PI / 2), lam("hq:lawn", () => ({ map: rep(grassHD(), 9, 9), color: "#dcc9b6" }))).add(new THREE.RingGeometry(2.7, 3.15, 56).rotateX(-Math.PI / 2).translate(0, 0.03, 0), flat("#d8caa6"));
   const go = new THREE.PlaneGeometry(260, 260, 1, 1).rotateX(-Math.PI / 2).translate(0, -0.06, 0), uv = go.getAttribute("uv") as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 52, uv.getY(i) * 52);
-  ground.add(go, GRASS()).add(boxC(0, -0.05, 45.5, 5.4, 0.06, 37).rotateY(GATE * RAD), flat("#d9bb85"));
+  ground.add(go, GRASS()).add(boxC(0, -0.05, 47.5, 5.4, 0.06, 33).rotateY(GATE * RAD), flat("#d9bb85"));
   ground.build(G, { cast: false, receive: true });
   const still = (n: string) => !n.startsWith("HQ_Door"), now = hoQuyenPart(0, still), then = hoQuyenPart(0, still, true), fixed = new THREE.Group(); G.add(now, then, fixed);
   const f = new Batch(), bk = BRICK(); for (const [x, z] of [[-3.5, -24.6], [3.5, -24.6], [-3.5, -28.6], [3.5, -28.6]]) parasol(f, x, z, 3.5, 1.15, C.yellow, HQ.STAND); for (const s of [-1, 1]) standard(f, s * 4.4, -24.1, 2.7, HQ.STAND); f.build(fixed);

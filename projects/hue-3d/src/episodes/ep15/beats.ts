@@ -22,16 +22,16 @@ export const BEATS = {
   c5_bo_chay: 51.706, // voi quay đầu chạy
   c6_suc_manh: 55.012, // voi ngự bên cờ vua
   c6_cai_ac: 56.613, // bóng hổ lớn trùm lên
-  c7_di_ngang: 62.886, // voi đi ngang trước mặt hổ
-  c7_nhay_1: 66.131, // hổ nhảy lên trán voi lần một
-  c7_hat_xuong: 67.749, // voi hất hổ văng ra
-  c7_nhay_2: 69.38, // lần hai
-  c7_ep_tuong: 71.569, // voi ép hổ vào chân tường
-  c7_voi_thang: 72.597, // voi giơ vòi
-  c8_voi_re: 74.887, // cổng điện Voi Ré
-  c8_chuong_trong: 79.444, // năm cửa chuồng mở trống
-  c9_la_ma: 82.162, // hai đấu trường cạnh nhau
-  c9_thua_roi: 85.261, // con dấu: ĐÃ THUA RỒI
+  c7_di_ngang: 70.226, // voi đi ngang trước mặt hổ
+  c7_nhay_1: 73.541, // hổ nhảy lên trán voi lần một
+  c7_hat_xuong: 75.159, // voi hất hổ văng ra
+  c7_nhay_2: 76.79, // lần hai
+  c7_ep_tuong: 78.969, // voi ép hổ vào chân tường
+  c7_voi_thang: 81.037, // voi giơ vòi
+  c8_voi_re: 83.327, // cổng điện Voi Ré
+  c8_chuong_trong: 87.884, // năm cửa chuồng mở trống
+  c9_la_ma: 90.602, // hai đấu trường cạnh nhau
+  c9_thua_roi: 93.701, // con dấu: ĐÃ THUA RỒI
 } as const;
 
 export const CHAPTERS = [
@@ -41,7 +41,7 @@ export const CHAPTERS = [
   { id: "c4", title: "Xây Hổ Quyền", start: 26.225, end: 34.74 },
   { id: "c5", title: "Trận đấu không cân", start: 34.74, end: 52.43 },
   { id: "c6", title: "Sao phải ép hổ thua?", start: 52.43, end: 58.815 },
-  { id: "c7", title: "Trận cuối 1904", start: 58.815, end: 73.355 },
-  { id: "c8", title: "Nơi thờ voi chiến", start: 73.355, end: 80.555 },
-  { id: "c9", title: "Đấu trường La Mã?", start: 80.555, end: 86.375 },
+  { id: "c7", title: "Trận cuối 1904", start: 58.815, end: 81.795 },
+  { id: "c8", title: "Nơi thờ voi chiến", start: 81.795, end: 88.995 },
+  { id: "c9", title: "Đấu trường La Mã?", start: 88.995, end: 94.815 },
 ] as const;

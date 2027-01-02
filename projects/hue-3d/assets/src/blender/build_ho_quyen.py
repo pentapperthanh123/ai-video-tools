@@ -380,7 +380,7 @@ def ho_quyen() -> None:
             fr.tube([(s * 1.5, H_OUT, 24.4), (s * 1.5, 7.0, 24.4)], 0.12, "HQ_WoodRed", M, 12)
             fr.tube([(s * 1.5, 5.1, 24.4), (s * 1.5, 5.1, 23.8)], 0.07, "HQ_WoodRed", M, 8)
         fr.box(0, rail - 0.05, 21.96, 2 * w + 0.6, 0.2, 0.28, "HQ_WoodDark", M, 0.02)
-        fr.box(0, h + 0.09, 22.5 + 0.2 * h * 0.2, 2 * w + 0.5, 0.18, 0.5, "HQ_Stone", M, 0.02) if not vault else None
+        fr.box(0, h + 0.078, 22.5 + 0.2 * h * 0.2, 2 * w + 0.5, 0.18, 0.5, "HQ_Stone", M, 0.02) if not vault else None
         fr.tube([(-1.8, 7.02, 24.4), (1.8, 7.02, 24.4)], 0.13, "HQ_WoodRed", M, 12)
         fr.tube([(0, 7.28, 21.74), (0, 7.2, 24.4), (0, 6.5, 27.1)], [0.08, 0.11, 0.12], "HQ_WoodRed", M, 12)
         for k in range(5):  # chấn song gỗ trên lỗ thông nóc chuồng

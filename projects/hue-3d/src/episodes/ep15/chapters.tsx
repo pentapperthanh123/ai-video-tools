@@ -12,7 +12,7 @@ const TOP = 320, SUB = 430;
 
 export const Chapters: React.FC = () => {
   const t = useT();
-  const s = { mo: at("mo_dau"), thua: at("ho_thua"), thuyen: at("thuyen_12"), phap: at("phap"), bay: at("voi_ho"), vang: at("bai_vang"), dut: at("dut_day"), boi: at("boi_thuyen"), sao: at("cam_sao"), xay: at("xay"), rong: at("rong_44"), ngoi: at("vua_ngoi"), can: at("khong_can"), doi: at("bo_doi"), chung: at("nhan_chung"), anh: at("hai_nguoi_anh"), coc: at("buoc_coc"), chay: at("bo_chay"), phai: at("sao_phai"), vua: at("voi_vua"), ac: at("ho_ac"), t1904: at("tran_1904"), khen: at("vua_khen"), nhay1: at("nhay_1"), nhay2: at("nhay_2"), ep: at("ep_tuong"), thang: at("voi_thang"), duong: at("duong_400"), tho: at("dien_tho"), trong: at("chuong_trong"), la: at("la_ma"), ket: at("ket") };
+  const s = { mo: at("mo_dau"), thua: at("ho_thua"), thuyen: at("thuyen_12"), phap: at("phap"), bay: at("voi_ho"), vang: at("bai_vang"), dut: at("dut_day"), boi: at("boi_thuyen"), sao: at("cam_sao"), xay: at("xay"), rong: at("rong_44"), ngoi: at("vua_ngoi"), can: at("khong_can"), doi: at("bo_doi"), chung: at("nhan_chung"), anh: at("hai_nguoi_anh"), coc: at("buoc_coc"), chay: at("bo_chay"), phai: at("sao_phai"), vua: at("voi_vua"), ac: at("ho_ac"), t1904: at("tran_1904"), ngang: at("di_ngang"), khen: at("vua_khen"), nhay1: at("nhay_1"), nhay2: at("nhay_2"), ep: at("ep_tuong"), thang: at("voi_thang"), duong: at("duong_400"), tho: at("dien_tho"), trong: at("chuong_trong"), la: at("la_ma"), ket: at("ket") };
   const tVoiDau = say("voi đấu"), tNuoc = say("bơi thẳng"), tNanh = say("bẻ nanh"), tMong = say("rút móng");
   return (
     <>
@@ -58,11 +58,15 @@ export const Chapters: React.FC = () => {
       <Pill x={W / 2} y={SUB + 20} at={say("cái ác")} until={s.ac.b} size={54} bg={RED}>Cái ác</Pill>
 
       {/* c7 */}
-      <NameBoard names={[{ at: say("một nghìn chín trăm"), text: "1904", sub: "Trận cuối cùng", bg: PAPER, fg: INK }]} until={s.t1904.b} y={TOP + 30} w={620} />
+      <NameBoard names={[{ at: say("một nghìn chín trăm"), text: "1904", sub: "Lời kể ông Phạm Khắc Hòe", bg: PAPER, fg: INK }]} until={s.t1904.b} y={TOP + 30} w={680} />
+      <Pill x={W / 2} y={TOP} at={say("năm con voi")} until={say("con nào")} size={56} bg={INK}>5 CON VOI ĐỰC</Pill>
+      <Pill x={W / 2} y={TOP} at={say("sợ bỏ chạy")} until={s.ngang.a} size={56} bg={RED}>ĐỀU BỎ CHẠY!</Pill>
+      <Pill x={W / 2} y={TOP} at={say("voi cái")} until={s.khen.a} size={56} bg={GOLD} fg={INK}>VOI CÁI ĐỐI MẶT</Pill>
       <Pill x={W / 2} y={TOP} at={say("khen voi")} until={s.khen.b} size={62} bg={GOLD} fg={INK}>Voi gan dạ!</Pill>
       <Pill x={W / 2} y={TOP} at={say("trán voi")} until={s.nhay1.b} size={72} bg={RED}>Lần 1</Pill>
       <Pill x={W / 2} y={TOP} at={say("lần nữa")} until={s.nhay2.b} size={72} bg={RED}>Lần 2</Pill>
-      <Big at={s.thang.a + 0.05} until={s.thang.b} y={TOP + 20} size={140} color={GOLD}>VOI THẮNG</Big>
+      <Pill x={W / 2} y={TOP} at={say("nghẹt thở")} until={s.thang.a} size={52} bg={RED}>ÉP TƯỜNG · GIẪM CHẾT</Pill>
+      <Big at={s.thang.a + 0.05} until={s.thang.b} y={TOP} size={120} color={GOLD}>VOI THẮNG</Big>
 
       {/* c8 */}
       <Big at={say("bốn trăm")} until={say("điện Voi Ré") - 0.05} y={TOP + 20} size={150} color={GOLD}>~400 MÉT</Big>

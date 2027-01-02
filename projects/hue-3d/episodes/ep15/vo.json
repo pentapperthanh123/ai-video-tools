@@ -552,23 +552,28 @@
     {
       "id": "ep15-c7-s8",
       "chapter": "c7",
-      "displayText": "Trận cuối cùng là năm 1904, thời vua Thành Thái. Voi thản nhiên đi ngang trước mặt hổ. Vua vừa khen voi gan dạ, hổ nhảy phắt lên trán voi. Voi lắc mạnh, hất xuống. Hổ lại nhảy lên lần nữa. Voi rống lên, chạy tới tường, ép hổ vào đó. Voi thắng.",
-      "spokenText": "Trận cuối cùng là năm một nghìn chín trăm linh bốn, thời vua Thành Thái. Voi thản nhiên đi ngang trước mặt hổ. Vua vừa khen voi gan dạ, hổ nhảy phắt lên trán voi. Voi lắc mạnh, hất xuống. Hổ lại nhảy lên lần nữa. Voi rống lên, chạy tới tường, ép hổ vào đó. Voi thắng.",
-      "text": "Trận cuối cùng là năm một nghìn chín trăm linh bốn, thời vua Thành Thái. Voi thản nhiên đi ngang trước mặt hổ. Vua vừa khen voi gan dạ, hổ nhảy phắt lên trán voi. Voi lắc mạnh, hất xuống. Hổ lại nhảy lên lần nữa. Voi rống lên, chạy tới tường, ép hổ vào đó. Voi thắng.",
+      "displayText": "Trận cuối cùng là năm 1904, theo lời kể ông Phạm Khắc Hòe, thời vua Thành Thái. Quan quân đưa lần lượt năm con voi đực vào sân, con nào thấy hổ cũng sợ bỏ chạy. Mãi đến khi dắt ra một con voi cái, nó thản nhiên đi ngang trước mặt hổ. Vua vừa khen voi gan dạ, hổ nhảy phắt lên trán voi. Voi lắc mạnh, hất xuống. Hổ lại nhảy lên lần nữa. Voi rống lên, chạy tới tường, ép hổ vào thành đến nghẹt thở rồi giẫm chết. Voi thắng.",
+      "spokenText": "Trận cuối cùng là năm một nghìn chín trăm linh bốn, theo lời kể ông Phạm Khắc Hòe, thời vua Thành Thái. Quan quân đưa lần lượt năm con voi đực vào sân, con nào thấy hổ cũng sợ bỏ chạy. Mãi đến khi dắt ra một con voi cái, nó thản nhiên đi ngang trước mặt hổ. Vua vừa khen voi gan dạ, hổ nhảy phắt lên trán voi. Voi lắc mạnh, hất xuống. Hổ lại nhảy lên lần nữa. Voi rống lên, chạy tới tường, ép hổ vào thành đến nghẹt thở rồi giẫm chết. Voi thắng.",
+      "text": "Trận cuối cùng là năm một nghìn chín trăm linh bốn, theo lời kể ông Phạm Khắc Hòe, thời vua Thành Thái. Quan quân đưa lần lượt năm con voi đực vào sân, con nào thấy hổ cũng sợ bỏ chạy. Mãi đến khi dắt ra một con voi cái, nó thản nhiên đi ngang trước mặt hổ. Vua vừa khen voi gan dạ, hổ nhảy phắt lên trán voi. Voi lắc mạnh, hất xuống. Hổ lại nhảy lên lần nữa. Voi rống lên, chạy tới tường, ép hổ vào thành đến nghẹt thở rồi giẫm chết. Voi thắng.",
       "captions": [
         "Trận cuối cùng là năm 1904,",
+        "theo lời kể ông Phạm Khắc Hòe,",
         "thời vua Thành Thái.",
-        "Voi thản nhiên đi ngang trước mặt hổ.",
+        "Quan quân đưa lần lượt năm con voi đực",
+        "vào sân, con nào thấy hổ cũng sợ bỏ chạy.",
+        "Mãi đến khi dắt ra một con voi cái,",
+        "nó thản nhiên đi ngang trước mặt hổ.",
         "Vua vừa khen voi gan dạ,",
         "hổ nhảy phắt lên trán voi.",
         "Voi lắc mạnh, hất xuống.",
         "Hổ lại nhảy lên lần nữa.",
         "Voi rống lên, chạy tới tường,",
-        "ép hổ vào đó. Voi thắng."
+        "ép hổ vào thành đến nghẹt thở",
+        "rồi giẫm chết. Voi thắng."
       ],
       "phrases": [
         {
-          "say": "Trận cuối cùng là năm một nghìn chín trăm linh bốn, thời vua Thành Thái.",
+          "say": "Trận cuối cùng là năm một nghìn chín trăm linh bốn, theo lời kể ông Phạm Khắc Hòe, thời vua Thành Thái.",
           "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
@@ -585,7 +590,24 @@
           }
         },
         {
-          "say": "Voi thản nhiên đi ngang trước mặt hổ.",
+          "say": "Quan quân đưa lần lượt năm con voi đực vào sân, con nào thấy hổ cũng sợ bỏ chạy.",
+          "pause": 0.24,
+          "comma": 0.18,
+          "temperature": 0.86,
+          "top_k": 28,
+          "top_p": 0.94,
+          "repetition_penalty": 1.2,
+          "pause_scale": 1.0,
+          "speed": 1.03,
+          "take": 1,
+          "delivery": {
+            "style": "bat_ngo",
+            "energy": 3,
+            "why": "bổ sung lời kể Phạm Khắc Hòe"
+          }
+        },
+        {
+          "say": "Mãi đến khi dắt ra một con voi cái, nó thản nhiên đi ngang trước mặt hổ.",
           "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,
@@ -653,7 +675,7 @@
           }
         },
         {
-          "say": "Voi rống lên, chạy tới tường, ép hổ vào đó.",
+          "say": "Voi rống lên, chạy tới tường, ép hổ vào thành đến nghẹt thở rồi giẫm chết.",
           "pause": 0.24,
           "comma": 0.18,
           "temperature": 0.86,

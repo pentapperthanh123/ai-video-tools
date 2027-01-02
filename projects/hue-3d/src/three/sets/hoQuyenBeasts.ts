@@ -274,7 +274,7 @@ export type Tiger = ReturnType<typeof makeTiger>;
 void PAW;
 
 // ---------------------------------------------------------------- elephant
-export type ElePose = { readonly gait?: "stand" | "walk" | "run" | "stamp"; readonly mood?: "calm" | "angry" | "fear"; /** -1 = hangs, 0 = as drawn, 1 = raised over the brow */ readonly trunk?: number; readonly look?: readonly [number, number]; readonly pitch?: number; readonly rate?: number; /** wounds 0..3 */ readonly hurt?: number };
+export type ElePose = { readonly gait?: "stand" | "walk" | "run" | "stamp"; readonly mood?: "calm" | "angry" | "fear"; /** -1 = hangs, 0 = as drawn, 1 = raised over the brow */ readonly trunk?: number; readonly look?: readonly [number, number]; readonly pitch?: number; readonly rate?: number; /** wounds 0..3 */ readonly hurt?: number; /** 0..1: the near front leg is lifted to come down on something */ readonly foot?: number };
 /** the royal elephant of EP14 with its own trunk (it can be raised), eyes that show fear or anger, and a run */
 export const makeWarElephant = () => {
   const e = makeElephant(), group = new THREE.Group(), tilt = new THREE.Group(); group.add(tilt); tilt.add(e.group);
@@ -300,7 +300,7 @@ export const makeWarElephant = () => {
     const gait = o.gait ?? "stand", mood = o.mood ?? "calm", rate = o.rate ?? 1; e.pose(t, gait !== "stand");
     const w = t * (gait === "run" ? 11.5 : gait === "stamp" ? 7 : 5) * rate;
     if (gait === "run" || gait === "walk") { const A = gait === "run" ? 0.62 : 0.24; legs.forEach((l, i) => { l.rotation.x = A * Math.sin(w + (i === 0 || i === 3 ? 0 : Math.PI)); }); }
-    if (gait === "stamp") legs.forEach((l, i) => { l.rotation.x = i < 2 ? -0.55 * Math.max(0, Math.sin(w + i * Math.PI)) : 0; });
+    if (o.foot !== undefined) legs.forEach((l, i) => { l.rotation.x = i === 0 ? -1.05 * (o.foot ?? 0) : 0; }); else if (gait === "stamp") legs.forEach((l, i) => { l.rotation.x = i < 2 ? -0.55 * Math.max(0, Math.sin(w + i * Math.PI)) : 0; });
     tilt.position.y = (gait === "run" ? 0.11 * Math.abs(Math.sin(w)) : 0) + 1.27 * Math.sin(Math.max(0, o.pitch ?? 0)); // rears on its hind feet: they stay on the ground
     tilt.rotation.x = -(o.pitch ?? 0) + (gait === "run" ? 0.045 * Math.sin(w * 2) : 0);
     head.rotation.x += -(o.look?.[1] ?? 0); head.rotation.y += o.look?.[0] ?? 0;

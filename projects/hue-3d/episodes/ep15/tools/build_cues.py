@@ -6,7 +6,7 @@ EP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(EP.parents[1] / "scripts"))
 from episode_sound import DUCKING, CueBoard, Marks  # noqa: E402
 
-DUCKING["ratio"] = 1.75  # nhạc tập này to hơn mức chung 4 dB, nên lúc có lời phải nhường thêm một chút
+DUCKING["ratio"] = 1.95  # nhạc tập này to hơn mức chung 4 dB, nên lúc có lời phải nhường thêm một chút
 M = Marks(EP.name)
 CH, C = M.chapters, CueBoard(M)
 at, hero, ui, stamp, bed = C.said, C.hero, C.ui, C.stamp, C.bed
@@ -100,8 +100,11 @@ ui("c7_ho_rinh", at("Trận cuối") + 0.9, "own/growl_3", -12.0, x=380, how="st
 ui("c7_ho_gam_1", at("Thành Thái") + 0.05, "own/big_roar_2", -13.0, x=380, how="start")
 ui("c7_dan_ri_ram", at("Thành Thái") - 0.2, "own/crowd_2", -16.0, how="start")
 ui("c7_gam_gu", at("đi ngang") - 0.1, "own/snarl", -12.0, x=640, how="start")
-ui("c7_voi_buoc", at("Voi thản nhiên") + 0.02, "own/elephant_walk", -12.0, x=640, how="start")
-ui("c7_voi_phi", at("Voi thản nhiên") + 0.3, "own/snort_1", -13.0, x=700, how="start")
+ui("c7_voi_buoc", at("nó thản nhiên") + 0.02, "own/elephant_walk", -12.0, x=640, how="start")
+ui("c7_voi_phi", at("nó thản nhiên") + 0.3, "own/snort_1", -13.0, x=700, how="start")
+ui("c7_nam_voi_vao", at("năm con voi") - 0.3, "own/elephant_walk", -15.0, how="start")
+ui("c7_ho_doa", at("thấy hổ") - 0.05, "own/roar_1", -12.5, how="start")
+ui("c7_nam_voi_chay", at("thấy hổ") + 0.25, "own/run_away", -12.0, how="start")
 ui("c7_khen", at("khen voi"), "own/crowd_1", -15.5, how="start")
 ui("c7_phong_1", at("nhảy phắt") + 0.05, "own/roar_2", -12.5, how="start")
 ui("c7_ho_chay", at("hổ nhảy phắt") - 0.1, "own/paws_run", -13.0, x=420, how="start")
@@ -118,6 +121,7 @@ ui("c7_voi_rong", at("Voi rống") - 0.03, "own/war_trumpet", -10.0, how="start"
 ui("c7_voi_chay", at("chạy tới") - 0.05, "own/elephant_steps", -11.0, how="start")
 hero("c7_ep_tuong", at("ép hổ vào") + 0.1, "own/wall_hit", -8.5)
 ui("c7_ho_bi_ep", at("ép hổ vào") + 0.22, "own/roar_3", -12.5, x=640, how="start")
+hero("c7_giam", at("giẫm chết") + 0.1, "own/stomp", -9.5)
 ui("c7_ho_ren", at("Voi thắng") + 0.35, "own/whimper", -14.5, x=700, how="start")
 ui("c7_dan_o", at("Voi thắng") - 0.05, "own/crowd_1", -13.0, how="start")
 ui("c7_voi_thang", at("Voi thắng") + 0.1, "own/trumpet_2", -13.0, how="start")
